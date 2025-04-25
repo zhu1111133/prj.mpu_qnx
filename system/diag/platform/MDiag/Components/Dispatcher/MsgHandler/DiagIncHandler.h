@@ -21,7 +21,7 @@ namespace MDiag
 const std::string CHAN_NAME_DIAGNOSTIC     = "Diagnostic";
 const std::string INST_IDENTIFIER_DIAGNOSTIC     = "105";
 
-enum SendIncStatus: uint8_t
+enum class SendIncStatus: uint8_t
 {
     POSITIVE_RESP = 0u,
     NEGATIVE_RESP,
@@ -37,6 +37,7 @@ private:
     /* data */
     int32_t m_incStatus;
 
+    // TODO: There is only one m_promise, so multiple threads are not allowed to use this variable at the same time.
     PromiseNoException<std::vector<uint8_t>> m_promise;
     std::atomic<SendIncStatus> m_sendStatus;
 
@@ -55,7 +56,7 @@ private:
     void handleResponseFromMcu(const std::vector<uint8_t>& data);
 
 public:
-    ~DiagIncHandler();
+    ~DiagIncHandler() = default;
 
     DiagIncHandler(const DiagIncHandler&) = delete;
     DiagIncHandler& operator=(const DiagIncHandler&) = delete;
@@ -64,6 +65,7 @@ public:
     DiagIncHandler& operator=(DiagIncHandler&&) = delete;
 
     static DiagIncHandler& getInstance();
+    void stop();
 
     // TODO test channel for test, later will modify to diagnose when it is ready
     SendIncStatus sendIncMsg(uint8_t dest, uint8_t msg_id, const std::vector<uint8_t>& msg_data, std::vector<uint8_t>& responseData, const string channel = CHAN_NAME_DIAGNOSTIC);

@@ -72,6 +72,7 @@ echo "Type: $BUILD_TYPE"
 echo "Vendor: $TARGET_VENDOR"
 echo -e "$COLOR_DISABLE"
 
+export RB_TARGET_VENDOR=$TARGET_VENDOR
 # The UT CMakeLists and configuration directory
 UT_TEST_PATH=${ROOT_DIR}
 UT_TEST_BUILD_DIR=${UT_TEST_PATH}/build
@@ -161,6 +162,6 @@ BUILD_JOBS=`nproc --all`
 
 mkdir -p ${UT_TEST_BUILD_DIR}
 
-cmake -B ${UT_TEST_BUILD_DIR}/_build_linux_x86_ --toolchain=${UT_TEST_PATH}/config/toolchains/gcc.cmake -S ${UT_TEST_PATH}/config/linux_x86 --install-prefix ${UT_TEST_BUILD_DIR}/_linux_x86_bin_ -DTARGET_PLATFORMS_OS=linux_x86_64
+cmake -B ${UT_TEST_BUILD_DIR}/_build_linux_x86_ --toolchain=${UT_TEST_PATH}/config/toolchains/gcc.cmake -S ${UT_TEST_PATH}/config/linux_x86/ --install-prefix ${UT_TEST_BUILD_DIR}/_linux_x86_bin_ -DTARGET_PLATFORMS_OS=linux_x86_64
 make -C ${UT_TEST_BUILD_DIR}/_build_linux_x86_ -j${BUILD_JOBS}
 make -C ${UT_TEST_BUILD_DIR}/_build_linux_x86_/ install

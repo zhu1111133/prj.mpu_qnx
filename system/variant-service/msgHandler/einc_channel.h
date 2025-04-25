@@ -16,6 +16,8 @@
 
 namespace wave3 {
 namespace einc {
+namespace{
+
 // --- Do NOT modify !---
 const std::string CHAN_NAME_SYSTEM_STATE   = "SystemState"; 
 const std::string CHAN_NAME_VEHICLE_DATA   = "VehicleData";
@@ -62,6 +64,7 @@ const std::string INST_IDENTIFIER_LIPER          = "127";
 const std::string INST_IDENTIFIER_RADAR          = "128";
 const std::string INST_IDENTIFIER_LOOPBACK_TEST  = "181";
 const std::string INST_IDENTIFIER_EINC_INTERNAL  = "182";
+}
 }
 }
 

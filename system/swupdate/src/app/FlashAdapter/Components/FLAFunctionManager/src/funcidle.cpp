@@ -20,7 +20,6 @@
 /// @remarks
 
 #include "funcidle.hpp"
-#include "event.hpp"
 #include "message_fun.hpp"
 #include "message_ucm.hpp"
 

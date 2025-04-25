@@ -450,7 +450,7 @@ class LastHistoryType
 {
 public:
     LastHistoryType(UpgradeResultType upgradeResult, OTAGetHistoryVectorType historyVector) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
-        : m_upgradeResult(upgradeResult)
+        : m_upgradeResult{upgradeResult}
         , m_historyVector(std::move(historyVector)) {};
     UpgradeResultType getUpgradeResult() const
     {

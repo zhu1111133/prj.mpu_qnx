@@ -44,7 +44,7 @@ class MessageVsm : public Message
 public:
     /// Parameterized constructor.
     explicit MessageVsm(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 };
@@ -55,7 +55,7 @@ class VsmSafetyStateReq : public MessageVsm /*PRQA S 0204 EOF*/
 public:
     /// Parameterized constructor.
     explicit VsmSafetyStateReq(ARATypes::SafetyStatesVectorType&& SafetyState)
-        : MessageVsm(MessageInfo(MsgType::kPrcReq, MsgId::kVsmSafetyState))
+        : MessageVsm{MessageInfo(MsgType::kPrcReq, MsgId::kVsmSafetyState)}
         , m_safetyStates(std::move(SafetyState))
     {
     }
@@ -78,7 +78,7 @@ class VsmSafetyStateRes : public MessageVsm
 public:
     /// Parameterized constructor.
     VsmSafetyStateRes()
-        : MessageVsm(MessageInfo(MsgType::kPrcRes, MsgId::kVsmSafetyState))
+        : MessageVsm{MessageInfo(MsgType::kPrcRes, MsgId::kVsmSafetyState)}
     {
     }
 };
@@ -88,9 +88,9 @@ class VsmVehicleCheckReq : public MessageVsm
 {
 public:
     /// Parameterized constructor.
-    explicit VsmVehicleCheckReq(bool&& VehicleCheckResolution)
-        : MessageVsm(MessageInfo(MsgType::kPrcReq, MsgId::kVsmVehicleCheck))
-        , m_resolution(std::move(VehicleCheckResolution))
+    explicit VsmVehicleCheckReq(bool VehicleCheckResolution)
+        : MessageVsm{MessageInfo(MsgType::kPrcReq, MsgId::kVsmVehicleCheck)}
+        , m_resolution{VehicleCheckResolution}
     {
     }
 
@@ -112,7 +112,7 @@ class VsmVehicleCheckRes : public MessageVsm
 public:
     /// Parameterized constructor.
     VsmVehicleCheckRes()
-        : MessageVsm(MessageInfo(MsgType::kPrcRes, MsgId::kVsmVehicleCheck))
+        : MessageVsm{MessageInfo(MsgType::kPrcRes, MsgId::kVsmVehicleCheck)}
     {
     }
 };
@@ -123,7 +123,7 @@ class VsmSafetyConditionsReq : public MessageVsm
 public:
     /// Parameterized constructor.
     explicit VsmSafetyConditionsReq(ARATypes::SafetyConditionsVectorType&& safety_conditions)
-        : MessageVsm(MessageInfo(MsgType::kPrcReq, MsgId::kVsmSafetyConditions))
+        : MessageVsm{MessageInfo(MsgType::kPrcReq, MsgId::kVsmSafetyConditions)}
         , m_safetyConditions(std::move(safety_conditions))
     {
     }

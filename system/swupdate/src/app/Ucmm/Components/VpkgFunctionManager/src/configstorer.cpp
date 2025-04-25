@@ -17,8 +17,6 @@
 /// @version
 /// @remarks
 
-#include <cstring>
-
 #include "configstorer.hpp"
 
 namespace bosch

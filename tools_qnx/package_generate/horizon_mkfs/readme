@@ -1,0 +1,6 @@
+firmware.build ----- chipcode/j6e_sdk_qnx/device/horizon/j6/buildfile/firmware.build
+asw.build      ----- chipcode/j6e_sdk_qnx/device/horizon/j6/buildfile/asw.build
+mkqnx6fsimg    ----- chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/mkqnx6fsimg
+asw_qtd.build  ----- from ASW department, they maintain it
+mk_qtd_fs.sh   ----- from ASW department, they maintain it
+Should update them if build files in chipcode/j6e_sdk_qnx/device/horizon/j6/buildfile/ changes

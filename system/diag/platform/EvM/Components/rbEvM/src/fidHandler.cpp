@@ -69,7 +69,7 @@ ara::core::Future<rb::diag::OutputsetEplStatus> fidHandler::setEplStatus(const e
 {
     ara::core::Promise<rb::diag::OutputsetEplStatus> promise;
 
-    rb::diag::OutputsetEplStatus r;
+    rb::diag::OutputsetEplStatus r{};
 
     r.ret = retValuetype::SUCCESS;
 

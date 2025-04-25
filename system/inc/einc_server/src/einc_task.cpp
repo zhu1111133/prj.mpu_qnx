@@ -20,7 +20,8 @@
 #include "einc_log.h"
 #include "error/error_code.h"
 
-using namespace wave3::einc; /*PRQA S 2519 ++*/
+namespace wave3 {
+namespace einc {
 
 EincTask* EincTask::_instance = nullptr;
 
@@ -59,7 +60,7 @@ void EincTask::init()
     try
     {
 #endif
-        for(auto ch_id : vec_ch_id)
+        for(const auto ch_id : vec_ch_id)
         {
             if(EincConfig::getInstance()->isChannelOn(ch_id))
             {
@@ -68,7 +69,7 @@ void EincTask::init()
                 EincConfig::getInstance()->getChannelInstance(ch_id, ch_instance);
                 ara::com::InstanceIdentifier instance_id(ch_instance.c_str());
                 /*PRQA S 4126 ++ #RB_DEVIATION_PJ-W3_qacpp_4126*/
-                std::shared_ptr<EincSkeletonImpl> p_skeleton = std::make_shared<EincSkeletonImpl>(instance_id, proc_mode);
+                const std::shared_ptr<EincSkeletonImpl> p_skeleton = std::make_shared<EincSkeletonImpl>(instance_id, proc_mode);
                 _map_ch_id_skeleton[ch_id] = p_skeleton;
             }
         }
@@ -111,6 +112,7 @@ void EincTask::stop()
 /* PRQA S 4741 EOF #RB_DEVIATION_PJ-W3_qacpp_4741 */
 int32_t EincTask::taskLoop(void* arg)
 {
+    /*PRQA S 4117 EOF #The is false positive.*/
     EincTask *self = reinterpret_cast<EincTask*>(arg);
 
     if(arg == nullptr)
@@ -131,9 +133,8 @@ int32_t EincTask::taskLoop(void* arg)
         {
             for(auto iter = self->_map_ch_id_skeleton.begin(); iter != self->_map_ch_id_skeleton.end(); iter ++)
             {
-                uint8_t ch_id = (iter->first);
+                const uint8_t ch_id = (iter->first);
                 self->sendEventIncStatus(ch_id);
-                self->sendEventIncStatusMasterMcuInd(ch_id);
             }
 
             send_cnt = 0;
@@ -150,7 +151,7 @@ int32_t EincTask::taskLoop(void* arg)
 /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
 int32_t EincTask::sendEventIncData(uint8_t ch_id, uint8_t origin, 
                                 const ara::core::String& channel, 
-                                uint8_t msg_id, const uint8_t* msg_data, uint32_t size, 
+                                const uint8_t msg_id, const uint8_t* msg_data, uint32_t size, 
                                 int32_t status)
 {
     int32_t ret = platform::inc::ERR_NONE;
@@ -187,7 +188,7 @@ int32_t EincTask::sendEventIncData(uint8_t ch_id, uint8_t origin,
     return ret;
 }
 
-void EincTask::sendEventIncStatus(uint8_t ch_id)
+void EincTask::sendEventIncStatus(const uint8_t ch_id)
 {
     if(_map_ch_id_skeleton.find(ch_id) != _map_ch_id_skeleton.end())
     {
@@ -204,19 +205,5 @@ void EincTask::sendEventIncStatus(uint8_t ch_id)
     }
 }
 
-void EincTask::sendEventIncStatusMasterMcuInd(uint8_t ch_id)
-{
-    if(_map_ch_id_skeleton.find(ch_id) != _map_ch_id_skeleton.end())
-    {
-        auto allocate_result = _map_ch_id_skeleton[ch_id]->EventIncStatusMasterMcuInd.Allocate();
-        auto l_topic = std::move(allocate_result).Value();
-        l_topic->status = EincConfig::getInstance()->getChannelStatus(TARGET_NODE_MASTER_MCU, ch_id);
-        LOGI << "Send event IncStatusMasterMcuInd on channel " << ara::log::HexFormat(ch_id)
-             << "channel status [" << l_topic->status << "]";
-        static_cast<void>(_map_ch_id_skeleton[ch_id]->EventIncStatusMasterMcuInd.Send(std::move(l_topic)));
-    }
-    else
-    {
-        LOGE << "sendEventIncStatusMasterMcuInd failed[invalid channel], ch_id[" << ch_id << "]";
-    }
+}
 }

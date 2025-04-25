@@ -46,6 +46,7 @@ file(GLOB_RECURSE SECM "${EXECUTION_TARGET_PREFIX}/executable/sec_manager/*.arxm
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 file(GLOB_RECURSE COMMON "${RB_CFG_PATH}/instances/SWTestInjct_ServiceInstanceManifest.arxml")
 file(GLOB_RECURSE INTERFACES_ALL "${ROOT_PROJECT_PATH}/com/vrte/interfaces/*.arxml")
+file(GLOB_RECURSE SPECIFIC_INTERFACES "${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml")
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/pkg_manager/*.arxml")
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/vpkg_manager/*.arxml")
 file(GLOB_RECURSE FLASH_ADAPTER "${EXECUTION_TARGET_PREFIX}/executable/flash_adapter/*.arxml")
@@ -59,7 +60,7 @@ file(GLOB_RECURSE ASW "${EXECUTION_TARGET_PREFIX}/executable/asw/*.arxml")
 #remove all arxml files from stm-aap-state-manager-project
 
 # This is VERY project specific!
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG} ${ASW} ${LCM_ShutdownOS})
+set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SPECIFIC_INTERFACES} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG} ${ASW} ${LCM_ShutdownOS})
 
 
 list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")

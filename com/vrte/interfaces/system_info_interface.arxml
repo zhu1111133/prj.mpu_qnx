@@ -19,7 +19,7 @@
                       <SW-DATA-DEF-PROPS>
                         <SW-DATA-DEF-PROPS-VARIANTS>
                           <SW-DATA-DEF-PROPS-CONDITIONAL>
-                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/wave3/sysinfo/SysInfoResult</COMPU-METHOD-REF>
+                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/wave3/sysinfo/SysInfoResult_CM</COMPU-METHOD-REF>
                           </SW-DATA-DEF-PROPS-CONDITIONAL>
                         </SW-DATA-DEF-PROPS-VARIANTS>
                       </SW-DATA-DEF-PROPS>
@@ -27,7 +27,7 @@
                       <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
                     </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                     <COMPU-METHOD>
-                      <SHORT-NAME>SysInfoResult</SHORT-NAME>
+                      <SHORT-NAME>SysInfoResult_CM</SHORT-NAME>
                       <CATEGORY>TEXTTABLE</CATEGORY>
                       <COMPU-INTERNAL-TO-PHYS>
                         <COMPU-SCALES>
@@ -324,6 +324,29 @@
                       </SUB-ELEMENTS>
                       <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
                     </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>uint8_vec</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>UNION_Type</SHORT-NAME>
+                      <CATEGORY>VARIANT</CATEGORY>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/wave3/sysinfo/uint8_vec</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                     <SERVICE-INTERFACE>
                       <SHORT-NAME>SysInfoInterface</SHORT-NAME>
                       <NAMESPACES>
@@ -582,9 +605,50 @@
                           </ARGUMENTS>
                         </CLIENT-SERVER-OPERATION>
                         <CLIENT-SERVER-OPERATION>
-                          <SHORT-NAME>GetUpdateInfo</SHORT-NAME>
+                          <SHORT-NAME>GetByDID</SHORT-NAME>
                           <DESC>
                             <L-2 L="FOR-ALL">0xF089</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>DID</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>dataUnion</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/wave3/sysinfo/UNION_Type</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>SetByDID</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">DID Get General interface</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>DID</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>dataUnion</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/wave3/sysinfo/UNION_Type</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>result</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/wave3/sysinfo/SysInfoResult</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetUpdateInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">DID Set General interface</L-2>
                           </DESC>
                           <ARGUMENTS>
                             <ARGUMENT-DATA-PROTOTYPE>

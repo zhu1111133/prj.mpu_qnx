@@ -46,5 +46,3 @@ References and related document
    * - `[011] <Ref_Vulnerability_Management>`_
      - Vulnerability_Management
      - https://inside-docupedia.bosch.com/confluence2/display/W3BJEVXCCN/Vulnerability+Management
-
-

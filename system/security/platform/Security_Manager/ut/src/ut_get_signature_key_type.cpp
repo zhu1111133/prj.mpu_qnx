@@ -1,8 +1,7 @@
 #include "gtest/gtest.h"
 #include <gmock/gmock.h>
 #include "get_signature_key_type_handle.hpp"
-// #include "persist_handle.hpp"
-// #include "sec_einc_client.hpp"
+
 #include <chrono>
 #include <thread>
 

@@ -60,12 +60,12 @@ ara::core::Future<ara::sm::OutputgetVMState> LcmCore::GetVMState()
     return future;
 }
 
-ara::core::Future<GenericEcuModeNotifierType> LcmCore::GetECUState()
+ara::core::Future<ara::sm::EcuModeType> LcmCore::GetECUState()
 {
-    ara::core::Promise<GenericEcuModeNotifierType> promise;
+    ara::core::Promise<ara::sm::EcuModeType> promise;
     auto future = promise.get_future(); 
     if ((initEcuStateGetProxy() == false)) {
-        GenericEcuModeNotifierType ecu_state{{ara::sm::SysModeType::kSysModeInvalid}};
+        ara::sm::EcuModeType ecu_state{{ara::sm::SysModeType::kSysModeInvalid}};
         ecu_state.SysModes.push_back(ara::sm::SysModeType::kSysModeInvalid);
 
         promise.set_value(ecu_state);
@@ -112,6 +112,17 @@ void LcmCore::DiagActiveRequest()
     }
     _diag_active_proxy->DiagActiveRequest();
 }
+
+ara::core::Future<ara::sm::OutputDiagResetRequest> LcmCore::DiagResetRequest(ara::sm::diagResetType f_reset_type)
+{
+    log_info << " Diag Reset Request>>>";
+    if ((initDiagResetRequestProxy() == false)) {
+        log_info << " DiagActiveRequest initDiagResetRequestProxy failed";
+    }
+
+    return _diag_reset_request_proxy->DiagResetRequest(f_reset_type);
+}
+
 #if 0
 void LcmCore::DiagEcuResetRequest(bool hard)
 {
@@ -310,6 +321,18 @@ bool LcmCore::initDiagActiveProxy()
     if (nullptr == _diag_active_proxy) {
         ara::com::InstanceIdentifier instance_id{"1"};
         result = findService(instance_id, _diag_active_proxy);
+    }
+
+    return result;
+}
+
+bool LcmCore::initDiagResetRequestProxy()
+{
+    bool result{true};
+
+    if (nullptr == _diag_reset_request_proxy) {
+        ara::com::InstanceIdentifier instance_id{"1"};
+        result = findService(instance_id, _diag_reset_request_proxy);
     }
 
     return result;

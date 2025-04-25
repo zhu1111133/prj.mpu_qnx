@@ -16,8 +16,7 @@ Revision History
 =========== ======== ============== ==================================== ====================================
 Date        Version  Status         Author                               Review Minutes / Amendments
 =========== ======== ============== ==================================== ====================================
-20.10.2022  V00.01   Initial draft  first\_name surname department       - some comment
-                                                                         - other comment
+18.03.2022  V00.01   Initial draft  Liu Jiamin (BCSC/EPA4-Sgh)           - Just draft
 \           \        \              \                                    \
 =========== ======== ============== ==================================== ====================================
 

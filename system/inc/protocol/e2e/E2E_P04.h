@@ -37,7 +37,7 @@ namespace inc {
 typedef uint8 Std_ReturnType;
 
 /* TRACE[SWS_E2E_00337] */
-typedef enum : uint8_t
+enum class E2E_P04CheckStatusType : uint8_t
 {
     E2E_P04STATUS_OK            = 0x00U,
     E2E_P04STATUS_NONEWDATA     = 0x01U,
@@ -45,7 +45,7 @@ typedef enum : uint8_t
     E2E_P04STATUS_REPEATED      = 0x08U,
     E2E_P04STATUS_OKSOMELOST    = 0x20U,
     E2E_P04STATUS_WRONGSEQUENCE = 0x40U
-} E2E_P04CheckStatusType;
+};
 
 /* TRACE[SWS_E2E_00334] */
 typedef struct

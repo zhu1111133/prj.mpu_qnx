@@ -22,6 +22,7 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 7, check_incomplete_data_member_construction, "This data type is generated from AUTOSAR, init values are neither intended nor applicable", true);
 using IncData = struct IncData {
                    uint8_t origin;
                    string channel;

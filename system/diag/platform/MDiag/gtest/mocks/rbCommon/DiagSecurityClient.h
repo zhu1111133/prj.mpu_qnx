@@ -25,7 +25,7 @@ public:
     MOCK_METHOD(void, SecAccVerify, (const std::vector<uint8_t>&,uint8_t&));
     MOCK_METHOD(void, InjectKey, (const uint8_t&,const std::vector<uint8_t>&,std::vector<uint8_t>&));
     MOCK_METHOD(void, GetKeyInjectResult, (const uint8_t&,const uint8_t&,std::vector<uint8_t>&));
-    MOCK_METHOD(void, GetALLKeyInjectResult, (const std::vector<uint8_t>&,std::vector<uint8_t>&));
+    MOCK_METHOD(bool, GetALLKeyInjectResult, (const std::vector<uint8_t>&,std::vector<uint8_t>&));
 };
 } // namespace proxy
 } // namespace rbcommon

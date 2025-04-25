@@ -33,6 +33,7 @@
 #include <cstring>
 #include <errno.h>
 #include <thread>
+#include <fstream>
 
 namespace bosch
 {
@@ -126,6 +127,8 @@ Bool DriveUpdate::monitorUpdate() noexcept
     Bool gotValidResult = false;
     Bool progressUpdated = false;
     Bool partNameUpdated = false;
+    UInt32 invalidResultCount = 0;
+    const UInt32 maxInvalidCount = 60;
 
     // workaround for customer need updated progress within 1 minute, let's increase 5% if no update for 30 seconds
     std::chrono::steady_clock::time_point previousUpdateTime = std::chrono::steady_clock::now();
@@ -187,9 +190,17 @@ Bool DriveUpdate::monitorUpdate() noexcept
             // looks like the first cycle otaGetResult() always return invalid value
             if (cycle != 1) {
                 Log_Error(m_paraRef.log) << "otaGetResult failed " << result;
-                // we got valid result before, now we get invalid result, probably update_process crash
-                if (gotValidResult) {
-                    Log_Error(m_paraRef.log) << "got valid result before, return" << result;
+            }
+            // we got valid result before, now we get invalid result, probably horizon ota_process crash
+            if (gotValidResult) {
+                Log_Error(m_paraRef.log) << "got valid result before, return" << result;
+                return false;
+            }
+            else {
+                // horizon ota_process might never run, let's break out
+                invalidResultCount++;
+                if (invalidResultCount >= maxInvalidCount) {
+                    Log_Error(m_paraRef.log) << "Never get valid result, exceeded maximum invalid result count, exiting.";
                     return false;
                 }
             }
@@ -212,93 +223,34 @@ Bool DriveUpdate::monitorUpdate() noexcept
 
 void DriveUpdate::startRemoteLogThread()
 {
-    /*if (m_readingLog.load()) {
+    if (m_readingLog.load()) {
         Log_Info(m_paraRef.log) << "reading log thread is running";
         return;
     }
-    m_remoteLogThread = std::thread(&DriveUpdate::printRemoteLog, this);*/
+#ifdef LINUX_AARCH64
+    m_remoteLogThread = std::thread(&DriveUpdate::printRemoteLogThroughLogMain, this);
+#else
+    m_remoteLogThread = std::thread(&DriveUpdate::findRemoteLogFile, this);
+#endif
 }
 
 void DriveUpdate::stopRemoteLogThread()
 {
-    /*Log_Info(m_paraRef.log) << "Stopping OTA LOG thread";
+    Log_Info(m_paraRef.log) << "Stopping OTA LOG thread";
     m_readingLog.store(false);
     if (m_remoteLogThread.joinable()) {
         m_remoteLogThread.join();
     }
-    Log_Info(m_paraRef.log) << "Stop OTA LOG thread done";*/
+    Log_Info(m_paraRef.log) << "Stop OTA LOG thread done";
 }
 
 void DriveUpdate::printRemoteLog()
 {
-    // Define the logger_entry structure inside the function
-    struct logger_entry
-    {
-        uint16_t len;    // Length of the payload
-        uint16_t __pad;  // 2 bytes of padding
-        int32_t pid;     // Process ID
-        int32_t tid;     // Thread ID
-        int32_t sec;     // Seconds since Epoch
-        int32_t nsec;    // Nanoseconds
-        char msg[0];     // Payload (log message)
-    };
-    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("OTALog");
-    m_readingLog.store(true);
-
-    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------";
-    const char* log_device = "/dev/log_main";
-    int fd = open(log_device, O_RDONLY | O_NONBLOCK);
-
-    if (fd < 0) {
-        Log_Error(m_paraRef.log) << "Failed to open " << log_device << ": " << strerror(errno);
-        return;
-    }
-
-    while (m_readingLog.load()) {
-        // Create a buffer large enough to hold the maximum possible log entry
-        char buffer[5 * 1024];
-        ssize_t bytesRead = read(fd, buffer, sizeof(buffer));
-        if (bytesRead < 0) {
-            // interrupted system call or resource temporarily unavailable, break this while loop and try select loop again
-            if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) {
-                std::this_thread::sleep_for(std::chrono::milliseconds(500));
-                continue;
-            }
-            else {
-                Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": " << strerror(errno);
-                break;
-            }
-        }
-        else if (bytesRead == 0) {
-            // log_main should never have EOF
-            Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": Unexpected EOF!";
-            break;
-        }
-        else {
-            // Cast the buffer to a logger_entry structure
-            logger_entry* entry = reinterpret_cast<logger_entry*>(buffer);
-            // Ensure that we only print valid entries
-            if (static_cast<UInt64>(bytesRead) < sizeof(logger_entry) || static_cast<UInt64>(bytesRead) < entry->len + sizeof(logger_entry)) {
-                Log_Error(m_paraRef.log) << "Invalid log entry received! " << log_device;
-                break;
-            }
-            // Convert the message to a string for checking
-            std::string message(entry->msg, entry->len);
-            // Check if the message contains "[OTA_", for example "[OTA_INFO]" "[OTA_DEBUG]" etc.
-            if (message.find("[OTA_") != std::string::npos) {
-                // Remove all non-printable characters
-                message.erase(std::remove_if(message.begin(), message.end(), [](unsigned char c) { return !std::isprint(c); }),
-                              message.end());
-                // Remove trailing newline characters
-                if (!message.empty() && (message.back() == '\n' || message.back() == '\r')) {
-                    message.erase(message.size() - 1);  // Remove '\n' or '\r'
-                }
-                Log_Info(m_paraRef.log) << message;
-            }
-        }
-    }
-    close(fd);
-    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
+#ifdef QNX_AARCH64
+    // For the Linux platform, we flash while printing the written log from /dev/log_main in another thread.
+    // For the QNX platform, after flashing, we read all the OTA logs from slogger2 for output
+    printRemoteLogThroughSlogger2();
+#endif
 }
 
 Bool DriveUpdate::deploy(const String& zipPath)
@@ -343,13 +295,17 @@ Bool DriveUpdate::updateNorFlashBak()
         return false;
     }
     Log_Info(m_paraRef.log) << "start update nor flash back partitions";
+    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
+    m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_M2B_CMD) < 0) {
         Log_Error(m_paraRef.log) << "failed to update nor flash bak partitions";
         stopRemoteLogThread();
+        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
+    printRemoteLog();
     Log_Info(m_paraRef.log) << "end update nor flash back partitions";
     return true;
 }
@@ -360,13 +316,17 @@ Bool DriveUpdate::updateNorFlashMain()
         return false;
     }
     Log_Info(m_paraRef.log) << "start update nor flash main partitions";
+    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
+    m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_B2M_CMD) < 0) {
         Log_Error(m_paraRef.log) << "failed to update nor flash main partitions";
         stopRemoteLogThread();
+        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
+    printRemoteLog();
     Log_Info(m_paraRef.log) << "end update nor flash main partitions";
     return true;
 }
@@ -381,19 +341,24 @@ Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
         return false;
     }
 
+    // For QNX, flashing log is in /dev/shmem/slogger2/ota_process.<pid>
+    m_remoteLogProcess = "ota_process";
     startRemoteLogThread();
     ret = otaRequestStart(pPkgPath, OTA_SERVICE);
     if (ret < 0) {
         stopRemoteLogThread();
+        printRemoteLog();
         Log_Error(m_paraRef.log) << "otaRequestStart failed";
         return false;
     }
 
     if (!monitorUpdate()) {
         stopRemoteLogThread();
+        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
+    printRemoteLog();
 
     Log_Info(m_paraRef.log) << "[Result]Deploy OK!";
     return true;

@@ -31,17 +31,17 @@ namespace swupdate
 {
 namespace com
 {
-Event::Event(const EventId _srcId, const std::size_t _size)
-    : EventQueue<std::unique_ptr<Message>>(_size)
-    , eventInfo(EventInfo(_srcId))
+Event::Event(const EventId srcId, const std::size_t size)
+    : EventQueue<std::unique_ptr<Message>>{size}
+    , m_eventInfo{EventInfo(srcId)}
 {
-    EventManager::registerEvent(_srcId, *this);
+    EventManager::registerEvent(srcId, *this);
 }
 
 Event::~Event()
 {
     try {
-        EventManager::unRegisterEvent(eventInfo.getSrcId());
+        EventManager::unRegisterEvent(m_eventInfo.getSrcId());
     }
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -51,32 +51,32 @@ Event::~Event()
     }
 }
 
-SeqId Event::setMsgId(Message& _msg, const SeqId _seqId) const
+SeqId Event::setMsgId(Message& msg, const SeqId seqId) const
 {
-    _msg.setSrcId(eventInfo.getSrcId());
-    return EventManager::setMsgSeqId(_msg, _seqId);
+    msg.setSrcId(m_eventInfo.getSrcId());
+    return EventManager::setMsgSeqId(msg, seqId);
 }
 
-void Event::sendEvent(const DstEventId _id, std::unique_ptr<Message>&& _msg)
+void Event::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg)
 {
-    _msg->setSrcId(eventInfo.getSrcId());
-    EventManager::sendEvent(_id, std::move(_msg));
+    msg->setSrcId(m_eventInfo.getSrcId());
+    EventManager::sendEvent(id, std::move(msg));
 }
 
-void Event::sendEvent(const SeqId _seqid, const DstEventId _dstId, std::unique_ptr<Message>&& _msg) const
+void Event::sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const
 {
-    _msg->setSrcId(eventInfo.getSrcId());
-    EventManager::sendEvent(_seqid, _dstId, std::move(_msg));
+    msg->setSrcId(m_eventInfo.getSrcId());
+    EventManager::sendEvent(seqid, dstId, std::move(msg));
 }
 
-void Event::sendEvent(std::unique_ptr<Message>&& _msg)
+void Event::sendEvent(std::unique_ptr<Message>&& msg)
 {
-    EventQueue<std::unique_ptr<Message>>::send(std::move(_msg));
+    EventQueue<std::unique_ptr<Message>>::send(std::move(msg));
 }
 
 SrcEventId Event::getSrcId() const
 {
-    return eventInfo.getSrcId();
+    return m_eventInfo.getSrcId();
 }
 }  // namespace com
 }  // namespace swupdate

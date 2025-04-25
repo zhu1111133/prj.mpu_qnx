@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <getopt.h>
 #include <vector>
+#include <string>
 #include <iomanip>
 #include "pkcs11_rsa_test_data.h"
 #include <cstring>
@@ -31,6 +32,17 @@ class CCmdLineParser {
         SetSecureFlag,
         GetSecureFlag,
         AutoTest,
+        InjectOemKey,
+        InjectSWK1K2,
+        GetKeyStatus,
+        GetPublicKeyCheckSum,
+        ResetRPAKey,
+        GetOemData,
+        GetTC377Lifecycle,
+        SetJtagPflashPassword,
+        EraseJtagPflashPassword,
+        GetJtagPflashProtectionStatus,
+        GetHSMStatus,
         INVALID,
     };
 
@@ -50,6 +62,8 @@ class CCmdLineParser {
     int m_storage_location = 0;
     int m_flag = 0;
     int m_rounds = 1;
+    int m_oem_id = 0;
+    int m_sa_level = 0;
 
     const char *hash_str;
     const char *sig_str;
@@ -62,6 +76,11 @@ class CCmdLineParser {
     std::string m_rsa_path;
     std::string m_payload_path;
     std::string m_life_cycle_req_path;
+    std::string m_swk1_path;
+    std::string m_swk2_path;
+    std::string m_sa_hex;
+    std::string m_jtag_hex;
+    std::string m_pflash_hex;
 
     static void ShowUsage(void) {
         std::cout << "Usage:\n";
@@ -103,7 +122,18 @@ class CCmdLineParser {
         std::cout << "GetSecureFlag               :Get secure flag, 1: "
                      "secure feature is mandatory enabled, 0: secure feature "
                      "keep unchanged.\n";
+        std::cout << "InjectOemKey key_id(17:191A,18:0102,19:RPA,20:PUBKEY) "
+                     "payload_path:inject oem key\n";
+        std::cout << "InjectSWK1K2 swk1_path, swk2_path :inject swk1 swk2\n";
+        std::cout << "GetKeyStatus key_id(17:191A,18:0102,19:RPA,20:PUBKEY)\n";
+        std::cout << "GetPublicKeyCheckSum\n";
+        std::cout << "ResetRPAKey rpa_path :reset RPA key\n";
+        std::cout << "VerifyOEMResponse oem_id(1) "
+                     "sa_level(191a:0x11;0102:0x12;0506:0x13) sa_hex)\n";
+        std::cout << "GetOemData "
+                     "key_id(17:191A,18:0102,19:RPA,20:PUBKEY,21:CERT,22:PK)\n";
         std::cout << "AutoTest    rounds(1,2,3...)     :Auto Test";
+
         return;
     }
 
@@ -174,13 +204,13 @@ class CCmdLineParser {
             if (m_sig_alg == 0) {
                 m_hash_str = const_cast<unsigned char *>(digest_sha256_data);
                 m_sig_str = const_cast<unsigned char *>(signature_sha256_data);
-                m_hash_len = sizeof(digest_sha256_data);   // 32 byte
-                m_sig_len = sizeof(signature_sha256_data); // 384 byte
+                m_hash_len = sizeof(digest_sha256_data);    // 32 byte
+                m_sig_len = sizeof(signature_sha256_data);  // 384 byte
             } else if (m_sig_alg == 1) {
                 m_hash_str = const_cast<unsigned char *>(digest_sha512_data);
                 m_sig_str = const_cast<unsigned char *>(signature_sha512_data);
-                m_hash_len = sizeof(digest_sha512_data);   // 64 byte
-                m_sig_len = sizeof(signature_sha512_data); // 512 byte
+                m_hash_len = sizeof(digest_sha512_data);    // 64 byte
+                m_sig_len = sizeof(signature_sha512_data);  // 512 byte
             } else {
                 printf("Wrong sigature algorithm:%d\n", m_sig_alg);
                 return -1;
@@ -246,6 +276,94 @@ class CCmdLineParser {
             }
             m_cmd = SEC_MANAGER_CMD::AutoTest;
             m_rounds = std::stoi(argv[2], nullptr, 10);
+        } else if (std::string(argv[1]).compare("InjectOemKey") == 0) {
+            if (argc < 4) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::InjectOemKey;
+            m_key_id = std::stoi(argv[2], nullptr, 10);
+            m_payload_path = argv[3];
+        } else if (std::string(argv[1]).compare("InjectSWK1K2") == 0) {
+            if (argc < 4) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::InjectSWK1K2;
+            m_swk1_path = argv[2];
+            m_swk2_path = argv[3];
+        } else if (std::string(argv[1]).compare("GetKeyStatus") == 0) {
+            if (argc < 3) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetKeyStatus;
+            m_key_id = std::stoi(argv[2], nullptr, 10);
+        } else if (std::string(argv[1]).compare("GetPublicKeyCheckSum") == 0) {
+            if (argc < 2) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetPublicKeyCheckSum;
+        } else if (std::string(argv[1]).compare("ResetRPAKey") == 0) {
+            if (argc < 3) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::ResetRPAKey;
+            m_payload_path = argv[2];
+        } else if (std::string(argv[1]).compare("VerifyOEMResponse") == 0) {
+            if (argc < 5) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::ResetRPAKey;
+            m_oem_id = std::stoi(argv[2], nullptr, 10);
+            m_sa_level = std::stoi(argv[3], nullptr, 10);
+            m_sa_hex = std::string(argv[4]);
+        } else if (std::string(argv[1]).compare("GetOemData") == 0) {
+            if (argc < 3) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetOemData;
+            m_key_id = std::stoi(argv[2], nullptr, 10);
+        } else if (std::string(argv[1]).compare("GetTC377Lifecycle") == 0) {
+            if (argc < 2) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetTC377Lifecycle;
+        } else if (std::string(argv[1]).compare("SetJtagPflashPassword") == 0) {
+            if (argc < 4) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::SetJtagPflashPassword;
+            m_jtag_hex = std::string(argv[2]);
+            m_pflash_hex = std::string(argv[3]);
+        } else if (std::string(argv[1]).compare("EraseJtagPflashPassword") ==
+                   0) {
+            if (argc < 4) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::EraseJtagPflashPassword;
+            m_jtag_hex = std::string(argv[2]);
+            m_pflash_hex = std::string(argv[3]);
+        } else if (std::string(argv[1]).compare(
+                       "GetJtagPflashProtectionStatus") == 0) {
+            if (argc < 2) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetJtagPflashProtectionStatus;
+        } else if (std::string(argv[1]).compare("GetHSMStatus") == 0) {
+            if (argc < 2) {
+                ShowUsage();
+                return -1;
+            }
+            m_cmd = SEC_MANAGER_CMD::GetHSMStatus;
         } else {
             printf("Wrong argument\n");
             return -1;
@@ -254,4 +372,4 @@ class CCmdLineParser {
     }
 };
 
-#endif // SECURITY_CCMDPARSER_HPP
+#endif  // SECURITY_CCMDPARSER_HPP

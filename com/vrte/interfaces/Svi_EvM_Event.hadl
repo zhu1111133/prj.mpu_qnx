@@ -1,5 +1,5 @@
-import AUTOSAR.StdTypes.uint16_t
 import AUTOSAR.StdTypes.uint8_t
+import RB.Pt.EvM.Types.EventID_type
 
 package RB.Pt.Diag.Interfaces {
 
@@ -7,83 +7,6 @@ package RB.Pt.Diag.Interfaces {
 
 		method setEventStatus(in event_id of EventID_type, in event_status of EventStatus_type, out err_code of uint8_t)
 		method setEventStatusVector(in event_data of Vector_EventListItem, out err_code of uint8_t)
-	}
-
-	enum EventID_type of uint16_t
-	{
-        // 2025-01-06 14:43
-        // A CORE NETCOM
-        FAULT_FRL_LCR_Hdr_BlockCount = 0,
-        FAULT_FRR_RCR_Hdr_BlockCount = 1,
-        FAULT_RFC_LocHdr_BlockCounter = 2,
-        FAULT_RFC_ObjHdr_BlockCounter = 3,
-        FAULT_RRL_LCR_Hdr_BlockCount = 4,
-        FAULT_RRR_RCR_Hdr_BlockCount = 5,
-        Fault_CAN2AOS_netcom_PublicCAN_Out_E2E_Error = 6,
-        Fault_DADDY2AOS_netcom_FctSafetyEnvInfo_Out_E2E_Error = 7,
-        Fault_DADDY2AOS_netcom_HvmData_Out_E2E_Error = 8,
-        Fault_DADDY2AOS_netcom_McuToSocFunctionState_Out_E2E_Error = 9,
-        Fault_DADDY2AOS_netcom_RcoreUssMp_Out_E2E_Error = 10,
-        // A CORE VALIN
-        FAULT_ASU_1_ASUSysFailrSts = 11,
-        FAULT_BNCM_4_BLEErrStatus = 12,
-        FAULT_FRL_LCR_Hdr_Radar_status = 13,
-        FAULT_FRL_LCR_Hdr_TimeStampStatus = 14,
-        FAULT_FRR_RCR_Hdr_Radar_status = 15,
-        FAULT_FRR_RCR_Hdr_TimeStampStatus = 16,
-        FAULT_FrontLeft_Radar_Timesync_Error = 17,
-        FAULT_FrontRight_Radar_Timesync_Error = 18,
-        FAULT_Front_Radar_Timesync_Error = 19,
-        FAULT_LHFPulseCounterFailSts = 20,
-        FAULT_LHRPulseCounterFailSts = 21,
-        FAULT_RFC_LocHdr_TimeStampStatus = 22,
-        FAULT_RFC_ObjHdr_TimeStampStatus = 23,
-        FAULT_RFC_Status_ModulationStatus = 24,
-        FAULT_RFC_Status_SensorState = 25,
-        FAULT_RHFPulseCounterFailSts = 26,
-        FAULT_RHRPulseCounterFailSts = 27,
-        FAULT_RRL_LCR_Hdr_Radar_status = 28,
-        FAULT_RRL_LCR_Hdr_TimeStampStatus = 29,
-        FAULT_RRR_RCR_Hdr_Radar_status = 30,
-        FAULT_RRR_RCR_Hdr_TimeStampStatus = 31,
-        FAULT_RearLeft_Radar_Timesync_Error = 32,
-        FAULT_RearRight_Radar_Timesync_Error = 33,
-        FAULT_TosionBarTorqueValid = 34,
-        // ESME
-        FAULT_AraCom_Gateway_Error = 35,
-        FAULT_Dynamic_Fusion_Activity_Error = 36,
-        FAULT_Fct_Activity_Error = 37,
-        FAULT_GNSS_Activity_Error = 38,
-        FAULT_Hdmapsrv_Activity_Error = 39,
-        FAULT_Hpa_Map_Service_Activity_Error = 40,
-        FAULT_IMU_Activity_Error = 41,
-        FAULT_IMU_Calibration_Activity_Error = 42,
-        FAULT_IMU_Gateway_Error = 43,
-        FAULT_Local_Mapping_Gateway_Error = 44,
-        FAULT_Local_Msf_Activity_Error = 45,
-        FAULT_Map_Enhancement_Activity_Error = 46,
-        FAULT_Map_Loc_Provider_Gateway_Error = 47,
-        FAULT_Motion_Control_Activity_Error = 48,
-        FAULT_NetCom_Gateway_Error = 49,
-        FAULT_Offline_Calibration_Activity_Error = 50,
-        FAULT_Onboard_Mapping_Gateway_Error = 51,
-        FAULT_Online_Calibration_Activity_Error = 52,
-        FAULT_Planning_Driving_Activity_Error = 53,
-        FAULT_Planning_Hpa_Activity_Error = 54,
-        FAULT_RaPathRecorder_Gateway_Error = 55,
-        FAULT_Rbp_Apa_Fct_Activity_Error = 56,
-        FAULT_Rbp_Env_Per_Activity_Error = 57,
-        FAULT_Rbp_Infra_Activity_Error = 58,
-        FAULT_Rbp_Infra_Gateway_Error = 59,
-        FAULT_Rbp_Mca_Activity_Error = 60,
-        FAULT_Rbp_Mot_Core_Instance_Activity_Error = 61,
-        FAULT_Rbp_Pmp_Psd_Ccp_Activity_Error = 62,
-        FAULT_Shadow_Record_Gateway_Error = 63,
-        FAULT_Someip_Gateway_Error = 64,
-        FAULT_VMPS_Gateway_Error = 65,
-        FAULT_Viper_Driving_Activity_Error = 66,
-        FAULT_Viper_Parking_Activity_Error = 67,
-        EVNET_MAXVALUE = 68
 	}
 
 	enum EventStatus_type of uint8_t

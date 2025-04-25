@@ -31,11 +31,11 @@ namespace swupdate
 namespace log
 {
 FileChannel::FileChannel(const String& name, const String& path, const LogLevel level, Bool enableRotate, UInt16 maxRotateFiles, UInt64 maxSingleFileSize)
-    : LogChannel(name, level)
-    , m_path(path)
-    , m_enableRotate(enableRotate)
-    , m_maxRotateFiles(maxRotateFiles)
-    , m_maxSingleFileSize(maxSingleFileSize)
+    : LogChannel{name, level}
+    , m_path{path}
+    , m_enableRotate{enableRotate}
+    , m_maxRotateFiles{maxRotateFiles}
+    , m_maxSingleFileSize{maxSingleFileSize}
 {
 }
 

@@ -69,6 +69,9 @@ public:
 public:
     /*methods*/
     ara::core::Future<com::bosch::wave3::cameratest::OutputDumpCameraYuv> DumpCameraYuv(const CAMERA_TEST_ID camera_id) override;
+    ara::core::Future<com::bosch::wave3::cameratest::OutputGetSerDesPinstatus> GetSerDesPinstatus() override;
+    ara::core::Future<com::bosch::wave3::cameratest::OutputGetFrameLostInfo> GetFrameLostInfo() override;
+    ara::core::Future<com::bosch::wave3::cameratest::OutputGetFrameRateInfo> GetFrameRateInfo() override;
 };
 
 } /* namespace vrte */

@@ -27,6 +27,32 @@
 extern "C" {
 #endif
 
+typedef enum {
+    DES1_SENSOR_SIOD_GPIO_ID,
+    DES1_SENSOR_SIOA_GPIO_ID,
+    DES1_LOCK_GPIO_ID,
+    DES1_ERRB_GPIO_ID,
+    DES1_SENSOR_SIOB_GPIO_ID,
+    DES1_SENSOR_SIOC_GPIO_ID,
+
+    DES2_SENSOR_SIOD_GPIO_ID,
+    DES2_SENSOR_SIOA_GPIO_ID,
+    DES2_LOCK_GPIO_ID,
+    DES2_ERRB_GPIO_ID,
+    DES2_SENSOR_SIOB_GPIO_ID,
+    DES2_SENSOR_SIOC_GPIO_ID,
+
+    DES0_SENSOR_SIOA_GPIO_ID,
+    DES0_LOCK_GPIO_ID,
+    DES0_ERRB_GPIO_ID,
+    DES0_SENSOR_SIOB_GPIO_ID,
+    DES0_SENSOR_SIOC_GPIO_ID,
+
+    SER2_LOCK_GPIO_ID,
+    SER2_ERRB_GPIO_ID,
+    MAX_TEST_GPIO_ID,
+}DESERIAL_GPIO_ID;
+
 typedef struct {
     bool isLockPinAsserted; // Bool value. Set to true if deserializer lock pin asserted.
     uint8_t linkEnableMask; // Mask for link enable state. bit [0:3] means link enable status.1: link enable, 0:link disable.
@@ -59,6 +85,8 @@ int32_t camera_deserial_get_errb_status(deserial_info_t *const des_if, void *con
 
 int32_t camera_deserial_get_error_info(deserial_info_t *const des_if, void *const deserializerErrorInfo,
                                         void *const isRemoteError, void *const linkErrorMask);
+
+int32_t camera_deserial_get_pin_state(void *const deserializerPinState);
 #ifdef __cplusplus
 }
 #endif

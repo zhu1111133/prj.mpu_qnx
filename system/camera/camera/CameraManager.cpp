@@ -3,6 +3,12 @@
 #include "hb_mem_mgr.h"
 #include "hb_camera_interface.h"
 #include <thread>
+#include <algorithm>
+
+CameraManager::CameraManager() 
+    : mHasFrameLostErr(HB_VIO_PIPELINE_MAX)
+    , mHasFrameRateErr(HB_VIO_PIPELINE_MAX)
+    {}
 
 
 ReturnVal CameraManager::init(const std::string& cfgPath)
@@ -63,12 +69,82 @@ ReturnVal CameraManager::init(const std::string& cfgPath)
         return ReturnVal::FAILED;
     }
 
+    for(auto &item : mHasFrameLostErr){
+        item.store(false);
+    }
+
+    for(auto &item : mHasFrameRateErr){
+        item.store(false);
+    }
+
+    mMonitorTimer.start(200, [&](){
+        monitorTask();
+    });
+
     return ReturnVal::OK;
+}
+
+void CameraManager::monitorTask()
+{
+    for (int32_t pipe = 0; pipe < HB_VIO_PIPELINE_MAX; pipe++) {
+        if (pipeIsGood(pipe)) {
+            if(cameraDeviceMap.find(pipe) != cameraDeviceMap.end()){
+                uint64_t counter = cameraDeviceMap[pipe]->getFrameCount();
+                // No other frames received within 200ms
+                if(counter == mFrameCountList[pipe]){
+                    mHasFrameLostErr[pipe] = true;
+                    logw("Pipe %d frame count freeze. count[%lu]", pipe, counter);
+                }else{
+                    mHasFrameLostErr[pipe] = false;
+                }
+
+                // More than ±10% frame rate exception within 5s 
+                clock_gettime(CLOCK_MONOTONIC, &curTimeFps[pipe]);
+                if(lastTimeFps[pipe].tv_sec == 0 && lastTimeFps[pipe].tv_nsec == 0) {
+                    lastTimeFps[pipe] = curTimeFps[pipe];
+                    continue;
+                }
+                unsigned long duration_fps = labs(TIMESPEC_TO_US(curTimeFps[pipe]) - TIMESPEC_TO_US(lastTimeFps[pipe]));
+
+                if(duration_fps >= 1000000) {
+                    uint64_t diff_counter = (counter > mFrameCountList[pipe]) ? (counter - mFrameCountList[pipe]) : 0;
+                    float fps = static_cast<float>(diff_counter) / (duration_fps / 1000000.0);
+                    if(fps < 27.0 || fps > 33.0){
+                        mFpsFaultCycle[pipe]++;
+                        mFpsNormalCycle[pipe] = 0;
+                        if(mFpsFaultCycle[pipe] >= 5){
+                            mHasFrameRateErr[pipe] = true;
+                            loge("Pipe %d set FrameRateErr", pipe);
+                        }
+                        logw("Pipe %d fps: %ff/s, diff_counter %lu, diff_time %lu", pipe, fps, diff_counter, duration_fps);
+                    }else{
+                        mFpsNormalCycle[pipe]++;
+                        mFpsFaultCycle[pipe] = 0;
+                        if(mHasFrameRateErr[pipe].load() && mFpsNormalCycle[pipe] >= 5){
+                            mHasFrameRateErr[pipe] = false;
+                            logw("Pipe %d clear FrameRateErr", pipe);
+                        }
+                        if(mFpsNormalCycle[pipe] % 10 == 0){
+                            logi("Pipe %d fps: %ff/s", pipe, fps);
+                        }
+                    }
+
+                    mFrameCountList[pipe] = counter;
+                    lastTimeFps[pipe] = curTimeFps[pipe];
+                }
+            }else{
+                loge("cameraDeviceMap has no pipe %d", pipe);
+            }
+        }
+    }
 }
 
 ReturnVal CameraManager::deInit()
 {
+    mMonitorTimer.stop();
+    logw("hb_cam_deinit");
     (void)hb_cam_deinit(0);
+    logw("hb_vio_deinit");
     (void)hb_vio_deinit();
     return ReturnVal::OK;
 }
@@ -92,4 +168,26 @@ ReturnVal CameraManager::getCameraDevice(uint32_t pipeId, std::shared_ptr<Camera
     }
     cameraDevicePtr = nullptr;
     return ReturnVal::FAILED;
+}
+
+std::vector<bool> CameraManager::getFrameLostErrInfo()
+{
+    std::vector<bool> ret;
+    for (int32_t pipe = 0; pipe < HB_VIO_PIPELINE_MAX; pipe++) {
+        if (pipeIsGood(pipe)) {
+            ret.push_back(mHasFrameLostErr[pipe].load());
+        }
+    }
+    return ret;
+}
+
+std::vector<bool> CameraManager::getFrameRateErrInfo()
+{
+    std::vector<bool> ret;
+    for (int32_t pipe = 0; pipe < HB_VIO_PIPELINE_MAX; pipe++) {
+        if (pipeIsGood(pipe)) {
+            ret.push_back(mHasFrameRateErr[pipe].load());
+        }
+    }
+    return ret;
 }

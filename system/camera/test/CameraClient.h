@@ -42,6 +42,9 @@ public:
     CameraClient();
         /*methods*/
     uint8_t DumpCameraYuv(const CAMERA_TEST_ID camera_id);
+    int32_t GetSerDesPinstatus();
+    int32_t GetFrameLostInfo();
+    int32_t GetFrameRateInfo();
 };
 }
 #endif //PDCAMERACLIENT_H_INCLUDED

@@ -30,7 +30,7 @@ namespace LIBFS{
 
 FileOperResult Init(const char* ModuleName)
 {
-    char path[128] = {0}; /*PRQA S 3137,2839 EOF*/
+    char path[128] = ""; /*PRQA S 3137,2839 EOF*/
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s", WORKING_DIRECTORY, ModuleName));
     std::cout << "init path: " << &path[0] << std::endl;
     if(0 != mkdir(&path[0], S_IRWXU | S_IRWXG | S_IRWXO))   /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
@@ -55,7 +55,7 @@ FileOperResult Close(const char* ModuleName, const char* FileName)
 
 FileOperResult FileExist(const char* filePath)
 {
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s", WORKING_DIRECTORY, filePath));
     if (access(&path[0], F_OK) == 0)
     {
@@ -66,7 +66,7 @@ FileOperResult FileExist(const char* filePath)
 
 FileOperResult CreateFolder(const char* ModuleName, const char* FolderName)
 {
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FolderName));
     // std::string path = WORKING_DIRECTORY + ModuleName + "/" + FolderName;
     std::cout << "path: " << &path[0] << std::endl;
@@ -83,7 +83,7 @@ FileOperResult CreateFolder(const char* ModuleName, const char* FolderName)
 
 FileOperResult getTotalCount(const char* FolderName, uint32_t& count, bool isRecursive)
 {
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s", WORKING_DIRECTORY, FolderName));
 
     struct stat fileStat;
@@ -111,7 +111,7 @@ FileOperResult QueryFolder(const char* ModuleName, const char* FolderName, struc
     for (uint32_t i = 0; i < count; i++)
     {
         // char * name = const_cast<char*>(strrchr(finfo[i].Name, '/'));
-        char * name = strrchr(&(finfo[i].Name[0]), '/');   /* PRQA S 5029 EOF #RB_DEVIATION_PJ-W3_certcppcm_5029 */
+        char * const name = strrchr(&(finfo[i].Name[0]), '/');   /* PRQA S 5029 EOF #RB_DEVIATION_PJ-W3_certcppcm_5029 */
         if (name != nullptr)
         {
             /*PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705*/
@@ -132,7 +132,7 @@ FileOperResult Delete(const char* ModuleName, const char* FileName)
         return FileOperResult::FILE_OPERATION_FAIL;
     }
 
-    char filePath[128] = {0};
+    char filePath[128] = "";
     if (FileName == nullptr || FileName[0] == '\0')
     {
         std::cout << "delete ModuleName:"<< ModuleName << std::endl;
@@ -169,8 +169,8 @@ FileOperResult WriteSync(const char* ModuleName, const char* FileName, WriteCtl 
 
 FileOperResult Rename(const char* ModuleName, const char* FileNameOld, const char* FileNameNew)
 {
-    char fileNamePathOld[128] = {0};
-    char fileNamePathNew[128] = {0};
+    char fileNamePathOld[128] = "";
+    char fileNamePathNew[128] = "";
     static_cast<void>(snprintf(&fileNamePathOld[0],sizeof(fileNamePathOld),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FileNameOld));
     static_cast<void>(snprintf(&fileNamePathNew[0],sizeof(fileNamePathNew),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FileNameNew));
     if(0 != rename(&fileNamePathOld[0], &fileNamePathNew[0]))  /* PRQA S 5009 EOF #RB_DEVIATION_PJ-W3_certcppcm_5009 */
@@ -189,13 +189,13 @@ uint64_t GetAvailableDiskSize()
         std::cerr << "can not gather filesystem info\n";
         return 0;
     }
-    uint64_t leftSize = stats.f_frsize  * stats.f_bavail;
+    const uint64_t leftSize = stats.f_frsize  * stats.f_bavail;
     return leftSize;
 }
 
 uint64_t GetFileContentSize(const char* ModuleName, const char* FileName)
 {
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FileName));
     // std::string path = WORKING_DIRECTORY + ModuleName + "/" + FileName;
     struct stat stat_buf;
@@ -206,7 +206,14 @@ uint64_t GetFileContentSize(const char* ModuleName, const char* FileName)
     if (S_ISDIR(stat_buf.st_mode)) {
         return 4096;
     } else if (S_ISREG(stat_buf.st_mode)) {
-        return static_cast<uint64_t>(stat_buf.st_size-4);  /*PRQA S 3135*/
+        if(stat_buf.st_size > 4)
+        {
+            return static_cast<uint64_t>(stat_buf.st_size - 4); // PRQA S 3135 # this transaction is safe
+        }
+        else
+        {
+            return 0;
+        }
     }else
     {
         return 0;
@@ -216,7 +223,7 @@ uint64_t GetFileContentSize(const char* ModuleName, const char* FileName)
 FileOperResult Read2(const char* ModuleName,const char* FileName, uint32_t Offset, uint8_t * pBuffer, uint32_t Size)
 {
     int64_t fileSize = 0;
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FileName));
     std::cout <<"file:" << &path[0] << std::endl;
 
@@ -245,7 +252,7 @@ FileOperResult Read2(const char* ModuleName,const char* FileName, uint32_t Offse
 
 FileOperResult checkCrcValid(const char* ModuleName,const char* FileName)
 {
-    char path[128] = {0};
+    char path[128] = "";
     static_cast<void>(snprintf(&path[0],sizeof(path),"%s%s/%s", WORKING_DIRECTORY, ModuleName, FileName));
     return FileOperation::getInstance().checkCrc(&path[0]);
 }

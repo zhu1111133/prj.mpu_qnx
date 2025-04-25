@@ -1,3 +1,5 @@
+.. include:: /swad/common_includes.txt
+
 Update
 ~~~~~~~~~~~~
 
@@ -18,7 +20,7 @@ Update Process
 ********************
 The upgrade process includes multiple restarts, and the mode will be switched after the restart. The process is as follows
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470407/%E6%96%B9%E6%A1%882.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470407/Update_Design2.png
    :alt: Camera Overview
    :align: center
    :width: 7.0in
@@ -97,9 +99,9 @@ Update Package
 ********************
 The upgrade package size calculation scheme is as follows:
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470407/Untitled%20Diagram-1733363663827.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470407/OTA_Package_Partition.png
    :alt: Camera Overview
    :align: center
    :width: 7.0in
 
-
+For more detail design information,please refer to SWCDD_MidTrim_SWUpdate_.

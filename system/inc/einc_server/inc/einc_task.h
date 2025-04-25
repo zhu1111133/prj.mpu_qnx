@@ -32,7 +32,7 @@ namespace einc {
 #ifdef _UT_
 const int32_t TASK_LOOP_CNT = 2;
 #else
-const int32_t TASK_LOOP_CNT = 120;
+constexpr int32_t TASK_LOOP_CNT = 120;
 #endif
 
 /**
@@ -49,16 +49,16 @@ public:
     void start();
     void stop();
     int32_t sendEventIncData(uint8_t ch_id, uint8_t origin, 
-                          const ara::core::String& channel, uint8_t msg_id, 
+                          const ara::core::String& channel, const uint8_t msg_id, 
                           const uint8_t* msg_data, uint32_t size, int32_t status);
-    void sendEventIncStatus(uint8_t ch_id);
-    void sendEventIncStatusMasterMcuInd(uint8_t ch_id);
+    void sendEventIncStatus(const uint8_t ch_id);
     static int32_t taskLoop(void* arg);
 private:
     EincTask();
     ~EincTask()=default;
     EincTask(const EincTask&);
-    EincTask& operator=(const EincTask&);
+    /*Modify for qacpp-6.2.0:2051*/
+    EincTask& operator=(const EincTask&)&;
 
     static EincTask* _instance;
     static std::once_flag   _flag;

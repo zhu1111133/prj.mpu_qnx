@@ -13,14 +13,14 @@ using diag::rbcommon::proxy::DiagLogClient;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartClearLog)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagLogHandler] StartClearLog --";
     operationResult result = operationResult::E_SUCCESS;
     const auto isSuccess = DiagLogClient::getInstance().clearLog(result);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagLogHandler] StartClearLog failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.clear();
@@ -31,14 +31,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartClearLog)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestClearLogResult)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagLogHandler] RequestClearLogResult --";
     operationResult result = operationResult::E_SUCCESS;
     const auto isSuccess = DiagLogClient::getInstance().getClearLogResult(result);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagLogHandler] RequestClearLogResult failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.clear();
@@ -49,7 +49,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestClearLogResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartGatherLog)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     constexpr bool isMaster = true;
     DIAG_LOG_V << "----[DiagLogHandler] StartGatherLog master--";
     operationResult result = operationResult::E_SUCCESS;
@@ -57,7 +57,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartGatherLog)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagLogHandler] StartGatherLog master failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.clear();
@@ -68,14 +68,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartGatherLog)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestGatherLogResult)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_I << "RequestResults() gather log from master";
-    gatherLogRes result;
+    gatherLogRes result{};
     const auto isSuccess = DiagLogClient::getInstance().getGatherLogResult(result);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagLogHandler] RequestGatherLogResult master failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.clear();

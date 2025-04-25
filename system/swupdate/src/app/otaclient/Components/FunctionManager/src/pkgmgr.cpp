@@ -48,6 +48,8 @@ PkgMgr::PkgMgr(ComponentParameterRef& paraRef)
 
 //
 //
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 {
     if (m_parsed) {
@@ -577,7 +579,7 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
                 const std::string str_hex = str_buff.substr(2, 2);
                 UInt8 ihex = static_cast<UInt8>(std::stoi(str_hex, nullptr, 16));
                 /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-                sigVec.emplace_back(ihex);
+                std::ignore = sigVec.emplace_back(ihex);
             }
         }
         fs.close();
@@ -630,6 +632,7 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
     return true;
 }
 
+/* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
 {
     std::istringstream stream1(ver1.c_str());
@@ -653,10 +656,10 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
         }
 
         if (stream1.peek() == '.') {
-            stream1.ignore();
+            std::ignore = stream1.ignore();
         }
         if (stream2.peek() == '.') {
-            stream2.ignore();
+            std::ignore = stream2.ignore();
         }
     }
 

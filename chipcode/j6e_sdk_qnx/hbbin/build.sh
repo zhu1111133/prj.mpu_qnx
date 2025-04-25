@@ -22,6 +22,30 @@ function mk_fpt
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
 	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+	    if [ -n "${RB_CUSTOMER_NAME}" ]; then
+			PRJ_ROOT_DIR_XX="${SRC_HBBIN_DIR%/*/*/*}"
+			PRJ_ROOT_DIR_XX="$(realpath "${PRJ_ROOT_DIR_XX}")"
+			if [[ "$RB_CUSTOMER_NAME" == *_qnx ]]; then
+			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME%_qnx}"
+			else
+			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME}"
+			fi
+			echo "RB_CUSTOMER_NAME: ${RB_CUSTOMER_NAME}"
+			DEST_PATH="${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg"
+			FILE_PATH="${PRJ_ROOT_DIR_XX}/system/security/${RB_CUSTOMER_FOLDER}/kms_sign_scripts/flash_key_kms.pkg"
+            if [ -e "$FILE_PATH" ]; then
+			    echo "flash pub key copyed for:${RB_CUSTOMER_FOLDER}"
+				echo "flash pub key file src:${FILE_PATH} "
+				echo "flash pub key file dest:${DEST_PATH} "
+                cp ${FILE_PATH} ${DEST_PATH}
+            else
+                echo "flash pub key no exit: ${FILE_PATH}"
+				exit 1;
+            fi
+        else
+            echo "No customer specified when copy ser flash pub key"
+			exit 1;
+        fi
 		cp ${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
 	else
 		cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg

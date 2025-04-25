@@ -9,19 +9,30 @@
 
 #include "json/json.h"
 
-using namespace ara::core; /*PRQA S 2519 EOF*/
-using namespace ara::per;
-using namespace com::bosch::wave3::sysinfo;
+
 
 namespace rb
 {
 namespace vrte
 {
  /*PRQA S 4050,4052 EOF*/
+ using namespace ara::core; /*PRQA S 2519 EOF*/
+using namespace ara::per;
+using namespace com::bosch::wave3::sysinfo;
+using namespace com::bosch::wave3::persistency; /*PRQA S 2522, 2519, 2521 EOF*/
+
+
 PersistencyServer::PersistencyServer(const ara::com::InstanceIdentifier &f_instance, const ara::com::MethodCallProcessingMode& mode)
     : com::bosch::wave3::persistency::skeleton::PersistencyInterfaceSkeleton(f_instance, mode) /*PRQA S 4050 EOF*/
     , m_logger(ara::log::CreateLogger("VAR", "PersistencyServer SoftwareComponent",
                                   ara::log::LogLevel::kVerbose))
+    , m_thread{}
+    , m_timer_thread{}
+    , m_promise{}
+    , m_timerRunning{}
+    , mymutex{}
+    , m_kvsHandle{}
+    , m_keys_to_deleteV{}
 {
     m_logger.LogInfo() << "PersistencyServer::PersistencyServer";
 }
@@ -31,7 +42,7 @@ void PersistencyServer::ThreadTx(std::future<std::int32_t> &&future)    // TODO:
     while (true)
     {
         // Get a timestamp for the beginning of this iteration
-        auto start{std::chrono::high_resolution_clock::now()};   /*PRQA S 2325 EOF*/
+        const auto start = std::chrono::high_resolution_clock::now();   /*PRQA S 2325 EOF*/
         if (future.wait_until(start + std::chrono::milliseconds(1000)) == std::future_status::ready)
         {
             m_logger.LogInfo() << "[PersistencyServer] ThreadTx(): reason for stopping: " << future.get();
@@ -45,8 +56,8 @@ void PersistencyServer::ThreadTx(std::future<std::int32_t> &&future)    // TODO:
 
 int32_t PersistencyServer::set_string(const string& key, const string& val)
 {
-    auto res = m_kvsHandle->SetValue<string>(key, val);
-    if(!res)     /*PRQA S 3145 EOF*/
+    const auto res = m_kvsHandle->SetValue<string>(key, val);
+    if(!res.HasValue())     /*PRQA S 3145 EOF*/
     {
         m_logger.LogError() << "error set value to db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -59,8 +70,8 @@ int32_t PersistencyServer::set_string(const string& key, const string& val)
 }
 int32_t PersistencyServer::get_string(const string& key, string& val)
 {
-    auto res = m_kvsHandle->GetValue<string>(key);
-    if(!res)
+    const auto res = m_kvsHandle->GetValue<string>(key);
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error get value from db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -70,8 +81,8 @@ int32_t PersistencyServer::get_string(const string& key, string& val)
 }
 int32_t PersistencyServer::delete_string(const string& key)
 {
-    auto res = m_kvsHandle->RemoveKey(key);
-    if(!res)
+    const auto res = m_kvsHandle->RemoveKey(key);
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error delete key from db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -81,8 +92,8 @@ int32_t PersistencyServer::delete_string(const string& key)
 
 int32_t PersistencyServer::set_bytes(const string& key, const ara::core::Vector<uint8_t>& val)
 {
-    auto res = m_kvsHandle->SetValue< ara::core::Vector<uint8_t> >(key, val);
-    if(!res)     /*PRQA S 3145 EOF*/
+    const auto res = m_kvsHandle->SetValue< ara::core::Vector<uint8_t> >(key, val);
+    if(!res.HasValue())     /*PRQA S 3145 EOF*/
     {
         m_logger.LogError() << "error set value to db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -95,8 +106,8 @@ int32_t PersistencyServer::set_bytes(const string& key, const ara::core::Vector<
 }
 int32_t PersistencyServer::get_bytes(const string& key, ara::core::Vector<uint8_t>& val)
 {
-    auto res = m_kvsHandle->GetValue< ara::core::Vector<uint8_t> >(key);
-    if(!res)
+    const auto res = m_kvsHandle->GetValue< ara::core::Vector<uint8_t> >(key);
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error get value from db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -150,7 +161,7 @@ int32_t PersistencyServer::processSetCmd(string& response, const string& module,
         m_logger.LogInfo() << i.first << ", " << i.second;
     }
 
-    for(auto i : kvs)
+    for(const auto& i : kvs)
     {
         std::ignore = set_string(i.first, i.second);
     }
@@ -217,7 +228,7 @@ int32_t PersistencyServer::parseJson(const string& root, string& module, string&
 
     Json::Reader reader;
     Json::Value json_root;
-    std::string str = root.c_str();
+    const std::string str = root.c_str();
 
     try {
         if(!reader.parse(str, json_root, true))
@@ -226,7 +237,7 @@ int32_t PersistencyServer::parseJson(const string& root, string& module, string&
             return -1;
         }
 //module
-        Json::Value module_obj = json_root["module"];
+        const Json::Value module_obj = json_root["module"];
         if(!module_obj.isNull())
         {
             //m_logger.LogInfo() << "module is " << module_obj.asString();
@@ -238,7 +249,7 @@ int32_t PersistencyServer::parseJson(const string& root, string& module, string&
             return -1;
         }
 //response
-        Json::Value response_obj = json_root["response"];
+        const Json::Value response_obj = json_root["response"];
         if(response_obj.isNull())
         {
             m_logger.LogError() << "no response in json";
@@ -252,7 +263,7 @@ int32_t PersistencyServer::parseJson(const string& root, string& module, string&
             return -1;
         }
     //cmd
-        Json::Value cmd_obj = block_obj["cmd"];
+        const Json::Value cmd_obj = block_obj["cmd"];
         if(!cmd_obj.isNull())
         {
             //m_logger.LogError() << "cmd is " << cmd_obj.asString();
@@ -288,7 +299,7 @@ int32_t PersistencyServer::parseJson(const string& root, string& module, string&
             for(auto i:kv_names)
             {
                 //m_logger.LogInfo() << i;
-                Json::Value val = key_values_obj[i];
+                const Json::Value val = key_values_obj[i];
                 if(!val.isString())
                 {
                     m_logger.LogError() << "kvs check fail, not a string";
@@ -424,41 +435,42 @@ int32_t PersistencyServer::Init()
     const std::string APP_NAME{"/PersistencyServer"};    // unique identifier
     static_cast<void>(ara::Runtime::GetInstance(APP_NAME));
 
-    auto openResult = OpenKeyValueStorage(InstanceSpecifier("aswInfo"));
+    const auto openResult = OpenKeyValueStorage(InstanceSpecifier("aswInfo"));
     if (openResult.HasValue())
     {
+        m_logger.LogInfo() << "OpenKeyValueStorage aswInfo success";
         m_kvsHandle = openResult.Value();
     }
     else
     {
-        auto ermsg { openResult.Error().Message() };      /*PRQA S 2325 EOF*/
+        const auto openErmsg = openResult.Error().Message();      /*PRQA S 2325 EOF*/
         m_logger.LogError() << "Failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
         // recovery data
-        auto recoverResult = RecoverKeyValueStorage(InstanceSpecifier("aswInfo"));
-        if (!recoverResult) { /*PRQA S 3145 EOF*/
+        const auto recoverResult = RecoverKeyValueStorage(InstanceSpecifier("aswInfo"));
+        if (!recoverResult.HasValue()) { /*PRQA S 3145 EOF*/
             //  If Persistency is not able to recover using the redundancy, it shall report kValidationFailed
-            auto ermsg { recoverResult.Error().Message() };
+            const auto recoverErmsg = recoverResult.Error().Message();
             m_logger.LogError() << "Failed to recovery key-value-storage due to: "
-                                << ermsg.data();
+                                << recoverErmsg.data();
 
-            auto resetResult = ResetKeyValueStorage(InstanceSpecifier("aswInfo"));
-            if (!resetResult) {
-                auto ermsg { resetResult.Error().Message() };
+            const auto resetResult = ResetKeyValueStorage(InstanceSpecifier("aswInfo"));
+            if (!resetResult.HasValue()) {
+                const auto resetErmsg = resetResult.Error().Message();
                 m_logger.LogError() << "Failed to reset key-value-storage due to: "
-                                    << ermsg.data();
+                                    << resetErmsg.data();
                 return -1;
             }
         }
         m_logger.LogInfo() << "aswInfo recovery complete";
-        auto openResult2 = OpenKeyValueStorage(InstanceSpecifier("aswInfo"));
+        const auto openResult2 = OpenKeyValueStorage(InstanceSpecifier("aswInfo"));
         if (openResult2.HasValue())
         {
             m_kvsHandle = openResult2.Value();
         }else
         {
             m_logger.LogError() << "after recover, failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
             return -1;
         }
 
@@ -499,9 +511,9 @@ int32_t PersistencyServer::Shutdown()
 int32_t PersistencyServer::prepareSystemInfo()
 {
     std::unique_ptr<proxy::SysInfoInterfaceProxy> systemInfo_Proxy;
-    ara::com::InstanceIdentifier l_instance("17");
+    const ara::com::InstanceIdentifier l_instance("17");
 
-    auto serviceHandlesResult = proxy::SysInfoInterfaceProxy::FindService(l_instance);
+    const auto serviceHandlesResult = proxy::SysInfoInterfaceProxy::FindService(l_instance);
     int32_t retry = 0;
     while (!serviceHandlesResult.HasValue())
     {
@@ -522,11 +534,11 @@ int32_t PersistencyServer::prepareSystemInfo()
         {
 
             auto result2 = systemInfo_Proxy->GetEcuSerialNumber();
-            auto res2 = result2.get(); /*PRQA S 0469 EOF*/
+            const auto res2 = result2.get(); /*PRQA S 0469 EOF*/
             std::ignore = set_string("ecuSerialNumber", res2.ecuSerialNumber);
 
             auto result3 = systemInfo_Proxy->GetVinDataIdentifier();
-            auto res3 = result3.get();
+            const auto res3 = result3.get();
             std::ignore = set_string("vinDataIdentifier", res3.vinDataIdentifier);
             return 0;
         }

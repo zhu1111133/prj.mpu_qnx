@@ -7,8 +7,8 @@ from typing import Tuple, Dict
 class CodeGen(object):
     def __init__(self, current_path, logger):
         self.__event_cfg_file_path = current_path + Config.cfg_json_path + Config.event_cfg_file_name
-        self.__asw_interface_path = current_path + Config.ASW_interface_file_path
-        self.__bsw_interface_path = current_path + Config.BSW_interface_file_path
+        self.__asw_interface_path = current_path + Config.events_path
+        self.__bsw_interface_path = current_path + Config.events_path
         self.__asw_map_path = current_path + Config.ASW_evt_map_file_path
         self.__bsw_map_path = current_path + Config.BSW_evt_map_file_path
         self.__deb_file_path = current_path + Config.debounce_file_path

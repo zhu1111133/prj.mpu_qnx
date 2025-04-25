@@ -1,5 +1,5 @@
 #pragma once
-#include "UsageEnvironment.h" 
+#include "UsageEnvironment.h"
 #include "Event.h"
 #include "InetAddress.h"
 #include "TcpSocket.h"
@@ -7,27 +7,30 @@
 class Acceptor
 {
 public:
-    typedef void(*NewConnectionCallback)(void* data, int connfd);
+    typedef void (*NewConnectionCallback)(void* data, int connfd);
 
     static Acceptor* createNew(UsageEnvironment* env, const Ipv4Address& addr);
 
     Acceptor(UsageEnvironment* env, const Ipv4Address& addr);
     ~Acceptor();
 
-    bool listening() const { return mListening; }
+    bool listening() const
+    {
+        return mListening;
+    }
     void listen();
     void setNewConnectionCallback(NewConnectionCallback cb, void* arg);
 
 private:
     static void readCallback(void*);
-    void handleRead();
+    void        handleRead();
 
 private:
-    UsageEnvironment* mEnv;
-    Ipv4Address mAddr;
-    IOEvent* mAcceptIOEvent;
-    TcpSocket mSocket;
-    bool mListening;
+    UsageEnvironment*     mEnv;
+    Ipv4Address           mAddr;
+    IOEvent*              mAcceptIOEvent;
+    TcpSocket             mSocket;
+    bool                  mListening;
     NewConnectionCallback mNewConnectionCallback;
-    void* mArg;
+    void*                 mArg;
 };

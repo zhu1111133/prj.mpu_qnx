@@ -1,0 +1,14 @@
+menu "mcu_shell"
+
+config HB_PKG_MCU_SHELL
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build mcu shell app"
+    default y
+
+config HB_PKG_MCU_SHELL_PATH
+    depends on HB_PKG_MCU_SHELL
+    string "Path to mcu_shell app"
+    default "hbre/hbutils/mcu_shell"
+
+endmenu

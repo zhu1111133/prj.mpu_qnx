@@ -1,35 +1,34 @@
 .. _swad-section-cover:
 
-Software Architecture Documentation <J6E Jetour D01>
+Software Architecture Documentation
 =====================================================
 .. list-table::
-   :widths: auto
    :header-rows: 1
    :align: left
+   :widths: 15, 40, 15,15,15
 
    * - **Document**
      - **Author(s)** 
      - **Date**
      - **Version**
      - **Status**
-   * - Title of Document
+   * - SWAD MidTrim
      - CHEN Rongyong (XC-CP/ESA-CN)
-       Email: Rongyong.CHEN@cn.bosch.com
-       TANG Ping (XC-CP/ESA-CN)
-       Email: Ping.Tang3@cn.bosch.com
-       LU Bin (XC-CP/ESA-CN)
-       Email: Bin.LU4@cn.bosch.com
-       LI Hongji (XC-CP/ESA-CN)
-       Email: Hongji.LI@cn.bosch.com
-       LUO Neero (XC-CP/ESA-CN)
-       Email: Liang.LUO2@cn.bosch.com
-       XU Dong (XC-CP/ESA-CN)
-       Email: Dong.Xu5@cn.bosch.com
-     - 08.11.2024
-     - Version 1.0
-     - :red:`DRAFT`
 
-Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to git snapshot>`
+       TANG Ping (XC-CP/ESA-CN)
+
+       LU Bin (XC-CP/ESA-CN)
+
+       LI Hongji (XC-CP/ESA-CN)
+
+       LUO Neero (XC-CP/ESA-CN)
+
+       XU Dong (XC-CP/ESA-CN)
+
+     - 20.03.2025
+     - V1.02
+     - Released
+
 
 .. list-table:: General Approval form
    :widths: 25 10 10 25
@@ -41,8 +40,8 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
      - Version:
      - Review:
    * - LI Hongshun (XC-CP/ESA-CN); Project SW Architect
-     - 20.12.2024
-     - Version 1.0
+     - 1900-01-01
+     - V0.0
      - Link to collaborator
 
 

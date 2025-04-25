@@ -146,7 +146,7 @@ public:
     EventInfo(const EventInfo&) = default;
     /// Move Semantics
     EventInfo(EventInfo&& that) /*PRQA S 2634 EOF*/
-        : m_srcId(std::move(that.m_srcId))
+        : m_srcId{std::move(that.m_srcId)}
     {
     }
     /// Copy Semantics

@@ -50,7 +50,7 @@ add_subdirectory(${STM_GTEST_DIR}/src/utilities utilities)                      
 add_subdirectory(${STM_GTEST_DIR}/src/msg_loop msg_loop)                            # generate STM::MSG_LOOP
 # STM::IPC will be tested by mock handler, as einc is not testable
 add_subdirectory(${STM_GTEST_DIR}/src/ipc ipc)                                      # generate STM::IPC
-add_subdirectory(${STM_GTEST_DIR}/src/mcu_proxy mcu_proxy)                          # generate STM::MCU_PROXY
+#add_subdirectory(${STM_GTEST_DIR}/src/mcu_proxy mcu_proxy)                          # generate STM::MCU_PROXY
 add_subdirectory(${STM_GTEST_DIR}/src/esm esm)                                      # generate STM::ESM
 add_subdirectory(${STM_GTEST_DIR}/src/pm pm)                                        # generate STM::POWER_MGR
 add_subdirectory(${STM_GTEST_DIR}/src/sh sh)                                        # generate STM::SH

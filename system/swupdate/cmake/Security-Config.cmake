@@ -4,25 +4,24 @@ message(STATUS "################################################################
 
 set(SEC_INC_PATH ${PROJ_ROOT}/prebuild/include/signature_verify/)
 set(SEC_LIB_PATH ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/signature_verify/)
-set(SEC_LIB_LIST "")
 
-if (LINUX_AARCH64)
-list(APPEND SEC_LIB_LIST
-    ${SEC_LIB_PATH}/libcrypto.so
-    ${SEC_LIB_PATH}/libRSAPSSVerification.so
-)
-endif (LINUX_AARCH64)
 
-if (LINUX_X86_64)
-list(APPEND SEC_LIB_LIST
-    ${SEC_LIB_PATH}/libcrypto.so
-    ${SEC_LIB_PATH}/libRSAPSSVerification_linux-x86.so
-)
-endif (LINUX_X86_64)
+function(link_and_include_security target)
 
-message(STATUS SEC_LIB_LIST=${SEC_LIB_LIST})
+    message(STATUS "link_and_include_security ${TARGET_PLATFORMS_OS}")
+    
+    target_link_directories(${target} PUBLIC ${SEC_LIB_PATH})
+    target_include_directories(${target} PUBLIC ${SEC_INC_PATH})
+
+    target_link_libraries(${target} PUBLIC ${SEC_LIB_PATH}/libRSAPSSVerification.so)
+
+endfunction()
+
+
+message(STATUS SEC_INC_PATH=${SEC_INC_PATH})
 message(STATUS SEC_INC_PATH=${SEC_INC_PATH})
 
 message(STATUS "########################################################################")
 message(STATUS "#          Collection Security Lib.cmake End  (C-Chain)               # ")
 message(STATUS "########################################################################")
+

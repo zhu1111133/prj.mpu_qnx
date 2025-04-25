@@ -38,15 +38,15 @@ class EventQueue
 {
 public:
     /// Explicit parameterized constructor
-    explicit EventQueue(const std::size_t _size)
-        : EventQueue(_size, false)
+    explicit EventQueue(const std::size_t size)
+        : EventQueue{size, false}
     {
     }
 
-    EventQueue(const std::size_t _size, bool _end)
+    EventQueue(const std::size_t size, bool end)
     {
-        max = _size;
-        endflag = _end;
+        m_max = size;
+        m_endflag = end;
     }
 
     /// Copy Semantics
@@ -63,56 +63,56 @@ public:
 
     void send(T&& _data)
     {
-        std::unique_lock<std::mutex> lk(mutexCond);
+        std::unique_lock<std::mutex> lk(m_mutexCond);
         /* PRQA S 5019 EOF #RB_DEVIATION_PJ-W3_certcppcm_5019 */
-        condEnq.wait(lk, [this]() -> bool { return ((queue.size() != max) || endflag); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
-        if (!endflag) {
+        m_condEnq.wait(lk, [this]() -> bool { return ((m_queue.size() != m_max) || m_endflag); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+        if (!m_endflag) {
             Enqueue(std::forward<decltype(_data)>(_data)); /*PRQA S 3845 EOF*/
-            condDeq.notify_one();
+            m_condDeq.notify_one();
         }
     }
 
     T recv()
     {
-        std::unique_lock<std::mutex> lk(mutexCond);
-        condDeq.wait(lk, [this]() -> bool { return (!queue.empty() || endflag); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+        std::unique_lock<std::mutex> lk(m_mutexCond);
+        m_condDeq.wait(lk, [this]() -> bool { return (!m_queue.empty() || m_endflag); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
         T data;
-        if (!endflag) {
+        if (!m_endflag) {
             data = Dequeue();
-            condEnq.notify_one();
+            m_condEnq.notify_one();
         }
         return data;
     }
 
     void end()
     {
-        endflag = true;
-        condEnq.notify_all();
-        condDeq.notify_all();
+        m_endflag = true;
+        m_condEnq.notify_all();
+        m_condDeq.notify_all();
     }
 
 private:
     void Enqueue(T&& data)
     {
         const std::lock_guard<std::mutex> lk(mutexQueue);
-        queue.push(std::forward<decltype(data)>(data));
+        m_queue.push(std::forward<decltype(data)>(data));
     }
 
     T Dequeue()
     {
         const std::lock_guard<std::mutex> lk(mutexQueue);
-        T data = std::move(queue.front());
-        queue.pop();
+        T data = std::move(m_queue.front());
+        m_queue.pop();
         return data;
     }
 
-    std::queue<T> queue{};              /// message queue
-    std::mutex mutexCond{};             /// condition of mutex
-    std::mutex mutexQueue{};            /// mutex for the message queue
-    std::condition_variable condEnq{};  /// condition of Enqueue
-    std::condition_variable condDeq{};  /// condition of Dequeue
-    std::size_t max{};                  /// max size of the message queue
-    bool endflag{};                     /// variable which represent whether the message handling is ended or not.
+    std::queue<T> m_queue{};              /// message queue
+    std::mutex m_mutexCond{};             /// condition of mutex
+    std::mutex mutexQueue{};              /// mutex for the message queue
+    std::condition_variable m_condEnq{};  /// condition of Enqueue
+    std::condition_variable m_condDeq{};  /// condition of Dequeue
+    std::size_t m_max{};                  /// max size of the message queue
+    bool m_endflag{};                     /// variable which represent whether the message handling is ended or not.
 };
 
 }  // namespace com

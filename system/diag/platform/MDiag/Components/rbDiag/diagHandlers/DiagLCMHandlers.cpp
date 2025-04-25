@@ -15,7 +15,7 @@ using diag::rbcommon::proxy::DiagLCMClient;
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSystemMode)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "-- [DiagLCMHandler] Read System Mode --";
     
     uint8_t mode = 0xff; //init value
@@ -34,14 +34,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSystemMode)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteSystemMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     DIAG_LOG_V << "-- [DiagLCMHandler] Write System Mode --";
 
     if(vendor_request.size()<1)
     {
         DIAG_LOG_I << "-- setSystemMode request size is empty --";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -51,7 +51,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteSystemMode)
     if(!DiagLCMClient::getInstance().setSystemMode(mode))
     {
         DIAG_LOG_I << "-- setSystemMode error --";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -62,7 +62,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteSystemMode)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadDomainSystemMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagLCMHandler] ReadDomainSystemMode --";
 
     std::vector<uint8_t> resp = {};
@@ -72,7 +72,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadDomainSystemMode)
     if (resp.empty())
     {
         DIAG_LOG_E << "[DiagLCMHandler] ReadDomainSystemMode size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -86,7 +86,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadDomainSystemMode)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(SetToFastSleepMode)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "-- [DiagLCMHandler] SetToFastSleepMode  --";
     
     vendor_response.push_back(DiagLCMClient::getInstance().setFastSleepMode());

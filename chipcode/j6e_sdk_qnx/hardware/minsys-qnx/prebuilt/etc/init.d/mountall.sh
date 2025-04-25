@@ -64,7 +64,7 @@ function mount_part
 	# 	return 0
 	# fi
 
-	if [ -e /dev/$dev_name ]; then
+	if [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "rw" ]; then
 		echo "******** start mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
 		if [ "$2" != "qtd" ]; then
 			#if [ "$mount_part_name" != "userdata" ]; then
@@ -92,7 +92,25 @@ function mount_part
 				df -g /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
 			fi
 		else
-			echo "qtd mount $mount_part_name dev_name=$dev_name"
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> /tmp/$mount_part_name.mounted 2>&1
+			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
+			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+		fi
+		echo "******** end mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+	elif [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "ro" ]; then
+		echo "******** start mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+		if [ "$2" != "qtd" ]; then
+			chkqnx6fs -sp /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+			if [ $? -eq 0 ]; then
+				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> /tmp/$mount_part_name.mounted 2>&1
+			else
+				echo "partition /dev/$dev_name chkqnx6fs failed" >> /tmp/$mount_part_name.mounted 2>&1
+				mkqnx6fs -q /dev/$dev_name
+			fi
+			mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
+			df -g /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+		else
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> /tmp/$mount_part_name.mounted 2>&1
 			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
 			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
 		fi

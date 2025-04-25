@@ -31,6 +31,12 @@
 #include "cam_vpf.h"
 
 #include "camera_i2c.h"
+#include "../legacy/camera_legacy.h"
+
+static int32_t deserial_test_gpio[MAX_TEST_GPIO_ID] = { 451, 448, 441, 498, 449, 450,
+                                         455, 452, 477, 475, 453, 454,
+                                         445, 463, 462, 446, 447,
+                                         485, 486};
 
 /**
  * @NO{S09E06C01I}
@@ -204,5 +210,36 @@ int32_t camera_deserial_get_error_info(deserial_info_t *const des_if,
 	}
 
 	ret = m->des_get_error_info(des_if, deserializerErrorInfo, isRemoteError, linkErrorMask);
+	return ret;
+}
+
+/**
+ * @brief Get generic deserializer error information
+ * This method queries the driver for detailed error information and populates a provided buffer
+ * for the deserializer associated with the device index.
+ * The contents, size written, and order are determined by the driver.
+ *
+ * @param[out] deserializerPinState  Buffer to populate with deserializer Pin level
+ */
+int32_t camera_deserial_get_pin_state(void *const deserializerPinState)
+{
+	int32_t ret = RET_OK;
+	int8_t *state = (int8_t*)deserializerPinState;
+	uint32_t pin_value = 0;
+	memset(deserializerPinState, 0, MAX_TEST_GPIO_ID * sizeof(int8_t));
+	int32_t gpio_id = 0;
+
+	vin_gpio_lock();
+	for(int32_t i = 0; i < MAX_TEST_GPIO_ID; i++) {
+		gpio_id = deserial_test_gpio[i];
+		if(gpio_id != -1) {
+			ret |= vin_gpio_get_value(gpio_id, &pin_value);
+			if(ret == RET_OK)
+				state[i] = pin_value;
+			else
+				state[i] = -1;
+		}
+	}
+	vin_gpio_unlock();
 	return ret;
 }

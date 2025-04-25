@@ -65,8 +65,8 @@ namespace bsw
 namespace ucmm
 {
 VdaProvider::VdaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
-    : EventService(std::move(eventPtr), "VdaProvider")
-    , ara::ucm::pkgmgr::vdi::skeleton::VehicleDriverApplicationSkeleton(instance, mode)
+    : EventService{std::move(eventPtr), "VdaProvider"}
+    , ara::ucm::pkgmgr::vdi::skeleton::VehicleDriverApplicationSkeleton{instance, mode}
     , m_paraRef{paraRef}
     , m_currApprState{false}
 {
@@ -148,8 +148,7 @@ ara::core::Future<CancelCampaignOutput> VdaProvider::CancelCampaign(const bool i
     // oss << "vdarequester -> vdaprovider: CancelCampaign(" << std::boolalpha << DisableCampaign << ")";
     // Log_Debug(m_paraRef.log) << oss.str();
 
-    bool dis_cmpgn = DisableCampaign;
-    auto msgPtr = std::make_unique<VdaCancelCampaignReq>(std::move(dis_cmpgn));
+    auto msgPtr = std::make_unique<VdaCancelCampaignReq>(DisableCampaign);
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, DoPromiseTypeVda(std::move(p)));
     getEvent().sendEvent(EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
@@ -185,11 +184,10 @@ ara::core::Future<DriverApprovalOutput> VdaProvider::DriverApproval(const bool i
     oss << "vdarequester -> vdaprovider: DriverApproval(" << Approval << ", " << toString(SafetyStates) << ")";
     Log_Debug(m_paraRef.log) << oss.str();
 
-    bool approval_status = Approval;
     ARATypes::SafetyStatesVectorType safety_states = swupdate::utl::vectorTypeConvert<SafetyStatesVectorType, ARATypes::SafetyStatesVectorType>(SafetyStates);
 
     //oss << "vdarequester -> vdaprovider: DBGCHECK1 DriverApproval(" << std::boolalpha << approval_status << ", " << ToString(safety_states) << ")";
-    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(Approval, std::move(safety_states));
     //oss << "vdarequester -> vdaprovider: DBGCHECK2 DriverApproval(" << std::boolalpha << msgPtr->GetApprovalStatus() << ", " << ToString(msgPtr->getSafetyStates()) << ")";
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, DoPromiseTypeVda(std::move(p)));
@@ -209,10 +207,7 @@ ara::core::Future<GetCampaignHistoryOutput> VdaProvider::GetCampaignHistory(cons
 
     Log_Debug(m_paraRef.log) << "vdarequester -> vdaprovider: GetCampaignHistory";
 
-    std::uint64_t timestamp_GE = timestampGE;
-    std::uint64_t timestamp_LT = timestampLT;
-
-    auto msgPtr = std::make_unique<VdaGetCampaignHistoryReq>(std::move(timestamp_GE), std::move(timestamp_LT));
+    auto msgPtr = std::make_unique<VdaGetCampaignHistoryReq>(timestampGE, timestampLT);
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, DoPromiseTypeVda(std::move(p)));
     getEvent().sendEvent(EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
@@ -583,7 +578,7 @@ void VdaProvider::setApprovalState(bool state)
         bool approval_status = true;
         ARATypes::SafetyStatesVectorType safety_states{ARATypes::SafetyStatesType::Safe};
 
-        auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+        auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
 
         std::ignore = getEvent().setMsgId(*msgPtr.get());
         getEvent().sendEvent(EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
@@ -602,7 +597,7 @@ void VdaProvider::setCampaignStateInner(CampaignStateType state)
             // Just send message as what vsmprovider::VehicleCheck() does to UCMM Function Manager directly now.
             // issue an internal message
             bool vehicle_res = true;
-            std::unique_ptr<VsmVehicleCheckReq> msgPtr = std::make_unique<VsmVehicleCheckReq>(std::move(vehicle_res));
+            std::unique_ptr<VsmVehicleCheckReq> msgPtr = std::make_unique<VsmVehicleCheckReq>(vehicle_res);
             getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
         }
 

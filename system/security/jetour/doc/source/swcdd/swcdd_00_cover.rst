@@ -13,7 +13,7 @@ Software Concept and Design Description: <Security>
      - **Version**
      - **Status**
    * - Software Concept and Design Description: <Security>
-     - LIU Jinjuan (BCSC/EPA4)
+     - LIU Jinjuan (BCSC/ENG1)
 
        email: Jinjuan.LIU@cn.bosch.com
 
@@ -25,12 +25,12 @@ Software Concept and Design Description: <Security>
 
        email: ZHANG Hao (XC/ESS7-CN)
 
-       LUO Liangping (BCSC/EPA4)
+       LUO Liangping (BCSC/ENG1)
 
        email: liangping.luo@cn.bosch.com
-     - 24.09.24
+     - 20.03.25
      - Version 1.0
-     - :red:`DRAFT`
+     - :red:`release`
 
 Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to git snapshot>`
 
@@ -39,15 +39,14 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
    :header-rows: 1
    :align: left
 
-   * - Approval:
+   * - Approval: 
      - Date:
      - Version:
      - Review:
-   * - Firstname Lastname (DEPARTMENT); Software Project Architect
-     - dd.mm.yy
-     - Version x.y
-     - Link to collaborator
-
+   * - LU Bin (XC-CP/ESA-CN); Software Project Architect
+     - 20.03.25
+     - Version 1.0
+     - `Link to collaborator <https://sites.inside-share5.bosch.com/sites/1007489/Shared%20Documents/03%20SW/03_IMP/07_Security/01_SWCDD>`_
 .. list-table:: Distribution list
    :widths: auto
    :header-rows: 1
@@ -55,8 +54,10 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
 
    * - Name / Department
      - Role in project
-   * - Firstname Lastname (DEPARTMENT)
-     - <Role>
+   * - ZHENG Liang (XC/ESS-CN)
+     - Project Security Manager
+   * - YU Harris (XC/ESS7-CN)
+     - Platfrom Security Manager
 
 .. Note::
     Please check stages for the list of roles in the project that should be notified about releases.
@@ -71,9 +72,15 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
    * - Name / Department
      - Role in project
      - Reviewer or approver
-   * - Firstname Lastname (DEPARTMENT)
-     - <Role>
-     - <Approver / Reviewer>
+   * - YU Harris (XC/ESS7-CN)
+     - Platfrom Security Manager
+     - Reviewer
+   * - ZHENG Liang (XC/ESS-CN)
+     - Project Security Manager
+     - Reviewer
+   * - LU Bin (XC-CP/ESA-CN)
+     - Software Project Architect
+     - Approver
 
 .. Note::
    Please check stages for the list of required reviewers.

@@ -23,12 +23,12 @@ enum class Request_Type : uint8_t
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteCameraRegisterValue)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if(vendor_request.size() < 5u)
     {
         DIAG_LOG_E << "WriteCameraRegisterValue length is short" << vendor_request.size();
-        return eDiaResult::DIA_FAILED;
+        return static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     std::vector<uint8_t> resp;
@@ -38,11 +38,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteCameraRegisterValue)
     if(!isSuccess)
     {
         DIAG_LOG_E << "WriteCameraRegisterValue failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         DIAG_LOG_D << "WriteCameraRegisterValue to successed";
     }
 
@@ -54,12 +54,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteCameraRegisterValue)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(ReadCameraRegisterValue)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if(vendor_request.size() < 4u)
     {
         DIAG_LOG_E << "WriteCameraRegisterValue length is short" << vendor_request.size();
-        return eDiaResult::DIA_FAILED;
+        return static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     
     std::vector<uint8_t> resp;
@@ -69,11 +69,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(ReadCameraRegisterValue)
     if(!isSuccess)
     {
         DIAG_LOG_E << "[DiagCameraHandler] ReadCameraFirewareVersion size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "WriteCameraRegisterValue to successed";
     }
@@ -86,12 +86,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(ReadCameraRegisterValue)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(ReadCameraFirewareVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     if(vendor_request.empty())
     {
         DIAG_LOG_E << "[DiagCameraHandler] vendor_request is null ";
-        return eDiaResult::DIA_FAILED;
+        return static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     std::vector<uint8_t> resp;
@@ -101,11 +101,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(ReadCameraFirewareVersion)
     if(!isSuccess)
     {
         DIAG_LOG_E << "[DiagCameraHandler] ReadCameraFirewareVersion Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "[DiagCameraHandler] ReadCameraFirewareVersion succeeded";
     }

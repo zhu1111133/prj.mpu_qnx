@@ -11,7 +11,7 @@ namespace Diag
 namespace EvM
 {
 
-enum EVENT_STATUS : uint8_t
+enum class EVENT_STATUS : uint8_t
 {
     PASSED = 0,
     FAILED,

@@ -48,9 +48,9 @@ author = 'Arne Krause (XC-CP/ESC)'
 # built documents.
 #
 # The short X.Y version.
-version = '1.0'
+version = '0.5'
 # The full version, including alpha/beta/rc tags.
-release = '1.0'
+#release = '1.0'
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -209,7 +209,7 @@ html_show_sourcelink = False
 #html_file_suffix = None
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'ReadtheDocsTemplatedoc'
+htmlhelp_basename = 'SWAD_MidTrim'
 
 
 # -- Options for LaTeX output ---------------------------------------------
@@ -225,12 +225,25 @@ latex_elements = {
 #'preamble': '',
 }
 
+latex_engine = 'xelatex'
+latex_elements = {
+    'inputenc': '',
+    'utf8extra': '',
+    'fontpkg': r'''
+      \usepackage{fontspec}
+      \setmainfont[
+        Path=/usr/share/fonts/truetype/freefont/,
+        Extension=.ttf
+      ]{FreeSerif}
+      ''',
+}
+
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-  ('index', 'ReadtheDocsTemplate.tex', u'Read the Docs Template Documentation',
-   u'Read the Docs', 'manual'),
+  ('index', 'SWAD_MidTrim.tex', u'SWAD MidTrim Documentation',
+   u'SWAD MidTrim', 'manual'),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -259,7 +272,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    ('index', 'readthedocstemplate', u'Read the Docs Template Documentation',
+    ('index', 'readthedocstemplate', u'RSWAD MidTrim Documentation',
      [u'Read the Docs'], 1)
 ]
 
@@ -273,7 +286,7 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-  ('index', 'ReadtheDocsTemplate', u'Read the Docs Template Documentation',
+  ('index', 'ReadtheDocsTemplate', u'SWAD MidTrim Documentation',
    u'Read the Docs', 'ReadtheDocsTemplate', 'One line description of project.',
    'Miscellaneous'),
 ]

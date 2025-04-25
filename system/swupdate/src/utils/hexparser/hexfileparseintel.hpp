@@ -79,7 +79,7 @@ public:
     void ParseData(const char* data, uint32_t size);
 
     /* batch data will be returned based on the bytes count in data type record */
-    uint8_t* GetDataRecord(uint8_t* size) override;
+    uint8_t* GetDataRecord(uint8_t* const size) override;
 
     uint32_t GetDataRecord(uint8_t* buffer, uint32_t size) override;
 

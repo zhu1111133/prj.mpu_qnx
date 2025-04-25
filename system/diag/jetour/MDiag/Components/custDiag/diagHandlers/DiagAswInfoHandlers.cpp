@@ -19,7 +19,7 @@ static constexpr uint8_t CAM_CALIB_RESULT_LEN = 205u;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCalibrationParameter)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read Calibration Parameter";
 
     std::vector<uint8_t> resp;
@@ -28,11 +28,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCalibrationParameter)
     if(!isSuccess)
     {
         DIAG_LOG_E << "Read Calibration Parameter Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         // add reserve bytes
         DIAG_LOG_I << "resp size"<< resp.size();
         if (resp.size() < CAM_CALIB_RESULT_LEN)
@@ -58,7 +58,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCalibrationParameter)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadImuCalibrationParameter)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read Imu Calibration Parameter";
 
     std::vector<uint8_t> resp;
@@ -67,11 +67,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadImuCalibrationParameter)
     if(!isSuccess)
     {
         DIAG_LOG_E << "Read Calibration Parameter Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "Read Calibration Parameter succeeded";
     }
@@ -83,31 +83,29 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadImuCalibrationParameter)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadHdMapAccountError)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read HdMap Account Error";
 
-    std::vector<uint8_t> resp;
-    resp.assign(1, 0);
-    // bool isSuccess = DiagComGatewayClient::getInstance().getHdMapAccountErrorData(resp);
+    uint32_t resp{0xffffffff};
+    const bool isSuccess = DiagComGatewayClient::getInstance().getHdMapAccountErrorData(resp);
     
-    // if(!isSuccess)
-    // {
-    //     DIAG_LOG_E << "ReadHdMapAccountError Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
-    // }
-    // else
-    // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
-    //     vendor_response.assign(resp.begin(), resp.end());
-    //     DIAG_LOG_D << "ReadHdMapAccountError succeeded";
-    // }
-    vendor_response.assign(resp.begin(), resp.end());
+    if(!isSuccess)
+    {
+        DIAG_LOG_E << "ReadHdMapAccountError Failed";
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
+    }
+    else
+    {
+        vendor_response.push_back(static_cast<uint8_t>(resp & 0x000000ffu));
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
+        DIAG_LOG_D << "ReadHdMapAccountError succeeded";
+    }
     return retCode;
 }
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartEolAlignment)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     const bool isSuccess = DiagComGatewayClient::getInstance().calibrationEolAlignment(vendor_request,resp);
@@ -115,11 +113,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartEolAlignment)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartEolAlignment Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "StartEolAlignment succeeded";
     }
@@ -129,7 +127,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartEolAlignment)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestEolAlignmentResult)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     const bool isSuccess = DiagComGatewayClient::getInstance().calibrationEolAlignmentResult(resp);
@@ -137,11 +135,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestEolAlignmentResult)
     if(!isSuccess)
     {
         DIAG_LOG_E << "RequestEolAlignmentResult Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "RequestEolAlignmentResult succeeded";
     }
@@ -151,7 +149,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestEolAlignmentResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartAftersaleAlignment)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     std::ignore = vendor_request;
     std::vector<uint8_t> resp;
     resp.assign(3, 0);
@@ -160,11 +158,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartAftersaleAlignment)
     // if(!isSuccess)
     // {
     //     DIAG_LOG_E << "StartAftersaleAlignment Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     // }
     // else
     // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     //     vendor_response.assign(resp.begin(), resp.end());
     //     DIAG_LOG_D << "StartAftersaleAlignment succeeded";
     // }
@@ -174,7 +172,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartAftersaleAlignment)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestAftersaleAlignmentResult)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     resp.assign(9, 0);
@@ -183,11 +181,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestAftersaleAlignmentResult)
     // if(!isSuccess)
     // {
     //     DIAG_LOG_E << "RequestAftersaleAlignmentResult Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     // }
     // else
     // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     //     vendor_response.assign(resp.begin(), resp.end());
     //     DIAG_LOG_D << "RequestAftersaleAlignmentResult succeeded";
     // }
@@ -197,7 +195,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestAftersaleAlignmentResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetInquire)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     std::ignore = vendor_request;
     std::vector<uint8_t> resp;
     resp.assign(6,0);
@@ -206,11 +204,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetInquire)
     // if(!isSuccess)
     // {
     //     DIAG_LOG_E << "StartTargetInquire Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     // }
     // else
     // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     //     vendor_response.assign(resp.begin(), resp.end());
     //     DIAG_LOG_D << "StartTargetInquire succeeded";
     // }
@@ -220,7 +218,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetInquire)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDynamicAlignment)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     const bool isSuccess = DiagComGatewayClient::getInstance().calibrationDynamicAlignment(vendor_request,resp);
@@ -228,11 +226,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDynamicAlignment)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartDynamicAlignment Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "StartDynamicAlignment succeeded";
     }
@@ -242,7 +240,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDynamicAlignment)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestDynamicAlignmentResult)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     const bool isSuccess = DiagComGatewayClient::getInstance().calibrationDynamicAlignmentResult(resp);
@@ -250,11 +248,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestDynamicAlignmentResult)
     if(!isSuccess)
     {
         DIAG_LOG_E << "RequestDynamicAlignmentResult Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "RequestDynamicAlignmentResult succeeded";
     }
@@ -264,7 +262,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestDynamicAlignmentResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetCollection)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     std::ignore = vendor_request;
     std::vector<uint8_t> resp;
     resp.assign(2,0);
@@ -273,11 +271,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetCollection)
     // if(!isSuccess)
     // {
     //     DIAG_LOG_E << "StartTargetCollection Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     // }
     // else
     // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     //     vendor_response.assign(resp.begin(), resp.end());
     //     DIAG_LOG_D << "StartTargetCollection succeeded";
     // }
@@ -287,7 +285,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTargetCollection)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestTargetCollectionResult)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     
     std::vector<uint8_t> resp;
     resp.assign(2,0);
@@ -296,11 +294,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestTargetCollectionResult)
     // if(!isSuccess)
     // {
     //     DIAG_LOG_E << "RequestTargetCollectionResult Failed";
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     // }
     // else
     // {
-    //     retCode = eDiaResult::DIA_SUCCESS;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     //     vendor_response.assign(resp.begin(), resp.end());
     //     DIAG_LOG_D << "RequestTargetCollectionResult succeeded";
     // }
@@ -310,7 +308,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestTargetCollectionResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraLinkStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::vector<uint8_t> resp;
 
@@ -321,11 +319,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraLinkStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadCameraLinkStatus Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "ReadCameraLinkStatus succeeded";
     }
@@ -335,7 +333,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraLinkStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRPrelimWarnInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read ReadEDRPrelimWarnInfo";
     std::vector<uint8_t> data(4096, 0);
 
@@ -344,11 +342,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRPrelimWarnInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRPrelimWarnInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin(), data.begin()+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRPrelimWarnInfo succeeded";
     }
@@ -358,7 +356,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRPrelimWarnInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRMainWarnInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read Read EDR Main Warn Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -368,11 +366,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRMainWarnInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRMainWarnInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_MAINWARN_STATR_BYTE, data.begin()+EDR_MAINWARN_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRMainWarnInfo succeeded";
     }
@@ -381,7 +379,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRMainWarnInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAutoPartBrakeInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR Auto Part Brake Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -391,11 +389,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAutoPartBrakeInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRAutoPartBrakeInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_AUTOPARTBRAKE_STATR_BYTE, data.begin()+EDR_AUTOPARTBRAKE_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRAutoPartBrakeInfo succeeded";
     }
@@ -404,7 +402,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAutoPartBrakeInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRCityANBInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR CityANB Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -414,11 +412,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRCityANBInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRCityANBInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_CITYANB_STATR_BYTE, data.begin()+EDR_CITYANB_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRCityANBInfo succeeded";
     }
@@ -427,21 +425,21 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRCityANBInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRTargetBrakeInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR Target Brake Info";
 
-       std::vector<uint8_t> data(4096, 0);
+    std::vector<uint8_t> data(4096, 0);
 
     const bool isSuccess = DiagVariantClient::getInstance().psisGetByteArray(edrdata, data);
     
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRTargetBrakeInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_TARGETBRAKE_STATR_BYTE, data.begin()+EDR_TARGETBRAKE_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRTargetBrakeInfo succeeded";
     }
@@ -450,7 +448,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRTargetBrakeInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDREssInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR Ess Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -460,11 +458,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDREssInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDREssInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_ESS_STATR_BYTE, data.begin()+EDR_ESS_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDREssInfo succeeded";
     }
@@ -473,7 +471,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDREssInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAESInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR AES Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -483,11 +481,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAESInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRAESInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_AES_STATR_BYTE, data.begin()+EDR_AES_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRAESInfo succeeded";
     }
@@ -497,7 +495,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRAESInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTAInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR RCTA Info";
 
     std::vector<uint8_t> data(4096, 0);
@@ -507,11 +505,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTAInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRRCTAInfoo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_RCTA_STATR_BYTE, data.begin()+EDR_RCTA_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRRCTAInfo succeeded";
     }
@@ -520,7 +518,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTAInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTBInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read HdMap Account Error";
     
     std::vector<uint8_t> data(4096, 0);
@@ -530,11 +528,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTBInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRRCTAInfoo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin()+ EDR_RCTB_STATR_BYTE, data.begin()+EDR_RCTB_STATR_BYTE+EDR_DATA_SIZE);
         DIAG_LOG_D << "ReadEDRRCTAInfo succeeded";
     }
@@ -543,7 +541,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRRCTBInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRFunctionCounterInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "Read EDR Function Counter Info";
 
     std::vector<uint8_t> data(10, 0);
@@ -553,11 +551,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEDRFunctionCounterInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadEDRFunctionCounterInfo Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(data.begin(), data.begin()+EDR_DATA_COUNTER_SIZE);
         DIAG_LOG_D << "ReadEDRFunctionCounterInfo succeeded";
     }

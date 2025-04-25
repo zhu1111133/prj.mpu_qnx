@@ -68,6 +68,8 @@ namespace methods {
      using ExecuterClassSetProductSerialNumber = ara::com::SkeletonMethod<OutputSetProductSerialNumber,string>;
      using ExecuterClassGetHardwareNumber = ara::com::SkeletonMethod<OutputGetHardwareNumber>;
      using ExecuterClassSetHardwareNumber = ara::com::SkeletonMethod<OutputSetHardwareNumber,string>;
+     using ExecuterClassGetByDID = ara::com::SkeletonMethod<OutputGetByDID,string>;
+     using ExecuterClassSetByDID = ara::com::SkeletonMethod<OutputSetByDID,string,UNION_Type>;
      using ExecuterClassGetUpdateInfo = ara::com::SkeletonMethod<OutputGetUpdateInfo>;
 } // namespace methods
 
@@ -96,6 +98,8 @@ public:
     using SetProductSerialNumberOutput = OutputSetProductSerialNumber;
     using GetHardwareNumberOutput = OutputGetHardwareNumber;
     using SetHardwareNumberOutput = OutputSetHardwareNumber;
+    using GetByDIDOutput = OutputGetByDID;
+    using SetByDIDOutput = OutputSetByDID;
     using GetUpdateInfoOutput = OutputGetUpdateInfo;
 
     /** @brief Default error handler with no functionality. */
@@ -172,6 +176,9 @@ public:
 
       virtual ara::core::Future<OutputGetSoftwarePartNumber> GetSoftwarePartNumber() = 0;
       virtual ara::core::Future<OutputSetSoftwarePartNumber> SetSoftwarePartNumber(const string softwarePartNumber) = 0;
+
+      virtual ara::core::Future<OutputGetByDID> GetByDID(const string input0) = 0;
+      virtual ara::core::Future<OutputSetByDID> SetByDID(const string input0, const UNION_Type input1) = 0;
 private:
     /**
      * @brief Function that handles the members intialization after InstanceIdentifierContainer and MethodCallProcessingMode are set.
@@ -192,6 +199,8 @@ private:
     methods::ExecuterClassSetProductSerialNumber executerInstanceSetProductSerialNumber{};
     methods::ExecuterClassGetHardwareNumber executerInstanceGetHardwareNumber{};
     methods::ExecuterClassSetHardwareNumber executerInstanceSetHardwareNumber{};
+    methods::ExecuterClassGetByDID executerInstanceGetByDID{};
+    methods::ExecuterClassSetByDID executerInstanceSetByDID{};
     methods::ExecuterClassGetUpdateInfo executerInstanceGetUpdateInfo{};
 };
 

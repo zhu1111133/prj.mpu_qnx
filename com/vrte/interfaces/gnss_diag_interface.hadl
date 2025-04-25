@@ -187,6 +187,14 @@ struct IDT_Struct_Gnss_PmpMonData
     MonEntries of IDT_Ary_Gnss_RefPmpMonDataBlocks
 }
 
+struct IDT_Struct_Gnss_MEData
+{
+    ObsCno_L1 of IDT_Val_Gnss_RefUnsignedCharType
+    TrackedSats_L1 of IDT_Val_Gnss_RefUnsignedCharType
+    ObsCno_L5 of IDT_Val_Gnss_RefUnsignedCharType
+    TrackedSats_L5 of IDT_Val_Gnss_RefUnsignedCharType
+}
+
 interface GnssDiagInfo namespace com.bosch.gnss {
 
 		method getGnssInfo(out gnssdata of GNSSRawDataInterface)
@@ -202,6 +210,8 @@ interface GnssDiagInfo namespace com.bosch.gnss {
 		method getImuRbvCalibInfo(out imuRbv of CImuRbvCalibrInterface)
 
 		method getGnssLBandInfo(out lbanddata of IDT_Struct_Gnss_PmpMonData)
+	
+		method getGnssMEDataInfo(out medata of IDT_Struct_Gnss_MEData)
 
 	}
 }

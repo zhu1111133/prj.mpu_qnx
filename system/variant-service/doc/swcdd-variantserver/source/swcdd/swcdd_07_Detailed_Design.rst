@@ -48,6 +48,28 @@ Static Design on Detail Level
 
 -  *the dependencies between the components as part of the subsystem*
 
+Variant Server Class Diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: ../uml/class.puml
+
+
+VariantServer Overview Sequence Diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: ../uml/Exe_VariantServer.puml
+
+ComVariantServer  Overview Sequence Diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: ../uml/seq_ComVariantServer.puml
+
+PersistencyServer  Overview Sequence Diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: ../uml/seq_PersistencyServer.puml
+
+CalibrationServer  Overview Sequence Diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: ../uml/seq_CalibrationServer.puml
+
+
 .. _swcdd-sw-elements-under-copyright:
 
 SW elements under copyright
@@ -138,7 +160,7 @@ Mechanisms and Algorithms
 .. _swcdd-iso-26262-mechanisms-for-error-detection:
 
 [ISO 26262] Mechanisms for Error Detection
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--------------------------------------------------
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -179,7 +201,7 @@ Mechanisms and Algorithms
 .. _swcdd-iso-26262-mechanisms-for-error-handling:
 
 [ISO 26262] Mechanisms for Error Handling
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--------------------------------------------------
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -243,22 +265,8 @@ chapter can be skipped if the description in
     respective dynamic behavior (e.g. tasks, time slices and interrupts). Communication relationships and the corresponding
     allocation to system HW (e.g. CPU and communication channels) shall be specified.
 
-.. _swcdd-iso-26262-data-and-control-flow:
 
-[ISO 26262] Data and Control Flow
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. CAUTION::
-     .. image:: /img/iso_26262.jpg
-       :width: 200
-       :alt: ISO 26262
-
-    :red:`Note:` (addressing ISO 26262-6:2018:7.4.5b)
-
-    For subsystems or components that comprise ASIL critical / safety-related parts it is mandatory to document additionally:
-
-    - The control flow and concurrency of processes
-    - The data flow through interfaces and global variables (classify I/O, frequency of data, trigger by which event)
 
 .. _swcdd-concurrency-threading-model:
 
@@ -280,12 +288,15 @@ current process space and which processes are started separately (e.g.
 via fork, spawn), if any.
 
 
-======================= ======================= ======================= ==================================================
-Thread                  Process space           Started by              Description incl. concurrency issues
-======================= ======================= ======================= ==================================================
-\                       \                       \                       \
-\                       \                       \                       \
-======================= ======================= ======================= ==================================================
+========================== ======================= ======================= ==================================================
+Thread                     Process space           Started by              Description incl. concurrency issues
+========================== ======================= ======================= ==================================================
+ThreadTx;                   "ComVariantServer::"      main thread             now is null , previously for publishing BuildInfo
+
+ThreadTx;                   "CalibrationServer::"     main thread             now is null , previously for publishing BuildInfo
+
+ThreadTx;                   "PersistencyServer::"     main thread             now is null , previously for publishing BuildInfo
+========================== ======================= ======================= ==================================================
 
 .. _swcdd-data-model-view:
 
@@ -297,10 +308,11 @@ datapool, …) as well as the concrete files incl. path used by the SW
 components. It also describes how data integrity is secured and data can
 be set back to factory defaults.
 
+
 .. _swcdd-storage-mechanism:
 
 Storage Mechanism
-~~~~~~~~~~~~~~~~~
+------------------
 
 This section describes the persistence mechanisms used by the subsystem
 incl. the error handling (e.g. incompatible data found).
@@ -315,12 +327,15 @@ incl. the error handling (e.g. incompatible data found).
     mechanisms shall only be used, if standard mechanisms cannot be
     used, in which case, the background reason has to be described here.
 
-============================= =================================================
-SW Component                  Used Storage Mechanism
-============================= =================================================
-\                              \
-\                              \
-============================= =================================================
+========================================================== =================================================
+SW Component                                                Used Storage Mechanism
+========================================================== =================================================
+xcalib_cli                                                  /opt/app/variantServer/bin
+Exe_VariantClient                                           /opt/app/variantServer/bin
+Exe_VariantServer                                           /opt/app/variantServer/bin
+log_proc_exe_variantserver__prp_class1_SWCL_flatcfg.bin     /opt/app/variantServer/etc/ecu-cfg
+str_proc_exe_variantserver__prp_class1_SWCL_flatcfg.bin     /opt/app/variantServer/etc/ecu-cfg
+========================================================== =================================================
 
 .. _swcdd-migration-of-data-structures-error-handling:
 
@@ -393,15 +408,22 @@ Some hints how the table below can be filled:
      - File system rights
      - Deletion while SW update?
        |br| [yes/no]
-   * -
-     -
-     -
-     -
-     -
-     -
-     -
-     -
-
+   * - /persist/VAR/
+     - Store persist info
+     - yes
+     - not limit 
+     - Exe Init ,User request 
+     - 
+     - rw_r__r__ 
+     - no
+   * - /opt/buildinfo.txt
+     - store sw build infomations
+     - yes
+     - Not limited
+     - Exe Init , no write
+     - 
+     - rw_r__r__
+     - yes
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -489,11 +511,11 @@ the Subsystem (table content to be adapted to the resources specified in SWAD ch
        |br| [MB]
      - GPU Memory
        |br| [MB]
-   * -
-     -
-     -
-     -
-     -
+   * - Exe_VariantServer
+     - 0.0%
+     - 25.984MB
+     - to test
+     - 0
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -545,9 +567,22 @@ locations.
    * - File
      - Directory
      - Description
-   * -
-     -
-     -
+   * - xcalib_cli
+     - /opt/app/variantServer/bin
+     - A client tool test for CalibrationServer
+   * - Exe_VariantClient
+     - /opt/app/variantServer/bin
+     - A client test for variantServer
+   * - Exe_VariantServer
+     - /opt/app/variantServer/bin
+     - A program to start variantServer
+   * - log_proc_exe_variantserver__prp_class1_SWCL_flatcfg.bin
+     - /opt/app/variantServer/etc/ecu-cfg
+     - Vrte config bin
+   * - str_proc_exe_variantserver__prp_class1_SWCL_flatcfg.bin
+     - /opt/app/variantServer/etc/ecu-cfg
+     - Vrte config bin
+    
 
 .. _swcdd-security-user-and-groups:
 
@@ -565,9 +600,9 @@ are listed here.
    * - Process
      - User
      - Needed groups
-   * -
-     -
-     -
+   * - root
+     - root
+     - 
 
 .. _swcdd-abnormal-abort-handling:
 

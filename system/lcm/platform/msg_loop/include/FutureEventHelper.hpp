@@ -72,30 +72,36 @@ public:
     class Holder
     {
     public:
-        Holder(Holder &&other)
+
+        Holder(Holder &&other) noexcept
         : _variant{std::move(other._variant)}
         {
-
         }
+
 
         Promise<DataT>* GetPromise()
         {
             return _variant.template get<Promise<DataT>>();
         }
 
+
         ~Holder() = default;
 
-        Holder(const Holder&) = delete;
-        Holder& operator = (const Holder&) =delete;
-    private:
-        explicit Holder(DoPromiseType &&variant)
-        : _variant{std::forward<DoPromiseType>(variant)}
-        {
 
+        Holder(const Holder&) = delete;
+        Holder& operator=(const Holder&) = delete;
+
+    private:
+
+        template<typename T>
+        explicit Holder(T&& variant)
+        : _variant{std::forward<T>(variant)}
+        {
         }
+
     private:
         DoPromiseType _variant;
-        friend class SyncEventHelper<DoPromiseType>;    /*PRQA S 2107*/
+        friend class SyncEventHelper<DoPromiseType>;
     };
 
     template<typename DataT>
@@ -114,7 +120,7 @@ private:
     void safeMapEmplace(SeqId seq_id, DoPromiseType&& variant)
     {
         const std::lock_guard<std::mutex> lock(_mutex);
-        const auto emplace_result = _promises.emplace(seq_id, std::forward<DoPromiseType>(variant));  /*PRQA S 4126*/
+        const auto emplace_result = _promises.emplace(seq_id, std::move(variant));
         std::ignore = emplace_result;
     }
 

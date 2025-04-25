@@ -93,7 +93,7 @@ public:
     uint32_t GetVolume() const { return parser_volume_; }
 
     virtual void ParseData(const FileLoader* loader) = 0;
-    virtual uint8_t* GetDataRecord(uint8_t* size) = 0;
+    virtual uint8_t* GetDataRecord(uint8_t* const size) = 0;
     virtual uint32_t GetDataRecord(uint8_t* buffer, uint32_t size) = 0;
 
 protected:

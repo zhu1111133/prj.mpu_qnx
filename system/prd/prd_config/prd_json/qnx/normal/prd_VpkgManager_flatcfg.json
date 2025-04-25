@@ -6,7 +6,7 @@
     "arguments" : "-d 2",
     "environment" : 
     {
-        "envvar" : "LD_LIBRARY_PATH=/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib ECUCFG_ENV_VAR_ROOTFOLDER=/opt/app/vpkgmanager/etc/ecu-cfg MALLOC_LOCK_RETRY=0 DLT_PIPE_DIR=/data/",
+        "envvar" : "LD_LIBRARY_PATH=/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/opt/app/lib ECUCFG_ENV_VAR_ROOTFOLDER=/opt/app/vpkgmanager/etc/ecu-cfg MALLOC_LOCK_RETRY=0 DLT_PIPE_DIR=/data/",
         "clear" : 0
     },
     "oneshot" : false,

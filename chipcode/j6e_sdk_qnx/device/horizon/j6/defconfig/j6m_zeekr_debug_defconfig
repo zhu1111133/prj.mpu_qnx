@@ -8,7 +8,7 @@
 # Docker configurations
 #
 #export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
-export DOCKER_IMG="xartifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 
 #
 # horizon
@@ -199,7 +199,7 @@ export HB_PKG_UBOOT_PATH="uboot"
 #
 # optee
 #
-export HB_PKG_OPTEE=n
+export HB_PKG_OPTEE=y
 export HB_PKG_OPTEE_PATH="optee"
 
 #

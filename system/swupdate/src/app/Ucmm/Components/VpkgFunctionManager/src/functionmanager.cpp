@@ -43,7 +43,7 @@ CampaignStateType FunctionManager::m_curState{CampaignStateType::kIdle};
 TransferStateType FunctionManager::m_cur_transfer_state{TransferStateType::kIdle};
 
 FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "FuncManager")
+    : EventService{std::move(eventPtr), "FuncManager"}
     , m_funcId{FuncId::kinit}
     , m_currentFunction{nullptr}
     , m_paraRef{paraRef}
@@ -130,14 +130,14 @@ void FunctionManager::setCampaignState(CampaignStateType state, const Event& eve
 {
     if (m_curState != state) {
         m_curState = state;
-        event.sendEvent(kNewSeqId, EventId::EventVdaProvider, std::make_unique<VdaCampaignStateReq>(std::move(state)));
+        event.sendEvent(kNewSeqId, EventId::EventVdaProvider, std::make_unique<VdaCampaignStateReq>(state));
     }
 }
 void FunctionManager::setTransferState(TransferStateType state, const Event& event)
 {
     if (m_cur_transfer_state != state) {
         m_cur_transfer_state = state;
-        event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmTransferStateReq>(std::move(state)));
+        event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmTransferStateReq>(state));
     }
 }
 }  // namespace ucmm

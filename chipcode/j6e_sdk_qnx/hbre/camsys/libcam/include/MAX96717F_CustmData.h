@@ -87,8 +87,10 @@ typedef enum {
     SM22_MESSAGE_COUNTER,
     /* MAX96717F SM23 GPO Readback */
     SM23_GPO_READBACK,
-    /* MAX96717F SM24 Overtemperature warning */
-    SM24_OVERTEMPERATURE_WARNING,
+    /*!< MAX96717F SM24 Over Temperature*/
+    SM24_SENSOR_OT_ERROR,
+    /*!< MAX96717F SM24 Under Temperature */
+    SM24_SENSOR_UT_ERROR,
     /* MAX96717F SM26 Memory-2bit ECC */
     SM26_MEMORY_2BIT_ECC,
     /* MAX96717F SM26 Memory-1bit ECC */

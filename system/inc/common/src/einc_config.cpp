@@ -17,8 +17,8 @@
 #include "error/error_code.h"
 #include "einc_log.h"
 
-using namespace wave3::einc; /*PRQA S 2519, 4070 ++*/
-
+namespace wave3 {
+namespace einc {
 
 EincConfig* EincConfig::_instance = nullptr;
 
@@ -43,6 +43,7 @@ std::vector<BasicChannelSetT> EincConfig::_vec_basic_channel_set = {
     {CHAN_NAME_SYSTEM_INFO,    CHAN_ID_SYSTEM_INFO,   INST_IDENTIFIER_SYSTEM_INFO,   true},
     {CHAN_NAME_CAMERA_CTRL,    CHAN_ID_CAMERA_CTRL,   INST_IDENTIFIER_CAMERA_CTRL,   true},
     {CHAN_NAME_TIMING_SYNC,    CHAN_ID_TIMING_SYNC,   INST_IDENTIFIER_TIMING_SYNC,   true},
+    {CHAN_NAME_Doip_Route_Can, CHAN_ID_Doip_Route_Can,INST_IDENTIFIER_Doip_Route_Can,true},
     {CHAN_NAME_LOOPBACK_TEST,  CHAN_ID_LOOPBACK_TEST, INST_IDENTIFIER_LOOPBACK_TEST, true},
     {CHAN_NAME_EINC_INTERNAL,  CHAN_ID_EINC_INTERNAL, INST_IDENTIFIER_EINC_INTERNAL, true},
 };
@@ -53,7 +54,10 @@ std::vector<BasicChannelSetT> EincConfig::_vec_basic_channel_set = {
  */
 std::vector<BasicNodeSetT> EincConfig::_vec_basic_node_set = {
     {"MasterSoc", TARGET_NODE_MASTER_SOC, MASTER_SOC_IP,  34501, 34503},
-    {"MasterMcu", TARGET_NODE_MASTER_MCU, MASTER_MCU_IP, 34502, 34504}
+    {"MasterMcu", TARGET_NODE_MASTER_MCU, MASTER_MCU_IP, 34502, 34504},
+    #ifdef ZEEKR
+    {"TC377", TARGET_NODE_TC377, TC377_IP, 34517, 34519}
+    #endif
 };
 
 EincConfig* EincConfig::getInstance()
@@ -77,22 +81,26 @@ EincConfig* EincConfig::getInstance()
     return _instance;
 }
 
-EincConfig::EincConfig()
+EincConfig::EincConfig() noexcept
     : _vec_ch_id{}
     , _map_ch_id_config{}
     , _map_ch_id_instance{}
     , _map_ch_name_id{}
     , _map_node_id_config{}
-    , _self_node("MasterSoc")
+    , _self_node(std::move("MasterSoc"))
     , _self_node_id(TARGET_NODE_MASTER_SOC)
     , _mtx_ch_status{}
 {
 
 }
 #ifndef _UT_LINUX_
-EincConfig::~EincConfig()
+EincConfig::~EincConfig() noexcept
 {
-    deinit();
+    try {
+        deinit();
+    } catch (...) {
+        LOGI << "An exception occurred, but it was caught!";
+    }
 }
 #endif
 
@@ -138,7 +146,7 @@ void EincConfig::deinit()
 
     _map_node_id_config.clear();
 
-    _self_node = "MasterSoc";
+    _self_node = std::move("MasterSoc");
     _self_node_id = TARGET_NODE_MASTER_SOC;
 }
 
@@ -166,8 +174,6 @@ void EincConfig::parseEincChannels()
         channel_config.support_e2e = 1;
         channel_config.ch_onoff = channel.ch_on;
         channel_config.ch_status = platform::inc::INC_EXT_ERR_NONE;
-        channel_config.ch_status_master_mcu = platform::inc::INC_EXT_ERR_NONE;
-        channel_config.ch_restore_cnt_master_mcu = platform::inc::INC_EXT_ERR_NONE;
 
         _vec_ch_id.emplace_back(channel_config.ch_id);
         
@@ -311,7 +317,6 @@ uint8_t EincConfig::getNodeId(const std::string& ip)
 {
     //to do need optimize
     uint8_t node_id = TARGET_NODE_INVALID;
-    std::string node_name;
 
     for(auto iter = _map_node_id_config.begin(); iter != _map_node_id_config.end(); iter ++)  /* PRQA S 4297 #RB_DEVIATION_PJ-W3_qacpp_4297 */
     {
@@ -381,25 +386,12 @@ uint8_t EincConfig::getChannelId(const std::string& ch_name)
     }
 }
 
-void EincConfig::setChannelStatus(uint8_t node_id, uint8_t ch_id, int32_t status)
+void EincConfig::setChannelStatus(uint8_t ch_id, int32_t status)
 {
-    if(_map_ch_id_config.find(ch_id) != _map_ch_id_config.end())
+    if (isChannelOn(ch_id))
     {
-        std::lock_guard<std::mutex> lck (_mtx_ch_status);
+        const std::lock_guard<std::mutex> lck (_mtx_ch_status);
         _map_ch_id_config[ch_id].ch_status = status;
-        if(node_id == TARGET_NODE_MASTER_MCU)
-        {
-            _map_ch_id_config[ch_id].ch_status_master_mcu = status;
-
-            if(status != 0)
-            {
-                _map_ch_id_config[ch_id].ch_restore_cnt_master_mcu = MAX_CH_RESTORE_COUNT;
-            }
-        }
-        else
-        {
-            LOGE << "set channelstatus for invalide node" << static_cast<int32_t>(node_id);    
-        }
     }
     else
     {
@@ -412,27 +404,6 @@ int32_t EincConfig::getChannelStatus(uint8_t ch_id)
     if(_map_ch_id_config.find(ch_id) != _map_ch_id_config.end())
     {
         return _map_ch_id_config[ch_id].ch_status;
-    }
-    else
-    {
-        LOGE << "Can not get channel status for channel id" << ara::log::HexFormat(ch_id);
-        return platform::inc::INC_EXT_ERR_NONE;
-    }
-}
-
-int32_t EincConfig::getChannelStatus(uint8_t node_id, uint8_t ch_id)
-{
-    if(_map_ch_id_config.find(ch_id) != _map_ch_id_config.end())
-    {
-        if(node_id == TARGET_NODE_MASTER_MCU)
-        {
-            return _map_ch_id_config[ch_id].ch_status_master_mcu;
-        }
-        else
-        {
-            LOGE << "getChannelStatus, invalid node" << static_cast<int32_t>(node_id);
-            return platform::inc::INC_EXT_ERR_NONE;
-        }        
     }
     else
     {
@@ -454,22 +425,11 @@ bool EincConfig::isChannelOn(uint8_t ch_id)
     }
 }
 
-void EincConfig::restoreChannelStatus(uint8_t node_id, uint8_t ch_id)
+void EincConfig::restoreChannelStatus(uint8_t ch_id)
 {
-    if((_map_ch_id_config[ch_id].ch_status_master_mcu != 0) && (node_id == TARGET_NODE_MASTER_MCU)) 
-    {
-        std::lock_guard<std::mutex> lck (_mtx_ch_status);
-        -- _map_ch_id_config[ch_id].ch_restore_cnt_master_mcu;
-        if(_map_ch_id_config[ch_id].ch_restore_cnt_master_mcu <= 0)
-        {
-            LOGI << "node" << node_id << "channel" << ch_id << "status restored to 0 !";
-            _map_ch_id_config[ch_id].ch_status_master_mcu = 0;
-            _map_ch_id_config[ch_id].ch_restore_cnt_master_mcu = 0;
-            if(_map_ch_id_config[ch_id].ch_status_slave_mcu == 0)
-            {
-                _map_ch_id_config[ch_id].ch_status = 0;
-            }
-        }
-    }
+    const std::lock_guard<std::mutex> lck (_mtx_ch_status);
+    _map_ch_id_config[ch_id].ch_status = 0;
 }
 
+}
+}

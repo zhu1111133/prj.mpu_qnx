@@ -11,16 +11,6 @@
               <SHORT-NAME>W3</SHORT-NAME>
               <ELEMENTS>
                 <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_HPA</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>ASW_HPA</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>HPA</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_APA</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>ASW_APA</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>APA</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_FCT</SHORT-NAME>
                   <CONTEXT-DESCRIPTION>ASW_FCT</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>FCT</CONTEXT-ID>
@@ -71,14 +61,9 @@
                   <CONTEXT-ID>PHPE</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_PHPO</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>ASW_PHPO</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>PHPO</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_PHST</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>ASW_PHST</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>PHST</CONTEXT-ID>
+                  <SHORT-NAME>DltContext_PHPB</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_PHPB</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PHPB</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_DUMS</SHORT-NAME>
@@ -160,6 +145,186 @@
                   <CONTEXT-DESCRIPTION>ASW_MSPG</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>MSPG</CONTEXT-ID>
                 </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_HPMS</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_HPMS</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>HPMS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_MPEH</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_MPEH</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>MPEH</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PHPM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_PHPM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PHPM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_LOMP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_LOMP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>LOMP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_RAPR</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_RAPR</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>RAPR</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_LOCM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_LOCM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>LOCM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_VIPD</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_VIPD</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>VIPD</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_IMU</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_IMU</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>IMU</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_GNSS</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_GNSS</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>GNSS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_IMUC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_IMUC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>IMUC</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_OFLC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_OFLC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>OFLC</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ONLC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_ONLC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ONLC</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_T10</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_T10</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>T10</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_T20</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_T20</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>T20</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ACPP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_ACPP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ACPP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ENVM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_ENVM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ENVM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SIT</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_SIT</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SIT</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PAME</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_PAME</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PAME</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ACSP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_ACSP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ACSP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_VMPS</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_VMPS</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>VMPS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_IUGT</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_IUGT</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>IUGT</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_HOSG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_HOSG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>HOSG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_DVRG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_DVRG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>DVRG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_HPGW</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_HPGW</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>HPGW</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_GWPD</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_GWPD</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>GWPD</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_DTHG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_DTHG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>DTHG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SHDR</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_SHDR</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SHDR</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ARCM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_ARCM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ARCM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PRMG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_PRMG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PRMG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PADP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_PADP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PADP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_VMSP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_VMSP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>VMSP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_MTCD</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_MTCD</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>MTCD</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_VLPP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_VLPP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>VLPP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_VLMP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_VLMP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>VLMP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_DELG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_DELG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>DELG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_RPPC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>ASW_RPPC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>RPPC</CONTEXT-ID>
+                </DLT-CONTEXT>
               </ELEMENTS>
               <AR-PACKAGES>
                 <AR-PACKAGE>
@@ -216,69 +381,6 @@
                 <AR-PACKAGE>
                   <SHORT-NAME>DltLogSinks</SHORT-NAME>
                   <ELEMENTS>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_FILE_APA</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">3000000</SD>
-                            <SD GID="maxNoFiles">20</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                      <PATH>/tmp</PATH>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_FILE_HPA</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">3000000</SD>
-                            <SD GID="maxNoFiles">20</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                      <PATH>/tmp</PATH>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_REMOTE_HPA</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">0</SD>
-                            <SD GID="maxNoFiles">1</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                      <PATH>/tmp</PATH>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_REMOTE_APA</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">0</SD>
-                            <SD GID="maxNoFiles">1</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                    </DLT-LOG-SINK>
                     <DLT-LOG-SINK>
                       <SHORT-NAME>ASW_FILE_FCT</SHORT-NAME>
                       <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
@@ -590,7 +692,7 @@
                       <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                     </DLT-LOG-SINK>
                     <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_FILE_PHPO</SHORT-NAME>
+                      <SHORT-NAME>ASW_FILE_PHPB</SHORT-NAME>
                       <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
                       <ADMIN-DATA>
                         <SDGS>
@@ -606,38 +708,7 @@
                       <PATH>/</PATH>
                     </DLT-LOG-SINK>
                     <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_REMOTE_PHPO</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">0</SD>
-                            <SD GID="maxNoFiles">1</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_FILE_PHST</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">3000000</SD>
-                            <SD GID="maxNoFiles">10</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                      <PATH>/</PATH>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>ASW_REMOTE_PHST</SHORT-NAME>
+                      <SHORT-NAME>ASW_REMOTE_PHPB</SHORT-NAME>
                       <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
                       <ADMIN-DATA>
                         <SDGS>
@@ -1147,43 +1218,1127 @@
                       <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
                       <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                     </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_HPMS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_HPMS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_MPEH</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_MPEH</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_PHPM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_PHPM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_LOMP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_LOMP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_RAPR</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_RAPR</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_LOCM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_LOCM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_VIPD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_VIPD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_IMU</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_IMU</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_GNSS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_GNSS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_IMUC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_IMUC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_OFLC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_OFLC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_ONLC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_ONLC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_T10</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_T10</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_T20</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_T20</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_ACPP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_ACPP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_ENVM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_ENVM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_SIT</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_SIT</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_PAME</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_PAME</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_ACSP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_ACSP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_VMPS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_VMPS</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_IUGT</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_IUGT</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_HOSG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_HOSG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_DVRG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_DVRG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_HPGW</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_HPGW</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_GWPD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_GWPD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_DTHG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_DTHG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_SHDR</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_SHDR</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_ARCM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_ARCM</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_PRMG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_PRMG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_PADP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_PADP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_VMSP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_VMSP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_MTCD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_MTCD</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_VLPP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_VLPP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_VLMP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_VLMP</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_DELG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_DELG</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_FILE_RPPC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">10</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ASW_REMOTE_RPPC</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>DltLogSinkToPortPrototypeMappings</SHORT-NAME>
                   <ELEMENTS>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_FILE_APA_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_APA</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_APA</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_FILE_HPA_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPA</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_HPA</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_REMOTE_HPA_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPA</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_HPA</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_REMOTE_APA_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_APA</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_APA</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                       <SHORT-NAME>ASW_FILE_FCT_Proc_Exe_ASW_dltMapping</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_FCT</DLT-CONTEXT-REF>
@@ -1345,34 +2500,18 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_FILE_PHPO_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPO</DLT-CONTEXT-REF>
+                      <SHORT-NAME>ASW_FILE_PHPB_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPB</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PHPO</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PHPB</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_REMOTE_PHPO_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPO</DLT-CONTEXT-REF>
+                      <SHORT-NAME>ASW_REMOTE_PHPB_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPB</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PHPO</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_FILE_PHST_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHST</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PHST</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>ASW_REMOTE_PHST_Proc_Exe_ASW_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHST</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PHST</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PHPB</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
@@ -1629,6 +2768,582 @@
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_MSPG</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_MSPG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_HPMS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPMS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_HPMS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_HPMS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPMS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_HPMS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_MPEH_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_MPEH</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_MPEH</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_MPEH_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_MPEH</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_MPEH</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_PHPM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PHPM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_PHPM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PHPM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PHPM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_LOMP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_LOMP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_LOMP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_LOMP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_LOMP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_LOMP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_RAPR_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_RAPR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_RAPR</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_RAPR_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_RAPR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_RAPR</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_LOCM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_LOCM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_LOCM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_LOCM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_LOCM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_LOCM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_VIPD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VIPD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_VIPD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_VIPD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VIPD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_VIPD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_IMU_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IMU</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_IMU</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_IMU_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IMU</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_IMU</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_GNSS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_GNSS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_GNSS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_GNSS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_GNSS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_GNSS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_IMUC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IMUC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_IMUC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_IMUC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IMUC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_IMUC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_OFLC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_OFLC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_OFLC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_OFLC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_OFLC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_OFLC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_ONLC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ONLC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_ONLC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_ONLC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ONLC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_ONLC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_T10_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_T10</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_T10</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_T10_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_T10</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_T10</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_T20_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_T20</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_T20</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_T20_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_T20</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_T20</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_ACPP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ACPP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_ACPP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_ACPP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ACPP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_ACPP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_ENVM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ENVM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_ENVM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_ENVM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ENVM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_ENVM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_SIT_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_SIT</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_SIT</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_SIT_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_SIT</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_SIT</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_PAME_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PAME</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PAME</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_PAME_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PAME</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PAME</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_ACSP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ACSP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_ACSP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_ACSP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ACSP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_ACSP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_VMPS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VMPS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_VMPS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_VMPS_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VMPS</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_VMPS</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_IUGT_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IUGT</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_IUGT</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_IUGT_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_IUGT</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_IUGT</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_HOSG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HOSG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_HOSG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_HOSG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HOSG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_HOSG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_DVRG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DVRG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_DVRG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_DVRG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DVRG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_DVRG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_HPGW_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPGW</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_HPGW</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_HPGW_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HPGW</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_HPGW</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_GWPD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_GWPD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_GWPD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_GWPD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_GWPD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_GWPD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_DTHG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DTHG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_DTHG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_DTHG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DTHG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_DTHG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_SHDR_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_SHDR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_SHDR</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_SHDR_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_SHDR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_SHDR</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_ARCM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ARCM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_ARCM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_ARCM_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_ARCM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_ARCM</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_PRMG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PRMG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PRMG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_PRMG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PRMG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PRMG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_PADP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PADP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_PADP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_PADP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PADP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_PADP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_VMSP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VMSP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_VMSP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_VMSP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VMSP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_VMSP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_MTCD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_MTCD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_MTCD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_MTCD_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_MTCD</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_MTCD</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_VLPP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VLPP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_VLPP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_VLPP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VLPP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_VLPP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_VLMP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VLMP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_VLMP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_VLMP_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_VLMP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_VLMP</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_DELG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DELG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_DELG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_DELG_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_DELG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_DELG</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_FILE_RPPC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_RPPC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_FILE_RPPC</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>ASW_REMOTE_RPPC_Proc_Exe_ASW_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_RPPC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/ASW_REMOTE_RPPC</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ASW</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>

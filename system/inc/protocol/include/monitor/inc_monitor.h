@@ -25,6 +25,7 @@
 #include <mutex>
 #include <deque>
 #include <map>
+#include <set>
 #include <algorithm>
 #include <stdexcept>
 
@@ -37,34 +38,41 @@
 namespace platform {
 namespace inc {
 
-const uint8_t ERR_HISTORY_MAX_NUM = 12;
-const int32_t EINC_LOG_MAX_LEN = 100;
+constexpr uint8_t ERR_HISTORY_MAX_NUM = 12;
+constexpr int32_t EINC_LOG_MAX_LEN = 100;
 
 #ifdef INC_UT
-const int32_t CYCLE_PERIOD = 5;    // Normal : Unit : s
+constexpr int32_t CYCLE_PERIOD = 5;    // Normal : Unit : s
 #else
-const int32_t CYCLE_PERIOD = 60;   // UT : Unit : s
+constexpr int32_t CYCLE_PERIOD = 60;   // UT : Unit : s
 #endif
 
-typedef struct {
+struct TransceiveStatT{
     uint64_t down_count;
     uint64_t down_err_count;
     uint64_t up_count;
     uint64_t up_err_count;
-} TransceiveStatT;
+};
 
 //ch_id << 8 | msg_id 
-typedef std::map<uint16_t, TransceiveStatT>  ChMsgTransceiveStatT;
+using ChMsgTransceiveStatT = std::map<uint16_t, TransceiveStatT>;
 
 typedef struct {
     uint64_t roundtrip_delay;
 } TransceiveDelayT;
 
-
 typedef struct {
     TransceiveDelayT  min_delay;
     TransceiveDelayT  max_delay;
 } TransceiveDelaySetT;
+
+
+typedef struct {
+    bool inDelayTest;
+    TransceiveDelaySetT delay_stat;
+    uint64_t start_time;
+    uint64_t end_time;
+} NodeDelayStatus;
 
 
 typedef struct {
@@ -152,7 +160,7 @@ public:
         }
 
         _mtx_stat[node].lock();
-        uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
+        const uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
         if(_statistics[node].find(ch_msg) != _statistics[node].end())
         {
             _statistics[node][ch_msg].down_count ++;
@@ -176,7 +184,7 @@ public:
 
 
         _mtx_stat[node].lock();
-        uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
+        const uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
         if(_statistics[node].find(ch_msg) != _statistics[node].end())
         {
             _statistics[node][ch_msg].down_err_count ++;
@@ -199,7 +207,7 @@ public:
         }
 
         _mtx_stat[node].lock();
-        uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
+        const uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
         if(_statistics[node].find(ch_msg) != _statistics[node].end())
         {
             _statistics[node][ch_msg].up_count ++;
@@ -222,7 +230,7 @@ public:
         }
         
         _mtx_stat[node].lock();
-        uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
+        const uint16_t ch_msg = getChannelMsg(msg_id, ch_id);
         if(_statistics[node].find(ch_msg) != _statistics[node].end())
         {
             _statistics[node][ch_msg].up_err_count ++;
@@ -241,29 +249,32 @@ public:
 
     void clearErrorHistory();
     void raiseError(uint8_t node_id, uint8_t msg_id, uint8_t ch_id, int32_t err_code);
-    void printErrorHistory();
+    void printErrorHistory(uint8_t node_id);
 
     void clearTransceiveDelay();
     void startDelayTest(uint8_t node_id);
     void endDelayTest(uint8_t node_id);
-    bool inDelayTest() const;
-    void recordDelay(uint8_t node_id, uint64_t t1, uint64_t t2);
-    void markTimestampT1();
-    void markTimestampT2();
-    void printTransceiveDelay() const;
+    bool inDelayTest(uint8_t node_id);
+    void recordDelay(uint8_t node_id);
+    void markTimestampT1(uint8_t node_id);
+    void markTimestampT2(uint8_t node_id);
+    void printTransceiveDelay(uint8_t node_id);
 
     void recordEincLog(uint8_t node, uint8_t* output, uint32_t len);
 
-    void fillShmTransStat();
-    void fillShmTransDelay();
-    void fillShmEincErr();
+    void fillShmTransStat(uint8_t node_id);
+    void fillShmTransDelay(uint8_t node_id);
+    void fillShmEincErr(uint8_t node_id);
+    #ifdef INJECT_FAULT
+    void injectLoop();
+    #endif
 
 private:
     IncMonitor();
-    ~IncMonitor();
+    ~IncMonitor()=default;
 
     IncMonitor(const IncMonitor&);
-    IncMonitor& operator=(const IncMonitor&);
+    IncMonitor& operator=(const IncMonitor&)&;
 
     static IncMonitor* _instance;
     static std::once_flag   _flag;
@@ -274,23 +285,29 @@ private:
 
     std::mutex            _mtx_err_hist;
 
-    CircularBuffer<TransceiveErrT, ERR_HISTORY_MAX_NUM> _err_history;
+    std::map<uint8_t, CircularBuffer<TransceiveErrT, ERR_HISTORY_MAX_NUM>> _err_history_map;
 
-    TransceiveDelaySetT   _delay_set_master_mcu;
+
     uint8_t               _delay_msg_id;
     std::vector<uint8_t>  _delay_msg_data;
-    uint64_t              _timestamp_dl;
-    uint64_t              _timestamp_ul;
     std::atomic<bool>     _do_monitor_loop;
-    bool                  _in_delay_test;
     
     sem_t                 *_monitor_sem;
-    int32_t                   _shm_fd;   
+    int32_t               _shm_fd;
     MonitorShmT*          _monitor_shm;
     std::atomic<bool>     _do_monitor_shm_loop;
     std::shared_ptr<std::thread> _monitor_thread;
     std::shared_ptr<std::thread> _cmd_thread;
     std::string           _user_name;
+
+    #ifdef INJECT_FAULT
+    sem_t                 *_inject_sem;
+    int32_t               _inject_shm_fd;
+    ErrInjectShmT*        _inject_shm;
+    std::shared_ptr<std::thread> _inject_thread;
+    std::atomic<bool>     _do_inject_loop;
+    #endif
+    std::map<uint8_t, NodeDelayStatus> _delay_status_map;
 };
 
 }

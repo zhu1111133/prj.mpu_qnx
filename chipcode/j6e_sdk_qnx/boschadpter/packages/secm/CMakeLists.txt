@@ -44,7 +44,7 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform_qnx/Security_Manager Security_Manager)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform/Security_Manager Security_Manager)
 if("${CUSTOMER_VARIANT}" STREQUAL "jetour_qnx")
     add_subdirectory(${ROOT_PROJECT_PATH}/system/security/jetour/ SecJetourSpecific)
 endif()

@@ -1,3 +1,5 @@
+.. include:: /swad/common_includes.txt
+
 Diagnostics
 ~~~~~~~~~~~~
 
@@ -9,6 +11,8 @@ Diagnostics Overview
 Diagnostics Detail Design
 **************************
 
-.. Tip::
-  This section is used to link to relevant swcdd
+  This section is used to link to relevant SWCDD_MidTrim_Diagnostic_ .
+
+
+
 

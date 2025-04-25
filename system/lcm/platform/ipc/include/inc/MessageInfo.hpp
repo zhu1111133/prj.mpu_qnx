@@ -29,9 +29,10 @@ enum class MessageId : uint8_t
     SHUTDOWN_P2_RSP,
     SHUTDOWN_P1_DONE_REQ,
     SHUTDOWN_P1_DONE_RSP,
-    SHUTDOWN_P2_DONE_REQ,
-    SHUTDOWN_P2_DONE_RSP,
-
+    GET_PROXY_MCU_MODE_REQ,
+    GET_PROXY_MCU_MODE_RSP,
+    SET_PROXY_MCU_MODE_REQ,
+    SET_PROXY_MCU_MODE_RSP,
     SYSMODE_SET_REQ,
     SYSMODE_SET_RSP,
     SYSMODE_GET_REQ,
@@ -46,7 +47,9 @@ enum class MessageId : uint8_t
     START_UP_SYNC_MSG,
     START_UP_SYNC_RSP_MSG,
 
-    RCM_REQ
+    RCM_REQ,
+    REQ_TO_SWUPDATE_MSG,
+    PLATFORM_START_SYNC
 };
 
 const std::vector<std::string> MESSAGE_ID_STRINGS
@@ -65,9 +68,10 @@ const std::vector<std::string> MESSAGE_ID_STRINGS
     "SHUTDOWN_P2_RSP",
     "SHUTDOWN_P1_DONE_REQ",
     "SHUTDOWN_P1_DONE_RSP",
-    "SHUTDOWN_P2_DONE_REQ",
-    "SHUTDOWN_P2_DONE_RSP",
-
+    "GET_PROXY_MCU_MODE_REQ",
+    "GET_PROXY_MCU_MODE_RSP",
+    "SET_PROXY_MCU_MODE_REQ",
+    "SET_PROXY_MCU_MODE_RSP",
     "SYSMODE_SET_REQ",
     "SYSMODE_SET_RSP",
     "SYSMODE_GET_REQ",
@@ -80,7 +84,9 @@ const std::vector<std::string> MESSAGE_ID_STRINGS
     "FOWARD_FROM_MMCU_MSG",
 
     "START_UP_SYNC_MSG",
-    "START_UP_SYNC_RSP_MSG"
+    "START_UP_SYNC_RSP_MSG",
+    "REQ_TO_SWUPDATE_MSG",
+    "PLATFORM_START_SYNC"
 };
 
 inline std::string toString(MessageId msg_id)

@@ -39,7 +39,7 @@ void ConsoleChannel::write(const std::shared_ptr<LogContext>& ctx)
     format(*Logger::get(), std::cout, ctx);
 }
 ConsoleChannel::ConsoleChannel(const String& name, LogLevel level)
-    : LogChannel(name, level)
+    : LogChannel{name, level}
 {
 }
 }  // namespace log

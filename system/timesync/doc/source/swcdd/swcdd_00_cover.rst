@@ -1,6 +1,6 @@
 .. _swcdd-section-cover:
 
-Software Concept and Design Description: <SW_subsystem_or_component_name>
+Software Concept and Design Description: <TimeSync>
 =========================================================================
 .. list-table::
    :widths: auto
@@ -17,9 +17,9 @@ Software Concept and Design Description: <SW_subsystem_or_component_name>
 
        email: Jiajian.Yang@cn.bosch.com
        Longjie.Huo@cn.bosch.com
-     - 26.09.24
+     - 09.26.2024
      - Version 0.1
-     - :red:`DRAFT`
+     - :red:`Release`
 
 Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to git snapshot>`
 
@@ -32,9 +32,9 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
      - Date:
      - Version:
      - Review:
-   * - Firstname Lastname (DEPARTMENT); Software Project Architect
+   * - LUO Neero (XC-CP/ESA-CN)
      - dd.mm.yy
-     - Version x.y
+     - Version 0.1
      - Link to collaborator
 
 .. list-table:: Distribution list
@@ -44,8 +44,13 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
 
    * - Name / Department
      - Role in project
-   * - Firstname Lastname (DEPARTMENT)
-     - <Role>
+   * - XU Joe (XC-CP/ESW5-CN)
+     - FO
+   * - Yang Jiajian (XC-CP/ESW5-CN)
+     - FO
+   * - ZHOU Chenjian(BCSC/EPA2)
+     - Engineer
+  
 
 .. Note::
     Please check stages for the list of roles in the project that should be notified about releases.
@@ -60,9 +65,15 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
    * - Name / Department
      - Role in project
      - Reviewer or approver
-   * - Firstname Lastname (DEPARTMENT)
-     - <Role>
-     - <Approver / Reviewer>
+   * - LUO Neero (XC-CP/ESA-CN)
+     - System Manager
+     - Approver
+   * - XU Joe (XC-CP/ESW5-CN)
+     - FO
+     - Reviewer
+   * - XU Qi (XC-CP/ESW5-CN)
+     - FO
+     - Reviewer
 
 .. Note::
    Please check stages for the list of required reviewers.
@@ -70,15 +81,14 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
 
 Changes are announced via EPL release notes https://inside-docupedia.bosch.com/confluence/x/q5b2QQ.
 
-+-----------+-----------+-----------+-----------+------------+------------+-----------+-----------+
-| template  | Name of   | Status    | Version   | Date       | Author     | standard  | standard  |
-|           | Doc\-type |           |           |            |            | template  | template  |
-|           |           |           |           |            |            |           | version   |
-|           +-----------+-----------+-----------+------------+------------+-----------+-----------+
-|           |  SWCDD    | Draft     | v07.10    | 05.06.2024 | XC-CP/ESA1,| Standard  | v03.03    |
-|           |           |           |           |            | XC-CP/ESC, | DocTmpl   |           |
-|           |           |           |           |            | XC-CP/ESY1 |           |           |
-+-----------+-----------+-----------+-----------+------------+------------+-----------+-----------+
-| Standard\-| Projectfolder\\05_Software\\04_Work_Products\\01_Main_Workpackages\\                |
-| Directory | 01_Main_Workpackage_xxx\\01_Architecture_Documents                                  |
-+-----------+-------------------------------------------------------------------------------------+
++-----------+-----------+-----------+-----------+------------+-------------+-----------+-----------+
+| template  | Name of   | Status    | Version   | Date       | Author      | standard  | standard  |
+|           | Doc\-type |           |           |            |             | template  | template  |
+|           |           |           |           |            |             |           | version   |
+|           +-----------+-----------+-----------+------------+-------------+-----------+-----------+
+|           |  SWCDD    | Release   |   v0.1    | 09.26.2024 |Yang Jiajian | Standard  | v03.03    |
+|           |           |           |           |            |XC-CP/ESW5-CN| DocTmpl   |           |
++-----------+-----------+-----------+-----------+------------+-------------+-----------+-----------+
+| Standard\-|                                                                                      |
+| Directory |                                                                                      |
++-----------+--------------------------------------------------------------------------------------+

@@ -21,6 +21,8 @@
 
 #ifndef POCO_FON_INCLUDES_CUH
 #define POCO_FON_INCLUDES_CUH
+
+/* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wshadow"

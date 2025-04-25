@@ -31,6 +31,7 @@
 #define OV_HTS_VS            (0x388C)
 #define OV_X_OUTPUT          (0x3808)
 #define OV_Y_OUTPUT          (0x380A)
+/*
 #define OV_AWB_HCG_B         (0x5280)
 #define OV_AWB_HCG_GB        (0x5282)
 #define OV_AWB_HCG_GR        (0x5284)
@@ -47,6 +48,20 @@
 #define OV_AWB_VS_GB         (0x5882)
 #define OV_AWB_VS_GR         (0x5884)
 #define OV_AWB_VS_R          (0x5886)
+*/
+#define AWB_MBGAIN_L		(0xB806)
+#define AWB_MGBGAIN_L		(0xB808)
+#define AWB_MRGAIN_L		(0xB80A)
+#define AWB_MBGAIN_M		(0xB80C)
+#define AWB_MGBGAIN_M		(0xB80E)
+#define AWB_MRGAIN_M		(0xB810)
+#define AWB_MBGAIN_S		(0xB812)
+#define AWB_MGBGAIN_S		(0xB814)
+#define AWB_MRGAIN_S		(0xB816)
+#define AWB_MBGAIN_VS		(0xB818)
+#define AWB_MGBGAIN_VS		(0xB81A)
+#define AWB_MRGAIN_VS		(0xB81C)
+
 
 #define OV_PLL2_PREDIV0      (0x0326)
 #define OV_PLL2_PREDIV       (0x0323)
@@ -198,7 +213,7 @@ uint32_t group_hold_end_setting[] = {
 	0x3211, 0x40,  // manual lunch on, group hold crc enable
 	0x3208, 0xA0   // delay lunch
 };
-
+#if 0
 uint32_t awb_reg_array_base[] = {
 	0x5280, 0x04,  // AWB_HCG_B_GAIN
 	0x5281, 0x00,
@@ -236,7 +251,38 @@ uint32_t awb_reg_array_base[] = {
 	0x5886, 0x04,  // AWB_VS_R_GAIN
 	0x5887, 0x00,
 };
+#endif
 
+uint32_t awb_reg_array_base[] = {
+	0xB806, 0x01,  // AWB_MBGAIN_L
+	0xB807, 0x7d,
+	0xB808, 0x01,  // AWB_MGBGAIN_L
+	0xB809, 0x00,
+	0xB80A, 0x01,  // AWB_MRGAIN_L
+	0xB80B, 0x00,
+
+	0xB80C, 0x01,  // AWB_MBGAIN_M
+	0xB80D, 0xa0,
+	0xB80E, 0x01,  // AWB_MGBGAIN_M
+	0xB80F, 0x00,
+	0xB810, 0x01,  // AWB_MRGAIN_M
+	0xB811, 0xd0,
+
+	0xB812, 0x01,  // AWB_MBGAIN_S
+	0xB813, 0x30,
+	0xB814, 0x01,  // AWB_MGBGAIN_S
+	0xB815, 0x00,
+	0xB816, 0x01,  // AWB_MRGAIN_S
+	0xB817, 0x90,
+
+	0xB818, 0x01,  // AWB_MBGAIN_VS
+	0xB819, 0xa0,
+	0xB81A, 0x01,  // AWB_MGBGAIN_VS
+	0xB81B, 0x00,
+	0xB81C, 0x01,  // AWB_MRGAIN_VS
+	0xB81D, 0xd0,
+};
+#if 0
 uint32_t ae_reg_array_base[] = {
 	0x3501, 0x01,  // AEC_HCG_EXPO
 	0x3502, 0xc8,
@@ -266,6 +312,33 @@ uint32_t ae_reg_array_base[] = {
 	0x35CA, 0x01,  // AEC_VS_DIGITAL_GAIN
 	0x35CB, 0x00,
 	0x35CC, 0x00,
+};
+#endif
+uint32_t ae_reg_array_base[] = {
+	0xb18c, 0x01,  // AEC_HCG_EXPO
+	0xb18d, 0xc8,
+	0xb190, 0x01,  // AEC_SPD_EXPO
+	0xb191, 0xc8,
+	0xb192, 0x00,  // AEC_VS_EXPO
+	0xb193, 0x01,
+
+	0xb1a6, 0x01,  // AEC_HCG_REAL_GAIN
+	0xb1a7, 0x00,
+	0xb1aa, 0x04,  // AEC_SPD_REAL_GAIN
+	0xb1ab, 0x40,
+	0xb1a8, 0x01,  // AEC_LCG_REAL_GAIN
+	0xb1a9, 0x00,
+	0xb1ac, 0x01,  // AEC_VS_REAL_GAIN
+	0xb1ab, 0x00,
+
+	0xb1ae, 0x01,  // AEC_HCG_DIGITAL_GAIN
+	0xb1af, 0x00,
+	0xb1b2, 0x01,  // AEC_SPD_DIGITAL_GAIN
+	0xb1b3, 0x00,
+	0xb1b0, 0x01,  // AEC_LCG_DIGITAL_GAIN
+	0xb1b1, 0x00,
+	0xb1b4, 0x01,  // AEC_VS_DIGITAL_GAIN
+	0xb1b5, 0x00,
 };
 
 uint32_t emb_data_front_2rows_setting[] = {

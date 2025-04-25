@@ -20,6 +20,7 @@ import com.bosch.wave3.cameratest.CameraTestItf
 import RB.Gnss.Diag.Interfaces.GnssDiagInfo
 import com.bosch.wave3.persistency.PersistencyInterface
 import sw.update.Interfaces.Swdl_Interface
+import RB.VRTE.StateManagement.TriggerOut_Power_State
 package RB.Pt.Diag.Components {
 	
 	component rbCommon {
@@ -45,5 +46,6 @@ package RB.Pt.Diag.Components {
 		require RR_GnssDiagInfo for GnssDiagInfo
 		require RR_PersistencyInterface for PersistencyInterface
 		require RP_Swdl_Interfacee for Swdl_Interface
+		require RP_TriggerOut_Power_State for TriggerOut_Power_State
 	}
 }

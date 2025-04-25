@@ -20,16 +20,16 @@
 #include "ara/runtime.h"
 
 #include "DiagLog.h"
-#include "DiagOSMStateClient.h"
+#include "DiagPowerStateClient.h"
 #include "DiagVMStateClient.h"
 #include "ara/phm/supervised_entities/evm_main.h"
 #include "ara/phm/supervised_entity.h"
 #include "eventHandler.h"
 #include "eventHandlerforAsw.h"
 #include "evmDispacther.h"
-#include "faultLightHandler.h"
+//#include "faultLightHandler.h"
 #include "fidHandler.h"
-#include "remoteDtcReport.h"
+//#include "remoteDtcReport.h"
 #include "shadowModeHandler.h"
 #include "eventConfig.h"
 
@@ -43,60 +43,72 @@ static ara::phm::SupervisedEntity<myLoopCheckpoints> evm_main(evm_inst);
 } // end of namespace Diag
 using Diag::EvM::evm_main;
 
+namespace Diag {
+namespace EvM {
 namespace Executable {
-static std::atomic<bool> stopMain{false};
+static std::atomic<bool> stopEvmMain{false};
 
 static void stop()
 {
     Diag::EvM::evmDispacther::getInstance().stop();
     Diag::EvM::eventHandler::getInstance().stop();
     Diag::EvM::fidHandler::getInstance().stop();
-    // Diag::EvM::eventHandlerforAsw::getInstance().stop();
+    Diag::EvM::eventHandlerforAsw::getInstance().stop();
     Diag::EvM::shadowModeHandler::getInstance().stop();
     Diag::EvM::TimerTaskThread::getInstance().stop();
+    diag::rbcommon::proxy::DiagPowerStateClient::getInstance().unsubscribePowerStateService();
 // #if defined(_WAVE33_P_)
 //     Diag::EvM::faultLightHandler::getInstance().stop();
 // #endif
 }
 
-static void signalHandler(std::int32_t signal)
+static void evmSignalHandler(std::int32_t signal)
 {
     std::ignore = signal;
     stop();
-    Executable::stopMain = true;
+    Diag::EvM::Executable::stopEvmMain = true;
 }
 } // namespace Executable
+} // end of namespace EvM
+} // end of namespace Diag
 
-int main(int argc, char* argv[])
+int main(int argc, char* argv[]) /*PRQA S 1509 #RB_DEVIATION_PJ-W3_rcma_1509*/ /*PRQA S 1510 #RB_DEVIATION_PJ-W3_rcma_1510*/ // PRQA S 2427 #RB_DEVIATION_PJ-W3_qacpp_2427
 {
     const std::string APP_NAME{"/EvM"}; // unique identifier
 
     ara::log::LogLevel logLevel = ara::log::LogLevel::kVerbose;
-    if (2 == argc)
+    if (argv == nullptr)
     {
-        if (0 == strncmp(DiagLogger::VERBOSE, argv[1], strlen(DiagLogger::VERBOSE)))
+        logLevel = ara::log::LogLevel::kWarn;
+    }
+    else
+    {
+        if (2 == argc)
         {
-            logLevel = ara::log::LogLevel::kVerbose;
-        }
-        else if (0 == strncmp(DiagLogger::DEBUG, argv[1], strlen(DiagLogger::DEBUG)))
-        {
-            logLevel = ara::log::LogLevel::kDebug;
-        }
-        else if (0 == strncmp(DiagLogger::INFO, argv[1], strlen(DiagLogger::INFO)))
-        {
-            logLevel = ara::log::LogLevel::kInfo;
-        }
-        else if (0 == strncmp(DiagLogger::WARNING, argv[1], strlen(DiagLogger::WARNING)))
-        {
-            logLevel = ara::log::LogLevel::kWarn;
-        }
-        else if (0 == strncmp(DiagLogger::ERROR, argv[1], strlen(DiagLogger::ERROR)))
-        {
-            logLevel = ara::log::LogLevel::kError;
-        }
-        else
-        {
-            logLevel = ara::log::LogLevel::kWarn;
+            if (0 == strncmp(DiagLogger::VERBOSE, argv[1], strlen(DiagLogger::VERBOSE)))
+            {
+                logLevel = ara::log::LogLevel::kVerbose;
+            }
+            else if (0 == strncmp(DiagLogger::DEBUG, argv[1], strlen(DiagLogger::DEBUG)))
+            {
+                logLevel = ara::log::LogLevel::kDebug;
+            }
+            else if (0 == strncmp(DiagLogger::INFO, argv[1], strlen(DiagLogger::INFO)))
+            {
+                logLevel = ara::log::LogLevel::kInfo;
+            }
+            else if (0 == strncmp(DiagLogger::WARNING, argv[1], strlen(DiagLogger::WARNING)))
+            {
+                logLevel = ara::log::LogLevel::kWarn;
+            }
+            else if (0 == strncmp(DiagLogger::ERROR, argv[1], strlen(DiagLogger::ERROR)))
+            {
+                logLevel = ara::log::LogLevel::kError;
+            }
+            else
+            {
+                logLevel = ara::log::LogLevel::kWarn;
+            }
         }
     }
 
@@ -118,19 +130,18 @@ int main(int argc, char* argv[])
     evm_main.ReportCheckpoint(ara::phm::supervised_entities::evm_main::Checkpoints::main_start);
     DIAG_LOG_I << "ReportCheckpoint state main_start";
 
-    std::ignore = std::signal(SIGINT, &Executable::signalHandler);
-    std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
+    std::ignore = std::signal(SIGINT, &Diag::EvM::Executable::evmSignalHandler);
+    std::ignore = std::signal(SIGTERM, &Diag::EvM::Executable::evmSignalHandler);
 
     try
     {
         std::ignore = Diag::DiagVMStateClient::getInstance("EvM");
-        std::ignore = Diag::DiagOSMStateClient::getInstance();
+        std::ignore = diag::rbcommon::proxy::DiagPowerStateClient::getInstance();
         std::ignore = Diag::EvM::evmDispacther::getInstance();
         Diag::EvM::evmDebounce::createInstance(Diag::EvM::evtDebounceMap);
         Diag::EvM::eventHandler::createInstance(Diag::EvM::evtSoc2McuMap);
         std::ignore = Diag::EvM::fidHandler::getInstance();
-        //TODO
-        //Diag::EvM::eventHandlerforAsw::createInstance(Diag::EvM::evtAsw2McuMap);
+        Diag::EvM::eventHandlerforAsw::createInstance(Diag::EvM::evtAsw2McuMap);
         std::ignore = Diag::EvM::shadowModeHandler::getInstance();
         Diag::DiagVMStateClient::getInstance("EvM").registVMClient("Exe_EvM", 1);
 // #if defined(_WAVE33_P_)
@@ -162,7 +173,7 @@ int main(int argc, char* argv[])
 //     Diag::EvM::faultLightHandler::getInstance().start();
 // #endif
 
-    while (Executable::stopMain == false)
+    while (Diag::EvM::Executable::stopEvmMain == false)
     {
         evm_main.ReportCheckpoint(ara::phm::supervised_entities::evm_main::Checkpoints::alive_checkpoint);
         std::this_thread::sleep_for(std::chrono::milliseconds(500));

@@ -34,7 +34,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseRevert::CampaignPhaseRevert(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kReverting, event)
+    : CampaignPhaseBase{paraRef, PhaseId::kReverting, event}
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseRevert";
@@ -82,7 +82,7 @@ PhaseId CampaignPhaseRevert::updateFinish(Message& msg)
     return changeSts(stsId);
 }
 
-CampaignPhaseRevert::StsId CampaignPhaseRevert::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId)
+CampaignPhaseRevert::StsId CampaignPhaseRevert::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
     StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;

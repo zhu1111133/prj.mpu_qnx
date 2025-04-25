@@ -16,6 +16,7 @@
 #include "ara/sm/triggerinout_vmstate_proxy.h"
 #include "ara/sm/impl_type_functiongroupstateresulttype.h"
 #include "ara/sm/triggerout_power_state_proxy.h"
+#include "ara/sm/triggerin_diag_reset_request_proxy.h"
 
 #include "ara/diag/cancellation_handler.h"
 #include "ara/diag/ecu_reset_request.h"
@@ -23,7 +24,7 @@
 
 //#include "bosch/vrte/dia/rb_diag_udsservices/ara_com/servicehandler/servicehandler_proxy.h"
 
-#include "esm/EcuModeFormat.hpp"
+
 
 #include "utilitymacros.hpp"
 #include "LcmCore.hpp"
@@ -51,13 +52,13 @@ public:
 
     ara::core::Future<ara::sm::SysModeType> SetSocMode(ara::sm::SysModeType sys_mode);
     ara::core::Future<ara::sm::OutputgetVMState> GetVMState();
-    ara::core::Future<GenericEcuModeNotifierType> GetECUState();
+    ara::core::Future<ara::sm::EcuModeType> GetECUState();
 
     ara::core::Future<ara::sm::update_request::OutputStartUpdateSession> RequestUpdateSessionForNextBoot();
     ara::core::Future<ara::sm::CustomResetRequestDataType> CustomResetRequest();
 
     void DiagActiveRequest();
-
+    ara::core::Future<ara::sm::OutputDiagResetRequest> DiagResetRequest(ara::sm::diagResetType f_reset_type);
     void DiagEcuResetRequest(bool hard);
 private:
     bool initSocModeSetProxy();
@@ -67,6 +68,7 @@ private:
     bool initUpdateSessionProxy();
     bool initCustomResetProxy();
     bool initDiagActiveProxy();
+    bool initDiagResetRequestProxy();
     bool initDiagEcuResetRequestProxy();
 
     bool initPowerStateReceiver();
@@ -167,7 +169,7 @@ private:
     std::shared_ptr<ara::sm::proxy::TriggerIn_Diag_Active_RequestProxy> _diag_active_proxy;
     std::shared_ptr<ara::sm::proxy::TriggerOut_Power_StateProxy> _power_state_receiver;
     //std::shared_ptr<ServiceHandlerProxy> _diag_ecu_reset_request_proxy;
-
+    std::shared_ptr<ara::sm::proxy::TriggerIn_Diag_Reset_RequestProxy> _diag_reset_request_proxy;
 };
 
 }  // namespace tester

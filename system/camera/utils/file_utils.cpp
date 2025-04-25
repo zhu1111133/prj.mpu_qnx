@@ -110,3 +110,76 @@ int32_t disp_save_file(const char* filename, uint8_t** buf, uint64_t *size, uint
     printf("Dumpfile(%s) successed\n", filename);
     return 0;
 }
+
+int dumpToFile2plane(char *filename, char *srcBuf, char *srcBuf1, unsigned int size, unsigned int size1)
+{
+	FILE *yuvFd = NULL;
+	char *buffer = NULL;
+
+	yuvFd = fopen(filename, "w+");
+
+	if (yuvFd == NULL) {
+		printf("open(%s) fail", filename);
+		return -1;
+	}
+
+	buffer = (char *)malloc(size + size1);
+
+	if (buffer == NULL) {
+		printf("ERR:malloc file");
+		fclose(yuvFd);
+		return -1;
+	}
+
+	memcpy(buffer, srcBuf, size);
+	memcpy(buffer + size, srcBuf1, size1);
+
+	fflush(stdout);
+	fwrite(buffer, 1, size + size1, yuvFd);
+	fflush(yuvFd);
+
+	if (yuvFd)
+		fclose(yuvFd);
+	if (buffer)
+		free(buffer);
+
+	return 0;
+}
+
+int dumpToFile(char *filename, char *srcBuf, unsigned int size)
+{
+	FILE *yuvFd = NULL;
+	char *buffer = NULL;
+
+	yuvFd = fopen(filename, "w+");
+
+	if (yuvFd == NULL) {
+		printf("ERRopen(%s) fail", filename);
+		return -1;
+	}
+
+	buffer = (char *)malloc(size);
+
+	if (buffer == NULL) {
+		printf(":malloc file");
+		fclose(yuvFd);
+		return -1;
+	}
+
+	memcpy(buffer, srcBuf, size);
+
+	fflush(stdout);
+
+	fwrite(buffer, 1, size, yuvFd);
+
+	fflush(yuvFd);
+
+	if (yuvFd)
+		fclose(yuvFd);
+	if (buffer)
+		free(buffer);
+
+	printf("filedump(%s, size(%d) is successed\n", filename, size);
+
+	return 0;
+}

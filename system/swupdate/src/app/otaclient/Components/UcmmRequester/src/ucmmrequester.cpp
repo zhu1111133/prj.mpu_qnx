@@ -161,8 +161,8 @@ using bosch::bsw::swupdate::com::MessageInfo;
 using bosch::bsw::swupdate::com::MsgType;
 
 UCMMRequester::UCMMRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr, Int32 payloadSize)
-    : EventService(std::move(eventPtr), "UCMMRequester")
-    , RequesterBase(paraRef.log, ota_const::UCMM_PROXY_NAME)
+    : EventService{std::move(eventPtr), "UCMMRequester"}
+    , RequesterBase{paraRef.log, ota_const::UCMM_PROXY_NAME}
     , m_paraRef{paraRef}
     , m_transferStatus{TransferStateType::kIdle}
     , m_endCheckCampaignFlag{false}
@@ -473,7 +473,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(String("transfer ") + pkgPtr->getPackageName());
 
     /* Software Package Transfer */
-    TransferIdType softwarePackageId;
+    TransferIdType softwarePackageId{};
     Log_Info(m_paraRef.log) << "transferring " << pkgPtr->getPackageFullPath();
 
     /* TransferStart */

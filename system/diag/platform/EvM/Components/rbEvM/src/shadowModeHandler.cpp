@@ -44,10 +44,10 @@ void shadowModeHandler::receivedItcMsg(const std::vector<uint8_t>& data, const i
 
     std::string itcstring = R"json(
     {
-        "ts": 0,
+        "timestamp": 0,
         "tid": 100031,
         "inf": "ITC happen",
-        "ext":{
+        "extra":{
             "Itccode":""
         }
     }
@@ -66,7 +66,7 @@ void shadowModeHandler::receivedItcMsg(const std::vector<uint8_t>& data, const i
 
     DIAG_LOG_W << "rev ItcMsg data: " << v_str.substr(i);
 
-    std::ignore = itcstring.insert(itcstring.cbegin() + itcstring.find("\"Itccode\":") + 11,std::begin(v_str), std::end(v_str));
+    std::ignore = itcstring.insert(itcstring.cbegin() + itcstring.find("\"Itccode\":") + 11,std::begin(v_str), std::end(v_str)); //PRQA S 3000 #RB_DEVIATION_PJ-W3_qacpp_3000
 
     auto allocate_result = this->ItcDataTransfer.Allocate();
     auto itcMsg = std::move(allocate_result).Value();
@@ -86,6 +86,12 @@ void shadowModeHandler::checkItcMsgStatus(void)
     DIAG_LOG_W << "check itc msg status";
 
     std::ignore = evmDispacther::getInstance().sendIncMsg(true, MASTER_MCU, CHECK_ITC_MESSAGE,v);
+
+#ifdef VRTE_R2408
+    ara::core::Promise<void> promise;
+    promise.set_value();
+    return promise.get_future();
+#endif
 }
 
 void shadowModeHandler::stop()

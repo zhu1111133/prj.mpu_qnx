@@ -262,7 +262,7 @@ TEST_F(CampaignPhaseFinishTest, vsmVehicleCheck_wrong_msg_type)
 TEST_F(CampaignPhaseFinishTest, vsmVehicleCheck_errormsg)
 {
     bool solution{false};
-    VsmVehicleCheckReq reqMsg{std::move(solution)};
+    VsmVehicleCheckReq reqMsg{solution};
     reqMsg.setErrCode(ErrorCode::InsufficientMemory);
     PhaseId phase = finish->vsmVehicleCheck(reqMsg);
     ASSERT_EQ(phase, PhaseId::kFinishing);
@@ -280,7 +280,7 @@ TEST_F(CampaignPhaseFinishTest, vehicleCheckDone_wrong_msg_type)
 {
     // wrong message type
     bool solution{false};
-    VsmVehicleCheckReq reqMsg{std::move(solution)};
+    VsmVehicleCheckReq reqMsg{solution};
     PhaseId phase = finish->vehicleCheckDone(reqMsg);
     ASSERT_EQ(phase, PhaseId::kFinishing);
     ASSERT_EQ(finish->m_stsId, CampaignPhaseFinish::StsId::kIdle);

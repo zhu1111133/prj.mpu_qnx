@@ -64,38 +64,38 @@ typedef long ssize_t; /* byte count or error */
 /**
  * Error codes
  */
-const int ZIP_ENOINIT = -1;      // not initialized
-const int ZIP_EINVENTNAME = -2;  // invalid entry name
-const int ZIP_ENOENT = -3;       // entry not found
-const int ZIP_EINVMODE = -4;     // invalid zip mode
-const int ZIP_EINVLVL = -5;      // invalid compression level
-const int ZIP_ENOSUP64 = -6;     // no zip 64 support
-const int ZIP_EMEMSET = -7;      // memset error
-const int ZIP_EWRTENT = -8;      // cannot write data to entry
-const int ZIP_ETDEFLINIT = -9;   // cannot initialize tdefl compressor
-const int ZIP_EINVIDX = -10;     // invalid index
-const int ZIP_ENOHDR = -11;      // header not found
-const int ZIP_ETDEFLBUF = -12;   // cannot flush tdefl buffer
-const int ZIP_ECRTHDR = -13;     // cannot create entry header
-const int ZIP_EWRTHDR = -14;     // cannot write entry header
-const int ZIP_EWRTDIR = -15;     // cannot write to central dir
-const int ZIP_EOPNFILE = -16;    // cannot open file
-const int ZIP_EINVENTTYPE = -17; // invalid entry type
-const int ZIP_EMEMNOALLOC = -18; // extracting data using no memory allocation
-const int ZIP_ENOFILE = -19;     // file not found
-const int ZIP_ENOPERM = -20;     // no permission
-const int ZIP_EOOMEM = -21;      // out of memory
-const int ZIP_EINVZIPNAME = -22; // invalid zip archive name
-const int ZIP_EMKDIR = -23;      // make dir error
-const int ZIP_ESYMLINK = -24;    // symlink error
-const int ZIP_ECLSZIP = -25;     // close archive error
-const int ZIP_ECAPSIZE = -26;    // capacity size too small
-const int ZIP_EFSEEK = -27;      // fseek error
-const int ZIP_EFREAD = -28;      // fread error
-const int ZIP_EFWRITE = -29;     // fwrite error
-const int ZIP_ERINIT = -30;      // cannot initialize reader
-const int ZIP_EWINIT = -31;      // cannot initialize writer
-const int ZIP_EWRINIT = -32;     // cannot initialize writer from reader
+constexpr int ZIP_ENOINIT = -1;      // not initialized
+constexpr int ZIP_EINVENTNAME = -2;  // invalid entry name
+constexpr int ZIP_ENOENT = -3;       // entry not found
+constexpr int ZIP_EINVMODE = -4;     // invalid zip mode
+constexpr int ZIP_EINVLVL = -5;      // invalid compression level
+constexpr int ZIP_ENOSUP64 = -6;     // no zip 64 support
+constexpr int ZIP_EMEMSET = -7;      // memset error
+constexpr int ZIP_EWRTENT = -8;      // cannot write data to entry
+constexpr int ZIP_ETDEFLINIT = -9;   // cannot initialize tdefl compressor
+constexpr int ZIP_EINVIDX = -10;     // invalid index
+constexpr int ZIP_ENOHDR = -11;      // header not found
+constexpr int ZIP_ETDEFLBUF = -12;   // cannot flush tdefl buffer
+constexpr int ZIP_ECRTHDR = -13;     // cannot create entry header
+constexpr int ZIP_EWRTHDR = -14;     // cannot write entry header
+constexpr int ZIP_EWRTDIR = -15;     // cannot write to central dir
+constexpr int ZIP_EOPNFILE = -16;    // cannot open file
+constexpr int ZIP_EINVENTTYPE = -17; // invalid entry type
+constexpr int ZIP_EMEMNOALLOC = -18; // extracting data using no memory allocation
+constexpr int ZIP_ENOFILE = -19;     // file not found
+constexpr int ZIP_ENOPERM = -20;     // no permission
+constexpr int ZIP_EOOMEM = -21;      // out of memory
+constexpr int ZIP_EINVZIPNAME = -22; // invalid zip archive name
+constexpr int ZIP_EMKDIR = -23;      // make dir error
+constexpr int ZIP_ESYMLINK = -24;    // symlink error
+constexpr int ZIP_ECLSZIP = -25;     // close archive error
+constexpr int ZIP_ECAPSIZE = -26;    // capacity size too small
+constexpr int ZIP_EFSEEK = -27;      // fseek error
+constexpr int ZIP_EFREAD = -28;      // fread error
+constexpr int ZIP_EFWRITE = -29;     // fwrite error
+constexpr int ZIP_ERINIT = -30;      // cannot initialize reader
+constexpr int ZIP_EWINIT = -31;      // cannot initialize writer
+constexpr int ZIP_EWRINIT = -32;     // cannot initialize writer from reader
 
 /**
  * Looks up the error message string corresponding to an error number.

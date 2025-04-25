@@ -107,6 +107,7 @@
                         <PROCESS-TO-MACHINE-MAPPING>
                           <SHORT-NAME>Proc_Exe_DvDiagService_FlexibleSafety_Mapping</SHORT-NAME>
                           <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PERSISTENCY-CENTRAL-STORAGE-URI>/persist/metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_DvDiagService</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>

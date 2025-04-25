@@ -34,8 +34,8 @@ constexpr UInt32 kVpkgBlockSize = 640U;
 constexpr UInt32 kSwPkgBlockSize = 4096U;
 
 UCMMProvider::UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const ara::com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
-    : EventService(std::move(eventPtr), "UCMMProvider")
-    , ara::ucm::vpkgmgr::skeleton::VehiclePackageManagementSkeleton(instance, mode)
+    : EventService{std::move(eventPtr), "UCMMProvider"}
+    , ara::ucm::vpkgmgr::skeleton::VehiclePackageManagementSkeleton{instance, mode}
     , m_paraRef{paraRef}
     , m_transferState{TransferStateType::kSyncing}  // not use kIdle, otherwise it might trigger OTAClient UcmmUpdateFinishReq
 {
@@ -190,9 +190,8 @@ Future<TransferVehiclePackageOutput> UCMMProvider::TransferVehiclePackage(const 
     const std::uint64_t size = input0;
     ara::core::Promise<TransferVehiclePackageOutput> p;
     ara::core::Future<TransferVehiclePackageOutput> f = p.get_future();
-    std::uint64_t pkgsize = size;
 
-    auto msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(std::move(pkgsize));
+    auto msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(size);
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -212,8 +211,7 @@ Future<TransferDataOutput> UCMMProvider::TransferData(const TransferIdType input
     ara::core::Future<TransferDataOutput> f = p.get_future();
     TransferIdType tid = id;
     ByteVectorType blockdata = data;
-    std::uint64_t counter = blockCounter;
-    auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(blockdata), std::move(counter));
+    auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(blockdata), blockCounter);
     //Log_Trace(m_paraRef.log) << "setMsgId for TransferData";
     const SeqId sid = getEvent().setMsgId(*msgPtr.get());
     //Log_Trace(m_paraRef.log) << "safeMapEmplace for TransferData " << sid;
@@ -310,8 +308,7 @@ Future<VpmCancelCampaignOutput> UCMMProvider::CancelCampaign(const bool input0)
     const bool DisableCampaign = input0;
     ara::core::Promise<VpmCancelCampaignOutput> p;
     ara::core::Future<VpmCancelCampaignOutput> f = p.get_future();
-    bool DisableCampaign_local = DisableCampaign;
-    auto msgPtr = std::make_unique<VpmCancelCampaignReq>(std::move(DisableCampaign_local));
+    auto msgPtr = std::make_unique<VpmCancelCampaignReq>(DisableCampaign);
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -549,7 +546,7 @@ void UCMMProvider::resTransferStart(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const VpmTransferStartRes* const vpmres = dynamic_cast<VpmTransferStartRes*>(&msg);
         if (vpmres != nullptr) {
-            TransferStartOutput out;
+            TransferStartOutput out{};
             out.transfer_id = vpmres->getTransferId();
             out.BlockSize = kSwPkgBlockSize;
             auto pr = safeMapAt(vpmres->getSeqId());

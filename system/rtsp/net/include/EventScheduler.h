@@ -2,10 +2,11 @@
 #include <vector>
 #include <queue>
 
-#include "Mutex.h"
+#include <mutex>
 #include "Event.h"
 #include "ScheduledTask.h"
 #include "SelectPoller.h"
+#include "ScheduledTask.h"
 
 class EventScheduler
 {
@@ -18,26 +19,23 @@ public:
     virtual ~EventScheduler();
 
     bool addTriggerEvent(TriggerEvent* event);
-    void addTimedEventRunEvery(TimerEvent* event, ScheduledTask::TimeInterval interval);
-    bool removeTimedEvent(uint32_t timerId);
+    TaskToken addScheduleTask(TimerEvent* event, ScheduledTask::TimeInterval interval);
+    bool removeScheduleTask(TaskToken taskId);
     bool addIOEvent(IOEvent* event);
     bool updateIOEvent(IOEvent* event);
     bool removeIOEvent(IOEvent* event);
 
     void loop();
 
-    void runInLocalThread(Callback callBack, void* arg);
-    void handleOtherEvent();
-
 private:
     void handleTriggerEvents();
 
 private:
-    bool mQuit;
-    SelectPoller* mPoller;
-    DelayQueue *mDelayQueue;
+    bool                       mQuit;
+    SelectPoller*              mPoller;
+    DelayQueue*                mDelayQueue;
     std::vector<TriggerEvent*> mTriggerEvents;
 
-    std::queue<std::pair<Callback, void*> > mCallBackQueue;
-    Mutex* mMutex;
+    std::queue<std::pair<Callback, void*>> mCallBackQueue;
+    std::mutex                             mMutex;
 };

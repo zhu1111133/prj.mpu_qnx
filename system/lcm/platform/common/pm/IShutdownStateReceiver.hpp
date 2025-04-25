@@ -4,45 +4,43 @@
 #include <map>
 #include <sstream>
 #include <mutex>
+#include <array>
+#include <string>
 
 namespace stm
 {
 namespace pm
 {
-
 enum class ShutdownType : uint8_t
-{
+ {
     IDLE = 0,
     APP_SHUTDOWN_START,
     BSW_SHUTDOWN_START,
     MACHINE_FG_SHUTDOWN_START,
     MACHINE_FG_SHUTDOWN_END,
-    P2_SHUTDOWN_START
+    P2_SHUTDOWN_START,
+    COUNT
 };
 
-inline std::map<ShutdownType, std::string>& getShutdownTypeMap() {
-    static std::once_flag initFlag;
-    static std::map<ShutdownType, std::string> strCodeMap;
+constexpr std::array<const char*, static_cast<size_t>(ShutdownType::COUNT)> strCodeArray = {{
+    "IDLE",
+    "APP_SHUTDOWN_START",
+    "BSW_SHUTDOWN_START",
+    "MACHINE_FG_SHUTDOWN_START",
+    "MACHINE_FG_SHUTDOWN_END",
+    "P2_SHUTDOWN_START"
+}};
 
-    std::call_once(initFlag, []() {
-        strCodeMap[ShutdownType::IDLE] = "IDLE";
-        strCodeMap[ShutdownType::APP_SHUTDOWN_START] = "APP_SHUTDOWN_START";
-        strCodeMap[ShutdownType::BSW_SHUTDOWN_START] = "BSW_SHUTDOWN_START";
-        strCodeMap[ShutdownType::MACHINE_FG_SHUTDOWN_START] = "MACHINE_FG_SHUTDOWN_START";
-        strCodeMap[ShutdownType::MACHINE_FG_SHUTDOWN_END] = "MACHINE_FG_SHUTDOWN_END";
-        strCodeMap[ShutdownType::P2_SHUTDOWN_START] = "P2_SHUTDOWN_START";
-    });
 
-    return strCodeMap;
-}
-
-inline std::ostream& operator<<(std::ostream& out, const ShutdownType& value) {
-    const auto& strCodeMap = getShutdownTypeMap();
-
-    if (strCodeMap.count(value) == 0UL) {
+inline std::ostream& operator<<(std::ostream& out, const ShutdownType& value)
+{
+    if (static_cast<size_t>(value) < strCodeArray.size())
+    {
+        out << strCodeArray[static_cast<size_t>(value)];
+    }
+    else
+    {
         out << "Unknown ShutdownType: " << static_cast<int>(value);
-    } else {
-        out << strCodeMap.at(value);
     }
 
     return out;

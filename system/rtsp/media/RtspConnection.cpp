@@ -8,29 +8,30 @@
 #include "MediaSession.h"
 #include <stdio.h>
 
-static void getPeerIp(int sockfd, std::string &ip)
+static void getPeerIp(int sockfd, std::string& ip)
 {
     struct sockaddr_in addr;
-    socklen_t addrlen = sizeof(struct sockaddr_in);
-    getpeername(sockfd, (struct sockaddr *)&addr, &addrlen);
+    socklen_t          addrlen = sizeof(struct sockaddr_in);
+    getpeername(sockfd, (struct sockaddr*)&addr, &addrlen);
     ip = inet_ntoa(addr.sin_addr);
 }
 
-RtspConnection *RtspConnection::createNew(RtspServer *rtspServer, int sockfd)
+RtspConnection* RtspConnection::createNew(RtspServer* rtspServer, int sockfd)
 {
     return new RtspConnection(rtspServer, sockfd);
 }
 
-RtspConnection::RtspConnection(RtspServer *rtspServer, int sockfd) : TcpConnection(rtspServer->envir(), sockfd),
-                                                                     mRtspServer(rtspServer),
-                                                                     mMethod(NONE),
-                                                                     mTrackId(MediaSession::TrackIdNone),
-                                                                     mSessionId(rand()),
-                                                                     mIsRtpOverTcp(false)
+RtspConnection::RtspConnection(RtspServer* rtspServer, int sockfd)
+    : TcpConnection(rtspServer->envir(), sockfd)
+    , mRtspServer(rtspServer)
+    , mMethod(NONE)
+    , mTrackId(MediaSession::TrackIdNone)
+    , mSessionId(rand())
+    , mIsRtpOverTcp(false)
 {
     for (int i = 0; i < MEDIA_MAX_TRACK_NUM; ++i)
     {
-        mRtpInstances[i] = nullptr;
+        mRtpInstances[i]  = nullptr;
         mRtcpInstances[i] = nullptr;
     }
 
@@ -71,7 +72,8 @@ void RtspConnection::handleReadBytes()
     ret = parseRequest();
     if (ret != true)
     {
-        printf("failed to parse request\n");
+        LOG_ERROR("failed to parse request");
+        LOG_ERROR("request content %s ", mInputBuffer.peek());
         goto err;
     }
 
@@ -98,7 +100,7 @@ void RtspConnection::handleReadBytes()
             goto err;
         break;
     case GET_PARAMETER:
-        if (handleCmdGetParamter() != true)
+        if (handleCmdGetParameter() != true)
             goto err;
         break;
     default:
@@ -115,8 +117,8 @@ bool RtspConnection::parseRequest()
 {
     bool ret;
 
-    /* 解析第一行 */
-    const char *crlf = mInputBuffer.findCRLF();
+    /* parse first line */
+    const char* crlf = mInputBuffer.findCRLF();
     if (crlf == nullptr)
     {
         mInputBuffer.retrieveAll();
@@ -130,7 +132,6 @@ bool RtspConnection::parseRequest()
     }
     mInputBuffer.retrieveUntil(crlf + 2);
 
-    /* 解析剩下的内容 */
     crlf = mInputBuffer.findLastCrlf();
     if (crlf == nullptr)
     {
@@ -148,12 +149,12 @@ bool RtspConnection::parseRequest()
     return true;
 }
 
-bool RtspConnection::parseRequest1(const char *begin, const char *end)
+bool RtspConnection::parseRequest1(const char* begin, const char* end)
 {
     std::string message(begin, end);
-    char method[64] = {0};
-    char url[512] = {0};
-    char version[64] = {0};
+    char        method[64]  = {0};
+    char        url[512]    = {0};
+    char        version[64] = {0};
 
     if (sscanf(message.c_str(), "%s %s %s", method, url, version) != 3)
     {
@@ -168,6 +169,8 @@ bool RtspConnection::parseRequest1(const char *begin, const char *end)
         mMethod = SETUP;
     else if (!strcmp(method, "PLAY"))
         mMethod = PLAY;
+    else if (!strcmp(method, "PAUSE"))
+        mMethod = PAUSE;
     else if (!strcmp(method, "TEARDOWN"))
         mMethod = TEARDOWN;
     else if (!strcmp(method, "GET_PARAMETER"))
@@ -183,9 +186,9 @@ bool RtspConnection::parseRequest1(const char *begin, const char *end)
         return false;
     }
 
-    uint16_t port = 0;
-    char ip[64] = {0};
-    char suffix[64] = {0};
+    uint16_t port       = 0;
+    char     ip[64]     = {0};
+    char     suffix[64] = {0};
 
     if (sscanf(url + 7, "%[^:]:%hu/%s", ip, &port, suffix) == 3)
     {
@@ -199,13 +202,13 @@ bool RtspConnection::parseRequest1(const char *begin, const char *end)
         return false;
     }
 
-    mUrl = url;
+    mUrl    = url;
     mSuffix = suffix;
 
     return true;
 }
 
-bool RtspConnection::parseCSeq(std::string &message)
+bool RtspConnection::parseCSeq(std::string& message)
 {
     std::size_t pos = message.find("CSeq");
     if (pos != std::string::npos)
@@ -219,7 +222,7 @@ bool RtspConnection::parseCSeq(std::string &message)
     return false;
 }
 
-bool RtspConnection::parseAccept(std::string &message)
+bool RtspConnection::parseAccept(std::string& message)
 {
     if ((message.rfind("Accept") == std::string::npos) || (message.rfind("sdp") == std::string::npos))
     {
@@ -229,7 +232,7 @@ bool RtspConnection::parseAccept(std::string &message)
     return true;
 }
 
-bool RtspConnection::parseTransport(std::string &message)
+bool RtspConnection::parseTransport(std::string& message)
 {
     std::size_t pos = message.find("Transport");
     if (pos != std::string::npos)
@@ -239,8 +242,7 @@ bool RtspConnection::parseTransport(std::string &message)
             uint8_t rtpChannel, rtcpChannel;
             mIsRtpOverTcp = true;
 
-            if (sscanf(message.c_str() + pos, "%*[^;];%*[^;];%*[^=]=%hhu-%hhu",
-                       &rtpChannel, &rtcpChannel) != 2)
+            if (sscanf(message.c_str() + pos, "%*[^;];%*[^;];%*[^=]=%hhu-%hhu", &rtpChannel, &rtcpChannel) != 2)
             {
                 return false;
             }
@@ -254,8 +256,7 @@ bool RtspConnection::parseTransport(std::string &message)
             uint16_t rtpPort = 0, rtcpPort = 0;
             if (((message.find("unicast", pos)) != std::string::npos))
             {
-                if (sscanf(message.c_str() + pos, "%*[^;];%*[^;];%*[^=]=%hu-%hu",
-                           &rtpPort, &rtcpPort) != 2)
+                if (sscanf(message.c_str() + pos, "%*[^;];%*[^;];%*[^=]=%hu-%hu", &rtpPort, &rtcpPort) != 2)
                 {
                     return false;
                 }
@@ -267,7 +268,7 @@ bool RtspConnection::parseTransport(std::string &message)
             else
                 return false;
 
-            mPeerRtpPort = rtpPort;
+            mPeerRtpPort  = rtpPort;
             mPeerRtcpPort = rtcpPort;
         }
         else
@@ -300,7 +301,7 @@ bool RtspConnection::parseMediaTrack()
     return false;
 }
 
-bool RtspConnection::parseSessionId(std::string &message)
+bool RtspConnection::parseSessionId(std::string& message)
 {
     std::size_t pos = message.find("Session");
     if (pos != std::string::npos)
@@ -314,7 +315,7 @@ bool RtspConnection::parseSessionId(std::string &message)
     return false;
 }
 
-bool RtspConnection::parseRequest2(const char *begin, const char *end)
+bool RtspConnection::parseRequest2(const char* begin, const char* end)
 {
     std::string message(begin, end);
 
@@ -337,6 +338,11 @@ bool RtspConnection::parseRequest2(const char *begin, const char *end)
 
     if (mMethod == PLAY)
         return parseSessionId(message);
+    if (mMethod == PAUSE)
+    {
+        LOG_DEBUG("unsupported method ");
+        return false;
+    }
 
     if (mMethod == TEARDOWN)
         return true;
@@ -349,12 +355,14 @@ bool RtspConnection::parseRequest2(const char *begin, const char *end)
 
 bool RtspConnection::handleCmdOption()
 {
-    snprintf(mBuffer, sizeof(mBuffer),
-             "RTSP/1.0 200 OK\r\n"
-             "CSeq: %u\r\n"
-             "Public: OPTIONS, DESCRIBE, SETUP, TEARDOWN, PLAY\r\n"
-             "\r\n",
-             mCSeq);
+    snprintf(
+        mBuffer,
+        sizeof(mBuffer),
+        "RTSP/1.0 200 OK\r\n"
+        "CSeq: %u\r\n"
+        "Public: OPTIONS, DESCRIBE, SETUP, TEARDOWN, PLAY\r\n"
+        "\r\n",
+        mCSeq);
 
     if (sendMessage(mBuffer, strlen(mBuffer)) < 0)
         return false;
@@ -364,27 +372,29 @@ bool RtspConnection::handleCmdOption()
 
 bool RtspConnection::handleCmdDescribe()
 {
-    MediaSession *session = mRtspServer->loopupMediaSession(mSuffix);
+    MediaSession* session = mRtspServer->lookupMediaSession(mSuffix);
     if (!session)
     {
-        printf("can't loop up %s session\n", mSuffix.c_str());
+        LOG_DEBUG("can't look up %s session", mSuffix.c_str());
         return false;
     }
 
-    mSession = session;
+    mSession        = session;
     std::string sdp = session->generateSDPDescription();
 
-    memset((void *)mBuffer, 0, sizeof(mBuffer));
-    snprintf((char *)mBuffer, sizeof(mBuffer),
-             "RTSP/1.0 200 OK\r\n"
-             "CSeq: %u\r\n"
-             "Content-Length: %u\r\n"
-             "Content-Type: application/sdp\r\n"
-             "\r\n"
-             "%s",
-             mCSeq,
-             (unsigned int)sdp.size(),
-             sdp.c_str());
+    memset((void*)mBuffer, 0, sizeof(mBuffer));
+    snprintf(
+        (char*)mBuffer,
+        sizeof(mBuffer),
+        "RTSP/1.0 200 OK\r\n"
+        "CSeq: %u\r\n"
+        "Content-Length: %u\r\n"
+        "Content-Type: application/sdp\r\n"
+        "\r\n"
+        "%s",
+        mCSeq,
+        (unsigned int)sdp.size(),
+        sdp.c_str());
 
     if (sendMessage(mBuffer, strlen(mBuffer)) < 0)
         return false;
@@ -400,10 +410,10 @@ bool RtspConnection::handleCmdSetup()
         return false;
     }
 
-    MediaSession *session = mRtspServer->loopupMediaSession(sessionName);
+    MediaSession* session = mRtspServer->lookupMediaSession(sessionName);
     if (!session)
     {
-        printf("can't loop up %s session\n", sessionName);
+        LOG_DEBUG("can't look up %s session", sessionName);
         return false;
     }
 
@@ -412,66 +422,70 @@ bool RtspConnection::handleCmdSetup()
 
     if (session->isStartMulticast())
     {
-        snprintf((char *)mBuffer, sizeof(mBuffer),
-                 "RTSP/1.0 200 OK\r\n"
-                 "CSeq: %d\r\n"
-                 "Transport: RTP/AVP;multicast;"
-                 "destination=%s;source=%s;port=%d-%d;ttl=255\r\n"
-                 "Session: %08x\r\n"
-                 "\r\n",
-                 mCSeq,
-                 session->getMulticastDestAddr().c_str(),
-                 sockets::getLocalIp().c_str(),
-                 session->getMulticastDestRtpPort(mTrackId),
-                 session->getMulticastDestRtpPort(mTrackId) + 1,
-                 mSessionId);
+        snprintf(
+            (char*)mBuffer,
+            sizeof(mBuffer),
+            "RTSP/1.0 200 OK\r\n"
+            "CSeq: %d\r\n"
+            "Transport: RTP/AVP;multicast;"
+            "destination=%s;source=%s;port=%d-%d;ttl=255\r\n"
+            "Session: %08x\r\n"
+            "\r\n",
+            mCSeq,
+            session->getMulticastDestAddr().c_str(),
+            sockets::getLocalIp().c_str(),
+            session->getMulticastDestRtpPort(mTrackId),
+            session->getMulticastDestRtpPort(mTrackId) + 1,
+            mSessionId);
     }
     else
     {
         if (mIsRtpOverTcp) // rtp over tcp
         {
-            /* 创建rtp over tcp */
             createRtpOverTcp(mTrackId, mSocket.fd(), mRtpChannel);
             mRtpInstances[mTrackId]->setSessionId(mSessionId);
             session->addRtpInstance(mTrackId, mRtpInstances[mTrackId]);
 
-            snprintf((char *)mBuffer, sizeof(mBuffer),
-                     "RTSP/1.0 200 OK\r\n"
-                     "CSeq: %d\r\n"
-                     "Transport: RTP/AVP/TCP;unicast;interleaved=%hhu-%hhu\r\n"
-                     "Session: %08x\r\n"
-                     "\r\n",
-                     mCSeq,
-                     mRtpChannel,
-                     mRtpChannel + 1,
-                     mSessionId);
+            snprintf(
+                (char*)mBuffer,
+                sizeof(mBuffer),
+                "RTSP/1.0 200 OK\r\n"
+                "CSeq: %d\r\n"
+                "Transport: RTP/AVP/TCP;unicast;interleaved=%hhu-%hhu\r\n"
+                "Session: %08x\r\n"
+                "\r\n",
+                mCSeq,
+                mRtpChannel,
+                mRtpChannel + 1,
+                mSessionId);
         }
         else // rtp over udp
         {
             if (createRtpRtcpOverUdp(mTrackId, mPeerIp, mPeerRtpPort, mPeerRtcpPort) != true)
             {
-                printf("failed to create rtp and rtcp\n");
+                LOG_DEBUG("failed to create rtp and rtcp");
                 return false;
             }
 
             mRtpInstances[mTrackId]->setSessionId(mSessionId);
             mRtcpInstances[mTrackId]->setSessionId(mSessionId);
 
-            /* 添加到会话中 */
             session->addRtpInstance(mTrackId, mRtpInstances[mTrackId]);
 
-            snprintf((char *)mBuffer, sizeof(mBuffer),
-                     "RTSP/1.0 200 OK\r\n"
-                     "CSeq: %u\r\n"
-                     "Transport: RTP/AVP;unicast;client_port=%hu-%hu;server_port=%hu-%hu\r\n"
-                     "Session: %08x\r\n"
-                     "\r\n",
-                     mCSeq,
-                     mPeerRtpPort,
-                     mPeerRtcpPort,
-                     mRtpInstances[mTrackId]->getLocalPort(),
-                     mRtcpInstances[mTrackId]->getLocalPort(),
-                     mSessionId);
+            snprintf(
+                (char*)mBuffer,
+                sizeof(mBuffer),
+                "RTSP/1.0 200 OK\r\n"
+                "CSeq: %u\r\n"
+                "Transport: RTP/AVP;unicast;client_port=%hu-%hu;server_port=%hu-%hu\r\n"
+                "Session: %08x\r\n"
+                "\r\n",
+                mCSeq,
+                mPeerRtpPort,
+                mPeerRtcpPort,
+                mRtpInstances[mTrackId]->getLocalPort(),
+                mRtcpInstances[mTrackId]->getLocalPort(),
+                mSessionId);
         }
     }
 
@@ -483,14 +497,16 @@ bool RtspConnection::handleCmdSetup()
 
 bool RtspConnection::handleCmdPlay()
 {
-    snprintf((char *)mBuffer, sizeof(mBuffer),
-             "RTSP/1.0 200 OK\r\n"
-             "CSeq: %d\r\n"
-             "Range: npt=0.000-\r\n"
-             "Session: %08x; timeout=60\r\n"
-             "\r\n",
-             mCSeq,
-             mSessionId);
+    snprintf(
+        (char*)mBuffer,
+        sizeof(mBuffer),
+        "RTSP/1.0 200 OK\r\n"
+        "CSeq: %d\r\n"
+        "Range: npt=0.000-\r\n"
+        "Session: %08x; timeout=60\r\n"
+        "\r\n",
+        mCSeq,
+        mSessionId);
 
     if (sendMessage(mBuffer, strlen(mBuffer)) < 0)
         return false;
@@ -509,26 +525,36 @@ bool RtspConnection::handleCmdPlay()
 
 bool RtspConnection::handleCmdTeardown()
 {
-    snprintf((char *)mBuffer, sizeof(mBuffer),
-             "RTSP/1.0 200 OK\r\n"
-             "CSeq: %d\r\n"
-             "\r\n",
-             mCSeq);
+    snprintf(
+        (char*)mBuffer,
+        sizeof(mBuffer),
+        "RTSP/1.0 200 OK\r\n"
+        "CSeq: %d\r\n"
+        "\r\n",
+        mCSeq);
 
+    LOG_ERROR("RtspConnection::handleCmdTeardown");
     if (sendMessage(mBuffer, strlen(mBuffer)) < 0)
     {
         return false;
     }
+    for (int i = 0; i < MEDIA_MAX_TRACK_NUM; ++i)
+    {
+        if (mRtpInstances[i])
+            mRtpInstances[i]->setAlive(false);
 
+        if (mRtcpInstances[i])
+            mRtcpInstances[i]->setAlive(false);
+    }
     return true;
 }
 
-bool RtspConnection::handleCmdGetParamter()
+bool RtspConnection::handleCmdGetParameter()
 {
     return true;
 }
 
-int RtspConnection::sendMessage(void *buf, int size)
+int RtspConnection::sendMessage(void* buf, int size)
 {
     int ret;
 
@@ -548,18 +574,23 @@ int RtspConnection::sendMessage()
     return ret;
 }
 
-bool RtspConnection::createRtpRtcpOverUdp(MediaSession::TrackId trackId, std::string peerIp,
-                                          uint16_t peerRtpPort, uint16_t peerRtcpPort)
+bool RtspConnection::createRtpRtcpOverUdp(
+    MediaSession::TrackId trackId,
+    std::string           peerIp,
+    uint16_t              peerRtpPort,
+    uint16_t              peerRtcpPort)
 {
-    int rtpSockfd, rtcpSockfd;
-    int16_t rtpPort, rtcpPort;
-    bool ret;
+    constexpr int max_try_time = 10;
+    int           rtpSockfd, rtcpSockfd;
+    int16_t       rtpPort, rtcpPort;
+    bool          ret;
 
     if (mRtpInstances[trackId] || mRtcpInstances[trackId])
+    {
         return false;
-
-    int i;
-    for (i = 0; i < 10; ++i)
+    }
+    int i = 0;
+    for (i = 0; i < max_try_time; ++i)
     {
         rtpSockfd = sockets::createUdpSock();
         if (rtpSockfd < 0)
@@ -578,7 +609,7 @@ bool RtspConnection::createRtpRtcpOverUdp(MediaSession::TrackId trackId, std::st
         if (port < 10000)
             port += 10000;
 
-        rtpPort = port;
+        rtpPort  = port;
         rtcpPort = port + 1;
 
         ret = sockets::bind(rtpSockfd, "0.0.0.0", rtpPort);
@@ -596,23 +627,21 @@ bool RtspConnection::createRtpRtcpOverUdp(MediaSession::TrackId trackId, std::st
             sockets::close(rtcpSockfd);
             continue;
         }
-
         break;
     }
 
-    if (i == 10)
+    if (i == max_try_time)
+    {
         return false;
+    }
 
-    mRtpInstances[trackId] = RtpInstance::createNewOverUdp(rtpSockfd, rtpPort,
-                                                           peerIp, peerRtpPort);
-    mRtcpInstances[trackId] = RtcpInstance::createNew(rtcpSockfd, rtcpPort,
-                                                      peerIp, peerRtcpPort);
+    mRtpInstances[trackId]  = RtpInstance::createNewOverUdp(rtpSockfd, rtpPort, peerIp, peerRtpPort);
+    mRtcpInstances[trackId] = RtcpInstance::createNew(rtcpSockfd, rtcpPort, peerIp, peerRtcpPort);
 
     return true;
 }
 
-bool RtspConnection::createRtpOverTcp(MediaSession::TrackId trackId, int sockfd,
-                                      uint8_t rtpChannel)
+bool RtspConnection::createRtpOverTcp(MediaSession::TrackId trackId, int sockfd, uint8_t rtpChannel)
 {
     mRtpInstances[trackId] = RtpInstance::createNewOverTcp(sockfd, rtpChannel);
 
@@ -621,7 +650,7 @@ bool RtspConnection::createRtpOverTcp(MediaSession::TrackId trackId, int sockfd,
 
 void RtspConnection::handleRtpOverTcp()
 {
-    uint8_t *buf = (uint8_t *)mInputBuffer.peek();
+    uint8_t* buf = (uint8_t*)mInputBuffer.peek();
     uint16_t size;
 
     size = (buf[2] << 8) | buf[3];

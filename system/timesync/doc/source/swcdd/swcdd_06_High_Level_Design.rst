@@ -10,7 +10,7 @@ High Level Design
 Static Software Architecture and Deployment to SW Domains
 ---------------------------------------------------------
 
-.. image:: ../img/timesync_swarch.png
+.. image:: ../img/timesync_swarch.drawio.png
 
 This section defines in accordance to the predefined level either
 
@@ -33,19 +33,6 @@ No alternatives are analyzed
 
 Dynamic Design on High Level
 ----------------------------
-
-.. TIP::
-
-    The behavior within the subsystem is described in section
-    :ref:`swcdd-dynamic-design-on-detail-level` if needed. The author can
-    decide if it is sensible to split the dynamics into a high level and
-    detailed design, or if one of both chapters can be removed. Sequence
-    charts, state charts and activity diagrams are useful to explain
-    these dynamics. The charts of the high level and detailed design
-    together shall cover all use cases described in chapter
-    :ref:`swcdd-use-cases` including standard, error and critical
-    behavior. Explain or reference Design Patterns if used and already
-    known in concept phase.
 
 This section describes the dynamic interactions between components or
 subsystems.

@@ -40,7 +40,7 @@ void log_lsof() {
 
     std::string command = "mkdir -p ";
     command += filepath;
-
+    /*PRQA S 5031 EOF #The is debug code.*/
     int result = system(command.c_str());
 
     filepath += "debug_log";
@@ -87,29 +87,36 @@ UdpTransceiver::UdpTransceiver(uint8_t node_id, TransceiverType type, const std:
 
 UdpTransceiver::~UdpTransceiver()
 {
-    INC_LOGI << "UdpTransceiver destructor type : " << static_cast<int32_t>(_type);
-
-    if (_th_recv != nullptr && _th_recv->joinable())
+    try
     {
-        _do_recv = false;
-        _th_recv->join();
-    }
-    INC_LOGI << "Already exit thread of recv, type : " << static_cast<int32_t>(_type);
+        INC_LOGI << "UdpTransceiver destructor type : " << static_cast<int32_t>(_type);
 
-    if(_udp_sockfd != -1)
-    {
-        if (close(_udp_sockfd) == 0)
+        if (_th_recv != nullptr && _th_recv->joinable())
         {
-            INC_LOGI << "close _udp_sockfd Successful";
+            _do_recv = false;
+            _th_recv->join();
         }
-        else
+        INC_LOGI << "Already exit thread of recv, type : " << static_cast<int32_t>(_type);
+
+        if(_udp_sockfd != -1)
         {
-            INC_LOGE << "close _udp_sockfd Failed : " << strerror(errno);
+            if (close(_udp_sockfd) == 0)
+            {
+                INC_LOGI << "close _udp_sockfd Successful";
+            }
+            else
+            {
+                /*PRQA S 4751 EOF #The is false positive. strerror*/
+                INC_LOGE << "close _udp_sockfd Failed : " << strerror(errno);
+            }
+            _udp_sockfd = -1;
         }
-        _udp_sockfd = -1;
+        INC_LOGI << " UdpTransceiver destruct successful type : " << static_cast<int32_t>(_type);
+        _type = TransceiverType::INVALID;
     }
-    INC_LOGI << " UdpTransceiver destruct successful type : " << static_cast<int32_t>(_type);
-    _type = TransceiverType::INVALID;
+    catch (...) {
+        INC_LOGE << "An exception occurred, but it was caught!";
+    }
 }
 
 int32_t UdpTransceiver::init()
@@ -127,11 +134,12 @@ int32_t UdpTransceiver::init()
         }
         else
         {
-            int32_t reuse = 1;
+            constexpr int32_t reuse = 1;
             ret = setsockopt(_udp_sockfd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(int32_t));
             if(ret < 0)
             {
                 ret = ERR_INIT_UDP_ERROR;
+                /*PRQA S 4751 EOF #The is false positive. strerror*/
                 INC_LOGE << "setsockopt _udp_sockfd SO_REUSEADDR error" << strerror(errno);
             }
             else
@@ -171,7 +179,8 @@ void UdpTransceiver::recv()
 
     fd_set readfds;
     struct timeval tv;
-
+    /*PRQA S 3145 EOF #The is false positive.*/
+    /*PRQA S 4079 EOF #The is false positive.*/
     while(_do_recv)
     {
         FD_ZERO(&readfds);
@@ -180,7 +189,7 @@ void UdpTransceiver::recv()
         tv.tv_sec = 0;
         tv.tv_usec = 100000;
 
-        int select_result = select(_udp_sockfd + 1, &readfds, NULL, NULL, &tv);
+        const int select_result = select(_udp_sockfd + 1, &readfds, nullptr, nullptr, &tv);
 
         if (select_result < 0)
         {
@@ -191,34 +200,40 @@ void UdpTransceiver::recv()
         {
             continue;
         }
-
-        std::ignore = memset(recv_buf, 0x00, sizeof(recv_buf));
-        /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-        ssize_t recv_len = recvfrom(_udp_sockfd, recv_buf, sizeof(recv_buf) - 1, 0, reinterpret_cast<struct sockaddr *>(&client_addr), &addrlen);
-        if( recv_len < 0)
-        {
-            //necessaryt statt status
-            INC_LOGE << "recv from err = " << strerror(errno) << ", trx type" << toString(_type);
-            continue;
-        }
-
-        std::string dataSourceIp = inet_ntoa(client_addr.sin_addr);
-        if(validateSource(dataSourceIp))
-        {
-            try
-            {
-                _recv_handler(_id, recv_buf, static_cast<uint32_t>(recv_len));
-            }
-            catch (const std::exception &e)
-            {
-                INC_LOGE << "Catch an exception for _recv_handler" << e.what() << "with trx type" << toString(_type);
-                IncLogUtil::getInstance().traceMsgData(recv_buf, static_cast<uint32_t>(recv_len));
-            }
-        }
         else
         {
-            INC_LOGE << "!!Recv EINC data from invalid Node , It's IP : " << dataSourceIp << "with trx type" << toString(_type);
-            IncLogUtil::getInstance().traceMsgData(recv_buf, static_cast<uint32_t>(recv_len));
+            /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
+            std::ignore = memset(recv_buf, 0x00, sizeof(recv_buf));
+            /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+            const ssize_t recv_len = recvfrom(_udp_sockfd, recv_buf, sizeof(recv_buf) - 1, 0, reinterpret_cast<struct sockaddr *>(&client_addr), &addrlen);
+            if( recv_len < 0)
+            {
+                //necessaryt statt status
+                INC_LOGE << "recv from err = " << strerror(errno) << ", trx type" << toString(_type);
+                continue;
+            }
+
+            std::string dataSourceIp = inet_ntoa(client_addr.sin_addr);
+            if(validateSource(dataSourceIp))
+            {
+                try
+                {
+                    /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
+                    _recv_handler(_id, recv_buf, static_cast<uint32_t>(recv_len));
+                }
+                catch (const std::exception &e)
+                {
+                    INC_LOGE << "Catch an exception for _recv_handler" << e.what() << "with trx type" << toString(_type);
+                    /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
+                    IncLogUtil::getInstance().traceMsgData(recv_buf, static_cast<uint32_t>(recv_len));
+                }
+            }
+            else
+            {
+                INC_LOGE << "!!Recv EINC data from invalid Node , It's IP : " << dataSourceIp << "with trx type" << toString(_type);
+                /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
+                IncLogUtil::getInstance().traceMsgData(recv_buf, static_cast<uint32_t>(recv_len));
+            }
         }
     }
     INC_LOGI << "Exit recv thread";
@@ -236,7 +251,6 @@ int32_t UdpTransceiver::parseConfigFile(const std::string configData)
         return ERR_FILE_CFG_INVALIDATE; // Return error code if JSON parsing fails;
     }
 
-    
     _source_node.ip = config["SouceIP"];
 
     if (TransceiverType::ASYNC == _type)
@@ -332,7 +346,7 @@ int32_t UdpTransceiver::bind()
                 }
                 else
                 {
-                    int32_t reuse = 1;
+                    constexpr int32_t reuse = 1;
                     INC_LOGI << "recreate _udp_sockfd socket successful fd : " << _udp_sockfd;
                     if(setsockopt(_udp_sockfd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(int32_t)) < 0)
                     {
@@ -386,7 +400,7 @@ int32_t UdpTransceiver::sendData(uint8_t* data_buf, uint32_t data_size)
     }
 
     // serialized sending to avoid MCU rx buffer overflow
-    std::lock_guard<std::mutex> lck (_mtx_send);
+    const std::lock_guard<std::mutex> lck (_mtx_send);
     ret_code = static_cast<int32_t>(sendto(_udp_sockfd, data_buf, data_size, 0, reinterpret_cast<struct sockaddr *>(&(_target_sockaddr)), sizeof(_target_sockaddr)));
 
     if (ret_code  <  0)

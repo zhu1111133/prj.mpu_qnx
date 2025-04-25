@@ -211,3 +211,11 @@ int32_t hb_vin_get_des_error_info(uint32_t const index,
 	status = hbn_des_get_error_info(index, deserializerErrorInfo, isRemoteError, linkErrorMask);
 	return status;
 }
+
+int32_t hb_vin_get_des_pin_state(void *const deserializerPinState)
+{
+	int32_t status = HB_VIO_NO_ERR;
+
+	status = hbn_des_get_pin_state(deserializerPinState);
+	return status;
+}

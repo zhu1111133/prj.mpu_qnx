@@ -3,7 +3,7 @@
 * Copyright 2019 Horizon Robotics.
 * All rights reserved.
 ***************************************************************************/
-#define pr_fmt(fmt)		"[ovx3jstd]:" fmt, __func__, __LINE__
+#define pr_fmt(fmt)		"[ovx3jstd]:" fmt
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -29,7 +29,7 @@
 
 #define FPS_HTS
 #define BUF_LEN  128
-#define X3C_PCLK 	 90008100
+#define X3J_PCLK 	 90008100
 #define DEFAULT_SENSOR_ADDR		(0x10)
 #define DEFAULT_SERIAL_ADDR		(0x40)
 #define DEFAULT_DESERIAL_ADDR	(0x29)
@@ -38,9 +38,17 @@
 #define FRAME_SKIP_COUNT    1u
 #define ALIGN_4(num)	(((uint32_t)(num) + 0x03U) & (0xFFFFFFFcU))
 
+#define X3J_PAGE_SIZE               (32)
+#define X3J_HOSTCMD_START_ADDR      0x9000
+
 typedef int32_t (*SENSOR_CONFIG_FUNC)(sensor_info_t *sensor_info);
 
 #define CONFIG_INDEX_ALL ( \
+	AE_DISABLE | \
+	AWB_DISABLE | \
+	TEST_PATTERN | \
+	FLIP | \
+	MIRROR | \
 	TRIG_STANDARD | \
 	TRIG_SHUTTER_SYNC \
 )
@@ -67,12 +75,20 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[DESAY_M24B0F106D12_S2R7T8E3] = {
+		.serial_addr = 0x42,		// serial i2c addr
+		.sensor_addr = 0x36,		// sensor i2c addr
+		.eeprom_addr = 0,		// eeprom i2c addr
+		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(HIKVISION_M24F200D4_S2R5T8E3, "0.0.1", "NULL", "NULL", &emode_data[HIKVISION_M24F200D4_S2R5T8E3]),
 	SENSOR_EMADD(DESAY_M24F200D4_S2R7T8E3, "0.0.1", "NULL", "NULL", &emode_data[DESAY_M24F200D4_S2R7T8E3]),
 	SENSOR_EMADD(DESAY_M24B0F100D12_S2R7T8E3, "0.0.1", "NULL", "NULL", &emode_data[DESAY_M24B0F100D12_S2R7T8E3]),
+	SENSOR_EMADD(DESAY_M24B0F106D12_S2R7T8E3, "0.0.1", "NULL", "NULL", &emode_data[DESAY_M24B0F106D12_S2R7T8E3]),
 	SENSOR_EMEND()
 };
 
@@ -95,7 +111,10 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	[B_MIRROR] = sensor_config_index_mirror_setting,
 	[B_TRIG_STANDARD] = sensor_config_index_trig_mode,
 	[B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_mode,
-	[B_PWL_24BIT] = sensor_config_index_bit_valid
+	[B_PWL_24BIT] = sensor_config_index_bit_valid,
+	[B_EMBEDDED_MODE] = sensor_config_index_bit_valid,
+	[B_EMBEDDED_DATA] = sensor_config_index_bit_valid,
+	[B_CAMERA_FUSA_EN] = sensor_config_index_bit_valid
 };
 
 typedef struct fcnt_tv_s {
@@ -179,6 +198,8 @@ static uint32_t grgain_tmp_buf[CAM_MAX_NUM];
 static uint32_t gbgain_tmp_buf[CAM_MAX_NUM];
 static int32_t ae_reg_state[CAM_MAX_NUM] = {0};
 static int32_t awb_reg_state[CAM_MAX_NUM] = {0};
+
+extern unsigned int get_eeprom_chip(sensor_info_t *sensor_info, unsigned int nSect, unsigned int nFWoffset, unsigned char *pBuf);
 
 static int32_t ovx3j_vin_write_array(uint32_t bus, uint32_t i2c_addr,
 		int reg_width, int setting_size, uint32_t *cam_setting)
@@ -634,7 +655,7 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	if (sensor_info->fps == 12u)
 		fps_set = 12.5f;
 	vts_30fps = (float)vts * fps_set / 30.0f;
-	dcg_add_vs_line_max[sensor_info->port] = (uint16_t)vts_30fps - 13u;
+	dcg_add_vs_line_max[sensor_info->port] = (uint16_t)vts_30fps - 24u;
 	turning_data->sensor_data.VMAX  = vts;
 	hts_dcg = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
 					       sensor_addr, OV_HTS_DCG);
@@ -701,15 +722,15 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	fps = (float)pll2_sclk * 1000000 / (turning_data->sensor_data.HMAX *turning_data->sensor_data.VMAX);
 	sensor_pll_data.fps = fps;
 	sensor_pll_data.sclk = pll2_sclk;
-	vin_dbg("HMAX = %d, VMAX = %d, width = %d, height = %d, lines_per_second = %d, xclk = %d, fps = %f\n",
+	vin_info("HMAX = %d, VMAX = %d, width = %d, height = %d, lines_per_second = %d, xclk = %d, fps = %f\n",
 		turning_data->sensor_data.HMAX, turning_data->sensor_data.VMAX,
 		turning_data->sensor_data.active_width, turning_data->sensor_data.active_height,
 		turning_data->sensor_data.lines_per_second, sensor_info->sensor_clk, fps);
 
-	if (sensor_info->config_index & FLIP)
-		sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_GR, BAYER_PATTERN_RGGB);
-	else
-		sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_B, BAYER_PATTERN_RGGB);
+	//if (sensor_info->config_index & FLIP)
+		sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_RGGB_START_GBRG, BAYER_PATTERN_RGGB);
+	//else
+		//sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_B, BAYER_PATTERN_RGGB);
 	if (sensor_info->config_index & PWL_24BIT)
 		sensor_data_bits_fill(&turning_data->sensor_data, 24);
 	else
@@ -1027,6 +1048,253 @@ static int32_t sensor_config_special_timing(sensor_info_t *sensor_info)
 	return RET_OK;
 }
 
+
+/**
+ * @brief sensor_x3j_linear_init : sensor linear mode
+ *
+ * @param [in] sensor_info : sensor_info parsed from cam json
+ *
+ * @return ret
+ */
+static int32_t sensor_x3j_linear_init(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK, i;
+	int32_t setting_size, tmp = 0;
+	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+	setting_size = sizeof(ovx3j_x3_30fps_linear_init_setting)/sizeof(uint32_t)/2;
+	vin_dbg("x3 setting_size %d\n", setting_size);
+	for(i = 0; i < setting_size; i++) {
+#ifdef FPS_HTS
+		if (ovx3j_x3_30fps_linear_init_setting[i*2] == OV_HTS
+			&& sensor_info->fps >= 1 && sensor_info->fps <= 30)
+			ovx3j_x3_30fps_linear_init_setting[i*2 + 1] = 50160 / sensor_info->fps;
+#else
+		if (ovx3j_x3_30fps_linear_init_setting[i*2] == OV_VTS
+			&& sensor_info->fps >= 1 && sensor_info->fps <= 30)
+			ovx3j_x3_30fps_linear_init_setting[i*2 + 1] = 40380 / sensor_info->fps;
+#endif
+
+		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_addr,
+						    ovx3j_x3_30fps_linear_init_setting[i*2],
+						    ovx3j_x3_30fps_linear_init_setting[i*2 + 1]);
+		if (ret < 0) {
+			tmp++;
+			if (tmp < 10) {
+				i--;
+				usleep(10*1000);
+				continue;
+			}
+			vin_err("%d : init %s -- %d:0x%x %d: 0x%x = 0x%x fail\n", __LINE__,
+				sensor_info->sensor_name,
+				sensor_info->bus_num, sensor_addr,
+				i, ovx3j_x3_30fps_linear_init_setting[i*2],
+				ovx3j_x3_30fps_linear_init_setting[i*2 + 1]);
+			return ret;
+		}
+		if((i == 1) || (i == 1070))
+			usleep(200*1000);
+		tmp = 0;
+	}
+#if 0
+	ret = ovx3j_size_crop_config(sensor_info);
+	if (ret < 0)
+		return ret;
+#endif
+	ret = sensor_config_special_timing(sensor_info);
+	if (ret < 0) {
+		vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
+		return ret;
+	}
+
+	ret = sensor_linear_data_init(sensor_info);
+	if (ret < 0)
+		return ret;
+
+	vin_dbg("sensor_x3j_linear_init OK!\n");
+
+	return ret;
+}
+
+/**
+ * @brief sensor_x3j_pwl_init : write sy/ws x3j pwl setting
+ *
+ * @param [in] sensor_info : sensor_info parsed from cam json
+ *
+ * @return ret
+ */
+static int32_t sensor_x3j_pwl_init(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK, i;
+	int32_t setting_size, tmp = 0;
+
+	ret = vin_sensor_emode_parse(sensor_info, 'R');
+	if (ret == -FLAG_NOT_FIND) {
+		vin_info("port:%02d now set software rst\n", sensor_info->port);
+		setting_size = sizeof(ovx3j_init_setting_rst)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+			      SENSOR_REG_WIDTH,
+			      setting_size, ovx3j_init_setting_rst);
+		if (ret < 0) {
+			vin_err("sensor %s write rst setting error\n", sensor_info->sensor_name);
+			return ret;
+		}
+		ret = max_serial_local_control_config(sensor_info, 0);	// After rst should disable local i2c 10ms,otherwise mbist error will occur
+		if (ret < 0) {
+			vin_err("port:%02d serial local control disable fail\n", sensor_info->port);
+			return ret;
+		}
+		usleep(10*1000);
+		ret = max_serial_local_control_config(sensor_info, 1);
+		if (ret < 0) {
+			vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
+			return ret;
+		}
+	}
+	if (sensor_info->sensor_clk <= 0) {
+		ret = vin_sensor_emode_parse(sensor_info, 'M');
+		if (ret < 0) {
+			vin_err("sensor emode %s sensor_clk parse fail\n", SENSOR_EMODE_NAME(sensor_info));
+			return -1;
+		}
+		sensor_info->sensor_clk = ret;
+	}
+	// write init setting
+	if (sensor_info->sensor_clk == 27) {
+		setting_size = sizeof(ovx3j_zeekr_desay_rear_30fps_init_setting)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_zeekr_desay_rear_30fps_init_setting);
+		if (ret < 0) {
+			vin_err("sensor %s write 27M hdr4 setting error\n",
+					sensor_info->sensor_name);
+			return ret;
+		}
+	} else if (sensor_info->sensor_clk == 24) {
+		setting_size = sizeof(ovx3j_zeekr_desay_rear_30fps_init_setting)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_zeekr_desay_rear_30fps_init_setting);
+		if (ret < 0) {
+			vin_err("sensor %s write 24M hdr4 setting error\n",
+					sensor_info->sensor_name);
+			return ret;
+		}
+	} else {
+		vin_err("sensor clk %dM is not support!!!\n", sensor_info->sensor_clk);
+		return -1;
+	}
+
+	if (sensor_info->config_index & PWL_24BIT) {
+		vin_info("sensor %s pwl 24bit\n", sensor_info->sensor_name);
+		setting_size = sizeof(sy_ovx3j_pwl_setting_24bit) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, sy_ovx3j_pwl_setting_24bit);
+	} else {
+		setting_size = sizeof(of_ovx3j_pwl_setting) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, of_ovx3j_pwl_setting);
+	}
+	if (ret < 0) {
+		vin_err("sensor %s pwl setting error\n",
+			sensor_info->sensor_name);
+		return ret;
+	}
+#if 0
+	if (sensor_info->fps == 30) {
+		setting_size = sizeof(ovx3j_init_setting_1280p_30fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_30fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else if (sensor_info->fps == 25) {
+		setting_size = sizeof(ovx3j_init_setting_1280p_25fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_25fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else if (sensor_info->fps == 20) {
+		setting_size = sizeof(ovx3j_init_setting_1280p_20fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_20fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else if (sensor_info->fps == 15) {
+		setting_size = sizeof(ovx3j_init_setting_1280p_15fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_15fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else if (sensor_info->fps == 10) {
+		setting_size = sizeof(ovx3j_init_setting_1280p_10fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_10fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else if (sensor_info->fps == 12) {
+		// 12.5fps
+		setting_size = sizeof(ovx3j_init_setting_1280p_12_5fps)/sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				      SENSOR_REG_WIDTH,
+				      setting_size, ovx3j_init_setting_1280p_12_5fps);
+		if (ret < 0) {
+			vin_err("sensor %s write resolution=%d--fps=%d setting error\n",
+				sensor_info->sensor_name, sensor_info->resolution,
+				sensor_info->fps);
+			return ret;
+		}
+	} else {
+		vin_err("sensor %s write resolution=%d--fps=%d setting not supported\n",
+			sensor_info->sensor_name, sensor_info->resolution, sensor_info->fps);
+		return -RET_ERROR;
+	}
+
+	ret = ovx3j_size_crop_config(sensor_info);
+	if (ret < 0)
+		return ret;
+
+	ret = sensor_config_special_timing(sensor_info);
+	if (ret < 0) {
+		vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
+		return ret;
+	}
+#endif
+	vin_info("sensor_x3j_pwl_init OK!\n");
+	ret = sensor_pwl_data_init(sensor_info);
+	if(ret < 0) {
+		vin_err("sensor_pwl_data_init %s fail\n", sensor_info->sensor_name);
+		return ret;
+	}
+	return ret;
+}
+
 static int32_t sensor_config_index_fps_div(sensor_info_t *sensor_info)
 {
 	int32_t ret = -1;
@@ -1058,20 +1326,31 @@ static int32_t sensor_config_index_fps_div(sensor_info_t *sensor_info)
 static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK;
-	int32_t setting_size = 0;
+	int32_t setting_size = 0, i;
+	uint32_t bus_num, i2c_addr;
 
-	if (DESAY_M24B0F100D12_S2R7T8E3 == sensor_info->extra_mode) {
-		setting_size = sizeof(ovx3j_zeekr_desay_rear_30fps_init_setting) / sizeof(uint32_t)/2;
-		vin_info("port:%d ovx3j_zeekr_desay_rear_30fps_init_setting = %d\n",
-				sensor_info->port, setting_size);
-		ret = ovx3j_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
-				setting_size, ovx3j_zeekr_desay_rear_30fps_init_setting);
-		if (ret < 0) {
-			vin_err("write ovx3j_zeekr_desay_rear_30fps_init_setting error\n");
-			return ret;
+	if(sensor_info->extra_mode != DESAY_M24F200D4_S2R7T8E3) {
+		switch(sensor_info->sensor_mode) {
+			case NORMAL_M:  //  normal
+				ret = sensor_x3j_linear_init(sensor_info);
+				if(ret < 0) {
+					vin_err("sensor_x3j_linear_init %s fail\n", sensor_info->sensor_name);
+					return ret;
+				}
+				break;
+			case PWL_M:
+				ret = sensor_x3j_pwl_init(sensor_info);
+				if(ret < 0) {
+					vin_err("sensor_x3j_pwl_init %s fail\n", sensor_info->sensor_name);
+					return ret;
+				}
+				break;
+			default:
+				vin_err("not support mode %d\n", sensor_info->sensor_mode);
+				ret = -RET_ERROR;
+				break;
 		}
-	} 
-	
+	}
 	vin_info("port:%d ovx3j check emb mode!\n");
 	if (sensor_info->config_index & EMBEDDED_MODE) {
 		ret = sensor_emb_enable(sensor_info);
@@ -1136,7 +1415,7 @@ static int32_t sensor_dynamic_switch_fps(sensor_info_t *sensor_info, uint32_t fp
 			val_vts = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num, sensor_addr, OV_VTS);
 			val_hts = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num, sensor_addr, OV_HTS);
 			val = val_vts * val_hts;
-			fps_now = X3C_PCLK / val;
+			fps_now = X3J_PCLK / val;
 			xts = val_vts * fps_now / fps;
 			break;
 		default:
@@ -1171,6 +1450,10 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 			break;
 		case DESAY_M24B0F100D12_S2R7T8E3:
 			extra_mode[sensor_info->port] = DESAY_M24B0F100D12_S2R7T8E3;
+			vin_info("The pre awb ratio is default\n");
+			break;
+		case DESAY_M24B0F106D12_S2R7T8E3:
+			extra_mode[sensor_info->port] = DESAY_M24B0F106D12_S2R7T8E3;
 			vin_info("The pre awb ratio is default\n");
 			break;
 		default:
@@ -1290,7 +1573,7 @@ static int32_t sensor_emb_enable(sensor_info_t *sensor_info)
 	return ret;
 }
 
-static int32_t sensor_init(sensor_info_t *sensor_info)
+static int32_t sensor_init(sensor_info_t *const sensor_info)
 {
 	int32_t req, ret = RET_OK;
 	int32_t setting_size = 0;
@@ -1312,6 +1595,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		vin_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
 		return ret;
 	}
+	vin_info("x3j port %d sensor_poweron done\n", sensor_info->port);
 
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
@@ -1319,14 +1603,14 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 
-	vin_info("x3j serializer init done\n");
+	vin_info("x3j port %d serializer init done\n", sensor_info->port);
 
 	/* 3. sensor mode config */
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
 	}
-	vin_info("x3j sensor mode init done\n");
+	vin_info("x3j port %d sensor mode init done\n", sensor_info->port);
 
 	/* 5. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
@@ -1344,7 +1628,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	}
 	vin_info("x3j serial errb map done\n");
 #endif
-	vin_info("x3j sensor init done\n");
+	vin_info("x3j %d sensor init done\n", sensor_info->port);
 	return ret;
 }
 
@@ -1477,7 +1761,7 @@ static int32_t get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
 	sp->width = tuning_data[si->dev_port].sensor_data.active_width;
 	sp->height = tuning_data[si->dev_port].sensor_data.active_height;
 
-	strncpy(sp->version, VERSION_OF_OVX3J, sizeof(sp->version));
+	//strncpy(sp->version, VERSION_OF_OVX3J, sizeof(sp->version));
 
 	sp->pclk = sensor_pll_data.sclk;
 	sp->fps = sensor_pll_data.fps;
@@ -1523,16 +1807,29 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 	gbgain_tmp_buf[info->port] = gbgain;
 
 	/* lpd spd b/g gain & r/g gain ratio under standard light */
-	awb_alight[0] =
-		ALIGHT_SPD_BGAIN / ALIGHT_LPD_BGAIN *
-		ALIGHT_LPD_GGAIN / ALIGHT_SPD_GGAIN;
-	awb_alight[1] =
-		ALIGHT_SPD_RGAIN / ALIGHT_LPD_RGAIN *
-		ALIGHT_LPD_GGAIN / ALIGHT_SPD_GGAIN;
-	awb_cwf[0] = CWF_SPD_BGAIN / CWF_LPD_BGAIN;
-	awb_cwf[1] = CWF_SPD_RGAIN / CWF_LPD_RGAIN;
-	awb_d65[0] = D65_SPD_BGAIN / D65_LPD_BGAIN;
-	awb_d65[1] = D65_SPD_RGAIN / D65_LPD_RGAIN;
+	if (extra_mode[port] == (int32_t)DESAY_M24B0F100D12_S2R7T8E3) {
+		awb_alight[0] =
+			DESAY60_ALIGHT_SPD_BGAIN / DESAY60_ALIGHT_LPD_BGAIN *
+			DESAY60_ALIGHT_LPD_GGAIN / DESAY60_ALIGHT_SPD_GGAIN;
+		awb_alight[1] =
+		DESAY60_ALIGHT_SPD_RGAIN / DESAY60_ALIGHT_LPD_RGAIN *
+		DESAY60_ALIGHT_LPD_GGAIN / DESAY60_ALIGHT_SPD_GGAIN;
+		awb_cwf[0] = DESAY60_CWF_SPD_BGAIN / DESAY60_CWF_LPD_BGAIN;
+		awb_cwf[1] = DESAY60_CWF_SPD_RGAIN / DESAY60_CWF_LPD_RGAIN;
+		awb_d65[0] = DESAY60_D65_SPD_BGAIN / DESAY60_D65_LPD_BGAIN;
+		awb_d65[1] = DESAY60_D65_SPD_RGAIN / DESAY60_D65_LPD_RGAIN;
+	} else {
+		awb_alight[0] =
+			ALIGHT_SPD_BGAIN / ALIGHT_LPD_BGAIN *
+			ALIGHT_LPD_GGAIN / ALIGHT_SPD_GGAIN;
+		awb_alight[1] =
+			ALIGHT_SPD_RGAIN / ALIGHT_LPD_RGAIN *
+			ALIGHT_LPD_GGAIN / ALIGHT_SPD_GGAIN;
+		awb_cwf[0] = CWF_SPD_BGAIN / CWF_LPD_BGAIN;
+		awb_cwf[1] = CWF_SPD_RGAIN / CWF_LPD_RGAIN;
+		awb_d65[0] = D65_SPD_BGAIN / D65_LPD_BGAIN;
+		awb_d65[1] = D65_SPD_RGAIN / D65_LPD_RGAIN;
+	}
 
 	if (pre_awb_disable[info->port]) {
 		awb_alight[0] = 1;
@@ -1621,24 +1918,20 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 
 	setting_size = sizeof(awb_reg_array_base) / sizeof(uint32_t);
 	for (i = 0; i < setting_size; i++) {
-		if (awb_reg_array[info->port][i] == OV_AWB_SPD_B) {
-			awb_reg_array[info->port][++i] = awb_spd_b_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_spd_b_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_spd_gr_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_spd_gr_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_spd_gr_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_spd_gr_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_spd_r_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_spd_r_gain & 0xff;
+		if (awb_reg_array[info->port][i] == AWB_MBGAIN_S) {
+			awb_reg_array[info->port][++i] = (awb_spd_b_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_spd_b_gain >> 2) & 0xff;
+			awb_reg_array[info->port][i+=2] = (awb_spd_gr_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_spd_gr_gain >> 2) & 0xff;
+			awb_reg_array[info->port][i+=2] = (awb_spd_r_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_spd_r_gain >> 2) & 0xff;
 		} else {
-			awb_reg_array[info->port][++i] = awb_lpd_b_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_lpd_b_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_lpd_gr_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_lpd_gr_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_lpd_gr_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_lpd_gr_gain & 0xff;
-			awb_reg_array[info->port][i+=2] = awb_lpd_r_gain >> 8;
-			awb_reg_array[info->port][i+=2] = awb_lpd_r_gain & 0xff;
+			awb_reg_array[info->port][++i] = (awb_lpd_b_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_lpd_b_gain >> 2) & 0xff;
+			awb_reg_array[info->port][i+=2] = (awb_lpd_gr_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_lpd_gr_gain >> 2) & 0xff;
+			awb_reg_array[info->port][i+=2] = (awb_lpd_r_gain >> 2) >> 8;
+			awb_reg_array[info->port][i+=2] = (awb_lpd_r_gain >> 2) & 0xff;
 		}
 	}
 
@@ -1751,24 +2044,20 @@ static int32_t set_again_reg(hal_control_info_t *info, float hcg_again, float lc
 		float spd_again, float vs_again, int32_t *ae_index)
 {
 	int32_t ret = 0;
-	uint16_t hcg_real_again, lcg_real_again, spd_real_again, vs_real_again;
-	hcg_real_again = (uint16_t)(hcg_again * 16);
-	hcg_real_again = (hcg_real_again << 4) | ((hcg_real_again & 0xf) << 4);
-	lcg_real_again = (uint16_t)(lcg_again * 16);
-	lcg_real_again = (lcg_real_again << 4) | ((lcg_real_again & 0xf) << 4);
-	spd_real_again = (uint16_t)(spd_again * 16);
-	spd_real_again = (spd_real_again << 4) | ((spd_real_again & 0xf) << 4);
-	vs_real_again = (uint16_t)(vs_again * 16);
-	vs_real_again = (vs_real_again << 4) | ((vs_real_again & 0xf) << 4);
 
-	ae_reg_array[info->port][(*ae_index)+=2] = hcg_real_again >> 8;
-	ae_reg_array[info->port][(*ae_index)+=2] = hcg_real_again & 0xff;
-	ae_reg_array[info->port][(*ae_index)+=2] = spd_real_again >> 8;
-	ae_reg_array[info->port][(*ae_index)+=2] = spd_real_again & 0xff;
-	ae_reg_array[info->port][(*ae_index)+=2] = lcg_real_again >> 8;
-	ae_reg_array[info->port][(*ae_index)+=2] = lcg_real_again & 0xff;
-	ae_reg_array[info->port][(*ae_index)+=2] = vs_real_again >> 8;
-	ae_reg_array[info->port][(*ae_index)+=2] = vs_real_again & 0xff;
+    uint16_t hcg_real_again = (uint16_t)(hcg_again * 256);
+    uint16_t lcg_real_again = (uint16_t)(lcg_again * 256);
+    uint16_t spd_real_again = (uint16_t)(spd_again * 256);
+    uint16_t vs_real_again = (uint16_t)(vs_again * 256);
+
+	ae_reg_array[info->port][(*ae_index)+=2] = 0x00;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((hcg_real_again >> 8) & 0x0F) << 4 | (hcg_real_again & 0xF0) >> 4;
+	ae_reg_array[info->port][(*ae_index)+=2] = 0x00;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((spd_real_again >> 8) & 0x0F) << 4 | (spd_real_again & 0xF0) >> 4;
+	ae_reg_array[info->port][(*ae_index)+=2] = 0x00;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((lcg_real_again >> 8) & 0x0F) << 4 | (lcg_real_again & 0xF0) >> 4;
+	ae_reg_array[info->port][(*ae_index)+=2] = 0x00;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((vs_real_again >> 8) & 0x0F) << 4 | (vs_real_again & 0xF0) >> 4;
 
 	if (*ae_index > sizeof(ae_reg_array) / sizeof(uint32_t) - 1) {
 		vin_err("%s ae_index out of range\n", __func__);
@@ -1793,27 +2082,23 @@ static int32_t set_dgain_reg(hal_control_info_t *info, float hcg_dgain, float lc
 {
 	int32_t ret = 0;
 	uint16_t hcg_real_dgain, lcg_real_dgain, spd_real_dgain, vs_real_dgain;
-	hcg_real_dgain = (uint16_t)(hcg_dgain * 1024);
-	lcg_real_dgain = (uint16_t)(lcg_dgain * 1024);
-	spd_real_dgain = (uint16_t)(spd_dgain * 1024);
-	vs_real_dgain = (uint16_t)(vs_dgain * 1024);
+	hcg_real_dgain = (uint16_t)(hcg_dgain * 256);
+	lcg_real_dgain = (uint16_t)(lcg_dgain * 256);
+	spd_real_dgain = (uint16_t)(spd_dgain * 256);
+	vs_real_dgain = (uint16_t)(vs_dgain * 256);
 
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(hcg_real_dgain >> 10);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(hcg_real_dgain >> 2);
-	ae_reg_array[info->port][(*ae_index)+=2] =
-		(uint8_t)((hcg_real_dgain & 0x0003) << 6);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(spd_real_dgain >> 10);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(spd_real_dgain >> 2);
-	ae_reg_array[info->port][(*ae_index)+=2] =
-		(uint8_t)((spd_real_dgain & 0x0003) << 6);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(lcg_real_dgain >> 10);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(lcg_real_dgain >> 2);
-	ae_reg_array[info->port][(*ae_index)+=2] =
-		(uint8_t)((lcg_real_dgain & 0x0003) << 6);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(vs_real_dgain >> 10);
-	ae_reg_array[info->port][(*ae_index)+=2] = (uint8_t)(vs_real_dgain >> 2);
-	ae_reg_array[info->port][(*ae_index)+=2] =
-		(uint8_t)((vs_real_dgain & 0x0003) << 6);
+	ae_reg_array[info->port][(*ae_index)+=2] = hcg_real_dgain >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((hcg_real_dgain >> 8) & 0x0F) << 4 | (hcg_real_dgain & 0xF0) >> 4;
+
+	ae_reg_array[info->port][(*ae_index)+=2] = spd_real_dgain >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((spd_real_dgain >> 8) & 0x0F) << 4 | (spd_real_dgain & 0xF0) >> 4;
+
+	ae_reg_array[info->port][(*ae_index)+=2] = lcg_real_dgain >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((lcg_real_dgain >> 8) & 0x0F) << 4 | (lcg_real_dgain & 0xF0) >> 4;
+
+	ae_reg_array[info->port][(*ae_index)+=2] = vs_real_dgain >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ((vs_real_dgain >> 8) & 0x0F) << 4 | (vs_real_dgain & 0xF0) >> 4;
+
 
 	if (*ae_index > sizeof(ae_reg_array) / sizeof(uint32_t) - 1) {
 		vin_err("%s ae_index out of range\n", __func__);
@@ -1848,6 +2133,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	int32_t dcg_line_min_cfg = tuning_data[info->port].sensor_data.exposure_time_min;
 	char tname[16] = {0};
 	uint32_t line_tmp = 0;
+
 	if (name_2a_thread_once[port]) {
 		snprintf(tname, sizeof(tname), "ovx3j_ae_%d", port);
 		pthread_setname_np(0, tname);
@@ -1871,9 +2157,9 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 		info->port, mode, line[0], again[0], dgain[0]);
 
 
-	//hcg_lcg_ratio = OVX3J_HCG_LCG_RATIO_HK60;
-	//lcg_spd_ratio = OVX3J_LCG_SPD_RATIO_HK60;
-	//lcg_vs_ratio = OVX3J_LCG_VS_RATIO_HK60;
+	hcg_lcg_ratio = OVX3J_HCG_LCG_RATIO_HK60;
+	lcg_spd_ratio = OVX3J_LCG_SPD_RATIO_HK60;
+	lcg_vs_ratio = OVX3J_LCG_VS_RATIO_HK60;
 
 	/* calculate exposure value = line * 2^(gain/32) */
 	hcg.gain = pow(2, ((float)(again[0] + dgain[0])/32));
@@ -1892,12 +2178,12 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	COMPARE_AND_ASSIGN(hcg.again, HCG_AGAIN_MIN, AGAIN_MAX);
 
 	hcg.dgain = hcg.gain / hcg.again;
-	COMPARE_AND_ASSIGN(hcg.dgain, DGAIN_MIN, DGAIN_MAX);
+	COMPARE_AND_ASSIGN(hcg.dgain, DGAIN_MIN, DGAIN_HCG_MAX);
 
 	/* calculate lcg gain */
 	lcg.gain = lcg.exp_value / (float)hcg.line;
 	lcg.again = lcg.gain / LCG_VS_DGAIN_MIN;
-	COMPARE_AND_ASSIGN(lcg.again, LCG_VS_AGAIN_MIN, AGAIN_MAX);
+	COMPARE_AND_ASSIGN(lcg.again, LCG_VS_AGAIN_MIN, AGAIN_LCG_MAX);
 
 	lcg.dgain = lcg.gain / lcg.again;
 	COMPARE_AND_ASSIGN(lcg.dgain, LCG_VS_DGAIN_MIN, DGAIN_MAX);
@@ -1908,7 +2194,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	spd.line = line_tmp;
 	spd.gain = spd.exp_value / (float)spd.line;
 	spd.again = spd.gain / DGAIN_MIN;
-	COMPARE_AND_ASSIGN(spd.again, SPD_AGAIN_MIN, AGAIN_MAX);
+	COMPARE_AND_ASSIGN(spd.again, SPD_AGAIN_MIN, AGAIN_SPD_MAX);
 
 	spd.dgain = spd.gain / spd.again;
 	COMPARE_AND_ASSIGN(spd.dgain, DGAIN_MIN, DGAIN_MAX);
@@ -2909,6 +3195,37 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 }
 #endif  // #ifdef CAM_DIAG
 
+static int32_t sensor_read_eeprom_data(sensor_info_t *const sensor_info, uint32_t const address, uint32_t const length, uint8_t *const buffer)
+{
+    vin_info("%s: %d read_eeprom_data[Addr: 0x%06x, Len: 0x%06x]\n", sensor_info->sensor_name, sensor_info->port, address, length);
+
+    if (buffer == NULL) {
+        vin_err("buffer NULL\n");
+        return RET_ERROR;
+    }
+
+    //orignal crccheck status
+    unsigned char val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, 0x1781);
+    //disable crc_check
+    if (hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, 0x1781, 0x00) < 0) {
+        vin_err("%s : Failed to disable crc_check\n", sensor_info->sensor_name);
+        return RET_ERROR;
+    }
+
+    if (RET_OK != get_eeprom_chip(sensor_info, length, address, buffer)) {
+        vin_err("%s : get eeprom data fail\n", sensor_info->sensor_name);
+        return RET_ERROR;
+    }
+    vin_info("%s: %d read_eeprom_data from 0x%06x, length 0x%06x OK\n", sensor_info->sensor_name, sensor_info->port, address, length);
+
+    //write back crc check status
+    if (hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, 0x1781, val) < 0) {
+        vin_err("%s : Failed to write back crc_check status\n", sensor_info->sensor_name);
+        return RET_ERROR;
+    }
+    return RET_OK;
+}
+
 #if 0
 int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_data,
 	struct embed_data_info_s* embed_data)
@@ -2960,4 +3277,5 @@ sensor_module_t ovx3jstd = {
 #ifdef CAM_DIAG
 	.diag_nodes_init = sensor_diag_nodes_init,
 #endif
+    .read_eeprom_data = sensor_read_eeprom_data,
 };

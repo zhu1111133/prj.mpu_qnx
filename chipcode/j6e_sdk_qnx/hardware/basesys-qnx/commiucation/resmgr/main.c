@@ -12,7 +12,7 @@ extern char *__progname;
 static ssize_t hobot_comm_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
 {
 	int32_t nbytes = 0;
-	char *buf = NULL;
+	uintptr_t *buf = NULL;
 	struct qnx_cdev_comm *cdev;
 	uint32_t ret = -1;
 
@@ -30,7 +30,7 @@ static ssize_t hobot_comm_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB
 	cdev = &comm_dev->cdev;
 
 	nbytes = nbytes > comm_dev->size ? comm_dev->size : nbytes;
-	buf = (uint8_t *)msg;
+	buf = (uintptr_t *)msg;
 
 	(void)pthread_mutex_lock(&comm_dev->lock);
 	memcpy(buf, comm_dev->str, nbytes);
@@ -242,7 +242,7 @@ uint32_t comm_init()
 	comm_dev->dev_name = DEV_NAME;
 	comm_dev->lock = lock;
 	comm_dev->size = SHARE_MEM_LEN;
-	comm_dev->str = mmap_device_io(comm_dev->size, comm_dev->comm_base);
+	comm_dev->str = (void *)mmap_device_io(comm_dev->size, comm_dev->comm_base);
 
 	comm_dev->buffer_config.buffer_set_name = __progname;
 	comm_dev->buffer_config.num_buffers = 2;

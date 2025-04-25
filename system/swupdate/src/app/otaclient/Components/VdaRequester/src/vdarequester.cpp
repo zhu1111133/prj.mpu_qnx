@@ -22,7 +22,6 @@
 #include "vdarequester.hpp"
 #include "event.hpp"
 #include "message_fun.hpp"
-#include "message_ucmm.hpp"
 #include "message_diag.hpp"
 #include "message_da.hpp"
 #include "typeconvert.hpp"
@@ -32,7 +31,7 @@ namespace
 {
 inline std::string toString(const SafetyStatesType& safetyStatesType)
 {
-    std::ostringstream out;
+    std::ostringstream out{};
     out << "received SafetyStates: ";
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     static bosch::bsw::Map<SafetyStatesType, bosch::bsw::String> safetyStatesmap =
@@ -48,11 +47,12 @@ inline std::string toString(const SafetyStatesType& safetyStatesType)
     else {
         out << "need defined in " << __builtin_FILE();
     }
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 inline std::string toString(const CampaignStateType& campaignStateType)
 {
-    std::ostringstream out;
+    std::ostringstream out{};
     out << "received CampaignState: ";
     static bosch::bsw::Map<CampaignStateType, bosch::bsw::String> campaignStatemap =
         {
@@ -76,6 +76,7 @@ inline std::string toString(const CampaignStateType& campaignStateType)
     else {
         out << "need defined in " << __builtin_FILE();
     }
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 }  // namespace
@@ -89,8 +90,8 @@ namespace otaclient
 using result_type = ::ara::core::future_status;
 
 VdaRequester::VdaRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "VdaRequester")
-    , RequesterBase(paraRef.log, ota_const::VDA_PROXY_NAME)
+    : EventService{std::move(eventPtr), "VdaRequester"}
+    , RequesterBase{paraRef.log, ota_const::VDA_PROXY_NAME}
     , m_approvalRequired{false}
     , m_driverApproved{false}
     , m_campaignStatus{CampaignStateType::kIdle}

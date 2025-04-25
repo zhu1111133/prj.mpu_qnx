@@ -47,7 +47,7 @@ class MessageStm : public Message
 {
 public:
     explicit MessageStm(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 };
@@ -56,7 +56,7 @@ class StmEnterUpdateModeReq : public MessageStm
 {
 public:
     explicit StmEnterUpdateModeReq(StmSystemMode mode = StmSystemMode::kUpdate)
-        : MessageStm(MessageInfo(MsgType::kPrcReq, MsgId::kStmEnterUpdateMode))
+        : MessageStm{MessageInfo(MsgType::kPrcReq, MsgId::kStmEnterUpdateMode)}
         , m_systemMode{mode}
     {
     }
@@ -74,7 +74,7 @@ class StmExitUpdateModeReq : public MessageStm
 {
 public:
     explicit StmExitUpdateModeReq(StmSystemMode mode = StmSystemMode::kNormal)
-        : MessageStm(MessageInfo(MsgType::kPrcReq, MsgId::kStmExitUpdateMode))
+        : MessageStm{MessageInfo(MsgType::kPrcReq, MsgId::kStmExitUpdateMode)}
         , m_systemMode{mode}
     {
     }

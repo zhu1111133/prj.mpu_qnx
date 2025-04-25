@@ -22,7 +22,8 @@
  **********************************************************************************************************************/
 using hashalgorithm = enum class hashalgorithm:uint8_t {
                          SHA_256 = 0U, 
-                         SHA_512 = 1U
+                         SHA_512 = 1U,
+                         RESERVED = 0xff
                        };
 
 #endif

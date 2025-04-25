@@ -497,6 +497,15 @@
                 <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
                   <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostics/Common/mapping/DiagnosticDataPortMapping_PrelimWarn</DIAGNOSTIC-COMMON-ELEMENT-REF>
                 </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_4017</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_4017</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostics/Common/mapping/DiagnosticDataPortMapping_DID_4017</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               </ELEMENTS>
               <SERVICE-TABLES>
                 <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
@@ -1169,6 +1178,16 @@
                   </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                   <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/W3/ProcessDesigns/Proc_Exe_MDiag_PD</PROCESS-REF>
                 </DIAGNOSTIC-DATA-PORT-MAPPING>
+                <DIAGNOSTIC-DATA-PORT-MAPPING>
+                  <SHORT-NAME>DiagnosticDataPortMapping_DID_4017</SHORT-NAME>
+                  <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_4017</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                  <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_MDiag/Exe_MDiag_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Compositions/Exe_MDiag_Composition/rbDiag</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/Pt/Diag/Components/rbDiag/PP_DIAG_DID</TARGET-P-PORT-PROTOTYPE-REF>
+                  </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                  <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/W3/ProcessDesigns/Proc_Exe_MDiag_PD</PROCESS-REF>
+                </DIAGNOSTIC-DATA-PORT-MAPPING>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>
@@ -1818,6 +1837,30 @@
                       </DATA-ELEMENTS>
                       <DID-SIZE>1</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_4017</SHORT-NAME>
+                      <ID>16407</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_4017_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>100</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/Diagnostics/Common/BaseTypes/uint8_opaq</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>1</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -2058,6 +2101,12 @@
                       <SHORT-NAME>RDBI_4029</SHORT-NAME>
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostics/Dcm/AP_All</ACCESS-PERMISSION-REF>
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_4029_FunctionCounter</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostics/Dcm/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_4017</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostics/Dcm/AP_Comb_Extended_Deault</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_4017</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostics/Dcm/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                   </ELEMENTS>

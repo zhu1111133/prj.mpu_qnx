@@ -126,6 +126,8 @@
     #video local ser configuration
     on -w /dev/gpio -w /dev/i2c4 -w /system/bin/video_init.sh video_init.sh &
 
+    #security service
+    on /usr/bin/sec_server &
 
     # The custom commands for project customization need to be added to a script,
     # and the script will determine which project based on the boardid,
@@ -478,6 +480,7 @@ qnxuser:x:1000:1000:QNX User:/home/qnxuser:/bin/sh
 ## Enabled Username/Password: root/root, qnxuser/qnxuser
 [uid=0 gid=0 perms=0644] /etc/shadow = {
 qnxuser:@S@HZERXjgixvb3157FFeraShhvTVw+10ccUtVUVZbi0fUwpzlzBZFw5gHiFd1XHKit8D39Whe749XAY8fV4P5ANQ==@Y2ZlOTg3M2RhNTM4Y2M2ODY0OWZhODdiNDRkMmU5Nzg=:1468488235:0:0
+root:@S@RJAFZBmWzhA1VEDCYJLj/QxO154bDEZSKeSjQtWRy7zovUR8OIYG92k277apPh0M6Afqg8FGiVtWJ0ZqsTki8g==@8rW1R5Mr5xYvT2L/4i/Now==:1741052863:0:0:0:0:0:0
 }
 
 [uid=0 gid=0 perms=0644] /etc/group = {
@@ -493,6 +496,8 @@ qnxuser:x:1000
 /etc/bosch_secure_flash.pem=../../../install/etc/bosch_secure_flash.pem
 /usr/lib/libRSAPSSVerification.so=../../../install/aarch64le/lib/libRSAPSSVerification.so
 /usr/bin/Recover_tool_verify=../../../install/aarch64le/bin/Recover_tool_verify
+/etc/pf_bosch.conf=../../../install/aarch64le/etc/pf_recovery.conf
+/usr/bin/sec_server=../../../install/aarch64le/bin/sec_server
 
 ################################################################################################
 ## PAM configurations addon build file
@@ -531,7 +536,7 @@ qnxuser:x:1000
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/mount_data.sh = ../../../install/etc/init.d/mount_data.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall_recovery.sh
 
 
 # for emmc booting and root fs mount

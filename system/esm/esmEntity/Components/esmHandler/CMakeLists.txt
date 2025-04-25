@@ -61,7 +61,7 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 		${CMAKE_CURRENT_LIST_DIR}/inc/switchmgr
         ${CMAKE_BINARY_DIR}/gen/${SOFTWARE_COMPONENT_NAME}
         ${CMAKE_CURRENT_LIST_DIR}/../../../Common/inc
-        ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include
+        #${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include
         ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/pcap
 )
 set(ARXML_FILES 

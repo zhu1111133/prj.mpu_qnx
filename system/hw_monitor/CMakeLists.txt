@@ -39,10 +39,10 @@ message(WARNING  "CUSTOMER_NAME: ${CUSTOMER_NAME}")
 
 #enable phm according to PHM module status
 if ("${TARGET}" STREQUAL "Linux")
-#add_definitions(-DENABLE_PHM)
+set(LIB_NOTIFY )
 elseif("${TARGET}" STREQUAL "QNX")
-add_definitions(-DENABLE_PHM -DHW_J6)
-#link_directories(${RB_INSTALL_PATH}/rootfs/lib)
+add_definitions(-DENABLE_PHM -DHW_J6 -DQNXVERSION -DQNX_VERSION)
+set(LIB_NOTIFY fsnotify)
 else()
 endif()
 
@@ -150,6 +150,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/Svi_EvM_Event.arxml
+                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )
@@ -161,6 +162,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/Svi_EvM_Event.arxml
+                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )
@@ -176,6 +178,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/Svi_EvM_Event.arxml
+                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )
@@ -261,6 +264,7 @@ PRIVATE
     ${TEST_INJECTION_COMAPI}
 	hwmonitordiag-proxy
 	${HR_SDK_LIBS}
+	${LIB_NOTIFY}
 )
 
 

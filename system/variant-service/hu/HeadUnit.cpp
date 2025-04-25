@@ -20,18 +20,29 @@
 #include <fstream>
 #include <exception>
 
-using namespace rb::bosch::variant::hu;  /*PRQA S 2519 EOF*/
-
+namespace rb
+{
+namespace bosch
+{
+namespace variant
+{
+namespace hu
+{
 static const char *gBuildInfoPath = "/opt/buildinfo.txt";
 const std::string HDMAP = "/usr/data/map/navinfo/DB/database/GS_HDMAP_INFO.json";
-//const std::string PATH_SOC_VARIANT = "/cache/firmware/buildinfo.txt";       //wave3
+#ifdef _VARIANT_SERVER_ORIN_
+const std::string PATH_SOC_VARIANT = "/cache/firmware/buildinfo.txt";            // Orin
+#else
 const std::string PATH_SOC_VARIANT = "/firmware/swupdateinfo.txt";            //J6E
+#endif
+
 
 HeadUnit::HeadUnit()
     : mSocVersion("0.0")
     , mSocVariant("")
     , mInternalBuild("")
     , mHDMapVer("0000")
+    , mVehicleManufactureEcuSoftwareVer("")
     , mHwVer(0)
     , mBuildInfo()
     , m_logger(ara::log::CreateLogger("VAR", "Head Unit", ara::log::LogLevel::kVerbose))
@@ -39,9 +50,6 @@ HeadUnit::HeadUnit()
 
 }
 
-HeadUnit::~HeadUnit()   /*PRQA S 2635 EOF*/
-{
-}
 
 int32_t HeadUnit::Init()
 {
@@ -56,9 +64,10 @@ int32_t HeadUnit::Init()
 
 bool HeadUnit::parseBuildInfo()
 {
-    std::string path{"/opt/buildinfo.txt"};
     #ifdef __VARIANT_SERVICE_UT__
-    path = "/tmp/buildinfo.txt";
+    const std::string path{"/tmp/buildinfo.txt"};
+    #else
+    const std::string path{"/opt/buildinfo.txt"};
     #endif
     std::ifstream ifs(path);
     if (!ifs.is_open()) {
@@ -67,7 +76,7 @@ bool HeadUnit::parseBuildInfo()
         return false;
     }
 
-    std::regex pattern("([^=\\s]+)=([^=\\s]+)?");
+    const std::regex pattern("([^=\\s]+)=([^=\\s]+)?");
     std::smatch result;
     std::string line;
     while (std::getline(ifs, line))
@@ -87,13 +96,14 @@ bool HeadUnit::parseBuildInfo()
 
 void HeadUnit::parseCacheFirmwareBuildVersion(const std::string& path)
 {
-    std::ifstream ifs(path);
+    std::ifstream ifs;  
+    ifs.open(path);
     if (!ifs.is_open()) {
         m_logger.LogError() << "fail to open "<< path;
         return;
     }
 
-    std::regex pattern("([^=\\s]+)=([^=\\s]+)?");
+    const std::regex pattern("([^=\\s]+)=([^=\\s]+)?");
     std::smatch result;
     std::string line;
     while (std::getline(ifs, line)) {
@@ -107,7 +117,14 @@ void HeadUnit::parseCacheFirmwareBuildVersion(const std::string& path)
             else if(result[1].str() == "SOC_P_VARIANT")
             {
                 mSocVariant = result[2].str();  /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
-            }else{}
+            }else if(result[1].str() == "VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER")
+            {
+                mVehicleManufactureEcuSoftwareVer = result[2].str(); 
+            }
+            else
+            {
+
+            }
         //     if(result[1].str() == "SOC_P_VARIANT")
         //     {
         //         mSocVariant = result[2].str();  /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
@@ -127,13 +144,14 @@ void HeadUnit::parseCacheFirmwareBuildVersion(const std::string& path)
 
 void HeadUnit::parseHDMapVersion(const std::string& pathHDMAP)
 {
-    std::ifstream ifs(pathHDMAP);
+    std::ifstream ifs;
+    ifs.open(pathHDMAP);
     if (!ifs.is_open()) {
         m_logger.LogError() << "fail to open "<< pathHDMAP;
         return;
     }
 
-    std::regex regex("\"DataVersion\"\\s*:\\s*\"([^\"]+)\"");
+    const std::regex regex("\"DataVersion\"\\s*:\\s*\"([^\"]+)\"");
     std::smatch match;
 
     std::string line;
@@ -169,8 +187,8 @@ bool HeadUnit::parseHwVersion() const
 
 std::string HeadUnit::getSocVersion()
 {
-    BuildInfoMap::const_iterator iter = mBuildInfo.find("VARIANT_BUILD_ID");
-    if (iter != mBuildInfo.end())
+    const BuildInfoMap::const_iterator iter = mBuildInfo.find("VARIANT_BUILD_ID");
+    if (iter != mBuildInfo.cend())
     {
         mSocVersion = iter->second;
         m_logger.LogInfo() << "SOC Version: " << mSocVersion.c_str();
@@ -198,21 +216,22 @@ uint32_t HeadUnit::getSocBoardId()
     // }
 	// mHwVer = static_cast<uint32_t>(serial_num&0xfffff); //20bit used to identify the soc board id
     // return mHwVer;
-    std::string boardinfo_path = "/sys/class/boardinfo/adc_boardid";
     #ifdef __VARIANT_SERVICE_UT__
-    boardinfo_path = "/tmp/adc_boardid";
+    const std::string boardinfo_path = "/tmp/adc_boardid";
+    #else
+    const std::string boardinfo_path = "/sys/class/boardinfo/adc_boardid";
     #endif
     std::ifstream ifs(boardinfo_path); //j6e
-    uint32_t serial_num;
-	std::string line;
-	if (std::getline(ifs, line))
+    uint32_t serial_num = 0;
+    std::string line = "";
+    if (std::getline(ifs, line))
 	{
         try{
             serial_num = std::stoi(line, nullptr, 16);
             m_logger.LogInfo() << "serial_num is "  << serial_num;
-		    ifs.close();
+            ifs.close();
             mHwVer = serial_num;
-        }catch(std::exception e)
+        }catch(std::exception& e)
         {
             m_logger.LogInfo() << "exception: " << e.what();
         }
@@ -248,7 +267,7 @@ std::string HeadUnit::getLogisticSoftwarePartNum()
 
 std::string HeadUnit::getManufactureEcuSoftwareVer()
 {
-    return getFromBuildInfo("VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER");
+    return mVehicleManufactureEcuSoftwareVer;   // OrinY and J6 reads the field from /cache/firmware/buildinfo.txt
 }
 
 std::string HeadUnit::getSystemSupplierIdentifier()
@@ -259,8 +278,8 @@ std::string HeadUnit::getSystemSupplierIdentifier()
 std::string HeadUnit::getFromBuildInfo(const std::string& key)
 {
     std::string val;
-    BuildInfoMap::const_iterator iter = mBuildInfo.find(key);
-    if (iter != mBuildInfo.end())
+    const BuildInfoMap::const_iterator iter = mBuildInfo.find(key);
+    if (iter != mBuildInfo.cend())
     {
         val = iter->second;
         m_logger.LogInfo() << " " << key.c_str() << " " << val.c_str();
@@ -274,7 +293,7 @@ std::string HeadUnit::getFromBuildInfo(const std::string& key)
 
 bootchainType HeadUnit::getBootChainType()
 {
-    return BOOTCHAIN_UNKNOWN;
+    return bootchainType::BOOTCHAIN_UNKNOWN;
     
     // uint8_t activeBootChain{0xff}; //0x0 for A, 0x1 for B
     // CommonIf_RET_Types ret{0};
@@ -296,3 +315,9 @@ bootchainType HeadUnit::getBootChainType()
     //     return BOOTCHAIN_UNKNOWN;
     // }
 }
+
+
+} /* hu */
+} /* variant */
+} /* bosch */
+} /* rb */

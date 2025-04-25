@@ -47,6 +47,8 @@ static void signalHandler_LogServer(std::int32_t signal)
 }
 }  // namespace ExecutionLimit
 
+// PRQA S 1509 #need test client, there are more than two main functions,will be distinguished while compiling.
+// PRQA S 1510 #need test client, there are more than two main functions,will be distinguished while compiling.
 int32_t main(void)
 {
     // (void)argc;

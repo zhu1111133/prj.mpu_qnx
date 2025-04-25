@@ -19,12 +19,13 @@ private:
 
 public:
   secDiag();
-  ~secDiag();
+  ~secDiag() = default;
 
   secDiag(const secDiag&) = delete;
   secDiag& operator=(const secDiag&) = delete;
 
   static secDiag &getInstance();
+  void stop();
 };
 
 }   // end of namespace MDiag

@@ -19,6 +19,7 @@
 #include <iomanip>
 #include <regex>
 #include <fstream>
+#include <sstream>
 
 #include <ara/core/initialization.h> /*PRQA S 1012 EOF*/
 // #include <ara/exec/execution_client.h>
@@ -27,24 +28,36 @@
 
 #include <ara/per/file_storage.h>
 
-// using namespace ara::exec;
-using namespace ara::core; /*PRQA S 2519 EOF*/
-using namespace ara::per;
-using namespace ara::log;
+
 
 namespace rb
 {
 namespace vrte
 {
 
-// Constructor
+// using namespace ara::exec;
+using namespace ara::core; /*PRQA S 2519 EOF*/
+using namespace ara::per;
+using namespace ara::log;
+using namespace com::bosch::wave3::sysinfo; /*PRQA S 2521, 2519 EOF*/
+using namespace rb::bosch::variant::hu;
+
 ComVariantServer::ComVariantServer(const ara::com::InstanceIdentifier &f_instance, const ara::com::MethodCallProcessingMode& mode)
     : skeleton::SysInfoInterfaceSkeleton(f_instance, mode)   /*PRQA S 4050,4052 EOF*/
     , m_logger(ara::log::CreateLogger("VAR", "ComVariantServer SoftwareComponent",
                                       ara::log::LogLevel::kVerbose))
-    , m_bootchainType(BOOTCHAIN_UNKNOWN)
-    , m_HeadUnit {}
-
+    , m_thread{}
+    , m_timer_thread{}
+    , m_bootchainType(bootchainType::BOOTCHAIN_UNKNOWN)
+    , m_HeadUnit{}
+    , m_kvsHandle{}
+    , m_kvsUpdateHandle{}
+    , m_mcuSoftwareVersion{}
+    , m_PCBA_DMC{}
+    , m_bootloaderid_slave{}
+    , m_mcuSoftwareVersion_slave{}
+    , m_PCBA_DMC_slave{}
+    , mymutex{}
 {
     m_socBoardid = 0;
     m_mcuBoardid = 0;
@@ -75,22 +88,22 @@ int32_t ComVariantServer::Init()
     }
     else
     {
-        const auto ermsg { openResult.Error().Message() };      /*PRQA S 2325 EOF*/
+        const auto openErmsg = openResult.Error().Message();      /*PRQA S 2325 EOF*/
         m_logger.LogError() << "Failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
         // recovery data
         const auto recoverResult = RecoverKeyValueStorage(instSpec);
-        if (!recoverResult) { /*PRQA S 3145 EOF*/
+        if (!(recoverResult.HasValue())) { /*PRQA S 3145 EOF*/
             //  If Persistency is not able to recover using the redundancy, it shall report kValidationFailed
-            const auto ermsg { recoverResult.Error().Message() };
+            const auto recoverErmsg = recoverResult.Error().Message();
             m_logger.LogError() << "Failed to recovery key-value-storage due to: "
-                                << ermsg.data();
+                                << recoverErmsg.data();
 
             const auto resetResult = ResetKeyValueStorage(instSpec);
-            if (!resetResult) {
-                const auto ermsg { resetResult.Error().Message() };
+            if (!(resetResult.HasValue())) {
+                const auto resetErmsg = resetResult.Error().Message();
                 m_logger.LogError() << "Failed to reset key-value-storage due to: "
-                                    << ermsg.data();
+                                    << resetErmsg.data();
                 return -1;
             }
         }
@@ -102,7 +115,7 @@ int32_t ComVariantServer::Init()
         }else
         {
             m_logger.LogError() << "after recover, failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
             return -1;
         }
 
@@ -175,7 +188,7 @@ void ComVariantServer::ThreadTx(std::future<std::int32_t> &&future)    // TODO: 
     while (true)
     {
         // Get a timestamp for the beginning of this iteration
-        const auto start{std::chrono::high_resolution_clock::now()};
+        const auto start = std::chrono::high_resolution_clock::now();
         if (future.wait_until(start + std::chrono::milliseconds(1000)) == std::future_status::ready)
         {
             m_logger.LogInfo() << "[ComVariantServer] ThreadTx(): reason for stopping: " << future.get();
@@ -220,22 +233,22 @@ int32_t ComVariantServer::initUpdateInfo()
     }
     else
     {
-        const auto ermsg { openResult.Error().Message() };
+        const auto openErmsg = openResult.Error().Message();
         m_logger.LogError() << "Failed to open updateInfo due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
         // recovery data
         const auto recoverResult = RecoverKeyValueStorage(InstanceSpecifier("updateInfo"));
-        if (!recoverResult) {
+        if (!(recoverResult.HasValue())) {
             //  If Persistency is not able to recover using the redundancy, it shall report kValidationFailed
-            const auto ermsg { recoverResult.Error().Message() };
+            const auto recoverErmsg = recoverResult.Error().Message();
             m_logger.LogError() << "Failed to recovery updateInfo due to: "
-                                << ermsg.data();
+                                << recoverErmsg.data();
 
             const auto resetResult = ResetKeyValueStorage(InstanceSpecifier("updateInfo"));
-            if (!resetResult) {
-                const auto ermsg { resetResult.Error().Message() };
+            if (!(resetResult.HasValue())) {
+                const auto resetErmsg = resetResult.Error().Message();
                 m_logger.LogError() << "Failed to reset updateInfo due to: "
-                                    << ermsg.data();
+                                    << resetErmsg.data();
                 return -1;
             }
         }
@@ -247,21 +260,25 @@ int32_t ComVariantServer::initUpdateInfo()
         }else
         {
             m_logger.LogError() << "after recover, failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
             return -1;
         }
     }
 
     //static value from buildInfo
-    if(BOOTCHAIN_TYPEA == m_bootchainType)
+    if(bootchainType::BOOTCHAIN_TYPEA == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "A_softwareVersionNumber", m_HeadUnit.getSocVersion());
         std::ignore = setStringToKV("updateInfo", "A_supplierIdentifier", m_HeadUnit.getSystemSupplierIdentifier());
-    }else if(BOOTCHAIN_TYPEB == m_bootchainType)
+    }else if(bootchainType::BOOTCHAIN_TYPEB == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "B_softwareVersionNumber", m_HeadUnit.getSocVersion());
         std::ignore = setStringToKV("updateInfo", "B_supplierIdentifier", m_HeadUnit.getSystemSupplierIdentifier());
     }    /*PRQA S 4070 EOF*/
+    else
+    {
+        // Do nothing  qacpp-6.2.0:4070
+    }
     return 0;
 }
 
@@ -302,7 +319,7 @@ int32_t ComVariantServer::getStringFromKV(const string& module, const string& ke
         m_logger.LogError() << "[ComVariantServer] invalid module: " << module;
         return -1;
     }
-    if(!handle)  /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+    if(!(bool)handle)  /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
     {
         m_logger.LogError() << "[ComVariantServer] invalid handle. ";
         return -1;
@@ -346,7 +363,7 @@ int32_t ComVariantServer::setStringToKV(const string& module, const string& key,
         m_logger.LogError() << "[ComVariantServer] setStringToKV: invalid module: " << module;
         return -1;
     }
-    if(!handle)
+    if(!(bool)handle)
     {
         m_logger.LogError() << "[ComVariantServer] invalid handle. ";
         return -1;
@@ -415,6 +432,142 @@ void ComVariantServer::publishBuildInfo()
 }
 #endif
 
+
+void ComVariantServer::stringToVector(const std::string& hexString, uint8_vec &outVec) {
+    if (hexString.length() % 2 != 0) {
+        m_logger.LogError() << "Invalid string length.";
+    }
+    for (size_t i = 0; i < hexString.length(); i += 2) {
+        std::string byteString = hexString.substr(i, 2);
+        uint8_t byte = (uint8_t)std::stoi(byteString,nullptr, 16) ;
+        outVec.push_back(byte);
+    }
+}
+
+ara::core::Future<OutputGetByDID> ComVariantServer::GetByDID(const string DID)
+{
+    ara::core::Promise<OutputGetByDID> promise;
+    struct OutputGetByDID res;
+    UNION_Type value;
+
+    auto didType = mapDIDDomain.find(DID);
+    switch (didType->second)
+    {
+    case DIDDomainType::DOMAIN_BUILDINFO:
+        {
+            // todo 
+        }
+        break;
+    case DIDDomainType::DOMAIN_KV:
+        {
+            uint8_vec valueVec;
+            string valueString = "0";  // Default value set to 0
+            std::ignore = getStringFromKV("vehicleInfo", DID, valueString);
+            if(valueString.substr(0,6) == "U8VEC-")
+            {
+                std::string tmpStdString{valueString.substr(6).c_str()};
+                stringToVector(tmpStdString, valueVec);
+                value  = valueVec;
+            }
+            else
+            {
+                value = valueString;
+            }
+        }
+        break;
+    case DIDDomainType::DOMAIN_MCU:
+        {
+            // todo 
+        }
+        break;
+    case DIDDomainType::DOMAIN_FIXVALUE:
+        {
+            value = mapFixValueDIDBuffer.find(DID)->second;
+        }
+        break;
+    default:
+        {
+            value = "";
+            m_logger.LogError() << "Unknow Input DID : " << DID;
+        }
+        break;
+    }
+    res.dataUnion = value;
+    promise.set_value(res);
+    return promise.get_future();
+}
+
+
+
+ara::core::Future<OutputSetByDID> ComVariantServer::SetByDID(const string DID, UNION_Type input0)  /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
+{
+    ara::core::Promise<OutputSetByDID> promise;
+    struct OutputSetByDID res;
+    SysInfoResult ret = SysInfoResult::kSuccess;
+
+    auto didType = mapDIDDomain.find(DID);
+    switch (didType->second)
+    {
+    case DIDDomainType::DOMAIN_KV:
+        {
+            string toSetValue;
+            auto u8vecDataPtr = ara::core::get_if<uint8_vec>(&input0);
+            auto stringDataPtr = ara::core::get_if<string>(&input0);
+
+            if(u8vecDataPtr)
+            {
+                // input is string
+                std::ostringstream oss;
+                for (uint8_t byte : *(u8vecDataPtr)) {
+                    oss << std::hex << std::setfill('0') << std::setw(2) << static_cast<int>(byte);
+                }
+                toSetValue = "U8VEC-" + oss.str();
+            }
+            else if(stringDataPtr)
+            {
+                toSetValue = *stringDataPtr;
+            }
+            else
+            {
+                ret = SysInfoResult::kUnKnown;
+                m_logger.LogError() << "Unknow Input Data type(uint8_vec | string) .";
+            }
+
+            if(ret != SysInfoResult::kUnKnown)
+            {
+                if(0 == setStringToKV("vehicleInfo", DID, toSetValue))
+                {
+                    ret = SysInfoResult::kSuccess;
+                }
+                else
+                {
+                    ret = SysInfoResult::kUnKnown;
+                }
+            }
+            else
+            {}
+        }
+        break;
+    case DIDDomainType::DOMAIN_MCU:
+        {
+            // todo 
+        }
+        break;
+    default:
+        {
+            ret = SysInfoResult::kUnKnown;
+            m_logger.LogError() << "Unable to Set for DID : " << DID;
+        }
+        break;
+    }
+    
+    
+    res.result = ret;
+    promise.set_value(res);
+    return promise.get_future();
+}
+
+
 ara::core::Future<OutputGetSparePartNumber> ComVariantServer::GetSparePartNumber(void)
 {
     ara::core::Promise<OutputGetSparePartNumber> promise;
@@ -440,12 +593,16 @@ ara::core::Future<OutputSetSparePartNumber> ComVariantServer::SetSparePartNumber
     res.result = ret;
     promise.set_value(res);
 
-    if(BOOTCHAIN_TYPEA == m_bootchainType)
+    if(bootchainType::BOOTCHAIN_TYPEA == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "A_sparePartNumber", input0);
-    }else if(BOOTCHAIN_TYPEB == m_bootchainType)
+    }else if(bootchainType::BOOTCHAIN_TYPEB == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "B_sparePartNumber", input0);
+    }
+    else
+    {
+        // Do nothing
     }
     return promise.get_future();
 }
@@ -511,12 +668,16 @@ ara::core::Future<OutputSetEcuSerialNumber> ComVariantServer::SetEcuSerialNumber
     res.result = ret;
     promise.set_value(res);
 
-    if(BOOTCHAIN_TYPEA == m_bootchainType)
+    if(bootchainType::BOOTCHAIN_TYPEA == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "A_ecuSerialNumber", input0);
-    }else if(BOOTCHAIN_TYPEB == m_bootchainType)
+    }else if(bootchainType::BOOTCHAIN_TYPEB == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "B_ecuSerialNumber", input0);
+    }
+    else
+    {
+        // Do nothing 
     }
 
     return promise.get_future();
@@ -638,12 +799,16 @@ ara::core::Future<OutputSetHardwareNumber> ComVariantServer::SetHardwareNumber(c
     }
     res.result = ret;
     promise.set_value(res);
-    if(BOOTCHAIN_TYPEA == m_bootchainType)
+    if(bootchainType::BOOTCHAIN_TYPEA == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "A_hardwareNumber", input0);
-    }else if(BOOTCHAIN_TYPEB == m_bootchainType)
+    }else if(bootchainType::BOOTCHAIN_TYPEB == m_bootchainType)
     {
         std::ignore = setStringToKV("updateInfo", "B_hardwareNumber", input0);
+    }
+    else
+    {
+        // Do nothing 
     }
     return promise.get_future();
 }
@@ -652,7 +817,7 @@ ara::core::Future<OutputGetUpdateInfo> ComVariantServer::GetUpdateInfo(void)
 {
     ara::core::Promise<OutputGetUpdateInfo> promise;
     struct OutputGetUpdateInfo res;
-    if(BOOTCHAIN_TYPEA == m_bootchainType)
+    if(bootchainType::BOOTCHAIN_TYPEA == m_bootchainType)
     {
         std::ignore = getStringFromKV("updateInfo", "A_sparePartNumber",       res.updateInfo.Active_sparePartNumber);
         std::ignore = getStringFromKV("updateInfo", "A_ecuSerialNumber",       res.updateInfo.Active_ecuSerialNumber);
@@ -665,7 +830,7 @@ ara::core::Future<OutputGetUpdateInfo> ComVariantServer::GetUpdateInfo(void)
         std::ignore = getStringFromKV("updateInfo", "B_softwareVersionNumber", res.updateInfo.Inactive_softwareVersionNumber);
         std::ignore = getStringFromKV("updateInfo", "B_hardwareNumber",        res.updateInfo.Inactive_hardwareNumber);
         std::ignore = getStringFromKV("updateInfo", "B_supplierIdentifier",    res.updateInfo.Inactive_supplierIdentifier);
-    }else if(BOOTCHAIN_TYPEB == m_bootchainType)
+    }else if(bootchainType::BOOTCHAIN_TYPEB == m_bootchainType)
     {
         std::ignore = getStringFromKV("updateInfo", "B_sparePartNumber",       res.updateInfo.Active_sparePartNumber);
         std::ignore = getStringFromKV("updateInfo", "B_ecuSerialNumber",       res.updateInfo.Active_ecuSerialNumber);
@@ -678,6 +843,10 @@ ara::core::Future<OutputGetUpdateInfo> ComVariantServer::GetUpdateInfo(void)
         std::ignore = getStringFromKV("updateInfo", "A_softwareVersionNumber", res.updateInfo.Inactive_softwareVersionNumber);
         std::ignore = getStringFromKV("updateInfo", "A_hardwareNumber",        res.updateInfo.Inactive_hardwareNumber);
         std::ignore = getStringFromKV("updateInfo", "A_supplierIdentifier",    res.updateInfo.Inactive_supplierIdentifier);
+    }
+    else
+    {
+        // Do thing 
     }
     promise.set_value(res);
     return promise.get_future();
@@ -704,10 +873,11 @@ void ComVariantServer::eincDataHandler(IncData data)
             }else
             {
                 /*PRQA S 2176 EOF #RB_DEVIATION_PJ-W3_qacpp_2176*/
-                union{
+                using UInt32ByteUnion = union {
                     uint32_t val;
                     uint8_t a[4];
-                }u; /*PRQA S 1102 EOF*/
+                };
+                UInt32ByteUnion u;
                 u.a[0] = data.msg_data[1];
                 u.a[1] = data.msg_data[2];
                 u.a[2] = data.msg_data[3];

@@ -34,8 +34,8 @@ using bosch::bsw::swupdate::com::MsgId;
 using bosch::bsw::swupdate::com::SeqId;
 
 DiagRequester::DiagRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "DiagRequester")
-    , RequesterBase(paraRef.log, ota_const::DIAGDTC_PROXY_NAME)
+    : EventService{std::move(eventPtr), "DiagRequester"}
+    , RequesterBase{paraRef.log, ota_const::DIAGDTC_PROXY_NAME}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create DiagRequester";

@@ -27,33 +27,17 @@ protected:
     }
 
     void TearDown() override {
-        // Remove test config file
-        std::remove("test_config.json");
     }
 
     std::string test_config = R"({
-          "UserName": "INC",
-          "Nodes" : 
-          [
-            {
-              "Node_id"    : 2,
-              "TargetNode" : "MASTER_MCU",
-              "INC_TYPE"   : "UDP",
-
-              "Config"     : 
-              {
-                "SouceIP": "127.0.0.1",
+                  "SouceIP": "127.0.0.1",
                   "SourceAsyncPort": 8888,
                   "SourceSyncPort": 8889,
             
                   "TargetIP": "127.0.0.1",
                   "TargetAsyncPort": 9999,
                   "TargetSyncPort": 9998
-              }
-
-            }
-          ]
-        })";
+              })";
     MOCK_METHOD(void, handleReceivedData, (uint8_t, uint8_t*, uint32_t));
 
     TransRecvHandler recv_handler;
@@ -111,17 +95,14 @@ TEST_F(UdpTransceiverTest, ConfigParsing) {
 
     // Test validateConfig
     std::string Invalid_MASTER_SOC_IP_config = R"({
-            "MASTER_SOC": {
-                "IP": "1270.0.1",
-                "AsyncPort": 8888,
-                "SyncPort": 8889
-            },
-            "MASTER_MCU": {
-                "IP": "127.0.0.1",
-                "AsyncPort": 9999,
-                "SyncPort": 9998
-            }
-        })";
+                  "SouceIP": "127.0.0.1",
+                  "SourceAsyncPort": 8888,
+                  "SourceSyncPort": 8889,
+            
+                  "TargetIP": "127.0.0.1",
+                  "TargetAsyncPort": 9999,
+                  "TargetSyncPort": 9998
+              )";
 
     UdpTransceiver async_trx_invaild_ip(TEST_NODE_ID, TransceiverType::ASYNC, Invalid_MASTER_SOC_IP_config, recv_handler);
     EXPECT_EQ(async_trx_invaild_ip.parseConfigFile(Invalid_MASTER_SOC_IP_config), ERR_FILE_CFG_INVALIDATE);

@@ -22,6 +22,8 @@ From the perspective of system architecture, EINC is called EincServer on SOC, w
 According to the system requirements about communication, EincServer is only responsible for transmission of BSW data.
 According to the safety requirements about communication, INC_SO is defined an ASIL-B module.*
 
+The overall introduction of camera module could refer to the `SWAD_Mid_Trim_INC_Overview <http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/architecture/swad/swad_05_architectural_design.html?highlight=010#inc>`_
+
 .. Note::
     In J6e project, SOC means Acore, MCU means Rcore.
 

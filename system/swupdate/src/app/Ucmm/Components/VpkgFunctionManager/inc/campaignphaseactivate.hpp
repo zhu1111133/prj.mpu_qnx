@@ -55,7 +55,7 @@ public:
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     CampaignPhaseActivate(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-        : CampaignPhaseBase(paraRef, PhaseId::kActivating, event, stepMgr, subMgr)
+        : CampaignPhaseBase{paraRef, PhaseId::kActivating, event, stepMgr, subMgr}
         , m_pkgMgr{pkgMgr}
         , m_stsId{StsId::kIdle}
         , m_activateSeqId{0}

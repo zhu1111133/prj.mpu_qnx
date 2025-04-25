@@ -2,7 +2,6 @@
 #define TESTS_GTEST_MOCKS_ESM_MOCK_IECU_MODE_CUSTOMER_HPP
 
 #include <gmock/gmock.h>
-#include "IEcuModeCustomer.hpp"
 
 namespace stm
 {

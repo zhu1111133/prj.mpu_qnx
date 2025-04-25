@@ -85,7 +85,7 @@ void AralogChannel::write(const String& module, LogLevel level, const String& st
 }
 
 AralogChannel::AralogChannel(const String& ctxID, const String& name, LogLevel level, UInt16 maxLineSize)
-    : LogChannel(name, level)
+    : LogChannel{name, level}
     , m_logger{ara::log::CreateLogger(ctxID, name)}
     , m_maxLineSize{maxLineSize}
 {

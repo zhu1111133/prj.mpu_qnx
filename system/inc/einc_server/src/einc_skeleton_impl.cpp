@@ -25,9 +25,9 @@
 #include "einc_safety_handler.h"
 
 #include "inc_protocol/inc_protocol.h"
-#include "error/error_code.h"
 
-using namespace wave3::einc; /*PRQA S 2519 ++*/
+namespace wave3 {
+namespace einc {
 
 /**
  * @brief 
@@ -40,15 +40,15 @@ using namespace wave3::einc; /*PRQA S 2519 ++*/
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
 #ifdef VRTE_R2408
-ara::core::Future<OutputMethodSendIncDataAsync> EincSkeletonImpl::MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data)
+ara::core::Future<com::bosch::wave3::einc::OutputMethodSendIncDataAsync> EincSkeletonImpl::MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data)
 #else
 void EincSkeletonImpl::MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data)
 #endif
 {
     int32_t  handle_ret = platform::inc::ERR_NONE;
-    uint8_t ch_id = EincConfig::getInstance()->getChannelId(channel.c_str());
+    const uint8_t ch_id = EincConfig::getInstance()->getChannelId(channel.c_str());
     #ifdef VRTE_R2408
-    ara::core::Promise<OutputMethodSendIncDataAsync> promise;
+    ara::core::Promise<com::bosch::wave3::einc::OutputMethodSendIncDataAsync> promise;
     #endif
     vector_uint8_t inc_data = msg_data;
     inc_data.insert(inc_data.begin(), msg_id);
@@ -64,15 +64,15 @@ void EincSkeletonImpl::MethodSendIncDataAsync(const uint8_t dest, const string c
         handle_ret = platform::inc::ERR_INVALID_PARAM;
     }
 
-    if(handle_ret == inc_data.size())
+    if(handle_ret == static_cast<int32_t>(inc_data.size()))
     {
         //if successful in handling a downlink message, try to restore the channel status
-        EincConfig::getInstance()->restoreChannelStatus(dest, ch_id);
+        EincConfig::getInstance()->restoreChannelStatus(ch_id);
     }
     else
     {
-        EincConfig::getInstance()->setChannelStatus(dest, ch_id, handle_ret);
-        EincSafetyHandler::getInstance()->raiseSafetyError(handle_ret, dest, ch_id, COMM_MODE_ASYNC);
+        EincConfig::getInstance()->setChannelStatus(ch_id, handle_ret);
+        EincSafetyHandler::getInstance()->raiseSafetyError(handle_ret, dest, ch_id);
         LOGE << "Failed to ASYNC send message from ara::com interface";
     }
 
@@ -93,7 +93,7 @@ void EincSkeletonImpl::MethodSendIncDataAsync(const uint8_t dest, const string c
  * @param msg_data 
  * @return ara::core::Future<OutputMethodSendIncDataSync> 
  */
-ara::core::Future<OutputMethodSendIncDataSync> EincSkeletonImpl::MethodSendIncDataSync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data)
+ara::core::Future<com::bosch::wave3::einc::OutputMethodSendIncDataSync> EincSkeletonImpl::MethodSendIncDataSync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data)
 {
     LOGI << "ENTER MethodSendIncDataSSSSSync, tid[" << ara::log::HexFormat(gettid())
                       << "], channel [" << channel 
@@ -104,11 +104,11 @@ ara::core::Future<OutputMethodSendIncDataSync> EincSkeletonImpl::MethodSendIncDa
 
     EincLogUtil::getInstance().traceMsgData(msg_data);
 
-    uint8_t ch_id = EincConfig::getInstance()->getChannelId(channel.c_str());
+    const uint8_t ch_id = EincConfig::getInstance()->getChannelId(channel.c_str());
     
     int32_t  handle_ret = platform::inc::ERR_NONE;
-    ara::core::Promise<OutputMethodSendIncDataSync> promise;
-    OutputMethodSendIncDataSync ret;
+    ara::core::Promise<com::bosch::wave3::einc::OutputMethodSendIncDataSync> promise;
+    com::bosch::wave3::einc::OutputMethodSendIncDataSync ret;
     vector_uint8_t inc_data = msg_data;
     inc_data.insert(inc_data.begin(), msg_id);
     if((ch_id != CHAN_ID_INVALID) && (msg_data.size() != 0))
@@ -121,17 +121,17 @@ ara::core::Future<OutputMethodSendIncDataSync> EincSkeletonImpl::MethodSendIncDa
         handle_ret = platform::inc::ERR_INVALID_PARAM;
     }
 #ifndef _UT_
-    if(handle_ret != inc_data.size())
+    if(handle_ret != static_cast<int32_t>(inc_data.size()))
     {
-        EincSafetyHandler::getInstance()->raiseSafetyError(handle_ret, dest, ch_id, COMM_MODE_SYNC);
+        EincSafetyHandler::getInstance()->raiseSafetyError(handle_ret, dest, ch_id);
         LOGE << "Failed to SYNC send message from ara::com interface";
         ret.res = platform::inc::IncErrorUtil::getInstance().intlToExtErr(handle_ret);
-        EincConfig::getInstance()->setChannelStatus(dest, ch_id, handle_ret);
+        EincConfig::getInstance()->setChannelStatus(ch_id, handle_ret);
     }
     else
     {
         ret.res = static_cast<int32_t>(handle_ret);
-        EincConfig::getInstance()->restoreChannelStatus(dest, ch_id);
+        EincConfig::getInstance()->restoreChannelStatus(ch_id);
     }
 #endif
     promise.set_value(ret);
@@ -139,3 +139,5 @@ ara::core::Future<OutputMethodSendIncDataSync> EincSkeletonImpl::MethodSendIncDa
     return promise.get_future();
 }
 
+}
+}

@@ -4,7 +4,7 @@ import subprocess
 
 class QnxSdp(ConanFile):
     name = "hr-qnx-sdp"
-    version = "8.0.0.4"
+    version = "8.0.0.5"
     license = "QNX Proprietary"
     #url = "/home/zme2szh/workspace/rb-platform-adcc-horizonrobotics-j6-1031-qnx-v0.1.0-origin/qnx-sdp"
     description = "QNX 8.0.0 SDP Package "
@@ -15,7 +15,7 @@ class QnxSdp(ConanFile):
     def source(self):
         #self.run("cp -a /home/zme2szh/workspace/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800  .")
         git_url = "ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/qnx-sdp"
-        git_branch = "rb-platform-adcc-horizonrobotics-v8.0.1-20240928-maindev"
+        git_branch = "rb-platform-adcc-horizonrobotics-v8.0.2-20250228-maindev"
         # Clone the repository using subprocess
         subprocess.run(["git", "clone", "-b", git_branch, git_url], check=True)
 
@@ -70,4 +70,4 @@ class QnxSdp(ConanFile):
 #conan create . bsw/dev -pr profiles/hr_j6_safety_armv83_qcc12_build_debug
 # conan create . bsw/dev -pr profiles/hr_j6_safety_armv83_qcc12_debug_release
 # conan create . bsw/dev -pr profiles/hr_j6_safety_armv83_qcc12_debug_relwithdebinfo
-#conan upload hr-qnx-sdp/8.0.0.4@bsw/dev -r pj_j6e_conan_dev_local --all
+#conan upload hr-qnx-sdp/8.0.0.5@bsw/dev -r pj_j6e_conan_dev_local --all

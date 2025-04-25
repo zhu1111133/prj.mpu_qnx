@@ -20,7 +20,7 @@ public:
 
     void ExtraSerialize(IFdbMsgBuilder &builder) override
     {
-        static_cast<void>(builder);
+        std::ignore = builder;
     }
 };
 

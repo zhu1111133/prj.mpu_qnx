@@ -10,8 +10,11 @@ Change History
 ============ ============= ================= ==================================== ====================================
 Version      Date          Status            Author                               Comment (review minutes)
 ============ ============= ================= ==================================== ====================================
-v00.01       23.08.2024     DRAFT            LUO Neero (XC-CP/ESA-CN)             - Create Document structure
-v00.02       10.09.2024     DRAFT            LU Bin (XC-CP/ESA-CN)                - Add Security chapter
+v00.01       23.08.2024     DRAFT            LUO Neero (XC-CP/ESA-CN)             Create Document structure
+v00.02       10.09.2024     DRAFT            LU Bin (XC-CP/ESA-CN)                Add Security chapter
+v01.00       14.11.2024     Released         Chen Rongyong (XC-CP/ESA-CN)         The first release version
+v01.01       14.03.2025     DRAFT            LU Bin (XC-CP/ESA-CN)                Update all link without space, support PDF format
+v01.02       20.03.2025     Released         LU Bin (XC-CP/ESA-CN)                Add traceability with SWCDD
 ============ ============= ================= ==================================== ====================================
 
 .. _swad-template-history:

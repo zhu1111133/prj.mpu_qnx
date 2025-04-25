@@ -4,7 +4,7 @@
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
-
+/* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
 namespace Diag {
 namespace MDiag {
 namespace CEthernet {
@@ -13,7 +13,7 @@ using diag::rbcommon::proxy::DiagEthernetClient;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYLinkStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY Status --";
 
     std::vector<uint8_t> vecLinkStatus;
@@ -40,20 +40,20 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYLinkStatus)
         }
         else
         {
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client false";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     return retCode;
 }
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMinSqi)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY mini sqi --";
 
     std::vector<uint8_t> vecMinSqi;
@@ -68,7 +68,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMinSqi)
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client error";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -76,7 +76,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMinSqi)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYDroppedFrame)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY dropped frame number --";
 
     std::vector<uint32_t> pktNum;
@@ -95,14 +95,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYDroppedFrame)
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client false";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     return retCode;
 }
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSqi)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY SQI --";
 
     std::vector<uint8_t> vecCurSqi;
@@ -117,7 +117,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSqi)
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client error";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -125,7 +125,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSqi)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY master/slave mode --";
 
     std::vector<uint8_t> vecPhyMode;
@@ -151,13 +151,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMode)
         }
         else
         {
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client false";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -165,7 +165,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYTestMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY Test Mode --";
 
     std::vector<uint8_t> vecTestMode;
@@ -180,7 +180,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYTestMode)
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] eth client error";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -188,7 +188,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYTestMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYDroppedFramePercentange)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY Status --";
 
     std::vector<uint8_t> droppedRate;
@@ -203,7 +203,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYDroppedFramePercentange)
     else
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] Read PHY Status size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
 
     return retCode;
@@ -212,7 +212,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYDroppedFramePercentange)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(GetPortLineStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] Read PHY Status --";
 
     std::vector<uint8_t> vecReq;             // seprated req from bit to byte
@@ -241,7 +241,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(GetPortLineStatus)
         if (vecCable.empty())
         {
             DIAG_LOG_E << "[DiagCEthernetHandler] Read PHY vecCable size is 0";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
         else
         {
@@ -266,7 +266,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(GetPortLineStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(SetPortMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] SetPortMode --";
     std::vector<uint8_t> vecReq;              // seprated req from bit to byte
     std::vector<PortMode> vecPhyMode;         // convert req from byte to PortMode
@@ -283,7 +283,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(SetPortMode)
     if (status.empty())
     {
         DIAG_LOG_E << "[DiagCEthernetHandler] SetPortMode size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -312,7 +312,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(SetPortMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(SetPortTestMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCEthernetHandler] SetPortTestMode --";
     /* SetPortTestMode */
     std::vector<uint8_t> vecReq;            // seprated req from bit to byte
@@ -347,7 +347,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(SetPortTestMode)
         if (status.empty())
         {
             DIAG_LOG_E << "[DiagCEthernetHandler] SetPortTestMode size is 0";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
         else
         {

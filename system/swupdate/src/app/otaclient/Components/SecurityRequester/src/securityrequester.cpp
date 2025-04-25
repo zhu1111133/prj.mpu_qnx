@@ -19,7 +19,6 @@
 /// @version
 /// @remarks
 
-#include <unistd.h>
 #include <iomanip>
 #include "securityrequester.hpp"
 #include "messageid.hpp"
@@ -48,8 +47,8 @@ using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
 SecurityRequester::SecurityRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "SecurityReq")
-    , RequesterBase(paraRef.log, ota_const::SECURITY_PROXY_NAME)
+    : EventService{std::move(eventPtr), "SecurityReq"}
+    , RequesterBase{paraRef.log, ota_const::SECURITY_PROXY_NAME}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create SecurityRequester";

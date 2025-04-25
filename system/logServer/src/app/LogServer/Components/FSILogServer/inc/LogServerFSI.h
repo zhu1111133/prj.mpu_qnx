@@ -87,6 +87,7 @@ private:
     const std::string 	m_compatibleApp = "nvidia,tegra-fsicom-dlt-app";
 	//const std::string 	m_compatibleApp = "nvidia,tegra-fsicom-thermal-status-app"; //fine
 	//const std::string 	m_compatibleApp = "nvidia,tegra-fsicom-ComGW-app-High-Priority"; //fine
+	void initNvFsiCom();
 
 	void thread_tcpserver();
     int m_fd;

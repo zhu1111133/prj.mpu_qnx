@@ -2,21 +2,23 @@
 #include "SystemWrap.h"
 #include "Log.h"
 
-using namespace bosch::hwmonitor::utils;/*PRQA S 2519 EOF*/
+using namespace bosch::hwmonitor::utils;/*PRQA S 2519, 4117, 4143 EOF*/
+using namespace bosch::hwmonitor::dosinterface;
+
 namespace bosch {
 namespace hwmonitor {
 namespace common {
 
 EPLReporter::EPLReporter(uint16_t reportId)
-    : HWMObject("EPLReporter"), _reportId(reportId)
+    : HWMObject{"EPLReporter"}, _reportId{reportId}
 {
 }
 
 int32_t EPLReporter::report(uint32_t code, uint32_t attr)
 {
     int32_t ret = 0;
-#if 1 //here is for Nvidia
-    SS_ReturnType_t lRet ;
+
+    SS_ReturnType_t lRet{SS_ReturnType_t::SS_E_NOK} ;
     SS_ErrorReportFrame_t lErrReport ;
 
     lErrReport.ReporterId = _reportId;
@@ -26,22 +28,9 @@ int32_t EPLReporter::report(uint32_t code, uint32_t attr)
 
     lRet = WARP.epl().w_NvEpl_ReportError(lErrReport);
 
-    if( SS_E_OK == lRet )
-    {
-        LogI( "Reported SW Error [ReporterId: 0x%04X, ErrorCode: 0x%04X, Attribute: 0x%08X]",
-              lErrReport.ReporterId, lErrReport.ErrorCode, lErrReport.Error_Attribute);
-    }
-    else
-    {
-        LogE("Fail to report SW Error [ReporterId: 0x%04X, ErrorCode: 0x%04X, Attribute: 0x%08X] ret: %d",
-             lErrReport.ReporterId, lErrReport.ErrorCode, lErrReport.Error_Attribute, ret);
-    }
-    return lRet;
-#endif
-#ifdef HW_J6
-    //ret = hb_diag_send_event(0x1000, 0x0001, EventStaFail);
-    //ret = hb_diag_send_event(0x1000, 0x0001, 2);
-#endif
+	ret = static_cast<int32_t>(lRet);
+	LogW() << "Send faultInjection error code done, result: " << ret;
+
     return ret;
 }
 

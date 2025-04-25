@@ -2,23 +2,26 @@
 #include "DiagDVHandlers.h"
 #include "DiagDVClient.h"
 #include "DiagComGatewayClient.h"
+#include "DiagPDCameraClient.h"
 #include "DiagType.h"
+#include "DiagUtilities.h"
 namespace Diag{
 namespace MDiag{
 namespace Dv{
 
 using diag::rbcommon::proxy::DiagDVClient;
 using diag::rbcommon::proxy::DiagComGatewayClient;
+using diag::rbcommon::proxy::DiagPDCameraClient;
 /**
 * @brief The EnableCameraDmsLed class is used for EnableCameraDmsLed
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(EnableCameraDmsLed)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] EnableCameraDmsLed failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -30,12 +33,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(EnableCameraDmsLed)
     if(!isSuccess)
     {
         DIAG_LOG_E << "EnableCameraDmsLed failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "EnableCameraDmsLed to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     }
 
     return retCode;
@@ -46,7 +49,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(EnableCameraDmsLed)
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(SetDutIpAddress)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     const std::string ip(vendor_request.begin(), vendor_request.end());
 
@@ -57,13 +60,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(SetDutIpAddress)
     if(!isSuccess)
     {
         DIAG_LOG_E << "SetDutIpAddress failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
 
     }
     else
     {
         DIAG_LOG_D << "SetDutIpAddress to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     }
 
     return retCode;
@@ -71,7 +74,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(SetDutIpAddress)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSInfo)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     uint32_t quantities = 0u;
     
@@ -80,13 +83,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSInfo)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadGPSInfo failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "ReadGPSInfo to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
-        vendor_response.push_back((static_cast<uint8_t>(quantities)) & 0xffu);
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
+        vendor_response.push_back((static_cast<uint8_t>(quantities)) & 0xffu); //PRQA S 3010 #RB_DEVIATION_PJ-W3_qacpp_3010
         vendor_response.push_back(0xFF);
     }
 
@@ -95,7 +98,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSInfo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSLocalStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     string info;
 
@@ -104,12 +107,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSLocalStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadGPSLocalStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "ReadGPSLocalStatus to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.assign(info.begin(), info.end());
     }
 
@@ -118,7 +121,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSLocalStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSGyroStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::vector<uint8_t> resp;
 
@@ -127,7 +130,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSGyroStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadGPSGyroStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -140,7 +143,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGPSGyroStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGNSSReceiverStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::vector<uint8_t> resp;
 
@@ -149,26 +152,51 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGNSSReceiverStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "Read GNSS infofailed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "Read GNSS info successed";
-        
+#ifdef jetour_qnx       
         std::vector<uint8_t> lbandresp;
         const auto isSuccess = DiagComGatewayClient::getInstance().getGnssLBandInfo(lbandresp);
 
         if(!isSuccess)
         {
             DIAG_LOG_E << "Read LBand infofailed";
-            retCode = eDiaResult::DIA_FAILED;
+            if(lbandresp.empty())
+            {
+                lbandresp.assign(1,0);
+            }
+            vendor_response.insert(vendor_response.end(), lbandresp.cbegin(), lbandresp.cend());
         }
         else
         {
             std::ignore = vendor_response.insert(vendor_response.end(), lbandresp.cbegin(), lbandresp.cend());
             DIAG_LOG_D << "Read LBand successed";
         }
+
+        std::vector<uint8_t> medata;
+        const auto ret = DiagComGatewayClient::getInstance().getGnssMEDataInfo(medata);
+
+        if(!ret)
+        {
+            DIAG_LOG_E << "Read getGnssMEDataInfo infofailed";
+            if(medata.empty())
+            {
+                medata.assign(4,0);
+            }
+            vendor_response.insert(vendor_response.end(), medata.cbegin(), medata.cend());
+        }
+        else
+        {
+            std::ignore = vendor_response.insert(vendor_response.end(), medata.cbegin(), medata.cend());
+            DIAG_LOG_D << "Read LBand successed";
+        }
+#else
+        vendor_response.push_back(0);
+#endif
     }
 
     return retCode;
@@ -176,7 +204,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGNSSReceiverStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSecurityChipStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     uint8_t status = 0u;
 
@@ -185,12 +213,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSecurityChipStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "ReadSecurityChipStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "ReadSecurityChipStatus to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(status);
     }
 
@@ -199,7 +227,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSecurityChipStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(KillCameraUpperService)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -208,12 +236,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(KillCameraUpperService)
     if(!isSuccess)
     {
         DIAG_LOG_E << "KillCameraUpperService failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "KillCameraUpperService to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -222,11 +250,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(KillCameraUpperService)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCameraTestPattern)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartCameraTestPattern failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -239,12 +267,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCameraTestPattern)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartCameraTestPattern failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartCameraTestPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -253,10 +281,10 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCameraTestPattern)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StopCameraTestPattern)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StopCameraTestPattern failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -269,12 +297,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StopCameraTestPattern)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopCameraTestPattern failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopCameraTestPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -283,11 +311,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StopCameraTestPattern)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 2)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartRouteCameraToDisplay failed for vendor_request invalid :size() < 2 ";
         return retCode;
     }
@@ -301,12 +329,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraToDisplay)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartRouteCameraToDisplay failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartRouteCameraToDisplay to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -315,7 +343,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraToDisplay)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -324,12 +352,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraToDisplay)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopRouteCameraToDisplay failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopCameraTestPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -338,11 +366,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraToDisplay)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraGroupToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 2)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartRouteCameraGroupToDisplay failed for vendor_request invalid :size() < 2 ";
         return retCode;
     }
@@ -356,12 +384,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraGroupToDisplay)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartRouteCameraGroupToDisplay failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartRouteCameraGroupToDisplay to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -370,7 +398,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteCameraGroupToDisplay)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraGroupToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -379,12 +407,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraGroupToDisplay)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopRouteCameraGroupToDisplay failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopRouteCameraGroupToDisplay to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -393,11 +421,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteCameraGroupToDisplay)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDisplayColorBar)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 2)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartDisplayColorBar failed for vendor_request invalid :size() < 2 ";
         return retCode;
     }
@@ -411,12 +439,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDisplayColorBar)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartDisplayColorBar failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartDisplayColorBar to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -425,7 +453,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDisplayColorBar)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopDisplayColorBar)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     RESULT result = RESULT::SUCCESS;
 
     const auto isSuccess = DiagDVClient::getInstance().SetDisplayTestPattern(DISPLAY_ID::DISPLAY_ID_0, COLOR::RED, TP_STATE::TP_DISABLE,result);
@@ -433,12 +461,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopDisplayColorBar)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopDisplayColorBar failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopDisplayColorBar to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -447,11 +475,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopDisplayColorBar)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCameraInputPattern)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartDumpCameraInputPattern failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -464,12 +492,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCameraInputPattern)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartDumpCameraInputPattern failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartDumpCameraInputPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -478,11 +506,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCameraInputPattern)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(RequestDumpCameraInputPatternResult)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] RequestDumpCameraInputPatternResult failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -495,12 +523,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(RequestDumpCameraInputPatternResult)
     if(!isSuccess)
     {
         DIAG_LOG_E << "RequestDumpCameraInputPatternResult failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "RequestDumpCameraInputPatternResult to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -509,7 +537,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(RequestDumpCameraInputPatternResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPullDumpCameraInputPattern)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     RESULT result = RESULT::SUCCESS;
     string path;
     string user_name;
@@ -519,7 +547,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPullDumpCameraInputPattern)
 
     if (vendor_request.size() < 61)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartPullDumpCameraInputPattern failed for vendor_request invalid :size() < 61 ";
         return retCode;
     }
@@ -535,12 +563,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPullDumpCameraInputPattern)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartPullDumpCameraInputPattern failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartPullDumpCameraInputPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -549,7 +577,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPullDumpCameraInputPattern)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartDelPullDumpCameraInputPattern)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -558,26 +586,52 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartDelPullDumpCameraInputPattern
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartDelPullDumpCameraInputPattern failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartDelPullDumpCameraInputPattern to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
     return retCode;
 }
 
+DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraFrameCheckResult)
+{
+    DIAG_LOG_E << "[DiagPDCameraHandlers] ReadCameraFrameCheckResult enter";
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
+    std::vector<CAMERA_TEST_RESULT> resultVec{};
+    std::vector<uint8_t> result_temp{};
+    DiagPDCameraClient::getInstance().GetFrameLostInfo(resultVec);
+    for (const CAMERA_TEST_RESULT& result : resultVec)
+    {
+        result_temp.push_back(static_cast<uint8_t>(result));
+    }
+    DIAG_LOG_D << "[DiagPDCameraHandlers] GetFrameLostInfo result is " << Diag::bin2hexstr(result_temp, true);
+    vendor_response.assign(result_temp.begin(), result_temp.end());
+
+    resultVec.clear();
+    result_temp.clear();
+    DiagPDCameraClient::getInstance().GetFrameRateInfo(resultVec);
+    for (const CAMERA_TEST_RESULT& result : resultVec)
+    {
+        result_temp.push_back(static_cast<uint8_t>(result));
+    }
+    DIAG_LOG_D << "[DiagPDCameraHandlers] GetFrameRateInfo result is " << Diag::bin2hexstr(result_temp, true);
+    vendor_response.insert(vendor_response.end(), result_temp.begin(), result_temp.end());
+    retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
+    return retCode;
+}
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartGPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartGPUStressTest failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -585,7 +639,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartGPUStressTest)
     if(vendor_request[0] > static_cast<uint8_t>(LOAD_LEVEL::LOAD_LEVEL_MAX))
     {
         DIAG_LOG_E << "StartGPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -598,12 +652,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartGPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartGPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartGPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -612,7 +666,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartGPUStressTest)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopGPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -621,12 +675,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopGPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopGPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopGPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -635,7 +689,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopGPUStressTest)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
     LoadVector load;
@@ -649,7 +703,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCPUStressTest)
         else
         {
             DIAG_LOG_E << "Start() value outOfRange is " << value;
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             return retCode;
         }
     }
@@ -659,12 +713,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartCPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartCPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -673,7 +727,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartCPUStressTest)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopCPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -682,12 +736,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopCPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopCPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopCPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -696,11 +750,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopCPUStressTest)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartBPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagDVHandlers] StartBPUStressTest failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -712,12 +766,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartBPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StartBPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StartBPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 
@@ -726,7 +780,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartBPUStressTest)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopBPUStressTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     RESULT result = RESULT::SUCCESS;
 
@@ -735,12 +789,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopBPUStressTest)
     if(!isSuccess)
     {
         DIAG_LOG_E << "StopBPUStressTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         DIAG_LOG_D << "StopBPUStressTest to succeeded";
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
         vendor_response.push_back(static_cast<uint8_t>(result));
     }
 

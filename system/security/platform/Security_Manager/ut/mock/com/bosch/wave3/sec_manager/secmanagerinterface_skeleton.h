@@ -32,6 +32,12 @@
 #include "impl_type_rsaverifyrequest.h"
 #include "impl_type_vector_keyinjectionreturncode_t.h"
 #include "impl_type_secureflagresult.h"
+#include "impl_type_op_status.h"
+#include "impl_type_pubkey_sum.h"
+#include "impl_type_getkeystate.h"
+#include "impl_type_keyid.h"
+#include "impl_type_oemsaresponse.h"
+#include "impl_type_keyopcode.h"
 #include "ara/com/mock_instanceidentifier.h"
 using string = std::string;
 
@@ -40,8 +46,8 @@ namespace com {
 // using MethodCallProcessingMode = ara::com::MethodCallProcessingMode;
 enum class MethodCallProcessingMode { kEvent, kEventSingleThread };
 // enum class InstanceIdentifier {};
-} // namespace com
-} // namespace ara
+}  // namespace com
+}  // namespace ara
 
 namespace com {
 namespace bosch {
@@ -96,6 +102,31 @@ using OutputSetSecureFlag = struct OutputSetSecureFlag { crypresult result; };
 using OutputGetSecureFlag = struct OutputGetSecureFlag {
     SecureFlagResult result;
 };
+using OutputInjectOEMKey = struct OutputInjectOEMKey { op_status result; };
+using OutputInjectSWK1K2 = struct OutputInjectSWK1K2 { op_status result; };
+using OutputVerifyBFSignature = struct OutputVerifyBFSignature {
+    op_status result;
+};
+using OutputGenerateHash = struct OutputGenerateHash { gethashresult result; };
+using OutputGetPublicKeyCheckSum = struct OutputGetPublicKeyCheckSum {
+    pubkey_sum result;
+};
+using OutputGetKeyStatus = struct OutputGetKeyStatus { getkeystate result; };
+using OutputResetRPAKey = struct OutputResetRPAKey { op_status result; };
+using OutputVerifyOEMResponse = struct OutputVerifyOEMResponse {
+    op_status result;
+};
+using OutputGetTC377Lifecycle = struct OutputGetTC377Lifecycle {
+    LifecycleState current_lifecycle_state;
+};
+using OutputSetJtagPflashPassword = struct OutputSetJtagPflashPassword {
+    uint8_t result;
+};
+using OutputGetJtagPflashProtectionStatus =
+    struct OutputGetJtagPflashProtectionStatus {
+    uint8_t result;
+};
+using OutputGetHSMStatus = struct OutputGetHSMStatus { uint8_t result; };
 
 namespace skeleton {
 
@@ -129,13 +160,39 @@ class SecManagerInterfaceSkeleton {
     virtual ara::core::Future<OutputSetSecureFlag> SetSecureFlag(
         const uint8_t input0) = 0;
     virtual ara::core::Future<OutputGetSecureFlag> GetSecureFlag(void) = 0;
+    virtual ara::core::Future<OutputInjectOEMKey> InjectOEMKey(
+        const KeyID key_id, const vector_uint8_t key_data) = 0;
+    virtual ara::core::Future<OutputInjectSWK1K2> InjectSWK1K2(
+        const vector_uint8_t swk1, const vector_uint8_t swk2) = 0;
+    virtual ara::core::Future<OutputVerifyBFSignature> VerifyBFSignature(
+        const vector_uint8_t signature, const vector_uint8_t hash,
+        const rsaalrorithm algo) = 0;
+    virtual ara::core::Future<OutputGenerateHash> GenerateHash(
+        const vector_uint8_t data, const hashalgorithm algo) = 0;
+    virtual ara::core::Future<OutputGetPublicKeyCheckSum>
+        GetPublicKeyCheckSum() = 0;
+    virtual ara::core::Future<OutputGetKeyStatus> GetKeyStatus(
+        const KeyID key_id) = 0;
+    virtual ara::core::Future<OutputResetRPAKey> ResetRPAKey(
+        const vector_uint8_t rpa_key) = 0;
+    virtual ara::core::Future<OutputVerifyOEMResponse> VerifyOEMResponse(
+        const OemSAResponse oem_response) = 0;
+    virtual ara::core::Future<OutputGetTC377Lifecycle> GetTC377Lifecycle() = 0;
+    virtual ara::core::Future<OutputSetJtagPflashPassword>
+        SetJtagPflashPassword(const vector_uint8_t jtag_pwd,
+                              const vector_uint8_t pflash_pwd,
+                              const KeyOpCode op_code) = 0;
+    virtual ara::core::Future<OutputGetJtagPflashProtectionStatus>
+        GetJtagPflashProtectionStatus() = 0;
+    virtual ara::core::Future<OutputGetHSMStatus> GetHSMStatus() = 0;
+
     void OfferService() {}
     int StopOfferService(void) { return 0; }
 };
 
-} // namespace skeleton
-} // namespace sec_manager
-} // namespace wave3
-} // namespace bosch
-} // namespace com
+}  // namespace skeleton
+}  // namespace sec_manager
+}  // namespace wave3
+}  // namespace bosch
+}  // namespace com
 #endif

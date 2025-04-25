@@ -55,9 +55,9 @@ LogContextCapturer& LogContextCapturer::operator<<(std::ostream& (*f)(std::ostre
     }
 }
 LogContextCapturer::LogContextCapturer(Logger& logger, LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module)
-    : m_logger(logger)
+    : m_logger{logger}
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    , m_context(std::make_shared<LogContext>(level, file, function, line, module))
+    , m_context{std::make_shared<LogContext>(level, file, function, line, module)}
 {
 }
 LogContextCapturer::~LogContextCapturer()

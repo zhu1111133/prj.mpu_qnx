@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <vector>
 #include <string>
 #include <set>
@@ -21,6 +22,8 @@ using json = nlohmann::json;
 namespace platform {
 namespace inc {
 
+std::mutex platform::inc::DataPassage::_mtx;
+
 static std::set<uint8_t> INC_Supported_Channels =
 {
     CHAN_ID_SYSTEM_STATE,
@@ -36,9 +39,11 @@ static std::set<uint8_t> INC_Supported_Channels =
     CHAN_ID_SYSTEM_INFO,
     CHAN_ID_CAMERA_CTRL,
     CHAN_ID_TIMING_SYNC,
+    CHAN_NAME_Doip_Route_Can,
     CHAN_ID_AVM,
     CHAN_ID_DADDY,
     CHAN_ID_CAN,
+    CHAN_ID_VFC,
     CHAN_ID_PDC,
     CHAN_ID_LOOPBACK_TEST,
     CHAN_ID_INC_INTERNAL,
@@ -110,7 +115,7 @@ int32_t DataPassage::sendDataSync(std::shared_ptr<IncTransceiver> trans_handle, 
     if ((nullptr != trans_handle) && (nullptr != inc_frame))
     {
         //currently, SYNC inc only support transmit  FRAME_TYPE_SINGLE_DATA cause MCU buffer limit
-        if (inc_frame->getIncType() != IncFrameTypeT::FRAME_TYPE_SINGLE_DATA)
+        if (inc_frame->getIncType() != static_cast<uint8_t>(IncFrameTypeT::FRAME_TYPE_SINGLE_DATA))
         {
             ret = ERR_INVALID_FRAME_TYPE;
         }
@@ -205,6 +210,7 @@ void DataPassage::recvData(const uint8_t node_id, std::shared_ptr<IncFrameBase> 
 {
     if ((nullptr != inc_frame) && (_receiver != nullptr))
     {
+        const std::lock_guard<std::mutex> lock(_mtx);
         _receiver->onReceive(node_id, inc_frame->getChannelId(), data_Status, inc_frame->getPayloadData(), inc_frame->getPayloadSize());
     }
 }
@@ -213,7 +219,7 @@ void DataPassage::MultiframeMonitor(const uint8_t node_id)
 {
     std::unique_lock<std::mutex> lck(_mutex_timeout);
 
-    if (_cond_timeout.wait_for(lck, std::chrono::milliseconds(INC_MULTI_TIMEOUT), [this] () { return !(_multiframe_receivestatus == MultiFrameReceiveStatus::INVALID);})) {
+    if (_cond_timeout.wait_for(lck, std::chrono::milliseconds(INC_MULTI_TIMEOUT), [this] () -> bool { return !(_multiframe_receivestatus == MultiFrameReceiveStatus::INVALID);})) {
         if (_multiframe_receivestatus == MultiFrameReceiveStatus::UNCOMPLETE)
         {
             INC_LOGE << "Cached frame will be upload because next frame has received. "
@@ -265,7 +271,7 @@ void DataPassage::handleMultiframePayload(const uint8_t node_id, std::shared_ptr
     else
     {
         INC_LOGD << "_stored_incFrame exist";
-        int32_t ret = _stored_incFrame->checkSameFrame(inc_frame);
+        const int32_t ret = _stored_incFrame->checkSameFrame(inc_frame);
         if (ret == SAME_FRAME)
         {
             INC_LOGD << "This data package and the cached data belong to the same data package";
@@ -319,14 +325,14 @@ void DataPassage::handleMultiframePayload(const uint8_t node_id, std::shared_ptr
 }
 
 IncRouter::IncRouter()
-        : _time_stamp_t1(0)
-        , _recv_handshake(false)
-        , _protocol_decided(false)
-        , _protocol_version(IncProtoVersion::V10)
-        , _node_map{}
+        : _node_map{}
         , _inc_user_name("")
-    {
-    }
+        #ifdef INJECT_FAULT
+        ,_fault_map{}
+        #endif
+        ,_node_set{}
+{
+}
 
 int32_t IncRouter::init(const std::string& config_file_path)
 {
@@ -350,6 +356,7 @@ int32_t IncRouter::init(const std::string& config_file_path)
             ret = handshake(pair.first);
             if (ERR_NONE == ret)
             {
+                INC_LOGI << "handshake success Node id : " << static_cast<int32_t>(pair.first);
                 pair.second._heart_beat_unit.setRouter(IncRouter::getInstance());
                 pair.second._heart_beat_unit.setNodeId(pair.first);
                 pair.second._heart_beat_unit.start();
@@ -369,18 +376,17 @@ int32_t IncRouter::init(const std::string& config_file_path)
 void IncRouter::deinit()
 {
     INC_LOGI << "Enter IncRouter::deinit";
-    _time_stamp_t1 = 0;
-    _protocol_version = IncProtoVersion::V00;
-    _recv_handshake = false;
-    _protocol_decided = false;
 
     IncMonitor::getInstance()->stop();
     for(auto& pair : _node_map)
     {
+        pair.second._recv_handshake = false;
+        pair.second._protocol_version = IncProtoVersion::V_UNKNOWN;
+
         pair.second._heart_beat_unit.stop();
         if(pair.second._aa_trx)
         {
-        	pair.second._aa_trx.reset();
+            pair.second._aa_trx.reset();
             pair.second._aa_trx = nullptr;
         }
 
@@ -419,10 +425,8 @@ int32_t IncRouter::parseConfigFile(const std::string& config_file_path)
 
     // Parse the "Nodes" array
     for (const auto& node_data : config["Nodes"]) {
-        Node node;
-
         // Fill in the basic details
-        uint8_t id = static_cast<uint8_t>(node_data["Node_id"]);
+        const uint8_t id = static_cast<uint8_t>(node_data["Node_id"]);
 
         _node_map[id]._id = id;
         _node_map[id]._name = node_data["TargetNode"];
@@ -441,7 +445,16 @@ int32_t IncRouter::parseConfigFile(const std::string& config_file_path)
         // Serialize the entire "Config" field as a string and store it in the _config field
         _node_map[id]._config = node_data["Config"].dump(); // Serialize the Config JSON to a string
 
+
+        _node_map[id]._recv_handshake = false;
+        _node_map[id]._protocol_version = IncProtoVersion::V_UNKNOWN;
+
+
         initChannelDataPassageMap(_node_map[id]._map);
+        #ifdef INJECT_FAULT
+        initFaultMap(id);
+        #endif
+        _node_set.insert(id);
     }
 
     return ERR_NONE; // Success
@@ -505,13 +518,13 @@ int32_t IncRouter::handshake(const uint8_t node_id)
 {
     INC_LOGI << "Enter IncRouter::handshake";
     int32_t ret = ERR_NONE;
-    std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[CHAN_ID_INC_INTERNAL];
-    std::shared_ptr<IncFrameBase> handshakeFrame = std::make_shared<IncFrameV10>(dataPassage->getE2EHandler(false));
+    const std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[CHAN_ID_INC_INTERNAL];
+    const std::shared_ptr<IncFrameBase> handshakeFrame = std::make_shared<IncFrameV10>(dataPassage->getE2EHandler(false));
     static_cast<void>(handshakeFrame->fillPayload(CHAN_ID_INC_INTERNAL, nullptr, 0, IncFrameTypeT::FRAME_TYPE_HANDSHAKE));
     int32_t count = 0;
     while(count < 5)
     {
-        if (_recv_handshake)
+        if (_node_map[node_id]._recv_handshake)
         {
             // already receive Handshake from MCU
             // Target : to stop INC of MCU  send handshake data
@@ -553,7 +566,7 @@ int32_t IncRouter::handshake(const uint8_t node_id)
     {
         //after sending 5 times handshake, check recv handshake status
         INC_LOGW << "TIMEOUT for recv handshake, But send handshake successful";
-        setHandshakeTimeout();
+        setHandshakeTimeout(node_id);
     }
 
     return ret;
@@ -562,7 +575,7 @@ int32_t IncRouter::handshake(const uint8_t node_id)
 int32_t IncRouter::sendHeartbeat(const uint8_t node_id, uint32_t counter)
 {
     int32_t ret = ERR_NONE;
-    std::shared_ptr<IncFrameBase> heartbeat_frame = createIncFrame(node_id, CHAN_ID_INC_INTERNAL, false);
+    const std::shared_ptr<IncFrameBase> heartbeat_frame = createIncFrame(node_id, CHAN_ID_INC_INTERNAL, false);
     if (nullptr == heartbeat_frame)
     {
         ret = ERR_CREATE_FRAME_FAILED;
@@ -574,11 +587,30 @@ int32_t IncRouter::sendHeartbeat(const uint8_t node_id, uint32_t counter)
         payload[1] = static_cast<uint8_t>((counter & 0x00ff0000U) >> 16); 
         payload[2] = static_cast<uint8_t>((counter & 0x0000ff00U) >> 8); 
         payload[3] = static_cast<uint8_t>((counter & 0x000000ffU) >> 0);
+
+        /* PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
         ret = heartbeat_frame->fillPayload(CHAN_ID_INC_INTERNAL, payload, 4, IncFrameTypeT::FRAME_TYPE_HEART_BEAT);
         if (ret == ERR_NONE)
         {
-            std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[CHAN_ID_INC_INTERNAL];
-            ret = dataPassage->sendData(_node_map[node_id]._aa_trx, heartbeat_frame);
+            #ifdef INJECT_FAULT
+            int32_t fault = 0;
+            fault = getFault(node_id, CHAN_ID_INC_INTERNAL, INC_DOWN, INC_ASYNC);
+            if (fault == INC_EXT_ERR_LINK)
+            {
+                ret = ERR_SEND_FAIL;
+            }
+            else
+            {
+            #endif
+                const std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[CHAN_ID_INC_INTERNAL];
+                ret = dataPassage->sendData(_node_map[node_id]._aa_trx, heartbeat_frame);
+
+                INC_LOGI << "sendHeartbeat Node : " << static_cast<int32_t>(node_id) << " error_code : " << ret;
+            #ifdef INJECT_FAULT
+            }
+            #endif
+
+            
             if (ret < 0)
             {
                 INC_LOGE << "failed to send heartbeat frame " << "error_code : " << ret;
@@ -600,11 +632,10 @@ int32_t IncRouter::sendHeartbeat(const uint8_t node_id, uint32_t counter)
     return ret;
 }
 
-void IncRouter::setHandshakeTimeout()
+void IncRouter::setHandshakeTimeout(const uint8_t node_id)
 {
-    _protocol_version = IncProtoVersion::V10;
-    INC_LOGI << "#### TIMEOUT, use default INC protocol version " << static_cast<int32_t>(_protocol_version);
-    _protocol_decided = true;
+    _node_map[node_id]._protocol_version = IncProtoVersion::V10;
+    INC_LOGI << "#### TIMEOUT, use default INC protocol version " << static_cast<int32_t>(_node_map[node_id]._protocol_version);
 }
 
 std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t channel_id, bool sync)
@@ -613,14 +644,14 @@ std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t
     {
         return nullptr;
     }
-    std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[channel_id];
-    if (_protocol_version == IncProtoVersion::V10)
+    const std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[channel_id];
+    if (_node_map[node_id]._protocol_version == IncProtoVersion::V10)
     {
         return std::make_shared<IncFrameV10>(dataPassage->getE2EHandler(sync));
     }
     else
     {
-        INC_LOGI << "#### _protocol_version wrong #### version : " << static_cast<int32_t>(_protocol_version);
+        INC_LOGI << "#### _protocol_version wrong #### version : " << static_cast<int32_t>(_node_map[node_id]._protocol_version);
         return nullptr;
     }
 }
@@ -628,9 +659,9 @@ std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t
 std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t* data_buffer, uint32_t data_size, bool sync)
 {
     std::shared_ptr<IncFrameBase> ptr = nullptr;
-    if (data_size > IncFrameBase::getPayLoadOffset(_protocol_version))
+    if (data_size > IncFrameBase::getPayLoadOffset(_node_map[node_id]._protocol_version))
     {
-        switch (_protocol_version)
+        switch (_node_map[node_id]._protocol_version)
         {
             case IncProtoVersion::V10:
             {
@@ -638,7 +669,10 @@ std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t
                 break;
             }
             default:
+            {
                 break;
+            }
+                
         }
     }
     return ptr;
@@ -668,22 +702,22 @@ std::shared_ptr<IncFrameBase> IncRouter::createIncFrame(uint8_t node_id, uint8_t
 //     }
 // }
 
-void IncRouter::handleHandshake(uint8_t *frame, uint32_t frame_size)
+void IncRouter::handleHandshake(const uint8_t node_id, uint8_t *frame, uint32_t frame_size)
 {
     if (frame_size == 27)
     {
-        uint8_t type = *(frame + FRAME_OFFSET_INC_TYPE);
-        uint8_t ch_id = *(frame + FRAME_OFFSET_INC_CH_ID);
-        if ((ch_id == CHAN_ID_INC_INTERNAL) && (type == IncFrameTypeT::FRAME_TYPE_HANDSHAKE))
+        const uint8_t type = *(frame + FRAME_OFFSET_INC_TYPE);
+        const uint8_t ch_id = *(frame + FRAME_OFFSET_INC_CH_ID);
+        if ((ch_id == CHAN_ID_INC_INTERNAL) && (type == static_cast<uint8_t>(IncFrameTypeT::FRAME_TYPE_HANDSHAKE)))
         {
             INC_LOGI << "Recv handshake " << "payload[0] = " << *(frame + FRAME_OFFSET_PAYLOAD);
-            _recv_handshake = true;
-            recordIncProtocolVersion(frame + FRAME_OFFSET_PAYLOAD);
+            _node_map[node_id]._recv_handshake = true;
+            recordIncProtocolVersion(node_id, frame + FRAME_OFFSET_PAYLOAD);
         }
         else
         {
             INC_LOGE << "The protocol has not been decided yet, the data will be discarded, recv frame size " << frame_size
-                << " type = " << type
+                << " type = " << HexFormat(type)
                 << " ch id = " << HexFormat(ch_id);
         }
     }
@@ -694,17 +728,16 @@ void IncRouter::handleHandshake(uint8_t *frame, uint32_t frame_size)
 }
 
 
-void IncRouter::recordIncProtocolVersion(uint8_t* version)
+void IncRouter::recordIncProtocolVersion(const uint8_t node_id, uint8_t* version)
 {
     if(memcmp(version, "EINCV10", 7) == 0)
     {
         INC_LOGI << "recordEincProtocolVersion, incoming ver " << reinterpret_cast<char*>(version);
-        _protocol_version = IncProtoVersion::V10;
-        _protocol_decided = true;
+        _node_map[node_id]._protocol_version = IncProtoVersion::V10;
     }
     else
     {
-        _protocol_decided = false;
+        _node_map[node_id]._protocol_version = IncProtoVersion::V_UNKNOWN;
     }
 }
 
@@ -718,14 +751,6 @@ bool IncRouter::checkChannel(uint8_t ch_id)
     {
         return false;
     }
-}
-
-void IncRouter::timestampT1()
-{
-    struct timespec ts;
-    static_cast<void>(clock_gettime(CLOCK_REALTIME, &ts));
-    _time_stamp_t1 = static_cast<int64_t>((ts.tv_sec * 1000000) + (ts.tv_nsec / 1000)); // micro sec
-    INC_LOGI << "Record time stamp T1 = " << _time_stamp_t1 << "usec";
 }
 
 std::shared_ptr<E2eHandler> IncRouter::getE2Ehandler(uint8_t node_id, uint8_t channel_id, bool sync)
@@ -783,51 +808,55 @@ int32_t IncRouter::checkFrameValidation(bool sync, bool check_e2e, std::shared_p
     return checkret;
 }
 
-void IncRouter::CalculateLoopbackDelay() const
-{
-    struct timespec ts;
-    static_cast<void>(clock_gettime(CLOCK_REALTIME, &ts));
-    int64_t t2 = static_cast<int64_t>((ts.tv_sec * 1000000) + (ts.tv_nsec / 1000)); // micro sec
-    int64_t loopback_delay = static_cast<int64_t>(t2 - _time_stamp_t1);
-
-    INC_LOGI << "Calculate Loopback  delay = " << loopback_delay << "usec";
-}
-
-
-
 void IncRouter::handleUplinkFrame(const uint8_t node_id, uint8_t *data_buffer, uint32_t data_size)
 {
     uint8_t ch_id = CHAN_ID_INVALID;
     uint8_t msg_id = 0;
     int32_t ret = ERR_NONE;
-    if (!_protocol_decided)
+    if (_node_map[node_id]._protocol_version == IncProtoVersion::V_UNKNOWN)
     {
-        INC_LOGW << "INC handshaking, no protocol decided";
+        INC_LOGW << "INC handshaking, no protocol decided!  NODE : " << static_cast<int32_t>(node_id);
         //If protocol not decided, consider this frame as Handshake Frame.
         //If this is not Handshake frame, print out frame data.
-        handleHandshake(data_buffer, data_size);
+        handleHandshake(node_id, data_buffer, data_size);
 
         //Before protocol decided, V10 protocol is assumed to be used to fetch msg_id and ch_id. 
-        if (_protocol_decided)
+        if (_node_map[node_id]._protocol_version != IncProtoVersion::V_UNKNOWN)
         {
             ret = ERR_NONE;
         }
         else
         {
-            ret = ERR_PROTOCOL_NOT_DECIDED;
+            ret = ERR_LINK_NOT_SETUP;
             INC_LOGE << "The protocol version has not been decided yet, discard this package data";
         }
     }
     else
     {
-        std::shared_ptr<IncFrameBase> inc_frame = createIncFrame(node_id, data_buffer, data_size, false);
+        const std::shared_ptr<IncFrameBase> inc_frame = createIncFrame(node_id, data_buffer, data_size, false);
         if (nullptr == inc_frame)
         {
             ret = ERR_PROTOCOL_VERSION;
         }
         else
         {
-            IncFrameTypeT inc_frame_type = static_cast<IncFrameTypeT>(inc_frame->getIncType());
+            #ifdef INJECT_FAULT
+            int32_t fault = 0;
+            fault = getFault(node_id, inc_frame->getChannelId(), INC_UP, INC_ASYNC);
+            if (fault == INC_EXT_ERR_E2E_COUNTER)
+            {
+                const std::shared_ptr<E2eHandler> inject_E2E = getE2Ehandler(node_id, inc_frame->getChannelId(), INC_ASYNC);
+                inject_E2E->injectFault(INC_UP);
+            }
+
+            if (fault == INC_EXT_ERR_E2E_CRC)
+            {
+                inc_frame->injectFault(fault);
+            }
+
+            #endif
+
+            const IncFrameTypeT inc_frame_type = static_cast<IncFrameTypeT>(inc_frame->getIncType());
             switch (inc_frame_type)
             {
                 case IncFrameTypeT::FRAME_TYPE_SINGLE_DATA:
@@ -836,11 +865,10 @@ void IncRouter::handleUplinkFrame(const uint8_t node_id, uint8_t *data_buffer, u
                     if (ch_id == CHAN_ID_LOOPBACK_TEST)
                     {
                         INC_LOGI << "Get loopbacktest data";
-                        CalculateLoopbackDelay();
-                        if (IncMonitor::getInstance()->inDelayTest() && (inc_frame->getPayloadByte(0) == 0xaa))
+                        if (IncMonitor::getInstance()->inDelayTest(node_id) && (inc_frame->getPayloadByte(0) == 0xaa))
                         {
                             // inner delay test and monitor, do not broadcast to APP
-                            IncMonitor::getInstance()->endDelayTest(TARGET_NODE_MASTER_MCU);
+                            IncMonitor::getInstance()->endDelayTest(node_id);
                         }
                         else
                         {
@@ -861,6 +889,10 @@ void IncRouter::handleUplinkFrame(const uint8_t node_id, uint8_t *data_buffer, u
                                                                 inc_frame->getPayloadSize());
                         }
                     }
+                    else
+                    {
+                        INC_LOGE << "INVALID INC FRAME, reason : ERR_INVALID_CH_ID  FRAME_TYPE_SINGLE_DATA";
+                    }
                     break;
                 }
                 case IncFrameTypeT::FRAME_TYPE_MULTI_DATA:
@@ -872,12 +904,29 @@ void IncRouter::handleUplinkFrame(const uint8_t node_id, uint8_t *data_buffer, u
                         //if handleMultiframePayload ok, return handle_ret. else use handle_multi_ret as return value
                         _node_map[node_id]._map[ch_id]->handleMultiframePayload(node_id, inc_frame, ret);
                     }
+                    else
+                    {
+                        INC_LOGE << "INVALID INC FRAME, reason : ERR_INVALID_CH_ID FRAME_TYPE_MULTI_DATA";
+                    }
                     break;
                 }
                 case IncFrameTypeT::FRAME_TYPE_HEART_BEAT:
                 {
+                    
                     ret = checkFrameValidation(false, false, inc_frame, ch_id, msg_id);
-                    _node_map[node_id]._heart_beat_unit.handleHeartbeatFrameData();
+                    #ifdef INJECT_FAULT
+                    if (fault == INC_EXT_ERR_LINK)
+                    {
+                        INC_LOGE << "Inject fault : " << INC_EXT_ERR_LINK << " Do not handle heartbeat";
+                    }
+                    else
+                    {
+                    #endif
+                        _node_map[node_id]._heart_beat_unit.handleHeartbeatFrameData();
+                    #ifdef INJECT_FAULT
+                    }
+                    #endif
+                    
                     break;
                 }
                 default:
@@ -911,13 +960,13 @@ void IncRouter::handleUplinkFrameSync(const uint8_t node_id, uint8_t *data_buffe
     uint8_t msg_id = 0;
     int32_t ret = ERR_NONE;
     INC_LOGI << "Enter IncDataHandler::handleUplinkFrameSync";
-    if (!_protocol_decided)
+    if (_node_map[node_id]._protocol_version == IncProtoVersion::V_UNKNOWN)
     {
-        ret = ERR_PROTOCOL_NOT_DECIDED;
+        ret = ERR_LINK_NOT_SETUP;
     }
     else
     {
-        std::shared_ptr<IncFrameBase> inc_frame = createIncFrame(node_id, data_buffer, data_size, true);
+        const std::shared_ptr<IncFrameBase> inc_frame = createIncFrame(node_id, data_buffer, data_size, true);
 
         if (nullptr == inc_frame)
         {
@@ -925,7 +974,23 @@ void IncRouter::handleUplinkFrameSync(const uint8_t node_id, uint8_t *data_buffe
         }
         else
         {
-            IncFrameTypeT inc_frame_type = static_cast<IncFrameTypeT>(inc_frame->getIncType());
+            const IncFrameTypeT inc_frame_type = static_cast<IncFrameTypeT>(inc_frame->getIncType());
+            #ifdef INJECT_FAULT
+            int32_t fault = 0;
+            fault = getFault(node_id, inc_frame->getChannelId(), INC_UP, INC_SYNC);
+
+            if (fault == INC_EXT_ERR_E2E_COUNTER)
+            {
+                const std::shared_ptr<E2eHandler> inject_E2E = getE2Ehandler(node_id, inc_frame->getChannelId(), INC_SYNC);
+                inject_E2E->injectFault(INC_UP);
+            }
+
+            if (fault == INC_EXT_ERR_E2E_CRC)
+            {
+                inc_frame->injectFault(fault);
+            }
+            #endif
+
             switch (inc_frame_type)
             {
                 case IncFrameTypeT::FRAME_TYPE_SINGLE_DATA:
@@ -937,12 +1002,11 @@ void IncRouter::handleUplinkFrameSync(const uint8_t node_id, uint8_t *data_buffe
                         if (ch_id == CHAN_ID_LOOPBACK_TEST)
                         {
                             INC_LOGI << "Get loopbacktest data";
-                            CalculateLoopbackDelay();
                             //In sync trans mode, there's no cyclic loopback test. The loopback msg can only be triggered by einctest.
                         }
 
                         //ignore frame with invalid channle ID
-                        uint8_t ack_result = IncErrorUtil::getInstance().intlToAckResult(ret);
+                        const uint8_t ack_result = IncErrorUtil::getInstance().intlToAckResult(ret);
                         replySyncAck(node_id, ch_id, inc_frame->getE2eCounter(), ack_result);
 
                         if(ch_id != CHAN_ID_INC_INTERNAL)
@@ -996,16 +1060,17 @@ void IncRouter::handleUplinkFrameSync(const uint8_t node_id, uint8_t *data_buffe
 
 void IncRouter::replySyncAck(const uint8_t node_id, const uint8_t ch_id, const uint16_t counter, uint8_t result)
 {
-    std::shared_ptr<IncFrameBase> inc_ack_frame = createIncFrame(node_id, ch_id, true);
+    const std::shared_ptr<IncFrameBase> inc_ack_frame = createIncFrame(node_id, ch_id, true);
     if (nullptr != inc_ack_frame)
     {
-        uint8_t payload[] = {static_cast<uint8_t>((counter & 0xff00) >> 8), static_cast<uint8_t>(counter & 0x00ff), result};
+        const uint8_t payload[] = {static_cast<uint8_t>((counter & 0xff00) >> 8), static_cast<uint8_t>(counter & 0x00ff), result};
         INC_LOGD << "IncRouter::replySyncAck, ch_id : " << HexFormat(ch_id) << " counter = " << counter 
          << " payload : " << static_cast<int32_t>(payload[0]) << static_cast<int32_t>(payload[1]) << static_cast<int32_t>(payload[2]);
 
-        static_cast<void>(inc_ack_frame->fillPayload(ch_id, payload, 3, FRAME_TYPE_ACK));
+        /*PRQA S 3840 EOF #The size of the array is dynamic for this api and cannot be determined in advance.*/
+        static_cast<void>(inc_ack_frame->fillPayload(ch_id, payload, 3, platform::inc::IncFrameTypeT::FRAME_TYPE_ACK));
         inc_ack_frame->printFrameData();
-        int32_t ret = _node_map[node_id]._map[ch_id]->sendData(_node_map[node_id]._ss_trx, inc_ack_frame);
+        const int32_t ret = _node_map[node_id]._map[ch_id]->sendData(_node_map[node_id]._ss_trx, inc_ack_frame);
         if (ret < 0)
         {
             INC_LOGE << "failed to send inc ACK frame " 
@@ -1013,7 +1078,12 @@ void IncRouter::replySyncAck(const uint8_t node_id, const uint8_t ch_id, const u
         }
         else if(ret != static_cast<int32_t>(inc_ack_frame->getFrameSize()))
         {
-            INC_LOGE << "Sent ACK frame length is not expected "
+            INC_LOGE << "Send ACK frame length is not expected "
+                                << "on channel " << HexFormat(ch_id);
+        }
+        else
+        {
+            INC_LOGD << "Send ACK frame successful " 
                                 << "on channel " << HexFormat(ch_id);
         }
     }
@@ -1031,18 +1101,13 @@ int32_t IncRouter::handleDownlinkMsg(const uint8_t node_id, bool sync, const uin
     }
 
     int32_t ret = ERR_NONE;
-    if (!_protocol_decided)
+    if (_node_map[node_id]._protocol_version == IncProtoVersion::V_UNKNOWN)
     {
         INC_LOGE << "connection not setup, reject downlink data";
         ret = ERR_LINK_NOT_SETUP;
     }
     else
     {
-        if (ch_id == CHAN_ID_LOOPBACK_TEST)
-        {
-            timestampT1();
-        }
-
         if(!checkChannel(ch_id))
         {
             INC_LOGE << "checkChannel failed, ch_id =" << HexFormat(ch_id);
@@ -1051,24 +1116,50 @@ int32_t IncRouter::handleDownlinkMsg(const uint8_t node_id, bool sync, const uin
         }
         else
         {
-            std::shared_ptr<IncFrameBase> incFrame = createIncFrame(node_id, ch_id, sync);
+            const std::shared_ptr<IncFrameBase> incFrame = createIncFrame(node_id, ch_id, sync);
             if (nullptr == incFrame)
             {
                 ret = ERR_CREATE_FRAME_FAILED;
             }
             else
             {
+                #ifdef INJECT_FAULT
+                int32_t fault = 0;
+                fault = getFault(node_id, ch_id, INC_DOWN, sync);
+                if (fault == INC_EXT_ERR_E2E_COUNTER)
+                {
+                    const std::shared_ptr<E2eHandler> inject_E2E = getE2Ehandler(node_id, ch_id, sync);
+                    inject_E2E->injectFault(INC_DOWN);
+                }
+                #endif
+
                 ret = incFrame->fillPayload(ch_id, data_buffer, data_size);
+
                 if (ERR_NONE == ret)
                 {
-                    std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[ch_id];
-                    if(sync)
+                    const std::shared_ptr<DataPassage> dataPassage = _node_map[node_id]._map[ch_id];
+                    #ifdef INJECT_FAULT
+                    if (fault == INC_EXT_ERR_E2E_CRC)
                     {
-                        ret = dataPassage->sendDataSync(_node_map[node_id]._ss_trx, incFrame);
+                        incFrame->injectFault(fault);
+                    }
+                    
+
+                    if (fault == INC_EXT_ERR_TRX)
+                    {
+                        ret = ERR_SEND_FAIL;
                     }
                     else
+                    #endif
                     {
-                        ret = dataPassage->sendData(_node_map[node_id]._aa_trx, incFrame);
+                        if(sync)
+                        {
+                            ret = dataPassage->sendDataSync(_node_map[node_id]._ss_trx, incFrame);
+                        }
+                        else
+                        {
+                            ret = dataPassage->sendData(_node_map[node_id]._aa_trx, incFrame);
+                        }
                     }
 
                     if (ret == static_cast<int32_t>(incFrame->getFrameSize()))
@@ -1103,6 +1194,7 @@ int32_t IncRouter::handleDownlinkMsg(const uint8_t node_id, bool sync, const uin
     else
     {
         IncMonitor::getInstance()->countDownErrMsg(data_buffer[0], node_id, ch_id);
+        IncMonitor::getInstance()->raiseError(node_id, data_buffer[0], ch_id, ret);
     }
 
     return ret;
@@ -1112,8 +1204,59 @@ void IncRouter::initChannelDataPassageMap(DataPassageMap& map)
 {
     for (auto& channel_id : INC_Supported_Channels)
     {
-        std::shared_ptr<DataPassage> dataPassage = std::make_shared<DataPassage>(channel_id);
+        const std::shared_ptr<DataPassage> dataPassage = std::make_shared<DataPassage>(channel_id);
         map[channel_id] = dataPassage;
+    }
+}
+
+#ifdef INJECT_FAULT
+
+void IncRouter::initFaultMap(const uint8_t node_id)
+{
+    for (auto& channel_id : INC_Supported_Channels)
+    {
+        // Down && Sync
+        _fault_map[node_id][channel_id][INC_DOWN][INC_SYNC]   = 0;
+        // Down && Async
+        _fault_map[node_id][channel_id][INC_DOWN][INC_ASYNC]  = 0;
+        // Up && Sync
+        _fault_map[node_id][channel_id][INC_UP][INC_SYNC]     = 0;
+        // Up && Async
+        _fault_map[node_id][channel_id][INC_UP][INC_ASYNC]    = 0;
+    }
+}
+
+void IncRouter::faultInject(uint8_t node_id, uint8_t ch_id, bool trans_direction, bool sync_status, int32_t fault)
+{
+    _fault_map[node_id][ch_id][trans_direction][sync_status] = fault;
+}
+
+
+int32_t IncRouter::getFault(uint8_t node_id, uint8_t ch_id, bool trans_direction, bool sync_status)
+{
+    int32_t fault = 0;
+    fault = _fault_map[node_id][ch_id][trans_direction][sync_status];
+    _fault_map[node_id][ch_id][trans_direction][sync_status] = 0;
+
+    return -fault;
+}
+
+#endif
+
+std::set<uint8_t> IncRouter::getNodeSet()
+{
+    return _node_set;
+}
+
+bool IncRouter::isValidNode(uint8_t node_id)
+{
+    if(_node_set.find(node_id) != _node_set.end())
+    {
+        return true;
+    }
+    else
+    {
+        return false;
     }
 }
 

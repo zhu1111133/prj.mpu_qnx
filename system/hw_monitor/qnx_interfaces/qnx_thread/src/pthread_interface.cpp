@@ -19,13 +19,14 @@ int32_t PThread::w_pthread_attr_setdetachstate(pthread_attr_t *attr, int32_t det
 }
 
 /*wrapper function for pthread_create*/
-int32_t PThread::w_pthread_create( pthread_t* thread,const pthread_attr_t* attr,void* (*start_routine)(void* ),void* arg )
+int32_t PThread::w_pthread_create( pthread_t* thread,const pthread_attr_t* attr,void* (*start_routine)(void* ),void* arg )/* PRQA S 2988 ++ #RB_DEVIATION_dataflow_2988  here is to mock orinal api with same usage, so ignore QAC here*/
 {
    return  pthread_create(thread,attr,start_routine,arg);/* PRQA S 0228 EOF #RB_DEVIATION_PJ-W3_qacpp_0228 */
 }
 
 /*wrapper function for pthread_join*/
-int32_t PThread::w_pthread_join(pthread_t __th, void **__thread_return)/*PRQA S 5003 EOF*/
+/*PRQA S 5003 EOF*/
+int32_t PThread::w_pthread_join(pthread_t __th, void **__thread_return)/* PRQA S 2988 ++ #RB_DEVIATION_dataflow_2988  here is to mock orinal api with same usage, so ignore QAC here*/
 {
     return pthread_join(__th, __thread_return);
 }
@@ -60,6 +61,8 @@ int32_t PThread::w_ThreadCtl(int32_t cmd, void * data)
 #ifdef QNX_VERSION
    return  ThreadCtl(cmd,data);
 #else
+   (void*)data;
+   cmd = 0;
    return  1;
 #endif
 }

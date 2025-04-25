@@ -46,8 +46,8 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::MsgId;
 
 VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "VehicleDataReq")
-    , RequesterBase(paraRef.log, ota_const::VEHICLEDATA_PROXY_NAME)
+    : EventService{std::move(eventPtr), "VehicleDataReq"}
+    , RequesterBase{paraRef.log, ota_const::VEHICLEDATA_PROXY_NAME}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
@@ -297,6 +297,7 @@ void VehicleDataRequester::reqMcuVehicleData()
     data.push_back(static_cast<UInt8>(speedCanID >> 8));
     data.push_back(static_cast<UInt8>(speedCanID & 0xff));
     //Log_Debug(m_paraRef.log) << "req Master_mcu_speed";
+    /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
     m_araproxy->MethodSendIncDataAsync(static_cast<UInt16>(EINCDomain::DOMAIN_MASTER_MCU), "VehicleData", READ_CAN_ID_REQUEST, std::move(data));
 }
 

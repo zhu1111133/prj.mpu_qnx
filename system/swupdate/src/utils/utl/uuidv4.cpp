@@ -34,7 +34,7 @@ UInt32 UUIDv4::m_z4{};
 std::once_flag UUIDv4::m_bOnce{};
 
 UUIDv4::UUIDv4()
-    : UUID()
+    : UUID{}
 {
     std::call_once(m_bOnce, initSeed);
     UUIDv4::setTimeLow();

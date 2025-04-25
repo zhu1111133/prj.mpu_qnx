@@ -548,7 +548,7 @@
                       <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/rb/vrte/calibration_if/imu_code</DATA-ELEMENT-REF>
                       <INIT-VALUE>
                         <NUMERICAL-VALUE-SPECIFICATION>
-                          <VALUE>0</VALUE>
+                          <VALUE>3</VALUE>
                         </NUMERICAL-VALUE-SPECIFICATION>
                       </INIT-VALUE>
                     </PERSISTENCY-DATA-REQUIRED-COM-SPEC>

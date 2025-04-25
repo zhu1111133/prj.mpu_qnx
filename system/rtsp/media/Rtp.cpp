@@ -5,15 +5,15 @@ RtpPacket::RtpPacket()
     : mBuffer(new uint8_t[RTP_MAX_PKT_SIZE + RTP_HEADER_SIZE + 100])
     , mSize(0)
 {
-    mRtpHeader = (RtpHeader *)(mBuffer + RTP_TCP_HEADER_SIZE);
+    mRtpHeader = (RtpHeader*)(mBuffer + RTP_TCP_HEADER_SIZE);
 }
- 
-uint8_t * RtpPacket::getBuffer()
+
+uint8_t* RtpPacket::getBuffer()
 {
     return mBuffer;
 }
- 
-int  RtpPacket::getRtpSize()
+
+int RtpPacket::getRtpSize()
 {
     return mSize;
 }

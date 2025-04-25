@@ -1,0 +1,8 @@
+__pycache__/
+.idea/
+dist/
+lib/
+out/
+tmp/
+update.zip
+build/

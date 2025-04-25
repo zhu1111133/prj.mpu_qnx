@@ -3,14 +3,16 @@
 /***********************************************************************************************************************
  *
  * COPYRIGHT RESERVED, Robert Bosch GmbH, 2018. All rights reserved.
- * The reproduction, distribution and utilization of this document as well as the communication of its contents to
- * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.
- * All rights reserved in the event of the grant of a patent, utility model or design.
+ * The reproduction, distribution and utilization of this document as well as
+ *the communication of its contents to others without explicit authorization is
+ *prohibited. Offenders will be held liable for the payment of damages. All
+ *rights reserved in the event of the grant of a patent, utility model or
+ *design.
  *
  ***********************************************************************************************************************
  *
  * \\file    impl_type_secaccverifyrequest.h
- * \\authors This file was generated with VRTE DataTypes Generator 
+ * \\authors This file was generated with VRTE DataTypes Generator
  *
  **********************************************************************************************************************/
 #include <ara/core/vector.h>
@@ -21,10 +23,12 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "This
+// data type is generated from AUTOSAR, init values are neither intended nor
+// applicable", true);
 using secaccverifyrequest = struct secaccverifyrequest {
-                               uint32_t sec_level;
-                               ara::core::Vector<uint8_t> cmac_str;
-                             };
+    uint32_t sec_level;
+    ara::core::Vector<uint8_t> cmac_str;
+};
 
 #endif
-

@@ -14,7 +14,7 @@ static uint32_t max96717_diag_setting[] = {
 	0x001Eu, 0xFFu,    // Enable MIPI_ERR、ADC BIST、Efuse CRC
 	0x1D12u, 0xF1u,    // Enable MEM_ERR2, MEM_ERR1, REG_CRC、I2C_CRC、I2C_MESSAGE_CNT
 	0x1D14u, 0xFFu,    // Clear ECC 2-bit/1-bit error
-	0x001Au, 0x8Du,    // Enable Decode/Idle error、DPLL unlock
+	0x001Au, 0x0Du,    // Enable Decode/Idle error
 	0x0018u, 0xA7u,    // Set DEC_ERR_THR 128 
 	0x0383u, 0x00u,    // Default Pixel mode
 	0x0021u, 0x5Fu,    // Disable Receive remote errb

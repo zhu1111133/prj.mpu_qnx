@@ -18,15 +18,6 @@
 namespace platform {
 namespace inc {
 
-/*
-    struct IncData {
-    void *buffer;             // 收到的数据
-    uint16_t dataSize;        // 数据的长度  [1~4096]
-    int8_t msgStatus;         // 用以表示该报文是否发生过E2E错误，用户自行决定是否继续使用该报文
-    };
-
-*/
-
 enum class INC_Type: uint8_t 
 {
     INVALID = 0,
@@ -40,9 +31,18 @@ inline std::string toString(INC_Type type)
 {
     switch (type) 
     {
-        case INC_Type::UDP: return "UDP";
-        case INC_Type::IPC:  return "IPC";
-        default:           return "INVALID";
+        case INC_Type::UDP:
+        {
+            return "UDP";
+        }
+        case INC_Type::IPC:
+        {
+            return "IPC";   
+        }
+        default:
+        {
+            return "INVALID";
+        }
     }
 }
 
@@ -58,9 +58,18 @@ inline std::string toString(TransceiverType type)
 {
     switch (type)
     {
-        case TransceiverType::ASYNC: return "ASYNC";
-        case TransceiverType::SYNC:  return "SYNC";
-        default:           return "INVALID";
+        case TransceiverType::ASYNC:
+        {
+            return "ASYNC";
+        }
+        case TransceiverType::SYNC:
+        {
+            return "SYNC";
+        }
+        default:
+        {
+            return "INVALID";
+        }
     }
 }
 
@@ -70,13 +79,17 @@ using TransRecvHandler = std::function<void (uint8_t, uint8_t*, uint32_t)>;
 class IncTransceiver {
 public:
     explicit IncTransceiver(uint8_t node_id, TransceiverType type, const std::string config, TransRecvHandler func = nullptr)
-        :_id(node_id), _type(type), _config(config),_recv_handler(func)
+        :_id(node_id),
+        _type(type),
+        _config(config),
+        _recv_handler(func),
+        _mtx_send()
     {
     }
-    virtual ~IncTransceiver()
+    virtual ~IncTransceiver() noexcept
     {
         _type = TransceiverType::INVALID;
-        _config = "";
+        _config = std::move("");
         // _recv_handler need user manual free
     }
     virtual int32_t init() = 0;
@@ -89,6 +102,10 @@ public:
     std::string _config;
     TransRecvHandler _recv_handler;
     std::mutex _mtx_send;
+
+private:
+    IncTransceiver(const IncTransceiver&);
+    IncTransceiver& operator=(const IncTransceiver&)&;
 };
 
 }

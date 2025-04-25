@@ -2,17 +2,21 @@
 
 #include <sys/time.h>
 #include <queue>
+#include <unordered_map>
 #include "ScheduledTask.h"
-
 
 class DelayQueue
 {
 public:
-    static DelayQueue *createNew();
+    static DelayQueue* createNew();
     DelayQueue();
-    void addTimerTask(ScheduledTask &task);
+    void           addTask(ScheduledTask& task);
+    bool           removeTask(TaskToken token);
     struct timeval timeToNextAlarm();
-    void handleAlarm();
+    void           handleAlarm();
+    
 private:
     std::priority_queue<ScheduledTask, std::vector<ScheduledTask>, std::greater<>> mTasks;
+    std::unordered_map<TaskToken, ScheduledTask> mTaskMap;
+    bool checkTask(const ScheduledTask &task);
 };

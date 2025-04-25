@@ -262,3 +262,13 @@ int32_t hbn_des_get_error_info(uint32_t const index,
 
 	return status;
 }
+
+
+int32_t hbn_des_get_pin_state(void *const deserializerPinState)
+{
+	int32_t status = HBN_STATUS_SUCESS;
+
+	status = camera_deserial_get_pin_state(deserializerPinState);
+
+	return status;
+}

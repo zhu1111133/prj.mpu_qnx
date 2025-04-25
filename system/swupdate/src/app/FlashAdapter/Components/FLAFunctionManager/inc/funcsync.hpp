@@ -44,7 +44,7 @@ public:
     /// Explicit parameterized constructor
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncSync(ComponentParameterRef& paraRef, Event& event)
-        : FunctionBase(paraRef, FuncId::kSync, event)
+        : FunctionBase{paraRef, FuncId::kSync, event}
     {
         Log_Debug(m_paraRef.log) << "create FuncSync";
     }

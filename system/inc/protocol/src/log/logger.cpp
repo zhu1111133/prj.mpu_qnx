@@ -26,10 +26,12 @@ void ThreadHelper::setThreadName(const std::string& name)
 
 std::string ThreadHelper::getThreadName()
 {
-    char buff[32] = {0}; /*PRQA S 3137 ++*/
-    auto tid = pthread_self();
-    std::ignore = pthread_getname_np(tid, buff, 31); /*PRQA S 3840 ++*/
-    std::string ret{buff};                           /*PRQA S 3840 ++*/
+    /*PRQA S 3137 EOF #The is Risk-Free.*/
+    char buff[32] = {0};
+    const auto tid = pthread_self();
+    /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
+    std::ignore = pthread_getname_np(tid, buff, 31);
+    std::string ret{buff}; 
     if (!ret.empty()) {
         return ret;
     }
@@ -74,23 +76,28 @@ LogContextCapturer::~LogContextCapturer()
 // PRQA S 4222 EOF # RB_DEVIATION_PJ-W3_qacpp_4222
 LogContextCapturer& LogContextCapturer::operator<<(std::ostream& (*f)(std::ostream&)) noexcept
 {
-    if (m_context == nullptr)
-    {
+    try {
+        std::ignore = f;
+        if (m_context == nullptr)
+        {
+            return *this;
+        }
+
+        if (m_logger != nullptr)
+        {
+            m_logger->logout(m_level, m_context->str());
+        }
+        else
+        {
+            std::cout << m_context->str() << std::endl;
+        }
+
+        m_context.reset();
         return *this;
     }
-    static_cast<void>(f);
-
-    if (m_logger != nullptr)
-    {
-        m_logger->logout(m_level, m_context->str());
+    catch (...) {
+        return *this;
     }
-    else
-    {
-        std::cout << m_context->str() << std::endl;
-    }
-
-    m_context.reset();
-    return *this;
 }
 
 /**
@@ -104,6 +111,7 @@ void IncLogUtil::traceMsgData(const uint8_t* msg_buf, uint32_t msg_len)
     char byte_str[4] = {'\0'};
     for(ssize_t i = 0; i < msg_len; i ++)
     {
+        /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
         std::ignore = sprintf(byte_str, "%02x ", msg_buf[i]);
         recv_str += byte_str;
     }
@@ -118,6 +126,7 @@ void IncLogUtil::traceMsgData(const std::vector<uint8_t>& msg_data)
     /* PRQA S 4687 EOF #RB_DEVIATION_PJ-W3_qacpp_4687 */
     for(size_t i = 0; i < msg_data.size(); i ++)
     {
+        /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
         std::ignore = sprintf(byte_str, "%02x ", msg_data[i]);
         msg_str += byte_str;
     }

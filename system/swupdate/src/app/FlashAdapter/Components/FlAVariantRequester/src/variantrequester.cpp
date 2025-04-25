@@ -40,9 +40,9 @@ using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
 VariantRequester::VariantRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "VariantReq")
-    , RequesterBase(paraRef.log, ota_const::VARIANT_PROXY_NAME)
-    , m_paraRef(paraRef)
+    : EventService{std::move(eventPtr), "VariantReq"}
+    , RequesterBase{paraRef.log, ota_const::VARIANT_PROXY_NAME}
+    , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VariantRequester";
 }

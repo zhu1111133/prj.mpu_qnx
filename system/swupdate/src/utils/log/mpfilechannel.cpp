@@ -34,7 +34,7 @@ namespace swupdate
 namespace log
 {
 MPFileChannel::MPFileChannel(const String& lockFilePath, const String& processName, const String& name, const String& path, const LogLevel level, Bool enableRotate, UInt16 maxRotateFiles, UInt64 maxSingleFileSize)
-    : FileChannel(name, path, level, enableRotate, maxRotateFiles, maxSingleFileSize)
+    : FileChannel{name, path, level, enableRotate, maxRotateFiles, maxSingleFileSize}
     , m_processName{processName}
 {
     const UInt64 len = m_processName.length();

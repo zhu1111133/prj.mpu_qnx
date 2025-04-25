@@ -233,8 +233,8 @@ class KeyValueStorage // final
     }
 
     ara::core::Result<uint8_t> GetValue(std::string key) const noexcept {
-        std::cout << "mock_value is: " << mock_value << std::endl;
-        return ara::core::Result<uint8_t>::FromValue(std::move(mock_value));
+        uint8_t value = 0;
+        return ara::core::Result<uint8_t>::FromValue(std::move(value));
     }
     /// @brief Stores a key-value pair in this Key-Value Storage.
     ///

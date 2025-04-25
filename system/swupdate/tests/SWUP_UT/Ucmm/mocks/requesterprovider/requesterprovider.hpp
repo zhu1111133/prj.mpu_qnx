@@ -428,7 +428,7 @@ public:
                                   WarnL << "kVdaApprovalRequired";
                                   bool approval_status = true;
                                   ARATypes::SafetyStatesVectorType safety_states{ARATypes::SafetyStatesType::Safe};
-                                  auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+                                  auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
                                   getEvent().setMsgId(*msgPtr.get());
                                   getEvent().sendEvent(EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
                               });
@@ -444,7 +444,7 @@ public:
                                       if (campaignState == CampaignStateType::kVehicleChecking) {
                                           WarnL << "kVdaCampaignState 1";
                                           bool vehicle_res = true;
-                                          std::unique_ptr<VsmVehicleCheckReq> msgPtr = std::make_unique<VsmVehicleCheckReq>(std::move(vehicle_res));
+                                          std::unique_ptr<VsmVehicleCheckReq> msgPtr = std::make_unique<VsmVehicleCheckReq>(vehicle_res);
                                           getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
                                       }
                                   }

@@ -8,6 +8,18 @@ function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag/bin/
 	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag/etc/
+ 
+    if [[ "$RB_CUSTOMER_NAME" = "zeekr_qnx" || "$RB_CUSTOMER_NAME" = "lynkco_qnx" ]]; then
+
+    echo "Customer Name: $RB_CUSTOMER_NAME"
+    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag/lib/
+    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag/etc/ecu-cfg_mdiag
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/ara_diag/etc/* ${RB_INSTALL_PATH}/opt/app/diag/etc/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/diag_app/etc/* ${RB_INSTALL_PATH}/opt/app/diag/etc/ecu-cfg_mdiag
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/ara_diag/bin/* ${RB_INSTALL_PATH}/opt/app/diag/bin/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/lib/*.so ${RB_INSTALL_PATH}/opt/app/diag/lib/
+    fi
+
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 

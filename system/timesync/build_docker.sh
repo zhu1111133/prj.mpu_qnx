@@ -1,6 +1,6 @@
 #!/bin/bash
 set -ex
-IMAGE_TAG="xartifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
+IMAGE_TAG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 PROJ_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd)"
 

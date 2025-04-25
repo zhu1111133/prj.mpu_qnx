@@ -1,53 +1,51 @@
 #include <algorithm>
-#include <assert.h>
 #include <stdio.h>
 
+#include "logger.h"
 #include "RtspServer.h"
-
 
 RtspServer* RtspServer::createNew(UsageEnvironment* env, Ipv4Address& addr)
 {
     return new RtspServer(env, addr);
 }
 
-RtspServer::RtspServer(UsageEnvironment* env, const Ipv4Address& addr) :
-    TcpServer(env, addr)
+RtspServer::RtspServer(UsageEnvironment* env, const Ipv4Address& addr)
+    : TcpServer(env, addr)
 {
     mTriggerEvent = TriggerEvent::createNew(this);
     mTriggerEvent->setTriggerCallback(triggerCallback);
-
-    mMutex = Mutex::createNew();
 }
 
 RtspServer::~RtspServer()
 {
     delete mTriggerEvent;
-    delete mMutex;
 }
 
-void RtspServer::handleNewConnection(int connfd)
+void RtspServer::handleNewConnection(int fd)
 {
-    RtspConnection* conn = RtspConnection::createNew(this, connfd);
-    conn->setDisconnectionCallback(disconnectionCallback, this);
-    mConnections.insert(std::make_pair(connfd, conn));
+    LOG(LOG_INFO,"RtspServer::handleNewConnection %d",fd);
+    RtspConnection* connection = RtspConnection::createNew(this, fd);
+    connection->setDisconnectionCallback(disconnectionCallback, this);
+    mConnections.insert(std::make_pair(fd, connection));
 }
 
 void RtspServer::disconnectionCallback(void* arg, int sockfd)
 {
+    LOG(LOG_INFO,"RtspServer::disconnectionCallback %d",sockfd);
     RtspServer* rtspServer = (RtspServer*)arg;
     rtspServer->handleDisconnection(sockfd);
 }
 
 void RtspServer::handleDisconnection(int sockfd)
 {
-    MutexLockGuard mutexLockGuard(mMutex);
-    mDisconnectionlist.push_back(sockfd);
+    std::lock_guard<std::mutex> lock(mMutex);
+    mDisconnectionList.push_back(sockfd);
     mEnv->scheduler()->addTriggerEvent(mTriggerEvent);
 }
 
 bool RtspServer::addMediaSession(MediaSession* mediaSession)
 {
-    if(mMediaSessions.find(mediaSession->name()) != mMediaSessions.end())
+    if (mMediaSessions.find(mediaSession->name()) != mMediaSessions.end())
         return false;
 
     mMediaSessions.insert(std::make_pair(mediaSession->name(), mediaSession));
@@ -55,12 +53,12 @@ bool RtspServer::addMediaSession(MediaSession* mediaSession)
     return true;
 }
 
-MediaSession* RtspServer::loopupMediaSession(std::string name)
+MediaSession* RtspServer::lookupMediaSession(std::string name)
 {
     std::map<std::string, MediaSession*>::iterator it = mMediaSessions.find(name);
-    if(it == mMediaSessions.end())
+    if (it == mMediaSessions.end())
         return nullptr;
-    
+
     return it->second;
 }
 
@@ -68,8 +66,8 @@ std::string RtspServer::getUrl(MediaSession* session)
 {
     char url[200];
 
-    snprintf(url, sizeof(url), "rtsp://%s:%d/%s", sockets::getLocalIp().c_str(),
-                mAddr.getPort(), session->name().c_str());
+    snprintf(
+        url, sizeof(url), "rtsp://%s:%d/%s", sockets::getLocalIp().c_str(), mAddr.getPort(), session->name().c_str());
 
     return std::string(url);
 }
@@ -82,16 +80,15 @@ void RtspServer::triggerCallback(void* arg)
 
 void RtspServer::handleDisconnectionList()
 {
-    MutexLockGuard mutexLockGuard(mMutex);
+    std::lock_guard<std::mutex> lock(mMutex);
 
-    for(std::vector<int>::iterator it = mDisconnectionlist.begin(); it != mDisconnectionlist.end(); ++it)
+    for (auto it : mDisconnectionList)
     {
-        int sockfd = *it;
-        std::map<int, RtspConnection*>::iterator _it = mConnections.find(sockfd);
-        assert(_it != mConnections.end());
-        delete _it->second;
+        int  sockfd = it;
+        auto iter   = mConnections.find(sockfd);
+        delete iter->second;
         mConnections.erase(sockfd);
     }
 
-    mDisconnectionlist.clear();
+    mDisconnectionList.clear();
 }

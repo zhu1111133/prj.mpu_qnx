@@ -138,7 +138,7 @@ static int32_t serial_read_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg_
 		vin_err("camera read 0x%2x fail \n", reg_addr);
 		return ret;
 	}
-	vin_dbg("dump data: 0x%x, 0x%x, 0x%x, 0x%x\n", data[0], data[1], data[2], data[3]);
+	//vin_dbg("dump data: 0x%x, 0x%x, 0x%x, 0x%x\n", data[0], data[1], data[2], data[3]);
 	cnt = ((uint16_t)data[0] << 8) + data[1];
 
 	crc_arry[0] = i2c_addr*2;
@@ -170,8 +170,8 @@ static int32_t serial_read_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg_
 		}
 	}
 
-	vin_dbg("bus 0x%x, i2c_addr 0x%x idx 0x%x, reg 0x%x, cnt:0x%x, 0x%x, data:0x%x crc: 0x%x 0x%x\n", bus, i2c_addr, idx,
-											reg_addr, msg_cnt[bus][idx], cnt, data[2], crc_cal, data[3]);
+	/*vin_dbg("bus 0x%x, i2c_addr 0x%x idx 0x%x, reg 0x%x, cnt:0x%x, 0x%x, data:0x%x crc: 0x%x 0x%x\n", bus, i2c_addr, idx,
+											reg_addr, msg_cnt[bus][idx], cnt, data[2], crc_cal, data[3]);*/
 	return data[2];
 }
 
@@ -195,8 +195,8 @@ static int32_t serial_write_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg
 	send_data[2] = data;
 	send_data[3] = Max96717_Crc8(crc_arry, 6);
 
-	vin_dbg("bus 0x%x, i2c_addr 0x%x idx 0x%x, reg 0x%x, cnt:0x%x crc: 0x%x\n", bus, i2c_addr, idx,
-											reg_addr, msg_cnt[bus][idx], send_data[3]);
+	/*vin_dbg("bus 0x%x, i2c_addr 0x%x idx 0x%x, reg 0x%x, cnt:0x%x crc: 0x%x\n", bus, i2c_addr, idx,
+											reg_addr, msg_cnt[bus][idx], send_data[3]);*/
 	k = CAM_I2C_RETRY_MAX;
 	do {
 		ret = camera_i2c_write_block_reg16(bus, i2c_addr, reg_addr, send_data, 4);
@@ -237,6 +237,7 @@ static int32_t reset_message_counter(uint32_t bus, uint8_t i2c_addr, int32_t reg
 	}
 
 	vin_info("reset message counter done\n");
+	return RET_OK;
 }
 
 int32_t bosch_serial_read_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg_width,
@@ -380,6 +381,9 @@ int32_t max96717_diag_init(sensor_info_t *sensor_info)
 	int32_t setting_size = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
 	uint32_t bus = sensor_info->bus_num;
+	uint8_t serial_rclk_out = 0;
+
+	serial_rclk_out = ((emode_data_t *)SENSOR_EMODE_DATA(sensor_info))->serial_rclk_out;
 
 	pdata = max96717_diag_setting;
 	setting_size = sizeof(max96717_diag_setting)/sizeof(uint32_t)/2;
@@ -391,8 +395,29 @@ int32_t max96717_diag_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 
-	vin_info("bus:%d, serial_addr:%d %s diag init done\n",
-			bus, slave_addr, sensor_info->sensor_name);
+	if(serial_rclk_out)//Enable DPLL unlock to ERRB
+	{
+		uint8_t val;
+		ret = bosch_serial_read_with_crc(sensor_info->bus_num, slave_addr, REG16_VAL8, 0x1A);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial 0x%x read 0x1A reg fail\n",
+				sensor_info->port, sensor_info->sensor_name, slave_addr);
+			return -RET_ERROR;
+		}
+		val = (ret & 0xFF) | 0x80;
+		ret = bosch_serial_write_with_crc(sensor_info->bus_num, slave_addr,
+				REG16_VAL8, 0x1A, val);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial 0x%x write 0x1A reg fail\n",
+				sensor_info->port, sensor_info->sensor_name, slave_addr);
+			return -RET_ERROR;
+		}
+		vin_info("bus:%d, slave_addr:%d %s diag init done\n",
+				bus, slave_addr, sensor_info->sensor_name);
+	}
+
+    vin_info("bus:%d, slave_addr:%d %s diag init done\n",
+                       bus, slave_addr, sensor_info->sensor_name);
 	return HBN_STATUS_SUCESS;
 }
 
@@ -624,6 +649,70 @@ static int get_efuse_crc_error(sensor_info_t *sensor_info,
 }
 
 //SM24
+static int get_over_temperature_error(sensor_info_t *sensor_info,
+						MAX96717FErrorInfo *const serializerErrorInfo)
+{
+	int ret = 0;
+	int32_t t_est_out = 0, alt_t_est_out = 0, tmp = 0;
+	uint8_t reg_val;
+	uint16_t address = 0;
+	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	uint32_t bus = sensor_info->bus_num;
+
+	address = 0x1F;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+
+	if(reg_val & 0x04)
+	{
+		address = 0x510;
+		reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (reg_val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return reg_val;
+		}
+
+		address = 0x511;
+		reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (reg_val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return reg_val;
+		}
+		serializerErrorInfo->SerErrIndex[SM24_SENSOR_OT_ERROR] = ((reg_val & BIT(0))?1:0);
+
+		address = 0x512;
+		reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (reg_val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return reg_val;
+		}
+		serializerErrorInfo->SerErrIndex[SM24_SENSOR_UT_ERROR] = ((reg_val & BIT(0))?1:0);
+
+		//SM28
+		address = 0x513;
+		reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (reg_val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return reg_val;
+		}
+		serializerErrorInfo->SerErrIndex[SM28_SELFTEST_OF_TEMPERATURE_SENSOR] = ((reg_val & BIT(1))?1:0);
+		return HBN_STATUS_SUCESS;
+
+	} else {
+		serializerErrorInfo->SerErrIndex[SM24_SENSOR_UT_ERROR] = 0;
+		serializerErrorInfo->SerErrIndex[SM24_SENSOR_OT_ERROR] = 0;
+	}
+	return HBN_STATUS_SUCESS;
+}
+
 static int get_junction_temperature(sensor_info_t *sensor_info,
 						MAX96717FErrorInfo *const serializerErrorInfo)
 {
@@ -736,6 +825,7 @@ static int get_junction_temperature(sensor_info_t *sensor_info,
 	serializerErrorInfo->SerErrIndex[SM28_SELFTEST_OF_TEMPERATURE_SENSOR] = ((reg_val & BIT(1))?1:0);
 	return HBN_STATUS_SUCESS;
 }
+
 
 //SM3、SM5
 static int32_t get_cc_rt_error(sensor_info_t *sensor_info,
@@ -1130,6 +1220,234 @@ static int32_t get_ADC_BIST_error(sensor_info_t *sensor_info,
 	return HBN_STATUS_SUCESS;
 }
 
+static int set_temperature_threshold(sensor_info_t *sensor_info)
+{
+	int ret = 0;
+	uint32_t dadc_thot = 0, vbg_thot = 0, thot = 0;
+	float adc_hot = 0, trim = 0;
+	float temp_upper_limit = 125, temp_lower_limit = -40;
+	uint32_t adc_temp_low = 0, adc_temp_high = 0;
+	uint8_t val = 0;
+	uint32_t temp_data = 0;
+	uint8_t reg_val;
+	uint16_t address = 0;
+	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	uint32_t bus = sensor_info->bus_num;
+
+	address = 0x1C2D;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	dadc_thot = (reg_val & 0xFF);
+
+	address = 0x1C2E;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	temp_data = (reg_val & 0x7F);
+	dadc_thot = dadc_thot + (temp_data*256);
+
+	address = 0x1C26;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	vbg_thot = (reg_val & 0xFF);
+
+	address = 0x1C27;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	temp_data = (reg_val & 0x7F);
+	vbg_thot = vbg_thot + (temp_data*256);
+
+	address = 0x1C2A;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	thot = (reg_val & 0xFF);
+
+	address = 0x1C2B;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	temp_data = (reg_val & 0x07);
+	thot = thot + (temp_data*256);
+
+	adc_hot = (16777216.0f / (float)dadc_thot) * ((float)vbg_thot / 20480.0f);
+	trim = ((float)thot / 4.0f);
+
+	adc_temp_low = (uint32_t)((adc_hot/trim) * (temp_lower_limit + 273.15f));
+	adc_temp_high = (uint32_t)((adc_hot/trim) * (temp_upper_limit + 273.15f));
+
+	vin_info("thot: %d %d %d\n", dadc_thot, vbg_thot, thot);
+	vin_info("%f %f  limit: %d %d\n", adc_hot, trim, adc_temp_low, adc_temp_high);
+
+	//Set ADC_CH0 Low limit threshold
+	address = 0x514;
+	val = 0;
+	val = adc_temp_low & 0xFF;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	address = 0x515;
+	val = (uint8_t)((adc_temp_low & 0x300)>>8);
+	val = val | (uint8_t)((adc_temp_high & 0x0F)<<4);
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	address = 0x516;
+	val = 0;
+	val = val | (uint8_t)((adc_temp_high & 0x3F0)>>4);
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//Select temperature channel for ADC
+	address = 0x517;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	vin_info("read reg 0x%x val 0x%x\n", address, reg_val);
+	val = (reg_val & 0xF0) | 0x0B;
+
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//ADC Channel low limit
+	address = 0x50D;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	vin_info("read reg 0x%x val 0x%x\n", address, reg_val);
+	val = reg_val|0x01;
+
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//ADC Channel high limit
+	address = 0x50E;
+	reg_val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (reg_val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return reg_val;
+	}
+	vin_info("read reg 0x%x val 0x%x\n", address, reg_val);
+	val = reg_val|0x01;
+
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//ADC Channel high/low limit to ADC_INIT
+	address = 0x50C;
+	val = 0x0C;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//RUN ADC accuracy in round robin
+	address = 0x1D28;
+	val = 0x80;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	//Set ADC sample cycle 5s
+	address = 0x536;
+	val = 0x6B;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	address = 0x537;
+	val = 0x2D;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+
+	address = 0x534;
+	val = 0x01;
+	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+			slave_addr, address, val);
+		return ret;
+	}
+	vin_info("write reg 0x%x val 0x%x\n", address, val);
+
+	return HBN_STATUS_SUCESS;
+}
+
 //SM26
 static int32_t get_mem_ecc_error(sensor_info_t *sensor_info,
 						MAX96717FErrorInfo *const serializerErrorInfo)
@@ -1414,7 +1732,7 @@ int32_t max96717_InitPhase_error_detect(sensor_info_t *sensor_info)
 	ret |= gpio_open_detect(sensor_info, MAX96717SerInitErr);
 	ret |= get_ADC_BIST_error(sensor_info, MAX96717SerInitErr);
 	ret |= get_InitPhase_voltage_monitor_error(sensor_info, MAX96717SerInitErr);
-
+	ret |= set_temperature_threshold(sensor_info);
 	return ret;
 }
 
@@ -1427,7 +1745,8 @@ int32_t serial_get_error_info(sensor_info_t *const sensorInfo,
 	memset(serializerErrorInfo, 0, sizeof(MAX96717FErrorInfo));
 
 	ret |= parse_reg0x1F_error(sensorInfo, serializerErrorInfo);
-	ret |= get_junction_temperature(sensorInfo, serializerErrorInfo);
+	ret |= get_over_temperature_error(sensorInfo, serializerErrorInfo);
+	//ret |= get_junction_temperature(sensorInfo, serializerErrorInfo);
 	ret |= get_cc_rt_error(sensorInfo, serializerErrorInfo);
 	ret |= get_overflow_error(sensorInfo, serializerErrorInfo);
 	ret |= get_mem_ecc_error(sensorInfo, serializerErrorInfo);

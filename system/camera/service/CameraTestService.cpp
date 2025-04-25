@@ -89,5 +89,68 @@ ara::core::Future<com::bosch::wave3::cameratest::OutputDumpCameraYuv> ComCameraT
     return promise.get_future();
 }
 
+ara::core::Future<com::bosch::wave3::cameratest::OutputGetSerDesPinstatus> ComCameraTestService::GetSerDesPinstatus()
+{
+    LogW << "GetSerDesPinstatus: Method begin";
+    ara::core::Promise<com::bosch::wave3::cameratest::OutputGetSerDesPinstatus> promise;
+    com::bosch::wave3::cameratest::OutputGetSerDesPinstatus res{};
+    #ifndef UNIT_TEST
+    if(mCameraTestServiceImplPtr != nullptr)
+    #endif
+    {
+        res.result = mCameraTestServiceImplPtr->GetSerDesPinstatus();
+    }
+    promise.set_value(res);
+    return promise.get_future();
+}
+
+ara::core::Future<com::bosch::wave3::cameratest::OutputGetFrameLostInfo> ComCameraTestService::GetFrameLostInfo()
+{
+    LogW << "GetFrameLostInfo: Method begin";
+    ara::core::Promise<com::bosch::wave3::cameratest::OutputGetFrameLostInfo> promise;
+    com::bosch::wave3::cameratest::OutputGetFrameLostInfo res{};
+    #ifndef UNIT_TEST
+    if(mCameraTestServiceImplPtr != nullptr)
+    #endif
+    {
+        std::vector<CAMERA_TEST_RESULT> results;
+        auto hasErr = mCameraTestServiceImplPtr->GetFrameLostInfo();
+        for(auto item : hasErr){
+            if(item){
+                results.push_back(CAMERA_TEST_RESULT::FAIL);
+            }else{
+                results.push_back(CAMERA_TEST_RESULT::SUCCESS);
+            }
+        }
+        res.result = results;
+    }
+    promise.set_value(res);
+    return promise.get_future();
+}
+
+ara::core::Future<com::bosch::wave3::cameratest::OutputGetFrameRateInfo> ComCameraTestService::GetFrameRateInfo()
+{
+    LogW << "GetFrameRateInfo: Method begin";
+    ara::core::Promise<com::bosch::wave3::cameratest::OutputGetFrameRateInfo> promise;
+    com::bosch::wave3::cameratest::OutputGetFrameRateInfo res{};
+    #ifndef UNIT_TEST
+    if(mCameraTestServiceImplPtr != nullptr)
+    #endif
+    {
+        std::vector<CAMERA_TEST_RESULT> results;
+        auto hasErr = mCameraTestServiceImplPtr->GetFrameRateInfo();
+        for(auto item : hasErr){
+            if(item){
+                results.push_back(CAMERA_TEST_RESULT::FAIL);
+            }else{
+                results.push_back(CAMERA_TEST_RESULT::SUCCESS);
+            }
+        }
+        res.result = results;
+    }
+    promise.set_value(res);
+    return promise.get_future();
+}
+
 } /* namespace vrte */
 } /* namespace rb */

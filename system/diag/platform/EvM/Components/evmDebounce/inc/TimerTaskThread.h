@@ -44,7 +44,7 @@ public:
         mAction = rhs.mAction;
     };
 
-    TimerTask& operator=(const TimerTask& rhs)
+    TimerTask& operator=(const TimerTask& rhs) &
     {
         if (this != &rhs)
         {
@@ -68,7 +68,7 @@ private:
 };
 
 // * map to store TimerTask
-using TimerTaskList = std::map<int, TimerTask>;
+using TimerTaskList = std::map<int32_t, TimerTask>;
 // <evtId, TimerTask>
 using VTimerTask = std::vector<std::tuple<uint16_t, TimerTask>>;
 

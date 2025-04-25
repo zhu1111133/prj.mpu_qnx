@@ -39,9 +39,10 @@
 
 #define CUSTOMER_BANK_NUM	(47U)
 #define HUK_BANK_NUM	(4U)
+#define HRK_BANK_NUM	(8U)
 #define FLAGRegin_BANK	(1U)
 #define SHA256_BANK	(8u)
-#define TOTAL_BANKS	(CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + SHA256_BANK)
+#define TOTAL_BANKS	(CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + SHA256_BANK)
 
 #define KEYIMAGE_PATH		"/userdata/block/platform/by-name/keyimage"
 #define KEYIMAGE_BAK_PATH	"/userdata/block/platform/by-name/keyimage_bak"
@@ -51,6 +52,9 @@
 
 #define HSMRCA_PATH		"/userdata/block/platform/by-name/HSM_RCA"
 #define HSMRCA_BAK_PATH		"/userdata/block/platform/by-name/HSM_RCA_bak"
+
+#define HSMFW_OHP_EXPORT_PATH "/userdata/hsmfw_se_ohp.pkg"
+#define HSMRCA_OHP_EXPORT_PATH "/userdata/hsmrca_ohp.pkg"
 
 #define HSMFW_LEN_BYTE		(1024 * 512)
 #define HSMRCA_LEN_BYTE		(1024 * 256)
@@ -70,6 +74,7 @@ typedef enum{
 	CMD_DEBUGCTRL_READ,
 	CMD_PROV_HELP,
 	CMD_PROV_SET_LIFECYCLE,
+	CMD_EXPORT_OHP_IMG,
 }prov_cmd;
 
 const char* LifecycleStr[] = {
@@ -127,6 +132,27 @@ static int write_file(const char *filename, uint8_t * buffer, uint32_t buffer_le
 	int fd;
 
 	fd = open(filename, O_WRONLY);
+	if (fd == -1) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		return FAILD;
+	}
+
+	if (write(fd, buffer, buffer_len) < 0) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		close(fd);
+		return FAILD;
+	}
+
+	close(fd);
+
+	return SUCCESS;
+}
+
+static int creat_and_write_file(const char *filename, uint8_t * buffer, uint32_t buffer_len)
+{
+	int fd;
+
+	fd = open(filename, O_WRONLY | O_CREAT, 0644);
 	if (fd == -1) {
 		printf("%s %d failed\n", __func__, __LINE__);
 		return FAILD;
@@ -203,6 +229,50 @@ end:
 	return res;
 }
 
+static int export_ohp_imgs()
+{
+	int res = SUCCESS;
+	uint8_t * buffer = NULL;
+	uint32_t img_len;
+
+	buffer = (uint8_t *)malloc(HSMFW_LEN_BYTE);
+	if (buffer == NULL) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		return FAILD;
+	}
+
+	img_len = HSMFW_LEN_BYTE;
+	memset(buffer, 0, img_len);
+	res = read_file(HSMFW_PATH, buffer, img_len);
+	if (res == FAILD) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		goto end;
+	}
+
+	res = creat_and_write_file(HSMFW_OHP_EXPORT_PATH, buffer, img_len);
+	if (res == FAILD) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		goto end;
+	}
+
+	memset(buffer, 0, img_len);
+	img_len = 1024;
+	res = read_file(HSMRCA_PATH, buffer, img_len);
+	if (res == FAILD) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		goto end;
+	}
+
+	res = creat_and_write_file(HSMRCA_OHP_EXPORT_PATH, buffer, img_len);
+	if (res == FAILD) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		goto end;
+	}
+end:
+	free(buffer);
+	return res;
+}
+
 static void usage(char* app)
 {
 	printf("%s:\n"
@@ -215,6 +285,7 @@ static void usage(char* app)
 			"--set-lifecycle                    set lifecycle(LIFECYCLE_IFD) now\n"
 			"--keep-autosense-reset             keep autosense value before reboot\n"
 			"--debug_ctrl_read             get debug ctrl val\n"
+			"--export_ohp_img             export ohp img\n"
 			"--help                             show help info\n"
 			, app);
 }
@@ -237,6 +308,7 @@ int main(int argc, char *argv[])
 		{"debug_ctrl_read", no_argument, NULL, CMD_DEBUGCTRL_READ},
 		{"help", no_argument, NULL, CMD_PROV_HELP},
 		{"set-lifecycle", required_argument, NULL, CMD_PROV_SET_LIFECYCLE},
+		{"export_ohp_img", no_argument, NULL, CMD_EXPORT_OHP_IMG},
 		{NULL, 0, NULL, 0}
 	};
 
@@ -257,8 +329,8 @@ int main(int argc, char *argv[])
 					res = FAILD;
 					return res;
 				}
-				if (lc != 2) {
-					printf("lifecycle should be 2, but now it is %d\n", lc);
+				if (lc > 2) {
+					printf("lifecycle should be less than or equal to 2, but now it is %d\n", lc);
 					res = FAILD;
 					return res;
 				}
@@ -268,7 +340,7 @@ int main(int argc, char *argv[])
 					return res;
 				}
 				if (res != (TOTAL_BANKS * 4)) {
-					printf("%s size = %d error, it should be 240 bytes", optarg, res);
+					printf("%s size = %d error, it should be %d bytes", optarg, res, TOTAL_BANKS * 4);
 					res = FAILD;
 					return res;
 				}
@@ -395,6 +467,21 @@ int main(int argc, char *argv[])
 					return FAILD;
 				}
 				return hb_hsm_prov_fw_set_mode(mode);
+			case CMD_EXPORT_OHP_IMG:
+				if(hb_lifecycle_read(&lc) != 0) {
+					printf("get lifecycle failed\n");
+					res = FAILD;
+					return res;
+				}
+				if (lc < 4) {
+					printf("lifecycle should greater than or equal to 4, but now it is %d\n", lc);
+					res = FAILD;
+					return res;
+				}
+				printf("export_ohp_img start.\n");
+				export_ohp_imgs();
+				printf("export_ohp_img end.\n");
+				return res;
 
 			default:
 				printf("unsupport: cmd %d\n", opt);

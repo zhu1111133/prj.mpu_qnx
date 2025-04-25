@@ -30,8 +30,11 @@
 #define EN_DRIVER_CONTROL 0U
 
 #define CAM_I2C_RETRY_MAX 10
-
+#define SP2LFM_minexpl    (792)
 #define EEPROM_I2C_ADDR_ALIAS_ID        (0x51)
+
+#define MAX_BLOCK_READ_SIZE  (0x100)
+#define FLASH_SIZE_8MBITS       0x100000
 
 typedef int32_t (*SENSOR_CONFIG_FUNC)(sensor_info_t *sensor_info);
 
@@ -771,7 +774,6 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
 					return ret;
 				}
-				return ret;
 			}else {
 				setting_size = sizeof(imx728_fov120_lens_calibration_setting) / sizeof(uint32_t)/2;
 				vin_info("now write imx728_fov120_lens_calibration_setting\n");
@@ -792,7 +794,6 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
 					return ret;
 				}
-				return ret;
 			}else {
 				setting_size = sizeof(imx728_fov30_lens_calibration_setting) / sizeof(uint32_t)/2;
 				vin_info("now write imx728_fov30_lens_calibration_setting\n");
@@ -877,7 +878,9 @@ static int32_t sensor_emb_disable(sensor_info_t *sensor_info)
 	int32_t ret = RET_OK;
 	int32_t setting_size = 0;
 
-	if (sensor_info->extra_mode == STARFISH_M24B0F121D12_S1R0T2E3) {
+	if (sensor_info->extra_mode == STARFISH_M24B0F121D12_S1R0T2E3 ||
+				(sensor_info->extra_mode == DESAY_M24B0F120D12_S1R0T4E5) ||
+				(sensor_info->extra_mode == DESAY_M24B0F30D12_S1R0T4E5)) {
 		setting_size = sizeof(imx728_emb_disable) / sizeof(uint32_t)/2;
 		vin_info("port:%d imx728_emb_disable = %d\n",
 				sensor_info->port, setting_size);
@@ -1103,6 +1106,24 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 	return ret;
 }
 
+static int32_t sensor_start_control(hal_control_info_t *info)
+{
+	int32_t ret = RET_OK;
+	uint32_t port = info->port;
+
+	vin_dbg("sensor_start_control port%d\n", port);
+	return ret;
+}
+
+static int32_t sensor_end_control(hal_control_info_t *info)
+{
+	int32_t ret = RET_OK;
+	uint32_t port = info->port;
+
+	vin_dbg("sensor_end_control port%d\n", port);
+	return ret;
+}
+
 /**
  * @brief sensor_aexp_line_gain_control : calculate line & gain via isp param
  *
@@ -1126,7 +1147,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	uint16_t gain_val = 0;
 	uint32_t line_val = 0;
 	uint16_t line_v[2] = {0};
-
+	uint32_t line_sp2=0;
 	vin_dbg("port:%d, aexp mode %d, line:%d -> 0x%x, again:%d -> 0x%x, dgain:%d -> 0x%x\n",
 			info->port, mode, line[0], ntohl(line[0]),
 			again[0], imx728_again_lut[again[0]], dgain[0], imx728_dgain_lut[dgain[0]]);
@@ -1170,6 +1191,13 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 				vin_err("port:%d write SP1 value: 0x%x fail !!!\n", info->port, line_v[i]);
 				return -RET_ERROR;
 			}
+		}
+		//sp2 fixed >= 11ms
+		line_sp2=(line[0]>SP2LFM_minexpl)?line[0]:SP2LFM_minexpl;
+		line_val = ntohl(line_sp2);
+		line_v[0] = (line_val >> 16) & 0xffff;
+		line_v[1] = line_val & 0xffff;
+		for(int i = 0; i < 2; i++) {
 			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX728_SP2 + 2*i, line_v[i]);
 			if (ret < 0) {
 				vin_err("port:%d write SP2 value: 0x%x fail !!!\n", info->port, line_v[i]);
@@ -1763,6 +1791,98 @@ int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 }
 #endif  // #ifdef CAM_DIAG
 
+static int32_t sensor_read_eeprom_data(sensor_info_t *const sensor_info, uint32_t const address, uint32_t const length, uint8_t *const buffer)
+{
+    vin_info("%s: %d read_eeprom_data[Addr: 0x%06x, Len: 0x%06x]\n", sensor_info->sensor_name, sensor_info->port, address, length);
+
+    int32_t ret = RET_OK;
+    uint8_t pCmdBuf[7] = {0};
+    uint16_t read_length = 0;
+    uint8_t val[4] = {0};
+
+    if (buffer == NULL) {
+        vin_err("buffer NULL\n");
+        return RET_ERROR;
+    }
+
+    /* set flash write after 8Mbits */
+    val[3] = 0x0;
+    val[2] = 0x10;
+    val[1] = 0x0;
+    val[0] = 0x0;
+    hb_vin_i2c_write_block_reg16(sensor_info->bus_num, sensor_info->sensor_addr, 0x9618, val, sizeof(val) / sizeof(uint8_t));
+    /* check set flash write after 8Mbits valid*/
+    hb_vin_i2c_read_block_reg16(sensor_info->bus_num, sensor_info->sensor_addr, 0x9618, val, 4);
+    unsigned int flash_size = (val[3] << 24) + (val[2] << 16) + (val[1] << 8) + val[0];
+    if (flash_size != FLASH_SIZE_8MBITS) {
+        vin_err("set flash write after 8Mbits fail, FlASH_SIZE=0x%08x\n",flash_size);
+        return RET_ERROR;
+    }
+
+    /* Serial NOR Flash Device Access */
+    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, 0xFFFFu, 0xF7);
+    if (ret < 0) {
+        vin_err("%s : Serial NOR FLash Device Access failed %d \n", sensor_info->sensor_name, ret);
+        return ret;
+    }
+
+    /* Serial NOR Flash Access Unlock */
+    pCmdBuf[0] = 0x05;
+    pCmdBuf[1] = 0x01;
+    pCmdBuf[2] = 0x00;
+    pCmdBuf[3] = 0x00;
+    pCmdBuf[4] = 0x00;
+    pCmdBuf[5] = 0x5A;
+    pCmdBuf[6] = 0x01;
+    ret = hb_vin_i2c_write_block_reg16(sensor_info->bus_num, sensor_info->sensor_addr, 0x8000u, pCmdBuf, sizeof(pCmdBuf) / sizeof(uint8_t));
+    if (ret < 0) {
+        vin_err("%s : Serial NOR FLash Access Unlock failed %d \n", sensor_info->sensor_name, ret);
+        return ret;
+    }
+
+    /* Send read CMD and Read data */
+    for (uint32_t i = 0u; i < length; i += MAX_BLOCK_READ_SIZE) {
+        read_length = (length - i) >= MAX_BLOCK_READ_SIZE ? MAX_BLOCK_READ_SIZE : (length - i);
+        memset(pCmdBuf, 0, sizeof(pCmdBuf));
+        pCmdBuf[0] = 0x01;
+        pCmdBuf[1] = ((address + i) >> 24u) & 0xffu;
+        pCmdBuf[2] = ((address + i) >> 16u) & 0xffu;
+        pCmdBuf[3] = ((address + i) >> 8u) & 0xffu;
+        pCmdBuf[4] = (address + i) & 0xffu;
+        pCmdBuf[5] = 0x5A;
+        pCmdBuf[6] = 0x01;
+        ret = hb_vin_i2c_write_block_reg16(sensor_info->bus_num,sensor_info->sensor_addr,0x8000u,pCmdBuf,sizeof(pCmdBuf) / sizeof(uint8_t));
+        if (ret < 0) {
+            vin_err("%s : Serial NOR Flash Write command buffer failed %d \n", sensor_info->sensor_name, ret);
+            return ret;
+        }
+
+        (void)usleep(5 * 1000);
+        (void)memset(buffer + i, 0, read_length);
+        ret = camera_i2c_read_block_reg16(sensor_info->bus_num, sensor_info->sensor_addr, 0x0000, buffer + i, read_length);
+        if (ret < 0) {
+            vin_err("%s : Serial NOR Flash Read data failed %d \n", sensor_info->sensor_name, ret);
+            return ret;
+        }
+    }
+
+    /*Serial NOR Flash Access lock*/
+    memset(pCmdBuf, 0, sizeof(pCmdBuf));
+    pCmdBuf[0] = 0x05;
+    pCmdBuf[1] = 0x00;
+    pCmdBuf[2] = 0x00;
+    pCmdBuf[3] = 0x00;
+    pCmdBuf[4] = 0x00;
+    pCmdBuf[5] = 0x5A;
+    pCmdBuf[6] = 0x01;
+    ret = hb_vin_i2c_write_block_reg16(sensor_info->bus_num, sensor_info->sensor_addr, 0x8000u, pCmdBuf, sizeof(pCmdBuf) / sizeof(uint8_t));
+    if (ret < 0) {
+        vin_err("%s : Serial NOR Flash Access lock failed %d \n", sensor_info->sensor_name, ret);
+        return ret;
+    }
+    return RET_OK;
+}
+
 /**
  * @brief sensor_userspace_control : ae, awb enable or disable
  *
@@ -1789,6 +1909,8 @@ sensor_module_t imx728std = {
 	.start = sensor_start,
 	.stop = sensor_stop,
 	.deinit = sensor_deinit,
+	.start_control = sensor_start_control,
+	.end_control = sensor_end_control,
 	.aexp_line_gain_control = sensor_aexp_line_gain_control,
 	.awb_cct_control = sensor_awb_cct_control,
 	.userspace_control = sensor_userspace_control,
@@ -1799,4 +1921,5 @@ sensor_module_t imx728std = {
 #ifdef CAM_DIAG
 	//.diag_nodes_init = sensor_diag_nodes_init,
 #endif
+    .read_eeprom_data = sensor_read_eeprom_data,
 };

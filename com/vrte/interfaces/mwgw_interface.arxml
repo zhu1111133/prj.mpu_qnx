@@ -15,7 +15,7 @@
                   <ELEMENTS>
                     <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                       <SHORT-NAME>SensorId</SHORT-NAME>
-                      <CATEGORY>VALUE</CATEGORY>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
                       <SW-DATA-DEF-PROPS>
                         <SW-DATA-DEF-PROPS-VARIANTS>
                           <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -67,7 +67,7 @@
                             <SHORT-LABEL>FRONT_LIDAR</SHORT-LABEL>
                             <SYMBOL>FRONT_LIDAR</SYMBOL>
                             <DESC>
-                              <L-2 L="FOR-ALL">Not Support，bosch config 0</L-2>
+                              <L-2 L="FOR-ALL">Not Supportï¼Œbosch config 0</L-2>
                             </DESC>
                             <COMPU-CONST>
                               <VT>FRONT_LIDAR</VT>
@@ -217,8 +217,607 @@
                       </COMPU-INTERNAL-TO-PHYS>
                     </COMPU-METHOD>
                     <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>CalibError</SHORT-NAME>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                      <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                          <SW-DATA-DEF-PROPS-CONDITIONAL>
+                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/Pt/MWGw/Interfaces/CalibError</COMPU-METHOD-REF>
+                          </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                      </SW-DATA-DEF-PROPS>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                      <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <COMPU-METHOD>
+                      <SHORT-NAME>CalibError</SHORT-NAME>
+                      <CATEGORY>TEXTTABLE</CATEGORY>
+                      <COMPU-INTERNAL-TO-PHYS>
+                        <COMPU-SCALES>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_SUCCESS</SHORT-LABEL>
+                            <SYMBOL>CALIB_SUCCESS</SYMBOL>
+                            <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                            <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                            <COMPU-CONST>
+                              <VT>CALIB_SUCCESS</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>u</SHORT-LABEL>
+                            <SYMBOL>u</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>u</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_FRONT_LEFT_DOOR_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_FRONT_LEFT_DOOR_OPEN</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D: 0x0 no error/successful</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_FRONT_LEFT_DOOR_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_FRONT_RIGHT_DOOR_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_FRONT_RIGHT_DOOR_OPEN</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">offline calibration pre-condition check</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_FRONT_RIGHT_DOOR_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_REAR_LEFT_DOOR_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_REAR_LEFT_DOOR_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_REAR_LEFT_DOOR_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_REAR_RIGHT_DOOR_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_REAR_RIGHT_DOOR_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_REAR_RIGHT_DOOR_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_HOOD_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_HOOD_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_HOOD_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TRUNK_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TRUNK_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TRUNK_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_REARVIEW_MIRROR_FOLD</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_REARVIEW_MIRROR_FOLD</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_REARVIEW_MIRROR_FOLD</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_NO_SENSOR_INSTALL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_NO_SENSOR_INSTALL</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">left and right</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_NO_SENSOR_INSTALL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_POWER_OFF</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_POWER_OFF</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_POWER_OFF</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_FRONT_WIPER_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_FRONT_WIPER_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_FRONT_WIPER_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_HEADBEAM_OPEN</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_HEADBEAM_OPEN</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_HEADBEAM_OPEN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_LIDAR_POINTCLOUD_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_LIDAR_POINTCLOUD_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_LIDAR_POINTCLOUD_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_CAMERA_IMAGE_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_CAMERA_IMAGE_ABNORMAL</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">sensor data check</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_CAMERA_IMAGE_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_CAMERA_INTRINSIC_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_CAMERA_INTRINSIC_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_CAMERA_INTRINSIC_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_VEHICLE_SPEED_NO_ZERO</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_VEHICLE_SPEED_NO_ZERO</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_VEHICLE_SPEED_NO_ZERO</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_VEHICLE_INFO_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_VEHICLE_INFO_ABNORMAL</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">vehicle information and status check</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_VEHICLE_INFO_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_SUSPENSION_NOT_NORMAL_LEVEL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_SUSPENSION_NOT_NORMAL_LEVEL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_SUSPENSION_NOT_NORMAL_LEVEL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TIRE_PRESSURE_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TIRE_PRESSURE_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TIRE_PRESSURE_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_NO_TARGET_GROUNDTRUTH</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_NO_TARGET_GROUNDTRUTH</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_NO_TARGET_GROUNDTRUTH</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TARGET_DETECT_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TARGET_DETECT_ABNORMAL</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">target check</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TARGET_DETECT_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_RESERVE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_RESERVE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_RESERVE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_DIAGNOISE_IO</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_DIAGNOISE_IO</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_DIAGNOISE_IO</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TIMEOUT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TIMEOUT</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">diagnoise input/output check</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TIMEOUT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_SUSPENSION_HIGH_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_SUSPENSION_HIGH_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_SUSPENSION_HIGH_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_VEHICLE_VIN_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_VEHICLE_VIN_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_VEHICLE_VIN_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_PRE_CONDITION_CHASIS_PORT_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_PRE_CONDITION_CHASIS_PORT_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_PRE_CONDITION_CHASIS_PORT_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_PRE_CONDITION_BODY_PORT_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_PRE_CONDITION_BODY_PORT_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_PRE_CONDITION_BODY_PORT_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_CONFIG_FILE_DAMAGE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_CONFIG_FILE_DAMAGE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_CONFIG_FILE_DAMAGE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_INIT_FAIL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_INIT_FAIL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_INIT_FAIL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_RESULT_ABNORMAL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_RESULT_ABNORMAL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_RESULT_ABNORMAL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_GEAR_NOT_ENGAGED</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_GEAR_NOT_ENGAGED</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_GEAR_NOT_ENGAGED</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_DRIVE_MODE_MISMATCH</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_DRIVE_MODE_MISMATCH</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x02 gear not engaged</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_DRIVE_MODE_MISMATCH</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_REAR_CAMERA_FAULT_PRESENT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_REAR_CAMERA_FAULT_PRESENT</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x01</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_REAR_CAMERA_FAULT_PRESENT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_LEFT_CAMERA_FAULT_PRESENT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_LEFT_CAMERA_FAULT_PRESENT</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x10</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_LEFT_CAMERA_FAULT_PRESENT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_RIGHT_CAMERA_FAULT_PRESENT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_RIGHT_CAMERA_FAULT_PRESENT</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x11</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_RIGHT_CAMERA_FAULT_PRESENT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_FRONT_CAMERA_FAULT_PRESENT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_FRONT_CAMERA_FAULT_PRESENT</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x12</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_FRONT_CAMERA_FAULT_PRESENT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_CAR_MODE_MISMATCH</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_CAR_MODE_MISMATCH</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0xF</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_CAR_MODE_MISMATCH</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TRAILER_CONNECTED</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TRAILER_CONNECTED</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x013</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TRAILER_CONNECTED</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_MAX</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_MAX</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106 zeeker RID 306D 0x03</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_MAX</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                        </COMPU-SCALES>
+                      </COMPU-INTERNAL-TO-PHYS>
+                    </COMPU-METHOD>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DynamicCalibError</SHORT-NAME>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                      <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                          <SW-DATA-DEF-PROPS-CONDITIONAL>
+                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/Pt/MWGw/Interfaces/DynamicCalibError</COMPU-METHOD-REF>
+                          </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                      </SW-DATA-DEF-PROPS>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                      <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <COMPU-METHOD>
+                      <SHORT-NAME>DynamicCalibError</SHORT-NAME>
+                      <CATEGORY>TEXTTABLE</CATEGORY>
+                      <COMPU-INTERNAL-TO-PHYS>
+                        <COMPU-SCALES>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_SUCCESS</SHORT-LABEL>
+                            <SYMBOL>CALIB_SUCCESS</SYMBOL>
+                            <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                            <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                            <COMPU-CONST>
+                              <VT>CALIB_SUCCESS</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_INIT_FAIL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_INIT_FAIL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_INIT_FAIL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_HIGH_SPPED</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_HIGH_SPPED</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_HIGH_SPPED</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_ANGLE_OVER_RANGE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_ANGLE_OVER_RANGE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_ANGLE_OVER_RANGE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TRANSLATION_OVER_RANGE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TRANSLATION_OVER_RANGE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TRANSLATION_OVER_RANGE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_FAIL_TO_GET_INTRINSIC</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_FAIL_TO_GET_INTRINSIC</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_FAIL_TO_GET_INTRINSIC</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TARGET_DETECTION_FAILURE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TARGET_DETECTION_FAILURE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TARGET_DETECTION_FAILURE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_2D_3D_POINT_MATCH_FAILURE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_2D_3D_POINT_MATCH_FAILURE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_2D_3D_POINT_MATCH_FAILURE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_BAD_CONVERGENT_RESULT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_BAD_CONVERGENT_RESULT</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_BAD_CONVERGENT_RESULT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TIME_SYNC_ERROR</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TIME_SYNC_ERROR</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TIME_SYNC_ERROR</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_SUBSCRIBE_CALIBRATION_PARAMETER_FAIL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_SUBSCRIBE_CALIBRATION_PARAMETER_FAIL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_SUBSCRIBE_CALIBRATION_PARAMETER_FAIL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_DATA_INSUFFICENT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_DATA_INSUFFICENT</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_DATA_INSUFFICENT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_MAX</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_MAX</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_MAX</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ONGOING</SHORT-LABEL>
+                            <SYMBOL>CALIB_ONGOING</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ONGOING</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                        </COMPU-SCALES>
+                      </COMPU-INTERNAL-TO-PHYS>
+                    </COMPU-METHOD>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>ImuCalibError</SHORT-NAME>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                      <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                          <SW-DATA-DEF-PROPS-CONDITIONAL>
+                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/Pt/MWGw/Interfaces/ImuCalibError</COMPU-METHOD-REF>
+                          </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                      </SW-DATA-DEF-PROPS>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                      <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <COMPU-METHOD>
+                      <SHORT-NAME>ImuCalibError</SHORT-NAME>
+                      <CATEGORY>TEXTTABLE</CATEGORY>
+                      <COMPU-INTERNAL-TO-PHYS>
+                        <COMPU-SCALES>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_SUCCESS</SHORT-LABEL>
+                            <SYMBOL>CALIB_SUCCESS</SYMBOL>
+                            <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                            <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                            <COMPU-CONST>
+                              <VT>CALIB_SUCCESS</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_CALI_TIMEOUT</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_CALI_TIMEOUT</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_CALI_TIMEOUT</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_POWER_MODE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_POWER_MODE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_POWER_MODE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_SUSPENSION_LEVEL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_SUSPENSION_LEVEL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_SUSPENSION_LEVEL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_TYRE_PRESSURE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_TYRE_PRESSURE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_TYRE_PRESSURE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_REULT_OUT_OF_RANGE</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_REULT_OUT_OF_RANGE</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_REULT_OUT_OF_RANGE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_VEHICLE_NOT_STANDSTILL</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_VEHICLE_NOT_STANDSTILL</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_VEHICLE_NOT_STANDSTILL</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_SINGAL_INVALID</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_SINGAL_INVALID</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_SINGAL_INVALID</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ERROR_MAX</SHORT-LABEL>
+                            <SYMBOL>CALIB_ERROR_MAX</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ERROR_MAX</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CALIB_ONGOING</SHORT-LABEL>
+                            <SYMBOL>CALIB_ONGOING</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CALIB_ONGOING</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                        </COMPU-SCALES>
+                      </COMPU-INTERNAL-TO-PHYS>
+                    </COMPU-METHOD>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                       <SHORT-NAME>CalibStatus</SHORT-NAME>
-                      <CATEGORY>VALUE</CATEGORY>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
                       <SW-DATA-DEF-PROPS>
                         <SW-DATA-DEF-PROPS-VARIANTS>
                           <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -318,7 +917,7 @@
                     </COMPU-METHOD>
                     <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                       <SHORT-NAME>RoutineID</SHORT-NAME>
-                      <CATEGORY>VALUE</CATEGORY>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
                       <SW-DATA-DEF-PROPS>
                         <SW-DATA-DEF-PROPS-VARIANTS>
                           <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -404,10 +1003,40 @@
                             </COMPU-CONST>
                           </COMPU-SCALE>
                           <COMPU-SCALE>
+                            <SHORT-LABEL>SVS_EOL_CALIBRATION</SHORT-LABEL>
+                            <SYMBOL>SVS_EOL_CALIBRATION</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0x4084</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>SVS_EOL_CALIBRATION</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>IMU_EOL_CALIBRATION</SHORT-LABEL>
+                            <SYMBOL>IMU_EOL_CALIBRATION</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0x306D Zeeker new add</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>IMU_EOL_CALIBRATION</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>DYNAMIC_EOL_CALIBRATION</SHORT-LABEL>
+                            <SYMBOL>DYNAMIC_EOL_CALIBRATION</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0xDC15 Zeeker new add</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>DYNAMIC_EOL_CALIBRATION</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
                             <SHORT-LABEL>ROUTINE_ID_MAX</SHORT-LABEL>
                             <SYMBOL>ROUTINE_ID_MAX</SYMBOL>
                             <DESC>
-                              <L-2 L="FOR-ALL">0x4084</L-2>
+                              <L-2 L="FOR-ALL">0x3055 Zeeker new add</L-2>
                             </DESC>
                             <COMPU-CONST>
                               <VT>ROUTINE_ID_MAX</VT>
@@ -418,7 +1047,7 @@
                     </COMPU-METHOD>
                     <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                       <SHORT-NAME>SubFunction</SHORT-NAME>
-                      <CATEGORY>VALUE</CATEGORY>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
                       <SW-DATA-DEF-PROPS>
                         <SW-DATA-DEF-PROPS-VARIANTS>
                           <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -477,11 +1106,18 @@
                             </COMPU-CONST>
                           </COMPU-SCALE>
                           <COMPU-SCALE>
-                            <SHORT-LABEL>SUB_FUNCTION_MAX</SHORT-LABEL>
-                            <SYMBOL>SUB_FUNCTION_MAX</SYMBOL>
+                            <SHORT-LABEL>STOP_ROUTINE</SHORT-LABEL>
+                            <SYMBOL>STOP_ROUTINE</SYMBOL>
                             <DESC>
                               <L-2 L="FOR-ALL">0x03 request result</L-2>
                             </DESC>
+                            <COMPU-CONST>
+                              <VT>STOP_ROUTINE</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>SUB_FUNCTION_MAX</SHORT-LABEL>
+                            <SYMBOL>SUB_FUNCTION_MAX</SYMBOL>
                             <COMPU-CONST>
                               <VT>SUB_FUNCTION_MAX</VT>
                             </COMPU-CONST>
@@ -489,6 +1125,142 @@
                         </COMPU-SCALES>
                       </COMPU-INTERNAL-TO-PHYS>
                     </COMPU-METHOD>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>CalibCompleteStatus</SHORT-NAME>
+                      <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                      <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                          <SW-DATA-DEF-PROPS-CONDITIONAL>
+                            <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/Pt/MWGw/Interfaces/CalibCompleteStatus</COMPU-METHOD-REF>
+                          </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                      </SW-DATA-DEF-PROPS>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                      <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <COMPU-METHOD>
+                      <SHORT-NAME>CalibCompleteStatus</SHORT-NAME>
+                      <CATEGORY>TEXTTABLE</CATEGORY>
+                      <COMPU-INTERNAL-TO-PHYS>
+                        <COMPU-SCALES>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CS_UNKNOWN</SHORT-LABEL>
+                            <SYMBOL>CS_UNKNOWN</SYMBOL>
+                            <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                            <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                            <COMPU-CONST>
+                              <VT>CS_UNKNOWN</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CS_CALIB_COMPLETED</SHORT-LABEL>
+                            <SYMBOL>CS_CALIB_COMPLETED</SYMBOL>
+                            <COMPU-CONST>
+                              <VT>CS_CALIB_COMPLETED</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CS_CALIB_ABORTED</SHORT-LABEL>
+                            <SYMBOL>CS_CALIB_ABORTED</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106: zeeker</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CS_CALIB_ABORTED</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CS_CALIB_Execeted</SHORT-LABEL>
+                            <SYMBOL>CS_CALIB_Execeted</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106: zeeker</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CS_CALIB_Execeted</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                          <COMPU-SCALE>
+                            <SHORT-LABEL>CS_MAX</SHORT-LABEL>
+                            <SYMBOL>CS_MAX</SYMBOL>
+                            <DESC>
+                              <L-2 L="FOR-ALL">0106: zeeker</L-2>
+                            </DESC>
+                            <COMPU-CONST>
+                              <VT>CS_MAX</VT>
+                            </COMPU-CONST>
+                          </COMPU-SCALE>
+                        </COMPU-SCALES>
+                      </COMPU-INTERNAL-TO-PHYS>
+                    </COMPU-METHOD>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DeltaSensorExtrinsic</SHORT-NAME>
+                      <CATEGORY>STRUCTURE</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <SUB-ELEMENTS>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_roll</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_pitch</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">rotation vector</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_yaw</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_x</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_y</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">translation vector</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_z</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      </SUB-ELEMENTS>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                     <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                       <SHORT-NAME>DignoseRequest</SHORT-NAME>
                       <CATEGORY>STRUCTURE</CATEGORY>
@@ -541,6 +1313,15 @@
                           <SHORT-NAME>target_ids</SHORT-NAME>
                           <DESC>
                             <L-2 L="FOR-ALL">calibration room default:0xFF invalid</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>fatory_id</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">target id</L-2>
                           </DESC>
                           <TYPE-REFERENCE>
                             <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
@@ -664,6 +1445,75 @@
                             <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-REFERENCE-REF>
                           </TYPE-REFERENCE>
                         </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>Calib_Complete_Status</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">response for StartRoutine</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/CalibCompleteStatus</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>calib_errors</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">0114: used for 01/02/03 subfunction</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_calib_errors_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>FWC_calib_errors</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">precondition check,used for RID 3055 &amp; 306D</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_FWC_calib_errors_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>FNC_calib_errors</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">used for rid 3055</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_FNC_calib_errors_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>RC_calib_errors</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">used for rid 3055</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_RC_calib_errors_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>delta_sensor_extrinsics</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">used for rid 3055</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_delta_sensor_extrinsics_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>Imu_calib_errors</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="FOR-ALL">used for 3055</L-2>
+                          </DESC>
+                          <TYPE-REFERENCE>
+                            <INPLACE>true</INPLACE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DignoseResponse_Imu_calib_errors_vector</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                       </SUB-ELEMENTS>
                       <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
                     </STD-CPP-IMPLEMENTATION-DATA-TYPE>
@@ -740,6 +1590,120 @@
                       <TEMPLATE-ARGUMENTS>
                         <CPP-TEMPLATE-ARGUMENT>
                           <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_calib_errors_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/CalibError</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_FWC_calib_errors_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DynamicCalibError</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_FNC_calib_errors_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DynamicCalibError</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_RC_calib_errors_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DynamicCalibError</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_delta_sensor_extrinsics_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/DeltaSensorExtrinsic</TEMPLATE-TYPE-REF>
+                        </CPP-TEMPLATE-ARGUMENT>
+                      </TEMPLATE-ARGUMENTS>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>DignoseResponse_Imu_calib_errors_vector</SHORT-NAME>
+                      <CATEGORY>VECTOR</CATEGORY>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>rb_1</SHORT-NAME>
+                          <SYMBOL>rb</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>aradiaggw_2</SHORT-NAME>
+                          <SYMBOL>aradiaggw</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <TEMPLATE-ARGUMENTS>
+                        <CPP-TEMPLATE-ARGUMENT>
+                          <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Pt/MWGw/Interfaces/ImuCalibError</TEMPLATE-TYPE-REF>
                         </CPP-TEMPLATE-ARGUMENT>
                       </TEMPLATE-ARGUMENTS>
                     </STD-CPP-IMPLEMENTATION-DATA-TYPE>

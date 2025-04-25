@@ -40,7 +40,7 @@ class fidHandler : public rb::diag::skeleton::Svi_SocFidDataSkeleton
 {
 private:
 
-    fidHandler(const ara::com::InstanceIdentifier& f_instance);
+    fidHandler(const ara::com::InstanceIdentifier& f_instance); //PRQA S 2203 #RB_DEVIATION_PJ-W3_qacpp_2203
     fidHandler(const fidHandler&) = delete;
     fidHandler& operator=(const fidHandler&) = delete;
     fidHandler(fidHandler&&) = delete;

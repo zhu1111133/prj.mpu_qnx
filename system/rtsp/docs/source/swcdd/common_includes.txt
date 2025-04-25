@@ -1,0 +1,13 @@
+.. |SWCDD| replace:: Software Concept and Design Description
+
+.. _Ref_sw_design_process_stages: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_DHk0gOR5FAS7earngfBtMw
+.. _Ref_sw_design_checklist: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/guidance/_YhF2gBZuEmmw66SadyAocQ
+.. _Ref_decision_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_yl7YQDgl-2W387yUlOWIjA
+.. _Ref_vulnerability_incident_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_Fby4kIxs26yyC7YQvtAUsQ
+.. _Ref_CompAOSS: https://sgpvm00543.apac.bosch.com:8443/compaoss/login
+.. _Ref_OSS_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_6XIQgFkYFBa7earngfBtMw
+.. _Ref_CCR_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_zQDSwLu0m6Ke95XbFH-Uzw
+.. _Ref_wiki_abnormal_abort_handling: https://inside-docupedia.bosch.com/confluence/x/pgi8Og
+.. _Ref_iso_26262_8_2018: https://rb-normen.bosch.com/NormMaster/servlet/LoadDocuments/ISO_26262-6_2018-12.pdf?FILE=ISO_26262-6_2018-12.pdf&nmid=1704703346687
+.. _Ref_epl_glossary: https://inside-docupedia.bosch.com/confluence/x/v57rm
+.. _Ref_swad_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/artifact/_kzFVgBbPEmmw66SadyAocQ

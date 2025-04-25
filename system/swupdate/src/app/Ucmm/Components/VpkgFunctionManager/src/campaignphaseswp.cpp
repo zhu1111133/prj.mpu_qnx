@@ -53,7 +53,7 @@ using bosch::bsw::swupdate::com::kNewSeqId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kSwp, event, stepMgr, subMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kSwp, event, stepMgr, subMgr}
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseSwp";
@@ -376,7 +376,7 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
         auto ucmid = m_pkgMgr->getUcmId(name);
         m_event.sendEvent(seqid,
                           EventId::EventUcmRequesterMgr,
-                          static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferStartReq>(std::move(ucmid), std::move(size))));
+                          static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferStartReq>(ucmid, size)));
         setSeqIdSwName(seqid, std::move(name));
     }
 
@@ -450,7 +450,7 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
         m_event.sendEvent(seqid,
                           EventId::EventUcmRequesterMgr,
                           static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferDataReq>(
-                              std::move(ucmid), std::move(tid), std::move(rmsg->getData()), std::move(rmsg->getBlockCounter()))));
+                              std::move(ucmid), std::move(tid), std::move(rmsg->getData()), rmsg->getBlockCounter())));
         setSeqIdXterSize(seqid, size);
     }
     return changeSts(m_stsId);
@@ -689,7 +689,7 @@ PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
         m_event.sendEvent(rootSeqId,
                           EventId::EventVdaProvider,
                           static_cast<std::unique_ptr<Message>>(
-                              std::make_unique<VdaGetSwProcessProgressRes>(std::move(m_transferMgr->getSwProcessProgress()))));
+                              std::make_unique<VdaGetSwProcessProgressRes>(m_transferMgr->getSwProcessProgress())));
     }
     return changeSts(m_stsId);
 }
@@ -929,7 +929,7 @@ void CampaignPhaseSwp::requestedPackageReq()
 void CampaignPhaseSwp::requestedPackageReq(SwNameType const& swname)
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << "() requestedPackageReq = " << swname;
-    SwNameVersionType swnameversion;
+    SwNameVersionType swnameversion{};
     if (swname != "") {
         swnameversion.Name = swname;
         swnameversion.Version = m_pkgMgr->getVer(swname);

@@ -34,8 +34,8 @@ namespace swupdate
 {
 namespace debug
 {
-Monkey::Monkey(const char* _fileName, const char* _functionName, Int32 _line, const char* _module)
-    : filename(_fileName), fucntionname(_functionName), line(_line), module(_module)
+Monkey::Monkey(const char* fileName, const char* functionName, Int32 line, const char* module)
+    : m_filename(fileName), m_functionname(functionName), m_line{line}, m_module(module)
 {
     Log_Trace(Logger::get()) << "Enter; " << format();
 }
@@ -54,7 +54,7 @@ Monkey::~Monkey()
 std::string Monkey::format() const
 {
     std::string context{""};
-    context = fucntionname + ":" + std::to_string(line);
+    context = m_functionname + ":" + std::to_string(m_line);
     return context;
 }
 }  // namespace debug

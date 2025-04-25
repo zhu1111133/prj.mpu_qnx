@@ -39,7 +39,9 @@ const std::map<int32_t, FullCommandType> g_index_2_full_command_map
     {36, g_FullCmd_Get_Ecu_State},                                  // ecu_state get
     {37, g_FullCmd_Set_Update_Session},                             // update_session set
     {40, g_FullCmd_Set_Custom_Reset},                               // custom_reset set
-    {61, g_FullCmd_Set_Diag_Active},                                // diag_active set   
+    {61, g_FullCmd_Set_Diag_Active},                                // diag_active set
+    {1101, g_FullCmd_Set_Diag_Reset_Request_With(Arg_HardReset)},             // diag_reset_request
+    {1103, g_FullCmd_Set_Diag_Reset_Request_With(Arg_SoftReset)},             // diag_reset_request
 };
 
 void prompt()
@@ -61,6 +63,8 @@ void printHelp()
     log_info << "|GetVMState   : 33";
     log_info << "|GetECUState  : 36";
     log_info << "|Reset ECU    : 40";
+    log_info << "|Hard Reset   : 1101";
+    log_info << "|Soft Reset   : 1103";
     log_info << " --------------------------------------------------";
     prompt();
 }

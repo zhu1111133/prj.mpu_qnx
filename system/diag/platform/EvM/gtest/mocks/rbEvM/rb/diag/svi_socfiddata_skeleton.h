@@ -73,7 +73,7 @@ public:
         using Sample_T = ReactionIdListItem;
         return ara::core::Result<ara::com::SamplePtr<Sample_T>>::FromValue(std::move(pdt));
     };
-    MOCK_METHOD1_T(Send, void(ara::com::SamplePtr<SampleType_T>));
+    MOCK_METHOD1_T(Send, ara::core::Result<void>(ara::com::SamplePtr<SampleType_T>));
 };
 
 class Svi_SocFidDataSkeleton{

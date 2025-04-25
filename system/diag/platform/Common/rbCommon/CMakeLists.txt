@@ -25,6 +25,7 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         ${CMAKE_CURRENT_LIST_DIR}/src/DiagDMClient.cpp
         ${CMAKE_CURRENT_LIST_DIR}/src/SafetyEventReporter.cpp
         ${CMAKE_CURRENT_LIST_DIR}/src/DiagUpdateClient.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/src/DiagPowerStateClient.cpp
 )
 
 ########   FINDING NEEDED PACKAGES BELOW  #######
@@ -105,6 +106,8 @@ set(ARXML_FILE
     ${RB_CFG_PATH}/j6e_single_machine/interfaces/persistency_interface.arxml
     # update
     ${RB_CFG_PATH}/j6e_single_machine/interfaces/update_interface.arxml
+    # power state
+    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerout-power-state.arxml
 )
 
 # tester present event 2408
@@ -166,6 +169,8 @@ vrteb_generate_comapi(
         com.bosch.wave3.persistency.persistencyinterface
         #swupdate
         sw.update.interfaces.swdl_interface
+        # power state
+        ara.sm.triggerout_power_state
 
     OUTDIR ${CMAKE_BINARY_DIR}/gen/${SOFTWARE_COMPONENT_NAME}
     PROXY_LIB ${proxy_lib_name_${SOFTWARE_COMPONENT_NAME}}

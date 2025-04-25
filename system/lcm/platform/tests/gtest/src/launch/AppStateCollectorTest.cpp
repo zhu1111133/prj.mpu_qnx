@@ -49,14 +49,14 @@ protected:
 };
 
 
-TEST_F(AppStateCollectorTest, SyncResult)
+TEST_F(AppStateCollectorTest, NotifySyncResult)
 {
 
     _app_state_collector.Init();
 
     bool result = true;
     stm::ecu::SysModeType sys_mode = stm::ecu::SysModeType::On;
-    _app_state_collector.SyncResult(result, sys_mode);
+    _app_state_collector.NotifySyncResult(result, sys_mode);
 }
 
 TEST_F(AppStateCollectorTest, SocModeChanged_CF_ON)
@@ -66,7 +66,7 @@ TEST_F(AppStateCollectorTest, SocModeChanged_CF_ON)
     _app_state_collector.Run();
 
     stm::ecu::SysModeType sys_mode = stm::ecu::SysModeType::On;
-    _app_state_collector.SysModeChanged(sys_mode);
+    _app_state_collector.NotifySysModeChanged(sys_mode);
 
     _app_state_collector.Stop();
 }
@@ -78,7 +78,7 @@ TEST_F(AppStateCollectorTest, SocModeChanged_CF_CF)
     _app_state_collector.Run();
 
     stm::ecu::SysModeType sys_mode = stm::ecu::SysModeType::CF;
-    _app_state_collector.SysModeChanged(sys_mode);
+    _app_state_collector.NotifySysModeChanged(sys_mode);
 
     _app_state_collector.Stop();
 }

@@ -14,7 +14,7 @@ class SysModeSetReqMsg : public OutEIncMessage
 {
 public:
     explicit SysModeSetReqMsg(ecu::SysModeType sys_mode)
-    : OutEIncMessage{MessageId::SYSMODE_SET_REQ, EMsgID::REQ_MODE_SET}
+    : OutEIncMessage{MessageId::SYSMODE_SET_REQ, EMsgID::REQ_SET_MASTER_SOC_MODE}
     , _sys_mode{sys_mode}
     {}
     ~SysModeSetReqMsg() noexcept = default;    /*PRQA S 2135*/

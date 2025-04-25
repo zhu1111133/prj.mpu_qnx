@@ -536,7 +536,7 @@
                           <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
                           <INIT-VALUE>
                             <NUMERICAL-VALUE-SPECIFICATION>
-                              <VALUE>0</VALUE>
+                              <VALUE>3</VALUE>
                             </NUMERICAL-VALUE-SPECIFICATION>
                           </INIT-VALUE>
                           <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</VALUE-DATA-TYPE-REF>

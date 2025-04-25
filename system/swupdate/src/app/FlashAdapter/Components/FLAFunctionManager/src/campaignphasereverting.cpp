@@ -23,7 +23,6 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
-#include "ucmpath.hpp"
 
 namespace bosch
 {
@@ -34,7 +33,7 @@ namespace flashadapter
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseReverting::CampaignPhaseReverting(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kReverting, event)
+    : CampaignPhaseBase{paraRef, PhaseId::kReverting, event}
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseReverting";

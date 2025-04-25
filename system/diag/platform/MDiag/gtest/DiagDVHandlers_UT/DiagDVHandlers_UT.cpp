@@ -1,4 +1,6 @@
 #include "DiagComGatewayClient.h"
+#include "DiagComGatewayClient.h"
+#include "DiagPDCameraClient.h"
 #include "DiagDVClient.h"
 #include "DiagDVHandlers.h"
 #include "DiagType.h"
@@ -188,6 +190,7 @@ TEST_F(DiagDVHandlerTest,ReadGNSSReceiverStatus_Success)
     // vendor_request.push_back(0);
     EXPECT_CALL(*mockComClient, getGnssInfo(_)).WillOnce(Return(true));
     EXPECT_CALL(*mockComClient, getGnssLBandInfo(_)).WillOnce(Return(true));
+    EXPECT_CALL(*mockComClient, getGnssMEDataInfo(_)).WillOnce(Return(true));
     int32_t retCode = handler.IMessageIdHandler(vendor_request, vendor_response);
     EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
 }
@@ -216,6 +219,7 @@ TEST_F(DiagDVHandlerTest,ReadGNSSReceiverStatus_Fail2)
     // vendor_request.push_back(0);
     EXPECT_CALL(*mockComClient, getGnssInfo(_)).WillOnce(Return(true));
     EXPECT_CALL(*mockComClient, getGnssLBandInfo(_)).WillOnce(Return(false));
+    EXPECT_CALL(*mockComClient, getGnssMEDataInfo(_)).WillOnce(Return(false));
     int32_t retCode = handler.IMessageIdHandler(vendor_request, vendor_response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
 }
@@ -712,6 +716,22 @@ TEST_F(DiagDVHandlerTest,StartDelPullDumpCameraInputPattern_Fail1)
     EXPECT_CALL(*mockDVClient, DeleteCameraYuv(_)).WillOnce(Return(false));
     int32_t retCode = handler.IMessageIdHandler(vendor_request, vendor_response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
+}
+
+TEST_F(DiagDVHandlerTest, ReadCameraFrameCheckResult)
+{
+    ReadCameraFrameCheckResult handler;
+    DiagPDCameraClient& mockClient = DiagPDCameraClient::getInstance();
+
+    T_VdfPayload request;
+    T_VdfPayload response;
+    std::vector<CAMERA_TEST_RESULT> result = {CAMERA_TEST_RESULT::SUCCESS, CAMERA_TEST_RESULT::FAIL, CAMERA_TEST_RESULT::IN_PROGESSS};
+
+    EXPECT_CALL(mockClient, GetFrameLostInfo(_)).WillOnce(DoAll(SetArgReferee<0>(result)));
+    EXPECT_CALL(mockClient, GetFrameRateInfo(_)).WillOnce(DoAll(SetArgReferee<0>(result)));
+
+    int retCode = handler.IMessageIdHandler(request, response);
+    EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
 }
 
 

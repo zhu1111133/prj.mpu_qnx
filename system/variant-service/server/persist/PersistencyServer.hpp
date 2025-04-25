@@ -20,7 +20,7 @@
 /* Include generated proxy-skeletons and impl_types*/
 #include "com/bosch/wave3/persistency/persistencyinterface_skeleton.h"
 
-using namespace com::bosch::wave3::persistency; /*PRQA S 2522, 2519, 2521 EOF*/
+// using namespace com::bosch::wave3::persistency; /*PRQA S 2522, 2519, 2521 EOF*/
 
 namespace rb
 {
@@ -62,11 +62,11 @@ public:
     // If the Class shall not be copyable, delete them!
 
     /* virtual method in svi_drvmod_skeleton we need to override */
-    ara::core::Future<OutputpersistencyOperation> persistencyOperation(const string input0) override;
-    ara::core::Future<OutputpsisSetVal> psisSetVal(const string input0, const string input1) override;
-    ara::core::Future<OutputpsisGetVal> psisGetVal(const string input0) override;
-    ara::core::Future<OutputpsisSetByteArray> psisSetByteArray(const string key,  const vector_uint8_t val) override;
-    ara::core::Future<OutputpsisGetByteArray> psisGetByteArray(const string key) override;
+    ara::core::Future<com::bosch::wave3::persistency::OutputpersistencyOperation> persistencyOperation(const string input0) override;
+    ara::core::Future<com::bosch::wave3::persistency::OutputpsisSetVal> psisSetVal(const string input0, const string input1) override;
+    ara::core::Future<com::bosch::wave3::persistency::OutputpsisGetVal> psisGetVal(const string input0) override;
+    ara::core::Future<com::bosch::wave3::persistency::OutputpsisSetByteArray> psisSetByteArray(const string key,  const vector_uint8_t val) override;
+    ara::core::Future<com::bosch::wave3::persistency::OutputpsisGetByteArray> psisGetByteArray(const string key) override;
 
     /* these three functions are required by inheritance of the virtual class IComponentSwc */
     int32_t Init();

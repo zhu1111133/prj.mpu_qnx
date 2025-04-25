@@ -36,7 +36,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kFinishing, event)
+    : CampaignPhaseBase{paraRef, PhaseId::kFinishing, event}
     , m_pkgMgr{pkgMgr}
     , m_rebootByDa{false}
 {
@@ -86,7 +86,7 @@ PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
     return changeSts(stsId);
 }
 
-CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId)
+CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
     StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;

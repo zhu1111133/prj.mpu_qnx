@@ -82,5 +82,25 @@ TEST_F(RetriedRequesterTest, TimeoutRetryExhaustedWithCb)
     });
 }
 
+TEST_F(RetriedRequesterTest, Init)
+{
+    _retried_requester.Init();
+    _retried_requester.DeInit();
+}
+
+TEST_F(RetriedRequesterTest, Status)
+{
+    _retried_requester._status = Status::PROCESSING;
+    _retried_requester.RequestState(dummy_cb);
+
+    _retried_requester._status = Status::DONE;
+    _retried_requester.Done();
+}
+
+TEST_F(RetriedRequesterTest, IsDone)
+{
+    EXPECT_FALSE(_retried_requester.IsDone());
+}
+
 }
 }

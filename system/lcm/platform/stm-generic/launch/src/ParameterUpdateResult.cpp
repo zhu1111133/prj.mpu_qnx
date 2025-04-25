@@ -44,7 +44,8 @@ void ParameterUpdateResult::notifyParameterUpdateResult(const ara::sm::PARAMETER
 ara::core::Future<ara::sm::OutputnotifyParameterUpdateResult> ParameterUpdateResult::notifyParameterUpdateResult(const ara::sm::PARAMETER_UPDATE_RESULT f_result)
 {
     LOG_DEBUG;
-    static_cast<void>(f_result);
+
+    std::ignore = (f_result);
     _asw_launcher.ParameterUpdated();
     /// don't care about parameterUpdateResult, use this method to notify parameter update done
 

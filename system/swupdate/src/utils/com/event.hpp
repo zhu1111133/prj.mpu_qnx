@@ -42,7 +42,7 @@ public:
     using Ptr = std::unique_ptr<Event>;
 
     /// Explicit parameterized constructor
-    explicit Event(const EventId _srcId, const std::size_t _size = kMaxSize);
+    explicit Event(const EventId srcId, const std::size_t size = kMaxSize);
 
     /// Copy Semantics
     Event(const Event&) = delete;
@@ -57,40 +57,40 @@ public:
 
     /**
      * @brief  Sets an id to a message.
-     * @param _msg Referance of Message type.The message for which the id will be set.
-     * @param _seqId Identifier of type SeqId. If different then 0, this value will be used for the id of the message.
+     * @param msg Referance of Message type.The message for which the id will be set.
+     * @param seqId Identifier of type SeqId. If different then 0, this value will be used for the id of the message.
      * Otherwise a new id will be generated.
      * @return  The id set for the message. Either the new generated one or the provided seqId.
      */
-    virtual SeqId setMsgId(Message& _msg, const SeqId _seqId = 0U) const;
+    virtual SeqId setMsgId(Message& msg, const SeqId seqId = 0U) const;
 
     /**
      * @brief Sends the message to the receiver identified through DstPortId parameter.
-     * @param _id Identifier of type DstPortId. Identifies the message receiver.
-     * @param _msg Unique pointer of Message type. The message to be sent.
+     * @param id Identifier of type DstPortId. Identifies the message receiver.
+     * @param msg Unique pointer of Message type. The message to be sent.
      */
-    virtual void sendEvent(const DstEventId _id, std::unique_ptr<Message>&& _msg);
+    virtual void sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg);
 
     /**
      * @brief Sends the message to the receiver identified through DstPortId parameter and sets and id for the message to be used internally.
-     * @param _seqid Identifier of type SeqId. If different then 0, this value will be used for the id of the message.
+     * @param seqid Identifier of type SeqId. If different then 0, this value will be used for the id of the message.
      * Otherwise a new id will be generated. This message id will only be used internally.
      * Please see SetMsgId method if there is the need to also get this id.
-     * @param _dstId Identifier of type DstPortId. Identifies the message receiver.
-     * @param _msg  Unique pointer of Message type. The message to be sent.
+     * @param dstId Identifier of type DstPortId. Identifies the message receiver.
+     * @param msg  Unique pointer of Message type. The message to be sent.
      */
-    virtual void sendEvent(const SeqId _seqid, const DstEventId _dstId, std::unique_ptr<Message>&& _msg) const;
+    virtual void sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const;
 
     /**
      * @brief Sends the message to the receiver.
-     * @param _msg Unique pointer of Message type. The message to be sent.
+     * @param msg Unique pointer of Message type. The message to be sent.
      */
-    virtual void sendEvent(std::unique_ptr<Message>&& _msg);
+    virtual void sendEvent(std::unique_ptr<Message>&& msg);
 
     SrcEventId getSrcId() const;
 
 private:
-    EventInfo eventInfo{};
+    EventInfo m_eventInfo{};
 };
 
 }  // namespace com

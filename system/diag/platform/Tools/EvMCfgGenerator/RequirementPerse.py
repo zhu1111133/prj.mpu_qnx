@@ -38,6 +38,7 @@ class RequirementPerse(object):
         """        
         ret = False
         self.__work_book = openpyxl.load_workbook(self.__event_file_name, read_only=True)
+        self.__logger.info(f"filename is {self.__event_file_name}")
         if self._check_baseline():
             self.__logger.info(f"baseline check pass: {Config.baseline}")
             self.__event_sheet = self.__work_book[Config.export_sheet]

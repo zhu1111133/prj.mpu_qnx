@@ -10,7 +10,7 @@ namespace Diag
 namespace EvM
 {
 
-enum EventType : uint8_t
+enum class EventType : uint8_t
 {
     COUNT = 0,
     TIMER
@@ -28,7 +28,7 @@ class evmDebounce
 public:
     evmDebounce(const evmDebounce&) = delete;
     evmDebounce& operator=(const evmDebounce&) = delete;
-    evmDebounce(const std::map<uint16_t, EventSetting>& evtdebouce);
+    evmDebounce(const std::map<uint16_t, EventSetting>& evtdebouce); //PRQA S 2203 #RB_DEVIATION_PJ-W3_qacpp_2203
     ~evmDebounce() = default;
     static void createInstance(const std::map<uint16_t, EventSetting>& evtdebouce);
     static evmDebounce& getInstance();

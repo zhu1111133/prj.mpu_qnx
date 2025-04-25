@@ -102,7 +102,11 @@
                         </R-PORT-PROTOTYPE>
                         <R-PORT-PROTOTYPE>
                           <SHORT-NAME>RP_Swdl_Interfacee</SHORT-NAME>
-                          <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/sw/update/Interfaces/Swdl_Interface</REQUIRED-INTERFACE-TREF>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/sw/update/Interfaces/Swdl_Interface</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                          <SHORT-NAME>RP_TriggerOut_Power_State</SHORT-NAME>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/StateManagement/TriggerOut_Power_State</REQUIRED-INTERFACE-TREF>
                         </R-PORT-PROTOTYPE>
                       </PORTS>
                     </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>

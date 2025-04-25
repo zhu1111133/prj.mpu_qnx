@@ -164,7 +164,7 @@ with open('${out_dir}/temp.txt', 'w') as file:
             echo "recovery:$rec_suffix"
             if [[ "$key_file_basename" == *"AES_256_for_sbl_in_keyimage"* ]] && [[ -n "$rec_suffix" ]]; then
                 key_file="${key_file/AES_256_for_sbl/AES_256_for_sbl_r}"
-                echo "key_file: $key_file"
+                echo"key_file: $key_file"
             fi
             key="$(cat ${key_file})"
         fi
@@ -216,6 +216,13 @@ with open('${out_dir}/temp.txt', 'w') as file:
             directory=$(dirname -- "$key_file")
             key_file="${directory}/${new_filename}"
             echo "kimg ECCPUB: ${key}"
+            (python -u -c"
+import sys
+sys.path.append('${SRC_PARTITION_TOOLS_DIR}')
+from kms_sign_mcu import get_pub_key_by_KeyId
+from kms_sign_mcu import SigKey_use_case_id
+get_pub_key_by_KeyId(SigKey_use_case_id.PATITION_IA_SIGN_KEY)
+")
         fi
         write_key_by_openssl "pub_key" "${file}" ${key_file} $((${KeyLen} * 2)) "pub:" "ASN1 OID:" "removeflag" "onlypub"
 

@@ -68,6 +68,8 @@ using GetProductSerialNumber = ara::com::ProxyMethod<OutputGetProductSerialNumbe
 using SetProductSerialNumber = ara::com::ProxyMethod<OutputSetProductSerialNumber, string>;
 using GetHardwareNumber = ara::com::ProxyMethod<OutputGetHardwareNumber>;
 using SetHardwareNumber = ara::com::ProxyMethod<OutputSetHardwareNumber, string>;
+using GetByDID = ara::com::ProxyMethod<OutputGetByDID, string>;
+using SetByDID = ara::com::ProxyMethod<OutputSetByDID, string, UNION_Type>;
 using GetUpdateInfo = ara::com::ProxyMethod<OutputGetUpdateInfo>;
 } // namespace methods
 
@@ -225,6 +227,8 @@ public:
     // methods::SetProductPartNumber SetProductPartNumber{};
     // methods::GetProductSerialNumber GetProductSerialNumber{};
     // methods::SetProductSerialNumber SetProductSerialNumber{};
+    // methods::GetByDID GetByDID{};  
+    // methods::SetByDID SetByDID{};  
     // methods::GetUpdateInfo GetUpdateInfo{};
 
       virtual ara::core::Future<OutputGetEcuSerialNumber> GetEcuSerialNumber()

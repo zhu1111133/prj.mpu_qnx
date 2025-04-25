@@ -51,7 +51,7 @@ void AswLauncher::InitDone()
 {
     LOG_DEBUG;
 
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         conditionSatisfied(AswLaunchCondition::MACHINE_INIT_DONE);
     };
@@ -64,7 +64,7 @@ void AswLauncher::Run()
     LOG_DEBUG;
 
     // trigger a checkpoint in case no condition configured
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         _condition_met_helper->Run();
     };
@@ -75,7 +75,7 @@ void AswLauncher::Run()
 
 void AswLauncher::PowerStateNotify(pm::StateNotifyType state_notify_type)
 {
-    auto task = [this, state_notify_type] () -> void
+    const auto task = [this, state_notify_type] () -> void
     {
         if (state_notify_type == pm::StateNotifyType::APP_SHUTDOWN_START) {
             conditionFailed();
@@ -93,7 +93,7 @@ void AswLauncher::ecuModeSyncResultTimeout()
 
 void AswLauncher::sysModeStartResult(bool result)
 {
-    auto task = [this, result] () -> void
+    const auto task = [this, result] () -> void
     {
         if (true == result) {
             conditionSatisfied(AswLaunchCondition::SYSMODE_FG_STARTUP);
@@ -113,7 +113,7 @@ void AswLauncher::updateParameterTimeout()
 
 void AswLauncher::ParameterUpdated()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         if (_parameter_timer != nullptr) {
             std::ignore = _parameter_timer->Disable();
@@ -171,7 +171,7 @@ void AswLauncher::ConditionSatifiedNotify() const
 
 void AswLauncher::HandleSocModeSyncResult(bool result)
 {
-    auto task = [this, result] () -> void
+    const auto task = [this, result] () -> void
     {
         if (_ecu_mode_sync_timer != nullptr) {
             std::ignore = _ecu_mode_sync_timer->Disable();

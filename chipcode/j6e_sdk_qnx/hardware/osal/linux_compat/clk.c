@@ -83,7 +83,8 @@ struct clk *devm_clk_get_optional(struct device *dev, const char *id)
 
 void devm_clk_release(struct device *dev, void *res)
 {
-	free(*(struct reset_control **)res);
+	free((struct clk *)res);
+	res = NULL;
 }
 
 int clk_prepare_enable(struct clk *clk)

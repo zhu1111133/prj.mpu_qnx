@@ -1195,8 +1195,8 @@ static int32_t sensor_x3c_pwl_init(sensor_info_t *sensor_info)
 	int32_t setting_size, tmp = 0;
 
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND) {
-		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND || 1) {
+		vin_info("port:%02d now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx3c_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			      SENSOR_REG_WIDTH,

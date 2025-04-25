@@ -32,7 +32,7 @@ package com.bosch.wave3.sec_manager{
         SUCCESS = 0,
         FAILURE = 1
     }
-
+    
     enum rsa_public_key_list of uint8_t
     {
         SECURE_FLASH_PUB_KEY = 0
@@ -47,7 +47,8 @@ package com.bosch.wave3.sec_manager{
     enum rsaalrorithm of uint8_t
     {
         RSA_3072 = 0,
-        RSA_4096 = 1
+        RSA_4096 = 1,
+        RSA_2048 = 2
     }
 
     enum LifecycleState of uint8_t
@@ -99,6 +100,63 @@ package com.bosch.wave3.sec_manager{
         result of crypresult
     }
 
+    enum op_status of uint8_t
+    {
+        SUCCESS = 0,
+        GENERAL_ERR = 1,
+        REWRITE_ERR = 2
+    }
+
+    struct pubkey_sum{
+        result of op_status
+        pubkey_sum of vector<uint8_t>
+    }
+
+    enum key_status of uint8_t
+    {
+        NotProvisioned = 0x00,
+        Provisioned = 0x01
+    }
+
+    struct getkeystate{
+        result of op_status
+        status of key_status
+    }
+
+    enum KeyID of uint8_t
+    {
+        KEY_191A = 0x11,
+        KEY_0102 = 0x12,
+        KEY_RPA = 0x13,
+        KEY_PUBKEY = 0x14,
+        KEY_SWK1 = 0x15,
+        KEY_SWK2 = 0x16
+    }
+
+    enum OemID of uint8_t
+    {
+        OEM_ZK = 0x01
+    }
+
+    enum SecurityLevel of uint8_t
+    {
+        LEVEL_191A = 0x11,
+        LEVEL_0102 = 0x12,
+        LEVLE_0506 = 0x13
+    }
+
+    struct OemSAResponse{
+        oem_id of OemID
+        sec_level of SecurityLevel
+        response_data of vector<uint8_t>
+    }
+
+    enum KeyOpCode of uint8_t
+    {
+        ERASE = 0x00,
+        WRITE = 0x01
+    }
+
     interface SecManagerInterface namespace com.bosch.wave3.sec_manager{
         @size("1024")
         method InjectKey(in key_id of uint8_t,in key_payload of vector_uint8_t, out inject_result of KeyInjectionResult)
@@ -129,5 +187,29 @@ package com.bosch.wave3.sec_manager{
         method SetSecureFlag(in flag of uint8_t, out result of crypresult)
         @size("100")
         method GetSecureFlag(out result of SecureFlagResult)
+        @size("4096")
+        method InjectOEMKey(in key_id of KeyID, in key_data of vector_uint8_t, out result of op_status)
+        @size("4096")
+        method InjectSWK1K2(in swk1 of vector_uint8_t, in swk2 of vector_uint8_t, out result of op_status)
+        @size("500")
+        method VerifyBFSignature(in signature of vector_uint8_t, in hash of vector_uint8_t, in algo of rsaalrorithm, out result of op_status)
+        @size("200")
+        method GenerateHash(in data of vector_uint8_t, in algo of hashalgorithm, out result of gethashresult)
+        @size("100")
+        method GetPublicKeyCheckSum(out result of pubkey_sum)
+        @size("100")
+        method GetKeyStatus(in key_id of KeyID, out result of getkeystate)
+        @size("100")
+        method ResetRPAKey(in rpa_key of vector_uint8_t, out result of op_status)
+        @size("200")
+        method VerifyOEMResponse(in oem_response of OemSAResponse, out result of op_status)
+        @size("100")
+        method GetTC377Lifecycle(out current_lifecycle_state  of LifecycleState)
+        @size("120")
+        method SetJtagPflashPassword(in jtag_pwd of vector_uint8_t, in pflash_pwd of vector_uint8_t, in op_code of KeyOpCode, out result of uint8_t)
+        @size("100")
+        method GetJtagPflashProtectionStatus(out result of uint8_t)
+        @size("100")
+        method GetHSMStatus(out result of uint8_t)
     }
 }

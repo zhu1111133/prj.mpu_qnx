@@ -1,0 +1,131 @@
+@startuml
+class RtspServer {
+    + createNew(UsageEnvironment* env, Ipv4Address& addr): RtspServer*
+    + addMeidaSession(MediaSession* mediaSession): bool
+    + loopupMediaSession(std::string name): MediaSession*
+    + getUrl(MediaSession* session): std::string
+    - mMediaSessions: std::map<std::string, MediaSession*>
+    - mConnections: std::map<int, RtspConnection*>
+    - mDisconnectionlist: std::vector<int>
+    - mTriggerEvent: TriggerEvent*
+    - mMutex: Mutex*
+}
+
+class RtspConnection {
+    + enum Method
+    + createNew(RtspServer* rtspServer, int sockfd): RtspConnection*
+    + handleReadBytes()
+    - parseRequest(): bool
+    - parseRequest1(const char* begin, const char* end): bool
+    - parseRequest2(const char* begin, const char* end): bool
+    - parseCSeq(std::string& message): bool
+    - parseAccept(std::string& message): bool
+    - parseTransport(std::string& message): bool
+    - parseMediaTrack(): bool
+    - parseSessionId(std::string& message): bool
+    - handleCmdOption(): bool
+    - handleCmdDescribe(): bool
+    - handleCmdSetup(): bool
+    - handleCmdPlay(): bool
+    - handleCmdTeardown(): bool
+    - handleCmdGetParamter(): bool
+    - sendMessage(void* buf, int size): int
+    - sendMessage(): int
+    - createRtpRtcpOverUdp(MediaSession::TrackId trackId, std::string peerIp, uint16_t peerRtpPort, uint16_t peerRtcpPort): bool
+    - createRtpOverTcp(MediaSession::TrackId trackId, int sockfd, uint8_t rtpChannel): bool
+    - handleRtpOverTcp()
+    - mRtspServer: RtspServer*
+    - mPeerIp: std::string
+    - mMethod: Method
+    - mUrl: std::string
+    - mSuffix: std::string
+    - mCSeq: uint32_t
+    - mPeerRtpPort: uint16_t
+    - mPeerRtcpPort: uint16_t
+    - mTrackId: MediaSession::TrackId
+    - mRtpInstances[MEDIA_MAX_TRACK_NUM]: RtpInstance*
+    - mRtcpInstances[MEDIA_MAX_TRACK_NUM]: RtcpInstance*
+    - mSession: MediaSession*
+    - mSessionId: int
+    - mIsRtpOverTcp: bool
+    - mRtpChannel: uint8_t
+}
+
+class RtpInstance {
+    + enum RtpType
+    + createNewOverUdp(int localSockfd, uint16_t localPort, std::string destIp, uint16_t destPort): RtpInstance*
+    + createNewOverTcp(int clientSockfd, uint8_t rtpChannel): RtpInstance*
+    + send(RtpPacket* rtpPacket): int
+    + getLocalPort(): uint16_t
+    + getPeerPort(): uint16_t
+    + alive(): bool
+    + setAlive(bool alive): int
+    + setSessionId(uint16_t sessionId): void
+    + sessionId(): uint16_t
+    - sendOverUdp(void* buf, int size): int
+    - sendOverTcp(void* buf, int size): int
+    - mRtpType: RtpType
+    - mSockfd: int
+    - mLocalPort: uint16_t
+    - mDestAddr: Ipv4Address
+    - mIsAlive: bool
+    - mSessionId: uint16_t
+    - mRtpChannel: uint8_t
+}
+
+class RtcpInstance {
+    + createNew(int localSockfd, uint16_t localPort, std::string destIp, uint16_t destPort): RtcpInstance*
+    + send(void* buf, int size): int
+    + recv(void* buf, int size, Ipv4Address* addr): int
+    + getLocalPort(): uint16_t
+    + alive(): int
+    + setAlive(bool alive): int
+    + setSessionId(uint16_t sessionId): void
+    + sessionId(): uint16_t
+    - mLocalSockfd: int
+    - mLocalPort: uint16_t
+    - mDestAddr: Ipv4Address
+    - mIsAlive: bool
+    - mSessionId: uint16_t
+}
+
+class RtpPacket {
+    + RtpPacket()
+    + ~RtpPacket()
+    - _mBuffer: uint8_t*
+    - mBuffer: uint8_t*
+    - mRtpHeadr: RtpHeader*
+    - mSize: int
+}
+
+struct RtpHeader {
+    - csrcLen: uint8_t
+    - extension: uint8_t
+    - padding: uint8_t
+    - version: uint8_t
+    - payloadType: uint8_t
+    - marker: uint8_t
+    - seq: uint16_t
+    - timestamp: uint32_t
+    - ssrc: uint32_t
+    - payload[0]: uint8_t
+}
+
+class MediaSession {
+    + generateSDPDescription(): std::string
+    + addRtpInstance(MediaSession::TrackId trackId, RtpInstance* rtpInstance): void
+    + removeRtpInstance(RtpInstance* rtpInstance): void
+    + isStartMulticast(): bool
+    + getMulticastDestAddr(): std::string
+    + getMulticastDestRtpPort(MediaSession::TrackId trackId): uint16_t
+}
+
+RtspConnection --|> TcpConnection
+
+RtspServer "1" *-- "*" RtspConnection
+RtspConnection "1" *-- "*" RtpInstance
+RtspConnection "1" *-- "*" RtcpInstance
+RtspConnection "1" -- "1" MediaSession
+RtpInstance "1" -- "1" RtpPacket
+RtpPacket "1" -- "1" RtpHeader
+@enduml

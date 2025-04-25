@@ -243,6 +243,9 @@ chapter can be skipped if the description in
     respective dynamic behavior (e.g. tasks, time slices and interrupts). Communication relationships and the corresponding
     allocation to system HW (e.g. CPU and communication channels) shall be specified.
 
+
+.. include:: swcdd_detailedDesign.rst
+
 .. _swcdd-iso-26262-data-and-control-flow:
 
 [ISO 26262] Data and Control Flow

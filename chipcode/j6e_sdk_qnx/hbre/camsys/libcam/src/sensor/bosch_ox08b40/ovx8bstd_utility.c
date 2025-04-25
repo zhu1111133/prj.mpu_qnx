@@ -1082,8 +1082,8 @@ static int32_t ovx8b_init(sensor_info_t *sensor_info)
 	bus = deserial_if->bus_num;
 	deserial_addr = deserial_if->deserial_addr;
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND) {
-		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND || 1) {
+		vin_info("port:%02d now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx8b_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 					SENSOR_REG_WIDTH,
@@ -1092,7 +1092,17 @@ static int32_t ovx8b_init(sensor_info_t *sensor_info)
 			vin_err("sensor %s write rst setting error\n", sensor_info->sensor_name);
 			return ret;
 		}
+		ret = max_serial_local_control_config(sensor_info, 0);	// After rst should disable local i2c 10ms，otherwise mbist error will occur
+		if (ret < 0) {
+			vin_err("port:%02d serial local control disable fail\n", sensor_info->port);
+			return ret;
+		}
 		usleep(10*1000);
+		ret = max_serial_local_control_config(sensor_info, 1);
+		if (ret < 0) {
+			vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
+			return ret;
+		}
 	}
 
 	if (sensor_info->config_index & CAMERA_FUSA_EN) {
@@ -1668,7 +1678,7 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 	pdata = ovx8b_stream_on_setting;
 	setting_size = sizeof(ovx8b_stream_on_setting)/sizeof(uint32_t)/2;
 	vin_info("sensor_addr 0x%x begin stream on\n", sensor_addr);
-	ret = bosch_sensor_write_array(bus, sensor_addr, REG16_VAL8, setting_size, pdata);
+	ret = camera_reg_i2c_write_array(bus, sensor_addr, REG16_VAL8, setting_size, pdata);
 	if (ret < 0)
 		vin_err("write register error\n");
 
@@ -1685,7 +1695,7 @@ static int32_t sensor_stop(sensor_info_t *sensor_info)
 	/* xj3 */
 	pdata = ovx8b_stream_off_setting;
 	setting_size = sizeof(ovx8b_stream_off_setting)/sizeof(uint32_t)/2;
-	ret = bosch_sensor_write_array(bus, sensor_addr, REG16_VAL8, setting_size, pdata);
+	ret = camera_reg_i2c_write_array(bus, sensor_addr, REG16_VAL8, setting_size, pdata);
 	if (ret < 0)
 		vin_err("write register error\n");
 

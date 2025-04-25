@@ -30,14 +30,21 @@ protected:
 
 };
 
-bool parseHwVersion_stub(){return false;}
-bool parseBuildInfo_stub_false(){return false;}
-bool parseBuildInfo_stub_true(){return true;}
+bool parseHwVersion_stub(){
+    std::cout << "stb test" <<std::endl;
+    return false;
+    }
+bool parseBuildInfo_stub_false(){
+    std::cout << "stb test" <<std::endl;
+    return false;}
 
-TEST_F(HeadUnit_UT, Init){
+bool parseBuildInfo_stub_true(){
+    std::cout << "stb test" <<std::endl;
+    return true;}
+
+TEST_F(HeadUnit_UT, Init_wqe){
     HeadUnit m_HeadUnit;
     Stub stub;
-
     stub.set(ADDR(HeadUnit,parseBuildInfo),parseBuildInfo_stub_true);
     m_HeadUnit.Init();
     stub.set(ADDR(HeadUnit,parseHwVersion),parseHwVersion_stub);
@@ -139,6 +146,17 @@ TEST_F(HeadUnit_UT, parseCacheFirmwareBuildVersion){
         std::remove(path.c_str());
     }
 
+    std::ofstream ofs5(path);
+    if (ofs5)
+    {
+        ofs5 << "VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER=00.00.00" << std::endl;
+        ofs5.flush();
+        ofs5.close();
+        HeadUnit m_HeadUnit;
+        m_HeadUnit.parseCacheFirmwareBuildVersion(path);
+        std::remove(path.c_str());
+    }
+
 }
 
 TEST_F(HeadUnit_UT, parseBuildInfo){
@@ -205,7 +223,8 @@ TEST_F(HeadUnit_UT, getSystemSupplierIdentifier){
 
 TEST_F(HeadUnit_UT, getManufactureEcuSoftwareVer){
     HeadUnit m_HeadUnit;
-    m_HeadUnit.mBuildInfo["VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER"] = "hello";
+    // m_HeadUnit.mBuildInfo["VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER"] = "hello";
+    m_HeadUnit.mVehicleManufactureEcuSoftwareVer = "hello";
     std::string  manufactureEcuSoftwareVer = m_HeadUnit.getManufactureEcuSoftwareVer();
     EXPECT_EQ("hello", manufactureEcuSoftwareVer);
 }

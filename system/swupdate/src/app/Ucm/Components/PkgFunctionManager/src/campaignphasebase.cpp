@@ -119,6 +119,8 @@ void CampaignPhaseBase::logEcusProcess() const
     }
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool CampaignPhaseBase::hasEcuProcessError(swupdate::com::ErrorCode& errorCode) const
 {
     for (const auto& it : m_processEcus) {

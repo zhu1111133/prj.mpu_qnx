@@ -4,7 +4,10 @@
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
 #include "ara/core/future.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2446 EOF #RB_DEVIATION_PJ-W3_qacpp_2446 */
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -27,7 +30,7 @@ DiagThermalClient::~DiagThermalClient()
     }
 }
 
-bool DiagThermalClient::findAndSubscribeToThermalInfo(void)
+bool DiagThermalClient::findAndSubscribeToThermalInfo(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "[DiagThermalClient] enter findAndSubscribeToThermalInfo";
     bool ret{false};
@@ -77,7 +80,7 @@ bool DiagThermalClient::getOverheatStatus(Sensor sensor, OverheatStatus& status)
     }
     DIAG_LOG_I << "[DiagLogClient]  Start() getOverheatStatus";
     auto overHeartFuture = m_thermal_proxy->GetOverheatStatus(sensor);
-    OutputGetOverheatStatus output;
+    OutputGetOverheatStatus output{};
     if (getFutureResult(output, std::move(overHeartFuture), 20000)) /*PRQA S 3228 ++*/
     {
         status = output.status;
@@ -91,7 +94,7 @@ bool DiagThermalClient::getOverheatStatus(Sensor sensor, OverheatStatus& status)
     return isSuccess;
 }
 
-bool DiagThermalClient::getFSITemperature(Sensor sensor, float& fsiTempVal)
+bool DiagThermalClient::getFSITemperature(Sensor sensor, float& fsiTempVal) //PRQA S 2446 #RB_DEVIATION_PJ-W3_qacpp_2446
 {
     bool isSuccess = false;
     if (!findAndSubscribeToThermalInfo())
@@ -100,7 +103,7 @@ bool DiagThermalClient::getFSITemperature(Sensor sensor, float& fsiTempVal)
         return isSuccess;
     }
     auto fsiTempFuture = m_thermal_proxy->GetFSITemperature(sensor);
-    OutputGetFSITemperature output;
+    OutputGetFSITemperature output{};
     if (getFutureResult(output, std::move(fsiTempFuture), 20000)) /*PRQA S 3228 ++*/
     {
         fsiTempVal = output.fsiTempVal; /*PRQA S 2446 # RB_DEVIATION_PJ-W3_qac_2446*/

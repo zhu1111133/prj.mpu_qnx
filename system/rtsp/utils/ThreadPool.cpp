@@ -6,77 +6,73 @@ ThreadPool* ThreadPool::createNew(int num)
     return new ThreadPool(num);
 }
 
-ThreadPool::ThreadPool(int num) :
-    mThreads(num),
-    mQuit(false)
+ThreadPool::ThreadPool(int num)
+    : mThreads(num)
+    , mQuit(false)
 {
-    mMutex = Mutex::createNew();
-    mCondition = Condition::createNew();
-
     createThreads();
 }
 
 ThreadPool::~ThreadPool()
 {
     cancelThreads();
-    delete mMutex;
-    delete mCondition;
 }
 
 void ThreadPool::addTask(ThreadPool::Task& task)
 {
-    MutexLockGuard mutexLockGuard(mMutex);
+    std::unique_lock<std::mutex> lock(mMutex);
     mTaskQueue.push(task);
-    mCondition->signal();
+    mCondition.notify_one();
 }
 
 void ThreadPool::handleTask()
 {
-    while(mQuit != true)
+    while (!mQuit)
     {
         Task task;
         {
-            MutexLockGuard mutexLockGuard(mMutex);
-            if(mTaskQueue.empty())
-                mCondition->wait(mMutex);
-        
-            if(mQuit == true)
+            std::unique_lock<std::mutex> lock(mMutex);
+            mCondition.wait(lock, [this] { return mQuit || !mTaskQueue.empty(); });
+            if (mQuit == true){
                 break;
-
-            if(mTaskQueue.empty())
+            }
+            if (mTaskQueue.empty()){
                 continue;
-
-            task = mTaskQueue.front();
-
+            }
+            task = std::move(mTaskQueue.front());
             mTaskQueue.pop();
         }
-
         task.handle();
     }
 }
 
 void ThreadPool::createThreads()
 {
-    MutexLockGuard mutexLockGuard(mMutex);
+    std::unique_lock<std::mutex> lock(mMutex);
 
-    for(std::vector<MThread>::iterator it = mThreads.begin(); it != mThreads.end(); ++it)
-        (*it).start(this);
+    for (auto& thread : mThreads)
+    {
+        thread.start(this);
+    }
 }
 
 void ThreadPool::cancelThreads()
 {
-    MutexLockGuard mutexLockGuard(mMutex);
+    {
+        std::unique_lock<std::mutex> lock(mMutex);
+        mQuit = true;
+        mCondition.notify_all();
+    }
 
-    mQuit = true;
-    mCondition->broadcast();
-    for(std::vector<MThread>::iterator it = mThreads.begin(); it != mThreads.end(); ++it)
-        (*it).join();
-
+    for (auto& thread : mThreads)
+    {
+        thread.join();
+    }
     mThreads.clear();
 }
 
 void ThreadPool::MThread::run(void* arg)
 {
-    ThreadPool* threadPool = (ThreadPool*)arg;
-    threadPool->handleTask();    
+    ThreadPool* threadPool = reinterpret_cast<ThreadPool*>(arg);
+    threadPool->handleTask();
 }

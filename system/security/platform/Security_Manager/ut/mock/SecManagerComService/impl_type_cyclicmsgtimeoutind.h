@@ -20,6 +20,7 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "This data type is generated from AUTOSAR, init values are neither intended nor applicable", true);
 using CyclicMsgTimeoutInd = struct CyclicMsgTimeoutInd {
                                uint8_t origin_node_id;
                                uint8_t msg_id;

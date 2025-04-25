@@ -1,3 +1,5 @@
+.. include:: /swad/common_includes.txt
+
 .. Lifecycle Management in Subsystem and components:
 
 LifeCycle Management
@@ -8,7 +10,7 @@ Lifecycle Management Overview
 
 Lifecycle Management is used to start-up and shutdown the system, device internal power-supply handling, application management and their respective states.
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/225718086/LCM%20Overview.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/225718086/LCM_Overview.png
    :alt: Lifecycle Management Overview
    :align: center
 
@@ -40,4 +42,5 @@ Lifecycle Management is used to start-up and shutdown the system, device interna
     **rb-phmd:**
         Platform Health Management is responsible to supervise the execution of applications, monitor their status, and to provide rule-based evaluation and triggering of respective actions.
 
+For more detail design information,please refer to SWCDD_MidTrim_LCM_.
 

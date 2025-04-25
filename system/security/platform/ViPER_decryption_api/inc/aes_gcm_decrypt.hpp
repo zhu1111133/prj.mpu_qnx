@@ -7,7 +7,7 @@
 #include <iostream>
 #include <string>
 #include <cstring>
-#include <iostream>
+#include <array>
 #include <fstream>
 #include <ctime>
 

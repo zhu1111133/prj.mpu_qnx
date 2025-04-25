@@ -25,8 +25,6 @@
 #include "eventservice.hpp"
 #include "event.hpp"
 #include "udsmessage.hpp"
-#include "ridmessage.hpp"
-#include "didmessage.hpp"
 #include "message.hpp"
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
@@ -42,8 +40,8 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagDownloadHandler::DiagDownloadHandler(ComponentParameterRef& paraRef, std::shared_ptr<DiagProvider> providerPtr)
-    : DiagHandlerBase(paraRef)
-    , m_providerPtr(providerPtr)
+    : DiagHandlerBase{paraRef}
+    , m_providerPtr{providerPtr}
 {
     m_providerPtr->registerEventCallback(MsgId::kDiagRequestFile,
                                          std::bind(&DiagDownloadHandler::diagRequestingtoTransferFileRes, this, std::placeholders::_1));
@@ -115,7 +113,7 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
     return f;
 }
 
-Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDownloadHandler::transferExit(UInt32 size)
+Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDownloadHandler::transferExit(UInt64 size)
 {
     STUB;
     Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;

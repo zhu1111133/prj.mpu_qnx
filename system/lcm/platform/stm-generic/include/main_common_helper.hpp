@@ -16,16 +16,14 @@
 
 #include "persistency/persistencyhandler.hpp"
 
-
 #include "AppStateCollector.hpp"
 
-#include "EcuModeMgr.hpp"
+#include "SysModeMgr.hpp"
 #ifdef ECU_EP_MASTER
-#include "EcuModeProvider.hpp"
-#include "EcuModeHypervisor.hpp"
+#include "SysModeGetImpl.hpp"
+#include "SysModeSetImpl.hpp"
 #endif
-#include "SocModeInterface.hpp"
-#include "esm/ITCReporter.hpp"
+
 
 #include "sm/startupmanager.hpp"
 #include "Launcher.hpp"
@@ -38,6 +36,7 @@
 #include "pm/PowerManager.hpp"
 #include "pm/CustomResetRequest.hpp"
 #include "pm/DiagActiveRequest.hpp"
+#include "pm/HeartBeat.hpp"
 #include "inc/msg_router/MessageRouter.h"
 #include "inc/msg_handler/MsgHandlerEINC.hpp"
 
@@ -62,13 +61,13 @@
 #include "phmrecoveryactionplugin.hpp"
 
 #include "triggerinout_hlappfgplugin.hpp"
-#include "triggeroutosmstateskeletonplugin.hpp"
+#include "triggeroutpowerstateskeletonplugin.hpp"
 #include "fsmsysmodefgplugin.hpp"
 #include "fsmhlappfgplugin.hpp"
 #include "ecuresetrequestplugin.hpp"
 #include "fsmplatformfgplugin.hpp"
 #include "fsmmachinefgplugin.hpp"
-
+#include "diag_reset_request_plugin.hpp"
 #include "fsmsysmodefgimpl.hpp"
 #include "fsmhlappfgimpl.hpp"
 #endif
@@ -80,9 +79,6 @@
 #include "processconfig.hpp"
 #include "register_msgids.hpp"
 #include "IPCMsgHandleCenter.hpp"
-
-#include "McuProxy.hpp"
-#include "SysModeHost.hpp"
 
 using ara::phm::SupervisedEntity;
 using ara::phm::supervised_entities::se0_stm_main::Checkpoints;
@@ -146,9 +142,10 @@ static void load_plugins(stm::pluginmanager::CPluginManager& f_pluginManager)
     f_pluginManager.loadPluginStatic(std::make_shared<stm::fgm::CFsmSysModeFgPlugin>());
     f_pluginManager.loadPluginStatic(std::make_shared<stm::fgm::CFsmHlAppFgPlugin>());
     f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CEcuResetRequestPlugin>());
-    f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CTriggerOutOsmStatePlugin>());
+    f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CTriggerOutPowerStatePlugin>());
     f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CHlAppFgPlugin>());
     f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CPhmRecoveryActionPlugin>());
+    f_pluginManager.loadPluginStatic(std::make_shared<stm::eh::CDiagResetRequestPlugin>());
 #else
     const char* const envPluginsPath = ::getenv("LOAD_STM_PLUGINS_PATH");
     if (envPluginsPath != nullptr)

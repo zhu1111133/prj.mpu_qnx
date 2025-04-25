@@ -92,6 +92,11 @@ E2E_INLINE uint32   E2E_Prv_P04CalcCRC32P4(const E2E_P04ConfigType * const Confi
 
 E2E_INLINE boolean E2E_Prv_P04CheckConfigType(const E2E_P04ConfigType * const Config_pst)
 {
+    if(Config_pst == nullptr)
+    {
+        return false;
+    }
+
     return (static_cast<boolean>(((Config_pst->Offset % 8U) == 0U) &&
                                 ((Config_pst->MinDataLength % 8U) == 0U) &&
                                 (Config_pst->MinDataLength >= E2E_P04_HEADER_SIZE) &&
@@ -129,6 +134,10 @@ E2E_INLINE boolean E2E_Prv_P04CheckConfigType(const E2E_P04ConfigType * const Co
 E2E_INLINE boolean E2E_Prv_P04CheckData(const E2E_P04ConfigType * const Config_pst, const uint8 * const Data_pu8,
                                           uint16 Length_u16)
 {
+    if (Config_pst == nullptr)
+    {
+        return false;
+    }
     return (static_cast<boolean>(((nullptr != Data_pu8) && (0U != Length_u16) &&
                                 (Length_u16 >= (Config_pst->MinDataLength / 8U)) &&
                                 (Length_u16 <= (Config_pst->MaxDataLength / 8U))) ||
@@ -325,10 +334,15 @@ E2E_INLINE void E2E_Prv_P04WriteU32(uint8 * const Data_pu8, uint16 offset_u16, u
 E2E_INLINE uint32 E2E_Prv_P04CalcCRC32P4(const E2E_P04ConfigType * const Config_pst, const uint8 * const Data_pu8,
                                          uint16 Length_u16)
 {
+    if ((Config_pst == nullptr) || (Data_pu8 == nullptr))
+    {
+        return 0U;
+    }
+
     /* TRACE[SWS_E2E_00329], TRACE[SWS_E2E_00330], TRACE[SWS_E2E_00367] */
     uint32 crc_u32 = 0U;
-    uint16 offset_u16 = static_cast<uint16>(Config_pst->Offset / 8U);
-    uint16 headerSize_u16 = E2E_P04_HEADER_SIZE / 8U;
+    const uint16 offset_u16 = static_cast<uint16>(Config_pst->Offset / 8U);
+    constexpr uint16 headerSize_u16 = E2E_P04_HEADER_SIZE / 8U;
 
 
     /* Calculate CRC over data exclusive the CRC byte */

@@ -34,7 +34,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kCancelling, event, pkgMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }

@@ -19,7 +19,8 @@ namespace testing
 class Dummy
 {
 public:
-    void Run() {}    
+    void Run() {}
+    void Method() {}
 };
 
 TEST(GenericTimer, Run)
@@ -27,6 +28,13 @@ TEST(GenericTimer, Run)
     Dummy dummy;
     msg_loop::OneshotTimer<Dummy> timer{1, dummy, &Dummy::Run};
     timer.run();
+    EXPECT_FALSE(timer.IsRunning());
+
+    timer.SetMethod(&Dummy::Method);
+
+    msg_loop::EventHelper event_helper{EventId::EventEcuModeManager};
+    event_helper.AttachTimer(timer);
+    event_helper.DeattachTimer(timer);
 }
 
 TEST(Message, CreateAllMessages)
@@ -166,6 +174,13 @@ TEST(EventHelper, SendUnregisteredEvent)
     event_helper.Stop();
 }
 
+TEST(EventHelper, RegisterTwiceEventCallback)
+{
+    msg_loop::EventHelper event_helper{EventId::EventEcuModeManager};
+    msg_loop::MsgId private_id = static_cast<msg_loop::MsgId>(1);
+    event_helper.RegisterEventCallback(private_id, [](Message&){});
+    event_helper.RegisterEventCallback(private_id, [](Message&){});
+}
 
 TEST(EventHelper, SeqIdWrapAround)
 {

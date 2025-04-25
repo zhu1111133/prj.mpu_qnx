@@ -29,8 +29,9 @@ public:
 
     int32_t sendAsync(uint8_t node_id, uint8_t ch_id, const void* data_buffer, uint32_t data_size);
     int32_t sendSync(uint8_t node_id, uint8_t ch_id, const void* data_buffer, uint32_t data_size);
-
-    void faultInject(uint8_t node_id, uint8_t ch_id, int32_t fault);
+    #ifdef INJECT_FAULT
+    void faultInject(uint8_t node_id, uint8_t ch_id, bool trans_direction, bool sync_status, int32_t fault);
+    #endif
 
 private:
     inc_protocol() : _logger(nullptr), _receiver(nullptr){}

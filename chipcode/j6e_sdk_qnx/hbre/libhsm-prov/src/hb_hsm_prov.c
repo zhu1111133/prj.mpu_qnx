@@ -148,6 +148,41 @@ int32_t hb_hsm_prov_fw(uint32_t type, uint8_t *fw_addr, uint32_t fw_size)
 	return 0;
 }
 
+//disable fake efuse
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violatiion reason SYSSW_V_8.7_02
+int32_t hb_hsm_prov_disable_fakemode(void)
+{
+	TEEC_Operation	 op;
+	uint32_t	 err_origin;
+	TEEC_Result	 res;
+	struct optee_ctx ctx;
+
+	res = prepare_tee_session(&ctx);
+	if (res != (TEEC_Result)TEEC_SUCCESS) {
+		pr_err("prepare_tee_session failed with code 0x%x\n", res);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violatiion reason SYSSW_V_15.1_01
+		goto err;
+	}
+
+	/*shm api:TEEC_AllocateSharedMemory*/
+	memset(&op, 0, sizeof(op));
+	op.paramTypes =
+		TEEC_PARAM_TYPES((uint32_t)TEEC_NONE, (uint32_t)TEEC_NONE,
+			(uint32_t)TEEC_NONE, (uint32_t)TEEC_NONE);
+
+	pr_info("Prov Fw Disable fake mode Begin\n");
+	res = (TEEC_Result)TEEC_InvokeCommand(&ctx.sess, HSM_PROV_CMD_DIS_FAKEMODE, &op,
+				 &err_origin);
+	if (res != (TEEC_Result)TEEC_SUCCESS) {
+		pr_err("TEEC_InvokeCommand failed with code 0x%x origin 0x%x\n",
+		       res, err_origin)
+	}
+	terminate_tee_session(&ctx);
+
+err:
+	return (int32_t)res;
+}
+
 //update lifecycle
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violatiion reason SYSSW_V_8.7_02
 int32_t hb_hsm_prov_fw_finish(void)

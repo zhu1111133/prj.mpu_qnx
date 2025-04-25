@@ -54,7 +54,7 @@ void EthernetUpdater::stop()
     Log_Debug(m_paraRef.log) << "stop";
 }
 EthernetUpdater::EthernetUpdater(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "EthUpdater")
+    : EventService{std::move(eventPtr), "EthUpdater"}
     , m_paraRef{paraRef}
     , m_startTime{std::chrono::steady_clock::now()}
 {
@@ -85,6 +85,8 @@ void EthernetUpdater::fmEthEfuseStsReq(const Message& msg)
     getEvent().sendEvent(msg.getSeqId(), EventId::EventEsmRequester, std::make_unique<EthFuseStatusReadReq>());
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 void EthernetUpdater::getEthEfuseSts(Bool& efuseResult, EfuseStatus& efuseSts) const
 {
     efuseResult = m_efuseStsResult;
@@ -147,7 +149,7 @@ void EthernetUpdater::fmProcessSwPackage(Message& msg)
                     strStatus = m_mapEfuseSts2Value[status];
                 }
                 if (item.count(strStatus) != 0UL) {
-                    vPkgPath.emplace_back(item[strStatus]);
+                    std::ignore = vPkgPath.emplace_back(item[strStatus]);
                 }
             }
             for (auto& item : vPkgPath) {
@@ -200,7 +202,7 @@ void EthernetUpdater::fmStartReverting(Message& msg)
                     strStatus = m_mapEfuseSts2Value[status];
                 }
                 if (item.count(strStatus) != 0UL) {
-                    vPkgPath.emplace_back(item[strStatus]);
+                    std::ignore = vPkgPath.emplace_back(item[strStatus]);
                 }
             }
             for (auto& item : vPkgPath) {

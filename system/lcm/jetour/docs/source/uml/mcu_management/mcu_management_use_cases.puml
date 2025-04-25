@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor mcu
+
+rectangle "LCM mcu management" {
+    usecase "           power on        "   as 上电
+    usecase "           power off        "   as 下电
+    usecase "        mode hot switch      "   as 模式热切换
+}
+
+
+mcu  -d---> 上电
+mcu  -d---> 下电
+mcu  -d---> 模式热切换
+
+@enduml

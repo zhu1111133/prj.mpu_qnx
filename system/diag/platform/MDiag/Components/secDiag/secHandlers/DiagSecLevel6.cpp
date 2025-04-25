@@ -10,7 +10,7 @@ using Diag::MDiag::DiagSecLevel6;
 using diag::rbcommon::proxy::DiagSecurityClient;
 
 DiagSecLevel6::DiagSecLevel6(const ara::core::InstanceSpecifier& f_instance)
-    : ara::diag::SecurityAccess{std::move(f_instance)}
+    : ara::diag::SecurityAccess{f_instance}
     , mResponseV()
 {
     DIAG_LOG_I<< "AppDiag InitLogging SEC_DIAG Class SEC_DIAG_LVL6";

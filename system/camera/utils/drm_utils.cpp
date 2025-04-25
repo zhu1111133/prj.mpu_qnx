@@ -1,3 +1,5 @@
+#if defined(__QNX__)
+#else
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
@@ -23,3 +25,5 @@ uint32_t get_drm_property_id(int drm_fd, drmModeObjectProperties *props, const c
 
     return id;
 }
+
+#endif

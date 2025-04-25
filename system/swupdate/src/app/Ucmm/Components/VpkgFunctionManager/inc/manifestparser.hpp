@@ -48,11 +48,11 @@ public:
     /// Parameterized constructor
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     ManifestParser(ComponentParameterRef& paraRef, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-        : m_paraRef(paraRef)
+        : m_paraRef{paraRef}
         , m_pkgMgr{pkgMgr}
         , m_stepMgr{stepMgr}
         , m_subMgr{subMgr}
-        , m_strm()
+        , m_strm{}
     {
     }
 

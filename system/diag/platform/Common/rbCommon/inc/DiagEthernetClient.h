@@ -30,15 +30,15 @@ public:
         return instance;
     }
     //DID
-    void getPortLinkStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status);
-    void getPortCurSqiValue(const std::vector<uint8_t> portNo, std::vector<uint8_t>& sqis);
-    void getPortMinSqiValue(const std::vector<uint8_t> portNo, std::vector<uint8_t>& minsqis);
-    void getPortDropPktNum(const std::vector<uint8_t> portNo, std::vector<uint32_t>& pktnum);
-    void getPortPolarityStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status);
-    void getPortMode(const std::vector<uint8_t> portNo, std::vector<uint8_t>& mode);
-    void getPortTestMode(const std::vector<uint8_t> portNo, std::vector<uint8_t>& testmode);
-    void getPortFramLoseRate(const std::vector<uint8_t> portNo, std::vector<uint8_t>& loserate);
-    void getPortSpeed(const std::vector<uint8_t> portNo, std::vector<uint8_t>& speed);
+    void getPortLinkStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status);
+    void getPortCurSqiValue(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& sqis);
+    void getPortMinSqiValue(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& minsqis);
+    void getPortDropPktNum(const std::vector<uint8_t>& portNo, std::vector<uint32_t>& pktnum);
+    void getPortPolarityStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status);
+    void getPortMode(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& mode);
+    void getPortTestMode(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& testmode);
+    void getPortFramLoseRate(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& loserate);
+    void getPortSpeed(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& speed);
     bool getPingTest(EsmResult& esmResult);
     std::string getEsmSwitchFwVersion();
     bool getSwitchEfuseStatus(EfuseStatus& efuseStatus);
@@ -52,7 +52,7 @@ public:
     bool enableSwitchPortMirror(uint8_t dstPort, uint16_t srcPorts, uint16_t durationTime, EsmResult& esmResult);
     bool disableSwitchPortMirror(EsmResult& esmResult);
     void getPortMibStatistics(uint8_t dstPort,std::vector<uint32_t>& status);
-    void getPortLineStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status);
+    void getPortLineStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status);
     std::string ethWildcardCmd(std::string req_data);
     //Helper Function
     uint8_t getPortSpeedMode(uint8_t speed, uint8_t mode);

@@ -572,7 +572,7 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 	return ret;
 }
 
-static is_rclk_mfp(uint8_t rclk_to_mfp)
+static uint8_t is_rclk_mfp(uint8_t rclk_to_mfp)
 {
 	return ((2 == rclk_to_mfp) || (4 == rclk_to_mfp));
 }

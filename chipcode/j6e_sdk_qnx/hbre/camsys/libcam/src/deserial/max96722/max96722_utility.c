@@ -1133,6 +1133,7 @@ static int32_t bosch_max96722_pipe_config(deserial_info_t *deserial_if, pipe_inf
 
 	vin_info("deserial%d %s success to config bypass pipe2phy routing",
 				deserial_if->index, deserial_if->deserial_name);
+    return ret;
 }
 
 static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
@@ -1145,7 +1146,7 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 	} else {
 		hr_max96722_pipe_config(deserial_if, pipe_info);
 	}
-
+    return RET_OK;
 }
 
 static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)

@@ -9,16 +9,15 @@
 namespace stm
 {
 
-template <typename _Tp, typename... _Args> inline std::shared_ptr<_Tp> stm_make_shared(_Args&&... __args)
-{
-    return std::make_shared<_Tp>(std::forward<_Args>(__args)...);
+template <typename T, typename... Args> inline std::shared_ptr<T> stm_make_shared(Args&&... args) {
+    return std::make_shared<T>(std::forward<Args>(args)...);
 }
 
-template <typename _Tp> using UniquePtr = std::unique_ptr<_Tp>;
+template <typename Tp> using UniquePtr = std::unique_ptr<Tp>;
 
-template <typename _Tp, typename... _Args> std::unique_ptr<_Tp> stm_make_unique(_Args&&... args)
+template <typename Tp, typename... Args> std::unique_ptr<Tp> stm_make_unique(Args&&... args)
 {
-    return std::make_unique<_Tp>(std::forward<_Args>(args)...);
+    return std::make_unique<Tp>(std::forward<Args>(args)...);
 }
 
 constexpr const char SEMICOLON_DELIMITER = ';';

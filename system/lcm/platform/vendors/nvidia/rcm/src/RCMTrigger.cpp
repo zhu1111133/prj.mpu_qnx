@@ -18,14 +18,14 @@ void RCMTrigger::sendRCMRequestToMCU()
     ipc::MessageRouter::getInstance()->SendMessage(rcmMsg);
 }
 
-void RCMTrigger::SyncResult(bool result, stm::ecu::SysModeType sys_mode)
+void RCMTrigger::NotifySyncResult(bool result, stm::ecu::SysModeType sys_mode)
 {
     LOG_DEBUG;
     static_cast<void>(result);
     static_cast<void>(sys_mode);
 }
 
-void RCMTrigger::SysModeChanged(stm::ecu::SysModeType sys_mode)
+void RCMTrigger::NotifySysModeChanged(stm::ecu::SysModeType sys_mode)
 {
     LOG_DEBUG;
 

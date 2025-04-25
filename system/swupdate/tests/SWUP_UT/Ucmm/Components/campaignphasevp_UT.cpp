@@ -174,7 +174,7 @@ TEST_F(CampaignPhaseVpTest, transferVehiclePackage_prepareWorkDir_fail)
 {
     vp->m_baseDir = "/lib/unit_test";  // set a no permission base folder
     UInt64 pakcageSize{1024};
-    VpmTransferVehiclePackageReq msg(std::move(pakcageSize));
+    VpmTransferVehiclePackageReq msg(pakcageSize);
     PhaseId phase = vp->transferVehiclePackage(msg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -186,7 +186,7 @@ TEST_F(CampaignPhaseVpTest, transferVehiclePackage_openfile_fail)
 {
     vp->m_vpkgFilePath = "/lib/vehiclepkg";  // open vpkgFile failed
     UInt64 pakcageSize{1024};
-    VpmTransferVehiclePackageReq msg(std::move(pakcageSize));
+    VpmTransferVehiclePackageReq msg(pakcageSize);
     PhaseId phase = vp->transferVehiclePackage(msg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -203,7 +203,7 @@ TEST_F(CampaignPhaseVpTest, transferVehiclePackage_openfile_fail_unlinkok)
     stub.set(unlink, unlink_stub);
 
     UInt64 pakcageSize{1024};
-    VpmTransferVehiclePackageReq msg(std::move(pakcageSize));
+    VpmTransferVehiclePackageReq msg(pakcageSize);
     PhaseId phase = vp->transferVehiclePackage(msg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -214,7 +214,7 @@ TEST_F(CampaignPhaseVpTest, transferVehiclePackage_openfile_fail_unlinkok)
 TEST_F(CampaignPhaseVpTest, transferVehiclePackage_ftruncate_fail)
 {
     UInt64 packageSize{(UInt64)2048 * 1024 * 1024 * 1024 * 1024};  // 2048T ftruncate vpkgFile failed
-    VpmTransferVehiclePackageReq msg(std::move(packageSize));
+    VpmTransferVehiclePackageReq msg(packageSize);
     PhaseId phase = vp->transferVehiclePackage(msg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -229,7 +229,7 @@ TEST_F(CampaignPhaseVpTest, transferVehiclePackage_ftruncate_fail_unlink_not_ok)
     stub.set(unlink, unlink_not_ok_stub);
 
     UInt64 packageSize{(UInt64)2048 * 1024 * 1024 * 1024 * 1024};  // 2048T ftruncate vpkgFile failed
-    VpmTransferVehiclePackageReq msg(std::move(packageSize));
+    VpmTransferVehiclePackageReq msg(packageSize);
     PhaseId phase = vp->transferVehiclePackage(msg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -255,7 +255,7 @@ TEST_F(CampaignPhaseVpTest, transferData_wrong_transferId)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 1;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
     PhaseId phase = vp->transferData(reqmsg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -270,7 +270,7 @@ TEST_F(CampaignPhaseVpTest, transferData_wrong_expectedBlock_bigger)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 1;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
     PhaseId phase = vp->transferData(reqmsg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -285,7 +285,7 @@ TEST_F(CampaignPhaseVpTest, transferData_wrong_expectedBlock_smaller)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 10;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
     PhaseId phase = vp->transferData(reqmsg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);
@@ -302,7 +302,7 @@ TEST_F(CampaignPhaseVpTest, transferData_wrong_datasize)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 1;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
     PhaseId phase = vp->transferData(reqmsg);
     ASSERT_EQ(phase, PhaseId::kIdle);
     sleep(1);

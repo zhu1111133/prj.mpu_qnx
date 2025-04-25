@@ -36,7 +36,7 @@ TEST(DiagSecurityHandlerTest, FirewallControl_Fail1)
 
     // request.push_back(1);
 
-    // EXPECT_CALL(mockPipe, dumpCameraYuv(_, _, _)).WillOnce(Return(true));
+    // EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(nullptr));
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
 }
@@ -51,7 +51,6 @@ TEST(DiagSecurityHandlerTest, FirewallControl_Fail2)
 
     request.push_back(2);
 
-    // EXPECT_CALL(mockPipe, dumpCameraYuv(_, _, _)).WillOnce(Return(true));
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
 }
@@ -66,22 +65,7 @@ TEST(DiagSecurityHandlerTest, FirewallControl_Fail3)
 
     request.push_back(1);
 
-    EXPECT_CALL(mockPipe, system(_)).WillOnce(Return(-1));
-    int retCode = hander.IMessageIdHandler(request, response);
-    EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
-}
-
-TEST(DiagSecurityHandlerTest, FirewallControl_Fail4)
-{
-    FirewallControl hander;
-    MockPipe& mockPipe = MockPipe::GetDelegatee();
-
-    T_VdfPayload request;
-    T_VdfPayload response;
-
-    request.push_back(1);
-
-    EXPECT_CALL(mockPipe, system(_)).WillOnce(Return(2));
+    EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(nullptr));
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
 }
@@ -93,11 +77,26 @@ TEST(DiagSecurityHandlerTest, FirewallControl_Success_on)
 
     T_VdfPayload request;
     T_VdfPayload response;
+    FILE pipeFile;
 
-    request.push_back(1);
+    request.push_back(0);
 
-    EXPECT_CALL(mockPipe, system(_)).WillOnce(Return(0));
+    EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(&pipeFile));
+    EXPECT_CALL(mockPipe, fread(_,_,_,_)).WillOnce(Return(0));
+    EXPECT_CALL(mockPipe, pclose(_)).WillOnce(Return(0));
     int retCode = hander.IMessageIdHandler(request, response);
+    EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
+
+    EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(&pipeFile));
+    EXPECT_CALL(mockPipe, fread(_,_,_,_)).WillOnce(Return(10));
+    EXPECT_CALL(mockPipe, pclose(_)).WillOnce(Return(0));
+    retCode = hander.IMessageIdHandler(request, response);
+    EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
+
+    EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(&pipeFile));
+    EXPECT_CALL(mockPipe, fread(_,_,_,_)).WillOnce(Return(10));
+    EXPECT_CALL(mockPipe, pclose(_)).WillOnce(Return(-1));
+    retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
 }
 
@@ -108,10 +107,13 @@ TEST(DiagSecurityHandlerTest, FirewallControl_Success_off)
 
     T_VdfPayload request;
     T_VdfPayload response;
+    FILE pipeFile;
 
-    request.push_back(0);
+    request.push_back(1);
 
-    EXPECT_CALL(mockPipe, system(_)).WillOnce(Return(0));
+    EXPECT_CALL(mockPipe, popen(_,_)).WillOnce(Return(&pipeFile));
+    EXPECT_CALL(mockPipe, fread(_,_,_,_)).WillOnce(Return(10));
+    EXPECT_CALL(mockPipe, pclose(_)).WillOnce(Return(0));
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
 }
@@ -376,7 +378,7 @@ TEST(DiagSecurityHandlerTest, GetALLKeyInjectResult_Success) {
                                      0x05, 0x06, 0x07, 0x08};
     std::vector<uint8_t> expectedResp = {0x04, 0x04,0x04,0x04,0x04,0x04,0x04,0x004};
     EXPECT_CALL(mockClient, GetALLKeyInjectResult(key_list,testing::_))
-        .WillOnce(testing::DoAll(testing::SetArgReferee<1>(expectedResp)));
+        .WillOnce(testing::DoAll(testing::SetArgReferee<1>(expectedResp), testing::Return(true)));
     T_VdfPayload vendor_request;
     T_VdfPayload vendor_response;
 
@@ -398,7 +400,7 @@ TEST(DiagSecurityHandlerTest, GetALLKeyInjectResult_RespemptyFailure) {
                                      0x05, 0x06, 0x07, 0x08};
     std::vector<uint8_t> expectedResp;
     EXPECT_CALL(mockClient, GetALLKeyInjectResult(key_list,testing::_))
-        .WillOnce(testing::DoAll(testing::SetArgReferee<1>(expectedResp)));
+        .WillOnce(testing::DoAll(testing::SetArgReferee<1>(expectedResp), testing::Return(false)));
     T_VdfPayload vendor_request;
     T_VdfPayload vendor_response;
 

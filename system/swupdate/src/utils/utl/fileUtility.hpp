@@ -75,8 +75,8 @@ public:
     /// Move constructor.
     File(File&& obj) /*PRQA S 2634 EOF*/
         : m_Path(std::move(obj.m_Path))
-        , m_Type(std::move(obj.m_Type))
-        , m_nestCount(std::move(obj.m_nestCount))
+        , m_Type{std::move(obj.m_Type)}
+        , m_nestCount{std::move(obj.m_nestCount)}
     {
     }
     /// Copy assignment.

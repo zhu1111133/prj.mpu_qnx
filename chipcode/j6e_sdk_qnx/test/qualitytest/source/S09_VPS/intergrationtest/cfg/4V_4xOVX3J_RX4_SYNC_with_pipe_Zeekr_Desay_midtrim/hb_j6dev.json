@@ -10,8 +10,8 @@
         "deserial_name": "max96722",
         "deserial_addr": "0x29",
         "deserial_gpio": {
-                "camerr_pin": [3, 7, 8, 2],
-                "trig_pin": [0]
+                "camerr_pin": [8, 9, 10, 7],
+                "trig_pin": [2]
         },
         "poc": {
                 "poc_addr": "0x76",

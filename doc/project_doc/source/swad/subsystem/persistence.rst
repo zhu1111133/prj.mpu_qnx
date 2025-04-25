@@ -1,11 +1,11 @@
-
+.. include:: /swad/common_includes.txt
 
 Persistency
 ~~~~~~~~~~~~~~~~~
 
 Persistency is a storage module responsible for storing data in ADCU.
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470420/Untitled%20Diagram.png?
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/220470420/Persistency_Sequence.png
    :alt: Camera Overview
    :align: center
    :width: 7.0in
@@ -15,3 +15,5 @@ Persistency is a storage module responsible for storing data in ADCU.
 * General storage in Activity will be sent to Exe_VariantServer through ARACOM_Gateway for storage.
 * Exe_OTAClient will obtain some version number information.
 * Exe_MDiag will read and write diagnostic information.
+
+For more detail design information,please refer to SWCDD_MidTrim_VariantService_.

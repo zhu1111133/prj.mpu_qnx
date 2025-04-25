@@ -31,7 +31,7 @@ menu "optee"
 
 config HB_PKG_OPTEE
 	bool "Build package optee"
-	default n
+	default y
 
 config HB_PKG_OPTEE_PATH
 	depends on HB_PKG_OPTEE
@@ -68,6 +68,7 @@ source "hbre/camsys/libvio/Kconfig.qnx"
 source "hbre/camsys/libvpf/Kconfig.qnx"
 source "hbre/camsys/libvpfhl/Kconfig.qnx"
 source "hbre/hbutils/hrut_remoteproc_timesync/Kconfig"
+source "hbre/hbutils/mcu_shell/Kconfig"
 source "hbre/hbutils/bpu_group_ratio/Kconfig.qnx"
 source "hbre/hbutils/hrut_ddr/Kconfig"
 source "hbre/libarmce/Kconfig"

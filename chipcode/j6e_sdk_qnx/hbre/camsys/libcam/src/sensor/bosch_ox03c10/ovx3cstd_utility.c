@@ -1174,17 +1174,27 @@ static int32_t sensor_x3c_pwl_init(sensor_info_t *sensor_info)
 	int32_t setting_size, tmp = 0;
 
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND) {
-		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND || 1) {
+		vin_info("port:%02d now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx3c_init_setting_rst)/sizeof(uint32_t)/2;
-		ret = bosch_sensor_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			      SENSOR_REG_WIDTH,
 			      setting_size, ovx3c_init_setting_rst);
 		if (ret < 0) {
 			vin_err("sensor %s write rst setting error\n", sensor_info->sensor_name);
 			return ret;
 		}
+		ret = max_serial_local_control_config(sensor_info, 0);	// After rst should disable local i2c 10ms,otherwise mbist error will occur
+		if (ret < 0) {
+			vin_err("port:%02d serial local control disable fail\n", sensor_info->port);
+			return ret;
+		}
 		usleep(10*1000);
+		ret = max_serial_local_control_config(sensor_info, 1);
+		if (ret < 0) {
+			vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
+			return ret;
+		}
 	}
 	if (sensor_info->sensor_clk <= 0) {
 		ret = vin_sensor_emode_parse(sensor_info, 'M');

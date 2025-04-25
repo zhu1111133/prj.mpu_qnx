@@ -1,5 +1,6 @@
 /* PRQA S 4631 EOF #RB_DEVIATION_PJ-W3_qac_4631*/
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 #include "rbDiag.h"
 #include "Dispatcher.h"
 #include "ara/diag/diag_uds_nrc_error_domain.h"
@@ -34,7 +35,7 @@ DiagServer::~DiagServer()
 {
     if(mDiagServicePtr != nullptr)
     {
-        delete mDiagServicePtr;
+        delete mDiagServicePtr; //PRQA S 1521 #RB_DEVIATION_PJ-W3_rcma_1521
     }
 
 }
@@ -97,7 +98,7 @@ DiagServer::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaIn
 
     DIAG_LOG_I << "Read() read did:" << ara::log::HexFormat(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
-    ara::diag::GenericDataIdentifier::OperationOutput operationOutput;
+    ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     uint8_t sid  = DIAG_SID_READ_DID_REQUEST;
     uint8_t ssid = SSID_UNUSED;
     uint16_t id = dataIdentifier;
@@ -109,7 +110,7 @@ DiagServer::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaIn
 
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         if(vResponse.empty())
         {
@@ -124,7 +125,7 @@ DiagServer::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaIn
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -159,14 +160,14 @@ DiagServer::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8
 
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         DIAG_LOG_E << "vProcessMessage Successful";
         promise.set_value();
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -192,7 +193,7 @@ DiagServer::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> r
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
-    ara::diag::GenericRoutine::OperationOutput operationOutput;
+    ara::diag::GenericRoutine::OperationOutput operationOutput{};
 
     uint8_t sid  = DIAG_SIDROUTINE_REQUEST;
     uint8_t ssid = SSID_ROUTINE_SUB_START;
@@ -205,7 +206,7 @@ DiagServer::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> r
 
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         operationOutput.responseData.assign(vResponse.begin(), vResponse.end());
         promise.set_value(operationOutput);
@@ -213,7 +214,7 @@ DiagServer::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> r
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -241,7 +242,7 @@ DiagServer::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> re
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
-    ara::diag::GenericRoutine::OperationOutput operationOutput;
+    ara::diag::GenericRoutine::OperationOutput operationOutput{};
 
     uint8_t sid  = DIAG_SIDROUTINE_REQUEST;
     uint8_t ssid = SSID_ROUTINE_SUB_STOP;
@@ -254,14 +255,14 @@ DiagServer::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> re
 
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         operationOutput.responseData.assign(vResponse.begin(), vResponse.end());
         promise.set_value(operationOutput);
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -288,7 +289,7 @@ DiagServer::RequestResults(std::uint16_t routineId, ara::core::Span<const std::u
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
-    ara::diag::GenericRoutine::OperationOutput operationOutput;
+    ara::diag::GenericRoutine::OperationOutput operationOutput{};
     uint8_t sid  = DIAG_SIDROUTINE_REQUEST;
     uint8_t ssid = SSID_ROUTINE_SUB_RESULT;
     uint16_t id = routineId;
@@ -300,14 +301,14 @@ DiagServer::RequestResults(std::uint16_t routineId, ara::core::Span<const std::u
 
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         operationOutput.responseData.assign(vResponse.begin(), vResponse.end());
         promise.set_value(operationOutput);
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -335,7 +336,7 @@ DiagServer::HandleMessage(std::uint8_t sid,
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
-    ara::diag::GenericUDSService::OperationOutput operationOutput;
+    ara::diag::GenericUDSService::OperationOutput operationOutput{};
     uint8_t vsid  = sid;
     uint8_t ssid = SSID_UNUSED;
     uint16_t id = DID_UNUSED;
@@ -365,7 +366,7 @@ DiagServer::HandleMessage(std::uint8_t sid,
     const auto ret = vProcessMessage(messageID,vReq,vResponse);
 
     DIAG_LOG_I << "vProcessMessage ret" << ret;
-    if(ret == eDiaResult::DIA_SUCCESS)
+    if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
     {
         if (vResponse.empty())
         {
@@ -397,7 +398,7 @@ DiagServer::HandleMessage(std::uint8_t sid,
     }
     else
     {
-        if(ret == eDiaResult::DIA_FAILED)
+        if(ret == static_cast<int32_t>(eDiaResult::DIA_FAILED))
         {
             DIAG_LOG_E << "vProcessMessage failed";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
@@ -414,7 +415,7 @@ DiagServer::HandleMessage(std::uint8_t sid,
 }
 
 
-ara::core::Future<void> DiagServer::Validate(ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo)   /*PRQA S 2009 # RB_DEVIATION_PJ-W3_qac_2009*/
+ara::core::Future<void> DiagServer::Validate(ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo)   /*PRQA S 2009 # RB_DEVIATION_PJ-W3_qacpp_2009*/
 {
     std::ignore = metaInfo;
     ara::core::Promise<void, ara::core::ErrorCode> promise;
@@ -485,7 +486,7 @@ ara::core::Future<void> DiagServer::Validate(ara::core::Span<const std::uint8_t>
 
 ara::core::Future<void> DiagServer::Confirmation(ara::diag::ConfirmationStatusType status, const ara::diag::MetaInfo& metaInfo)
 {
-    static_cast<void>(metaInfo);
+    std::ignore = metaInfo;
     DIAG_LOG_I << "enter Confirmation() status is " << static_cast<uint8_t>(status);
 
     ara::core::Promise<void, ara::core::ErrorCode> promise;
@@ -494,21 +495,21 @@ ara::core::Future<void> DiagServer::Confirmation(ara::diag::ConfirmationStatusTy
     return promise.get_future();
 }
 
-int32_t DiagServer::vProcessMessage(const std::tuple<uint8_t, uint8_t, uint16_t>& msgId, std::vector<uint8_t>& req, std::vector<uint8_t>& response)
+int32_t DiagServer::vProcessMessage(const std::tuple<uint8_t, uint8_t, uint16_t>& msgId, std::vector<uint8_t>& req, std::vector<uint8_t>& response) //PRQA S 4283 #RB_DEVIATION_PJ-W3_qacpp_4283
 {
-    int32_t ret = eDiaResult::DIA_FAILED;
+    int32_t ret = static_cast<int32_t>(eDiaResult::DIA_FAILED);
 
     if (0 == T_factories.count(msgId))
     {
         DIAG_LOG_E << "MESSAGE-ID NOT FOUND";
-        ret = eDiaResult::DIA_INVALID;
+        ret = static_cast<int32_t>(eDiaResult::DIA_INVALID);
     }
     else
     {
         if (T_factories[msgId] == nullptr)
         {
             DIAG_LOG_I << "factory not found";
-            ret = eDiaResult::DIA_FAILED;
+            ret = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
         else
         {
@@ -517,7 +518,7 @@ int32_t DiagServer::vProcessMessage(const std::tuple<uint8_t, uint8_t, uint16_t>
             if (simpleInstance == nullptr)
             {
                 DIAG_LOG_E << "object instantiation failed";
-                ret = eDiaResult::DIA_FAILED;
+                ret = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             }
             else
             {
@@ -527,13 +528,13 @@ int32_t DiagServer::vProcessMessage(const std::tuple<uint8_t, uint8_t, uint16_t>
 
                 if(msgret == 0)
                 {
-                    ret = eDiaResult::DIA_SUCCESS;
+                    ret = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
                     DIAG_LOG_I << "IMessageIdHandler ret" << bin2hexstr(response, true);
                 }
                 else
                 {
                     DIAG_LOG_E << "IMessageIdHandler failed"<< bin2hexstr(response, true);
-                    ret = eDiaResult::DIA_FAILED;
+                    ret = static_cast<int32_t>(eDiaResult::DIA_FAILED);
                 }
             }
         }
@@ -581,7 +582,7 @@ void DiagServer::sessionChangedNotifier(ara::diag::SessionControlType type)
             
             const auto ret = vProcessMessage(message28ID,vReq28,vResponse28);
 
-            if(ret == eDiaResult::DIA_SUCCESS)
+            if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
             {
                 DIAG_LOG_E << "vProcessMessage Success"; 
             }
@@ -605,7 +606,7 @@ void DiagServer::sessionChangedNotifier(ara::diag::SessionControlType type)
             
             const auto ret = vProcessMessage(message85ID,vReq85,vResponse85);
 
-            if(ret == eDiaResult::DIA_SUCCESS)
+            if(ret == static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
             {
                 DIAG_LOG_E << "vProcessMessage Success"; 
             }

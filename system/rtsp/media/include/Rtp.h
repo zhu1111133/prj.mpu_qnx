@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#define RTP_VESION 2
+#define RTP_VERSION 2
 
 #define RTP_PAYLOAD_TYPE_H264 96
 #define RTP_PAYLOAD_TYPE_AAC 97
@@ -38,9 +38,9 @@ struct RtpHeader
 
 struct RtpHeaderExtension
 {
-    uint16_t profileId;      // 扩展的 Profile-specific ID
-    uint16_t length;         // 扩展数据长度（以 32 位字为单位）
-    uint8_t extensionData[0]; // 扩展数据，可变长度
+    uint16_t profileId;
+    uint16_t length; // calc as word length
+    uint8_t  extensionData[0];
 };
 
 class RtpPacket
@@ -48,13 +48,13 @@ class RtpPacket
 public:
     RtpPacket();
     ~RtpPacket();
-    uint8_t *getBuffer();
-    void setRtpSize(uint32_t size);
-    int getRtpSize();
-    void increaseRtpSize(int size);
-    RtpHeader *mRtpHeader;
+    uint8_t*   getBuffer();
+    void       setRtpSize(uint32_t size);
+    int        getRtpSize();
+    void       increaseRtpSize(int size);
+    RtpHeader* mRtpHeader;
 
 private:
-    int mSize;
-    uint8_t *mBuffer;
+    int      mSize;
+    uint8_t* mBuffer;
 };

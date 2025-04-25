@@ -196,7 +196,7 @@ static Std_ReturnType E2E_P04Protect_Stub(const E2E_P04ConfigType *ConfigPtr, E2
 
 TEST_F(IncRouterTest, handshake) {
     std::string config_path = "test_config.json";
-    router->_recv_handshake = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._recv_handshake = true;
     EXPECT_EQ(router->init(config_path), ERR_NONE);
     
     // SendData error
@@ -209,11 +209,11 @@ TEST_F(IncRouterTest, handshake) {
 TEST_F(IncRouterTest, createIncFrame) {
     router->initChannelDataPassageMap(router->_node_map[TARGET_NODE_MASTER_MCU]._map);
     // INC_VER_V00
-    router->_protocol_version = IncProtoVersion::V00;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V00;
     EXPECT_EQ(router->createIncFrame(TARGET_NODE_MASTER_MCU, nullptr, 0, true), nullptr);
     EXPECT_EQ(router->createIncFrame(TARGET_NODE_MASTER_MCU, CHAN_ID_INC_INTERNAL, true), nullptr);
 
-    router->_protocol_version = IncProtoVersion::V10;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V10;
     router->createIncFrame(TARGET_NODE_MASTER_MCU, CHAN_ID_INC_INTERNAL, true);
     std::vector<uint8_t> test_frame(24, 0xa);
     router->createIncFrame(TARGET_NODE_MASTER_MCU, test_frame.data(), test_frame.size(), true);
@@ -221,7 +221,7 @@ TEST_F(IncRouterTest, createIncFrame) {
 
 TEST_F(IncRouterTest, recordIncProtocolVersion) {
     uint8_t version[] = "EINXV10";
-    router->recordIncProtocolVersion(version);
+    router->recordIncProtocolVersion(TARGET_NODE_MASTER_MCU, version);
 }
 
 TEST_F(IncRouterTest, checkChannel) {
@@ -238,17 +238,17 @@ TEST_F(IncRouterTest, getE2Ehandler) {
 TEST_F(IncRouterTest, handleHandshake) {
     // wrong length frame
     std::vector<uint8_t> test_data_single_frame(10, 0xa);
-    router->handleHandshake(test_data_single_frame.data(), test_data_single_frame.size());
+    router->handleHandshake(TARGET_NODE_MASTER_MCU, test_data_single_frame.data(), test_data_single_frame.size());
 
     // correct handshake frame
     std::shared_ptr<E2eHandler> e2e_handler = std::make_shared<E2eHandler>(CHAN_ID_INC_INTERNAL, E2E_ASYNC_DATA_ID);
     std::shared_ptr<IncFrameV10> handshake_frame = std::make_shared<IncFrameV10>(e2e_handler);
     handshake_frame->fillPayload(CHAN_ID_INC_INTERNAL, nullptr, 0, IncFrameTypeT::FRAME_TYPE_HANDSHAKE);
-    router->handleHandshake(handshake_frame->_frame_data[0].data(), handshake_frame->_frame_data[0].size());
+    router->handleHandshake(TARGET_NODE_MASTER_MCU, handshake_frame->_frame_data[0].data(), handshake_frame->_frame_data[0].size());
 
     // wrong handshake frame
     std::vector<uint8_t> test_wrong_handshake_frame(27, 0x0);
-    router->handleHandshake(test_wrong_handshake_frame.data(), test_wrong_handshake_frame.size());
+    router->handleHandshake(TARGET_NODE_MASTER_MCU, test_wrong_handshake_frame.data(), test_wrong_handshake_frame.size());
 }
 
 TEST_F(IncRouterTest, sendHeartbeat) {
@@ -270,7 +270,7 @@ TEST_F(IncRouterTest, sendHeartbeat) {
     EXPECT_EQ(router->sendHeartbeat(TARGET_NODE_MASTER_MCU, 0), E2E_E_INPUTERR_WRONG);
     stub.reset(E2E_P04Protect);
     
-    router->_protocol_version = IncProtoVersion::V00;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V00;
     EXPECT_EQ(router->sendHeartbeat(TARGET_NODE_MASTER_MCU, 0), ERR_CREATE_FRAME_FAILED);
 }
 
@@ -297,13 +297,8 @@ TEST_F(IncRouterTest, checkFrameValidation) {
     EXPECT_EQ(router->checkFrameValidation(false, false, test_frame_1, ch_id, msg_id), ERR_FRAME_LEN);
 }
 
-TEST_F(IncRouterTest, CalculateLoopbackDelay) {
-    router->_time_stamp_t1  = 0;
-    router->CalculateLoopbackDelay();
-}
-
 TEST_F(IncRouterTest, handleDownlinkMsg) {
-    router->_protocol_decided  = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V10;
     uint8_t test_data [] = "TEST";
     router->handleDownlinkMsg(TARGET_NODE_MASTER_MCU, true, CHAN_ID_INVALID, test_data, 4);
     router->initChannelDataPassageMap(router->_node_map[TARGET_NODE_MASTER_MCU]._map);
@@ -318,8 +313,7 @@ TEST_F(IncRouterTest, handleDownlinkMsg) {
     EXPECT_EQ(router->handleDownlinkMsg(TARGET_NODE_MASTER_MCU, false, CHAN_ID_INC_INTERNAL, test_data, 4), ERR_FILL_FRAME_FAILED);
     stub.reset(E2E_P04Protect);
 
-    router->_protocol_decided = true;
-    router->_protocol_version = IncProtoVersion::V00;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V00;
     EXPECT_EQ(router->handleDownlinkMsg(TARGET_NODE_MASTER_MCU, false, CHAN_ID_INC_INTERNAL, test_data, 4), ERR_CREATE_FRAME_FAILED);
 }
 
@@ -337,13 +331,11 @@ TEST_F(IncRouterTest, handleUplinkFrame) {
     router->handleUplinkFrame(TARGET_NODE_MASTER_MCU, handshakeFrame->_frame_data[0].data(), handshakeFrame->_frame_data[0].size());
 
     // ERR_PROTOCOL_VERSION
-    router->_protocol_version = IncProtoVersion::V00;
-    router->_protocol_decided = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V00;
     router->handleUplinkFrame(TARGET_NODE_MASTER_MCU, test_data, sizeof(test_data));
 
     // CHAN_ID_LOOPBACK_TEST
-    router->_protocol_version = IncProtoVersion::V10;
-    router->_protocol_decided = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V10;
     std::vector<uint8_t> test_loopback_data(10, 0xAA);
     std::shared_ptr<E2eHandler> loopback_e2e_handler = std::make_shared<E2eHandler>(CHAN_ID_LOOPBACK_TEST, E2E_ASYNC_DATA_ID);
     std::shared_ptr<IncFrameBase> test_loopback_frame = std::make_shared<IncFrameV10>(loopback_e2e_handler);
@@ -351,10 +343,10 @@ TEST_F(IncRouterTest, handleUplinkFrame) {
     test_loopback_frame->fillPayload(CHAN_ID_SYSTEM_STATE, test_loopback_data.data(), test_loopback_data.size());
     test_loopback_frame->fillPayload(CHAN_ID_INC_INTERNAL, test_loopback_data.data(), test_loopback_data.size());
     test_loopback_frame->fillPayload(CHAN_ID_INVALID, test_loopback_data.data(), test_loopback_data.size());
-    router->_time_stamp_t1 = 0;
-    IncMonitor::getInstance()->_in_delay_test = true;
+    IncMonitor::getInstance()->_delay_status_map[TARGET_NODE_MASTER_MCU].start_time = 0;
+    IncMonitor::getInstance()->_delay_status_map[TARGET_NODE_MASTER_MCU].inDelayTest = true;
     router->handleUplinkFrame(TARGET_NODE_MASTER_MCU, test_loopback_frame->_frame_data[0].data(), test_loopback_frame->_frame_data[0].size());
-    IncMonitor::getInstance()->_in_delay_test = false;
+    IncMonitor::getInstance()->_delay_status_map[TARGET_NODE_MASTER_MCU].inDelayTest = false;
     router->handleUplinkFrame(TARGET_NODE_MASTER_MCU, test_loopback_frame->_frame_data[0].data(), test_loopback_frame->_frame_data[0].size());
 
     router->handleUplinkFrame(TARGET_NODE_MASTER_MCU, test_loopback_frame->_frame_data[1].data(), test_loopback_frame->_frame_data[1].size());
@@ -397,16 +389,15 @@ TEST_F(IncRouterTest, handleUplinkFrameSync) {
     router->initChannelDataPassageMap(router->_node_map[TARGET_NODE_MASTER_MCU]._map);
     // upload data before handshake decided
     uint8_t test_data[] = "TEST";
-    router->_protocol_decided = false;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V_UNKNOWN;
     router->handleUplinkFrameSync(TARGET_NODE_MASTER_MCU, test_data, sizeof(test_data));
 
     // ERR_PROTOCOL_VERSION
-    router->_protocol_decided = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V10;
     router->handleUplinkFrameSync(TARGET_NODE_MASTER_MCU, test_data, sizeof(test_data));
 
     // FRAME_TYPE_SINGLE_DATA
-    router->_protocol_version = IncProtoVersion::V10;
-    router->_protocol_decided = true;
+    router->_node_map[TARGET_NODE_MASTER_MCU]._protocol_version = IncProtoVersion::V10;
     std::vector<uint8_t> test_loopback_data(30, 0xAA);
     std::shared_ptr<E2eHandler> loopback_e2e_handler = std::make_shared<E2eHandler>(CHAN_ID_LOOPBACK_TEST, E2E_SYNC_DATA_ID);
     std::shared_ptr<IncFrameBase> test_loopback_frame = std::make_shared<IncFrameV10>(loopback_e2e_handler);
@@ -419,14 +410,14 @@ TEST_F(IncRouterTest, handleUplinkFrameSync) {
 
     // FRAME_TYPE_ACK
     std::vector<uint8_t> test_ack_data(FRAME_OFFSET_PAYLOAD + PAYLOAD_LEN_ACK_FRAME, 0x0);
-    test_ack_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_ACK;
+    test_ack_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_ACK);
     test_ack_data[FRAME_OFFSET_INC_CH_ID] = CHAN_ID_LOOPBACK_TEST;
     test_ack_data[FRAME_OFFSET_E2E_LEN_LOW_BYTE_P04] = FRAME_OFFSET_PAYLOAD + PAYLOAD_LEN_ACK_FRAME;
     router->handleUplinkFrameSync(TARGET_NODE_MASTER_MCU, test_ack_data.data(), test_ack_data.size());
 
     // FRAME_TYPE_ACK error_package_size
     std::vector<uint8_t> test_ack_err_pack_size_data(FRAME_OFFSET_PAYLOAD + PAYLOAD_LEN_ACK_FRAME + 1, 0x0);
-    test_ack_err_pack_size_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_ACK;
+    test_ack_err_pack_size_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_ACK);
     test_ack_err_pack_size_data[FRAME_OFFSET_INC_CH_ID] = CHAN_ID_LOOPBACK_TEST;
     test_ack_err_pack_size_data[FRAME_OFFSET_E2E_LEN_LOW_BYTE_P04] = FRAME_OFFSET_PAYLOAD + PAYLOAD_LEN_ACK_FRAME + 1;
     router->handleUplinkFrameSync(TARGET_NODE_MASTER_MCU, test_ack_err_pack_size_data.data(), test_ack_err_pack_size_data.size());
@@ -436,7 +427,7 @@ TEST_F(IncRouterTest, handleUplinkFrameSync) {
 
     // unknow frame type
     std::vector<uint8_t> invalid_test_data(FRAME_OFFSET_PAYLOAD + 1, 0x0);
-    invalid_test_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_FLOW_CTRL;
+    invalid_test_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_FLOW_CTRL);
     invalid_test_data[FRAME_OFFSET_INC_CH_ID] = CHAN_ID_LOOPBACK_TEST;
     invalid_test_data[FRAME_OFFSET_E2E_LEN_LOW_BYTE_P04] = FRAME_OFFSET_PAYLOAD;
     router->handleUplinkFrameSync(TARGET_NODE_MASTER_MCU, invalid_test_data.data(), invalid_test_data.size());
