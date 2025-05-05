@@ -1,0 +1,4 @@
+include(neutrino_aos_toolchain_x86_64_qcc83_debug)
+
+[settings]
+build_type=Release
