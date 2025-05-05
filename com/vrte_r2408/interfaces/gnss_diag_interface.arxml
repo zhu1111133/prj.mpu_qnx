@@ -1086,6 +1086,37 @@
                       </SUB-ELEMENTS>
                       <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
                     </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                    <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      <SHORT-NAME>IDT_Struct_Gnss_MEData</SHORT-NAME>
+                      <CATEGORY>STRUCTURE</CATEGORY>
+                      <SUB-ELEMENTS>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>ObsCno_L1</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Val_Gnss_RefUnsignedCharType</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>TrackedSats_L1</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Val_Gnss_RefUnsignedCharType</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>ObsCno_L5</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Val_Gnss_RefUnsignedCharType</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                        <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          <SHORT-NAME>TrackedSats_L5</SHORT-NAME>
+                          <TYPE-REFERENCE>
+                            <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Val_Gnss_RefUnsignedCharType</TYPE-REFERENCE-REF>
+                          </TYPE-REFERENCE>
+                        </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      </SUB-ELEMENTS>
+                      <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                    </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                     <SERVICE-INTERFACE>
                       <SHORT-NAME>GnssDiagInfo</SHORT-NAME>
                       <NAMESPACES>
@@ -1169,6 +1200,16 @@
                             <ARGUMENT-DATA-PROTOTYPE>
                               <SHORT-NAME>lbanddata</SHORT-NAME>
                               <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Struct_Gnss_PmpMonData</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>getGnssMEDataInfo</SHORT-NAME>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>medata</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/Gnss/Diag/Interfaces/IDT_Struct_Gnss_MEData</TYPE-TREF>
                               <DIRECTION>OUT</DIRECTION>
                             </ARGUMENT-DATA-PROTOTYPE>
                           </ARGUMENTS>

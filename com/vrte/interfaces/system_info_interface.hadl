@@ -46,6 +46,13 @@ package com.bosch.wave3.sysinfo{
         Inactive_bootloaderVersion              of string     //0xF180
     }
 
+    typedef uint8_vec of vector<uint8_t>
+
+    typedef UNION_Type of variant<string, uint8_vec>
+
+
+
+
     interface SysInfoInterface namespace com.bosch.wave3.sysinfo {
         method GetSysInfo(out sysinfo of SysInfo)                                                      //static info
         method GetSparePartNumber(out sparePartNumber of string)                                       //0xF187
@@ -62,6 +69,10 @@ package com.bosch.wave3.sysinfo{
         method SetProductSerialNumber (in productSerialNumber of string, out result of SysInfoResult)  //0xFDF7
         method GetHardwareNumber (out hardwareNumber of string)                                        //0xF089
         method SetHardwareNumber (in hardwareNumber of string, out result of SysInfoResult)            //0xF089
+        
+        method GetByDID (in DID of string, out dataUnion of UNION_Type)                                        // DID Get General interface
+ 		method SetByDID (in DID of string, in dataUnion of UNION_Type, out result of SysInfoResult)            // DID Set General interface
+       
         method GetUpdateInfo(out updateInfo of UpdateInfo)                                             //used for OTAClient
         event SysInfoEvent of SysInfo
     }

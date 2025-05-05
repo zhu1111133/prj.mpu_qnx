@@ -128,7 +128,7 @@
                               <ARGUMENTS>
                                 <ARGUMENT-DATA-PROTOTYPE>
                                   <SHORT-NAME>ret</SHORT-NAME>
-                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/Hd/Map/Account/Error/Interfaces/HdMapAccountError</TYPE-TREF>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
                                   <DIRECTION>OUT</DIRECTION>
                                 </ARGUMENT-DATA-PROTOTYPE>
                               </ARGUMENTS>

@@ -1,5 +1,5 @@
 import AUTOSAR.StdTypes.bool
-
+import AUTOSAR.StdTypes.uint32_t
 
 package Hd.Map.Account.Error.Interfaces namespace hd.map.data{
 
@@ -15,7 +15,7 @@ package Hd.Map.Account.Error.Interfaces namespace hd.map.data{
 	}
 
 	interface Svi_HdMapDataDataTransfer namespace hd.map.data {
-        method HdMapAccountErrorData(out ret of HdMapAccountError)
+        method HdMapAccountErrorData(out ret of uint32_t)
     }
 }
 

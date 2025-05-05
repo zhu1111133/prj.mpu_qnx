@@ -27,7 +27,13 @@ package com.bosch.wave3.cameratest{
         IN_PROGESSS = 2
     }
 
+    typedef vector_result of vector<uint8_t>
+    typedef vector_test_result of vector<CAMERA_TEST_RESULT>
+
     interface CameraTestItf namespace com.bosch.wave3.cameratest{
         method DumpCameraYuv(in camera_id of CAMERA_TEST_ID, out result of CAMERA_TEST_RESULT, out path of string)
+        method GetSerDesPinstatus(out result of vector_result)
+        method GetFrameLostInfo(out result of vector_test_result)
+        method GetFrameRateInfo(out result of vector_test_result)
     }
 }
