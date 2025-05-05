@@ -40,7 +40,9 @@ bool EincTestCase::tcCheckChannelExist(void* arg)
     
     uint8_t ch_id = static_cast<uint8_t>(CHAN_ID_INVALID + 1);
 
-    for(; ch_id <= TOTAL_CHANNEL_NUM; ch_id ++)
+    std::vector<uint8_t> vec_ch_id;
+    EincConfig::getInstance()->getChannelIdSet(vec_ch_id);
+    for (auto ch_id : vec_ch_id)
     {
         if(EincConfig::getInstance()->isChannelOn(ch_id))
         {

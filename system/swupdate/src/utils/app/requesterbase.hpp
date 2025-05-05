@@ -66,7 +66,7 @@ private:
 
 template <typename T>
 RequesterBase<T>::RequesterBase(bosch::bsw::swupdate::log::Logger::Ptr& log, const String& name)
-    : m_log(log)
+    : m_log{log}
     , m_proxyName{name}
 {
 }

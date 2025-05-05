@@ -67,7 +67,7 @@ private:
     PhaseId activateRes(Message& msg);
     PhaseId getActiveBootChainRes(Message& msg);
     PhaseId updateFinish(Message& msg);
-    StsId finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId);
+    StsId finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "PhaseActivate"; }

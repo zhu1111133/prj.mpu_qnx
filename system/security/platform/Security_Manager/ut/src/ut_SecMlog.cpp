@@ -24,3 +24,8 @@ TEST_F(SecMLogTest, TestInit) {
     SecMLogInit();
     EXPECT_NE(secmLogger, nullptr);
 }
+
+TEST_F(SecMLogTest, TestInitNotnullptr) {
+    EXPECT_NE(secmLogger, nullptr);
+    SecMLogInit();
+}

@@ -21,14 +21,14 @@
 #include <atomic>
 
 
-namespace bosch{
-namespace hwmonitor{
+namespace bosch {
+namespace hwmonitor {
 
 CommuClient::CommuClient()
-    : HWMObject("Cpumonitor_diag")
-    , m_SocEventData_Proxy(nullptr)
+    : HWMObject{"Cpumonitor_diag"}
+    , m_SocEventData_Proxy{nullptr}
 {
-    // PRQA S 3881,2008,1724 EOF
+    // PRQA S 3881,2008,1724,4117 EOF
     ara::com::InstanceIdentifier l_instance("1");
     // Declaration of find service handler as lambda
     auto l_handler = [&]( ara::com::ServiceHandleContainer<rb::diag::proxy::Svi_SocEventDataProxy::HandleType> f_container, \

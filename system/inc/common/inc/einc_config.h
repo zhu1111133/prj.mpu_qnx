@@ -10,8 +10,8 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
-#ifndef _EINC_CONFIG_H_
-#define _EINC_CONFIG_H_ /*PRQA S 5003 ++*/
+#ifndef EINC_CONFIG_H_
+#define EINC_CONFIG_H_ /*PRQA S 5003 ++*/
 
 #include <string>
 #include <map>
@@ -28,88 +28,96 @@
 namespace wave3 {
 namespace einc {
 
-const uint8_t CHAN_ID_INVALID      = 0x00;
-const uint8_t CHAN_ID_SYSTEM_STATE = 0x01;
-const uint8_t CHAN_ID_VEHICLE_DATA = 0x02;
-const uint8_t CHAN_ID_VEHICLE_SET  = 0x03;
-const uint8_t CHAN_ID_MCU_LOG      = 0x04;
-const uint8_t CHAN_ID_DIAGNOSTIC   = 0x05;
-const uint8_t CHAN_ID_FM           = 0x06;   //diag fault management
-const uint8_t CHAN_ID_SW_UPDATE    = 0x07;
-const uint8_t CHAN_ID_SAFETY       = 0x08;
-const uint8_t CHAN_ID_LIFE_CYCLE   = 0x09;
-const uint8_t CHAN_ID_THERMAL      = 0x0a;
-const uint8_t CHAN_ID_SYSTEM_INFO  = 0x0b;
-const uint8_t CHAN_ID_CAMERA_CTRL  = 0x0c;
-const uint8_t CHAN_ID_TIMING_SYNC  = 0x0d;
-const uint8_t CHAN_ID_FCT          = 0x22;
-const uint8_t CHAN_ID_MAP_LOC      = 0x23;
-const uint8_t CHAN_ID_PARKING_SIT  = 0x24;
-const uint8_t CHAN_ID_PLANNING     = 0x25;
-const uint8_t CHAN_ID_SHADOW       = 0x26;
-const uint8_t CHAN_ID_LIPER        = 0x27;
-const uint8_t CHAN_ID_RADAR        = 0x28;
-const uint8_t CHAN_ID_LOOPBACK_TEST= 0x51;
-const uint8_t CHAN_ID_EINC_INTERNAL= 0x52;
-const uint8_t TOTAL_CHANNEL_NUM    = (CHAN_ID_EINC_INTERNAL - CHAN_ID_INVALID);
+constexpr uint8_t CHAN_ID_INVALID      = 0x00;
+constexpr uint8_t CHAN_ID_SYSTEM_STATE = 0x01;
+constexpr uint8_t CHAN_ID_VEHICLE_DATA = 0x02;
+constexpr uint8_t CHAN_ID_VEHICLE_SET  = 0x03;
+constexpr uint8_t CHAN_ID_MCU_LOG      = 0x04;
+constexpr uint8_t CHAN_ID_DIAGNOSTIC   = 0x05;
+constexpr uint8_t CHAN_ID_FM           = 0x06;   //diag fault management
+constexpr uint8_t CHAN_ID_SW_UPDATE    = 0x07;
+constexpr uint8_t CHAN_ID_SAFETY       = 0x08;
+constexpr uint8_t CHAN_ID_LIFE_CYCLE   = 0x09;
+constexpr uint8_t CHAN_ID_THERMAL      = 0x0a;
+constexpr uint8_t CHAN_ID_SYSTEM_INFO  = 0x0b;
+constexpr uint8_t CHAN_ID_CAMERA_CTRL  = 0x0c;
+constexpr uint8_t CHAN_ID_TIMING_SYNC  = 0x0d;
+constexpr uint8_t CHAN_ID_Doip_Route_Can = 0x0e;
+constexpr uint8_t CHAN_ID_FCT          = 0x22;
+constexpr uint8_t CHAN_ID_MAP_LOC      = 0x23;
+constexpr uint8_t CHAN_ID_PARKING_SIT  = 0x24;
+constexpr uint8_t CHAN_ID_PLANNING     = 0x25;
+constexpr uint8_t CHAN_ID_SHADOW       = 0x26;
+constexpr uint8_t CHAN_ID_LIPER        = 0x27;
+constexpr uint8_t CHAN_ID_RADAR        = 0x28;
+constexpr uint8_t CHAN_ID_LOOPBACK_TEST= 0x51;
+constexpr uint8_t CHAN_ID_EINC_INTERNAL= 0x52;
+constexpr uint8_t TOTAL_CHANNEL_NUM    = (CHAN_ID_EINC_INTERNAL - CHAN_ID_INVALID);
 
 
-const uint8_t TARGET_NODE_INVALID    = 0;
-const uint8_t TARGET_NODE_MASTER_SOC = 1;
-const uint8_t TARGET_NODE_MASTER_MCU = 2;
-const uint8_t TARGET_NODE_NUM        = (TARGET_NODE_MASTER_MCU - TARGET_NODE_INVALID);
+constexpr uint8_t TARGET_NODE_INVALID    = 0;
+constexpr uint8_t TARGET_NODE_MASTER_SOC = 1;
+constexpr uint8_t TARGET_NODE_MASTER_MCU = 2;
+
+constexpr uint8_t TARGET_NODE_NUM        = (TARGET_NODE_MASTER_MCU - TARGET_NODE_INVALID);
 
 #ifndef _UT_
-const char* const MASTER_SOC_IP = "10.43.0.28";
-const char* const MASTER_MCU_IP = "10.43.0.147";
+constexpr const char* MASTER_SOC_IP = "10.43.0.28";
+constexpr const char* MASTER_MCU_IP = "10.43.0.147";
 #else
-const char* const MASTER_SOC_IP = "127.0.0.1";
-const char* const MASTER_MCU_IP = "127.0.0.1";
+constexpr const char* MASTER_SOC_IP = "127.0.0.1";
+constexpr const char* MASTER_MCU_IP = "127.0.0.1";
 #endif
 
-const char* const UDP_LOOP_BACK_IP = "127.0.0.1";
-const uint16_t UDP_LOOP_BACK_PORT = 50007;
+#ifdef ZEEKR
+constexpr uint8_t TARGET_NODE_TC377      = 3;
+constexpr const char* TC377_IP = "10.43.0.148";
+#endif
 
-const int32_t CH_ON = 1;
-const int32_t CH_OFF = 0;
 
-const uint8_t CH_DIRECTION_BOTH = 0;
-const uint8_t CH_DIRECTION_OUT = 1;
-const uint8_t CH_DIRECTION_IN = 2;
+constexpr const char* UDP_LOOP_BACK_IP = "127.0.0.1";
+constexpr uint16_t UDP_LOOP_BACK_PORT = 50007;
 
-const uint8_t CH_PRIORITY_0 = 0;
-const uint8_t CH_PRIORITY_1 = 1;
-const uint8_t CH_PRIORITY_2 = 2;
+constexpr int32_t CH_ON = 1;
+constexpr int32_t CH_OFF = 0;
 
-const int32_t E2E_ON  = 1;
-const int32_t E2E_OFF = 0;
+constexpr uint8_t CH_DIRECTION_BOTH = 0;
+constexpr uint8_t CH_DIRECTION_OUT = 1;
+constexpr uint8_t CH_DIRECTION_IN = 2;
 
-const char* const EINC_DEFAULT_VER = "10";
+constexpr uint8_t CH_PRIORITY_0 = 0;
+constexpr uint8_t CH_PRIORITY_1 = 1;
+constexpr uint8_t CH_PRIORITY_2 = 2;
+
+constexpr int32_t E2E_ON  = 1;
+constexpr int32_t E2E_OFF = 0;
+
+constexpr const char* EINC_DEFAULT_VER = "10";
 const std::string EINC_VER_V00 = "00";
 const std::string EINC_VER_V10 = "10";
 
-const uint16_t INVALID_PORT_NUM   = 0x0000;
+constexpr uint16_t INVALID_PORT_NUM   = 0x0000;
 
-const int32_t MAX_CH_RESTORE_COUNT = 5;
+constexpr int32_t MAX_CH_RESTORE_COUNT = 5;
 
-typedef struct
+struct BasicChannelSetT
 {
     std::string ch_name;
     uint8_t     ch_id;
     std::string svc_identifier;
     bool        ch_on;
-} BasicChannelSetT;
+};
 
-typedef struct 
+struct BasicNodeSetT
 {
     std::string node_name;
     uint8_t     node_id;
     std::string ip;
     uint16_t    port1; /* UDP port */
     uint16_t    port2;
-} BasicNodeSetT;
+};
 
-typedef struct
+struct ChannelConfigT
 {
     std::string       ch_name;
     std::string       service_identifier;
@@ -119,19 +127,15 @@ typedef struct
     uint8_t           support_e2e;
     bool              ch_onoff;
     int32_t               ch_status; //totoal
-    int32_t               ch_status_master_mcu;
-    int32_t               ch_restore_cnt_master_mcu;
-    int32_t               ch_status_slave_mcu;
-    int32_t               ch_restore_cnt_slave_mcu;
-} ChannelConfigT;
+};
 
-typedef struct
+struct NodeConfigT
 {
     std::string       node_name;
     std::string       node_ip;
     uint16_t          udp_aasync_srv_port;
     uint16_t          udp_sssync_srv_port;
-} NodeConfigT;
+};
 
 /**
  * @brief Singleton class EincConfig
@@ -180,19 +184,18 @@ public:
     bool channelSupportE2E(uint8_t ch_id);
     uint8_t getChannelId(const std::string& ch_name);
 
-    void setChannelStatus(uint8_t node_id, uint8_t ch_id, int32_t status);
+    void setChannelStatus(uint8_t ch_id, int32_t status);
     int32_t getChannelStatus(uint8_t ch_id);
-    int32_t getChannelStatus(uint8_t node_id, uint8_t ch_id);
     bool isChannelOn(uint8_t ch_id);
 
-    void restoreChannelStatus(uint8_t node_id, uint8_t ch_id);
+    void restoreChannelStatus(uint8_t ch_id);
 
 private:
-    EincConfig();
-    ~EincConfig();
+    EincConfig() noexcept;
+    ~EincConfig() noexcept;
 
     EincConfig(const EincConfig&);
-    EincConfig& operator=(const EincConfig&);
+    EincConfig& operator=(const EincConfig&)&;
 
     static EincConfig *_instance;
     static std::once_flag   _flag;

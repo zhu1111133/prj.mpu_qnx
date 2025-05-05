@@ -42,6 +42,7 @@ Static Design on Detail Level
 -----------------------------
 
 Class diagram in A core is as below.
+
 .. image:: ../img/timesync_classdiagram.png
 
 
@@ -82,7 +83,7 @@ Dynamic Design on Detail Level
 
 For UTC time flow chart in A core is shown below.
 
-.. image:: ../img/timesync_utctime.png
+.. image:: ../img/timesync_utctime.drawio.png
 
 .. _swcdd-concurrency-threading-model:
 
@@ -107,8 +108,7 @@ via fork, spawn), if any.
 ======================= ======================= ======================= ==================================================
 Thread                  Process space           Started by              Description incl. concurrency issues
 ======================= ======================= ======================= ==================================================
-\                       \                       \                       \
-\                       \                       \                       \
+timesyncThread          sync time loop           main thread             Does not support concurrency
 ======================= ======================= ======================= ==================================================
 
 .. _swcdd-data-model-view:
@@ -217,14 +217,14 @@ Some hints how the table below can be filled:
      - File system rights
      - Deletion while SW update?
        |br| [yes/no]
-   * -
-     -
-     -
-     -
-     -
-     -
-     -
-     -
+   * - /opt/app/timesync/bin/Exe_Timesync
+     - Bin of TimeSync
+     - file
+     - 
+     - 
+     - 
+     - -rwxr-xr-x
+     - no
 
 
 .. CAUTION::
@@ -313,11 +313,11 @@ the Subsystem (table content to be adapted to the resources specified in SWAD ch
        |br| [MB]
      - GPU Memory
        |br| [MB]
-   * -
-     -
-     -
-     -
-     -
+   * - Exe_Timesync
+     - 0.0
+     - 620064 Bytes
+     - 5.125
+     - 0
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -369,9 +369,9 @@ locations.
    * - File
      - Directory
      - Description
-   * -
-     -
-     -
+   * - Exe_Timesync
+     - /opt/app/timesync/bin
+     - A service that provides timesync function
 
 .. _swcdd-security-user-and-groups:
 

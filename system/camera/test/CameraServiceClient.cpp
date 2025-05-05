@@ -3,9 +3,12 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <csignal>  /* PRQA S 5187 #RB_DEVIATION_PJ-W3_ascm_5187 */
+#if defined(__QNX__)
+#else
 #include <sys/syscall.h>
-#include <sys/mman.h>
 #include <libdrm/drm_fourcc.h>
+#endif
+#include <sys/mman.h>
 #include "MvcManager.hpp"
 #include "logger.hpp"
 
@@ -34,6 +37,12 @@ namespace Executable
         {
             case cm::CCmdLineParser::DumpCameraYuv:
                 return t_client.DumpCameraYuv(CAMERA_TEST_ID(parser.m_cam_id));
+            case cm::CCmdLineParser::GetSerDesPinstatus:
+                return t_client.GetSerDesPinstatus();
+            case cm::CCmdLineParser::GetFrameLostInfo:
+                return t_client.GetFrameLostInfo();
+            case cm::CCmdLineParser::GetFrameRateInfo:
+                return t_client.GetFrameRateInfo();
             default:
                 break;
         }

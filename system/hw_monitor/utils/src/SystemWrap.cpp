@@ -8,7 +8,7 @@ namespace bosch {
 namespace hwmonitor {
 namespace utils {
 static SystemWrapper ins{};
-class SystemWrapperPriv /*PRQA S 2609 EOF*/
+class SystemWrapperPriv /*PRQA S 2609, 4619 EOF*/
 {
 public:
     SystemWrapperPriv() = default;
@@ -29,7 +29,7 @@ public:
 
 
 SystemWrapper::SystemWrapper()
-: priv(new SystemWrapperPriv())
+: priv(new SystemWrapperPriv{})
 {}
 
 SystemWrapper::~SystemWrapper()

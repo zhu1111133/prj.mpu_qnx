@@ -62,8 +62,8 @@ ara::core::String ToString(const SafetyStatesVectorType& states)
 }
 
 VsmRequester::VsmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "VsmRequester")
-    , RequesterBase(paraRef.log, ota_const::VSM_PROXY_NAME)
+    : EventService{std::move(eventPtr), "VsmRequester"}
+    , RequesterBase{paraRef.log, ota_const::VSM_PROXY_NAME}
     , m_safetyConditions{{""}}
     , m_safetyState{SafetyStatesType::NotSupported}
     , m_paraRef{paraRef}

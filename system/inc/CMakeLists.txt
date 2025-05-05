@@ -23,12 +23,23 @@ set(CMAKE_INSTALL_PREFIX ${RB_ADCC_INSTALL_PATH})
 endif()
 
 
+if (DEFINED ENV{HR_TARGET_VENDOR})
+    message(STATUS ">>>> ---------------------HORIZON---------------------")
+    add_definitions(-DHORIZON)
+endif()
+
 
 # ENV for J6X project
 if (DEFINED ENV{RB_CUSTOMER_NAME})
-message(STATUS ">>>> ------------------------------------------")
-message(STATUS ">>>> RB_CUSTOMER_NAME:       $ENV{RB_CUSTOMER_NAME}")
-message(STATUS ">>>> ------------------------------------------")
+  message(STATUS ">>>> ------------------------------------------")
+  message(STATUS ">>>> RB_CUSTOMER_NAME:       $ENV{RB_CUSTOMER_NAME}")
+  message(STATUS ">>>> ------------------------------------------")
+
+  if ($ENV{RB_CUSTOMER_NAME} STREQUAL "zeekr_qnx")
+    add_definitions(-DZEEKR)
+  endif()
+
+  
   set(Vrte_cfg_path ${ROOT_PROJECT_PATH}/customers/$ENV{RB_CUSTOMER_NAME}/vrte_cfg/j6e_single_machine)
   set(Com_interface_path ${ROOT_PROJECT_PATH}/com/vrte/interfaces/)
   
@@ -57,6 +68,7 @@ if((DEFINED RB_CUSTOMER_NAME) AND (RB_CUSTOMER_NAME STREQUAL "Chery"))
   set(Vrte_cfg_path ${ROOT_PROJECT_PATH}/customers/Chery/vrte_cfg/e0x_eea5.x_machine)
   set(Com_interface_path ${ROOT_PROJECT_PATH}/com/interfaces/)
 add_definitions(-DVRTE_R2408)
+add_definitions(-DORIN)
 endif()
 
 
@@ -71,8 +83,24 @@ else()
     message(FATAL_ERROR "Unsupported operating system: ${CMAKE_SYSTEM_NAME}")
 endif()
 
+
+# RB_BUILD_TYPE
+# if defien RB_BUILD_TYPE and RB_BUILD_TYPE == debug   add define inject_fault
+if (DEFINED RB_BUILD_TYPE)
+    if (RB_BUILD_TYPE STREQUAL "debug")
+        add_definitions(-DINJECT_FAULT)
+        add_subdirectory(einc_client)
+    endif()
+endif()
+
+if (DEFINED ENV{HR_TARGET_MODE})
+    if ($ENV{RB_BUILD_TYPE} STREQUAL "debug")
+        add_definitions(-DINJECT_FAULT)
+        add_subdirectory(einc_client)
+    endif()
+endif()
+
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wconversion")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_subdirectory(einc_server)
 add_subdirectory(protocol)
-add_subdirectory(einc_client)

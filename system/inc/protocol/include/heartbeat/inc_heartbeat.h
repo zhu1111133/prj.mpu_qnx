@@ -20,12 +20,14 @@
 namespace platform {
 namespace inc {
 
+constexpr int32_t TIMEOUT_DURATION = 100; //unit 100ms
+
 class IRouter;
 
 class HeartbeatUnit {
 public:
     explicit HeartbeatUnit();
-    ~HeartbeatUnit();
+    ~HeartbeatUnit() = default;
 
     inline void resetCounter()
     {
@@ -39,14 +41,14 @@ public:
 
     inline void resetTimer()
     {
-        std::lock_guard<std::mutex> lck (_mtx_time_left);
+        const std::lock_guard<std::mutex> lck (_mtx_time_left);
         _time_left = TIMEOUT_DURATION;
     }
 
     inline int32_t decrTimeleft()
     {
         int32_t ret = 0;
-        std::lock_guard<std::mutex> lck (_mtx_time_left);
+        const std::lock_guard<std::mutex> lck (_mtx_time_left);
 
         -- _time_left;
 
@@ -74,7 +76,6 @@ public:
     void setRouter(std::shared_ptr<IRouter> router);
 
 private:
-    const int32_t TIMEOUT_DURATION = 100; //unit 100ms
     std::atomic<uint32_t> _counter;
     int32_t _time_left;
     std::mutex  _mtx_time_left{};
@@ -84,6 +85,9 @@ private:
     std::shared_ptr<IRouter> _router;
     std::unique_ptr<std::thread> _thread;
     uint8_t _node_id;
+
+    HeartbeatUnit(const HeartbeatUnit&);
+    HeartbeatUnit& operator=(const HeartbeatUnit&)&;
 };
 
 }

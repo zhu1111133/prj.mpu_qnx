@@ -12,7 +12,8 @@ namespace ipc
 enum class EDomain: uint8_t
 {
     MASTER_MCU = 0x02,
-    SLAVE_MCU  = 0x04,
+    SLAVE_MCU = 0x03,
+    SLAVE_SOC = 0x04,
 };
 
 /* EMsgID = EMsgType + subid
@@ -39,40 +40,33 @@ enum class EMsgID : uint8_t
     GEL_SOC_HEART_BEAT      = (GENERAL_MESSAGE  << 6) | 0x3FuL, //0x3F
 
     GEL_HOT_SWITCHED_SYS_MODE = (GENERAL_MESSAGE  << 6) | 0x28uL, //0x28 = 40 MCU sent
-    // PIS_STS_MSG             = 0x1C,   // magic number
-    // SYS_STS_MSG             = 0x1B,   // magic number
 
     REQ_SHUTDOWN_P1         = (REQUEST_MESSAGE  << 6) | 0x00uL, //0x40 = 64 MCU Request
     REQ_START_SYNC          = (REQUEST_MESSAGE  << 6) | 0x01uL, //0x41 = 65
-
-    // REQ_MODE_SET            = (REQUEST_MESSAGE  << 6) | 0x02uL, //0x42 = 66
-    // REQ_RESET               = (REQUEST_MESSAGE  << 6) | 0x03uL, //0x43 = 67
-    // REQ_TO_SWUPDATE         = (REQUEST_MESSAGE  << 6) | 0x04uL, //0x44 = 68
-
+    REQ_SET_MASTER_MCU_MODE = (REQUEST_MESSAGE  << 6) | 0x02uL, //0x42 = 66
+    REQ_GET_MASTER_MCU_MODE = (REQUEST_MESSAGE  << 6) | 0x03uL, //0x43 = 67
+    REQ_TO_SWUPDATE         = (REQUEST_MESSAGE  << 6) | 0x04uL, //0x44 = 68
     REQ_RCM                 = (REQUEST_MESSAGE  << 6) | 0x05uL, //0x45 = 69
     REQ_SHUTDOWN_P2         = (REQUEST_MESSAGE  << 6) | 0x06uL, //0x46 = 70 MCU Request
     REQ_SHUTDOWN_P1_DONE    = (REQUEST_MESSAGE  << 6) | 0x07uL, //0x47 = 71
     REQ_SHUTDOWN_P2_DONE    = (REQUEST_MESSAGE  << 6) | 0x08uL, //0x48 = 72
 
-    // REQ_MODE_GET            = (REQUEST_MESSAGE  << 6) | 0x09uL, //0x49 = 73
-    REQ_MODE_SET            = (REQUEST_MESSAGE  << 6) | 0x0BuL, //0x4B = 75
+    REQ_PLATFORM_START_SYNC = (REQUEST_MESSAGE  << 6) | 0x0AuL, //0x4A = 74
+    REQ_SET_MASTER_SOC_MODE = (REQUEST_MESSAGE  << 6) | 0x0BuL, //0x4B = 75
     REQ_RESET               = (REQUEST_MESSAGE  << 6) | 0x0CuL, //0x4C = 76
-    REQ_MODE_GET            = (REQUEST_MESSAGE  << 6) | 0x0DuL, //0x4D = 77
+    REQ_GET_MASTER_SOC_MODE = (REQUEST_MESSAGE  << 6) | 0x0DuL, //0x4D = 77
+    REQ_SET_PROXY_MCU_MODE  = (REQUEST_MESSAGE  << 6) | 0x0EuL, //0x4E = 78
+    REQ_GET_PROXY_MCU_MODE  = (REQUEST_MESSAGE  << 6) | 0x0FuL, //0x4F = 79
 
     RSP_SHUTDOWN_P1         = (RESPONSE_MESSAGE << 6) | 0x00uL, //0x80 = 128 SOC Response
     RSP_START_SYNC          = (RESPONSE_MESSAGE << 6) | 0x01uL, //0x81 = 129
-
-    // RSP_MODE_SET            = (RESPONSE_MESSAGE << 6) | 0x02uL, //0x82 = 130
-    // RSP_RESET               = (RESPONSE_MESSAGE << 6) | 0x03uL, //0x83 = 131
-    // RSP_TO_SWUPDATE         = (RESPONSE_MESSAGE << 6) | 0x04uL, //0x84 = 132
-    // RSP_RCM                 = (RESPONSE_MESSAGE << 6) | 0x05uL, //0x85 = 133
-
+    RSP_SET_MASTER_MCU_MODE = (RESPONSE_MESSAGE << 6) | 0x02uL, //0x42 = 66
+    RSP_GET_MASTER_MCU_MODE = (RESPONSE_MESSAGE << 6) | 0x03uL, //0x43 = 67
     RSP_SHUTDOWN_P2         = (RESPONSE_MESSAGE << 6) | 0x06uL, //0x86 = 134 SOC Response
     RSP_SHUTDOWN_P1_DONE    = (RESPONSE_MESSAGE << 6) | 0x07uL, //0x87 = 135
     RSP_SHUTDOWN_P2_DONE    = (RESPONSE_MESSAGE << 6) | 0x08uL, //0x88 = 136
-
-    // RSP_MODE_GET            = (RESPONSE_MESSAGE << 6) | 0x09uL, //0x89 = 137
-
+    RSP_SET_PROXY_MCU_MODE  = (RESPONSE_MESSAGE << 6) | 0x0EuL, //0x8E = 78
+    RSP_GET_PROXY_MCU_MODE  = (RESPONSE_MESSAGE << 6) | 0x0FuL, //0x8F = 79
     RSP_MODE_SET            = (RESPONSE_MESSAGE << 6) | 0x0BuL, //0x8B = 139
     RSP_RESET               = (RESPONSE_MESSAGE << 6) | 0x0CuL, //0x8C = 140
     RSP_MODE_GET            = (RESPONSE_MESSAGE << 6) | 0x0DuL, //0x8D = 141

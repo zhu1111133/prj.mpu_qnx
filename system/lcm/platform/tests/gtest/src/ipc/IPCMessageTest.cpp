@@ -7,7 +7,6 @@
 #include "MsgHandlerDummy.hpp"
 #include "inc/messages/EINCMsgCfg.hpp"
 
-
 #include "global_config.hpp"
 
 
@@ -46,6 +45,11 @@ TEST(Message, CreateAllIPCMsg)
         CFdbRawMsgBuilder builder;
         ipc::SocHeartMsg msg{};
         msg.serialize(builder);
+#ifdef ECU_EP_MASTER
+        EXPECT_EQ(msg.getDomain(), ipc::EDomain::MASTER_MCU);
+#else
+        EXPECT_EQ(msg.getDomain(), ipc::EDomain::SLAVE_MCU);
+#endif
     }
 
     {
@@ -67,19 +71,7 @@ TEST(Message, CreateAllIPCMsg)
         EXPECT_EQ(msg.getMessageId(), ipc::MessageId::PEER_ECU_MODE_GET_REQ);
     }
 
-#ifdef ECU_MODE_HAS_SLAVE
-    {
-        CFdbRawMsgParser parser;
-        uint8_t sub_id{0xFC};
-        std::vector<uint8_t> raw_data{sub_id};
-        parser.parse(raw_data.data(), raw_data.size());
 
-        ipc::ForwardFromMMcuMsg msg{};
-        assure_subclass_has_no_data_members(msg);
-        msg.deserialize(parser);
-        EXPECT_EQ(msg.GetSubId(), static_cast<ipc::MessageId>(sub_id));
-    }
-#endif
 
     {
         CFdbRawMsgParser parser;
@@ -129,12 +121,6 @@ TEST(Message, CreateAllIPCMsg)
     }
     {
         CFdbRawMsgParser parser;
-        ipc::ShutdownP2DoneRspMsg msg{};
-        assure_subclass_has_no_data_members(msg);
-        msg.deserialize(parser);
-    }
-    {
-        CFdbRawMsgParser parser;
         ipc::SysModeSetRspMsg msg{};
         assure_subclass_has_no_data_members(msg);
         msg.deserialize(parser);
@@ -154,22 +140,6 @@ TEST(Message, CreateAllIPCMsg)
 
     }
 
-#ifdef ECU_MODE_HAS_SLAVE
-    {
-        CFdbRawMsgParser parser;
-        ipc::PeerEcuModeRspMsg msg{};
-
-        uint8_t index{0x5};
-        uint8_t sys_mode{0x1};
-        std::vector<uint8_t> raw_data{index, sys_mode};
-        parser.parse(raw_data.data(), raw_data.size());
-
-        msg.deserialize(parser);
-        EXPECT_EQ(msg.GetIndex(), index);
-        EXPECT_EQ(msg.GetSocMode(), static_cast<ecu::SysModeType>(sys_mode));
-
-    }
-#endif
     {
         CFdbRawMsgBuilder builder;
 
@@ -212,23 +182,11 @@ TEST(Message, CreateAllIPCMsg)
         msg.serialize(builder);
     }
 
-    {
-        CFdbRawMsgBuilder builder;
-
-        ipc::ShutdownP2DoneReqMsg msg{};
-        msg.serialize(builder);
-    }
 
     {
-        CFdbRawMsgParser parser;
-        ipc::ShutdownP2ReqMsg msg{};
-        msg.deserialize(parser);
-    }
-
-    {
-        CFdbRawMsgBuilder builder;
-        ipc::ShutdownP2RspMsg msg{};
-        msg.serialize(builder);
+        //CFdbRawMsgParser parser;
+        //ipc::ShutdownP2ReqMsg msg{};
+        //msg.deserialize(parser);
     }
 
     {
@@ -244,24 +202,44 @@ TEST(Message, CreateAllIPCMsg)
     //     ipc::SysStsMsg msg{sys_sts};
     //     msg.serialize(builder);
     // }
-#ifdef ECU_MODE_HAS_SLAVE
+
     {
-        CFdbRawMsgBuilder builder;
-        uint8_t index{0};
-        stm::ecu::SysModeType sys_mode{ecu::SysModeType::On};
-        ipc::ForwardUpdatingProvidedSocModeReqMsg msg{index, sys_mode};
-        msg.getDomain();
-        msg.serialize(builder);
+        CFdbRawMsgParser parser;
+        ipc::SysModeRspMsg msg{};
+        msg.deserialize(parser);
+        EXPECT_EQ(msg.GetSysMode(), ecu::SysModeType::Reserved);
+    }
+
+    {
+        CFdbRawMsgParser parser;
+        ipc::HotSwitchedSysModeMsg msg{};
+        msg.deserialize(parser);
+        EXPECT_EQ(msg.GetSysMode(), ecu::SysModeType::Reserved);
     }
 
     {
         CFdbRawMsgBuilder builder;
-        uint8_t index{0};
-        stm::ecu::SysModeType sys_mode{ecu::SysModeType::On};
-        ipc::ForwardPeerEcuModeRspMsg msg{index, sys_mode};
-        msg.serialize(builder);
+        ipc::SysModeReqMsg msg{};
+        msg.ExtraSerialize(builder);
     }
-#endif
+
+    {
+        CFdbRawMsgParser parser;
+        ipc::StartUpSyncRspMsg msg{};
+        msg.deserialize(parser);
+    }
+
+    {
+        CFdbRawMsgBuilder builder;
+        ipc::StartUpSyncReqMsg msg{};
+        msg.ExtraSerialize(builder);
+    }
+
+    {
+        CFdbRawMsgParser parser;
+        ipc::ResetRspMsg msg{};
+        msg.deserialize(parser);
+    }
 }
 
 TEST(MessageRouter, Register)
@@ -280,6 +258,38 @@ TEST(MessageRouter, Register)
     router.RegisterHandler(dummy_handler);
 }
 
+TEST(MessageRouter, EnqueueMsg)
+{
+    ipc::MessageRouter router{};
+    IFdbMsgParser parser{};
+    EXPECT_FALSE(router.EnqueueMsg(0u, parser));
+}
+
+class EmptyInMessage : public ipc::IInMessage
+{
+public:
+    void deserialize(IFdbMsgParser &parser) override {
+    }
+
+    ~EmptyInMessage() noexcept override = default;
+
+    ipc::EMsgHandler getMsgHandler() const override {
+        return ipc::EMsgHandler::EINC;
+    }
+
+    ipc::MessageId getMessageId() const override {
+        return ipc::MessageId::SOC_HEART_BEAT;
+    }
+};
+
+TEST(MessageRouter, handleIPCMsg)
+{
+    ipc::MessageRouter router{};
+    router.RegisterMsgCbk(ipc::MessageId::SOC_HEART_BEAT, [](ipc::IInMessage&){});
+
+    router.handleIPCMsg(std::make_shared<EmptyInMessage>());
+}
+
 TEST(MessageRouter, SendMessage)
 {
     ipc::MessageRouter router{};
@@ -287,12 +297,17 @@ TEST(MessageRouter, SendMessage)
 
     ipc::DiagActiveMsg msg{};
 
-    dummy_handler._id = static_cast<uint8_t>(msg.getMsgHandler());
+    router.SendMessage(msg);
 
+    dummy_handler._id = static_cast<uint8_t>(msg.getMsgHandler());
     router.RegisterHandler(dummy_handler);
     router.SendMessage(msg);
 }
 
+TEST(MessageRouter, getInstance)
+{
+    EXPECT_TRUE(ipc::MessageRouter::getInstance());
+}
 
 TEST(RawDataProtocol, ParseGeneric)
 {
@@ -321,9 +336,7 @@ TEST(MessageRouter, ParseMMcuForwardingMsg)
 {
     ipc::MessageRouter router{};
 #ifdef ECU_EP_MASTER
-#ifdef ECU_MODE_HAS_SLAVE
-    router.RegisterMsgCreateFactory<ipc::ForwardFromMMcuMsg>(ipc::g_forward_2_soc_sub_id);
-#endif
+
     router.RegisterEincSubMsgCreateFactory<ipc::UpdatingProvidedSocModeReqMsg>(ipc::MessageId::UPDATEING_PROVIDED_SOC_MODE_REQ);
 #endif
     router.RegisterMsgCbk(ipc::MessageId::UPDATEING_PROVIDED_SOC_MODE_REQ, [](ipc::IInMessage&){});
@@ -332,17 +345,6 @@ TEST(MessageRouter, ParseMMcuForwardingMsg)
 
     router.Run();
 
-#ifdef ECU_MODE_HAS_SLAVE
-    ipc::RawDataProtocol protocol{router};
-    uint8_t msg_id{static_cast<uint8_t>(ipc::g_forward_2_soc_sub_id)};
-
-    uint8_t sub_id{static_cast<uint8_t>(ipc::MessageId::UPDATEING_PROVIDED_SOC_MODE_REQ)};
-    uint8_t index{0x5};
-    uint8_t sys_mode{0x1};
-    std::vector<uint8_t> raw_data{sub_id, index, sys_mode};
-
-    EXPECT_TRUE(protocol.Parse(msg_id, raw_data));
-#endif
     router.Stop();
 }
 
@@ -357,21 +359,7 @@ TEST(MessageRouter, HandleUnregisteredIPCMsg)
 TEST(MessageRouter, ParseMMcuForwardingMsgButSubIdDoesNotExist)
 {
     ipc::MessageRouter router{};
-#ifdef ECU_MODE_HAS_SLAVE
 
-    router.RegisterMsgCreateFactory<ipc::ForwardFromMMcuMsg>(ipc::g_forward_2_soc_sub_id);
-    router.Run();
-
-    ipc::RawDataProtocol protocol{router};
-    uint8_t msg_id{static_cast<uint8_t>(ipc::g_forward_2_soc_sub_id)};
-
-    uint8_t sub_id{static_cast<uint8_t>(ipc::MessageId::UPDATEING_PROVIDED_SOC_MODE_REQ)};
-    uint8_t index{0x5};
-    uint8_t sys_mode{0x1};
-    std::vector<uint8_t> raw_data{sub_id, index, sys_mode};
-
-    EXPECT_FALSE(protocol.Parse(msg_id, raw_data));
-#endif
     router.Stop();
 }
 

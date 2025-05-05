@@ -26,13 +26,13 @@ namespace stm
 namespace pm
 {
 
-PowerManager::PowerManager(IErrorReporter &error_reporter)
+PowerManager::PowerManager(IErrorReporter &error_reporter, msg_loop::EventHelper& f_event_helper)
 : IShutdownSignalReceiver()
 , IAppShutdownStateReceiver()
 , IBSWShutdownStateReceiver()
 , IMachineFgShutdownStateReceiver()
 , _error_reporter{error_reporter}
-, _event_helper{EventId::EventPowerManager}
+, _event_helper{f_event_helper}
 , _observers{}
 , _shutdown_type{ShutdownType::IDLE}
 {
@@ -122,7 +122,7 @@ void PowerManager::AddObserver(IPowerStateObserver *observer)
 
 void PowerManager::ShutdownSignalReceived()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         if (_shutdown_type != ShutdownType::IDLE) {
             LOG_ERROR << "expect ShutdownType::IDLE, actual: " << _shutdown_type;
@@ -146,7 +146,7 @@ void PowerManager::ShutdownSignalReceived()
 /*HlAPPFG, SYSMODEFG ,PLATFORMFG shutdown successfule or prepare shutdown timer timeout will go here*/
 void PowerManager::AppShutdownPhaseFinished()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         doAppShutdownPhaseFinished();
     };
@@ -187,7 +187,7 @@ void PowerManager::doAppShutdownPhaseFinished()
 /*HlAPPFG, SYSMODEFG ,PLATFORMFG shutdown successfule or prepare shutdown timer timeout will go here*/
 void PowerManager::BSWShutdownPhaseFinished()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         doBSWShutdownPhaseFinished();
     };
@@ -214,7 +214,7 @@ void PowerManager::doBSWShutdownPhaseFinished()
 
 void PowerManager::MachineFgShutdownPhaseFinished()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         doMachineFgShutdownPhaseFinished();
     };
@@ -238,7 +238,7 @@ void PowerManager::doMachineFgShutdownPhaseFinished()
 
 void PowerManager::P2ShutdownStart()
 {
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         doP2ShutdownStart();
     };

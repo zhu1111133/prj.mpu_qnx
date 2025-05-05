@@ -39,7 +39,6 @@
 #include "componentsmanager.hpp"
 #include "functionmanager.hpp"
 #include "componentParameterRef.hpp"
-#include "arapersistence.hpp"
 #include "jsonpersistence.hpp"
 #include "commonpath.hpp"
 #include "executable.hpp"
@@ -104,6 +103,7 @@ using bosch::bsw::UInt16;
 using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
+// PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
 int main(int argc, char* argv[])
 {
     try {

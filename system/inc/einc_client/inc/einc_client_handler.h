@@ -23,8 +23,7 @@
 #include "com/bosch/wave3/einc/eincinterface_proxy.h"
 #include "com/bosch/wave3/einc/eincinterface_common.h"
 
-#include "einc_monitor_shared.h"
-#include "einc_err_inject_shared.h"
+#include "monitor/inc_monitor_shared.h"
 
 namespace wave3 {
 namespace einc {
@@ -33,7 +32,7 @@ class ClientMonitorShm {
 public:
     static ClientMonitorShm& getInstance();
     void init();
-    void qry(uint8_t cmd);
+    void qry(uint8_t cmd, uint8_t node_id);
     void traceTransStatus() const;
     void traceDelayStatus() const;
     void traceEincErr() const;
@@ -50,7 +49,7 @@ private:
     
     sem_t                 *_monitor_sem;
     int32_t                   _shm_fd;   
-    MonitorShmT*          _monitor_shm;
+    platform::inc::MonitorShmT*          _monitor_shm;
 };
 
 class ClientErrInjectShm {
@@ -67,7 +66,7 @@ private:
     
     sem_t                 *_inject_sem;
     int32_t                   _shm_fd;   
-    ErrInjectShmT*          _inject_shm;
+    platform::inc::ErrInjectShmT*          _inject_shm;
 };
 
 class EincClientHandler

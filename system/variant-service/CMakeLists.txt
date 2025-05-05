@@ -16,9 +16,10 @@ message("RB_TARGET_VARIANT  is ${RB_TARGET_VARIANT} ")
 if(DEFINED RB_TARGET_VARIANT)
     set(PLATFORM_VAR "ORIN")
     message("platform is ORIN")
+    add_definitions("-D_VARIANT_SERVER_ORIN_")
 else()
     message("CUSTOMER_VARIANT:${CUSTOMER_VARIANT}")
-    if("${CUSTOMER_VARIANT}" MATCHES "zeekr_qnx")
+    if("${CUSTOMER_VARIANT}" MATCHES "zeekr_qnx" OR "${CUSTOMER_VARIANT}" MATCHES "dongfeng")
         set(PLATFORM_VAR "J6M")
         message("platform is J6M")
     else()
@@ -38,29 +39,14 @@ if(${PLATFORM_VAR} STREQUAL "J6E")
     set(INSTALL_PREFIX_VAR ${INSTALL_PATH})
     set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/interfaces)
     set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/executable/)
-    if(("${CMAKE_SYSTEM_NAME}" MATCHES "Linux"))
-        set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_linux_j6e/libjsoncpp.a)
-    else()
-        set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_qnx_j6e/libjsoncpp.a)
-    endif()
 elseif(${PLATFORM_VAR} STREQUAL "J6M")
     set(INSTALL_PREFIX_VAR ${INSTALL_PATH})
     set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/interfaces)
     set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/executable/)
-    if(("${CMAKE_SYSTEM_NAME}" MATCHES "Linux"))
-        set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_linux_j6e/libjsoncpp.a)
-    else()
-        set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_qnx_j6e/libjsoncpp.a)
-    endif()
 else()
     set(INSTALL_PREFIX_VAR ${RB_ADCC_INSTALL_PATH})
     set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/e0x_eea5.x_machine/interfaces)
     set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/e0x_eea5.x_machine/executable/)
-    if(("${CMAKE_SYSTEM_NAME}" MATCHES "Linux"))
-        # set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_linux_orin/libjsoncpp.a)
-    else()
-        set(JSONCPP_LIB ${CMAKE_CURRENT_LIST_DIR}/3rd/lib/aarch64_qnx_orin/libjsoncpp.a)
-    endif()
 endif()
 
 message("joe: ARXML_INTERFACE_ROOT_PATH is ${ARXML_INTERFACE_ROOT_PATH}")
@@ -69,6 +55,15 @@ message("joe: ROOT_PROJECT_PATH is ${ROOT_PROJECT_PATH}")
 
 # Change the name of the project and the executable name (project name = executable name)
 project(${PROJECT_NAME} LANGUAGES CXX)
+
+set(JSONCPP_SOURCE
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_tool.h
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_reader.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_valueiterator.inl
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_value.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_writer.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/version.h.in
+)
 
 set(CALIBRATION_SOURCE
     ${CMAKE_CURRENT_LIST_DIR}/server/calibration/CalibrationServer.cpp
@@ -100,7 +95,7 @@ FILE(GLOB_RECURSE LIBFS_SRC
     libfs/src/*.c
 )
 
-add_library(MSG_LIB STATIC ${MSG_SRC})
+add_library(MSG_LIB STATIC ${MSG_SRC} ${JSONCPP_SOURCE})
 add_library(fileStorage SHARED ${LIBFS_SRC})
 add_executable(test_fileStorage libfs/test/sample.cpp)
 target_include_directories(test_fileStorage
@@ -115,6 +110,7 @@ add_executable(${PROJECT_NAME}
     ${COM_SOURCE}
     ${CALIBRATION_SOURCE}
     ${PERSISTENCY_SOURCE}
+    # ${JSONCPP_SOURCE}
     #${MSG_SOURCE}
 )
 add_executable(${VariantClient} client/${VariantClient}.cpp)
@@ -180,13 +176,15 @@ target_include_directories(MSG_LIB
         ${CMAKE_BINARY_DIR}/gen/${SOFTWARE_COMPONENT_NAME}
         ${PROJ_ROOT}/../com/CEL/Component/_inc
         ${PROJ_ROOT}/../einc/common/inc
+        ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/include
+
 )
 
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         MSG_LIB
-        ${JSONCPP_LIB}
+        # ${JSONCPP_LIB}
 )
 
 target_include_directories(${PROJECT_NAME}

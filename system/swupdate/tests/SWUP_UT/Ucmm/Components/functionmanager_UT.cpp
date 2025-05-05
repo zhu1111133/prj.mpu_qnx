@@ -237,7 +237,7 @@ TEST_F(FunctionManagerTest, transferVehiclePackage)
     // transfer header
     {
         std::size_t transferSize = fileSize;
-        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(std::move(transferSize));
+        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(transferSize);
         SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
         ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         while (!ucmmProvider->recvRes) {
@@ -279,7 +279,7 @@ TEST_F(FunctionManagerTest, transferVehiclePackage)
             ByteVectorType vec(buf, buf + n);
             TransferIdType tid = transferId;
             UInt32 blockCounter = index;
-            auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+            auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
             SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
             ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             while (!ucmmProvider->recvRes) {
@@ -323,7 +323,7 @@ TEST_F(FunctionManagerTest, transferSoftwarePackage)
         std::size_t fileSize = swupdate::utl::fileGetSize(srcfile);
         // transfer vehiclepkg header
         std::size_t transferSize = fileSize;
-        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(std::move(transferSize));
+        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(transferSize);
         SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
         ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         while (!ucmmProvider->recvRes) {
@@ -355,7 +355,7 @@ TEST_F(FunctionManagerTest, transferSoftwarePackage)
                 ByteVectorType vec(buf, buf + n);
                 TransferIdType tid = transferId;
                 UInt32 blockCounter = index;
-                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
                 SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
                 ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
                 while (!ucmmProvider->recvRes) {
@@ -421,7 +421,7 @@ TEST_F(FunctionManagerTest, transferSoftwarePackage)
                 ByteVectorType vec(buf, buf + n);
                 TransferIdType tid = softwarePackageId;
                 UInt32 blockCounter = index;
-                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
                 SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
                 ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
                 while (!ucmmProvider->recvRes) {
@@ -461,7 +461,7 @@ TEST_F(FunctionManagerTest, processSoftwarePackage)
         std::size_t fileSize = swupdate::utl::fileGetSize(srcfile);
         // transfer vehiclepkg header
         std::size_t transferSize = fileSize;
-        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(std::move(transferSize));
+        std::unique_ptr<VpmTransferVehiclePackageReq> msgPtr = std::make_unique<VpmTransferVehiclePackageReq>(transferSize);
         SeqId id = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
         ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         while (!ucmmProvider->recvRes) {
@@ -493,7 +493,7 @@ TEST_F(FunctionManagerTest, processSoftwarePackage)
                 ByteVectorType vec(buf, buf + n);
                 TransferIdType tid = transferId;
                 UInt32 blockCounter = index;
-                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
                 SeqId sid = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
                 ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
                 while (!ucmmProvider->recvRes) {
@@ -559,7 +559,7 @@ TEST_F(FunctionManagerTest, processSoftwarePackage)
                 ByteVectorType vec(buf, buf + n);
                 TransferIdType tid = softwarePackageId;
                 UInt32 blockCounter = index;
-                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
                 SeqId sid = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
                 ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
                 while (!ucmmProvider->recvRes) {
@@ -644,7 +644,7 @@ TEST_F(FunctionManagerTest, processSoftwarePackage)
                 ByteVectorType vec(buf, buf + n);
                 TransferIdType tid = softwarePackageId;
                 UInt32 blockCounter = index;
-                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), std::move(blockCounter));
+                auto msgPtr = std::make_unique<VpmTransferDataReq>(std::move(tid), std::move(vec), blockCounter);
                 SeqId sid = ucmmProvider->getEvent().setMsgId(*msgPtr.get());
                 WarnL << "sid: " << sid;
                 ucmmProvider->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));

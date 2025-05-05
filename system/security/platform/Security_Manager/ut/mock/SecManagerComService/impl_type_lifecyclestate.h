@@ -22,10 +22,10 @@
  **********************************************************************************************************************/
 using LifecycleState = enum class LifecycleState:uint8_t {
                           RB_LIFECYCLE_STATE_INIT = 0U, 
-                          RB_LIFECYCLE_STATE_PRODUCTION, 
-                          RB_LIFECYCLE_STATE_CUSTOM, 
-                          RB_LIFECYCLE_STATE_SERIES, 
-                          RB_LIFECYCLE_STATE_RETURN, 
+                          RB_LIFECYCLE_STATE_PRODUCTION = 1U, 
+                          RB_LIFECYCLE_STATE_CUSTOM = 2U, 
+                          RB_LIFECYCLE_STATE_SERIES = 3U, 
+                          RB_LIFECYCLE_STATE_RETURN = 4U, 
                           RB_LIFECYCLE_STATE_INVALID = 0xffU
                         };
 

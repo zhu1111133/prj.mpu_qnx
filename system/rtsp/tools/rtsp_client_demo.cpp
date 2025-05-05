@@ -8,8 +8,8 @@
 #include "RtspServer.h"
 #include "MediaSession.h"
 #include "InetAddress.h"
-#include "H264FileMediaSource.h"
 #include "H264RtpSink.h"
+#include "RtspClient.h"
 
 int main(int argc, char* argv[])
 {
@@ -18,7 +18,10 @@ int main(int argc, char* argv[])
         std::cout<<"Usage: "<<argv[0]<<" <rtsp url>"<<std::endl;
         return -1;
     }
-    std::cout << "This feature is yet to be developed\n";
-
+    EventScheduler* scheduler = EventScheduler::createNew();
+    ThreadPool* threadPool = ThreadPool::createNew(2);
+    UsageEnvironment* env = UsageEnvironment::createNew(scheduler, threadPool);
+    RtspClient * client = RtspClient::createNew(argv[1],env);
+    client->openConnection();
     return 0;
 }

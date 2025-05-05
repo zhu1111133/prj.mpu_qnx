@@ -13,7 +13,7 @@
 
 if (ENABLE_RECOVERY)
     message(STATUS "=====>> Build C-Chain Application <<========" )
-    add_subdirectory(Recovery_Linux)
+    add_subdirectory(Recovery)
 endif(ENABLE_RECOVERY)
 
 if (ENABLE_BUILD_APP)

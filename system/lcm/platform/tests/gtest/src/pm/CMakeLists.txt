@@ -16,7 +16,7 @@ target_link_libraries(${POWER_MANAGER_LIB} PUBLIC
     STM::LOG
     STM::UTILITIES
     STM::IPC
-    STM::MSG_LOOP
-    STM::ESM)
+    STM::MSG_LOOP)
+    # STM::ESM)
 
 add_library(STM::POWER_MGR ALIAS ${POWER_MANAGER_LIB})

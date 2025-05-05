@@ -46,7 +46,7 @@ make_ut(
     LIBRARIES
         STM::MSG_LOOP
         STM::IPC
-        STM::MCU_PROXY
+        # STM::MCU_PROXY
         STM::UTILITIES
         STM::IPC_UT
         STM::MSG_LOOP_UT

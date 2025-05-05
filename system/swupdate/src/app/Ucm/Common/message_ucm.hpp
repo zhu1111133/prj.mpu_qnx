@@ -44,7 +44,7 @@ class MessageUcm : public Message
 {
 public:
     explicit MessageUcm(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 
@@ -64,7 +64,7 @@ class UcmTransferStartReq : public MessageUcm
 public:
     /// Default constructor.
     UcmTransferStartReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferStart))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferStart)}
     {
     }
 };
@@ -74,8 +74,8 @@ class UcmTransferStartRes : public MessageUcm
 public:
     /// Default constructor.
     explicit UcmTransferStartRes(bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart)}
+        , m_result{result}
     {
     }
 
@@ -93,9 +93,9 @@ class UcmTransferDataReq : public MessageUcm
 public:
     /// Default constructor.
     explicit UcmTransferDataReq(const std::vector<uint8_t>& data, UInt64 blockCounter)
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferData))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferData)}
         , m_data(data)
-        , m_blockCounter(blockCounter)
+        , m_blockCounter{blockCounter}
     {
     }
 
@@ -121,8 +121,8 @@ class UcmTransferDataRes : public MessageUcm
 public:
     /// Default constructor.
     explicit UcmTransferDataRes(bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferData))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferData)}
+        , m_result{result}
     {
     }
 
@@ -140,7 +140,7 @@ class UcmTransferExitReq : public MessageUcm
 public:
     /// Default constructor.
     UcmTransferExitReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferExit))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferExit)}
     {
     }
 };
@@ -150,7 +150,7 @@ class UcmTransferExitRes : public MessageUcm
 public:
     /// Default constructor.
     UcmTransferExitRes()
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferExit))
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferExit)}
     {
     }
 };
@@ -160,7 +160,7 @@ class UcmProcessSwPackageReq : public MessageUcm
 public:
     /// Default constructor.
     UcmProcessSwPackageReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmProcessSwPackage))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmProcessSwPackage)}
     {
     }
 
@@ -172,8 +172,8 @@ class UcmProcessSwPackageRes : public MessageUcm
 public:
     /// Default constructor.
     explicit UcmProcessSwPackageRes(Bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmProcessSwPackage))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmProcessSwPackage)}
+        , m_result{result}
     {
     }
 
@@ -191,7 +191,7 @@ class UcmGetUpgradeResultReq : public MessageUcm
 public:
     /// Default constructor.
     UcmGetUpgradeResultReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetUpgradeResult))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetUpgradeResult)}
     {
     }
 };
@@ -200,8 +200,8 @@ class UcmGetUpgradeResultRes : public MessageUcm
 {
 public:
     explicit UcmGetUpgradeResultRes(swupdate::com::UpgradeResultType result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetUpgradeResult))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetUpgradeResult)}
+        , m_result{result}
     {
     }
 
@@ -218,10 +218,10 @@ class UcmUpgradeResultNotify : public MessageUcm
 {
 public:
     explicit UcmUpgradeResultNotify(swupdate::com::UpgradeResultType result, swupdate::com::ErrorCode errorCode, UInt8 progress)
-        : MessageUcm(MessageInfo(MsgType::kEvtInd, MsgId::kPmCurrentStatus))
-        , m_result(result)
-        , m_errorCode(errorCode)
-        , m_progress(progress)
+        : MessageUcm{MessageInfo(MsgType::kEvtInd, MsgId::kPmCurrentStatus)}
+        , m_result{result}
+        , m_errorCode{errorCode}
+        , m_progress{progress}
     {
     }
 
@@ -251,7 +251,7 @@ class UcmActivateReq : public MessageUcm
 public:
     /// Default constructor.
     UcmActivateReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmActivate))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmActivate)}
     {
     }
 };
@@ -260,8 +260,8 @@ class UcmActivateRes : public MessageUcm
 {
 public:
     explicit UcmActivateRes(Bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmActivate))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmActivate)}
+        , m_result{result}
     {
     }
 
@@ -279,7 +279,7 @@ class UcmFinishReq : public MessageUcm
 public:
     /// Default constructor.
     UcmFinishReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmFinish))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmFinish)}
     {
     }
 };
@@ -288,8 +288,8 @@ class UcmFinishRes : public MessageUcm
 {
 public:
     explicit UcmFinishRes(Bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmFinish))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmFinish)}
+        , m_result{result}
     {
     }
 
@@ -307,7 +307,7 @@ class UcmRevertProcessedSwPackagesReq : public MessageUcm
 public:
     /// Default constructor.
     UcmRevertProcessedSwPackagesReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmRevertProcessedSwPackages))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmRevertProcessedSwPackages)}
     {
     }
 };
@@ -316,8 +316,8 @@ class UcmRevertProcessedSwPackagesRes : public MessageUcm
 {
 public:
     explicit UcmRevertProcessedSwPackagesRes(Bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmRevertProcessedSwPackages))
-        , m_result(result)
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmRevertProcessedSwPackages)}
+        , m_result{result}
     {
     }
 
@@ -334,7 +334,7 @@ class UcmRollbackReq : public MessageUcm
 {
 public:
     UcmRollbackReq()
-        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmRollback))
+        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmRollback)}
     {
     }
 };
@@ -343,7 +343,7 @@ class UcmRollbackRes : public MessageUcm
 {
 public:
     explicit UcmRollbackRes(Bool result)
-        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmRollback))
+        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmRollback)}
         , m_result{result}
     {
     }

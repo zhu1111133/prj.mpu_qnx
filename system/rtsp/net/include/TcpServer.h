@@ -6,8 +6,6 @@
 #include "InetAddress.h"
 #include "TcpConnection.h"
 
-//class TcpConnection;
-
 class TcpServer
 {
 public:
@@ -18,15 +16,12 @@ public:
 protected:
     TcpServer(UsageEnvironment* env, const Ipv4Address& addr);
     virtual void handleNewConnection(int connfd) = 0;
-    //virtual void handleDisconnection(int sockfd);
 
 private:
     static void newConnectionCallback(void* arg, int connfd);
-    //static void disconnectionCallback(void* arg, int sockfd);
 
 protected:
     UsageEnvironment* mEnv;
-    Acceptor* mAcceptor;
-    Ipv4Address mAddr;
-//    std::map<int, TcpConnection*> mTcpConnections;
+    Acceptor*         mAcceptor;
+    Ipv4Address       mAddr;
 };

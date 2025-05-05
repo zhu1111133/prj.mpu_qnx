@@ -41,7 +41,7 @@ private:
     bool findAndSubscribeToGnss();
     uint16_t convertSensorId(const std::vector<SensorId>& ids);
     uint32_t convertCameraCalibError(const std::vector<CalibError>& calibError);
-    uint32_t convertImuCalibError(const std::vector<imu_CalibError>& calibError);
+    uint32_t convertImuCalibError(const std::vector<imu_CalibError>& imu_calibError);
     void convertVectorSensorToVectorU8(const DeltaSensorExtrinsic& input, const ResultStatus& input1, std::vector<uint8_t>& output);
     uint16_t convertdoubleRxRyRzToUint16_t(const double& in);   /*PRQA S 2446 # RB_DEVIATION_PJ-W3_qac_2446*/
     uint16_t convertdoubleTxTyTzToUint16_t(const double& in);   /*PRQA S 2446 # RB_DEVIATION_PJ-W3_qac_2446*/
@@ -61,12 +61,15 @@ public:
     }
 
     //DID
-    bool getHdMapAccountErrorData(std::vector<uint8_t>& status);
+    bool getHdMapAccountErrorData(uint32_t& mapError);
     bool getEolCalibResult(std::vector<uint8_t>& status);
     bool getImuCalibResult(std::vector<uint8_t>& status);
     bool getGnssInfo(std::vector<uint8_t>& gnssInfo);
     bool getImuInfo(std::vector<uint8_t>& imuInfo);
     bool getGnssLBandInfo(std::vector<uint8_t>& data);
+    #ifdef jetour_qnx
+    bool getGnssMEDataInfo(std::vector<uint8_t>& data);
+    #endif
     //RID
     bool calibrationEolAlignment(const std::vector<uint8_t>& sensorinfo, std::vector<uint8_t>& eolcalibresult);
     bool calibrationEolAlignmentResult(std::vector<uint8_t>& eolcalibresult);

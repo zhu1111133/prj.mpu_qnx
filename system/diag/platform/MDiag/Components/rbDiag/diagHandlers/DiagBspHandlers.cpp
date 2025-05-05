@@ -26,7 +26,7 @@ namespace Bsp{
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSOCPinStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::vector<uint8_t> resp;
 #ifdef QNX_ENABLED
@@ -50,7 +50,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSOCPinStatus)
         if(value < 0)
         {
             DIAG_LOG_E << "ReadSOCPinStatus value is invalid" ;
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             return retCode;
         }
 
@@ -63,36 +63,37 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSOCPinStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadUfsHealthData)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::vector<uint8_t> health_data_vector(UFS_HEALTH_DATA_SIZE);
 #ifdef QNX_ENABLED
     // get UFS health data from get_ufs_health_monitor_data and convert to structure
-    unsigned char UfsHealthInfo[4096];
-    ufs_health stUfsHealthInfo;
-    int32_t length = get_ufs_health_monitor_data (UfsHealthInfo,sizeof(UfsHealthInfo),0,0);
+    unsigned char UfsHealthInfo[4096] = {0};
+    ufs_health stUfsHealthInfo{}; /*PRQA S 0045 # RB_DEVIATION_PJ-W3_qac_0045*/ //PRQA S 2427 #RB_DEVIATION_PJ-W3_qacpp_2427
+    constexpr int DEFAULT_PARAM = 0;
+    const int32_t length = get_ufs_health_monitor_data(reinterpret_cast<unsigned char*>(UfsHealthInfo), sizeof(UfsHealthInfo), nullptr, DEFAULT_PARAM); /*PRQA S 0400 # RB_DEVIATION_PJ-W3_qac_0400*/
     if (length <= -1)
     {
         DIAG_LOG_E << "Error detected while reading health information";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
-    memcpy(&stUfsHealthInfo,UfsHealthInfo,length < (int32_t)sizeof(struct ufs_health)?length:sizeof(struct ufs_health));
+    memcpy(&stUfsHealthInfo, static_cast<const void*>(UfsHealthInfo),length < (int32_t)sizeof(struct ufs_health)?length:sizeof(struct ufs_health));
     // copy UFS data into a vector
-    DIAG_LOG_D << "stUfsHealthInfo.u8VendorName " << stUfsHealthInfo.u8VendorName;
-    DIAG_LOG_D << "stUfsHealthInfo.u8productID " << stUfsHealthInfo.u8productID;
-    DIAG_LOG_D << "stUfsHealthInfo.u8RevLevel " << stUfsHealthInfo.u8RevLevel;
-    DIAG_LOG_D << "stUfsHealthInfo.u8SerialNo " << stUfsHealthInfo.u8SerialNo;
+    DIAG_LOG_D << "stUfsHealthInfo.u8VendorName " << reinterpret_cast<const char*>(stUfsHealthInfo.u8VendorName);
+    DIAG_LOG_D << "stUfsHealthInfo.u8productID " << reinterpret_cast<const char*>(stUfsHealthInfo.u8productID);
+    DIAG_LOG_D << "stUfsHealthInfo.u8RevLevel " << reinterpret_cast<const char*>(stUfsHealthInfo.u8RevLevel);
+    DIAG_LOG_D << "stUfsHealthInfo.u8SerialNo " << reinterpret_cast<const char*>(stUfsHealthInfo.u8SerialNo);
     DIAG_LOG_D << "stUfsHealthInfo.u8bPreEOLInfo " << stUfsHealthInfo.u8bPreEOLInfo;
     DIAG_LOG_D << "stUfsHealthInfo.u8bDeviceLifeTimeEstA " << stUfsHealthInfo.u8bDeviceLifeTimeEstA;
     DIAG_LOG_D << "stUfsHealthInfo.u8bDeviceLifeTimeEstB " << stUfsHealthInfo.u8bDeviceLifeTimeEstB;
     DIAG_LOG_D << "stUfsHealthInfo.u32RunTimeBBCnt " << stUfsHealthInfo.u32RunTimeBBCnt;
     DIAG_LOG_D << "stUfsHealthInfo.u32UECCCnt " << stUfsHealthInfo.u32UECCCnt;
 
-    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_VENDOR_NAME, stUfsHealthInfo.u8VendorName, INQUIRY_CMD_RESP_UFS_VENDOR_IDENTIFICATION_LEN + 1);
-    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_PRODUCT_ID, stUfsHealthInfo.u8productID, INQUIRY_CMD_RESP_UFS_PRODUCT_IDENTIFICATION_LEN + 1);
-    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_REVISION_LEVEL, stUfsHealthInfo.u8RevLevel, INQUIRY_CMD_RESP_UFS_PRODUCT_REV_LEVEL_LEN + 1);
-    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_SERIAL_NO, stUfsHealthInfo.u8SerialNo, INQUIRY_CMD_RESP_UFS_SERIAL_NO_LEN + 1);
+    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_VENDOR_NAME, (const unsigned char*)stUfsHealthInfo.u8VendorName, INQUIRY_CMD_RESP_UFS_VENDOR_IDENTIFICATION_LEN + 1);
+    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_PRODUCT_ID, (const unsigned char*)stUfsHealthInfo.u8productID, INQUIRY_CMD_RESP_UFS_PRODUCT_IDENTIFICATION_LEN + 1);
+    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_REVISION_LEVEL, (const unsigned char*)stUfsHealthInfo.u8RevLevel, INQUIRY_CMD_RESP_UFS_PRODUCT_REV_LEVEL_LEN + 1);
+    memcpy(health_data_vector.data() + UFS_HEALTH_DATA_START_INDEX_SERIAL_NO, (const unsigned char*)stUfsHealthInfo.u8SerialNo, INQUIRY_CMD_RESP_UFS_SERIAL_NO_LEN + 1);
     health_data_vector[UFS_HEALTH_DATA_START_INDEX_PRE_EOL_INFO] = stUfsHealthInfo.u8bPreEOLInfo;
     health_data_vector[UFS_HEALTH_DATA_START_INDEX_LIFE_TIME_ESTA] = stUfsHealthInfo.u8bDeviceLifeTimeEstA;
     health_data_vector[UFS_HEALTH_DATA_START_INDEX_LIFE_TIME_ESTB] = stUfsHealthInfo.u8bDeviceLifeTimeEstB;

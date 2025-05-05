@@ -104,7 +104,7 @@ TEST_F(EvmDebounceTest, SetAndGetEventStatus)
         static int times = 0;
         ++times;
         std::cout << "called times:" << times << std::endl;
-        std::cout << "[event, status]:" << "[" << event << "," << status << "]" << std::endl;
+        std::cout << "[event, status]:" << "[" << event << "," << static_cast<uint8_t>(status) << "]" << std::endl;
         return evtHandler.matureEvtObserver(event, status);
     };
     mTestee.registMatureEventHandler(matureEventHandler);

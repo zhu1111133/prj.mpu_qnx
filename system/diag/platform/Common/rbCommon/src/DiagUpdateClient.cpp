@@ -14,7 +14,7 @@
 #include "DiagLog.h"
 #include "PromiseNoException.h"
 #include "ara/core/future.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF */
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -27,10 +27,7 @@ using sw::update::interfaces::OutputTransferData;
 using sw::update::interfaces::OutputTransferExit;
 std::unique_ptr<sw::update::interfaces::proxy::Swdl_InterfaceProxy> DiagUpdateClient::m_update_Proxy = nullptr;
 
-DiagUpdateClient::DiagUpdateClient()
-{
-    
-}
+DiagUpdateClient::DiagUpdateClient() = default;
 
 DiagUpdateClient::~DiagUpdateClient()
 {
@@ -40,7 +37,7 @@ DiagUpdateClient::~DiagUpdateClient()
     }
 }
 
-bool DiagUpdateClient::findAndSubscribeUpdate(void)
+bool DiagUpdateClient::findAndSubscribeUpdate(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     bool ret{false};
 
@@ -84,7 +81,7 @@ bool DiagUpdateClient::ReadDataById(const uint16_t id, std::vector<uint8_t>& dat
     }
     DIAG_LOG_I << "[DiagUpdateClient]  ReadDataById()";
     auto dataFuture = m_update_Proxy->ReadDataById(id);
-    OutputReadDataById output;
+    OutputReadDataById output{};
     if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;
@@ -116,8 +113,8 @@ bool DiagUpdateClient::WriteDataById(const uint16_t id, const std::vector<uint8_
         return isSuccess;
     }
     DIAG_LOG_I << "[DiagUpdateClient]  WriteDataById()";
-    auto dataFuture = m_update_Proxy->WriteDataById(id,std::move(data));
-    OutputWriteDataById output;
+    auto dataFuture = m_update_Proxy->WriteDataById(id,data);
+    OutputWriteDataById output{};
     if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;
@@ -147,9 +144,9 @@ bool DiagUpdateClient::RoutineControl(const uint16_t routineId,  const uint8_t s
         return isSuccess;
     }
     DIAG_LOG_I << "[DiagUpdateClient]  RoutineControl()";
-    auto dataFuture = m_update_Proxy->RoutineControl(routineId,ssid,std::move(indata));
-    OutputRoutineControl output;
-    if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
+    auto dataFuture = m_update_Proxy->RoutineControl(routineId,ssid,indata);
+    OutputRoutineControl output{};
+    if (getFutureResult(output, std::move(dataFuture), 3600000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;
         if(status != 0)
@@ -179,8 +176,8 @@ bool DiagUpdateClient::TransferDataRequest(const uint8_t data_format,  const uin
         DIAG_LOG_E << "[DiagUpdateClient] TransferDataRequest() could not find updateInterface";
         return isSuccess;
     }
-    auto dataFuture = m_update_Proxy->TransferDataRequest(data_format,address_and_length_format,std::move(data));
-    OutputTransferDataRequest output;
+    auto dataFuture = m_update_Proxy->TransferDataRequest(data_format,address_and_length_format,data);
+    OutputTransferDataRequest output{};
     if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;
@@ -209,8 +206,8 @@ bool DiagUpdateClient::TransferData(const std::vector<uint8_t>& transfer_data, s
         DIAG_LOG_E << "[DiagUpdateClient] TransferData() could not find updateInterface";
         return isSuccess;
     }
-    auto dataFuture = m_update_Proxy->TransferData(std::move(transfer_data));
-    OutputTransferData output;
+    auto dataFuture = m_update_Proxy->TransferData(transfer_data);
+    OutputTransferData output{};
     if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;
@@ -241,7 +238,7 @@ bool DiagUpdateClient::TransferExit(std::vector<uint8_t>& outdata)
         return isSuccess;
     }
     auto dataFuture = m_update_Proxy->TransferExit();
-    OutputTransferExit output;
+    OutputTransferExit output{};
     if (getFutureResult(output, std::move(dataFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto status = output.result;

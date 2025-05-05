@@ -14,6 +14,7 @@
 #include "CommandParser.hpp"
 
 #include "ecu_state/EcuState_Enum.hpp"
+#include "ara/sm/impl_type_diagresettype.h"
 
 namespace stm
 {
@@ -35,6 +36,8 @@ class LcmTester
     DELETE_COPY_MOVE_CONSTRUCTORS_AND_ASSIGNMENT_OPS(LcmTester);
 
     bool SetSocMode(const std::string &sys_mode);
+    bool DiagResetRequest(const std::string &reset_Type);
+
     bool GetVMState();
     bool GetECUState();
 
@@ -51,7 +54,7 @@ class LcmTester
     }
 
     void Execute(const std::string &command_name, const std::string &command_type, ParamType args);
-
+    ara::sm::diagResetType Str2ResetType(const std::string& f_ResetStr);
 private:
     msg_loop::EventLoop _event_loop;
     LcmCore _core;

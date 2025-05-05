@@ -101,7 +101,13 @@ bool EthernetUtilsImpl::SetVlan69Ip(const std::string &ip)
         return false;
     }
     //const char* cmd1 = "ip=$(cat /opt/app/dvServer/bin/dv_file/ip.txt)\nexport SOCK=/sock4\nifconfig vlan69 $ip netmask 255.255.255.0\n";
+#ifdef VLAN_4
+    const char* cmd1 = "ip=$(cat /opt/app/dvServer/bin/ip.txt)\nifconfig vlan4 $ip netmask 255.255.255.0\n";
+#elif ETH_0
+    const char* cmd1 = "ip=$(cat /opt/app/dvServer/bin/ip.txt)\nifconfig eth0 $ip netmask 255.255.255.0\n";
+#else
     const char* cmd1 = "ip=$(cat /opt/app/dvServer/bin/ip.txt)\nifconfig vlan69 $ip netmask 255.255.255.0\n";
+#endif
     fwrite(cmd1, sizeof(char), strlen(cmd1), file);
     if (fsync(fileno(file)) != 0)
     {

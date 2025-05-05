@@ -12,7 +12,7 @@
  * @}
  */
 
-#include <cstdio> /* PRQA S 5188 ++ #RB_DEVIATION_PJ-W3_qacpp_5188 */
+//#include <cstdio> /* PRQA S 5188 ++ #RB_DEVIATION_PJ-W3_qacpp_5188 */
 #include "MemoryMonitor.h"
 #include "SystemWrap.h"
 #include "EplReporter.h"

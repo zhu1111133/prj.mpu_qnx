@@ -33,7 +33,7 @@ public:
         _collector = &collector;
     }
 
-    msg_loop::EventHelper& _getEventHelper()
+    msg_loop::EventHelper& _getEventHelper() &
     {
         return _event_helper;
     }

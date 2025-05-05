@@ -1,21 +1,6 @@
 cmake_minimum_required(VERSION 3.0.0)
 
 project(inc VERSION 0.0.1 LANGUAGES CXX)
-
-# import ara::log
-find_package(log-framework-if CONFIG REQUIRED)
-list(APPEND AP_INC_LIST ${LOG_FRAMEWORK_IF_INCLUDE_DIRS})
-link_directories(${LOG_FRAMEWORK_IF_LIBRARY_DIRS})
-list(APPEND AP_LIB_LIST ${LOG_FRAMEWORK_IF_LIBRARIES})
-message(STATUS "LOG_FRAMEWORK_IF_INCLUDE_DIRS=${LOG_FRAMEWORK_IF_INCLUDE_DIRS}")
-
-# import ara::core
-find_package(log-framework-core CONFIG REQUIRED)
-list(APPEND AP_INC_LIST ${CORE_TYPES_INCLUDE_DIRS})
-link_directories(${CORE_TYPES_LIBRARY_DIRS})
-list(APPEND AP_LIB_LIST ${CORE_TYPES_LIBRARIES})
-message(STATUS "CORE_TYPES_INCLUDE_DIRS=${CORE_TYPES_INCLUDE_DIRS}")
-
 # import vrte_crc_lib
 find_package(vrte_crc_lib CONFIG REQUIRED)
 list(APPEND AP_INC_LIST ${VRTE_CRC_LIB_INCLUDE_DIRS})

@@ -16,7 +16,7 @@ message(STATUS "CMAKE_SOURCE_DIR:${CMAKE_SOURCE_DIR}")
 message(STATUS "CMAKE_CURRENT_SOURCE_DIR:${CMAKE_CURRENT_SOURCE_DIR}")
 message(STATUS "GTEST_PATH:${GTEST_PATH}")
 
-add_definitions(-DINC_UT)
+add_definitions(-D INC_UT)
 
 set(INC_SO_UNIT_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/logger/inc_so_ut_long_file_name_test.cpp

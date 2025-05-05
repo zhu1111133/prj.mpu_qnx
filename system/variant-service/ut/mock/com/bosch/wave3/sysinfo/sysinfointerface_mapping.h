@@ -51,17 +51,21 @@ static ::com::config::ipc::Method SysInfoInterface_MethodConfigs[]
     {"GetSysInfo", 0, true, 10240, 10240},
     {"GetSparePartNumber", 1, true, 10240, 10240},
     {"SetSparePartNumber", 2, true, 10240, 10240},
-    {"GetEcuSerialNumber", 3, true, 10240, 10240},
-    {"SetEcuSerialNumber", 4, true, 10240, 10240},
-    {"GetVinDataIdentifier", 5, true, 10240, 10240},
-    {"SetVinDataIdentifier", 6, true, 10240, 10240},
-    {"GetProductPartNumber", 7, true, 10240, 10240},
-    {"SetProductPartNumber", 8, true, 10240, 10240},
-    {"GetProductSerialNumber", 9, true, 10240, 10240},
-    {"SetProductSerialNumber", 10, true, 10240, 10240},
-    {"GetHardwareNumber", 11, true, 10240, 10240},
-    {"SetHardwareNumber", 12, true, 10240, 10240},
-    {"GetUpdateInfo", 13, true, 10240, 10240}
+    {"GetSoftwarePartNumber", 3, true, 10240, 10240},
+    {"SetSoftwarePartNumber", 4, true, 10240, 10240},
+    {"GetEcuSerialNumber", 5, true, 10240, 10240},
+    {"SetEcuSerialNumber", 6, true, 10240, 10240},
+    {"GetVinDataIdentifier", 7, true, 10240, 10240},
+    {"SetVinDataIdentifier", 8, true, 10240, 10240},
+    {"GetProductPartNumber", 9, true, 10240, 10240},
+    {"SetProductPartNumber", 10, true, 10240, 10240},
+    {"GetProductSerialNumber", 11, true, 10240, 10240},
+    {"SetProductSerialNumber", 12, true, 10240, 10240},
+    {"GetHardwareNumber", 13, true, 10240, 10240},
+    {"SetHardwareNumber", 14, true, 10240, 10240},
+    {"GetByDID", 15, true, 10240, 10240},
+    {"SetByDID", 16, true, 10240, 10240},
+    {"GetUpdateInfo", 17, true, 10240, 10240}
 };
 
 

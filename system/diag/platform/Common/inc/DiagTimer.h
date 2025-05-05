@@ -10,7 +10,7 @@ namespace Diag
 {
 
 static constexpr uint32_t DIAG_TIMER_MIN_INTERVAL = 10u;
-enum TimerType : uint8_t
+enum class TimerType : uint8_t
 {
     TIMER_TYPE_ONCE = 0,
     TIMER_TYPE_INFINITY
@@ -36,8 +36,8 @@ private:
     uint32_t mInterval;
     SteadyClock mStartTime;
     TimerType mType;
-    bool mbStart = false;
-    std::unique_ptr<std::thread> mpThread = nullptr;
+    bool mbStart{false};
+    std::unique_ptr<std::thread> mpThread{nullptr};
 };
 
 }   // end of namespace Diag

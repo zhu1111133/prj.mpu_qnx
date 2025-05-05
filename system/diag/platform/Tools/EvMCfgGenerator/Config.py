@@ -1,17 +1,18 @@
 from enum import Enum
 
-event_file_relative_path = "../../../jetour/EvM/Requirement/02 January 2025_J6E_L2_DataDef_FailureHandling_FaultEvents.xlsx"
+event_file_relative_path = "../../../jetour/EvM/Requirement/events_3.1.xlsx"
 baseline_sheet = "Overview"
 baseline_field = "Baseline Version"
-baseline = "current 2.2 "
+baseline = "current 3.1"
 
 cfg_json_path = "./cfg/"
 event_cfg_file_name = "event.json"
 
 code_path = "../../../jetour/EvM/Executable/inc/"
-hadl_path = "../../../../../com/vrte_r2408/interfaces/"
-ASW_interface_file_path = hadl_path + "mwgw_event_interface.hadl"
-BSW_interface_file_path = hadl_path + "Svi_EvM_Event.hadl"
+#hadl_path = "../../../../../com/vrte_r2408/interfaces/"
+#ASW_interface_file_path = hadl_path + "mwgw_event_interface.hadl"
+#BSW_interface_file_path = hadl_path + "Svi_EvM_Event.hadl"
+events_path = "../../../../../customers/jetour_qnx/vrte_cfg/j6e_single_machine/specific_interfaces/evm_types.hadl"
 ASW_evt_map_file_path = code_path + "eventConfig.h"
 BSW_evt_map_file_path = code_path + "eventConfig.h"
 debounce_file_path = code_path + "eventConfig.h"
@@ -41,13 +42,16 @@ event_feature = \
     "BSW" : \
     {
         "A CORE NETCOM" : {},
+        "A CORE NETCOME" : {},
         "A CORE VALIN" : {},
         "ESME" : {},
+        "ARACOMGATEWAY" : {}
     },
     "ASW" : \
     {
         "A CORE CAMERA" : {},
         "A CORE CAMERA SERVICE" : {},
+        "A CORE CAMERA&CAMERA SERVICE" : {},
         "A CORE GNSS" : {},
         "A CORE VMPS GATEWAY" : {},
         "EOL-CALIBRATION ONLINE-CALIBRATION" : {},
@@ -81,7 +85,7 @@ code_marker = \
     "mapping" : \
     {
         "BSW" : "const std::map<EventID_type, uint16_t> evtSoc2McuMap",
-        "ASW" : "std::map<EFaultEventId,uint16_t> evtAsw2McuMap="
+        "ASW" : "const std::map<EFaultEventId,uint16_t> evtAsw2McuMap"
     },
     "debounce" : "const std::map<uint16_t, EventSetting> evtDebounceMap"
 }

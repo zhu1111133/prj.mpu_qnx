@@ -24,37 +24,11 @@
 namespace wave3 {
 namespace einc {
 
-const uint8_t COMM_MODE_ASYNC = 0;
-const uint8_t COMM_MODE_SYNC  = 1;
+constexpr uint8_t COMM_MODE_ASYNC = 0;
+constexpr uint8_t COMM_MODE_SYNC  = 1;
 
 //only report safety error if the error occurs up to 2 times
-const uint32_t SAFETY_ERROR_REPORT_THRESHOLD = 2; 
-
-typedef struct {
-    uint8_t origin_node;
-    uint8_t ch_id;
-    uint8_t msg_id;
-    uint32_t timeout; //unit ms
-    bool monitored;
-} CyclicMsgT;
-
-class MonitorCyclicMsg {
-public:
-    explicit MonitorCyclicMsg(const CyclicMsgT& c_msg);
-    ~MonitorCyclicMsg();
-    void startMonitor();
-    void stopMonitor();
-    void resetLeftTime();
-    void raiseTimeoutError(uint8_t node_id, uint8_t ch_id, uint8_t msg_id);
-private:
-    MonitorCyclicMsg(const MonitorCyclicMsg&);
-    MonitorCyclicMsg& operator=(const MonitorCyclicMsg&);
-
-    CyclicMsgT  _cyclicMsg;
-    uint32_t  _left_time;
-    int32_t   _expiry_max_times;
-    bool _in_monitor;
-};
+constexpr uint32_t SAFETY_ERROR_REPORT_THRESHOLD = 2;
 
 class EincSafetyHandler {
 public:
@@ -62,25 +36,22 @@ public:
     void init();
     void start();
     void stop();
-    void parseSafetyConfig();
     void insertSafetyDebounceMap(uint8_t node_id, uint8_t ch_id);
     void setupSafetyDebounceMap();
     bool errorExceedThreshold(uint32_t error_code);
-    void raiseSafetyError(int32_t intl_err, uint8_t node_id, uint8_t ch_id, uint8_t comm_mode);
-    uint32_t internalToSafetyErr(int32_t intl_err, uint8_t node_id, uint8_t ch_id, uint8_t comm_mode);
+    void raiseSafetyError(int32_t intl_err, uint8_t node_id, uint8_t ch_id);
+    uint32_t internalToSafetyErr(int32_t intl_err, uint8_t node_id, uint8_t ch_id);
     void setRecvCyclicMsg(uint8_t origin, uint8_t ch_id, uint8_t msg_id);
 private:
     EincSafetyHandler() = default;
     ~EincSafetyHandler() = default;
 
     EincSafetyHandler(const EincSafetyHandler&);
-    EincSafetyHandler& operator=(const EincSafetyHandler&);
+    /*Modify for qacpp-6.2.0:2051*/
+    EincSafetyHandler& operator=(const EincSafetyHandler&)&;
 
     static EincSafetyHandler* _instance;
     static std::once_flag   _flag;
-    
-    static std::vector<CyclicMsgT>  _vec_cyclic_msg_config;
-    std::map<uint32_t, std::shared_ptr<MonitorCyclicMsg>>  _map_mon_cyclic_msg;
 
     std::map<uint32_t, uint32_t>  _map_safety_debounce;
 };

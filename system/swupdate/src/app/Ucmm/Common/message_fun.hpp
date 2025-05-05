@@ -40,7 +40,7 @@ class MessageFunc : public Message
 {
 public:
     explicit MessageFunc(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 
@@ -59,7 +59,7 @@ class FuncStartVehiclePackageRes : public MessageFunc
 {
 public:
     FuncStartVehiclePackageRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartVehiclePackage))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartVehiclePackage)}
     {
     }
     ~FuncStartVehiclePackageRes() override = default;
@@ -70,7 +70,7 @@ class CampaignCmpVpInd : public Message
 {
 public:
     CampaignCmpVpInd()
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kCampaignCmpVp))
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kCampaignCmpVp)}
     {
     }
     /// Copy constructor.
@@ -90,7 +90,7 @@ class DeleteVpDoInd : public Message
 {
 public:
     DeleteVpDoInd()
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kDeleteVpDo))
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kDeleteVpDo)}
     {
     }
     /// Copy constructor.
@@ -110,7 +110,7 @@ class CheckVPackageInd : public Message
 {
 public:
     explicit CheckVPackageInd(UInt64 expectedBytes, UInt64 receivedBytes, UInt64 expectedBlock)
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kCheckVPackage))
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kCheckVPackage)}
         , m_expectedBytes{expectedBytes}
         , m_receivedBytes{receivedBytes}
         , m_expectedBlock{expectedBlock}
@@ -151,7 +151,7 @@ class CancelAsRevertInd : public Message
 {
 public:
     CancelAsRevertInd()
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kCancelAsRevert))
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kCancelAsRevert)}
     {
     }
     /// Copy constructor.
@@ -171,8 +171,8 @@ class CancelAsRollbackInd : public Message
 {
 public:
     explicit CancelAsRollbackInd(bool cancelRequired)
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kCancelAsRollback))
-        , m_cancelRequired(cancelRequired)
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kCancelAsRollback)}
+        , m_cancelRequired{cancelRequired}
     {
     }
     /// Copy constructor.
@@ -203,8 +203,8 @@ class AllStepDoneInd : public Message
 {
 public:
     explicit AllStepDoneInd(bool activating)
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kAllStepDone))
-        , m_activating(activating)
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kAllStepDone)}
+        , m_activating{activating}
     {
     }
     /// Copy constructor.
@@ -235,7 +235,7 @@ class ActivateDoneInd : public Message
 {
 public:
     ActivateDoneInd()
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kActivateDone))
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kActivateDone)}
     {
     }
     /// Copy constructor.
@@ -255,8 +255,8 @@ class VehicleCheckDoneInd : public Message
 {
 public:
     explicit VehicleCheckDoneInd(bool checkResult)
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kVehicleCheckDone))
-        , m_checkResult(checkResult)
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kVehicleCheckDone)}
+        , m_checkResult{checkResult}
     {
     }
     /// Copy constructor.
@@ -287,8 +287,8 @@ class RollbackDoneInd : public Message
 {
 public:
     explicit RollbackDoneInd(bool checkResult)
-        : Message(MessageInfo(MsgType::kEvtInd, MsgId::kRollbackDone))
-        , m_checkResult(checkResult)
+        : Message{MessageInfo(MsgType::kEvtInd, MsgId::kRollbackDone)}
+        , m_checkResult{checkResult}
     {
     }
     /// Copy constructor.

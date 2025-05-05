@@ -22,7 +22,7 @@ protected:
     void disableWriteHandling();
     void disableErrorHandling();
 
-    void handleRead();
+    void         handleRead();
     virtual void handleReadBytes();
     virtual void handleWrite();
     virtual void handleError();
@@ -35,12 +35,12 @@ private:
     static void errorCallback(void* arg);
 
 protected:
-    UsageEnvironment* mEnv;
-    TcpSocket mSocket;
-    IOEvent* mTcpConnIOEvent;
+    UsageEnvironment*     mEnv;
+    TcpSocket             mSocket;
+    IOEvent*              mTcpConnIOEvent;
     DisconnectionCallback mDisconnectionCallback;
-    void* mArg;
-    Buffer mInputBuffer;
-    Buffer mOutBuffer;
-    char mBuffer[2048];
+    void*                 mArg;
+    Buffer                mInputBuffer;
+    Buffer                mOutBuffer;
+    char                  mBuffer[2048];
 };

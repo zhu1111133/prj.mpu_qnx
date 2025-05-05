@@ -13,7 +13,7 @@ add_subdirectory(${STM_CORE_DIR}/ecucfg ecucfg)
 add_subdirectory(${STM_CORE_DIR}/persistency persistency)
 add_subdirectory(${STM_CORE_DIR}/pluginmanager pluginmanager)
 
-add_subdirectory(${STM_CORE_DIR}/mcu_proxy mcu_proxy)
+#add_subdirectory(${STM_CORE_DIR}/mcu_proxy mcu_proxy)
 
 add_subdirectory(${STM_CORE_DIR}/stm-generic stm-generic)
 

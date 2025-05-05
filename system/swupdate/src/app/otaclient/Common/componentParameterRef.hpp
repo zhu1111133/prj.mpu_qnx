@@ -32,9 +32,9 @@ namespace otaclient
 struct ComponentParameterRef
 {
     ComponentParameterRef(bosch::bsw::swupdate::log::Logger::Ptr& log, bosch::bsw::swupdate::per::Persistence::Ptr& per, DataMgr::Ptr& dataMgr)
-        : log(log)
-        , persistence(per)
-        , dataMgr(dataMgr)
+        : log{log}
+        , persistence{per}
+        , dataMgr{dataMgr}
     {
     }
     bosch::bsw::swupdate::log::Logger::Ptr& log;

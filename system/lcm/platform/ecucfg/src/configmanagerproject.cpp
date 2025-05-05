@@ -15,7 +15,10 @@ namespace ecucfg
 {
 
 CConfigManagerProject::CConfigManagerProject()  /*PRQA S 2628,4054*/
-    : m_aliveReferenceCycle{std::chrono::milliseconds(500)}
+    : m_fgDataInfoList{}
+    , m_ecucfgMutex{}
+    , m_stmConfiguration{}
+    , m_aliveReferenceCycle{std::chrono::milliseconds(500)}
     , m_expectedAliveIndications{2}
 {
 }
@@ -39,7 +42,7 @@ bool CConfigManagerProject::loadDataFromEcuCfg()
     flatcfg::FlatCfg myFlatCfg(flatbuffers::vrte::STM{});
 
     // Get the list of SWClusters that are available for the function cluster
-    ara::core::Result<ara::core::Vector<ara::core::String>> listSwClusters = myFlatCfg.getSwClusterList();
+    const ara::core::Result<ara::core::Vector<ara::core::String>> listSwClusters = myFlatCfg.getSwClusterList();
 
     // Check that the operation was successful
     if (listSwClusters)
@@ -51,13 +54,13 @@ bool CConfigManagerProject::loadDataFromEcuCfg()
             for (auto& swClusterToLoad : listSwClusters.Value())
             {
                 // Load the configuration for the selected SWCluster
-                ara::core::Result<std::shared_ptr<void>> configResult = myFlatCfg.load(swClusterToLoad);
+                const ara::core::Result<std::shared_ptr<void>> configResult = myFlatCfg.load(swClusterToLoad);
 
                 // Check that the loading was successful
                 if (configResult)
                 {
                     // Convert the loaded data to a usable flatbuffers-structure
-                    const STMFlatBuffer::STMEcuCfg* stmFB = STMFlatBuffer::GetSTMEcuCfg(configResult.Value().get());
+                    const STMFlatBuffer::STMEcuCfg* const stmFB = STMFlatBuffer::GetSTMEcuCfg(configResult.Value().get());
                     // Parse STM flatbuffer and write into function group data structure
                     loadFunctionGroupInfo(stmFB);
                     loadStmConfiguration(stmFB);
@@ -92,15 +95,15 @@ void CConfigManagerProject::loadStmConfiguration(const STMFlatBuffer::STMEcuCfg*
         return;
     }
 
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
-    const auto*                 machineList = f_buffer->Machine();
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    auto*   const               machineList = f_buffer->Machine();
     if (machineList == nullptr) 
     {
         LOG_ERROR << "Machine list is null.";
         return;
     }
 
-    for (auto machine : *machineList)
+    for ( const auto machine : *machineList)
     {
         if ((machine->shortName() == nullptr))
         {
@@ -109,7 +112,7 @@ void CConfigManagerProject::loadStmConfiguration(const STMFlatBuffer::STMEcuCfg*
         }
 
         m_stmConfiguration.m_shortNameOfMachine = std::string(machine->shortName()->c_str());
-        const auto* stmConfigList               = machine->stmConfigManagement();
+        auto* const stmConfigList               = machine->stmConfigManagement();
         if (stmConfigList == nullptr) 
         {
             LOG_INFO << "Machine " << m_stmConfiguration.m_shortNameOfMachine
@@ -117,7 +120,7 @@ void CConfigManagerProject::loadStmConfiguration(const STMFlatBuffer::STMEcuCfg*
             continue;
         }
 
-        for (auto stmConfig : *stmConfigList)
+        for (const auto stmConfig : *stmConfigList)
         {
             if (stmConfig->shortName() == nullptr) 
             {
@@ -207,16 +210,16 @@ void CConfigManagerProject::loadFGListInfo(const STMFlatBuffer::STMEcuCfg* f_buf
     }
 
     // Function group list
-    const auto* fgList = f_buffer->FunctionGroup();
+    auto* const fgList = f_buffer->FunctionGroup();
     if (fgList == nullptr) 
     {
         LOG_ERROR << "fgList is null.";
         return;
     }
 
-    for (auto fg : *fgList)
+    for (const auto fg : *fgList)
     {
-        const auto* shortName = fg->shortName();
+        auto* const shortName = fg->shortName();
         if (shortName == nullptr) 
         {
             LOG_ERROR << "shortName of function group configuration is null.";
@@ -227,14 +230,16 @@ void CConfigManagerProject::loadFGListInfo(const STMFlatBuffer::STMEcuCfg* f_buf
         fgInfo.m_fgName = std::string(shortName->c_str());
         LOG_DEBUG << "Found in ECU config Function Group: " << quote(fgInfo.m_fgName);
 
-        const auto* arPath{fg->stateMachine_ARPath()};
-        if (nullptr == arPath)
-        {
+        // Assuming fg->stateMachine_ARPath() returns a const flatbuffers::String*
+        const flatbuffers::String* const arPathPtr = fg->stateMachine_ARPath();
+
+        if (arPathPtr == nullptr) {
             LOG_ERROR << "stateMachine_ARPath of function group configuration is null.";
-            continue;
+            continue; // or return based on your context
         }
-        fgInfo.m_fgARPath = std::string(arPath->c_str());
-        const auto* fgStates = fg->state();
+
+        fgInfo.m_fgARPath = std::string(arPathPtr->c_str());
+        auto* const fgStates = fg->state();
 
         fgInfo.m_hasTriggerInOutInterface = (0U != fg->vrte_FGStateInterfaceAvailable());
 
@@ -249,15 +254,15 @@ void CConfigManagerProject::loadFGListInfo(const STMFlatBuffer::STMEcuCfg* f_buf
         if (fgStates != nullptr)
         {
             // Get function group state in ECUCFG
-            for (auto fgState : *fgStates)
+            for (const auto fgState : *fgStates)
             {
-                const auto* ruleContextKey = fgState->ruleContextKey();
+                auto* const ruleContextKey = fgState->ruleContextKey();
                 if (ruleContextKey == nullptr) 
                 {
                     LOG_ERROR << "ruleContextKey of function group state is null.";
                     continue;
                 }
-                auto state = std::string(ruleContextKey->c_str());
+                const auto state = std::string(ruleContextKey->c_str());
                 fgInfo.m_fgStateList.push_back(state);
 
                 LOG_DEBUG << "ECU config Function Group: " << quote(fgInfo.m_fgName) << ", state: " << quote(state);
@@ -297,7 +302,7 @@ void CConfigManagerProject::loadFunctionGroupInfo(const STMFlatBuffer::STMEcuCfg
         return;
     }
 
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
 
     LOG_DEBUG << "Version of the config: " << f_buffer->versionMajor() << "." << f_buffer->versionMinor();
 
@@ -307,14 +312,14 @@ void CConfigManagerProject::loadFunctionGroupInfo(const STMFlatBuffer::STMEcuCfg
 void CConfigManagerProject::parseRecoveryActions(const std::string& f_configActions, FunctionGroupInfo& f_fgInfo)
 {
     // Parse recovery actions from configuration in format "error_code1,action1;error_code2,action2"
-    auto recoveryActions = SplitString(f_configActions, SEMICOLON_DELIMITER);
+    const auto recoveryActions = SplitString(f_configActions, SEMICOLON_DELIMITER);
 
-    for (auto recoveryAction : recoveryActions)
+    for (const auto& recoveryAction : recoveryActions)
     {
         auto errToAction = SplitString(recoveryAction, COMMA_DELIMITER);
         if (2U == errToAction.size())
         {
-            uint32_t errorCode;
+            uint32_t errorCode{0};
             if (ToUint32(errToAction[0], errorCode))
             {
                 f_fgInfo.m_fgRecoveryActions[errorCode] = errToAction[1];
@@ -327,9 +332,9 @@ void CConfigManagerProject::loadAliveSupervision(const STMFlatBuffer::STMEcuCfg*
 {
     if (f_buffer != nullptr)
     {
-        std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+        const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
 
-        const auto* aliveSupervisions = f_buffer->AliveSupervision();
+        auto* const aliveSupervisions = f_buffer->AliveSupervision();
 
         // Check if configuration for alive supervision exists.
         if ((aliveSupervisions != nullptr) && (aliveSupervisions->size() > 0)) 
@@ -359,7 +364,7 @@ std::chrono::milliseconds CConfigManagerProject::getDuration(const std::string& 
     if (getStmConfigParameter(durationStr, f_parameter, ecucfg::SHORTNAME_MACHINE,
                               ecucfg::SHORTNAME_STM_MODULE_INSTANTIATION))
     {
-        uint32_t durationInt;
+        uint32_t durationInt{0};
         if (ToUint32(durationStr, durationInt))
         {
             // LOG_DEBUG << "Loading " << quote(f_parameter) << " from the configuration (" << durationInt << "s)";
@@ -382,7 +387,7 @@ std::chrono::milliseconds CConfigManagerProject::getDuration(const std::string& 
 
 const std::vector<FunctionGroupInfo> CConfigManagerProject::getFGDataInfoList() const
 {
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
 
     return m_fgDataInfoList;
 }
@@ -391,7 +396,7 @@ bool CConfigManagerProject::getFGRecoveryAction(std::string&       f_action,
                                                 const uint32_t     f_error,
                                                 const std::string& f_fgName) const
 {
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
 
     bool result = false;
     // find the correct function group
@@ -416,12 +421,12 @@ bool CConfigManagerProject::getStmConfigParameter(std::string&       f_parameter
                                                   const std::string& f_shortNameOfMachine,
                                                   const std::string& f_shortNameOfStmModuleInstantiation) const
 {
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
     bool                        result = false;
     if (f_shortNameOfMachine == m_stmConfiguration.m_shortNameOfMachine &&
         f_shortNameOfStmModuleInstantiation == m_stmConfiguration.m_shortNameOfStmModuleInstantiation)
     {
-        auto it = m_stmConfiguration.m_parameter.find(f_parameterName);
+        const auto it = m_stmConfiguration.m_parameter.find(f_parameterName);
         if (it != m_stmConfiguration.m_parameter.end())
         {
             // LOG_DEBUG << "Loading " << quote(f_parameterName) << " from the configuration";  // for QT
@@ -436,7 +441,7 @@ bool CConfigManagerProject::getStmConfigParameter(std::string&       f_parameter
 
 void CConfigManagerProject::showFGDataInfoList()
 {
-    std::lock_guard<std::mutex> guard(m_ecucfgMutex);
+    const std::lock_guard<std::mutex> guard(m_ecucfgMutex);
 
     LOG_DEBUG << "Number of Function Groups in ECU config: " << m_fgDataInfoList.size();
 
@@ -475,7 +480,7 @@ bool CConfigManagerProject::reloadEcuCfg()
     m_fgDataInfoList.clear();
 
     // Call method loadDataFromEcuCfg() to reload ECUCFG
-    bool returnValue = loadDataFromEcuCfg();
+    const bool returnValue = loadDataFromEcuCfg();
 
     if (returnValue)
     {

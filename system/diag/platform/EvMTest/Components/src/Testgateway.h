@@ -39,6 +39,7 @@ using com::bosch::gnss::OutputgetImubiasInfo;
 using com::bosch::gnss::OutputgetImuCorrectionInfo;
 using com::bosch::gnss::OutputgetImuRbvCalibInfo;
 using com::bosch::gnss::OutputgetGnssLBandInfo;
+using com::bosch::gnss::OutputgetGnssMEDataInfo;
 
 class Testgateway : public com::bosch::gnss::skeleton::GnssDiagInfoSkeleton
 {
@@ -57,6 +58,7 @@ public:
     ara::core::Future<OutputgetImuCorrectionInfo> getImuCorrectionInfo(void) override;
     ara::core::Future<OutputgetImuRbvCalibInfo> getImuRbvCalibInfo(void) override;
     ara::core::Future<OutputgetGnssLBandInfo> getGnssLBandInfo(void) override;
+    ara::core::Future<OutputgetGnssMEDataInfo> getGnssMEDataInfo(void) override;
 };
 
 #endif

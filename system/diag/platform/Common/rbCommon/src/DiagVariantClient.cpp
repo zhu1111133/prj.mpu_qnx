@@ -2,8 +2,8 @@
 #include "DiagLog.h"
 #include "PromiseNoException.h"
 #include "ara/core/future.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
-/* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qac_3803*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -48,7 +48,7 @@ DiagVariantClient::~DiagVariantClient()
     }
 }
 
-bool DiagVariantClient::findAndSubscribeVariant(void)
+bool DiagVariantClient::findAndSubscribeVariant(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     bool ret{false};
 
@@ -83,7 +83,7 @@ bool DiagVariantClient::findAndSubscribeVariant(void)
 }
 
 
-bool DiagVariantClient::findAndSubscribepersist(void)
+bool DiagVariantClient::findAndSubscribepersist(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     bool ret{false};
 
@@ -127,7 +127,7 @@ bool DiagVariantClient::fetchAndUpdateSysInfo(void)
     if (findAndSubscribeVariant())
     {
         auto sysInfoFuture = m_SysInfo_Proxy->GetSysInfo();
-        OutputGetSysInfo output;
+        OutputGetSysInfo output{};
         if (getFutureResult(output, std::move(sysInfoFuture), 20000)) /*PRQA S 3228 ++*/
         {
             m_sysInfo = output.sysinfo;
@@ -234,7 +234,7 @@ std::string DiagVariantClient::getManufacturerLogisticSWPartNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetSoftwarePartNumber();
-        OutputGetSoftwarePartNumber output;
+        OutputGetSoftwarePartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.softwarePartNumber;
@@ -280,7 +280,7 @@ std::string DiagVariantClient::getProductPartNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetProductPartNumber();
-        OutputGetProductPartNumber output;
+        OutputGetProductPartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.productPartNumber;
@@ -304,7 +304,7 @@ std::string DiagVariantClient::getProductSerialNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetProductSerialNumber();
-        OutputGetProductSerialNumber output;
+        OutputGetProductSerialNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.productSerialNumber;
@@ -328,7 +328,7 @@ std::string DiagVariantClient::getSparePartNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetSparePartNumber();
-        OutputGetSparePartNumber output;
+        OutputGetSparePartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.sparePartNumber;
@@ -352,7 +352,7 @@ std::string DiagVariantClient::getHardwareNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetHardwareNumber();
-        OutputGetHardwareNumber output;
+        OutputGetHardwareNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.hardwareNumber;
@@ -379,7 +379,7 @@ SysInfoResult DiagVariantClient::setProductPartNumber(const std::string& in)
         ara::core::String input;
         input.assign(in.begin(),in.end());
         auto respFuture = m_SysInfo_Proxy->SetProductPartNumber(std::move(input));
-        OutputSetProductPartNumber output;
+        OutputSetProductPartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -405,7 +405,7 @@ SysInfoResult DiagVariantClient::setProductSerialNumber(const std::string& in)
         ara::core::String input;
         input.assign(in.begin(),in.end());
         auto respFuture = m_SysInfo_Proxy->SetProductSerialNumber(std::move(input));
-        OutputSetProductSerialNumber output;
+        OutputSetProductSerialNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -429,7 +429,7 @@ std::string DiagVariantClient::getEcuSerialNumber()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetEcuSerialNumber();
-        OutputGetEcuSerialNumber output;
+        OutputGetEcuSerialNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.ecuSerialNumber;
@@ -456,7 +456,7 @@ SysInfoResult DiagVariantClient::setEcuSerialNumber(const std::string& in)
         ara::core::String input;
         input.assign(in.begin(),in.end());
         auto respFuture = m_SysInfo_Proxy->SetEcuSerialNumber(std::move(input));
-        OutputSetEcuSerialNumber output;
+        OutputSetEcuSerialNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -481,7 +481,7 @@ SysInfoResult DiagVariantClient::setHardwareNumber(const std::string& in)
         ara::core::String input;
         input.assign(in.begin(),in.end());
         auto respFuture = m_SysInfo_Proxy->SetHardwareNumber(std::move(input));
-        OutputSetHardwareNumber output;
+        OutputSetHardwareNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -505,7 +505,7 @@ std::string DiagVariantClient::getVinDataIdentifier()
     if (findAndSubscribeVariant())
     {
         auto respFuture = m_SysInfo_Proxy->GetVinDataIdentifier();
-        OutputGetVinDataIdentifier output;
+        OutputGetVinDataIdentifier output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             ara::core::String temp = output.vinDataIdentifier;
@@ -532,7 +532,7 @@ SysInfoResult DiagVariantClient::setVinDataIdentifier(const std::string & in)
         ara::core::String input;
         input.assign(in.begin(),in.end());
         auto respFuture = m_SysInfo_Proxy->SetVinDataIdentifier(std::move(input));
-        OutputSetVinDataIdentifier output;
+        OutputSetVinDataIdentifier output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -559,7 +559,7 @@ SysInfoResult DiagVariantClient::setSparePartNumber(const std::string & in)
         input.assign(in.begin(),in.end());
         DIAG_LOG_D << "Write() vehicle spare part num size is: " << input.size() << " content is " << input;
         auto respFuture = m_SysInfo_Proxy->SetSparePartNumber(std::move(input));
-        OutputSetSparePartNumber output;
+        OutputSetSparePartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -586,7 +586,7 @@ SysInfoResult DiagVariantClient::setSoftwarePartNumber(const std::string & in)
         input.assign(in.begin(),in.end());
         DIAG_LOG_D << "Write() vehicle spare part num size is: " << input.size() << " content is " << input;
         auto respFuture = m_SysInfo_Proxy->SetSoftwarePartNumber(std::move(input));
-        OutputSetSoftwarePartNumber output;
+        OutputSetSoftwarePartNumber output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             result = output.result;
@@ -613,7 +613,7 @@ bool DiagVariantClient::psisGetByteArray(const std::string & in, std::vector<uin
         input.assign(in.begin(),in.end());
         DIAG_LOG_D << "read EDR key: content is " << input;
         auto respFuture = m_PersistencyInterface_Proxy->psisGetByteArray(std::move(input));
-        OutputpsisGetByteArray output;
+        OutputpsisGetByteArray output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             const auto ret = output.ret;
@@ -657,7 +657,7 @@ bool DiagVariantClient::psisSetByteArray(const std::string & in, const std::vect
 
         DIAG_LOG_D << "set EDR key: content is " << input;
         auto respFuture = m_PersistencyInterface_Proxy->psisSetByteArray(std::move(input), data);
-        OutputpsisSetByteArray output;
+        OutputpsisSetByteArray output{};
         if (getFutureResult(output, std::move(respFuture), 20000)) /*PRQA S 3228 ++*/
         {
             const auto ret = output.res;

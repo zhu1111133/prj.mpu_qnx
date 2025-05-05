@@ -16,6 +16,8 @@ Introduction to the Subsystem / Component
 Context
 -------
 
+The overall introduction of Security module could refer to the `SWAD_Mid_Trim_Security_Overview <http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/architecture/swad/swad_05_architectural_design.html?highlight=010#security-design>`_
+
 *Provide a first context diagram and a description to show the current
 issue on a higher or more abstract level. If helpful for a better
 understanding also include neighboring systems and the problem-relevant

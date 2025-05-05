@@ -28,7 +28,6 @@
 #include <sys/statvfs.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <sys/file.h>
 
 namespace bosch
 {
@@ -66,7 +65,9 @@ std::size_t fileGetSize(const String& fileName)
 std::size_t dirGetSize(const String& dir)
 {
     struct dirent* entry{nullptr};
-    struct stat statbuf;
+    struct stat statbuf
+    {
+    };
     std::size_t totalSize = 0;
     DIR* const dp = opendir(dir.c_str());
     if (dp == nullptr) {
@@ -135,6 +136,7 @@ void copyFile(const Char* fromFileName, const Char* toFileName)
     ofs.close();
     const Int32 ret = chmod(fromFileName, static_cast<mode_t>(511));
     if (ret != 0) {
+        /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
         std::cerr << "copyFile: failed chmod: " << fromFileName << " error, errno: " << errno << std::endl;
     }
 }
@@ -151,7 +153,6 @@ Bool fileExists(const String& fileName)
 
 Bool dirExists(const String& dir)
 {
-    /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
     errno = 0;
     DIR* const dp = opendir(dir.c_str());
     if (nullptr != dp) {
@@ -226,11 +227,15 @@ bool tryLockFile(Int32 fd, Int32 timeoutMs)
         return false;
     }
 
-    struct flock fl;
-    fl.l_type = F_WRLCK;  // Use a write lock (exclusive lock)
+    // Use a write lock (exclusive lock)
+    struct flock fl
+    {
+    };
+    fl.l_type = F_WRLCK;
     fl.l_whence = SEEK_SET;
     fl.l_start = 0;
     fl.l_len = 0;
+    fl.l_pid = 0;
 
     const Int32 count = timeoutMs / 100;
     Int32 i = 0;
@@ -261,11 +266,14 @@ void unLockFile(Int32 fd)
     if (fd > 0) {
         // this not work in Linux aarch
         // Int32 result = flock(fd, LOCK_UN);
-        struct flock fl;
+        struct flock fl
+        {
+        };
         fl.l_type = F_UNLCK;
         fl.l_whence = SEEK_SET;
         fl.l_start = 0;
         fl.l_len = 0;
+        fl.l_pid = 0;
 
         const Int32 result = fcntl(fd, F_SETLK, &fl);
         if (result != 0) {
@@ -277,7 +285,7 @@ void unLockFile(Int32 fd)
 
 File::File(const String& path, FileType type)
     : m_Path(path)
-    , m_Type(type)
+    , m_Type{type}
 {
     for (const auto ch : path) {
         if (ch == '/') {
@@ -318,7 +326,9 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
             dent = readdir(dp);
             if (dent != nullptr) {
                 if (((strcmp(dent->d_name, ".") != 0UL) && (strcmp(dent->d_name, "..")) != 0UL)) { /*PRQA S 3840 ++*/
-                    struct stat sub_st;
+                    struct stat sub_st
+                    {
+                    };
                     result = stat(String(rootPath + "/" + dent->d_name).c_str(), &sub_st); /*PRQA S 3840 ++*/
                     if (result == 0) {
                         if (S_ISDIR(sub_st.st_mode)) {
@@ -408,7 +418,9 @@ void renameFile(const String& oldName, const String& newName)
 
 UInt64 getDiskSpace(const String& path)
 {
-    struct statvfs diskInfo;
+    struct statvfs diskInfo
+    {
+    };
     UInt64 blockSize = 0;
     UInt64 availableSize = 0;
     if (statvfs(path.c_str(), &diskInfo) == -1) {

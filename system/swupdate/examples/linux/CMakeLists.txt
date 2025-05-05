@@ -16,6 +16,7 @@ foreach (TEST_SRC ${TEST_SRC_LIST})
         target_link_libraries(${TEST_EXE_NAME}
             PRIVATE
             c socket
+            slog2parse
         )
     else()
             target_link_libraries(${TEST_EXE_NAME}

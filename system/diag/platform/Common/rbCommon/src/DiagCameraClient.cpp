@@ -3,7 +3,7 @@
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF */
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -12,9 +12,7 @@ using rb::camera::service::OutputcameraDiagInfo;
 
 std::unique_ptr<rb::camera::service::proxy::CameraDiagInfoProxy> DiagCameraClient::m_CameraGw_Proxy = nullptr;
 
-DiagCameraClient::DiagCameraClient()
-{
-}
+DiagCameraClient::DiagCameraClient() = default;
 
 DiagCameraClient::~DiagCameraClient()
 {
@@ -24,7 +22,7 @@ DiagCameraClient::~DiagCameraClient()
     }
 }
 
-bool DiagCameraClient::findAndSubscribeToCameraGw()
+bool DiagCameraClient::findAndSubscribeToCameraGw() //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "enter findAndSubscribeToCameraGw";
     bool ret{false};
@@ -102,7 +100,7 @@ bool DiagCameraClient::cameraDiagInfo(const uint8_t& request_type, const std::ve
             camerarequest.type = type;
             camerarequest.pipelineId = Request[0];
             camerarequest.chipId = static_cast<Chip_ID> (Request[1]);
-            camerarequest.address = static_cast<uint16_t> ((Request[2] << 8) | Request[3]);
+            camerarequest.address = static_cast<uint16_t> (static_cast<uint16_t>(static_cast<uint16_t>(Request[2]) << 8u) | static_cast<uint16_t>(Request[3]));
             break;
         }
         case Request_Type::WRITE_CAMERA_REG:
@@ -110,7 +108,7 @@ bool DiagCameraClient::cameraDiagInfo(const uint8_t& request_type, const std::ve
             camerarequest.type = type;
             camerarequest.pipelineId = Request[0];
             camerarequest.chipId = static_cast<Chip_ID> (Request[1]);
-            camerarequest.address = static_cast<uint16_t> ((Request[2] << 8) | Request[3]);
+            camerarequest.address = static_cast<uint16_t> (static_cast<uint16_t>(static_cast<uint16_t>(Request[2]) << 8u) | static_cast<uint16_t>(Request[3]));
             camerarequest.regValue = Request[4];
             break;
         }
@@ -122,7 +120,7 @@ bool DiagCameraClient::cameraDiagInfo(const uint8_t& request_type, const std::ve
 
     auto cameraGwFuture = m_CameraGw_Proxy->cameraDiagInfo(camerarequest);
 
-    OutputcameraDiagInfo output;
+    OutputcameraDiagInfo output{};
 
     if(getFutureResult(output, std::move(cameraGwFuture), 20000)) /*PRQA S 3228 ++*/
     {

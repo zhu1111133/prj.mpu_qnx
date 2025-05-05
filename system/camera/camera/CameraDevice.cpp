@@ -10,19 +10,58 @@ CameraDevice::CameraDevice(uint32_t pipeId) :
     memset(&curTimeFps, 0, sizeof(curTimeFps));
     memset(&lastTimeFps, 0, sizeof(lastTimeFps));
 }
+void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count)
+{
+	char file_name[128];
+	int size;
+	int32_t loop_count = count;
+
+	if (pym_buf == NULL) {
+		loge("dump_pym_buf buf null.\n");
+		return;
+	}
+
+	for (int32_t i = 0; i < 6; i++) {
+		snprintf(file_name, sizeof(file_name), "%dx%d_pipe%u_pym_ds%d_roi_%d.yuv",
+			 pym_buf->ds_out[i].stride_size, pym_buf->ds_out[i].height, pipe_id, i, loop_count);
+		size = pym_buf->ds_out[i].height * pym_buf->ds_out[i].stride_size;
+		if (pym_buf->ds_out[i].addr[0] != NULL) {
+			if (pym_buf->ds_out[i].addr[1] != NULL) {
+				dumpToFile2plane(file_name, pym_buf->ds_out[i].addr[0], pym_buf->ds_out[i].addr[1],
+						 size, size / 2);
+			} else {
+				dumpToFile(file_name, pym_buf->ds_out[i].addr[0], size);
+			}
+			logd("ds%d w%dxh%d %s\n", i, pym_buf->ds_out[i].stride_size, pym_buf->ds_out[i].height,
+				      file_name);
+		}
+	}
+}
 
 ReturnVal CameraDevice::dequeueBuffer(FrameBufferDescriptor** bufDesc)
 {
-    std::lock_guard<std::mutex> lock(mMutex);
     int32_t ret = 0;
     if(!mLinkLost) {
-        ret = hb_vio_get_data(mPipeId, (VIO_DATA_TYPE_E)mFormat, &mCamBuf);
-        if(ret < 0)
         {
-            loge("Pipe %d dequeueBuffer failed, error %d", mPipeId, ret);
-            mLinkLost = true;
-            return ReturnVal::FAILED;
+            std::lock_guard<std::mutex> lock(mMutex);
+            ret = hb_vio_get_data(mPipeId, (VIO_DATA_TYPE_E)mFormat, &mCamBuf);
+            if(ret < 0)
+            {
+                loge("Pipe %d dequeueBuffer failed, error %d", mPipeId, ret);
+                mLinkLost = true;
+                return ReturnVal::FAILED;
+            }
         }
+
+
+#if DEBUG_DUMP_IMAGE
+    static uint32_t count = 0;
+    count = count % 20;
+    dump_pym_buf(mPipeId, &mCamBuf.pym_v3_buf, count);
+
+    count++;
+#endif
+        
 
 #if 0
         {
@@ -36,20 +75,7 @@ ReturnVal CameraDevice::dequeueBuffer(FrameBufferDescriptor** bufDesc)
         }
 #endif
 
-        {
-            mFrameCount++;
-            clock_gettime(CLOCK_MONOTONIC, &curTimeFps);
-            if(lastTimeFps.tv_sec == 0 && lastTimeFps.tv_nsec == 0) {
-                lastTimeFps = curTimeFps;
-            }
-            unsigned long duration_fps = labs(timespecToUs(curTimeFps) - timespecToUs(lastTimeFps));
-            if(duration_fps >= 10000000) {
-                float fps = static_cast<float>(mFrameCount) / (duration_fps / 1000000.0);
-                logi("Pipe %d fps: %ff/s", mPipeId, fps);
-                mFrameCount = 0;
-                lastTimeFps = curTimeFps;
-            }
-        }
+        mFrameCount++;
 
         *bufDesc = &mCamBuf;
         return ReturnVal::OK;
@@ -102,4 +128,8 @@ ReturnVal CameraDevice::dumpBuffer(std::string& fileName)
 unsigned long CameraDevice::timespecToUs(struct timespec& ts)
 {
     return ((unsigned long)ts.tv_sec*1000000)+((unsigned long)ts.tv_nsec/1000);
+}
+
+uint64_t CameraDevice::getFrameCount(){
+    return mFrameCount;
 }

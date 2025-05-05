@@ -14,7 +14,7 @@
 #include "eventHandlerforAsw.h"
 #include "evmDebounce.h"
 #include "DiagUtilities.h"
-#include <ctime>
+//#include <ctime>
 #include "DiagLog.h"
 
 using Diag::EvM::eventHandlerforAsw;
@@ -33,7 +33,7 @@ eventHandlerforAsw::eventHandlerforAsw(const std::map<EFaultEventId, uint16_t>& 
     : m_EventReportProxy{nullptr}
     , isMonitoring{false}
     , recMessageTime{std::chrono::high_resolution_clock::time_point()}
-    , mEvtAsw2Mcu(std::move(evtmap))
+    , mEvtAsw2Mcu(evtmap)
 {
     DIAG_LOG_I << "eventHandlerforAsw Construct called.";
     #ifndef UNIT_TEST
@@ -53,7 +53,7 @@ eventHandlerforAsw& eventHandlerforAsw::getInstance()
 {
     if (instance == nullptr) {
         DIAG_LOG_E << "Instance not created. Call CreateInstance first.";
-        throw std::runtime_error("Instance not created. Call createInstance first.");
+        throw std::runtime_error("Instance not created. Call createInstance first.");      /* PRQA S 3501 # RB_DEVIATION_PJ-W3_qac_3501*/
     }
     return *instance;
 }
@@ -61,17 +61,24 @@ eventHandlerforAsw& eventHandlerforAsw::getInstance()
 #ifndef UNIT_TEST
 void Diag::EvM::receiveGwMsg(eventHandlerforAsw* pEventHandlerforAsw)
 {
-    const auto result = pEventHandlerforAsw->m_EventReportProxy->eventdata.GetNewSamples(
-        [pEventHandlerforAsw](const ara::com::SamplePtr<const vector_FaultEventListItem> l_samples) {   /*PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724*/ /*PRQA S 2009 # RB_DEVIATION_PJ-W3_qac_2009*/
-            // log the inc data
-            // DIAG_LOG_I(pEventHandlerforAsw->m_logger) << "Received SocInc data ";
-            pEventHandlerforAsw->startMonitoring();
-            pEventHandlerforAsw->processGwMsg(*l_samples);
-        });
-
-    if (!result.HasValue())
+    if (pEventHandlerforAsw == nullptr)
     {
-        DIAG_LOG_E << "No SocInc data samples received!";
+        DIAG_LOG_E << "pEventHandlerforAsw is nullptr";
+    }
+    else
+    {
+        const auto result = pEventHandlerforAsw->m_EventReportProxy->eventdata.GetNewSamples(
+            [pEventHandlerforAsw](const ara::com::SamplePtr<const vector_FaultEventListItem> l_samples) {   /*PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724*/ /*PRQA S 2009 # RB_DEVIATION_PJ-W3_qac_2009*/
+                // log the inc data
+                // DIAG_LOG_I(pEventHandlerforAsw->m_logger) << "Received SocInc data ";
+                pEventHandlerforAsw->startMonitoring();
+                pEventHandlerforAsw->processGwMsg(*l_samples);
+            });
+
+        if (!result.HasValue())
+        {
+            DIAG_LOG_E << "No SocInc data samples received!";
+        }
     }
 }
 #endif
@@ -83,7 +90,7 @@ void eventHandlerforAsw::processGwMsg(vector_FaultEventListItem obj)
     std::vector<uint8_t> data;
     v_params.clear();
     data.clear();
-    for(auto iter = obj.begin();iter != obj.end();iter++)   /*PRQA S 4297 # RB_DEVIATION_PJ-W3_qac_4297*/
+    for(auto iter = obj.begin();iter != obj.end();iter++)   /*PRQA S 4297 #RB_DEVIATION_PJ-W3_qac_4297*/ /*PRQA S 4687 #RB_DEVIATION_PJ-W3_qacpp_4687*/
     {
         if(isEventValid((*iter).FAULTEVENT_ID) && isEventStatusValid((*iter).FAULTEVENT_STATUS))
         {
@@ -91,7 +98,7 @@ void eventHandlerforAsw::processGwMsg(vector_FaultEventListItem obj)
             {
                 const uint16_t evt_id = static_cast<uint16_t>((*iter).FAULTEVENT_ID);
 
-                data.push_back(static_cast<uint8_t>((evt_id)>> 8) & 0xFFu);
+                data.push_back(static_cast<uint8_t>((evt_id)>> 8) & 0xFFu); //PRQA S 3010 #RB_DEVIATION_PJ-W3_qacpp_3010
                 data.push_back(static_cast<uint8_t>((evt_id) & 0xFFu));
                 data.push_back(static_cast<uint8_t>((*iter).FAULTEVENT_STATUS));
 

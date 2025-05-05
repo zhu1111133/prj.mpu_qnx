@@ -33,6 +33,14 @@ public:
     void SecAccVerify(const std::vector<uint8_t>& verifyrequest, uint8_t& crypresult);
     void GetRBChallenge(std::vector<uint8_t>& rbSeed);
     void VerifyRBResponse(const std::vector<uint8_t>& rbKey, uint8_t& crypresult);
+#if defined( __QNX__ )
+    bool GetPublicKeyCheckSum(std::vector<uint8_t>& result);
+    bool InjectOEMKey(const uint8_t key_id, const std::vector<uint8_t>& key_data);
+    bool GetKeyStatus(const uint8_t key_id, uint8_t& keystatus);
+    bool ResetRPAKey(const std::vector<uint8_t>& rpa_key);
+    bool VerifyOEMResponse(const uint8_t key_id,const uint8_t sec_levl, const std::vector<uint8_t>& key_data);
+#endif
+
 };
 }//proxy
 }//rbcommon

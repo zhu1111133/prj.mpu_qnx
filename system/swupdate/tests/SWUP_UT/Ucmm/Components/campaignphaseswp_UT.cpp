@@ -348,7 +348,7 @@ TEST_F(CampaignPhaseSwpTest, vpmTransferData_not_kSwp)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 1;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
     swp->vpmTransferData(reqmsg);
     sleep(1);
     ASSERT_TRUE(ucmmProvider->recvRes);
@@ -360,7 +360,7 @@ TEST_F(CampaignPhaseSwpTest, vpmTransferData_not_xferring)
     ARATypes::TransferIdType tid{{1}};
     ARATypes::ByteVectorType data{1};
     std::uint64_t blockCounter = 1;
-    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), std::move(blockCounter)};
+    VpmTransferDataReq reqmsg{std::move(tid), std::move(data), blockCounter};
 
     SwNameType name = "MyPackage";
     String ucmid = "123456";
@@ -670,7 +670,7 @@ TEST_F(CampaignPhaseSwpTest, pmGetSwProcessProgress)
 {
     swp->m_transferMgr = swp->buildTransferMgr();
     UInt32 progress = 60;
-    UcmGetSwProcessProgressRes resmsg("UCM1", std::move(progress));
+    UcmGetSwProcessProgressRes resmsg("UCM1", progress);
     resmsg.setSeqId(0);
     swp->setSeqIdRoot(1, 0);
     swp->setSeqIdCnt(0);
@@ -682,7 +682,7 @@ TEST_F(CampaignPhaseSwpTest, pmGetSwProcessProgress_getSeqIdCnt_false)
 {
     swp->m_transferMgr = swp->buildTransferMgr();
     UInt32 progress = 60;
-    UcmGetSwProcessProgressRes resmsg("UCM1", std::move(progress));
+    UcmGetSwProcessProgressRes resmsg("UCM1", progress);
     PhaseId phase = swp->pmGetSwProcessProgress(resmsg);
     ASSERT_EQ(phase, PhaseId::kCancelling);
 }
@@ -797,7 +797,7 @@ TEST_F(CampaignPhaseSwpTest, vdaDriverApproval_msgerror)
 {
     bool approval_status = true;
     ARATypes::SafetyStatesVectorType safety_states{ARATypes::SafetyStatesType::Safe};
-    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
     msgPtr->setErrCode(ErrorCode::InsufficientMemory);
     swp->vdaDriverApproval(*msgPtr);
     sleep(2);
@@ -809,7 +809,7 @@ TEST_F(CampaignPhaseSwpTest, vdaDriverApproval_empty_state)
 {
     bool approval_status = true;
     ARATypes::SafetyStatesVectorType safety_states{};
-    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
     PhaseId phase = swp->vdaDriverApproval(*msgPtr);
     ASSERT_EQ(phase, PhaseId::kSwp);
     ASSERT_EQ(swp->m_stsId, CampaignPhaseSwp::StsId::kApproving);
@@ -832,7 +832,7 @@ TEST_F(CampaignPhaseSwpTest, vdaDriverApproval_started_process)
     bool approval_status = true;
     ARATypes::SafetyStatesVectorType safety_states{ARATypes::SafetyStatesType::Safe, ARATypes::SafetyStatesType::Safe, ARATypes::SafetyStatesType::Safe};
 
-    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
     PhaseId phase = swp->vdaDriverApproval(*msgPtr);
     ASSERT_EQ(phase, PhaseId::kSwp);
     //ASSERT_FALSE(swp->isSuspended());

@@ -35,6 +35,10 @@
 #include "eventservice.hpp"
 #include "message_fun.hpp"
 #include "componentParameterRef.hpp"
+#ifdef QNX_AARCH64
+#include <sys/slog2.h>
+#include <slog2_parse.h>
+#endif
 
 #define BootChain_A (0)
 #define BootChain_B (1)
@@ -79,8 +83,16 @@ private:
     const Char* otaUpdateResult2Str(ota_update_result result);
     Bool monitorUpdate(void) noexcept;
     void startRemoteLogThread();
-    void printRemoteLog();
     void stopRemoteLogThread();
+    void printRemoteLog();
+#ifdef LINUX_AARCH64
+    void printRemoteLogThroughLogMain();
+#else
+    void findRemoteLogFile();
+    void printRemoteLogThroughSlogger2();
+    static int printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param);
+    void printPayload(const std::string& payload);
+#endif
     Bool processUpdate(const Char* pPkgPath) noexcept;
     Bool checkDeployImpl();
     void clearFlags();
@@ -95,6 +107,8 @@ private:
     Bool m_inited{false};
     std::thread m_remoteLogThread{};
     std::atomic<Bool> m_readingLog{false};
+    std::string m_remoteLogFile{};
+    std::string m_remoteLogProcess{};
 };
 
 }  // namespace ucm

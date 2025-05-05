@@ -80,7 +80,7 @@ public:
 
     virtual Future<UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) = 0;
     virtual Future<UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) = 0;
-    virtual Future<UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt32 size) = 0;
+    virtual Future<UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) = 0;
 
 protected:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);

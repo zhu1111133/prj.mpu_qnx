@@ -75,11 +75,7 @@ be added here.*
      - IP regulation / License information
      - Reuse in other BOSCH projects allowed?
        |br| other restrictions for reuse at BOSCH?
-   * - example_cmp1
-     - customer_xyz
-     - all rights belong to customer_xyz
-     - reuse in other BOSCH projects NOT allowed
-   * - example_cmp2
+   * - LogServer
      - BOSCH
      - all rights belong to BOSCH
      - reuse in other BOSCH projects allowed
@@ -187,8 +183,9 @@ via fork, spawn), if any.
 ======================= ======================= ======================= ==================================================
 Thread                  Process space           Started by              Description incl. concurrency issues
 ======================= ======================= ======================= ==================================================
-\                       \                       \                       \
-\                       \                       \                       \
+mcu_tcp_recv            receive mcu log         main thread             Does not support concurrency
+grabLog                 receive fsi log         main thread             Does not support concurrency
+fsi_tcp_send            transmit fsi log        main thread             Does not support concurrency
 ======================= ======================= ======================= ==================================================
 
 .. _swcdd-data-model-view:
@@ -297,15 +294,14 @@ Some hints how the table below can be filled:
      - File system rights
      - Deletion while SW update?
        |br| [yes/no]
-   * -
-     -
-     -
-     -
-     -
-     -
-     -
-     -
-
+   * - /opt/app/logServer/bin/Exe_LogServer
+     - Bin of LogServer
+     - file
+     - 
+     - 
+     - 
+     - -rwxr-xr-x
+     - no
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -393,11 +389,11 @@ the Subsystem (table content to be adapted to the resources specified in SWAD ch
        |br| [MB]
      - GPU Memory
        |br| [MB]
-   * -
-     -
-     -
-     -
-     -
+   * - Exe_LogServer
+     - 0.0
+     - 923384 Bytes
+     - 8.875
+     - 0
 
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
@@ -449,9 +445,9 @@ locations.
    * - File
      - Directory
      - Description
-   * -
-     -
-     -
+   * - Exe_LogServer
+     - /opt/app/logServer/bin
+     - A service that provides logServer function
 
 .. _swcdd-security-user-and-groups:
 

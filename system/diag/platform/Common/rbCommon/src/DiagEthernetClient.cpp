@@ -1,4 +1,6 @@
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287*/
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678*/
 #include "DiagEthernetClient.h"
 #include "DiagLog.h"
 #include "DiagType.h"
@@ -50,7 +52,7 @@ DiagEthernetClient::~DiagEthernetClient()
     }
 }
 
-bool DiagEthernetClient::findAndSubscribeEthIf(void)
+bool DiagEthernetClient::findAndSubscribeEthIf(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "[DiagEthernetClient] enter findAndSubscribeEthIf";
     bool ret{false};
@@ -90,14 +92,14 @@ bool DiagEthernetClient::findAndSubscribeEthIf(void)
     return ret;
 }
 
-void DiagEthernetClient::getPortLinkStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status)
+void DiagEthernetClient::getPortLinkStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortLinkStatus(std::move(portNo));
+    auto res = m_ethInterface_proxy->GetPortLinkStatus(portNo);
     OutputGetPortLinkStatus output = {};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
@@ -118,14 +120,14 @@ void DiagEthernetClient::getPortLinkStatus(const std::vector<uint8_t> portNo, st
     }
 }
 
-void DiagEthernetClient::getPortCurSqiValue(const std::vector<uint8_t> portNo, std::vector<uint8_t>& sqis)
+void DiagEthernetClient::getPortCurSqiValue(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& sqis)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortCurSqiValue(std::move(portNo));
+    auto res = m_ethInterface_proxy->GetPortCurSqiValue(portNo);
     OutputGetPortCurSqiValue output = {};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     { 
@@ -153,14 +155,14 @@ void DiagEthernetClient::getPortCurSqiValue(const std::vector<uint8_t> portNo, s
     }
 }
 
-void DiagEthernetClient::getPortMinSqiValue(const std::vector<uint8_t> portNo, std::vector<uint8_t>& minsqis)
+void DiagEthernetClient::getPortMinSqiValue(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& minsqis)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortMinSqiValue(std::move(portNo));
+    auto res = m_ethInterface_proxy->GetPortMinSqiValue(portNo);
     OutputGetPortMinSqiValue output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
@@ -181,15 +183,15 @@ void DiagEthernetClient::getPortMinSqiValue(const std::vector<uint8_t> portNo, s
     }
 }
 
-void DiagEthernetClient::getPortDropPktNum(const std::vector<uint8_t> portNo, std::vector<uint32_t>& pktnum)
+void DiagEthernetClient::getPortDropPktNum(const std::vector<uint8_t>& portNo, std::vector<uint32_t>& pktnum)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortDropPktNum(std::move(portNo));
-    OutputGetPortDropPktNum output;
+    auto res = m_ethInterface_proxy->GetPortDropPktNum(portNo);
+    OutputGetPortDropPktNum output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint32_t> vecInfo = output.pktNum;
@@ -214,15 +216,15 @@ void DiagEthernetClient::getPortDropPktNum(const std::vector<uint8_t> portNo, st
     }
 }
 
-void DiagEthernetClient::getPortPolarityStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status)
+void DiagEthernetClient::getPortPolarityStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortPolarityStatus(std::move(portNo));
-    OutputGetPortPolarityStatus output;
+    auto res = m_ethInterface_proxy->GetPortPolarityStatus(portNo);
+    OutputGetPortPolarityStatus output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint8_t>& vecInfo = output.status;
@@ -242,15 +244,15 @@ void DiagEthernetClient::getPortPolarityStatus(const std::vector<uint8_t> portNo
     }
 }
 
-void DiagEthernetClient::getPortMode(const std::vector<uint8_t> portNo, std::vector<uint8_t>& mode)
+void DiagEthernetClient::getPortMode(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& mode)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto ret = m_ethInterface_proxy->GetPortMode(std::move(portNo));
-    OutputGetPortMode output;
+    auto ret = m_ethInterface_proxy->GetPortMode(portNo);
+    OutputGetPortMode output{};
     if (getFutureResult(output, std::move(ret), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint8_t>& vecMode = output.mode;
@@ -270,15 +272,15 @@ void DiagEthernetClient::getPortMode(const std::vector<uint8_t> portNo, std::vec
     }
 }
 
-void DiagEthernetClient::getPortTestMode(const std::vector<uint8_t> portNo, std::vector<uint8_t>& testmode)
+void DiagEthernetClient::getPortTestMode(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& testmode)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto ret = m_ethInterface_proxy->GetPortTestMode(std::move(portNo));
-    OutputGetPortTestMode output;
+    auto ret = m_ethInterface_proxy->GetPortTestMode(portNo);
+    OutputGetPortTestMode output{};
     if (getFutureResult(output, std::move(ret), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint8_t>& vecMode = output.mode;
@@ -298,15 +300,15 @@ void DiagEthernetClient::getPortTestMode(const std::vector<uint8_t> portNo, std:
     }
 }
 
-void DiagEthernetClient::getPortFramLoseRate(const std::vector<uint8_t> portNo, std::vector<uint8_t>& loserate)
+void DiagEthernetClient::getPortFramLoseRate(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& loserate)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto ret = m_ethInterface_proxy->ReadPortFramLoseRate(std::move(portNo));
-    OutputReadPortFramLoseRate output;
+    auto ret = m_ethInterface_proxy->ReadPortFramLoseRate(portNo);
+    OutputReadPortFramLoseRate output{};
     if (getFutureResult(output, std::move(ret), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint8_t>& vecMode = output.rate;
@@ -326,15 +328,15 @@ void DiagEthernetClient::getPortFramLoseRate(const std::vector<uint8_t> portNo, 
     }
 }
 
-void DiagEthernetClient::getPortSpeed(const std::vector<uint8_t> portNo, std::vector<uint8_t>& speed)
+void DiagEthernetClient::getPortSpeed(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& speed)
 {
     if (!findAndSubscribeEthIf())
     {
         DIAG_LOG_E << "[DiagEthernetClient] Read() can not find service : EthInterface ";
         return;
     }
-    auto res = m_ethInterface_proxy->GetPortSpeed(std::move(portNo));
-    OutputGetPortSpeed output;
+    auto res = m_ethInterface_proxy->GetPortSpeed(portNo);
+    OutputGetPortSpeed output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         std::vector<uint8_t>& vecSpeed = output.speed;
@@ -363,7 +365,7 @@ bool DiagEthernetClient::getPingTest(EsmResult& esmResult)
         return isSuccess;
     }
     auto res = m_ethInterface_proxy->GetMgbe0_0WorkState();
-    OutputGetMgbe0_0WorkState output;
+    OutputGetMgbe0_0WorkState output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         esmResult = (output.result);
@@ -386,7 +388,7 @@ std::string DiagEthernetClient::getEsmSwitchFwVersion()
         return ret;
     }
     auto res = m_ethInterface_proxy->GetEsmSwitchFwVersion();
-    OutputGetEsmSwitchFwVersion output;
+    OutputGetEsmSwitchFwVersion output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         string switch_swVer = output.switchFwVer;
@@ -416,7 +418,7 @@ bool DiagEthernetClient::getSwitchEfuseStatus(EfuseStatus& efuseStatus)
         return isSuccess;
     }
     auto res = m_ethInterface_proxy->GetSwitchEfuseStatus();
-    OutputGetSwitchEfuseStatus output;
+    OutputGetSwitchEfuseStatus output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         efuseStatus = (output.status);
@@ -439,7 +441,7 @@ bool DiagEthernetClient::getSwitchReg(uint8_t port, uint16_t regAddr, uint32_t& 
         return isSuccess;
     }
     auto res = m_ethInterface_proxy->ReadSwitchReg(port, regAddr);
-    OutputReadSwitchReg output;
+    OutputReadSwitchReg output{};
     if (getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         regVal = output.regVal;
@@ -453,7 +455,7 @@ bool DiagEthernetClient::getSwitchReg(uint8_t port, uint16_t regAddr, uint32_t& 
     return isSuccess;
 }
 
-uint8_t DiagEthernetClient::getPortSpeedMode(uint8_t speed, uint8_t mode)
+uint8_t DiagEthernetClient::getPortSpeedMode(uint8_t speed, uint8_t mode) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     constexpr uint8_t _100M = static_cast<uint8_t>(PortSpeed::SPEED_100M);
     constexpr uint8_t _1000M = static_cast<uint8_t>(PortSpeed::SPEED_1G);
@@ -495,7 +497,7 @@ void DiagEthernetClient::setPortTestMode(std::vector<uint8_t> phyId, std::vector
     }
     DIAG_LOG_I << "[DiagEthernetClient] Start() set phy test mode.";
     auto resFuture = m_ethInterface_proxy->SetPortTestMode(std::move(phyId), std::move(mode));
-    OutputSetPortTestMode output;
+    OutputSetPortTestMode output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto ret = output.result;
@@ -526,7 +528,7 @@ void DiagEthernetClient::setPortSpeed(std::vector<uint8_t> phyId, std::vector<Po
         return;
     }
     auto res_speed_future = m_ethInterface_proxy->SetPortSpeed(std::move(phyId), std::move(speed));
-    OutputSetPortSpeed outputSpeed;
+    OutputSetPortSpeed outputSpeed{};
     if (getFutureResult(outputSpeed, std::move(res_speed_future), 20000)) /*PRQA S 3228 # RB_DEVIATION_PJ-W3_qac_3228*/
     {
         auto result_speed = outputSpeed.result;
@@ -558,7 +560,7 @@ void DiagEthernetClient::setPortMode(std::vector<uint8_t> phyId, std::vector<Por
         return;
     }
     auto res_mode_future = m_ethInterface_proxy->SetPortMode(std::move(phyId), std::move(mode));
-    OutputSetPortMode outputMode;
+    OutputSetPortMode outputMode{};
     if (getFutureResult(outputMode, std::move(res_mode_future), 20000)) /*PRQA S 3228 # RB_DEVIATION_PJ-W3_qac_3228*/ /*PRQA S 3230 # RB_DEVIATION_PJ-W3_qac_3230*/
     {
         auto result_mode = outputMode.result;
@@ -595,7 +597,7 @@ bool DiagEthernetClient::enableTcpdump(uint8_t portId, uint16_t durationTime, Es
                << " Duration time:" << durationTime;
 
     auto resFuture = m_ethInterface_proxy->EnableTcpdump(portId, durationTime);
-    OutputEnableTcpdump output;
+    OutputEnableTcpdump output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         esmResult = (output.result);
@@ -618,7 +620,7 @@ bool DiagEthernetClient::disableTcpDump(EsmResult& esmResult)
     }
     DIAG_LOG_I << "Stop() tcp dump.";
     auto resFuture = m_ethInterface_proxy->DisableTcpDump();
-    OutputDisableTcpDump output;
+    OutputDisableTcpDump output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         esmResult = (output.result);
@@ -642,7 +644,7 @@ bool DiagEthernetClient::enableSwitchPortMirror(uint8_t dstPort, uint16_t srcPor
     DIAG_LOG_I << "[DiagEthernetClient] Start() port mirror.";
     DIAG_LOG_D << "[DiagEthernetClient] Start() Mirror Ports " << srcPorts << " to:" << static_cast<uint16_t>(dstPort) << "during time " << durationTime;
     auto resFuture = m_ethInterface_proxy->EnableSwitchPortMirror(dstPort, srcPorts, durationTime);
-    OutputEnableSwitchPortMirror output;
+    OutputEnableSwitchPortMirror output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         esmResult = (output.result);
@@ -665,7 +667,7 @@ bool DiagEthernetClient::disableSwitchPortMirror(EsmResult& esmResult)
     }
     DIAG_LOG_I << "[DiagEthernetClient] Stop() port mirror.";
     auto resFuture = m_ethInterface_proxy->DisableSwitchPortMirror();
-    OutputDisableSwitchPortMirror output;
+    OutputDisableSwitchPortMirror output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         esmResult = (output.result);
@@ -688,7 +690,7 @@ void DiagEthernetClient::getPortMibStatistics(uint8_t dstPort, std::vector<uint3
     }
     DIAG_LOG_I << "[DiagEthernetClient] Start() get ports " << dstPort << " MIB statistics.";
     auto resFuture = m_ethInterface_proxy->GetPortMibStatistics(dstPort);
-    OutputGetPortMibStatistics output;
+    OutputGetPortMibStatistics output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto result = output.mib;
@@ -701,7 +703,7 @@ void DiagEthernetClient::getPortMibStatistics(uint8_t dstPort, std::vector<uint3
     }
 }
 
-void DiagEthernetClient::getPortLineStatus(const std::vector<uint8_t> portNo, std::vector<uint8_t>& status)
+void DiagEthernetClient::getPortLineStatus(const std::vector<uint8_t>& portNo, std::vector<uint8_t>& status)
 {
     if (!findAndSubscribeEthIf())
     {
@@ -709,8 +711,8 @@ void DiagEthernetClient::getPortLineStatus(const std::vector<uint8_t> portNo, st
         return;
     }
     DIAG_LOG_I << "[DiagEthernetClient] Start() get ETH_GET_CURRENT_LINE_STATUS.";
-    auto resFuture = m_ethInterface_proxy->GetPortLineStatus(std::move(portNo));
-    OutputGetPortLineStatus output;
+    auto resFuture = m_ethInterface_proxy->GetPortLineStatus(portNo);
+    OutputGetPortLineStatus output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto result = output.status;
@@ -736,7 +738,7 @@ std::string DiagEthernetClient::ethWildcardCmd(std::string req_data)
     }
     DIAG_LOG_I << "[DiagEthernetClient] Start() test info.";
     auto resFuture = m_ethInterface_proxy->EthWildcardCmd(req_data);
-    OutputEthWildcardCmd output;
+    OutputEthWildcardCmd output{};
     if (getFutureResult(output, std::move(resFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto ret = output.rsp;

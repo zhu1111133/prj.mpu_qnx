@@ -58,6 +58,7 @@ const std::string Cmd_Custom_Reset{"custom_reset"};
 const std::string Cmd_Diag_Hard_Reset{"diag_hard_reset"};
 const std::string Cmd_Diag_Soft_Reset{"diag_soft_reset"};
 const std::string Cmd_Diag_Active{"diag_active"};
+const std::string Cmd_Diag_Reset_Request{"diag_reset_request"};
 
 template<typename Proxy>
 class SetOnlyCmd : public ICommand<Proxy>
@@ -169,6 +170,27 @@ public:
 };
 
 template<typename Proxy>
+class DiagResetRequestCmd : public SetOnlyCmd<Proxy>
+{
+public:
+    using SetOnlyCmd<Proxy>::SetOnlyCmd;
+    using typename ICommand<Proxy>::ReturnT;
+    
+    
+    ReturnT Set(ParamType args) override
+    {
+        auto tuple_data = args.template get<std::tuple<std::string>>();
+        if (tuple_data == nullptr) {
+            stm::ScopedCout("") << "Format: diag reset set [xx]";
+            return false;  // TODO:
+        }
+        const std::string &reset_type = std::get<0>(*tuple_data);
+        stm::ScopedCout("") << "Format: diag reset_type: " << reset_type;
+        return this->_proxy->DiagResetRequest(reset_type);
+    }
+};
+
+template<typename Proxy>
 class RequestHardResetCmd : public SetOnlyCmd<Proxy>
 {
 public:
@@ -209,6 +231,8 @@ const std::string Arg_Soc_Mode_DV{"DV"};
 const std::string Arg_Soc_Mode_CF{"CF"};
 const std::string Arg_Soc_Mode_EOL{"EOL"};
 const std::string Arg_Soc_Mode_RCM{"RCM"};
+const std::string Arg_HardReset{"1101"};
+const std::string Arg_SoftReset{"1103"};
 
 const std::tuple<std::string, std::string> FullCmd_Set_Soc_Mode
 {
@@ -218,6 +242,16 @@ const std::tuple<std::string, std::string> FullCmd_Set_Soc_Mode
 inline auto g_func_FullCmd_Set_Soc_Mode_With(const std::string &sys_mode)
 {
     return std::make_tuple(std::get<0>(FullCmd_Set_Soc_Mode), std::get<1>(FullCmd_Set_Soc_Mode), sys_mode);
+}
+
+const std::tuple<std::string, std::string> FullCmd_Set_Diag_Reset_Reuqest
+{
+    tester::Cmd_Diag_Reset_Request, tester::CmdType_Set
+};
+
+inline auto g_FullCmd_Set_Diag_Reset_Request_With(const std::string &resetTpye)
+{
+    return std::make_tuple(std::get<0>(FullCmd_Set_Diag_Reset_Reuqest), std::get<1>(FullCmd_Set_Diag_Reset_Reuqest), resetTpye);
 }
 
 const std::tuple<std::string, std::string> g_FullCmd_Set_Update_Session

@@ -30,7 +30,7 @@ namespace ucmm
 {
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 DataMgr::DataMgr(swupdate::log::Logger::Ptr logger) noexcept
-    : m_logger(std::move(logger))
+    : m_logger{std::move(logger)}
 {
 }
 

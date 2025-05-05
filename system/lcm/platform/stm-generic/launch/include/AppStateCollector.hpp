@@ -6,7 +6,7 @@
 #include "EventLoop.hpp"
 #include "launch/app_list.hpp"
 #include "pm/IPowerStateObserver.hpp"
-#include "esm/IEcuModeEventNotifier.hpp"
+#include "esm/ISysModeObserver.hpp"
 #include "launch/IAswLaunchResultObserver.hpp"
 #include "launch/IAppMStateBroadcaster.hpp"
 #include "ConditionMetHelper.hpp"
@@ -37,7 +37,7 @@ enum class AppReportType : uint8_t
 
 class AppStateCollector
     : public pm::IPowerStateObserver
-    , public IEcuModeEventNotifier
+    , public ISysModeObserver
     , public IAswLaunchResultObserver
 {
 public:
@@ -69,8 +69,8 @@ public:
     /// @param type 
     void AppStateReported(const std::string &client_name, AppReportType type);
 
-    void SyncResult(bool result, stm::ecu::SysModeType sys_mode) override;
-    void SysModeChanged(stm::ecu::SysModeType sys_mode) override;
+    void NotifySyncResult(bool result, stm::ecu::SysModeType sys_mode) override;
+    void NotifySysModeChanged(stm::ecu::SysModeType sys_mode) override;
 
     /// @brief receive shutdown notification to start denit phase, if timeout, 
     ///        will also receive denit failed notification

@@ -56,7 +56,7 @@ public:
 
     Future<bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) override;
     Future<bosch::bsw::otaclient::UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) override;
-    Future<bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt32 size) override;
+    Future<bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) override;
 
 private:
     Bool isInWhilteList(const Vector<String>& whiltelist, const String& filePath);
@@ -64,6 +64,7 @@ private:
         "/tmp/slave_",
         "/log/SLAVE_"};
     Vector<String> m_pathMasterWhileList{
+        "/tmp/cam_",
         "/tmp/master_",
         "/log/MASTER_"};
 

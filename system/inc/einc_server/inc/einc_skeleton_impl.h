@@ -23,8 +23,6 @@
 namespace wave3 {
 namespace einc {
 
-using namespace com::bosch::wave3::einc; /*PRQA S 2519 ++*/ /*PRQA S 2522 ++*/
-
 /**
  * @brief Implemetation of EINC Skeleton
  * 
@@ -49,16 +47,17 @@ public:
     ~EincSkeletonImpl() override = default;
 
     #ifdef VRTE_R2408
-    ara::core::Future<OutputMethodSendIncDataAsync> MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data) override;
+    ara::core::Future<com::bosch::wave3::einc::OutputMethodSendIncDataAsync> MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data) override;
     #else
     void MethodSendIncDataAsync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data) override;
     #endif 
 
-    ara::core::Future<OutputMethodSendIncDataSync> MethodSendIncDataSync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data) override;
+    ara::core::Future<com::bosch::wave3::einc::OutputMethodSendIncDataSync> MethodSendIncDataSync(const uint8_t dest, const string channel, const uint8_t msg_id, const vector_uint8_t msg_data) override;
  
 private:
     EincSkeletonImpl(const EincSkeletonImpl&);
-    EincSkeletonImpl& operator=(const EincSkeletonImpl&);
+    /*Modify for qacpp-6.2.0:2051*/
+    EincSkeletonImpl& operator=(const EincSkeletonImpl&)&;
 };
 
 }

@@ -3,15 +3,14 @@
 namespace CryptoUtils {
 void AES_GCM_Decryptor::logToFile(const std::string &level,
                                   const std::string &message) {
-    std::ofstream logFile("/log/BSW/hbmdecrypt.log",
-                          std::ios_base::app);  // 打开文件用于追加内容
+    std::ofstream logFile("/log/BSW/hbmdecrypt.log", std::ios_base::app);
     if (logFile.is_open()) {
-        time_t now = time(0);
-        tm *timeInfo = localtime(&now);
-        char timestamp[80];
-        strftime(timestamp, 80, "%Y-%m-%d %H:%M:%S", timeInfo);
+        const time_t now = time(nullptr);
+        const tm *const timeInfo = localtime(&now);
+        std::array<char, 80> timestamp;
+        strftime(&timestamp[0], 80, "%Y-%m-%d %H:%M:%S", timeInfo);
 
-        logFile << "[" << timestamp << "] "
+        logFile << "[" << &timestamp[0] << "] "
                 << "[" << level << "] " << message << std::endl;
         logFile.close();
     } else {
@@ -24,19 +23,20 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
                                const unsigned char *iv,
                                const unsigned char *tag,
                                unsigned char *plaintext) {
-    EVP_CIPHER_CTX *ctx;
-    int len;
+    EVP_CIPHER_CTX *ctx = nullptr;
+    int len = 0;
     int plaintext_len = 0;
     int rv = 0;
     // Create and initialize the context
-    if (!(ctx = EVP_CIPHER_CTX_new())) {
+    ctx = EVP_CIPHER_CTX_new();
+    if (ctx == nullptr) {
         std::cerr << "EVP_CIPHER_CTX_new failed." << std::endl;
         logToFile("error", "EVP_CIPHER_CTX_new failed.");
         return -1;
     }
 
     // Initialize the decryption operation
-    rv = EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL);
+    rv = EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), nullptr, nullptr, nullptr);
     if (1 != rv) {
         std::cerr << "EVP_DecryptInit_ex failed with return value: " << rv
                   << std::endl;
@@ -47,7 +47,7 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
     }
 
     // Set IV length
-    rv = EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, 12, NULL);
+    rv = EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, 12, nullptr);
     if (1 != rv) {
         std::cerr << "EVP_CIPHER_CTX_ctrl EVP_CTRL_GCM_SET_IVLEN failed with "
                      "return value: "
@@ -61,7 +61,7 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
     }
 
     // Initialize key and IV
-    rv = EVP_DecryptInit_ex(ctx, NULL, NULL, key, iv);
+    rv = EVP_DecryptInit_ex(ctx, nullptr, nullptr, key, iv);
     if (1 != rv) {
         std::cerr << "EVP_DecryptInit_ex failed with return value: " << rv
                   << std::endl;
@@ -75,7 +75,7 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
 
     if (aad != nullptr && aad_len > 0) {
         std::cout << "aad is not null." << std::endl;
-        rv = EVP_DecryptUpdate(ctx, NULL, &len, aad, aad_len);
+        rv = EVP_DecryptUpdate(ctx, nullptr, &len, aad, aad_len);
         if (1 != rv) {
             std::cerr << "EVP_DecryptUpdate aad failed with return value: "
                       << rv << std::endl;
@@ -102,7 +102,9 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
     plaintext_len = len;
 
     // Set expected tag value
-    rv = EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_TAG, 16, (void *)tag);
+    rv = EVP_CIPHER_CTX_ctrl(
+        ctx, EVP_CTRL_GCM_SET_TAG, 16,
+        const_cast<void *>(static_cast<const void *>(tag)));
     if (1 != rv) {
         std::cerr << "EVP_CIPHER_CTX_ctrl failed with return value: " << rv
                   << std::endl;
@@ -113,7 +115,7 @@ int AES_GCM_Decryptor::decrypt(const unsigned char *ciphertext,
     }
 
     // Finalize decryption
-    rv = EVP_DecryptFinal_ex(ctx, NULL, &len);
+    rv = EVP_DecryptFinal_ex(ctx, nullptr, &len);
     if (1 != rv) {
         std::cerr << "EVP_DecryptFinal_ex failed with return value: " << rv
                   << std::endl;
@@ -143,30 +145,32 @@ int32_t AES_GCM_Decryptor::decrypt_hbm(unsigned char *enc_model_data,
                                std::to_string(enc_model_data_len) + ")invalid");
         return -1;
     }
-    const unsigned char key[] = {0x72, 0xE5, 0xF5, 0x02, 0x56, 0x9A,
-                                 0xE2, 0xF7, 0xFB, 0xBA, 0xC4, 0x4B,
-                                 0xA1, 0x46, 0xEF, 0x07};
-    unsigned char iv[LEN_IV];
-    unsigned char ciphertext_data[LEN_HEADER];
-    unsigned char tag[LEN_TAG];
-    unsigned char plaintext_data[LEN_HEADER];
-    uint32_t model_data_len = enc_model_data_len - LEN_IV - LEN_TAG;
-    uint32_t tail_len = enc_model_data_len - (LEN_ENC_HEADER);
-    std::memcpy(iv, enc_model_data, LEN_IV);
-    std::memcpy(ciphertext_data, enc_model_data + LEN_IV, LEN_HEADER);
-    std::memcpy(tag, enc_model_data + LEN_IV + LEN_HEADER, LEN_TAG);
+    constexpr unsigned char key[] = {0x72, 0xE5, 0xF5, 0x02, 0x56, 0x9A,
+                                     0xE2, 0xF7, 0xFB, 0xBA, 0xC4, 0x4B,
+                                     0xA1, 0x46, 0xEF, 0x07};
+    std::array<unsigned char, LEN_IV> iv;
+    std::array<unsigned char, LEN_HEADER> ciphertext_data;
+    std::array<unsigned char, LEN_TAG> tag;
+    std::array<unsigned char, LEN_HEADER> plaintext_data;
+    const uint32_t model_data_len = enc_model_data_len - LEN_IV - LEN_TAG;
+    const uint32_t tail_len = enc_model_data_len - (LEN_ENC_HEADER);
+    std::memcpy(&iv[0], enc_model_data, LEN_IV);
+    std::memcpy(&ciphertext_data[0], enc_model_data + LEN_IV, LEN_HEADER);
+    std::memcpy(&tag[0], enc_model_data + LEN_IV + LEN_HEADER, LEN_TAG);
     std::cout << "enc_model_data_len is: " << enc_model_data_len
               << " model_data_len is: " << model_data_len
               << " tail_len is: " << tail_len << std::endl;
-    int plaintext_data_len = decrypt(ciphertext_data, sizeof(ciphertext_data),
-                                     nullptr, 0, key, iv, tag, plaintext_data);
+    const int plaintext_data_len = decrypt(
+        &ciphertext_data[0], sizeof(ciphertext_data), nullptr, 0, &key[0],
+        &iv[0], &tag[0], &plaintext_data[0]);
     if (plaintext_data_len < 0) {
         std::cerr << "decryption failed, return value " << plaintext_data_len
                   << std::endl;
         logToFile("error", "decryption failed, return value" +
                                std::to_string(plaintext_data_len));
         return -2;
-    } else if (plaintext_data_len != LEN_HEADER) {
+    }
+    if (plaintext_data_len != LEN_HEADER) {
         std::cerr << "decrypted data length(" << plaintext_data_len
                   << ") invalid " << std::endl;
         logToFile("error", "decrypted data length(" +
@@ -174,7 +178,7 @@ int32_t AES_GCM_Decryptor::decrypt_hbm(unsigned char *enc_model_data,
                                ") invalid ");
         return -3;
     }
-    std::memcpy(dec_model_data, plaintext_data, LEN_HEADER);
+    std::memcpy(dec_model_data, &plaintext_data[0], LEN_HEADER);
     std::memcpy(dec_model_data + LEN_HEADER, enc_model_data + LEN_ENC_HEADER,
                 tail_len);
     std::cout << "decrypt_hbm finish." << std::endl;

@@ -38,7 +38,7 @@ secDiag::secDiag()
     }
 }
 
-secDiag::~secDiag()
+void secDiag::stop()
 {
     if (m_DiagSecLevel31 != nullptr)
     {

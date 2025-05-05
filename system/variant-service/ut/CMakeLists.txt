@@ -41,7 +41,7 @@ add_executable(${PROJECT_NAME}
 
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/mock
-    ${CMAKE_CURRENT_SOURCE_DIR}/mock/hu
+    ${CMAKE_CURRENT_SOURCE_DIR}/../hu
     ${CMAKE_CURRENT_SOURCE_DIR}/mock/com/bosch/wave3/calibration
     ${CMAKE_CURRENT_SOURCE_DIR}/mock/com
     ${CMAKE_CURRENT_SOURCE_DIR}/mock/utils

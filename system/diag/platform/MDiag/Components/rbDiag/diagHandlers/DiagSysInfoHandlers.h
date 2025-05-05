@@ -67,6 +67,12 @@ DEF_DISPACTHER_HANDLER(ReadBSWSwVersion)
 */
 DEF_DISPACTHER_HANDLER(ReadSOCSwVersion)
 
+/**
+* @brief The ReadChipIDAndUID class is used for reading chip ID and UID
+* DID: FEA2
+*/
+DEF_DISPACTHER_HANDLER(ReadChipIDAndUID)
+
 } // namespace SysInfo
 } // namespace MDiag
 } // namespace Diag

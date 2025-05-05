@@ -2,7 +2,7 @@
 #include <gmock/gmock.h>
 #include "SecManagerService.hpp"
 #include "hb_mock.h"
-
+#include "mock_fstream.hpp"
 #include <chrono>
 #include <thread>
 #include "unistd.h"
@@ -87,18 +87,11 @@ TEST_F(SecManagerUnitTest, SecManagerGetLifecycleSuccess) {
             [](uint8_t parm_a, string parm_b, uint8_t parm_c,
                vector_uint8_t parm_d) { return ara::core::Future<void>(); });
 
-    std::vector<uint8_t> req{
-        0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    std::vector<uint8_t> req{0x03};
 
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_lifecycle_read(_))
         .WillOnce(DoAll(SetArgPointee<0>(LIFECYCLE_OHP), Return(0)));
-    EXPECT_CALL(*(HorizonMock::getInstance()),
-                hb_lifecycle_auth_write(_, _, _, _, _, _, _))
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_lifecycle_write(_))
         .WillOnce(Return(0));
     sec_manager_service->SetLifecycle(req);
 }
@@ -246,13 +239,21 @@ TEST_F(SecManagerUnitTest, GetHashResult) {
     gethashrequest hash_req;
     hash_req.hash_alg = hashalgorithm::SHA_256;
     hash_req.file_path = temp_filename;
-    EXPECT_CALL(*(HorizonMock::getInstance()), kcapi_md_init(_, _, _))
+    EXPECT_CALL(*(HorizonMock::getInstance()), armce_sha256_init(_))
         .WillOnce(Return(0))
         .WillOnce(Return(1));
-    EXPECT_CALL(*(HorizonMock::getInstance()), kcapi_md_update(_, _, _))
-        .WillRepeatedly(Return(0));
-    EXPECT_CALL(*(HorizonMock::getInstance()), kcapi_md_final(_, _, _))
-        .WillOnce(Return(SHA256_DIGEST_SIZE));
+    EXPECT_CALL(*(HorizonMock::getInstance()), armce_sha256_starts(_, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), armce_sha256_update(_, _, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), armce_sha256_final(_, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), armce_sha256_free(_))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(FstreamMock::getInstance()), is_open())
+        .WillOnce(Return(true))
+        .WillOnce(Return(true));
+    // EXPECT_CALL(*(FstreamMock::getInstance()), eof()).WillOnce(Return(true));
     EXPECT_EQ(sec_manager_service->GetHash(hash_req).get().hash_result.result,
               crypresult::SUCCESS);
     EXPECT_EQ(sec_manager_service->GetHash(hash_req).get().hash_result.result,
@@ -282,32 +283,15 @@ TEST_F(SecManagerUnitTest, RsaVerify) {
         .WillOnce(Return(0))
         .WillOnce(Return(0));
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_search(_, _, _, _))
-        .WillOnce(Return(-1)); // keyid
+        .WillOnce(Return(-1));  // keyid
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_keydesc_import(_, _, _))
-        .WillOnce(Return(1)); // keyid
-    EVP_PKEY_CTX *custom_ctx = reinterpret_cast<EVP_PKEY_CTX *>(0x12345678);
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_CTX_new(_, _))
-        .WillOnce(Return(custom_ctx));
-    ENGINE *custom_engine = reinterpret_cast<ENGINE *>(0x12345678);
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_by_id(_))
-        .WillOnce(Return(custom_engine));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_init(_))
-        .WillOnce(Return(1))
-        .WillOnce(Return(1));
-    EVP_PKEY *mockpkey = reinterpret_cast<EVP_PKEY *>(0x12345678);
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                ENGINE_load_public_key(_, _, _, _))
-        .WillOnce(Return(mockpkey));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_verify_init(_))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_PKEY_CTX_set_rsa_padding(_, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_PKEY_CTX_set_signature_md(_, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_verify(_, _, _, _, _))
-        .WillOnce(Return(1));
+        .WillOnce(Return(1));  // keyid
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_akcipher_init(_, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()),
+                hb_akcipher_verify(_, _, _, _, _, _))
+        .WillOnce(Return(0));
+
     vector_uint8_t hash_str;
     vector_uint8_t sig_str;
     rsaverifyrequest rsa_ver_req;
@@ -352,13 +336,76 @@ TEST_F(SecManagerUnitTest, GetSignatureKeyType) {
         .WillOnce(DoAll(SetArgPointee<0>(LIFECYCLE_RKG), Return(0)));
 
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
-        .WillOnce(Return(1))
+        .WillOnce(Return(0))
         .WillOnce(Return(0));
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_info_read(_, _))
+        .WillOnce(Return(0))
         .WillOnce(Return(0));
 
     EXPECT_EQ(sec_manager_service->GetSignatureKeyType()
                   .get()
                   .current_signature_key_type,
               SignatureKeyType::SIGNATURE_KEY_BOTH);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerInjectOEMKey) {
+    std::vector<uint8_t> req;
+    uint8_t key_id = 0;
+    sec_manager_service->InjectOEMKey((KeyID)key_id, req);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerInjectSWK1K2) {
+    std::vector<uint8_t> swk1;
+    std::vector<uint8_t> swk2;
+    sec_manager_service->InjectSWK1K2(swk1, swk2);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerVerifyBFSignature) {
+    std::vector<uint8_t> signature;
+    std::vector<uint8_t> hash;
+    rsaalrorithm algo = rsaalrorithm ::RSA_4096;
+    sec_manager_service->VerifyBFSignature(signature, hash, algo);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerGenerateHash) {
+    std::vector<uint8_t> data;
+    hashalgorithm algo = hashalgorithm::SHA_256;
+    sec_manager_service->GenerateHash(data, algo);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerGetPublicKeyCheckSum) {
+    sec_manager_service->GetPublicKeyCheckSum();
+}
+
+TEST_F(SecManagerUnitTest, SecManagerGetKeyStatus) {
+    uint8_t key_id = 0;
+    sec_manager_service->GetKeyStatus((KeyID)key_id);
+}
+
+TEST_F(SecManagerUnitTest, SecManagerResetRPAKey) {
+    std::vector<uint8_t> data;
+    sec_manager_service->ResetRPAKey(data);
+}
+
+TEST_F(SecManagerUnitTest, VerifyOEMResponse) {
+    OemSAResponse data;
+    sec_manager_service->VerifyOEMResponse(data);
+}
+
+TEST_F(SecManagerUnitTest, GetTC377Lifecycle) {
+    sec_manager_service->GetTC377Lifecycle();
+}
+
+TEST_F(SecManagerUnitTest, SetJtagPflashPassword) {
+    std::vector<uint8_t> jtag_pwd, pflash_pwd;
+    KeyOpCode op_code = KeyOpCode::WRITE;
+    sec_manager_service->SetJtagPflashPassword(jtag_pwd, pflash_pwd, op_code);
+}
+
+TEST_F(SecManagerUnitTest, GetJtagPflashProtectionStatus) {
+    sec_manager_service->GetJtagPflashProtectionStatus();
+}
+
+TEST_F(SecManagerUnitTest, GetHSMStatus) {
+    sec_manager_service->GetHSMStatus();
 }

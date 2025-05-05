@@ -71,7 +71,7 @@ PhaseId CampaignPhaseBase::getPhaseId() const
 
 void CampaignPhaseBase::approvalRequiredReq(bool approvalRequired) const
 {
-    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaApprovalRequiredReq>(std::move(approvalRequired))));
+    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaApprovalRequiredReq>(approvalRequired)));
 }
 
 void CampaignPhaseBase::safetyConditionsReq(SafetyConditionsVectorType&& safetyConditions) const
@@ -111,7 +111,7 @@ PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
 /* RULECHECKER_comment(1,1, check_member_function_missing_const, "inherited functions are not const", true_no_defect); */
 PhaseId CampaignPhaseBase::vdaGetSwProcessProgress(Message& msg)
 {
-    m_event.sendEvent(msg.getSeqId(), EventId::EventVdaProvider, std::make_unique<VdaGetSwProcessProgressRes>(std::move(0xFF)));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVdaProvider, std::make_unique<VdaGetSwProcessProgressRes>(0xFF));
     return m_phaseId;
 }
 

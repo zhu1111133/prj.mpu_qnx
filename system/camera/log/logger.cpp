@@ -1,5 +1,7 @@
 #include <time.h>
-// #include <sys/time.h>
+#if defined(__QNX__)
+#include <sys/time.h>
+#endif
 #include <fstream>
 #include <iostream>
 #include <algorithm>

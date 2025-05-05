@@ -23,15 +23,13 @@ static ara::log::Logger& logger{ara::log::CreateLogger(ara::core::StringView("SD
 namespace Executable
 {
 #ifdef VRTE_R2408
-char shutdownReason[] = "Graceful shutdown";
+
 static int shutdownOSCmd()
 {
     logger.LogInfo() << "OS shutdown mode: SHUTDOWN_MODE_OS_OFF";
     logger.LogInfo() << "OS shutdown system: SHUTDOWN_REBOOT";
     shutdown_mode_set(SHUTDOWN_MODE_OS_OFF);
     shutdown_system(SHUTDOWN_REBOOT,FLAG_VERBOSE);
-    //shutdown_system_with_reason(SHUTDOWN_SYSTEM ,FLAG_VERBOSE ,shutdownReason);
-    //shutdown_system_with_reason(SHUTDOWN_REBOOT ,FLAG_VERBOSE ,shutdownReason);
     return EXIT_SUCCESS;
 }
 #else

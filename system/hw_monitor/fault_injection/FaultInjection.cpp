@@ -1,14 +1,14 @@
 #include "FaultInjection.h"
 
-using namespace ara::log; /*PRQA S 2519 EOF*/
+using namespace ara::log; /*PRQA S 2519, 4117 EOF*/
 
 namespace bosch {
 namespace hwmonitor {
 namespace injection {
 
 FaultInjection::FaultInjection(uint32_t moduleId, uint32_t submoduleId, const std::string &ctxDesc)
-: common::HWMObject(ctxDesc)
-, _moduleId(moduleId), _submoduleId(submoduleId)
+: common::HWMObject{ctxDesc}
+, _moduleId{moduleId}, _submoduleId{submoduleId}
 {}
 
 ReturnVal FaultInjection::checkModuleId(uint32_t idx)

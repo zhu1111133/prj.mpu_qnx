@@ -28,6 +28,7 @@ endif()
 include(vrteb_fs_cli)
 
 set(PROXY_LIB_OF_INC_CLIENT PROXY_LIB_OF_INC_CLIENT)
+message("CMAKE_BINARY_DIR : ${CMAKE_BINARY_DIR}")
 vrteb_generate_comapi(
     SERVICE com.bosch.wave3.einc.eincinterface
     OUTDIR ${CMAKE_BINARY_DIR}/../gen
@@ -59,7 +60,6 @@ link_directories(${CMAKE_BINARY_DIR}/../gen)
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
         ${com-communication-manager_LIBRARIES}
-        ${VSOMEIP_LIBRARIES}
     PRIVATE
         ${PROXY_LIB_OF_INC_CLIENT}
 )

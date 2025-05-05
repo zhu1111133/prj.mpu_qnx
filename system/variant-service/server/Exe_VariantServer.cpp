@@ -19,10 +19,7 @@
 #include "variantIncHandler.h"
 
 
-using namespace ara::exec;  /*PRQA S 2519 EOF*/
-using namespace ara::core;
-using namespace ara::per;
-using namespace ara::log;
+
 namespace Executable
 {
 static std::atomic<bool> serverStopMain { false };
@@ -54,8 +51,13 @@ static bool isMaidenInstallation()
 }
 }    // namespace Executable
 /*PRQA S 4038 EOF #RB_DEVIATION_PJ-W3_qacpp_4038*/
-int32_t main ()
+
+int32_t main (void)  // PRQA S 1509 1510 # Safe code
 {
+    using namespace ara::exec;  /*PRQA S 2519 EOF*/
+    using namespace ara::core;
+    using namespace ara::per;
+    using namespace ara::log;
     /*Create the Logger "myLogger" */
     try{
         ara::log::Logger myLogger { ara::log::CreateLogger("VAR", "PROC_EXEC_VARIANT_SERVER",
@@ -89,7 +91,7 @@ int32_t main ()
             //2: persist partition was formatted, in this case, will fetch important data and set to persistency
             const bool isFirstInstall = Executable::isMaidenInstallation();
 
-            const ara::com::MethodCallProcessingMode processingMode = ara::com::MethodCallProcessingMode::kEventSingleThread;
+            constexpr ara::com::MethodCallProcessingMode processingMode = ara::com::MethodCallProcessingMode::kEventSingleThread;
             const ara::com::InstanceIdentifier instanceId_variant("17");
             rb::vrte::ComVariantServer variantServer(instanceId_variant, processingMode);
             if (variantServer.Init() != 0)
@@ -149,7 +151,7 @@ int32_t main ()
             // For apps which are not started by the ExM (EcuCfg) it is not possible to report the state to
             // ExM exec_client.ReportExecutionState(ara::exec::ExecutionState::kTerminating);
 
-            while (!Executable::serverStopMain)
+            while (!(bool)Executable::serverStopMain)
             {
                 std::this_thread::sleep_for(std::chrono::milliseconds(500));
             }

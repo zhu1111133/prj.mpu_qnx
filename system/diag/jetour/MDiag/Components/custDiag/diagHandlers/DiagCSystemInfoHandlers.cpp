@@ -38,7 +38,7 @@ const std::map<uint8_t, uint8_t> SYS_MODE =
     {CUSTOM_SYS_PRODUCTION, RB_SYS_CF}
 };
 
-eDiaResult syncSystemInfotoMcu(uint8_t& msg_id, const std::vector<uint8_t>& msg_data)
+static eDiaResult syncSystemInfotoMcu(uint8_t& msg_id, const std::vector<uint8_t>& msg_data) //PRQA S 4283 #RB_DEVIATION_PJ-W3_qacpp_4283
 {
     eDiaResult retCode = eDiaResult::DIA_SUCCESS;
 
@@ -80,7 +80,7 @@ eDiaResult syncSystemInfotoMcu(uint8_t& msg_id, const std::vector<uint8_t>& msg_
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadBootSoftwareVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadBootSoftwareVersion --";
 
     auto version = DiagVariantClient::getInstance().getFBLVersion();
@@ -88,7 +88,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadBootSoftwareVersion)
     if (version.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadBootSoftwareVersion size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -103,7 +103,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadBootSoftwareVersion)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadActiveDiagnosticSession)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadActiveDiagnosticSession --";
 
     //cstd::vector<uint8_t> status;
@@ -112,7 +112,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadActiveDiagnosticSession)
     if (conversations.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadActiveDiagnosticSession size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -125,7 +125,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadActiveDiagnosticSession)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleManuFacturerSn)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadVehicleManuFacturerSn --";
 
     auto vehicleSparePn = DiagVariantClient::getInstance().getSparePartNumber();
@@ -133,7 +133,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleManuFacturerSn)
     if (vehicleSparePn.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadVehicleManuFacturerSn size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -149,7 +149,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleManuFacturerSn)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleManuFacturerSn)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] WriteVehicleManuFacturerSn --";
 
     std::string in;
@@ -161,7 +161,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleManuFacturerSn)
     if(SysInfoResult::kSuccess != isSuccess)
     {
         DIAG_LOG_E << "WriteVehicleManuFacturerSn failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -172,7 +172,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleManuFacturerSn)
         msg_data.push_back(static_cast<uint8_t>(getId() >> 8 & 0xFF));
         msg_data.push_back(static_cast<uint8_t>(getId() & 0xFF));
         std::ignore = msg_data.insert(msg_data.end(), vendor_request.begin(), vendor_request.end());
-        retCode = syncSystemInfotoMcu(msg_id, msg_data);
+        retCode = static_cast<int32_t>(syncSystemInfotoMcu(msg_id, msg_data));
     }
 
     return retCode;    
@@ -180,7 +180,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleManuFacturerSn)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadVehicleECUSoftwareVersion --";
 
     //std::vector<uint8_t> status;
@@ -189,7 +189,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersion)
     if (vehicleSwNum.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadVehicleECUSoftwareVersion size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -205,7 +205,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersion)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUHardwareVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadVehicleECUHardwareVersion --";
 
     auto hwNumber = DiagVariantClient::getInstance().getHardwareNumber();
@@ -213,7 +213,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUHardwareVersion)
     if (hwNumber.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadVehicleECUHardwareVersion size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -228,7 +228,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUHardwareVersion)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUHardwareVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] WriteVehicleECUHardwareVersion --";
 
     std::string in;
@@ -240,7 +240,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUHardwareVersion)
     if(SysInfoResult::kSuccess != isSuccess)
     {
         DIAG_LOG_E << "WriteVehicleECUHardwareVersion failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -252,7 +252,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUHardwareVersion)
         msg_data.push_back(static_cast<uint8_t>(getId() >> 8 & 0xFF));
         msg_data.push_back(static_cast<uint8_t>(getId() & 0xFF));
         std::ignore = msg_data.insert(msg_data.end(), vendor_request.begin(), vendor_request.end());
-        retCode = syncSystemInfotoMcu(msg_id, msg_data);
+        retCode = static_cast<int32_t>(syncSystemInfotoMcu(msg_id, msg_data));
     }
 
     return retCode;    
@@ -260,7 +260,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUHardwareVersion)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersionPn)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadVehicleECUSoftwareVersionPn --";
 
     auto vehicleSwPn = DiagVariantClient::getInstance().getManufacturerLogisticSWPartNumber();
@@ -268,7 +268,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersionPn)
     if (vehicleSwPn.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadVehicleECUSoftwareVersionPn size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -283,7 +283,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVehicleECUSoftwareVersionPn)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUSoftwareVersionPn)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] WriteVehicleECUSoftwareVersionPn --";
 
     std::string in;
@@ -295,7 +295,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUSoftwareVersionPn)
     if(SysInfoResult::kSuccess != isSuccess)
     {
         DIAG_LOG_E << "WriteVehicleECUSoftwareVersionPn failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -306,7 +306,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUSoftwareVersionPn)
         msg_data.push_back(static_cast<uint8_t>(getId() >> 8 & 0xFF));
         msg_data.push_back(static_cast<uint8_t>(getId() & 0xFF));
         std::ignore = msg_data.insert(msg_data.end(), vendor_request.begin(), vendor_request.end());
-        retCode = syncSystemInfotoMcu(msg_id, msg_data);
+        retCode = static_cast<int32_t>(syncSystemInfotoMcu(msg_id, msg_data));
     }
     DIAG_LOG_D << "Write Vehicle ECU Software Version Pn: " << in.size() << " content is " << in;
 
@@ -315,7 +315,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVehicleECUSoftwareVersionPn)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSystemSupplierId)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadSystemSupplierId Status --";
 
     auto supplierIdentifier = DiagVariantClient::getInstance().getSystemSupplierIdentifier();
@@ -323,7 +323,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSystemSupplierId)
     if (supplierIdentifier.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadSystemSupplierId size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -338,7 +338,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSystemSupplierId)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEcuSerialNumberId)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadEcuSerialNumberId --";
 
     //std::vector<uint8_t> status;
@@ -347,7 +347,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEcuSerialNumberId)
     if (ecuSerialNum.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadEcuSerialNumberId size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -363,7 +363,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadEcuSerialNumberId)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteEcuSerialNumberId)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     std::string in;
     
@@ -374,7 +374,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteEcuSerialNumberId)
     if(SysInfoResult::kSuccess != isSuccess)
     {
         DIAG_LOG_E << "WriteEcuSerialNumberId failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -386,7 +386,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteEcuSerialNumberId)
         msg_data.push_back(static_cast<uint8_t>(getId() >> 8 & 0xFF));
         msg_data.push_back(static_cast<uint8_t>(getId() & 0xFF));
         std::ignore = msg_data.insert(msg_data.end(), vendor_request.begin(), vendor_request.end());
-        retCode = syncSystemInfotoMcu(msg_id, msg_data);
+        retCode = static_cast<int32_t>(syncSystemInfotoMcu(msg_id, msg_data));
     }
 
     return retCode;
@@ -394,7 +394,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteEcuSerialNumberId)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVINDataIdentifier)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadVINDataIdentifier --";
 
     //std::vector<uint8_t> status;
@@ -403,7 +403,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVINDataIdentifier)
     if (vindata.empty())
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadVINDataIdentifier size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -422,7 +422,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadVINDataIdentifier)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVINDataIdentifier)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     bool invalidflag{true};
 
@@ -438,7 +438,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVINDataIdentifier)
     if(invalidflag)
     {
         DIAG_LOG_E << "WriteVINDataIdentifier failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -451,7 +451,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVINDataIdentifier)
     if(SysInfoResult::kSuccess != isSuccess)
     {
         DIAG_LOG_E << "WriteVINDataIdentifier variant failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -463,7 +463,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVINDataIdentifier)
         msg_data.push_back(static_cast<uint8_t>(getId() >> 8 & 0xFF));
         msg_data.push_back(static_cast<uint8_t>(getId() & 0xFF));
         std::ignore = msg_data.insert(msg_data.end(), vendor_request.begin(), vendor_request.end());
-        retCode = syncSystemInfotoMcu(msg_id, msg_data);
+        retCode = static_cast<int32_t>(syncSystemInfotoMcu(msg_id, msg_data));
     }
 
     return retCode;
@@ -473,13 +473,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteVINDataIdentifier)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadADCCParameterConfigOne)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadADCCParameterConfigOne --";
 
     std::vector<uint8_t> adccParameterCfg1Data;
     adccParameterCfg1Data.push_back(0xFB);
     adccParameterCfg1Data.push_back(0xFC);
-    adccParameterCfg1Data.push_back(0x04);
+    adccParameterCfg1Data.push_back(0x02);
     adccParameterCfg1Data.push_back(0xC0);
 
     vendor_response.assign(adccParameterCfg1Data.begin(), adccParameterCfg1Data.end());
@@ -488,11 +488,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadADCCParameterConfigOne)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadADCCParameterConfigTwo)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadADCCParameterConfigTwo Status --";
 
     std::vector<uint8_t> adccParameterCfg2Data;
-    adccParameterCfg2Data.push_back(0xFF);
+    adccParameterCfg2Data.push_back(0xDF);
     adccParameterCfg2Data.push_back(0x00);
     adccParameterCfg2Data.push_back(0x00);
     adccParameterCfg2Data.push_back(0x00);
@@ -503,7 +503,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadADCCParameterConfigTwo)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadProductionMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadProductionMode --";
 
     uint8_t status = 0xFFu;
@@ -515,7 +515,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadProductionMode)
     if(!isSuccess)
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadProductionMode Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -523,13 +523,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadProductionMode)
         if (iter != SYS_MODE.end())
         {
             DIAG_LOG_D << "Read(): master soc sys mode is correct: " << (iter->first);
-            retCode = eDiaResult::DIA_SUCCESS;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             vendor_response.assign({iter->first});
         }
         else
         {
             DIAG_LOG_E << "Read(): master soc sys mode is not correct: " << status;
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
     return retCode;
@@ -537,7 +537,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadProductionMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteProductionMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     const auto iter = SYS_MODE.find(vendor_request[0]);
 
@@ -551,18 +551,18 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteProductionMode)
         if(!isSuccess)
         {
             DIAG_LOG_E << "WriteProductionMode failed";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
         else
         {
-            retCode = eDiaResult::DIA_SUCCESS;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             DIAG_LOG_D << "WriteProductionMode to successed";
         }
     }
     else
     {
         DIAG_LOG_E << "WriteProductionMode failed" << vendor_request[0];
-        retCode = eDiaResult::DIA_FAILED; 
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED); 
     }
 
     return retCode;
@@ -570,7 +570,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(WriteProductionMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSignaturePublicKeyStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagCSysteminfoHandler] ReadSignaturePublicKeyStatus --";
 
     SignatureKeyType status = SignatureKeyType::SIGNATURE_KEY_NONE;
@@ -580,12 +580,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSignaturePublicKeyStatus)
     if(!isSuccess)
     {
         DIAG_LOG_E << "[DiagCSysteminfoHandler] ReadSignaturePublicKeyStatus Failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         vendor_response.assign({static_cast<uint8_t>(status)});
-        retCode = eDiaResult::DIA_SUCCESS;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     }
     return retCode;
 }

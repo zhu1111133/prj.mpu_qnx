@@ -43,10 +43,14 @@ set(ARXML_FILES
     ${COM_INTERFACE_PATH}/stm-aap-state-manager-triggerinout-porvide-port-power-state.arxml
     ${COM_INTERFACE_PATH}/stm-aap-state-manager-triggerout-power-state.arxml
 
+    ${LCM_TOOL_ARXML_DIR}/stm-aap-state-manager-required-port-triggerin_diag_reset_request.arxml
+    ${COM_INTERFACE_PATH}/stm-aap-state-manager-triggerin_diag_reset_request.arxml
+
 )
 
 vrteb_generate_comapi(
-    SERVICE 
+    SERVICE
+        ara.sm.triggerin_diag_reset_request
         ara.sm.triggerout_power_state
         ara.sm.sysmode_fg.triggerinout_statesysmodefg
         ara.sm.hlapp_fg.triggerinout_statehlappfg

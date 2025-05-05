@@ -16,13 +16,14 @@
 namespace Executable
 {
     static std::atomic<bool> signalShutdown(false);
-    static void signalHandler_ts(std::int32_t signal)
+    static void signalHandler_ts([[maybe_unused]]std::int32_t signal)/*qac qacpp-6.2.0:3242*/
     {
-        std::ignore = signal;/*qac qacpp-6.2.0:3242*/
         signalShutdown.store(true);
     }
 }
 
+// PRQA S 1509 #need test client, there are more than two main functions,will be distinguished while compiling.
+// PRQA S 1510 #need test client, there are more than two main functions,will be distinguished while compiling.
 int32_t main(void)
 {
     // Initalize ara::log

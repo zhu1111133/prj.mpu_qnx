@@ -6,6 +6,9 @@
 #include <stdbool.h>
 
 /*=======================[type definitions]===================================*/
+namespace bosch {
+namespace hwmonitor {
+namespace dosinterface {
 
 /*type defination for error reporting*/
 typedef struct
@@ -23,11 +26,17 @@ typedef struct
     uint8_t MaturationState;
 } SS_NvSehCriticalFailure_t;
 
-typedef enum
+enum class SS_ReturnType_t : int32_t
 {
-    SS_E_PRECON = -2, // invalid parameter
-    SS_E_NOK = -1,    //invalid fchm code
+	SS_E_PAYLOAD_NULL  = -9, //payload is null      --J6
+	SS_E_IOCTL_FAIL  = -4,   //osal_ioctl failed      --J6
+    SS_E_OPENFD_FAIL = -3,   //open fd failed         --J6
+    SS_E_PRECON = -2,        // invalid fchm code  --J6
+    SS_E_NOK = -1,           // invalid parameter   --J6
     SS_E_OK  = 0
-} SS_ReturnType_t;
+};
 
+}
+}
+}
 #endif // _DOS_EPL_TYPES_H_

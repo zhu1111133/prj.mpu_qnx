@@ -38,8 +38,13 @@
 #include "impl_type_datareadres.h"
 
 
+namespace com{
+namespace bosch{
+namespace wave3{
+namespace persistency{
 
- /** Output structure for persistencyOperation. **/
+
+     /** Output structure for persistencyOperation. **/
   using OutputpersistencyOperation = struct OutputpersistencyOperation {
       std::string res;
   };
@@ -50,14 +55,23 @@
       std::string val;
   };
 
-  /** Output structure for psisSetByteArray. **/
-using OutputpsisSetByteArray = struct OutputpsisSetByteArray {
-	  opresult res;
-	};
-/** Output structure for psisGetByteArray. **/
-using OutputpsisGetByteArray = struct OutputpsisGetByteArray {
-	  dataReadRes ret;
-	};
+    /** Output structure for psisSetByteArray. **/
+    using OutputpsisSetByteArray = struct OutputpsisSetByteArray {
+        opresult res;
+        };
+    /** Output structure for psisGetByteArray. **/
+    using OutputpsisGetByteArray = struct OutputpsisGetByteArray {
+        dataReadRes ret;
+        };
+
+
+}
+}
+}
+}
+
+
+
 namespace ara
 {
 namespace core

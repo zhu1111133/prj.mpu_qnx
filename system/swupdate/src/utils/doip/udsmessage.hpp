@@ -75,8 +75,8 @@ public:
     ~UDSMessage() override = default;
 
     explicit UDSMessage(UInt8 sid)
-        : Deserialzers()
-        , Serialzers()
+        : Deserialzers{}
+        , Serialzers{}
         , m_sid{sid}
     {
     }
@@ -329,6 +329,8 @@ public:
         }
     }
 
+    /* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+    /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
     Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& errCode) const
     {
         if (hasError()) {

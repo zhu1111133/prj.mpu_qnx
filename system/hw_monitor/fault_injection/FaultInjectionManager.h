@@ -60,7 +60,7 @@ private:
     bool _stop;
     pthread_t _thread;
     ESubscriberStates _state;
-    ESubscriberStates _preState = ESubscriberStates::SM_INVALID;
+    ESubscriberStates _preState{ESubscriberStates::SM_INVALID};
     std::shared_ptr<SWTestInjectProxy> _proxy;
 
     std::list<FaultInjection*> _injections;

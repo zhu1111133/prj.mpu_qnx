@@ -49,19 +49,10 @@ using EincLoopCheckpoints = ara::phm::supervised_entities::eincphmif::Checkpoint
 
 bool _run_main = true; /*PRQA S 5003, 2641, 2642*/
 
-// EINC need report checkpoint 3-7 in 2.5s.
-// The time interval between two actions is 357 ~ 833 ms
-static const int16_t PHM_VALID_ALIVE_PERIOD = 500;
-static const int16_t PHM_VALID_ALIVE_MIN_TN = 357;
-static const int16_t PHM_VALID_ALIVE_MAX_TN = 833;
-}
-}
 
-using namespace wave3::einc; /*PRQA S 2519 ++*/
-
-namespace 
-{
+void sigHandler(int32_t f_sig);
 /* PRQA S 4741 EOF #RB_DEVIATION_PJ-W3_qacpp_4741 */
+/* PRQA S 2642 EOF #RB_DEVIATION_PJ-W3_qacpp_4741 */
 void sigHandler(int32_t f_sig)
 {
     LOGI << "EINC sigHandler start exit threads";
@@ -74,29 +65,42 @@ void sigHandler(int32_t f_sig)
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     _run_main = false;
 }
+
+// EINC need report checkpoint 3-7 in 2.5s.
+// The time interval between two actions is 357 ~ 833 ms
+
+static constexpr int16_t PHM_VALID_ALIVE_PERIOD = 500;
+static constexpr int16_t PHM_VALID_ALIVE_MIN_TN = 357;
+static constexpr int16_t PHM_VALID_ALIVE_MAX_TN = 833;
+
+}
 }
 
+/*PRQA S 2641 EOF #The is false positive. qacpp-6.2.0:2641*/
+/*PRQA S 1059 EOF #The is false positive. rcma-4.2.0:1509*/
+/*PRQA S 1510 EOF #The is false positive. rcma-4.2.0:1510*/
 int32_t main(int32_t argc, char *argv[])
 {
     try {
-        ara::core::Result<void> rt{ara::core::Initialize()};
+        std::cout << "Exe_EincServer start with argc : " << argc;
+        const ara::core::Result<void> rt{ara::core::Initialize()};
         if (rt.HasValue() == false)
         {
-            ara::core::ErrorCode ec{rt.Error()};
+            const ara::core::ErrorCode ec{rt.Error()};
             std::cout << "Einc_server ara::core could not be initialized. Error: " << ec.Message() << "[" << ec.SupportData() << "]";
             return EXIT_FAILURE;
         }
 
         static_cast<void>(ara::Runtime::GetInstance("/EincServer"));
 
-        EincLoggerContext::getInstance().createLogger(std::make_shared<EincAraLogger>("EINC", "EINC Server Log"),
-                                                    LOG_LEVEL_DEBUG);
+        wave3::einc::EincLoggerContext::getInstance().createLogger(std::make_shared<wave3::einc::EincAraLogger>("EINC", "EINC Server Log"),
+                                                    wave3::einc::LOG_LEVEL_DEBUG);
 
         //ara::log::Logger &logger = ara::log::CreateLogger("EINC", "EincServer trace", ara::log::LogLevel::kVerbose); 
 
         struct sigaction act;
         static_cast<void>(sigemptyset(&act.sa_mask));
-        act.sa_handler = &sigHandler;
+        act.sa_handler = &wave3::einc::sigHandler;
         act.sa_flags = 0;
         if(-1 == sigaction(SIGINT, &act, nullptr))
         {
@@ -121,33 +125,33 @@ int32_t main(int32_t argc, char *argv[])
         // }
         // #endif
 
-        std::string self_node = "MasterSoc";
+        const std::string self_node = "MasterSoc";
 
-        if(!EincConfig::getInstance()->init(self_node))
+        if(!wave3::einc::EincConfig::getInstance()->init(self_node))
         {
             LOGE << "Einc server config init failed";
             return(EXIT_FAILURE);
         }
 
-        EincSafetyHandler::getInstance()->init();
+        wave3::einc::EincSafetyHandler::getInstance()->init();
 
-        std::shared_ptr<platform::inc::inc_logger> logger = std::make_shared<IncLoggerImpl>();
-        std::shared_ptr<platform::inc::inc_receiver> receiver = std::make_shared<EincDataHandler>();
+        const std::shared_ptr<platform::inc::inc_logger> logger = std::make_shared<wave3::einc::IncLoggerImpl>();
+        const std::shared_ptr<platform::inc::inc_receiver> receiver = std::make_shared<wave3::einc::EincDataHandler>();
         std::string EINC_CONFIG_PATH = "/opt/app/einc/etc/inc_cfg/einc_config.json";
-        int32_t ret = platform::inc::inc_protocol::getInstance().init(EINC_CONFIG_PATH, logger, receiver);
+        const int32_t ret = platform::inc::inc_protocol::getInstance().init(EINC_CONFIG_PATH, logger, receiver);
         
         if (ret != platform::inc::ERR_NONE)
         {
             return(EXIT_FAILURE);
         }
 
-        EincTask::getInstance()->init();
-        EincTask::getInstance()->start();
+        wave3::einc::EincTask::getInstance()->init();
+        wave3::einc::EincTask::getInstance()->start();
 
         #ifdef VRTE_R2408
         // report kRunning to EXM
-        ara::exec::ExecutionClient client;
-        auto ara_result = client.ReportExecutionState(::ara::exec::ExecutionState::kRunning);
+        const ara::exec::ExecutionClient client;
+        const auto ara_result = client.ReportExecutionState(::ara::exec::ExecutionState::kRunning);
         if (false == ara_result.HasValue())  /*PRQA S 3706 EOF*/
         {
             LOGE << argv[0] << ": ExecutionState::kRunning FAILED";
@@ -158,22 +162,24 @@ int32_t main(int32_t argc, char *argv[])
         }
 
         // Create Phm SupervisedEntity
-        ara::core::StringView einc_inst_path("Exe_EincServer/Exe_EincServer_RootSwComponent/EincPhmComponent/Prototype0");
-        ara::core::InstanceSpecifier einc_phm_inst = ara::core::InstanceSpecifier::Create(einc_inst_path).Value();
-        ara::phm::SupervisedEntity<EincLoopCheckpoints> einc_phm_main(einc_phm_inst);
+        /*PRQA S 2641 EOF #The is false positive.*/
+        /*PRQA S 4143 EOF #The is false positive.*/
+        const ara::core::StringView einc_inst_path("Exe_EincServer/Exe_EincServer_RootSwComponent/EincPhmComponent/Prototype0");
+        const ara::core::InstanceSpecifier einc_phm_inst = ara::core::InstanceSpecifier::Create(einc_inst_path).Value();
+        const ara::phm::SupervisedEntity<wave3::einc::EincLoopCheckpoints> einc_phm_main(einc_phm_inst);
         #endif
 
         auto last_time = std::chrono::steady_clock::now();
         bool is_first_run = true;
-        while (_run_main)
+        while (wave3::einc::_run_main)
         {
             #ifdef VRTE_R2408
             einc_phm_main.ReportCheckpoint(wave3::einc::EincLoopCheckpoints::einc_checkpoing_1);
             #endif
-            auto check_point_time = std::chrono::steady_clock::now();
-            auto time_diff = std::chrono::duration_cast<std::chrono::milliseconds>(check_point_time - last_time);
+            const auto check_point_time = std::chrono::steady_clock::now();
+            const auto time_diff = std::chrono::duration_cast<std::chrono::milliseconds>(check_point_time - last_time);
 
-            if ((time_diff.count() < PHM_VALID_ALIVE_MIN_TN) || (time_diff.count() > PHM_VALID_ALIVE_MAX_TN))
+            if ((time_diff.count() < wave3::einc::PHM_VALID_ALIVE_MIN_TN) || (time_diff.count() > wave3::einc::PHM_VALID_ALIVE_MAX_TN))
             {
                 if (is_first_run)
                 {
@@ -185,13 +191,15 @@ int32_t main(int32_t argc, char *argv[])
                 }
             }
             last_time = check_point_time;
-            std::this_thread::sleep_for(std::chrono::milliseconds(PHM_VALID_ALIVE_PERIOD));
+            std::this_thread::sleep_for(std::chrono::milliseconds(wave3::einc::PHM_VALID_ALIVE_PERIOD));
         }
 
         LOGI << "sub threads all exit";
 
-        ara::core::Result<void> deinit_rt{ara::core::Deinitialize()};
-        static_cast<void>(deinit_rt);
+        std::ignore = ara::core::Deinitialize();
+
+        // ara::core::Result<void> deinit_rt{ara::core::Deinitialize()};
+        // static_cast<void>(deinit_rt);
 
         LOGI << "EINC Exit main";
         return(EXIT_SUCCESS);
@@ -202,3 +210,4 @@ int32_t main(int32_t argc, char *argv[])
         return EXIT_FAILURE;
     }
 }
+

@@ -93,18 +93,18 @@ private:
 
     void startServer();
 
-    void daGetReadyRes(Message& msg);
+    void daGetReadyRes(const Message& msg);
     void daGetInfoRes(Message& msg);
     void daGetResultRes(const Message& msg);
     void daGetResultInd(Message& msg);
-    void daGetProgressRes(Message& msg);
+    void daGetProgressRes(const Message& msg);
 
     void daUpgradeStartRes(const Message& msg);
     void daNotifyFinishRes(const Message& msg);
     void daGetActiveBootChainRes(Message& msg);
-    void daChangeBootChainRes(Message& msg);
-    void daFinishAndRebootRes(Message& msg);
-    void notifyResultRes(Message& msg);
+    void daChangeBootChainRes(const Message& msg);
+    void daFinishAndRebootRes(const Message& msg);
+    void notifyResultRes(const Message& msg);
 
 public:
     UpgradeResultType getDetailResultType() const;

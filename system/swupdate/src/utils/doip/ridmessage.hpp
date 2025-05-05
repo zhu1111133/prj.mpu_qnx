@@ -47,7 +47,7 @@ public:
     explicit RID_MessageBaseStart(UInt16 rid)
         : UDSMessage{SID_RID_31}
         , m_start{0x01}
-        , m_rid(rid)
+        , m_rid{rid}
 
     {
     }
@@ -63,7 +63,7 @@ public:
     explicit RID_MessageBaseStartAck(UInt16 rid)
         : UDSMessage{SID_RID_31_ACK}
         , m_start{0x01}
-        , m_rid(rid)
+        , m_rid{rid}
     {
     }
 

@@ -130,6 +130,12 @@ DEF_DISPACTHER_HANDLER(StartPullDumpCameraInputPattern)
 DEF_DISPACTHER_HANDLER(StartDelPullDumpCameraInputPattern)
 
 /**
+* @brief The ReadCameraFrameCheckResult class is used for read camera frame check result
+* DID: 0xFD6A
+*/
+DEF_DISPACTHER_HANDLER(ReadCameraFrameCheckResult)
+
+/**
 * @brief The StartGPUStressTest class is used for Start GPU Stress Test
 * RID: FE1A
 */

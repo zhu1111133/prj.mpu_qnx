@@ -18,7 +18,7 @@
 #ifndef UCM_ORIN_HW_WAVE3_UCM_DEV_DUP_API_DRIVE_H_
 #define UCM_ORIN_HW_WAVE3_UCM_DEV_DUP_API_DRIVE_H_
 
-//Nvidia Drive Libraries
+/* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wsign-promo"

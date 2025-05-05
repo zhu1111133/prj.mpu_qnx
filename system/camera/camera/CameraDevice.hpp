@@ -7,6 +7,8 @@
 #include "hb_vio_interface.h"
 #include <chrono>
 #include <mutex>
+#include <atomic>
+#define DEBUG_DUMP_IMAGE 0
 
 enum class ReturnVal : int32_t
 {
@@ -41,6 +43,7 @@ public:
     ReturnVal dequeueBuffer(FrameBufferDescriptor** bufDesc);
     ReturnVal enqueueBuffer();
     ReturnVal dumpBuffer(std::string& fileName);
+    uint64_t getFrameCount();
 
 private:
     unsigned long timespecToUs(struct timespec& ts);
@@ -54,7 +57,8 @@ private:
 
     struct timespec lastTime, curTime;
 
-    uint64_t mFrameCount = 0;
+    std::atomic<uint64_t> mFrameCount = 0;
+
     struct timespec lastTimeFps, curTimeFps;
     std::mutex mMutex;
 };

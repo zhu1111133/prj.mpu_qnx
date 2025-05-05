@@ -4,6 +4,7 @@ make_ut(NAME ${UT_NAME}
     SRC
     ${UT_NAME}.cpp
     ${SRC_PATH}/Components/rbDiag/diagHandlers/DiagDVHandlers.cpp
+    ${SRC_PATH}/../Common/src/DiagUtilities.cpp
     ${MOCK_PATH}/ara/log/logger.cpp
     ${MOCK_PATH}/Common/src/DiagLog.cpp
     ${MOCK_PATH}/ara/core/abort.cpp

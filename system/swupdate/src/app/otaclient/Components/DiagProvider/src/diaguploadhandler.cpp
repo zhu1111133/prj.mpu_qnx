@@ -45,8 +45,8 @@ using swupdate::utl::fileGetDir;
 using swupdate::utl::getDiskSpace;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared_ptr<DiagProvider> providerPtr)
-    : DiagHandlerBase(paraRef)
-    , m_providerPtr(providerPtr)
+    : DiagHandlerBase{paraRef}
+    , m_providerPtr{providerPtr}
 {
     if (nullptr != m_providerPtr) {
         m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferUpload,
@@ -158,7 +158,7 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
 
     return f;
 }
-Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExit(UInt32 size)
+Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExit(UInt64 size)
 {
     STUB;
     std::ignore = size;
@@ -185,12 +185,15 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
         if (not diagTransferExit()) {
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         }
+        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
         p.set_value(ack);
     }
 
     return f;
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
 {
     STUB;

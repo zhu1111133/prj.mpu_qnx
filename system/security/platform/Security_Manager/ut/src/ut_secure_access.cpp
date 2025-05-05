@@ -525,37 +525,18 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessKeyWrongCMAC) {
     VerifyOEMSecureAccessByHR(&mock);
     std::vector<uint8_t> token = {1, 2,  3,  4,  5,  6,  7,  8,
                                   9, 10, 11, 12, 13, 14, 15, 16};
-    ENGINE engine;
     EVP_MD_CTX mdctx;
-    EVP_PKEY pkey;
-    EVP_PKEY_CTX pkey_ctx;
 
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
         .WillOnce(Return(0));
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_search(_, _, _, _))
         .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_by_id(_))
-        .WillOnce(Return(&engine));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_init(_))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_MD_CTX_new())
-        .WillOnce(Return(&mdctx));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_CTX_new_id(_, _))
-        .WillOnce(Return(&pkey_ctx));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_keygen_init(_))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_PKEY_CTX_ctrl(_, _, _, _, _, _))
-        .WillRepeatedly(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_keygen(_, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_DigestSignInit(_, _, _, _, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_DigestSignUpdate(_, _, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_DigestSignFinal(_, _, _))
-        .WillOnce(Return(1));
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_init(_, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_update(_, _, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_final(_, _, _, _, _))
+        .WillOnce(Return(0));
 
     mock_key_exist = 1;
     crypresult verify_res = crypresult::FAILURE;
@@ -574,10 +555,7 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessKeySuccessByHR) {
     VerifyOEMSecureAccessByHR(&mock);
     std::vector<uint8_t> token = {1, 2,  3,  4,  5,  6,  7,  8,
                                   9, 10, 11, 12, 13, 14, 15, 16};
-    ENGINE engine;
     EVP_MD_CTX mdctx;
-    EVP_PKEY pkey;
-    EVP_PKEY_CTX pkey_ctx;
 
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
         .WillOnce(Return(0));
@@ -585,30 +563,16 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessKeySuccessByHR) {
         .WillOnce(Return(-1));
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_keydesc_import(_, _, _))
         .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_by_id(_))
-        .WillOnce(Return(&engine));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_init(_))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_MD_CTX_new())
-        .WillOnce(Return(&mdctx));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_CTX_new_id(_, _))
-        .WillOnce(Return(&pkey_ctx));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_keygen_init(_))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_PKEY_CTX_ctrl(_, _, _, _, _, _))
-        .WillRepeatedly(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_PKEY_keygen(_, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()),
-                EVP_DigestSignInit(_, _, _, _, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_DigestSignUpdate(_, _, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_DigestSignFinal(_, _, _))
-        .WillOnce([&](EVP_MD_CTX *ctx, unsigned char *sigret, size_t *siglen) {
-            memcpy(sigret, token.data(), 16);
-            return 1;
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_init(_, _))
+        .WillOnce(Return(0));
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_update(_, _, _))
+        .WillOnce(Return(0));
+
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_final(_, _, _, _, _))
+        .WillOnce([&](struct hb_crypto_st *context, const uint8_t *message,
+                      size_t msg_len, uint8_t *digest, size_t *digest_len) {
+            memcpy(digest, token.data(), 16);
+            return 0;
         });
 
     crypresult verify_res = crypresult::FAILURE;
@@ -619,35 +583,29 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessKeySuccessByHR) {
     EXPECT_EQ(verify_res, crypresult::SUCCESS);
 }
 
-TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessLoadEngineFailure) {
-    using Mock_FindService = com::bosch::wave3::einc::proxy::Mock_FindService;
-    Mock_FindService mock;
+// TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessLoadEngineFailure) {
+//     using Mock_FindService =
+//     com::bosch::wave3::einc::proxy::Mock_FindService; Mock_FindService mock;
 
-    VerifyOEMSecureAccessByHR(&mock);
-    std::vector<uint8_t> token = {1, 2,  3,  4,  5,  6,  7,  8,
-                                  9, 10, 11, 12, 13, 14, 15, 16};
-    ENGINE engine;
-    EVP_MD_CTX mdctx;
-    EVP_PKEY pkey;
-    EVP_PKEY_CTX pkey_ctx;
+//     VerifyOEMSecureAccessByHR(&mock);
+//     std::vector<uint8_t> token = {1, 2,  3,  4,  5,  6,  7,  8,
+//                                   9, 10, 11, 12, 13, 14, 15, 16};
+//     EVP_MD_CTX mdctx;
+//     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
+//         .WillOnce(Return(0));
+//     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_search(_, _, _, _))
+//         .WillOnce(Return(-1));
+//     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_keydesc_import(_, _, _))
+//         .WillOnce(Return(1));
 
-    EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
-        .WillOnce(Return(0));
-    EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_search(_, _, _, _))
-        .WillOnce(Return(-1));
-    EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_keydesc_import(_, _, _))
-        .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_by_id(_))
-        .WillOnce(Return(nullptr))
-        .WillOnce(Return(nullptr));
+//     crypresult verify_res = crypresult::FAILURE;
+//     std::thread verify_thread(
+//         [&]() { verify_res = secure_access_handle->VerifyOEMToken(1, token);
+//         });
 
-    crypresult verify_res = crypresult::FAILURE;
-    std::thread verify_thread(
-        [&]() { verify_res = secure_access_handle->VerifyOEMToken(1, token); });
-
-    verify_thread.join();
-    EXPECT_EQ(verify_res, crypresult::FAILURE);
-}
+//     verify_thread.join();
+//     EXPECT_EQ(verify_res, crypresult::FAILURE);
+// }
 
 TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessGenerateCMACFailure) {
     using Mock_FindService = com::bosch::wave3::einc::proxy::Mock_FindService;
@@ -656,10 +614,7 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessGenerateCMACFailure) {
     VerifyOEMSecureAccessByHR(&mock);
     std::vector<uint8_t> token = {1, 2,  3,  4,  5,  6,  7,  8,
                                   9, 10, 11, 12, 13, 14, 15, 16};
-    ENGINE engine;
     EVP_MD_CTX mdctx;
-    EVP_PKEY pkey;
-    EVP_PKEY_CTX pkey_ctx;
 
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_key_init(_, _))
         .WillOnce(Return(0));
@@ -667,14 +622,10 @@ TEST_F(SecureAccessUnitTest, VerifyOEMSecureAccessGenerateCMACFailure) {
         .WillOnce(Return(-1));
     EXPECT_CALL(*(HorizonMock::getInstance()), hb_st_keydesc_import(_, _, _))
         .WillOnce(Return(1));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_by_id(_))
-        .WillOnce(Return(&engine));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), EVP_MD_CTX_new())
-        .WillOnce(Return(nullptr));
-    EXPECT_CALL(*(OpenSSLMock::getInstance()), ENGINE_init(_))
+    EXPECT_CALL(*(HorizonMock::getInstance()), hb_md_init(_, _))
         .WillOnce(Return(1));
 
-    crypresult verify_res = crypresult::FAILURE;
+    crypresult verify_res = crypresult::SUCCESS;
     std::thread verify_thread(
         [&]() { verify_res = secure_access_handle->VerifyOEMToken(1, token); });
 

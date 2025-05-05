@@ -51,5 +51,17 @@ TEST(FgUtilities_Test, ParseFGRequestData_oneFg_success)
     EXPECT_STREQ(state.c_str(), "State");
 }
 
+TEST(SharedPtrTest, BasicCreation) {
+    auto ptr = stm_make_shared<int>(42);
+    ASSERT_NE(ptr, nullptr);
+    EXPECT_EQ(*ptr, 42);
+}
+
+TEST(UniquePtrTest, BasicCreation) {
+    auto ptr = stm_make_unique<std::string>("Hello");
+    ASSERT_NE(ptr, nullptr);
+    EXPECT_STREQ(ptr->c_str(), "Hello");
+}
+
 }
 }

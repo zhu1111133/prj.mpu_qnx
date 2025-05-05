@@ -20,7 +20,12 @@ public:
     }
     MOCK_METHOD(FILE*, popen, (const char*, const char*));
     MOCK_METHOD(int, pclose, (FILE*));
+    // extern char *fgets (char *__restrict __s, int __n, FILE *__restrict __stream)
+    //  __wur;
     MOCK_METHOD(char*, fgets, ((char*), int, FILE*));
+    // extern size_t fread (void *__restrict __ptr, size_t __size,
+	// 	     size_t __n, FILE *__restrict __stream) __wur;
+    MOCK_METHOD(size_t, fread, ((void*), size_t, size_t, FILE*));
     MOCK_METHOD(int, kill, (pid_t,int));
     MOCK_METHOD(int, system, (const char *));
 };

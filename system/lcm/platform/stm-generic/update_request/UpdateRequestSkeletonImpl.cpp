@@ -97,12 +97,12 @@ void UpdateRequestSkeletonImpl::handleAliveTokenReqMsg(const Message &msg) const
 ara::core::Future<ara::sm::update_request::OutputStartUpdateSession> UpdateRequestSkeletonImpl::StartUpdateSession()
 {
     LOG_INFO << "UpdateRequest::RequestUpdateSession() received"; /** \note Log used for QT */
-    constexpr updateRequestResult ret{updateRequestResult::kAccept};
+
 
     _persistency.store(true);
 
     Promise<ara::sm::update_request::OutputStartUpdateSession> promise;
-    promise.set_value(OutputStartUpdateSession{ret});
+    promise.set_value(OutputStartUpdateSession{updateRequestResult::kAccept});
     return promise.get_future();
 }
 
@@ -111,26 +111,26 @@ ara::core::Future<ara::sm::update_request::OutputStopUpdateSession> UpdateReques
 {
     LOG_INFO << "UpdateRequest::StopUpdateSession() received"; /** \note Log used for QT */
 
-    constexpr updateRequestResult ret{updateRequestResult::kAccept};
+
 
     _persistency.store(false);
 
     LOG_INFO << "UpdateRequest::set updateRunning false";
 
     Promise<ara::sm::update_request::OutputStopUpdateSession> promise;
-    promise.set_value(OutputStopUpdateSession{ret});
+    promise.set_value(OutputStopUpdateSession{updateRequestResult::kAccept});
     return promise.get_future();
 }
 #else
 Future<OutputStartUpdateSession> UpdateRequestSkeletonImpl::StartUpdateSession()
 {
     LOG_INFO << "UpdateRequest::RequestUpdateSession() received"; /** \note Log used for QT */
-    updateRequestResult ret{updateRequestResult::kAccept};
+
 
     _persistency.store(true);
 
     Promise<OutputStartUpdateSession> promise;
-    promise.set_value(OutputStartUpdateSession{ret});
+    promise.set_value(OutputStartUpdateSession{updateRequestResult::kAccept});
     return promise.get_future();
 }
 
@@ -139,14 +139,14 @@ Future<OutputStopUpdateSession> UpdateRequestSkeletonImpl::StopUpdateSession()
 {
     LOG_INFO << "UpdateRequest::StopUpdateSession() received"; /** \note Log used for QT */
 
-    updateRequestResult ret{updateRequestResult::kAccept};
+
 
     _persistency.store(false);
 
     LOG_INFO << "UpdateRequest::set updateRunning false";
 
     Promise<OutputStopUpdateSession> promise;
-    promise.set_value(OutputStopUpdateSession{ret});
+    promise.set_value(OutputStopUpdateSession{updateRequestResult::kAccept});
     return promise.get_future();
 }
 #endif

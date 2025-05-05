@@ -47,4 +47,6 @@ References and Related Documents
    * - `[011] <Ref_swad_template_>`_
      - Software architectural documentation template (SWAD)
      - `Ref_swad_template`_
-
+   * - `[012] <Ref_architectural_design>`_
+     - Architectural design
+     - `Ref_architectural_design`_

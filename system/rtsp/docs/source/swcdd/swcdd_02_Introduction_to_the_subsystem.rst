@@ -1,0 +1,115 @@
+.. _swcdd-introduction-to-the-subsystem:
+
+Introduction to the Subsystem / Component
+=========================================
+
+.. Tip::
+
+    A short description of the subsystem is provided in this chapter.
+    Also a context diagram will be helpful to show how the subsystem is
+    embedded to the remaining system. As the static architecture will be
+    documented in chapter
+    :ref:`swcdd-static-software-architecture-and-deployment-to-SW-domains`,
+    in this introduction only a rough overview shall be given to help
+    the reader understanding the context.
+
+Context
+-------
+
+*Multimedia streaming is a fundamental communication requirement in modern digital systems, 
+including applications such as video conferencing, live broadcasting, and on - demand media services. Reliable and efficient control mechanisms are necessary to ensure seamless streaming with acceptable quality and performance.*
+
+Problem Space
+-------------
+
+*The relationships between different classes in the RTSP protocol.*
+    .. image:: /img/rtsp.png
+
+Solution Ideas and Strategy
+---------------------------
+
+rtsp is a network control protocol designed for use in entertainment and communications systems to control streaming media servers. It operates on top of the TCP and UDP protocols, 
+and it is mainly used for establishing, managing, and terminating media sessions between endpoints
+
+*Motivation:*
+
+*Most architectures are based upon some specific solution ideas or
+strategies. These ideas should be familiar to everyone involved into the
+architecture.*
+
+Constraints
+-----------
+
+This section lists the technical and organizational constraints of the
+subsystem. Further constraints for the overall project are listed in the
+SWAD.
+
+*The subsystem design requires knowledge of all contexts that constrain software architects in their design decisions.
+It must ensure the functionality, performance, and readiness of the data regardless of, for example, the system load condition.
+To ensure an appropriate response to triggers and events and to consider unexpected changes or delays in the data or context,
+it is mandatory that architects identify time-critical events and their functional requirements in this section.*
+
+Technical Constraints
+~~~~~~~~~~~~~~~~~~~~~
+
+All technical constraints are listed in this section. This category
+covers hard- and software infrastructure, applied technologies
+(operating systems, middleware, databases, programming languages …).
+
+================= =====================================================================================
+**Hardware Constraints**
+-------------------------------------------------------------------------------------------------------
+Socket                the device must support socket interface
+================= =====================================================================================
+
+================= =====================================================================================
+**Software Constraints**
+-------------------------------------------------------------------------------------------------------
+Vrte               Vrte version == 2408
+================= =====================================================================================
+
+================= =====================================================================================
+**Operating System Constraints**
+-------------------------------------------------------------------------------------------------------
+LINUX              It must be a LINUX environment delivered by Horizon (or Horizon Company).
+QNX                (8.0 == QNX Version)
+================= =====================================================================================
+
+================= =====================================================================================
+**Programming Constraints**
+-------------------------------------------------------------------------------------------------------
+C++                The C++ compiler should adhere to the C++11 standard.
+================= =====================================================================================
+
+
+Organizational Constraints
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All organizational, structural, and resource-related constraints are
+listed in this section. This category also covers standards and legal
+constraints that you must comply with.
+
+================= =====================================================================================
+**Organization and Structure**
+-------------------------------------------------------------------------------------------------------
+<NONE>                <NONE>
+================= =====================================================================================
+
+================= =====================================================================================
+**Resources (Budget, Time, Personnel)**
+-------------------------------------------------------------------------------------------------------
+<NONE>                <NONE>
+================= =====================================================================================
+
+================= =====================================================================================
+**Organizational Standards**
+-------------------------------------------------------------------------------------------------------
+<NONE>                <NONE>
+================= =====================================================================================
+
+================= =====================================================================================
+**Legal Factors**
+-------------------------------------------------------------------------------------------------------
+<NONE>                <NONE>
+================= =====================================================================================
+

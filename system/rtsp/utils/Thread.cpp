@@ -1,39 +1,41 @@
 #include "Thread.h"
 
-Thread::Thread() : mArg(nullptr),
-                   mIsStart(false),
-                   mIsDetach(false)
+Thread::Thread()
+    : mArg(nullptr)
+    , mIsStart(false)
+    , mIsDetach(false)
 {
 }
 
 Thread::~Thread()
 {
-    if (mIsStart == true && mIsDetach == false)
+    if (mIsStart == true && mIsDetach == false){
         detach();
+    }
 }
 
-bool Thread::start(void *arg)
+bool Thread::start(void* arg)
 {
     mArg = arg;
 
-    if (pthread_create(&mThreadId, nullptr, threadRun, this))
+    if (pthread_create(&mThreadId, nullptr, threadRun, this)){
         return false;
-
+    }
     mIsStart = true;
     return true;
 }
 
 bool Thread::detach()
 {
-    if (mIsStart != true)
+    if (mIsStart != true){
         return false;
-
-    if (mIsDetach == true)
+    }
+    if (mIsDetach == true){
         return true;
-
-    if (pthread_detach(mThreadId))
+    }
+    if (pthread_detach(mThreadId)){
         return false;
-
+    }
     mIsDetach = true;
 
     return true;
@@ -70,7 +72,7 @@ pthread_t Thread::getThreadId() const
 
 void *Thread::threadRun(void *arg)
 {
-    Thread *thread = (Thread *)arg;
+    Thread *thread = reinterpret_cast<Thread *>(arg);
     thread->run(thread->mArg);
     return nullptr;
 }

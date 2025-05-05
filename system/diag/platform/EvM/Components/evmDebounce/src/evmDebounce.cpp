@@ -21,14 +21,14 @@ evmDebounce& evmDebounce::getInstance()
 {
     if (instance == nullptr) {
         DIAG_LOG_E << "Instance not created. Call CreateInstance first.";
-        throw std::runtime_error("Instance not created. Call createInstance first.");
+        throw std::runtime_error("Instance not created. Call createInstance first.");   /* PRQA S 3501 # RB_DEVIATION_PJ-W3_qac_3501*/
     }
     return *instance;
 }
 
 evmDebounce::evmDebounce(const std::map<uint16_t, EventSetting>& evtdebouce)
 : mMatureEventHandler{nullptr}
-, mEventList(std::move(evtdebouce))
+, mEventList(evtdebouce)
 {
     // debounce thread for timer
     TimerTaskThread::getInstance();
@@ -67,11 +67,11 @@ void evmDebounce::setEventStatus(uint16_t evtId, EVENT_STATUS status)
         {
             if(EventType::COUNT == evtType)
             {
-                iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::shared_ptr<EventStatus>(new EventCountStatus()));
+                iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::make_shared<EventCountStatus>());
             }
             else if(EventType::TIMER == evtType)
             {
-                iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::shared_ptr<EventStatus>(new EventTimerStatus()));
+                iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::make_shared<EventTimerStatus>());
             }
             else
             {
@@ -126,11 +126,11 @@ void evmDebounce::setEventStatus(VFaultEvent& v)
             {
                 if(EventType::COUNT == evtType)
                 {
-                    iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::shared_ptr<EventStatus>(new EventCountStatus()));
+                    iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::make_shared<EventCountStatus>());
                 }
                 else if(EventType::TIMER == evtType)
                 {
-                    iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::shared_ptr<EventStatus>(new EventTimerStatus()));
+                    iter->second = std::make_tuple( prePassMatureCount, preFailMatureCount, evtType, std::make_shared<EventTimerStatus>());
                 }
                 else
                 {

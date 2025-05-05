@@ -39,7 +39,8 @@ using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
 BootChainProvider::BootChainProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "BootChainPro")
+    : EventService{std::move(eventPtr), "BootChainPro"}
+    , std::enable_shared_from_this<BootChainProvider>{}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create BootChainProvider";
@@ -140,6 +141,8 @@ String BootChainProvider::getActiveBootChain() const
     return bootChainStr;
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool BootChainProvider::tryGetActiveBootChain(UInt8& bootChain) const
 {
     UInt8 active = 0;
@@ -190,7 +193,7 @@ Bool BootChainProvider::trySetBootChain(UInt8 bootChain) const
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
     Log_Info(m_paraRef.log) << "set bootChain ret: " << std::boolalpha << ret << ", " << static_cast<UInt32>(bootChain) << " " << (bootChain == BootChain_A ? "A" : "B");
-    otaDeinitLib();
+    std::ignore = otaDeinitLib();
     return ret;
 }
 

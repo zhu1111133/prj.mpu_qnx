@@ -56,10 +56,10 @@ class Swp final
 public:
     /// Default constructor.
     Swp()
-        : m_ucmId()
-        , m_version()
-        , m_size()
-        , m_transferId()
+        : m_ucmId{}
+        , m_version{}
+        , m_size{}
+        , m_transferId{}
     {
     }
 
@@ -67,8 +67,8 @@ public:
     explicit Swp(const String& ucmid, const SwpVer& version, SwpSize size)
         : m_ucmId(ucmid)
         , m_version(version)
-        , m_size(size)
-        , m_transferId()
+        , m_size{size}
+        , m_transferId{}
     {
     }
     /// Copy constructor.
@@ -78,17 +78,17 @@ public:
     /// Copy assignment.
     Swp& operator=(const Swp& obj) = default;
     /// Move assignment.
-    Swp& operator=(Swp&& obj) &
-    {
-        if (this == &obj) {
-            return *this;
-        }
-        m_ucmId = obj.m_ucmId;
-        m_version = obj.m_version;
-        m_size = obj.m_size;
-        m_transferId = obj.m_transferId;
-        return *this;
-    }
+    Swp& operator=(Swp&& obj) & = default;
+    // {
+    //     if (this == &obj) {
+    //         return *this;
+    //     }
+    //     m_ucmId = obj.m_ucmId;
+    //     m_version = obj.m_version;
+    //     m_size = obj.m_size;
+    //     m_transferId = obj.m_transferId;
+    //     return *this;
+    // }
     /// Default destructor.
     ~Swp() = default;
 

@@ -13,6 +13,10 @@ char* fgets(char* str, int n, FILE* stream)
 {
     return MockPipe::GetDelegatee().fgets(str, n, stream);
 }
+size_t fread(void* ptr, size_t size, size_t n, FILE* stream)
+{
+    return MockPipe::GetDelegatee().fread(ptr, size, n, stream);
+}
 int kill(pid_t pid, int sig)
 {
     return MockPipe::GetDelegatee().kill(pid, sig);

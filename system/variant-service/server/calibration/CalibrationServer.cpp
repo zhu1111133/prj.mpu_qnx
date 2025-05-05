@@ -5,17 +5,28 @@
 #include <sstream>
 #include <iostream>
 
-using namespace ara::core;   /*PRQA S 2519 EOF*/
-using namespace ara::per;
+// using namespace com::bosch::wave3::sysinfo; /*PRQA S 2521, 2519 EOF*/
+// using namespace rb::bosch::variant::hu;
 namespace rb
 {
 namespace vrte
 {
-
+using namespace ara::core;   /*PRQA S 2519 EOF*/
+using namespace ara::per;
+using namespace com::bosch::wave3::calibration; /*PRQA S 2522, 2519 EOF*/
 CalibrationServer::CalibrationServer(const ara::com::InstanceIdentifier &f_instance, const ara::com::MethodCallProcessingMode& mode)
     : com::bosch::wave3::calibration::skeleton::CalibrationInterfaceSkeleton(f_instance, mode)  /*PRQA S 4050, 4052 EOF*/
     , m_logger(ara::log::CreateLogger("VAR", "CalibrationServer SoftwareComponent",
                                   ara::log::LogLevel::kVerbose))
+    , m_thread{}
+    , m_timer_thread{}
+    , m_promise{}
+    , m_timerRunning{}
+    , mymutex{}
+    , m_kvsHandle{}
+    , m_sensor_xxtrinsic{}
+    , m_online_sensor_xxtrinsic{}
+    , m_prov_data{}
 {
     m_logger.LogInfo() << "CalibrationServer::CalibrationServer";
 }
@@ -155,7 +166,10 @@ ara::core::Future<OutputEolCalibResultGet> CalibrationServer::EolCalibResultGet(
     for(const auto i : delta_sensor_extrinsics)
     {
         ++count;
-        if(count%6 == 1) ss.delta_roll = i; /*PRQA S 4060 EOF*/
+        if(count%6 == 1) 
+        {
+            ss.delta_roll = i; /*PRQA S 4060 EOF*/
+        }
         else if(count%6 == 2) {ss.delta_pitch = i;}
         else if(count%6 == 3) {ss.delta_yaw = i;}
         else if(count%6 == 4) {ss.delta_x = i;}
@@ -181,7 +195,7 @@ ara::core::Future<OutputSensorXxtrinsicSet> CalibrationServer::SensorXxtrinsicSe
     output.ret = result::kSuccess;
 
     constexpr int32_t size{sizeof(input0)};
-    const uint8_t* buffer = (uint8_t*)(&input0);  /*PRQA S 3060, 3030, 2849, 2931, 4884, 3080 EOF*/
+    const uint8_t* const buffer = reinterpret_cast<const uint8_t*>(&input0);
 
     {
     const std::lock_guard<std::mutex> guard(mymutex);
@@ -195,7 +209,7 @@ ara::core::Future<OutputSensorXxtrinsicSet> CalibrationServer::SensorXxtrinsicSe
     }
     }
     onUpdateXxtrinsic(input0);
-    const uint8_t* bf = buffer;
+    const uint8_t* const bf = buffer;
     std::ignore = writetoFile(m_calib_backupFile, bf, size);
 
     promise.set_value(output);
@@ -231,7 +245,8 @@ ara::core::Future<OutputOnlineSensorXxtrinsicSet> CalibrationServer::OnlineSenso
     output.ret = result::kSuccess;
 
     constexpr int32_t size{sizeof(input0)};
-    const uint8_t* buffer = (uint8_t*)(&input0);  /*PRQA S 3060 EOF*/
+    const uint8_t* const buffer = reinterpret_cast<const uint8_t*>(&input0);
+
 
     {
     const std::lock_guard<std::mutex> guard(mymutex);
@@ -245,7 +260,7 @@ ara::core::Future<OutputOnlineSensorXxtrinsicSet> CalibrationServer::OnlineSenso
     }
     }
     onUpdateOnlineXxtrinsic(input0);
-    const uint8_t* bf = buffer;
+    const uint8_t* const bf = buffer;
     std::ignore = writetoFile(m_online_calib_backupFile, bf, size);
 
     promise.set_value(output);
@@ -331,8 +346,8 @@ ara::core::Future<OutputprovisionDataGet> CalibrationServer::provisionDataGet(vo
     m_logger.LogInfo() << "CalibrationServer::provisionDataGet";
     uint8_t buffer[900];    /*PRQA S 2410 EOF*/
     std::vector<uint8_t> vec(900, 0xff); //TODO: fill actual data, no need to store in persistency
-    if(0 == readfromFile("/persis/provisionData", buffer, 900)){/*PRQA S 3840 EOF*/
-        vec.assign(buffer,buffer+900);
+    if(0 == readfromFile("/persis/provisionData", &buffer[0], 900)){/*PRQA S 3840 EOF*/
+        vec.assign(&buffer[0],&buffer[0]+900);
     }
     ara::core::Promise<OutputprovisionDataGet> promise;
     OutputprovisionDataGet output;
@@ -354,7 +369,7 @@ void CalibrationServer::ThreadTx(std::future<std::int32_t> &&future)    // TODO:
     while (true)
     {
         // Get a timestamp for the beginning of this iteration
-        auto start{std::chrono::high_resolution_clock::now()};/*PRQA S 2325 EOF*/
+        const auto start = std::chrono::high_resolution_clock::now();/*PRQA S 2325 EOF*/
         if (future.wait_until(start + std::chrono::milliseconds(1000)) == std::future_status::ready)
         {
             m_logger.LogInfo() << "[CalibrationServer] ThreadTx(): reason for stopping: " << future.get();
@@ -368,8 +383,8 @@ void CalibrationServer::ThreadTx(std::future<std::int32_t> &&future)    // TODO:
 
 int32_t CalibrationServer::set_uint8_v(const string& key, const std::vector<uint8_t> v)
 {
-    auto res = m_kvsHandle->SetValue<std::vector<uint8_t> >(key, v);
-    if(!res)/*PRQA S 3145 EOF*/
+    const auto res = m_kvsHandle->SetValue<std::vector<uint8_t> >(key, v);
+    if(!res.HasValue())/*PRQA S 3145 EOF*/
     {
         m_logger.LogError() << "error set value to db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -382,8 +397,8 @@ int32_t CalibrationServer::set_uint8_v(const string& key, const std::vector<uint
 
 int32_t CalibrationServer::get_uint8_v(const string& key, std::vector<uint8_t>& v)
 {
-    auto res = m_kvsHandle->GetValue<std::vector<uint8_t> >(key);
-    if(!res)
+    const auto res = m_kvsHandle->GetValue<std::vector<uint8_t> >(key);
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error get value from db: " << key << " due to " << res.Error().Message().data();
         if(res.Error() == ara::per::PerErrc::kKeyNotFound)
@@ -400,16 +415,16 @@ int32_t CalibrationServer::get_uint8_v(const string& key, std::vector<uint8_t>& 
     return 0;
 }
 
-int32_t CalibrationServer::set_double_v(const string& key, ara::core::Vector<double> v) /*PRQA S 2666 EOF*/
+int32_t CalibrationServer::set_double_v(const string& key, std::vector<double> v) /*PRQA S 2666 EOF*/
 {
     //ara::core::Vector<uint8_t> tmpv{3, 3};
     //auto res = m_kvsHandle->SetValue<ara::core::Vector<uint8_t> >(key, tmpv); //will success
 
     //VRTE persistency does not support config data with type vector<double>, only support vector<uint8_t>
     //as a workaround, need to create key runtime using another key name
-    string key_2 = key + "_2";
-    auto res = m_kvsHandle->SetValue<ara::core::Vector<double> >(key_2, v); //will report error
-    if(!res)
+    const string key_2 = key + "_2";
+    const auto res = m_kvsHandle->SetValue<ara::core::Vector<double> >(key_2, v); //will report error
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error set value to db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -424,9 +439,9 @@ int32_t CalibrationServer::get_double_v(const string& key, ara::core::Vector<dou
 {
     //VRTE persistency does not support config data with type vector<double>, only support vector<uint8_t>
     //as a workaround, need to create key runtime using another key name
-    string key_2 = key + "_2";
-    auto res = m_kvsHandle->GetValue<ara::core::Vector<double> >(key_2);
-    if(!res)
+    const string key_2 = key + "_2";
+    const auto res = m_kvsHandle->GetValue<ara::core::Vector<double> >(key_2);
+    if(!res.HasValue())
     {
         m_logger.LogError() << "error get value from db: " << key << " due to " << res.Error().Message().data();
         return -1;
@@ -441,47 +456,47 @@ int32_t CalibrationServer::Init()
     const std::string APP_NAME{"/CalibrationServer"};    // unique identifier
     static_cast<void>(ara::Runtime::GetInstance(APP_NAME));
 
-    auto openResult = OpenKeyValueStorage(InstanceSpecifier("calibrationInfo"));
+    const auto openResult = OpenKeyValueStorage(InstanceSpecifier("calibrationInfo"));
     if (openResult.HasValue())
     {
         m_kvsHandle = openResult.Value();
     }
     else
     {
-        auto ermsg { openResult.Error().Message() };      /*PRQA S 2325 EOF*/
+        const auto openErmsg = openResult.Error().Message();      /*PRQA S 2325 EOF*/
         m_logger.LogError() << "Failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
         // recovery data
-        auto recoverResult = RecoverKeyValueStorage(InstanceSpecifier("calibrationInfo"));
-        if (!recoverResult) { /*PRQA S 3145 EOF*/
+        const auto recoverResult = RecoverKeyValueStorage(InstanceSpecifier("calibrationInfo"));
+        if (!recoverResult.HasValue()) { /*PRQA S 3145 EOF*/
             //  If Persistency is not able to recover using the redundancy, it shall report kValidationFailed
-            auto ermsg { recoverResult.Error().Message() };
+            const auto recoverErmsg = recoverResult.Error().Message();
             m_logger.LogError() << "Failed to recovery key-value-storage due to: "
-                                << ermsg.data();
+                                << recoverErmsg.data();
 
-            auto resetResult = ResetKeyValueStorage(InstanceSpecifier("calibrationInfo"));
-            if (!resetResult) {
-                auto ermsg { resetResult.Error().Message() };
+            const auto resetResult = ResetKeyValueStorage(InstanceSpecifier("calibrationInfo"));
+            if (!resetResult.HasValue()) {
+                const auto resetErmsg = resetResult.Error().Message();
                 m_logger.LogError() << "Failed to reset key-value-storage due to: "
-                                    << ermsg.data();
+                                    << resetErmsg.data();
                 return -1;
             }
         }
         m_logger.LogInfo() << "calibrationInfo recovery complete";
-        auto openResult2 = OpenKeyValueStorage(InstanceSpecifier("calibrationInfo"));
+        const auto openResult2 = OpenKeyValueStorage(InstanceSpecifier("calibrationInfo"));
         if (openResult2.HasValue())
         {
             m_kvsHandle = openResult2.Value();
         }else
         {
             m_logger.LogError() << "after recover, failed to open key-value-storage due to: "
-                            << ermsg.data();
+                            << openErmsg.data();
             return -1;
         }
     }
     variantIncHandler::getInstance().registDataCallback(std::bind(&CalibrationServer::eincDataHandler, this,  std::placeholders::_1));
 
-    std::vector<uint8_t> req{REQ_SINGLE, 0, PROV_DATA};
+    const std::vector<uint8_t> req{REQ_SINGLE, 0, PROV_DATA};
     std::ignore = variantIncHandler::getInstance().sendIncMsg(true, MASTER_MCU, PROV_DATA, req, wave3::einc::CHAN_NAME_SYSTEM_INFO);
 
     std::ignore = this->OfferService();
@@ -527,6 +542,7 @@ void CalibrationServer::eincDataHandler(IncData data)
     switch(data.msg_id)
     {
         case PROV_DATA:
+        {
             if(1+PROV_DATA_SIZE != data.msg_data.size())
             {
                 m_logger.LogError() << "error receive mcu prov data, actual size is " << data.msg_data.size();
@@ -537,9 +553,14 @@ void CalibrationServer::eincDataHandler(IncData data)
                 m_logger.LogInfo() << "get PROV_DATA: ";
             }
             break;
+        }
+            
         default:
-        m_logger.LogDebug() << "calibrationServer skip msg_id: " << data.msg_id;
-        break;
+        {
+            m_logger.LogDebug() << "calibrationServer skip msg_id: " << data.msg_id;
+            break;
+        }
+
     }
 }
 
@@ -589,18 +610,18 @@ void CalibrationServer::RecoverData()
 {
     m_logger.LogInfo() << "performing recover Xxtrinsic";
 
-    uint32_t size = sizeof(SensorXxtrinsic);
-    uint8_t buffer[size];  /*PRQA S 0154 EOF*/
+    constexpr uint32_t size = sizeof(SensorXxtrinsic);
+    uint8_t buffer[size] = {0};  /*PRQA S 0154 EOF*/
 // offline/eol/after-sale calibration data
-    if(0 != readfromFile(m_calib_backupFile, buffer, size))
+    if(0 != readfromFile(m_calib_backupFile, &buffer[0], size))
     {
         m_logger.LogInfo() << "maiden installation, nothing to be recover for calibration data";
         return;
     }
 
     {
-    std::lock_guard<std::mutex> guard(mymutex);
-    m_sensor_xxtrinsic.assign(buffer, buffer+size);
+    const std::lock_guard<std::mutex> guard(mymutex);
+    m_sensor_xxtrinsic.assign(&buffer[0], &buffer[0]+size);
     if(0 == set_uint8_v("sensor_xxtrinsic", m_sensor_xxtrinsic))
     {
         std::ignore = m_kvsHandle->SyncToStorage();
@@ -608,15 +629,15 @@ void CalibrationServer::RecoverData()
     }
     }
 //online calibration parameter
-    if(0 != readfromFile(m_online_calib_backupFile, buffer, size))
+    if(0 != readfromFile(m_online_calib_backupFile, &buffer[0], size))
     {
         m_logger.LogInfo() << "maiden installation, nothing to be recover for online calibration data";
         return;
     }
 
     {
-    std::lock_guard<std::mutex> guard(mymutex);
-    m_online_sensor_xxtrinsic.assign(buffer, buffer+size);
+    const std::lock_guard<std::mutex> guard(mymutex);
+    m_online_sensor_xxtrinsic.assign(&buffer[0], &buffer[0]+size);
     if(0 == set_uint8_v("online_sensor_xxtrinsic", m_online_sensor_xxtrinsic))
     {
         std::ignore = m_kvsHandle->SyncToStorage();
@@ -629,10 +650,10 @@ ara::core::Future<OutputIMU_Calibrate_ParameterSet> CalibrationServer::IMU_Calib
 {
     m_logger.LogInfo() << "CalibrationServer::IMU_Calibrate_ParameterSet";
 
-    auto res1 = m_kvsHandle->SetValue<uint8_t>("imu_code", static_cast<uint8_t>(input0.code));
-    auto res2 = m_kvsHandle->SetValue<double>("imu_roll", input0.roll);
-    auto res3 = m_kvsHandle->SetValue<double>("imu_pitch", input0.pitch);
-    auto res4 = m_kvsHandle->SetValue<double>("imu_yaw", input0.yaw);
+    const auto res1 = m_kvsHandle->SetValue<uint8_t>("imu_code", static_cast<uint8_t>(input0.code));
+    const auto res2 = m_kvsHandle->SetValue<double>("imu_roll", input0.roll);
+    const auto res3 = m_kvsHandle->SetValue<double>("imu_pitch", input0.pitch);
+    const auto res4 = m_kvsHandle->SetValue<double>("imu_yaw", input0.yaw);
     std::vector<uint8_t> imu_calib_errors;
     if(input0.calib_errors.empty())
     {
@@ -641,17 +662,17 @@ ara::core::Future<OutputIMU_Calibrate_ParameterSet> CalibrationServer::IMU_Calib
     }
     else
     {
-        for(auto i : input0.calib_errors)
+        for(const auto i : input0.calib_errors)
         {
             imu_calib_errors.push_back(static_cast<uint8_t>(i));
         }
     }
 
-    auto res5 = m_kvsHandle->SetValue<std::vector<uint8_t> >("imu_calib_errors", imu_calib_errors);
+    const auto res5 = m_kvsHandle->SetValue<std::vector<uint8_t> >("imu_calib_errors", imu_calib_errors);
 
     ara::core::Promise<OutputIMU_Calibrate_ParameterSet> promise;
     OutputIMU_Calibrate_ParameterSet output;
-    if(res1 && res2 && res3 && res4 && res5)
+    if(res1.HasValue() && res2.HasValue() && res3.HasValue() && res4.HasValue() && res5.HasValue())
     {
         m_kvsHandle->SyncToStorage();
         m_logger.LogInfo() << "set IMU_Calibrate_Parameter success";
@@ -669,34 +690,34 @@ ara::core::Future<OutputIMU_Calibrate_ParameterSet> CalibrationServer::IMU_Calib
 ara::core::Future<OutputIMU_Calibrate_ParameterGet> CalibrationServer::IMU_Calibrate_ParameterGet(void)
 {
     IMU_Calibrate_Parameter imuData{};
-    auto res1 = m_kvsHandle->GetValue<uint8_t>("imu_code");
+    const auto res1 = m_kvsHandle->GetValue<uint8_t>("imu_code");
     if(res1)
     {
         imuData.code = static_cast<TYPE_IMU_CALI_RES_CODE>(res1.Value());
     }
 
-    auto res2 = m_kvsHandle->GetValue<double>("imu_roll");
+    const auto res2 = m_kvsHandle->GetValue<double>("imu_roll");
     if(res2)
     {
         imuData.roll = res2.Value();
     }
 
-    auto res3 = m_kvsHandle->GetValue<double>("imu_pitch");
+    const auto res3 = m_kvsHandle->GetValue<double>("imu_pitch");
     if(res3)
     {
         imuData.pitch = res3.Value();
     }
 
-    auto res4 = m_kvsHandle->GetValue<double>("imu_yaw");
+    const auto res4 = m_kvsHandle->GetValue<double>("imu_yaw");
     if(res4)
     {
         imuData.yaw = res4.Value();
     }
 
-    auto res5 = m_kvsHandle->GetValue<std::vector<uint8_t> >("imu_calib_errors");
+    const auto res5 = m_kvsHandle->GetValue<std::vector<uint8_t> >("imu_calib_errors");
     if(res5)
     {
-        for(auto i: res5.Value())
+        for(const auto i: res5.Value())
         {
             imuData.calib_errors.push_back(static_cast<imu_CalibError>(i));
         }

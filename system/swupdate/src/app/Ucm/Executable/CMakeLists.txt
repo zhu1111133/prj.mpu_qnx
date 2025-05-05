@@ -74,6 +74,7 @@ if (ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
             c socket
+            slog2parse
     )
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}

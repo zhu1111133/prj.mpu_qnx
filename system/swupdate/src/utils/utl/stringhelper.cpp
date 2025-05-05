@@ -2,7 +2,7 @@
  * @Author: Xu Qi qi.xu@cn.bosch.com
  * @Date: 2023-08-11 10:43:47
  * @LastEditors: ige1szh George.Liang@cn.bosch.com
- * @LastEditTime: 2025-01-02 11:37:08
+ * @LastEditTime: 2025-02-25 20:09:57
  * @FilePath: /w3-up1-bsw/system/swupdate/src/lib/utl/stringhelper.cpp
  * @Description: This is default setting, pls set `customMade`, open "koroFileHeader" to set, reference: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -55,6 +55,8 @@ Vector<String> stringSplit(const String& str, const String& delim)
     return elems;
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool array2HexStr(String& result, const Array16& value)
 {
     std::ostringstream out;

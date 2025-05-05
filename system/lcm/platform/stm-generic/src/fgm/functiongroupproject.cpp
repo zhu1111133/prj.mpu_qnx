@@ -34,14 +34,14 @@ CFunctionGroupProject::CFunctionGroupProject(
     , m_fgroup(nullptr)
     , m_undefinedStateCallback(f_undefinedStateCallback)
 {
-    auto preconstruct {ara::exec::FunctionGroup::Create(f_fgARPath)};
+    auto preconstruct = ara::exec::FunctionGroup::Create(f_fgARPath);
     if (preconstruct.HasValue())
     {
         m_fgroup = stm_make_shared<ara::exec::FunctionGroup>(std::move(preconstruct).Value());
     }
     else
     {
-        auto error = preconstruct.Error().Value();
+        const auto error = preconstruct.Error().Value();
         LOG_ERROR << "Cannot Init ExM State Client " << quote(m_name) << " (error: " << error << ").";
     }
 }
@@ -173,8 +173,8 @@ CFunctionGroupProject::createState(ara::core::ErrorDomain::CodeType& f_error, co
     LOG_DEBUG;
     if (m_fgroup)
     {
-        std::string stateWithPath{m_arpath + "/" + fg_state};
-        auto token {ara::exec::FunctionGroupState::Create(*m_fgroup, stateWithPath)};
+        const std::string stateWithPath{m_arpath + "/" + fg_state};
+        auto token = ara::exec::FunctionGroupState::Create(*m_fgroup, stateWithPath);
 
         if (!token.HasValue())
         {

@@ -1,15 +1,15 @@
 #include "EPLFaultInjection.h"
 #include "EplReporter.h"
 
-using namespace ara::log; /*PRQA S 2519 EOF*/
+using namespace ara::log; /*PRQA S 2519, 4117 EOF*/
 
 namespace bosch {
 namespace hwmonitor {
 namespace injection {
 
 EplFaultInjection::EplFaultInjection(uint32_t moduleId, uint32_t submoduleId, uint16_t reportId, const Errors &errors)
-: FaultInjection(moduleId, submoduleId, "EplFaultInjection")
-, _reportId(reportId), _errors(errors)
+: FaultInjection{moduleId, submoduleId, "EplFaultInjection"}
+, _reportId{reportId}, _errors{errors}
 {}
 
 bool EplFaultInjection::initialize()

@@ -97,6 +97,7 @@ if(ENABLE_QNX)
     set(CUR_PREBUILD_LIB_DIR "qnx_aarch64")
     set(J6E_SDK_NAME "j6e_sdk_qnx")
     set(QNX TRUE)
+    set(ENABLE_RECOVERY "ON")
     add_definitions(-DQNX_AARCH64)
     # using vrte 2408 for qnx platform
     add_definitions(-DVRTE_VER2408)
@@ -154,6 +155,9 @@ message(STATUS "COM_VRTE_DIR_NAME=${COM_VRTE_DIR_NAME}")
 
 #include Horizon-Config.cmake after we set J6E_SDK_PATH
 include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
+if(ENABLE_RECOVERY)
+    include(${PROJ_ROOT}/cmake/Security-Config.cmake)
+endif(ENABLE_RECOVERY)
 
 
 ################################################################################

@@ -41,7 +41,7 @@ class DID_MessageBaseRead : public UDSMessage
 public:
     explicit DID_MessageBaseRead(UInt16 did)
         : UDSMessage{SID_DID_22_READ}
-        , m_did(did)
+        , m_did{did}
     {
     }
 
@@ -54,7 +54,7 @@ class DID_MessageBaseWrite : public UDSMessage
 public:
     explicit DID_MessageBaseWrite(UInt16 did)
         : UDSMessage{SID_DID_2E_WRITE}
-        , m_did(did)
+        , m_did{did}
     {
     }
 
@@ -67,7 +67,7 @@ class DID_MessageBaseReadAck : public UDSMessage
 public:
     explicit DID_MessageBaseReadAck(UInt16 did)
         : UDSMessage{SID_DID_22_READ_ACK}
-        , m_did(did)
+        , m_did{did}
     {
     }
     Vector<UInt8> serialzeMsg() override
@@ -85,7 +85,7 @@ class DID_MessageBaseWriteAck : public UDSMessage
 public:
     explicit DID_MessageBaseWriteAck(UInt16 did)
         : UDSMessage{SID_DID_2E_WRITE_ACK}
-        , m_did(did)
+        , m_did{did}
     {
     }
     Vector<UInt8> serialzeMsg() override
@@ -151,7 +151,7 @@ public:
                                        UInt8 inMonth,
                                        UInt8 inDay,
                                        Vector<UInt8> inData)
-        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, year(inYear), month(inMonth), day(inDay), data(std::move(inData))
+        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, year{inYear}, month{inMonth}, day{inDay}, data(std::move(inData))
     {
     }
 
@@ -186,7 +186,7 @@ class DID_F0F1_ProgrammingCounterReadAck : public DID_MessageBaseReadAck
 public:
     DID_F0F1_ProgrammingCounterReadAck() = delete;
     explicit DID_F0F1_ProgrammingCounterReadAck(UInt32 counter)
-        : DID_MessageBaseReadAck{DID_NUMBER_OF_PROGRAM_ATTEMPTS}, counter_(counter)
+        : DID_MessageBaseReadAck{DID_NUMBER_OF_PROGRAM_ATTEMPTS}, counter_{counter}
     {
     }
 
@@ -240,7 +240,7 @@ class DID_F0F3_InstallSuccessCounterObtainingReadAck : public DID_MessageBaseRea
 public:
     DID_F0F3_InstallSuccessCounterObtainingReadAck() = delete;
     explicit DID_F0F3_InstallSuccessCounterObtainingReadAck(UInt32 counter)
-        : DID_MessageBaseReadAck{DID_NUMBER_OF_PROGRAM_SUCCESS}, counter_(counter)
+        : DID_MessageBaseReadAck{DID_NUMBER_OF_PROGRAM_SUCCESS}, counter_{counter}
     {
     }
 

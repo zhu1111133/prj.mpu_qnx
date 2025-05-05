@@ -11,6 +11,7 @@
 #include <mutex>
 #include <memory>
 
+/* PRQA S 2400 EOF #RB_DEVIATION_PJ-W3_qacpp_2400 */
 struct DiagAny
 {
 // public:
@@ -38,15 +39,15 @@ struct DiagAny
     {
     }
 
-    DiagAny(const DiagAny& rhs) noexcept
-        : mPtr{rhs.mPtr ? rhs.mPtr->clone() : nullptr}
+    DiagAny(const DiagAny& rhs)
+        : mPtr{rhs.mPtr != nullptr ? rhs.mPtr->clone() : nullptr}
     {
     }
 
-    DiagAny& operator=(const DiagAny& rhs) noexcept
+    DiagAny& operator=(const DiagAny& rhs) &
     {
         if (this != &rhs) {
-            mPtr.reset(rhs.mPtr ? rhs.mPtr->clone() : nullptr);
+            mPtr.reset(rhs.mPtr != nullptr ? rhs.mPtr->clone() : nullptr);
         }
         return *this;
     }
@@ -70,7 +71,8 @@ private:
     std::unique_ptr<Base> mPtr;
 };
 
-struct PrintableDiagAny
+// PRQA S 2203 ++ #RB_DEVIATION_PJ-W3_qacpp_2203
+struct PrintableDiagAny /*PRQA S 2110 #RB_DEVIATION_PJ-W3_qacpp_2110*/ /*PRQA S 2111 #RB_DEVIATION_PJ-W3_qacpp_2111*/
 {
     using LogStream = ara::log::LogStream;
     template<typename T>
@@ -82,9 +84,7 @@ struct PrintableDiagAny
         };
     }
 
-    PrintableDiagAny(const PrintableDiagAny& rhs) 
-        : mVal{rhs.mVal}, m_print_fn{rhs.m_print_fn}
-    {}
+    PrintableDiagAny(const PrintableDiagAny& rhs) = default;
 
     ~PrintableDiagAny() = default;
 
@@ -96,14 +96,14 @@ private:
     Print_fn_t m_print_fn;
     DiagAny mVal;
 
-    friend LogStream& operator<<(LogStream& os, PrintableDiagAny val) {
+    friend LogStream& operator<<(LogStream& os, PrintableDiagAny val) {  /*PRQA S 2072 #RB_DEVIATION_PJ-W3_qacpp_2072*/ /*PRQA S 2107 #RB_DEVIATION_PJ-W3_qacpp_2107*/ /*PRQA S 4222 #RB_DEVIATION_PJ-W3_qacpp_4222*/
         val.m_print_fn(os, val.mVal);
         return os;
     }
 
 };
 
-enum DiagLogLevel : uint8_t
+enum class DiagLogLevel : uint8_t
 {
     DIAG_LOG_LEVEL_VERBOSE = 0,
     DIAG_LOG_LEVEL_DEBUG,
@@ -143,7 +143,7 @@ public:
         const std::unique_lock<std::mutex> lk(mMtx);
         return mVec.size();
     }
-    T operator[](uint32_t n)
+    T operator[](uint32_t n) //PRQA S 2140 #RB_DEVIATION_PJ-W3_qacpp_2140
     {
         const std::unique_lock<std::mutex> lk(mMtx);
         return mVec[n];

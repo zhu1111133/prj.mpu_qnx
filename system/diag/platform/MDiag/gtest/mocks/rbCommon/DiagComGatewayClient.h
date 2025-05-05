@@ -19,6 +19,7 @@ public:
     MOCK_METHOD(bool, getImuInfo, (std::vector<uint8_t>&));
     MOCK_METHOD(bool, getGnssInfo, (std::vector<uint8_t>&));
     MOCK_METHOD(bool, getGnssLBandInfo, (std::vector<uint8_t>&));
+    MOCK_METHOD(bool, getGnssMEDataInfo, (std::vector<uint8_t>&));
 };
 } // namespace proxy
 } // namespace rbcommon

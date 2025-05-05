@@ -24,14 +24,14 @@ void print_usage()
         );
 }
 
-void signalHandler(int sigNo)
+static void signalHandler(int sigNo)
 {
     (void)sigNo;
     stop = true;
     cvMain.notify_all();
 }
 
-int main(int argc, char *argv[])
+int main(int argc, char *argv[])/* PRQA S 1509, 1510 ++ #RB_DEVIATION_rcma Project has more than 1 precess, so has many main functions. ignore this warning */
 {
     int32_t ret = 0;
     uint64_t blockSize = 512 * 1024; //512 kB

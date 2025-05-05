@@ -1,4 +1,10 @@
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2446 EOF #RB_DEVIATION_PJ-W3_qacpp_2446*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
+/* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010 */
+/* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 #include "DiagComGatewayClient.h"
 #include "DiagLog.h"
 #include "DiagType.h"
@@ -14,7 +20,7 @@ std::unique_ptr<hd::map::data::proxy::Svi_HdMapDataDataTransferProxy> DiagComGat
 std::unique_ptr<com::bosch::wave3::calibration::proxy::CalibrationInterfaceProxy> DiagComGatewayClient::m_calibrationInterface_proxy = nullptr;
 std::unique_ptr<rb::aradiaggw::proxy::CalibrationProxy> DiagComGatewayClient::m_Calibration_Proxy = nullptr;
 std::unique_ptr<com::bosch::gnss::proxy::GnssDiagInfoProxy> DiagComGatewayClient::m_Gnss_Proxy = nullptr;
-std::map<SensorId, uint8_t> mSensorIdList =
+static std::map<SensorId, uint8_t> mSensorIdList =
 {
     // {SensorId::SI_UNSUPPORT,                     15},//Byte0 bit7:Reserved
     {SensorId::IMU,                              14},//Byte0 bit6:IHU
@@ -34,7 +40,7 @@ std::map<SensorId, uint8_t> mSensorIdList =
     {SensorId::SIDE_VIEW_CAMERA_REAR,             0}//Byte1 bit0:RCC
 };
 
-std::map<CalibError,uint8_t> cameraCalibError =
+static std::map<CalibError,uint8_t> cameraCalibError =
 {
     {CalibError::CALIB_ERROR_REARVIEW_MIRROR_FOLD,                         31},//Byte2 bit7:external mirror
     // {CalibError::CALIB_SUCCESS,                                            30},//Byte2 bit6:reserve
@@ -69,7 +75,7 @@ std::map<CalibError,uint8_t> cameraCalibError =
     {CalibError::CALIB_ERROR_RESULT_ABNORMAL,                               0} //Byte5 bit0:resut status
 };
 
-std::map<imu_CalibError, uint8_t> imuCalibError =
+static std::map<imu_CalibError, uint8_t> imuCalibError =
 {
     {imu_CalibError::CALIB_ERROR_Cali_Timeout,                              6},     // Byte0 Bit6
     {imu_CalibError::CALIB_ERROR_PowerMode,                                 5},     // Byte0 Bit5
@@ -80,7 +86,7 @@ std::map<imu_CalibError, uint8_t> imuCalibError =
     {imu_CalibError::CALIB_ERROR_Signal_Invalid,                            0}      // Byte0 Bit0
 };
 
-std::vector<SensorId> mSensorIdNum =
+static std::vector<SensorId> mSensorIdNum =
 {
     {SensorId::FRONT_LIDAR},//FLM
     {SensorId::RIGHT_LIDAR},//FRLM
@@ -98,9 +104,7 @@ std::vector<SensorId> mSensorIdNum =
     {SensorId::SIDE_VIEW_CAMERA_REAR} //RCC
 };
 
-DiagComGatewayClient::DiagComGatewayClient()
-{
-}
+DiagComGatewayClient::DiagComGatewayClient() = default;
 
 DiagComGatewayClient::~DiagComGatewayClient()
 {
@@ -301,7 +305,7 @@ bool DiagComGatewayClient::findAndSubscribeToGnss()
     return ret;
 }
 
-bool DiagComGatewayClient::getHdMapAccountErrorData(std::vector<uint8_t>& status)
+bool DiagComGatewayClient::getHdMapAccountErrorData(uint32_t& mapError)
 {
     bool isSuccess{false};
     if(!findAndSubscribeToHdMap())
@@ -312,23 +316,12 @@ bool DiagComGatewayClient::getHdMapAccountErrorData(std::vector<uint8_t>& status
 
     auto hdMapInfoFuture = m_HdMapData_proxy->HdMapAccountErrorData();
 
-    hd::map::data::OutputHdMapAccountErrorData output;
+    hd::map::data::OutputHdMapAccountErrorData output{};
 
     if(getFutureResult(output, std::move(hdMapInfoFuture), 20000)) /*PRQA S 3228 ++*/
     {
-        const auto hdmapinfo = output.ret;
-        std::bitset<8> dt{0x00};
-        dt.set(0,hdmapinfo.certificate_expired);        /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(1,hdmapinfo.certificate_damaged);        /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(2,hdmapinfo.network_unavailable);        /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(3,hdmapinfo.authentication_unavailable); /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(4,hdmapinfo.uuid_unregistered);          /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(5,hdmapinfo.certificate_issued);         /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        dt.set(6,hdmapinfo.file_permission_exc);        /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-
-        DIAG_LOG_D << "Read() get hdmapinfo is " << static_cast<uint8_t> (dt.to_ulong());
-
-        status.push_back(static_cast<uint8_t>(dt.to_ulong()));
+        mapError = output.ret;
+        DIAG_LOG_D << "Read() get hdmap error code is " << mapError;
         isSuccess = true;
     }
     else
@@ -350,7 +343,7 @@ bool DiagComGatewayClient::getEolCalibResult(std::vector<uint8_t>& status)
     std::vector<uint8_t> dt;
 
     auto calibrationFuture = m_calibrationInterface_proxy->EolCalibResultGet();
-    com::bosch::wave3::calibration::OutputEolCalibResultGet output;
+    com::bosch::wave3::calibration::OutputEolCalibResultGet output{};
 
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -423,7 +416,7 @@ bool DiagComGatewayClient::getImuCalibResult(std::vector<uint8_t>& status)
     const std::vector<uint8_t> dt;
 
     auto imuCalibFuture = m_calibrationInterface_proxy->IMU_Calibrate_ParameterGet();
-    com::bosch::wave3::calibration::OutputIMU_Calibrate_ParameterGet output;
+    com::bosch::wave3::calibration::OutputIMU_Calibrate_ParameterGet output{};
     if(getFutureResult(output, std::move(imuCalibFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto& retData = output.ret;
@@ -516,12 +509,12 @@ uint32_t DiagComGatewayClient::convertCameraCalibError(const std::vector<CalibEr
     return ret_value;
 }
 
-uint32_t DiagComGatewayClient::convertImuCalibError(const std::vector<imu_CalibError>& imu_CalibError)
+uint32_t DiagComGatewayClient::convertImuCalibError(const std::vector<imu_CalibError>& imu_calibError)
 {
     uint32_t ret_value = 0;
-    DIAG_LOG_I << "imu_CalibError size" << static_cast<uint8_t>(imu_CalibError.size());
+    DIAG_LOG_I << "imu_calibError size" << static_cast<uint8_t>(imu_calibError.size());
 
-    for(const auto& error : imu_CalibError)
+    for(const auto& error : imu_calibError)
     {
         const auto iter = imuCalibError.find(error);        /*PRQA S 3000 # RB_DEVIATION_PJ-W3_qac_3000*/
 
@@ -588,7 +581,7 @@ bool DiagComGatewayClient::calibrationEolAlignment(const std::vector<uint8_t>& s
         return isSuccess;
     }
 
-    DignoseResponse result;
+    DignoseResponse result{};
     
     if(!CaliabrationVRequest(RoutineID::EOL_CALIBRATION,SubFunction::START_ROUTINE, sensorinfo, result))
     {
@@ -615,21 +608,22 @@ bool DiagComGatewayClient::calibrationEolAlignmentResult(std::vector<uint8_t>& e
     }
 
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {GwSensorId::SI_UNKNOWN},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {GwSensorId::SI_UNKNOWN},   // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
 
     v_req.routine_id = RoutineID::EOL_CALIBRATION;
     v_req.sub_function = SubFunction::REQUEST_ROUTINE_RESULTS;
-    // TODO : all members of v_req should be initialized
+    
     std::vector<uint8_t> data(16, 0xff);
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
     
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
 
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -684,7 +678,7 @@ bool DiagComGatewayClient::calibrationAfterSaleAlignment(const std::vector<uint8
         return isSuccess;
     }
 
-    DignoseResponse result;
+    DignoseResponse result{};
     
     if(!CaliabrationVRequest(RoutineID::AFTERSALES_CALIBRATION,SubFunction::START_ROUTINE, sensorinfo, result))
     {
@@ -711,11 +705,12 @@ bool DiagComGatewayClient::calibrationAfterSaleAlignmentResult(std::vector<uint8
     }
 
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {GwSensorId::SI_UNKNOWN},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {GwSensorId::SI_UNKNOWN},   // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
 
     std::vector<uint8_t> data(16, 0xff);
@@ -725,7 +720,7 @@ bool DiagComGatewayClient::calibrationAfterSaleAlignmentResult(std::vector<uint8
 
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto results = output.ret;
@@ -787,7 +782,7 @@ bool DiagComGatewayClient::calibrationTargetInquire(const std::vector<uint8_t>& 
     }
 
     std::vector<uint8_t> dt(6,0);
-    DignoseResponse ret;
+    DignoseResponse ret{};
     
     if(!CaliabrationVRequest(RoutineID::TARGET_INQUIRE,SubFunction::START_ROUTINE, sensorinfo, ret))
     {
@@ -802,14 +797,14 @@ bool DiagComGatewayClient::calibrationTargetInquire(const std::vector<uint8_t>& 
             for(uint8_t i = 0; i < dt.size()-1;i++)     /*PRQA S 4297 # RB_DEVIATION_PJ-W3_qac_4297*/
             {
                 dt[i] = static_cast<uint8_t>(               /*PRQA S 3135 ++*/
-                        ((ret.side_targets[i*8]) & 0x01) |
-                        (((ret.side_targets[i*8+1])<<1) & 0x02) |
-                        (((ret.side_targets[i*8+2])<<2) & 0x04) |
-                        (((ret.side_targets[i*8+3])<<3) & 0x08) |
-                        (((ret.side_targets[i*8+4])<<4) & 0x10) |
-                        (((ret.side_targets[i*8+5])<<5) & 0x20) |
-                        (((ret.side_targets[i*8+6])<<6) & 0x40) |
-                        (((ret.side_targets[i*8+7])<<7) & 0x80));
+                        (static_cast<uint8_t>((ret.side_targets[i*8]) & 0x01u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+1])<<1) & 0x02u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+2])<<2) & 0x04u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+3])<<3) & 0x08u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+4])<<4) & 0x10u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+5])<<5) & 0x20u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+6])<<6) & 0x40u)) |
+                        (static_cast<uint8_t>(((ret.side_targets[i*8+7])<<7) & 0x80u)));
             }
 
             dt[5] = static_cast<uint8_t>(
@@ -841,7 +836,7 @@ bool DiagComGatewayClient::calibrationDynamicAlignment(const std::vector<uint8_t
         return isSuccess;
     }
 
-    DignoseResponse result;
+    DignoseResponse result{};
     
     if(!CaliabrationVRequest(RoutineID::ONLINE_CALIBRATION,SubFunction::START_ROUTINE, sensorinfo, result))
     {
@@ -868,11 +863,12 @@ bool DiagComGatewayClient::calibrationDynamicAlignmentResult(std::vector<uint8_t
     }
 
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {GwSensorId::SI_UNKNOWN},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {GwSensorId::SI_UNKNOWN},   // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
 
     v_req.routine_id = RoutineID::ONLINE_CALIBRATION;
@@ -881,7 +877,7 @@ bool DiagComGatewayClient::calibrationDynamicAlignmentResult(std::vector<uint8_t
     std::vector<uint8_t> data(16, 0xff);
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
         auto results = output.ret;
@@ -937,18 +933,19 @@ bool DiagComGatewayClient::calibrationTargetColliection(const std::vector<uint8_
     }
 
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {},                         // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
     v_req.routine_id = RoutineID::TARGET_CAPTURE;
     v_req.sub_function = SubFunction::START_ROUTINE;
     v_req.target_ids = sensorinfo[0];
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
 
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -976,18 +973,19 @@ bool DiagComGatewayClient::calibrationTargetColliectionResult(std::vector<uint8_
     }
 
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {GwSensorId::SI_UNKNOWN},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {GwSensorId::SI_UNKNOWN},   // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
 
     v_req.routine_id = RoutineID::TARGET_CAPTURE;
     v_req.sub_function = SubFunction::REQUEST_ROUTINE_RESULTS;
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto& results = output.ret;
@@ -1006,11 +1004,12 @@ bool DiagComGatewayClient::calibrationTargetColliectionResult(std::vector<uint8_
 bool DiagComGatewayClient::CaliabrationVRequest(RoutineID id, SubFunction sub, const std::vector<uint8_t>& dt, DignoseResponse& vResult)
 {
     DignoseRequest v_req{
-        .routine_id = RoutineID::RI_UNKNOWN,
-        .sub_function = SubFunction::SF_UNCONFIG,
-        .sensor_ids = {GwSensorId::SI_UNKNOWN},
-        .room_number = 0u,
-        .target_ids = 0u
+        RoutineID::RI_UNKNOWN,      // routine_id
+        SubFunction::SF_UNCONFIG,   // sub_function
+        {GwSensorId::SI_UNKNOWN},   // sensor_ids
+        0u,                         // room_number
+        0u,                         // target_ids
+        0u                          // fatory_id
     };
     bool ret = false;
 
@@ -1111,7 +1110,7 @@ bool DiagComGatewayClient::CaliabrationVRequest(RoutineID id, SubFunction sub, c
                         << "v_req.room_number" << static_cast<uint8_t>(v_req.room_number);
 
     auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(v_req));
-    rb::aradiaggw::Outputcalibration output;
+    rb::aradiaggw::Outputcalibration output{};
 
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -1213,7 +1212,7 @@ bool DiagComGatewayClient::getGnssInfo(std::vector<uint8_t>& gnssInfo)
 
     auto info = m_Gnss_Proxy->getGnssInfo();
 
-    com::bosch::gnss::OutputgetGnssInfo output;
+    com::bosch::gnss::OutputgetGnssInfo output{};
 
     if(getFutureResult(output, std::move(info), 20000)) /*PRQA S 3228 ++*/
     {
@@ -1264,7 +1263,7 @@ bool DiagComGatewayClient::getImuInfo(std::vector<uint8_t>& imuInfo)
 
     auto info = m_Gnss_Proxy->getImuInfo();
 
-    com::bosch::gnss::OutputgetImuInfo output;
+    com::bosch::gnss::OutputgetImuInfo output{};
 
     if(getFutureResult(output, std::move(info), 20000)) /*PRQA S 3228 ++*/
     {
@@ -1348,7 +1347,7 @@ uint32_t DiagComGatewayClient::convertdoubleAccxyzToUint32_t(const double& in)  
 
 bool DiagComGatewayClient::getGnssLBandInfo(std::vector<uint8_t>& data)
 {
- bool isSuccess{false};
+    bool isSuccess{false};
     if(!findAndSubscribeToGnss())
     {
         DIAG_LOG_E << "[findAndSubscribeToGnss] can not find service : gnssInterface ";
@@ -1357,9 +1356,9 @@ bool DiagComGatewayClient::getGnssLBandInfo(std::vector<uint8_t>& data)
 
     auto info = m_Gnss_Proxy->getGnssLBandInfo();
 
-    com::bosch::gnss::OutputgetGnssLBandInfo output;
+    com::bosch::gnss::OutputgetGnssLBandInfo output{};
 
-    if(getFutureResult(output, std::move(info), 20000)) /*PRQA S 3228 ++*/
+    if(getFutureResult(output, std::move(info), 1000)) /*PRQA S 3228 ++*/
     {
         const auto bandinfo = output.lbanddata.MonEntries[0].Cno;
         
@@ -1375,7 +1374,43 @@ bool DiagComGatewayClient::getGnssLBandInfo(std::vector<uint8_t>& data)
 
     return isSuccess;    
 }
+#ifdef jetour_qnx  
+bool DiagComGatewayClient::getGnssMEDataInfo(std::vector<uint8_t>& data)
+{
+    bool isSuccess{false};
+    if(!findAndSubscribeToGnss())
+    {
+        DIAG_LOG_E << "[findAndSubscribeToGnss] can not find service : gnssInterface ";
+        return isSuccess;
+    }
 
+    auto info = m_Gnss_Proxy->getGnssMEDataInfo();
+
+    com::bosch::gnss::OutputgetGnssMEDataInfo output{};
+
+    if(getFutureResult(output, std::move(info), 1000)) /*PRQA S 3228 ++*/
+    {
+        const auto sats_l1 = output.medata.TrackedSats_L1;
+        const auto cno_l1 = output.medata.ObsCno_L1;
+        const auto sats_l5 = output.medata.TrackedSats_L5;
+        const auto cno_l5 = output.medata.ObsCno_L5;
+        
+        data.push_back(static_cast<uint8_t>(sats_l1));
+        data.push_back(static_cast<uint8_t>(cno_l1));
+        data.push_back(static_cast<uint8_t>(sats_l5));
+        data.push_back(static_cast<uint8_t>(cno_l5));
+        
+        DIAG_LOG_D << "getGnssMEDataInfo raw data" << Diag::bin2hexstr(data, true);
+        isSuccess = true;
+    }
+    else
+    {
+        DIAG_LOG_E << "getGnssLBandInfo timeout";
+    }
+
+    return isSuccess;    
+}
+#endif
 bool DiagComGatewayClient::calibration(const DignoseRequest& req, DignoseResponse& resp)
 {
     bool isSuccess{false};
@@ -1385,8 +1420,8 @@ bool DiagComGatewayClient::calibration(const DignoseRequest& req, DignoseRespons
         return isSuccess;
     }
 
-    auto calibrationFuture = m_Calibration_Proxy->calibration(std::move(req));
-    rb::aradiaggw::Outputcalibration output;
+    auto calibrationFuture = m_Calibration_Proxy->calibration(req);
+    rb::aradiaggw::Outputcalibration output{};
 
     if(getFutureResult(output, std::move(calibrationFuture), 20000)) /*PRQA S 3228 ++*/
     {

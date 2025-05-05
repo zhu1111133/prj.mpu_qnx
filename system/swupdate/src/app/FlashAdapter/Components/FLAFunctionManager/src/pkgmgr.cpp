@@ -24,7 +24,6 @@
 #include "tarwrapper.hpp"
 #include "zipUtility.hpp"
 #include "jsonHelper.hpp"
-#include "flaconst.hpp"
 #include "commonconst.hpp"
 
 namespace bosch
@@ -81,6 +80,8 @@ Bool PkgMgr::prepareDir() const
     return true;
 }
 
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool PkgMgr::parsePackage(UpdaterPkgType pkgType, swupdate::com::ErrorCode& errorCode)
 {
     if (m_parsed) {

@@ -6,6 +6,7 @@
 #include <sstream>
 #include <iomanip>
 #include <chrono>
+#include <mutex>
 
 #include "logging.hpp"
 #define LOGFILE_PATH "/tmp/STM.traces"
@@ -16,10 +17,13 @@ namespace stm
 class LogToFile final
 {
 public:
-    static LogToFile&    getInstance()
+    LogToFile(const LogToFile&) = delete;
+    LogToFile& operator=(const LogToFile&) = delete;
+
+    static LogToFile& getInstance()
     {
-        static LogToFile instance{};    /*PRQA S 3516, 2328*/
-        return instance;
+        std::call_once(initInstanceFlag, &LogToFile::initInstance);
+        return *instance;
     }
 
     void setOutputFile()
@@ -88,11 +92,24 @@ public:
     }
 
 private:
-    LogToFile() = default;  /*PRQA S 2966*/
+
+    static void initInstance()
+    {
+        instance = new LogToFile();
+    }
+
+    LogToFile() = default;
+    ~LogToFile() = default;
+
     std::ostream* m_ostream{&std::cout};
     std::ofstream m_fileStream{std::ofstream(LOGFILE_PATH, std::ios::out | std::ios::trunc)};   /*PRQA S 2045 ++ #RB_DEVIATION_PJ-W3_qacpp_2045*/
     std::mutex    m_mutex{};
+    static LogToFile*      instance;
+    static std::once_flag  initInstanceFlag;
 };
+
+LogToFile* LogToFile::instance = nullptr;
+std::once_flag LogToFile::initInstanceFlag;
 
 }
 

@@ -27,7 +27,7 @@ namespace variant
 namespace hu
 {
 typedef std::map<std::string, std::string> BuildInfoMap;
-enum bootchainType : int32_t
+enum class bootchainType : int32_t
 {
     BOOTCHAIN_UNKNOWN = -1,
     BOOTCHAIN_TYPEA = 0,
@@ -53,7 +53,7 @@ public:
     * @bug <known issue>
     */
     HeadUnit();
-    virtual ~HeadUnit();
+    virtual ~HeadUnit() = default;
 
     int32_t Init();
 
@@ -95,6 +95,7 @@ private:
     std::string mSocVariant;
     std::string mInternalBuild;
     std::string mHDMapVer;
+    std::string mVehicleManufactureEcuSoftwareVer;
     uint32_t mHwVer;
 
     BuildInfoMap mBuildInfo;

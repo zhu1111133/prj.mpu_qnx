@@ -1,5 +1,5 @@
 #ifndef _FAULT_INJECTION_H_
-#define _FAULT_INJECTION_H_ /*PRQA S 5003, 0204 EOF*/
+#define _FAULT_INJECTION_H_ /*PRQA S 5003, 0204, 4117 EOF*/
 
 #include <string>
 

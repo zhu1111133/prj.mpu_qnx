@@ -3,6 +3,7 @@
 
 #include "EventId.hpp"
 #include "message.hpp"
+#include <map>
 
 #pragma GCC diagnostic push     /*PRQA S 1040*/
 #pragma GCC diagnostic ignored "-Wunused-variable"      /*PRQA S 1040*/

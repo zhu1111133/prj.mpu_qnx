@@ -32,7 +32,7 @@ namespace inc {
  **********************************************************************************************************************
 */
 
-typedef enum : uint8_t
+enum class E2E_PCheckStatusType : uint8_t
 {
     E2E_P_OK            = 0x00U,
     E2E_P_REPEATED      = 0x01U,
@@ -40,7 +40,7 @@ typedef enum : uint8_t
     E2E_P_ERROR         = 0x03U,
     E2E_P_NOTAVAILABLE  = 0x04U,
     E2E_P_NONEWDATA     = 0x05U
-} E2E_PCheckStatusType;
+};
 
 /* TRACE[SWS_E2E_00342] */
 typedef struct
@@ -55,14 +55,14 @@ typedef struct
 } E2E_SMConfigType;
 
 /* TRACE[SWS_E2E_00344] */
-typedef enum : uint8_t
+enum class E2E_SMStateType : uint8_t
 {
     E2E_SM_VALID    = 0x00U,
     E2E_SM_DEINIT   = 0x01U,
     E2E_SM_NODATA   = 0x02U,
     E2E_SM_INIT     = 0x03U,
     E2E_SM_INVALID  = 0x04U
-} E2E_SMStateType;
+};
 
 /* TRACE[SWS_E2E_00343] */
 typedef struct

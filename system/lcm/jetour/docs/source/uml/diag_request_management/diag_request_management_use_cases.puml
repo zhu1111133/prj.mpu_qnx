@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor Diagnostic_Request
+
+rectangle "LCM Diagnostic Request management" {
+    usecase "           reset                "   as 重置
+    usecase "         diag activate          "   as 诊断激活
+}
+
+
+Diagnostic_Request  -d---> 重置
+Diagnostic_Request  -d---> 诊断激活
+
+@enduml

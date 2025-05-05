@@ -23,7 +23,6 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
-#include "ucmpath.hpp"
 #include "fileUtility.hpp"
 
 namespace bosch
@@ -35,7 +34,7 @@ namespace flashadapter
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kActivating, event)
+    : CampaignPhaseBase{paraRef, PhaseId::kActivating, event}
     , m_pkgMgr{pkgMgr}
 {
     notifyProgress(static_cast<UInt8>(swupdate::com::InstallPercent::kInstallDone), swupdate::com::UpgradeResultType::kInstallSucceed, swupdate::com::ErrorCode::Ok);

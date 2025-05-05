@@ -95,7 +95,7 @@ void DiagProvider::stop()
 }
 
 DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "DiagProvider")
+    : EventService{std::move(eventPtr), "DiagProvider"}
     , std::enable_shared_from_this<DiagProvider>{}
     , m_paraRef{paraRef}
     , m_diagDownloadRequest{nullptr}
@@ -514,7 +514,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
 
     if (result_type::kTimeout == f.wait_for(std::chrono::seconds(5))) {
-        const DiagGetActiveBootChainOutput out;
+        const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
         Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
         if (nullptr != outputPtr) {
@@ -534,7 +534,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 {
     STUB;
-    DiagGetActiveBootChainOutput out;
+    DiagGetActiveBootChainOutput out{};
 
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

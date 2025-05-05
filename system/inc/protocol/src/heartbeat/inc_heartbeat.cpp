@@ -1,8 +1,11 @@
-#include "heartbeat/inc_heartbeat.h"
-#include "frame/inc_frame.h"
+#include <mutex>
 #include "log/logger.h"
-#include "inc_protocol/inc_router.h"
 #include "error/error_code.h"
+#include "frame/inc_frame.h"
+#include "monitor/inc_monitor.h"
+#include "heartbeat/inc_heartbeat.h"
+#include "inc_protocol/inc_router.h"
+
 
 // class IncRouter;
 
@@ -20,11 +23,8 @@ HeartbeatUnit::HeartbeatUnit()
     , _timer_work(false)
     , _do_loop(false)
     , _router(nullptr)
+    , _thread(nullptr)
     , _node_id(0)
-{
-}
-
-HeartbeatUnit::~HeartbeatUnit() /*PRQA S 2635 ++*/
 {
 }
 
@@ -44,7 +44,7 @@ void HeartbeatUnit::stop()
 {
     INC_LOGI << "HeartbeatUnit::stop";
     _do_loop = false;
-    if (_thread && _thread->joinable()) {
+    if ((_thread != nullptr) && (_thread->joinable())) {
         _thread->join();
     }
 }
@@ -52,23 +52,25 @@ void HeartbeatUnit::stop()
 /* PRQA S 4741 EOF #RB_DEVIATION_PJ-W3_qacpp_4741 */
 void HeartbeatUnit::loopHeartbeat()
 {
-    std::string th_name = "loopHeartbeat";
+    const std::string th_name = "loopHeartbeat" + std::to_string(_node_id);
     static_cast<void>(pthread_setname_np(pthread_self(), th_name.c_str()));
 
     INC_LOGI << "ENTER loopHeartbeat";
     int32_t hb_5s_count = 0;
+    /*PRQA S 3145 EOF #The is false positive.*/
+    /*PRQA S 4079 EOF #The is false positive.*/
     while(_do_loop)
     {
         if(_send_hb_msg)
         {
             if(hb_5s_count % 50 == 0) //every 5 seconds, send heartbeat once
             {
-                int32_t handle_ret = _router->sendHeartbeat(_node_id, _counter);
+                const int32_t handle_ret = _router->sendHeartbeat(_node_id, _counter);
 
                 if(handle_ret != ERR_NONE)
                 {
                     INC_LOGE << "Failed to sendHeartbeat in loopHeartbeat, " << "counter : " << _counter;
-                    // EincMonitor::getInstance()->raiseError(this_ptr->_remote_node, 0x00, CHAN_ID_EINC_INTERNAL, handle_ret);
+                    IncMonitor::getInstance()->raiseError(_node_id, 0x00, CHAN_ID_INC_INTERNAL, handle_ret);
                 }
 
                 incrCounter();
@@ -85,12 +87,13 @@ void HeartbeatUnit::loopHeartbeat()
             if(decrTimeleft() < 0)
             {
                 //Timeout of hearbeat monitor timer
-                INC_LOGE << "Timeout of waiting Heartbeat frame, consider INC link break.  Node : " << _node_id;
-                
+                INC_LOGE << "Timeout of waiting Heartbeat frame, consider INC link break.  Node : " << static_cast<int32_t>(_node_id);
+
                 //raise INC error and safety error
-                // EincMonitor::getInstance()->raiseError(this_ptr->_remote_node, 0x00, CHAN_ID_EINC_INTERNAL, ERR_LINK_LOST);
-                // EincSafetyHandler::getInstance()->raiseSafetyError(ERR_LINK_LOST, this_ptr->_remote_node, CHAN_ID_EINC_INTERNAL, COMM_MODE_ASYNC);
-                
+                IncMonitor::getInstance()->raiseError(_node_id, 0x00, CHAN_ID_INC_INTERNAL, ERR_LINK_LOST);
+                const std::lock_guard<std::mutex> lock(DataPassage::_mtx);
+                DataPassage::_receiver->onReceive(_node_id, CHAN_ID_INC_INTERNAL, ERR_LINK_LOST, nullptr, 0);
+
                 //reset heartbeat timer and start
                 resetTimer();
                 startTimer();
@@ -105,6 +108,7 @@ void HeartbeatUnit::loopHeartbeat()
 void HeartbeatUnit::startSendHeartbeat()
 {
     //INC_LOGI << "HeartbeatUnit::startSendHeartbeat, _send_hb_msg = " << (int32_t)_send_hb_msg;
+    /*PRQA S 3145 1 #The is false positive.*/
     if(!_send_hb_msg)
     {
         _send_hb_msg = true;
@@ -120,6 +124,7 @@ void HeartbeatUnit::stopSendHeartbeat()
 void HeartbeatUnit::startTimer()
 {
     //INC_LOGI << "HeartbeatUnit::startTimer, _timer_work = " << _timer_work;
+    /*PRQA S 3145 1 #The is false positive.*/
     if(!_timer_work)
     {
         _timer_work = true;
@@ -138,7 +143,6 @@ void HeartbeatUnit::handleHeartbeatFrameData()
     startTimer();
     startSendHeartbeat();
 }
-
 
 }
 }

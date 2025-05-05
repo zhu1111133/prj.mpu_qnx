@@ -24,23 +24,29 @@
 #include "DiagVMStateClient.h"
 #include "DiagLog.h"
 
+namespace Diag {
+namespace MDiag {
 namespace Executable
 {
-    static volatile std::atomic<bool> stopMain{false};
+    static volatile std::atomic<bool> stopMDiagMain{false};
     static void stop()
     {
         Diag::MDiag::DiagServer::getInstance()->stop();
         Diag::MDiag::custDiag::getInstance()->stop();
+        Diag::MDiag::secDiag::getInstance().stop();
+        Diag::MDiag::DiagIncHandler::getInstance().stop();
     }
-    static void signalHandler(std::int32_t signal)
+    static void mDiagSignalHandler(std::int32_t signal)
     {
         std::ignore = signal;
         stop();
-        Executable::stopMain = true;
+        Diag::MDiag::Executable::stopMDiagMain = true;
     }
 } // namespace Executable
+} // namespace MDiag
+} // namespace Diag
 
-int main()
+int main() /*PRQA S 1509 #RB_DEVIATION_PJ-W3_rcma_1509*/ /*PRQA S 1510 #RB_DEVIATION_PJ-W3_rcma_1510*/ //PRQA S 2427 #RB_DEVIATION_PJ-W3_qacpp_2427
 {
     const std::string APP_NAME{"/MDiag"}; // unique identifier
 
@@ -60,13 +66,13 @@ int main()
 
     DIAG_LOG_I<<"Start MDiag Process";
 
-    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
+    auto signal_ret = std::signal(SIGINT, &Diag::MDiag::Executable::mDiagSignalHandler);
+    if (signal_ret == SIG_ERR) /*PRQA S 3080 #RB_DEVIATION_PJ-W3_qacpp_3080*/ /*PRQA S 3048 #RB_DEVIATION_PJ-W3_qacpp_3048*/
     {
         DIAG_LOG_E << "could not register handler for SIGINT";
     }
-    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
+    signal_ret = std::signal(SIGTERM, &Diag::MDiag::Executable::mDiagSignalHandler);
+    if (signal_ret == SIG_ERR) /*PRQA S 3080 #RB_DEVIATION_PJ-W3_qacpp_3080*/ /*PRQA S 3048 #RB_DEVIATION_PJ-W3_qacpp_3048*/
     {
         DIAG_LOG_E << "could not register handler for SIGTERM";
     }
@@ -74,11 +80,11 @@ int main()
     // Initialize the components
     try
     {
-        Diag::DiagVMStateClient::getInstance("MDIA"); /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/ // since other component depends on rbCommon, initialize first
-        Diag::MDiag::DiagIncHandler::getInstance();      /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        Diag::MDiag::secDiag::getInstance();   /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        Diag::MDiag::DiagServer::createInstance();  /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
-        Diag::MDiag::custDiag::createInstance();  /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
+        Diag::DiagVMStateClient::getInstance("MDIA"); /*PRQA S 3803 #RB_DEVIATION_PJ-W3_qacpp_3803*/ // since other component depends on rbCommon, initialize first
+        Diag::MDiag::DiagIncHandler::getInstance();      /*PRQA S 3803 #RB_DEVIATION_PJ-W3_qacpp_3803*/
+        Diag::MDiag::secDiag::getInstance();   /*PRQA S 3803 #RB_DEVIATION_PJ-W3_qacpp_3803*/
+        Diag::MDiag::DiagServer::createInstance();  /*PRQA S 3803 #RB_DEVIATION_PJ-W3_qacpp_3803*/
+        Diag::MDiag::custDiag::createInstance();  /*PRQA S 3803 #RB_DEVIATION_PJ-W3_qacpp_3803*/
         Diag::DiagVMStateClient::getInstance("MDIA").registVMClient("Exe_MDiag", 1);
         // Report running state of the executable as running
         Diag::MDiag::DiagServer::getInstance()->start();
@@ -103,7 +109,7 @@ int main()
     DIAG_LOG_I << "MDiag Process started successfully";
     // Wait for someone to stop the executable via a SIGINT (ctrl+C)
 
-    while (Executable::stopMain == false)
+    while (Diag::MDiag::Executable::stopMDiagMain == false)
     {
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }

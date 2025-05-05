@@ -314,7 +314,7 @@ TEST_F(CalibrationServer_UT, IMU_Calibrate_ParameterSet){
     ara::com::InstanceIdentifier instanceId_calib("18");
     rb::vrte::CalibrationServer calibServer(instanceId_calib);
 
-    IMU_Calibrate_Parameter para; 
+    com::bosch::wave3::calibration::IMU_Calibrate_Parameter para; 
 
     calibServer.IMU_Calibrate_ParameterSet(para);
 
@@ -323,8 +323,7 @@ TEST_F(CalibrationServer_UT, IMU_Calibrate_ParameterSet){
     calibServer.IMU_Calibrate_ParameterSet(para);
     mock_psis_SetValue_flag = 0;
 
-
-    para.calib_errors.push_back(static_cast<imu_CalibError>(0));
+    para.calib_errors.push_back(static_cast<com::bosch::wave3::calibration::imu_CalibError>(0));
     calibServer.IMU_Calibrate_ParameterSet(para);
 
 

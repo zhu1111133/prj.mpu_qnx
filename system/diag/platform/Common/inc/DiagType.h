@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <functional>
 #include <vector>
+/* PRQA S 2300 EOF #RB_DEVIATION_PJ-W3_qacpp_2300 */
 
 // msg source or destination
 constexpr  uint8_t MASTER_SOC = 0x01;
@@ -69,6 +70,7 @@ constexpr  uint8_t ETHERNET_PHY_8 = 8;
 constexpr  uint16_t EVM_EPL_REPORTED_ID = 0x2206;
 constexpr  uint32_t EVM_EPL_ERROR_CODE = 0x27000000;
 
+//PRQA S 2400 EOF #RB_DEVIATION_PJ-W3_qacpp_2400
 struct MsgProperty
 {
     uint8_t src;
@@ -78,7 +80,7 @@ struct MsgProperty
     std::function<bool(void *, uint8_t, std::vector<uint8_t>&)> cbk; // handler function
 };
 
-enum eDiaResult : int32_t
+enum class eDiaResult : int32_t
 {
     DIA_SUCCESS = 0,
     DIA_FAILED = -1,

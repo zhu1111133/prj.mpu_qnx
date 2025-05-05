@@ -1,7 +1,7 @@
 #ifndef FG_STATE_CONTROL_HPP_INCLUDED
 #define FG_STATE_CONTROL_HPP_INCLUDED
 
-#include "esm/IEcuModeEventNotifier.hpp"
+#include "esm/ISysModeObserver.hpp"
 #include "FgStateCollector.hpp"
 #include "AswLauncher.hpp"
 
@@ -20,7 +20,7 @@ enum class BswLaunchCondition : uint8_t
 {
     MACHINE_FG_STARTUP,
 };
-class Launcher : public IEcuModeEventNotifier
+class Launcher : public ISysModeObserver
 {
 public:
     using ConditionMetHelper = stm::ConditionMetHelper<Launcher, BswLaunchCondition>;
@@ -54,8 +54,8 @@ public:
     void ConditionSatifiedNotify();
 
 private:
-    void SyncResult(bool result, stm::ecu::SysModeType sys_mode) override;
-    void SysModeChanged(stm::ecu::SysModeType sys_mode) override;
+    void NotifySyncResult(bool result, stm::ecu::SysModeType sys_mode) override;
+    void NotifySysModeChanged(stm::ecu::SysModeType sys_mode) override;
 
     void handleInitialMachineStsMsg(Message &msg) const;
     void handlePrepareShutdownMsg(Message &msg);

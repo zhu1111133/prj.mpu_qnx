@@ -120,8 +120,8 @@ void FileWriter::closeFile() noexcept
 {
     try{
         if (mFd > 0) {
-            (void)printf("close file\n");
-            (void)close(mFd);
+            std::ignore = printf("close file\n");
+            std::ignore = close(mFd);
             mFd = 0;
         }
     }

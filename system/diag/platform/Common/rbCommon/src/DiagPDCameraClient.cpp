@@ -3,7 +3,10 @@
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -34,7 +37,7 @@ DiagPDCameraClient::~DiagPDCameraClient()
     }
 }
 
-bool DiagPDCameraClient::findAndSubscribeToPdCamera()
+bool DiagPDCameraClient::findAndSubscribeToPdCamera() //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "[DiagPDCameraClient] enter findAndSubscribeToPdCamera";
     bool ret{false};
@@ -87,7 +90,7 @@ bool DiagPDCameraClient::queryPocStatus(PD_CAMERA_POWER_STATUS& status)
         return isSuccess;
     }
     auto pdPocStatusFuture = m_PdCameraIf_Proxy->QueryPocStatus();
-    OutputQueryPocStatus output;
+    OutputQueryPocStatus output{};
     if (getFutureResult(output, std::move(pdPocStatusFuture), 20000)) /*PRQA S 3228 ++*/
     {
         status = output.poc;
@@ -122,7 +125,7 @@ bool DiagPDCameraClient::queryGPIOStatus(PD_CAMERA_GPIO_RESULT& gpioStatus)
         return isSuccess;
     }
     auto gpioStatusFuture = m_PdCameraIf_Proxy->QueryGPIOStatus();
-    OutputQueryGPIOStatus outputGpioStatus;
+    OutputQueryGPIOStatus outputGpioStatus{};
     if (getFutureResult(outputGpioStatus, std::move(gpioStatusFuture), 20000)) /*PRQA S 3228 ++*/
     {
         gpioStatus = outputGpioStatus.result;
@@ -144,7 +147,7 @@ bool DiagPDCameraClient::queryDumpResult(PD_CAMERA_ID cameraId, PD_CAMERA_RESULT
         return isSuccess;
     }
     auto pdDumpResultFuture = m_PdCameraIf_Proxy->QueryDumpResult(cameraId);
-    OutputQueryDumpResult output;
+    OutputQueryDumpResult output{};
     if (getFutureResult(output, std::move(pdDumpResultFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = (output.result);
@@ -167,7 +170,7 @@ bool DiagPDCameraClient::dumpCameraYuv(PD_CAMERA_ID cameraId, PD_CAMERA_RESULT& 
         return isSuccess;
     }
     auto pdDumpMasterCameraFuture = m_PdCameraIf_Proxy->DumpCameraYuv(cameraId);
-    OutputDumpCameraYuv output;
+    OutputDumpCameraYuv output{};
     if (getFutureResult(output, std::move(pdDumpMasterCameraFuture), 20000)) /*PRQA S 3228 ++*/
     {
         dump_result = output.result;
@@ -192,7 +195,7 @@ bool DiagPDCameraClient::deleteCameraYuv(string path, PD_CAMERA_RESULT& delResul
         return isSuccess;
     }
     auto pdDelMasterCameraFuture = m_PdCameraIf_Proxy->DeleteCameraYuv(std::move(path));
-    OutputDeleteCameraYuv output;
+    OutputDeleteCameraYuv output{};
     if (getFutureResult(output, std::move(pdDelMasterCameraFuture), 20000)) /*PRQA S 3228 ++*/
     {
         delResult = output.result;
@@ -207,7 +210,7 @@ bool DiagPDCameraClient::deleteCameraYuv(string path, PD_CAMERA_RESULT& delResul
     return isSuccess;
 }
 
-bool DiagPDCameraClient::findAndSubscribeToCameraTest()
+bool DiagPDCameraClient::findAndSubscribeToCameraTest() //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "[DiagPDCameraClient] enter findAndSubscribeToCameraTest";
     bool ret{false};
@@ -260,7 +263,7 @@ bool DiagPDCameraClient::dumpCameraYuv(CAMERA_TEST_ID cameraId, CAMERA_TEST_RESU
         return isSuccess;
     }
     auto DumpCameraFuture = m_CameraTestIf_Proxy->DumpCameraYuv(cameraId);
-    com::bosch::wave3::cameratest::OutputDumpCameraYuv output;
+    com::bosch::wave3::cameratest::OutputDumpCameraYuv output{};
     if (getFutureResult(output, std::move(DumpCameraFuture), 20000)) /*PRQA S 3228 ++*/
     {
         dump_result = output.result;
@@ -274,6 +277,68 @@ bool DiagPDCameraClient::dumpCameraYuv(CAMERA_TEST_ID cameraId, CAMERA_TEST_RESU
         DIAG_LOG_E << "[DiagPDCameraClient] DumpCameraYuv failed";
     }
     return isSuccess;
+}
+
+void DiagPDCameraClient::GetSerDesPinStatus(std::vector<uint8_t>& status)
+{
+    if (!findAndSubscribeToCameraTest())
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetSerDesPinstatus() could not find CameraTest";
+        return;
+    }
+    auto pinStatusFuture = m_CameraTestIf_Proxy->GetSerDesPinstatus();
+    com::bosch::wave3::cameratest::OutputGetSerDesPinstatus output{};
+    if (getFutureResult(output, std::move(pinStatusFuture), 20000))  /*PRQA S 3228 ++*/
+    {
+        status = output.result;
+        DIAG_LOG_D << "[DiagPDCameraClient] GetSerDesPinstatus res: " << Diag::bin2hexstr(output.result, true);
+    }
+    else
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetSerDesPinstatus failed";
+    }
+}
+
+void DiagPDCameraClient::GetFrameLostInfo(std::vector<CAMERA_TEST_RESULT>& result)
+{
+    result.clear();
+    if (!findAndSubscribeToCameraTest())
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetFrameLostInfo() could not find CameraTest";
+        return;
+    }
+    auto resultFuture = m_CameraTestIf_Proxy->GetFrameLostInfo();
+    com::bosch::wave3::cameratest::OutputGetFrameLostInfo output{};
+    if (getFutureResult(output, std::move(resultFuture), 20000))  /*PRQA S 3228 ++*/
+    {
+        result = output.result;
+        DIAG_LOG_D << "[DiagPDCameraClient] GetFrameLostInfo success";
+    }
+    else
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetFrameLostInfo failed";
+    }
+}
+
+void DiagPDCameraClient::GetFrameRateInfo(std::vector<CAMERA_TEST_RESULT>& result)
+{
+    result.clear();
+    if (!findAndSubscribeToCameraTest())
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetFrameRateInfo() could not find CameraTest";
+        return;
+    }
+    auto resultFuture = m_CameraTestIf_Proxy->GetFrameRateInfo();
+    com::bosch::wave3::cameratest::OutputGetFrameRateInfo output{};
+    if (getFutureResult(output, std::move(resultFuture), 20000))  /*PRQA S 3228 ++*/
+    {
+        result = output.result;
+        DIAG_LOG_D << "[DiagPDCameraClient] GetFrameRateInfo success";
+    }
+    else
+    {
+        DIAG_LOG_E << "[DiagPDCameraClient] GetFrameRateInfo failed";
+    }
 }
 
 } // namespace proxy

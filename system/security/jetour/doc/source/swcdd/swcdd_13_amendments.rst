@@ -13,13 +13,24 @@ Revision History
     Please update version, status and date also in front page footer and
     footer of the following page.
 
-=========== ======== ============== ==================================== ====================================
+=========== ======== ============== ==================================== =========================================
 Date        Version  Status         Author                               Review Minutes / Amendments
-=========== ======== ============== ==================================== ====================================
-20.10.2022  V00.01   Initial draft  first\_name surname department       - some comment
-                                                                         - other comment
-\           \        \              \                                    \
-=========== ======== ============== ==================================== ====================================
+=========== ======== ============== ==================================== =========================================
+24.12.30    V0.9     Draft          - LIU Jinjuan (BCSC/ENG1)            Sequence get key status should be updated
+
+                                    - ZHANG Hu (XC/ESS7-CN)
+
+                                    - ZHANG Hao (XC/ESS7-CN)
+
+                                    - LUO Liangping (BCSC/ENG1)                                     
+25.03.20    V1.0     release        - LIU Jinjuan (BCSC/ENG1)            link to SWAD
+
+                                    - ZHANG Hu (XC/ESS7-CN)
+
+                                    - ZHANG Hao (XC/ESS7-CN)
+
+                                    - LUO Liangping (BCSC/ENG1)
+=========== ======== ============== ==================================== =========================================
 
 .. _swcdd-template-history:
 

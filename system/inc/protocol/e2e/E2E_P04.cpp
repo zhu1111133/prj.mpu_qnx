@@ -109,8 +109,8 @@ Std_ReturnType E2E_P04Protect(const E2E_P04ConfigType *ConfigPtr, E2E_P04Protect
        TRACE[SWS_E2E_00365], TRACE[SWS_E2E_00366], TRACE[SWS_E2E_00367], TRACE[SWS_E2E_00368], TRACE[SWS_E2E_00369] */
     /* Initialize internal error */
     Std_ReturnType error = E2E_E_INTERR;
-    uint32 crc_u32;
-    uint16 offset_u16;          /* offset in bytes */
+    uint32 crc_u32 = 0;
+    uint16 offset_u16 = 0;          /* offset in bytes */
 
 
     /* Check for NULL pointer */
@@ -162,8 +162,8 @@ Std_ReturnType E2E_P04ProtectNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Pr
        TRACE[SWS_E2E_00365], TRACE[SWS_E2E_00366], TRACE[SWS_E2E_00367], TRACE[SWS_E2E_00368], TRACE[SWS_E2E_00369] */
     /* Initialize internal error */
     Std_ReturnType error = E2E_E_INTERR;
-    uint32 crc_u32;
-    uint16 offset_u16;          /* offset in bytes */
+    uint32 crc_u32 = 0;
+    uint16 offset_u16 = 0;          /* offset in bytes */
 
 
     /* Check for NULL pointer */
@@ -247,7 +247,7 @@ Std_ReturnType E2E_P04CheckInit(E2E_P04CheckStateType *StatePtr)
     {
         /* Initialize Check state */
         StatePtr->Counter = 0xFFFFU;
-        StatePtr->Status = E2E_P04STATUS_ERROR;
+        StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_ERROR;
 
         /* no error occurred */
         error = E2E_E_OK;
@@ -298,14 +298,14 @@ Std_ReturnType E2E_P04Check(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStat
     /* TRACE[SWS_E2E_00355], TRACE[SWS_E2E_00356], TRACE[SWS_E2E_00376], TRACE[SWS_E2E_00367], TRACE[SWS_E2E_00357],
        TRACE[SWS_E2E_00358], TRACE[SWS_E2E_00359], TRACE[SWS_E2E_00360], TRACE[SWS_E2E_00361], TRACE[SWS_E2E_00339] */
     Std_ReturnType error = E2E_E_INTERR;
-    uint16 recLength_u16;       /* length value received via data stream */
-    uint16 recCounter_u16;      /* counter value received via data stream */
-    uint16 deltaCounter_u16;    /* difference between received counter and last valid received counter */
-    uint32 recDataID_u32;       /* dataId value received via data stream */
-    uint32 recCrc_u32;          /* crc32 value received via data stream */
-    uint32 crc_u32;             /* calculated crc result from data stream */
-    uint16 offset_u16;          /* offset in bytes */
-    boolean IsDataOk;
+    uint16 recLength_u16 = 0;       /* length value received via data stream */
+    uint16 recCounter_u16 = 0;      /* counter value received via data stream */
+    uint16 deltaCounter_u16 = 0;    /* difference between received counter and last valid received counter */
+    uint32 recDataID_u32 = 0;       /* dataId value received via data stream */
+    uint32 recCrc_u32 = 0;          /* crc32 value received via data stream */
+    uint32 crc_u32 = 0;             /* calculated crc result from data stream */
+    uint16 offset_u16 = 0;          /* offset in bytes */
+    boolean IsDataOk = false;
 
     /* Check for NULL pointer */
     if ((nullptr == ConfigPtr) || (nullptr == StatePtr))
@@ -317,7 +317,7 @@ Std_ReturnType E2E_P04Check(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStat
     {
         IsDataOk = E2E_Prv_P04CheckData(ConfigPtr, DataPtr, Length);
         
-	    if (!E2E_Prv_P04CheckConfigType(ConfigPtr) || !IsDataOk)
+        if (!E2E_Prv_P04CheckConfigType(ConfigPtr) || !IsDataOk)
 	    {
 	        error = E2E_E_INPUTERR_WRONG;
 	    }
@@ -347,7 +347,7 @@ Std_ReturnType E2E_P04Check(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStat
 	            /* Check for correctness of crc, length and dataID transmitted with the data */
 	            if ((crc_u32 != recCrc_u32) || (Length != recLength_u16) || (ConfigPtr->DataID != recDataID_u32))
 	            {
-	                StatePtr->Status = E2E_P04STATUS_ERROR;
+	                StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_ERROR;
 	            }
 	            /* Crc OK: Received and calculated Crc is the same */
 	            else
@@ -358,22 +358,22 @@ Std_ReturnType E2E_P04Check(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStat
 	                /* Correct data */
 	                if (E2E_P04_DELTACOUNTER_OK == deltaCounter_u16)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_OK;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK;
 	                }
 	                /* Repeated data */
 	                else if (E2E_P04_DELTACOUNTER_REPEATED == deltaCounter_u16)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_REPEATED;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_REPEATED;
 	                }
 	                /* Some data lost, but still ok */
 	                else if (deltaCounter_u16 <= ConfigPtr->MaxDeltaCounter)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_OKSOMELOST;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OKSOMELOST;
 	                }
 	                /* Wrong sequence or to many data lost */
 	                else
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_WRONGSEQUENCE;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_WRONGSEQUENCE;
 	                }
 	
 	                /* set counter value in state */
@@ -383,7 +383,7 @@ Std_ReturnType E2E_P04Check(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStat
 	        /* no new data available */
 	        else
 	        {
-	            StatePtr->Status = E2E_P04STATUS_NONEWDATA;
+	            StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_NONEWDATA;
 	        }
 	
 	        /* no error occurred */
@@ -400,14 +400,14 @@ Std_ReturnType E2E_P04CheckNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Chec
     /* TRACE[SWS_E2E_00355], TRACE[SWS_E2E_00356], TRACE[SWS_E2E_00376], TRACE[SWS_E2E_00367], TRACE[SWS_E2E_00357],
        TRACE[SWS_E2E_00358], TRACE[SWS_E2E_00359], TRACE[SWS_E2E_00360], TRACE[SWS_E2E_00361], TRACE[SWS_E2E_00339] */
     Std_ReturnType error = E2E_E_INTERR;
-    uint16 recLength_u16;       /* length value received via data stream */
-    uint16 recCounter_u16;      /* counter value received via data stream */
-    uint16 deltaCounter_u16;    /* difference between received counter and last valid received counter */
-    uint32 recDataID_u32;       /* dataId value received via data stream */
+    uint16 recLength_u16 = 0;       /* length value received via data stream */
+    uint16 recCounter_u16 = 0;      /* counter value received via data stream */
+    uint16 deltaCounter_u16 = 0;    /* difference between received counter and last valid received counter */
+    uint32 recDataID_u32 = 0;       /* dataId value received via data stream */
     /*uint32 recCrc_u32;*/          /* crc32 value received via data stream */
     /*uint32 crc_u32;*/         /* calculated crc result from data stream */
-    uint16 offset_u16;          /* offset in bytes */
-    boolean IsDataOk;
+    uint16 offset_u16 = 0;          /* offset in bytes */
+    boolean IsDataOk = false;
 
     /* Check for NULL pointer */
     if ((nullptr == ConfigPtr) || (nullptr == StatePtr))
@@ -419,7 +419,7 @@ Std_ReturnType E2E_P04CheckNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Chec
     {
         IsDataOk = E2E_Prv_P04CheckData(ConfigPtr, DataPtr, Length);
         
-	    if (!E2E_Prv_P04CheckConfigType(ConfigPtr) || !IsDataOk)
+        if (!E2E_Prv_P04CheckConfigType(ConfigPtr) || !IsDataOk)
 	    {
 	        error = E2E_E_INPUTERR_WRONG;
 	    }
@@ -449,7 +449,7 @@ Std_ReturnType E2E_P04CheckNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Chec
 	            /* Check for correctness of crc, length and dataID transmitted with the data */
 	            if (/*(crc_u32 != recCrc_u32) ||*/ (Length != recLength_u16) || (ConfigPtr->DataID != recDataID_u32))
 	            {
-	                StatePtr->Status = E2E_P04STATUS_ERROR;
+	                StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_ERROR;
 	            }
 	            /* Crc OK: Received and calculated Crc is the same */
 	            else
@@ -460,22 +460,22 @@ Std_ReturnType E2E_P04CheckNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Chec
 	                /* Correct data */
 	                if (E2E_P04_DELTACOUNTER_OK == deltaCounter_u16)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_OK;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK;
 	                }
 	                /* Repeated data */
 	                else if (E2E_P04_DELTACOUNTER_REPEATED == deltaCounter_u16)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_REPEATED;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_REPEATED;
 	                }
 	                /* Some data lost, but still ok */
 	                else if (deltaCounter_u16 <= ConfigPtr->MaxDeltaCounter)
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_OKSOMELOST;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OKSOMELOST;
 	                }
 	                /* Wrong sequence or to many data lost */
 	                else
 	                {
-	                    StatePtr->Status = E2E_P04STATUS_WRONGSEQUENCE;
+	                    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_WRONGSEQUENCE;
 	                }
 	
 	                /* set counter value in state */
@@ -485,7 +485,7 @@ Std_ReturnType E2E_P04CheckNoCRC(const E2E_P04ConfigType *ConfigPtr, E2E_P04Chec
 	        /* no new data available */
 	        else
 	        {
-	            StatePtr->Status = E2E_P04STATUS_NONEWDATA;
+	            StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_NONEWDATA;
 	        }
 	
 	        /* no error occurred */

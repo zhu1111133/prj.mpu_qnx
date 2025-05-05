@@ -42,21 +42,6 @@ bool MessageRouter::EnqueueMsg(uint8_t id, IFdbMsgParser &parser)
     auto msg = _msg_struct_map[id]();
     msg->deserialize(parser);
 
-#ifdef ECU_MODE_HAS_SLAVE
-    if (id == static_cast<uint8_t>(g_forward_2_soc_sub_id)) {
-        auto& forward = static_cast<ForwardFromMMcuMsg&>(*msg.get());    /*PRQA S 3076*/
-        // LOG_DEBUG << "sub id: " << static_cast<int32_t>(forward.GetSubId());
-        if (_submsg_struct_map.count(forward.GetSubId()) == 0U) {
-            LOG_ERROR << "sub id: " << toString(forward.GetSubId())  << " not registered, pls check";
-            return false;
-        }
-        auto sub_msg = _submsg_struct_map[forward.GetSubId()]();
-        sub_msg->deserialize(parser);
-        _event_loop.PostTask(std::bind(&MessageRouter::handleIPCMsg, this, sub_msg));
-        return true;
-    }
-#endif
-
     _event_loop.PostTask(std::bind(&MessageRouter::handleIPCMsg, this, msg));
     return true;
 }

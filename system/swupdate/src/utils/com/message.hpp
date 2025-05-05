@@ -62,32 +62,32 @@ public:
 public:
     /// Parameterized constructor.
     explicit Message(const MessageInfo& msgInfo)
-        : Message(msgInfo, 65535U, false)
+        : Message{msgInfo, 65535U, false}
     {
     }
     /// Delegated constructor.
     Message(const MessageInfo& msgInfo, SeqId seqId, bool flag)
-        : m_seqId(seqId), m_eventInfo(), m_msgInfo(msgInfo), m_errFlag(flag)
+        : m_seqId{seqId}, m_eventInfo{}, m_msgInfo{msgInfo}, m_errFlag{flag}
     {
     }
     /// Parameterized constructor.
     Message(const MessageInfo& msgInfo, const ErrorCode errCode)
-        : Message(msgInfo, errCode, 65535U, false)
+        : Message{msgInfo, errCode, 65535U, false}
     {
     }
 
     Message(const MessageInfo& msgInfo, const ErrorCode errCode, SeqId seqId, bool flag)
-        : m_seqId(seqId), m_eventInfo(), m_msgInfo(msgInfo), m_errFlag(flag)
+        : m_seqId{seqId}, m_eventInfo{}, m_msgInfo{msgInfo}, m_errFlag{flag}
     {
         setErrCode(errCode);
     }
 
     /// Copy Semantics
     Message(const Message& that)
-        : m_seqId(that.m_seqId)
-        , m_eventInfo(that.m_eventInfo)
-        , m_msgInfo(that.m_msgInfo)
-        , m_errFlag(that.m_errFlag)
+        : m_seqId{that.m_seqId}
+        , m_eventInfo{that.m_eventInfo}
+        , m_msgInfo{that.m_msgInfo}
+        , m_errFlag{that.m_errFlag}
     {
     }
     /// Move Semantics
