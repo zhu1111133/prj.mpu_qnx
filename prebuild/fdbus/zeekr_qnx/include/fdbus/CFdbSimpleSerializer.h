@@ -26,6 +26,7 @@ namespace ipc {
 namespace fdbus {
 #define FDB_SCRATCH_CACHE_SIZE 2048 
 #define FDB_BYTEARRAY_PRINT_SIZE 16
+#define PADDING_BOM "\x00\x00\x00\x00\x00\x00\x00\x00"
 typedef uint32_t fdb_string_len_t;
 typedef uint32_t fdb_struct_len_t;
 typedef uint32_t fdb_struct_arr_len_t;
@@ -62,6 +63,18 @@ protected:
 class CFdbEnableBOMType
 {};
 
+class CFdbLengthFiledBegin
+{};
+
+class CFdbLengthFiledEnd
+{};
+
+class CFdbEnablePadding_4
+{
+public:
+    uint8_t mPaddingSZ = 4;
+};
+
 class CFdbStringLengthField
 {
 public:
@@ -81,6 +94,15 @@ extern CFdbEnableBOMType g_fdb_enable_bom_type;
 
 class CFdbDisableBOMType
 {};
+
+extern CFdbLengthFiledBegin g_fdb_lengthfield_begin;
+#define FDB_LEN_FIELD_BEGIN g_fdb_lengthfield_begin
+
+extern CFdbLengthFiledEnd g_fdb_lengthfield_end;
+#define FDB_LEN_FIELD_END g_fdb_lengthfield_end
+
+extern CFdbEnablePadding_4 g_fdb_enable_padding4;
+#define FDB_PADDING_4 g_fdb_enable_padding4
 
 extern CFdbDisableBOMType g_fdb_disable_bom_type;
 #define FDB_NO_BOM g_fdb_disable_bom_type
@@ -168,9 +190,36 @@ public:
         return serializer;
     }
 
+    friend CFdbSimpleSerializer& operator<<(CFdbSimpleSerializer &serializer, const CFdbLengthFiledBegin &dummy)
+    {
+        serializer.mlengthFiled = true;
+        serializer << int32_t(0);
+        return serializer;
+    }
+
+    friend CFdbSimpleSerializer& operator<<(CFdbSimpleSerializer &serializer, const CFdbLengthFiledEnd &dummy)
+    {
+        if ( serializer.mlengthFiled )
+        {
+            serializer.resizeLength();
+        }
+        serializer.mlengthFiled = false;
+        return serializer;
+    }
+
     friend CFdbSimpleSerializer& operator<<(CFdbSimpleSerializer &serializer, const CFdbDisableBOMType &dummy)
     {
         serializer.mWithUtf8BOM = false;
+        return serializer;
+    }
+
+    friend CFdbSimpleSerializer& operator<<(CFdbSimpleSerializer &serializer, const CFdbEnablePadding_4 &dummy)
+    {
+        int32_t padding = dummy.mPaddingSZ - serializer.bufferSize()%dummy.mPaddingSZ;
+        if (padding > 0 && padding < dummy.mPaddingSZ)
+        {
+            serializer.addRawData((const uint8_t *)PADDING_BOM, padding);
+        }
         return serializer;
     }
 
@@ -200,6 +249,19 @@ public:
     {
         return mPos;
     }
+
+    void resizeLength(void)
+    {
+        if ( mTop > 4)
+        {
+            uint32_t sz = mTop - 4;
+            mBuffer[0] = (sz&0xff000000)>>24;
+            mBuffer[1] = (sz&0x00ff0000)>>16;
+            mBuffer[2] = (sz&0x0000ff00)>>8;
+            mBuffer[3] = (sz&0xff);
+        }
+    }
+
     void reset();
     uint32_t seekAbs(uint32_t pos);
     uint32_t seekRel(int32_t offset);
@@ -235,6 +297,7 @@ private:
     uint32_t mStringLengthField;
     uint32_t mArrayLengthField;
 
+    bool mlengthFiled = false;
     void addMemory(uint32_t size);
     void addBasicType1(const uint8_t *p_data);
     void addBasicType2(const uint8_t *p_data);
@@ -333,6 +396,19 @@ public:
         return deserializer;
     }
 
+    friend CFdbSimpleDeserializer& operator>>(CFdbSimpleDeserializer &deserializer, CFdbLengthFiledBegin &dummy)
+    {
+        deserializer.movePos(4);
+        return deserializer;
+    }
+
+    friend CFdbSimpleDeserializer& operator>>(CFdbSimpleDeserializer &deserializer, CFdbEnablePadding_4 &dummy)
+    {
+        int32_t padding = deserializer.getPos()%4;
+        if (padding > 0 )
+            deserializer.movePos(padding);
+        return deserializer;
+    }
 
     friend CFdbSimpleDeserializer& operator>>(CFdbSimpleDeserializer &deserializer, std::string& data);
     template <uint32_t STRLEN>
@@ -367,6 +443,11 @@ public:
     int32_t getSize() const
     {
         return mSize;
+    }
+
+    void movePos(uint8_t sz)
+    {
+        mPos += sz;
     }
 
     uint32_t seekAbs(uint32_t pos);
@@ -722,10 +803,17 @@ public:
         stream << "]";
         return stream;
     }
-
+    //inserting padding
+    void insertPadding(int32_t size, uint8_t bytes)
+    {
+        mPreviousSize = size;
+        mAlignmentBytes = bytes;
+    }
 protected:
     tPool mPool;
     bool mArrayLengthInByte;
+    int32_t mPreviousSize = 0;
+    uint8_t mAlignmentBytes = 1;
 };
 
 template<typename T, bool B = false>
@@ -1131,6 +1219,7 @@ public:
 
     void serialize(CFdbSimpleSerializer &serializer) const
     {
+        serializer << (uint32_t)CAPACITY;
         for (uint32_t i = 0; i < CAPACITY; ++i)
         {
             serializer << mPool[i];
@@ -1141,6 +1230,14 @@ public:
     {
         if (deserializer.error())
         {
+            return;
+        }
+        uint32_t arrfixLength = 0;
+        deserializer >> arrfixLength;
+
+        if (arrfixLength != CAPACITY || !arrfixLength)
+        {
+            deserializer.error(true);
             return;
         }
 
