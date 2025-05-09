@@ -1,3 +1,4 @@
+.env
 *.o
 *.dep
 *.pinfo
@@ -5,6 +6,7 @@
 *.a
 *.bin
 *.pyc
+sofa_quality
 chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/aarch64/le/vpm_gtest
 chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/aarch64/le/canhal_get
 chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample

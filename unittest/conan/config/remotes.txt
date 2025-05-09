@@ -1,0 +1,1 @@
+onepmt-swq-conan-local https://artifactory-02.boschdevcloud.com/artifactory/api/conan/onepmt-swq-conan-local True
