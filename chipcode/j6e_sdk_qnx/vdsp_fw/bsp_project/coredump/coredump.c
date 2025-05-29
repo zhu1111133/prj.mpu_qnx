@@ -141,8 +141,8 @@ static void dafault_exchandler(XosExcFrame * frame)
 	printf(" set xos_all_threads = 0x%x\n ", save_all_threads);
 #endif
 	//asm ("call0 _RMCDump");
-	DSP_ERR("exception happend: cause is %d\n", frame->exccause);
-	DSP_ERR("exception happend: current access addr is 0x%x\n", frame->excvaddr);
+	DSP_ERR("exception happened: cause is %d\n", frame->exccause);
+	DSP_ERR("exception happened: current access addr is 0x%x\n", frame->excvaddr);
 	Exc_Dump_Regs();// will not return from this function, has a while(1) inside.
 }
 
