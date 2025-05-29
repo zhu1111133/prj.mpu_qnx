@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsfdt/0.0.3.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "2257",
+      "digestSHA512": "Unu5dQwif+E512F4G9OscOXnDr3iVOVAmwZJES0jWyeU9cDP404nQAyU+KV6T4SXrCjlBQ6w9A42Cf6Ni69uuQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsfdt/0.0.3.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "222",
+      "digestSHA512": "HbU+YtXfjhRDLv5UOhJsU2RRfw3NCWs60zyGsynK+X5sq/eU0LpYE7Sj4fXb4jXdEYm9+MuVZ14rqQobiAcSPg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-fdt.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "561264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Uxo+NoLOs2tYARz92lo8UmyRcRgbC6ZRfRIaWFS7ubry+Od0lVuJpJETt6tSrfX3VzgaFgF280IpA6reelMKuw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-fdt.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "135392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ROWex1q3JSl7tHPKbMw+jg9NewTgHJ5sfangOk7S+c/oP5BrDU+3LP3A/DNNN1NkgIbvKCmgHF0247OyTTKZdw==",
+      "buildID": "57a1efbad99d14d906c5daa257ddccc3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-fdt-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "566576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PrrTWHh3AmCVqHDYNzsDyXtu0qsxtYjZIJzdyt026psi/Br1lVZG5pJPk2MUKb/l/InNZRXfV/imcsBJ0Tjj1g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-fdt-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "139608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tadCqMVd+KlcwDjb/LdbullLlPWtTV96+cAksWX5JzhNLu64C1BhrmNtaR/vMBkIo87v1EbdT8vwpjbVd+ZgJg==",
+      "buildID": "b87d9a42beb7fccd73f3cd4282beb486",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsfdt/0.0.3.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

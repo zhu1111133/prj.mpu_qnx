@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.certicom/0.0.2.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1314",
+      "digestSHA512": "HUKCyvs1+Ov81uy2vnPjegcs7lJfacANjJ0UIQ6f3uP5WangdWOkpFGBe662xCNwLqT2E7ccWrr0q0I1VJytTA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.certicom/0.0.2.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "238",
+      "digestSHA512": "7q3QISG2+//CYJpTQzlqsmCyDQbfnTMukjUbQhwcRw/sjB+kYD/z0t7Duv4yEXtqzHSWYlT9waj/VxCmD2vvsA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-certicom.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "287464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zCND7JwFxtUZQHbVEP290XieB+3Yiah3nV4zUAcrbYe9tzUjQCv/TogQeCe/kRCeSTRLlIGvDWhI7U+2AncMew=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-certicom.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "94760",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oSHkTEj56XzM3KzARsXdJx/sjQ1o74RzmnROvb1nWRrz4TopujNfXuTyAUuvOyEuTzGmfU0qnL3wjTK3SzknDA==",
+      "buildID": "1c93a8f2363a6e96b8485f1c93b189cb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-certicom.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "292536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aZyJthkfEmdRTfqWZWs5B9WcrsYFGQa0ICVoXrkWJThYjpTnA36EKDb5cAAHfaDSoopiXyVCy7e12No2l9YhVA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-certicom.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "96952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tMpuOGFa1bYcQd9kBR45Uzrt1TAKkRCXVKYuSWQxPEac/7Q7TOSTE18EqLtMHaiWYg+lmX4fVFXL205mQdq8rA==",
+      "buildID": "9bcab613934120a58a7b0dcb37b88829",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.certicom/0.0.2.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

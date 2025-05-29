@@ -1,0 +1,45 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.net.nfs",
+  "name": "QNX® SDP 8.0 Networking - Network File System",
+  "description": "NFS and RPC servers and clients",
+  "version": "0.0.2.00417T202407041502L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "Networking",
+    "f.subsystem": "Networking",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 417 - July 4, 2024",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-417",
+    "com.qnx.buildNumber": "417",
+    "com.qnx.buildTimestamp": "202407041502",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.net.nfs (8.0.417)",
+    "library: librpc.so.2 (0.0.2.0417202407041502)",
+    "binary: nfsd (0.0.2.0417202407041502)",
+    "binary: fs_nfs3 (0.0.2.0417202407041502)",
+    "binary: rpcbind (0.0.2.0417202407041502)",
+    "binary: rpcinfo (0.0.2.0417202407041502)",
+    "binary: showmount (0.0.2.0417202407041502)",
+    "primary: com.qnx.qnx800.target.net.nfs (0.0.2.0417202407041502)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libsocket.so.4",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: librpc.so.2"
+  ]
+}

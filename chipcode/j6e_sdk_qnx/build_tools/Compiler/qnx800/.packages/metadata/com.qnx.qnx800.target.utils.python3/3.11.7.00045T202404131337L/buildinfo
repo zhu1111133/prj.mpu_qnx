@@ -1,0 +1,14 @@
+
+
+Build Info:
+	JLEVEL:			96
+	QNX_HOST:		/builds/workspace/800-Tools_Python_3.Y.Z_Target-NTO/qnx_sdp/host/linux/x86_64
+	QNX_TARGET:		/builds/workspace/800-Tools_Python_3.Y.Z_Target-NTO/qnx_sdp/target/qnx
+	MAKEFLAGS:		-I/builds/workspace/800-Tools_Python_3.Y.Z_Target-NTO/qnx_sdp/target/qnx/usr/include
+
+LD_LIBRARY_PATH: 
+
+PATH: /opt/cross-host/Linux_gcc-12.2.0_u20/bin:/opt/cross-host/Windows_gcc-12.2.0_u20/bin:/builds/workspace/800-Tools_Python_3.Y.Z_Target-NTO/qnx_sdp/host/linux/x86_64/usr/bin:/usr/local/bin:/usr/bin:/bin
+http://community.qnx.com/svn/repos/core-dev-tools/tools/qnx-800/shiplists 1771 
+
+

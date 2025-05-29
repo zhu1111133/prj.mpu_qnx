@@ -1,0 +1,60 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.fsutils/0.0.1.00350T202405161502L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "Ok9YrieRpaT68u9OXfEOHz4zp/LROP3q3gjPRdwGm3n3/TiUCo4M1PaJdJJghOwqlfP4qGvb9280hxWoGXv6dw==",
+      "size": "1063"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.fsutils/0.0.1.00350T202405161502L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "d3F6in96j2f/ZUuVzkJ6myTmb/FnOhFR5Neh0p/ZT3Zn15O7iPJTPnJB8LDV23edj7BuoMZjnBFkt7WtAZHBSg==",
+      "size": "172"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/diskimage",
+      "runtime": "false",
+      "size": "1496752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "X2K3/6bjunp9bdtP0STF++i4adjoKHBE5FwicznK+yTzdNwOdq4bEE9ay7DZ/Ly6v6wx06JdyJihf0viAvUeHw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/mki",
+      "runtime": "false",
+      "size": "21256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0+oHny9inBUJ/8TRboDA0+QLCBR0sSIRUooxktlSxunWlxlt9PJmgdnMQetfwLAkWrRdgIBvklm0snLp2et+4A==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/mkimage",
+      "runtime": "false",
+      "size": "21568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "25Srsxz8K+4D12YTYVVGoG4wKhUB0cEjxR6BUmgeTDtMLm4Z3Xq9/DVwGMWstoOTrOxvWbOJiXBFHw5G1kp1Cw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/mkrec",
+      "runtime": "false",
+      "size": "22056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lPAMJWS3vHm5eMgb5iaYv2+5pTLqudrH0BhuF9qzdjGNMDpI8JoWnU3VCIF6VNEKGXp8ms5v0Unkim/t01Hajw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.fsutils/0.0.1.00350T202405161502L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "3++BcgtpsKW11aIdA6/PR9rbg5I1+af490NZwXMWtOo6viP18R5VI5XQme+16YhGjOX83lCBbS38CcoJRIfS1A=="
+    }
+  ]
+}
