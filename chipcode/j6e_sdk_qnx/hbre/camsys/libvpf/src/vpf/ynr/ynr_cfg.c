@@ -234,11 +234,13 @@ hbn_vnode_handle_t ynr_vnode_init(void *ynr)
 		ret = hbn_vnode_set_ochn_buf_attr(vnode_magic_id, 0, &alloc_attr);
 		if (ret < 0) {
 			vpf_log("YNR hbn_vnode_set_ochn_buf_attr failed.\n");
-			return ret;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+			goto error;
 		}
 	}
 
 	return vnode_magic_id;
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6.01
 error:
 	hbn_vnode_close(vnode_magic_id);
 	return -1;

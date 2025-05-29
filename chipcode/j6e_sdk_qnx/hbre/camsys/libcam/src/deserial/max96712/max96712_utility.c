@@ -38,6 +38,7 @@
 typedef struct pipe_info_s {
 	uint32_t pipe_num;
 	uint32_t pipe_config_index;
+	uint32_t pipe_embflag[DES_LINK_NUM_MAX];
 	uint32_t pipe_datatype[DES_LINK_NUM_MAX];
 	uint32_t pipe_to_csi[DES_LINK_NUM_MAX];
 	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
@@ -109,6 +110,11 @@ static uint32_t max96712_get_deserial_link_info(deserial_info_t *deserial_if,
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
 			}
+			if (SENSOR_INFO(i)->config_index & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA))) {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
+			} else {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
+			}
 			pipe_info->pipe_num++;
 		} else if (deserial_if->port_desp[i] != NULL) {
 			if (strlen(deserial_if->port_desp[i]) == 0)
@@ -128,6 +134,12 @@ static uint32_t max96712_get_deserial_link_info(deserial_info_t *deserial_if,
 				return -1;
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
+			}
+			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
+			if ((ret > 0) && (ret & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA)))) {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
+			} else {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
 			}
 			pipe_info->pipe_num++;
 		}
@@ -940,6 +952,19 @@ static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 				return ret;
 			}
 		}
+
+		/* emb add config */
+		if ((pipe_info->pipe_embflag[i] != 0) && (pipe_info->pipe_datatype[i] == EMODE_RAW12)) {
+			setting_size = sizeof(max96712_emb_pipe_config[i])/sizeof(uint32_t)/2;
+			pdata = max96712_emb_pipe_config[i];
+			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+					REG16_VAL8, setting_size, pdata);
+			if (ret < 0) {
+				vin_err("max96712 pipe emb add config fail!!!\n");
+				return ret;
+			}
+		}
+
 		val |= (1 << i);
 	}
 	/* Pipe enable */

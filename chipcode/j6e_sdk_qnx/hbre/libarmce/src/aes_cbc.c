@@ -8,6 +8,29 @@
 #include "crypto_accel.h"
 #include "aes_cbc.h"
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief Cbc encryption and decryption
+ * 
+ * @param[in] ctx: aes context
+ * @param[in] mode: aes encryption and decryption mode
+ * @param[in] length:  the data length
+ * @param[in] iv: the iv data
+ * @param[in] input: the input data
+ * @param[out] output: the output data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int armce_aes_crypt_cbc(armce_aes_context *ctx, int mode, size_t length,
 			  unsigned char iv[16], const unsigned char *input,
 			  unsigned char *output)

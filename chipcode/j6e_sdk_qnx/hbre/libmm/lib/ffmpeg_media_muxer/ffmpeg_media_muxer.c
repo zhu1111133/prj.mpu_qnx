@@ -152,7 +152,7 @@ hb_s32 ff_media_muxer_initialize(ff_media_muxer_ctx_t * muxerCtx,
 {
 	int32_t ret = 0;
 	AVFormatContext *avfmtCtx = NULL;
-	AVOutputFormat *avOutfmt = NULL;
+	const AVOutputFormat *avOutfmt = NULL;
 
 	if ((muxerCtx == NULL) || (context == NULL) || (context->output_file_name == NULL)) {
 		MMLOG(ERR, "%s Invalid parameters %s!\n", FILE_TAG, __FUNCTION__);
@@ -391,7 +391,7 @@ hb_s32 ff_media_muxer_add_stream(ff_media_muxer_ctx_t * muxerCtx,
 
 	// TODO fix this, using ffmepg audio interface?
 	if (params->codec_id == MEDIA_CODEC_ID_FLAC) {
-		AVCodec *flacCodec = avcodec_find_encoder(AV_CODEC_ID_FLAC);
+		const AVCodec *flacCodec = avcodec_find_encoder(AV_CODEC_ID_FLAC);
 		if (flacCodec == NULL) {
 			ret = HB_MEDIA_ERR_INSUFFICIENT_RES;
 		} else {
@@ -576,7 +576,7 @@ hb_s32 ff_media_muxer_write_frame(ff_media_muxer_ctx_t * muxerCtx,
 	}
 	while (av_bsf_receive_packet(avBSFCtx, &pkt) == 0) {
 		if (pkt.side_data != NULL) {
-			int32_t side_size = 0;
+			size_t side_size = 0;
 			uint8_t *side = av_packet_get_side_data(&pkt,
 							AV_PKT_DATA_NEW_EXTRADATA,
 							&side_size);
@@ -811,7 +811,7 @@ hb_s64 ff_media_muxer_get_file_size(ff_media_muxer_ctx_t * muxerCtx)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hb_s32 ff_media_muxer_probe_stream(ff_media_muxer_repair_ctx_t *ctx)
 {
-	AVInputFormat *avInfmt = NULL;
+	const AVInputFormat *avInfmt = NULL;
 	enum AVCodecID codecId;
 	const AVCodecDescriptor *desc;
 	int32_t ret = 0;

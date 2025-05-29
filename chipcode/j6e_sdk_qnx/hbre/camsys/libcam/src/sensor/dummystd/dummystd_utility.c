@@ -53,6 +53,20 @@ enum MODE_TYPE {
 	DUMMY_D4S2,	/* MAX96717F: YUV422 */
 	DUMMY_D12N2S2,	/* MAX96717F: RAW12, 2lane */
 	DUMMY_D4N2S2,	/* MAX96717F: YUV422, 2lane */
+	DUMMY_D12L3S2,	/* MAX96717F: RAW12, 3G */
+	DUMMY_D4L3S2,	/* MAX96717F: YUV422, 3G */
+	DUMMY_D12N2L3S2,/* MAX96717F: RAW12, 2lane, 3G */
+	DUMMY_D4N2L3S2,	/* MAX96717F: YUV422, 2lane, 3G */
+	DUMMY_D8S3 = 31,/* MAX96793: RAW8 */
+	DUMMY_D10S3,	/* MAX96793: RAW10 */
+	DUMMY_D12S3,	/* MAX96793: RAW12 */
+	DUMMY_D4S3,	/* MAX96793: YUV422 */
+	DUMMY_D12N2S3,	/* MAX96793: RAW12, 2lane */
+	DUMMY_D4N2S3,	/* MAX96793: YUV422, 2lane */
+	DUMMY_D12L6S3,	/* MAX96793: RAW12, 6G */
+	DUMMY_D4L6S3,	/* MAX96793: YUV422, 6G */
+	DUMMY_D12N2L6S3,/* MAX96793: RAW12, 2lane, 6G */
+	DUMMY_D4N2L6S3,	/* MAX96793: YUV422, 2lane, 6G */
 	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -93,6 +107,20 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(DUMMY_D4S2, "0.0.1", "NULL", "NULL", &emode_data_common),
 	SENSOR_EMADD(DUMMY_D12N2S2, "0.0.1", "NULL", "NULL", &emode_data_common),
 	SENSOR_EMADD(DUMMY_D4N2S2, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12L3S2, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4L3S2, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2L3S2, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2L3S2, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D8S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D10S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
 	SENSOR_EMEND(),
 };
 
@@ -162,6 +190,161 @@ uint32_t max9296a_mirror_flip_dual_setting[] = {
 	0x0010, 0x20,
 };
 
+uint32_t max96718_mirror_flip_tunnel_pipe_setting[] = {
+	0x0010, 0x21,   // LinkA only
+	0x0161, 0x32,   // Video pipe select
+};
+
+uint32_t max96718_mirror_flip_4vc_pipey_raw12_setting[] = {
+	0x0010, 0x21,   // LinkA only
+	0x048B, 0x00,   // PipeZ Disable
+	// Pipe y map add vc 1/2/3
+	0x044B, 0xFF,   // Enable 8 Mappings
+	0x044C, 0xFF,   // Enable 8 Mappings
+	0x046E, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x046F, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x0470, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x030B, 0x0F,   // Enable vc0~3 override pack
+
+	0x0455, 0x6C,   // SRC  0b00101100, DT = 0x2C VC=1
+	0x0456, 0x6C,   // DEST 0b00101100, DT = 0x2C VC=1
+	0x0457, 0x40,   // SRC  DT = Frame Start
+	0x0458, 0x40,   // DEST DT = Frame Start
+	0x0459, 0x41,   // SRC  DT = Frame End
+	0x045a, 0x41,   // DEST DT = Frame End
+	0x045b, 0x52,   // SRC  DT = Emb
+	0x045c, 0x52,   // DEST DT = Emb
+
+	0x045d, 0xAC,   // SRC  0b00101100, DT = 0x2C VC=2
+	0x045e, 0xAC,   // DEST 0b00101100, DT = 0x2C VC=2
+	0x045f, 0x80,   // SRC  DT = Frame Start
+	0x0460, 0x80,   // DEST DT = Frame Start
+	0x0461, 0x81,   // SRC  DT = Frame End
+	0x0462, 0x81,   // DEST DT = Frame End
+	0x0463, 0x92,   // SRC  DT = Emb
+	0x0464, 0x92,   // DEST DT = Emb
+
+	0x0465, 0xEC,   // SRC  0b00101100, DT = 0x2C VC=3
+	0x0466, 0xEC,   // DEST 0b00101100, DT = 0x2C VC=3
+	0x0467, 0xC0,   // SRC  DT = Frame Start
+	0x0468, 0xC0,   // DEST DT = Frame Start
+	0x0469, 0xC1,   // SRC  DT = Frame End
+	0x046a, 0xC1,   // DEST DT = Frame End
+	0x046b, 0xD2,   // SRC  DT = Emb
+	0x046c, 0xD2,   // DEST DT = Emb
+};
+
+uint32_t max96718_mirror_flip_4vc_pipey_yuv422_setting[] = {
+	0x0010, 0x21,   // LinkA only
+	0x048B, 0x00,   // PipeZ Disable
+	// Pipe y map add vc 1/2/3
+	0x044B, 0xFF,   // Enable 8 Mappings
+	0x044C, 0xFF,   // Enable 8 Mappings
+	0x046E, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x046F, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x0470, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x030B, 0x0F,   // Enable vc0~3 override pack
+
+	0x0455, 0x5E,   // SRC  0b00101100, DT = 0x1E VC=1
+	0x0456, 0x5E,   // DEST 0b00101100, DT = 0x1E VC=1
+	0x0457, 0x40,   // SRC  DT = Frame Start
+	0x0458, 0x40,   // DEST DT = Frame Start
+	0x0459, 0x41,   // SRC  DT = Frame End
+	0x045a, 0x41,   // DEST DT = Frame End
+	0x045b, 0x52,   // SRC  DT = Emb
+	0x045c, 0x52,   // DEST DT = Emb
+
+	0x045d, 0x9E,   // SRC  0b00101100, DT = 0x1E VC=2
+	0x045e, 0x9E,   // DEST 0b00101100, DT = 0x1E VC=2
+	0x045f, 0x80,   // SRC  DT = Frame Start
+	0x0460, 0x80,   // DEST DT = Frame Start
+	0x0461, 0x81,   // SRC  DT = Frame End
+	0x0462, 0x81,   // DEST DT = Frame End
+	0x0463, 0x92,   // SRC  DT = Emb
+	0x0464, 0x92,   // DEST DT = Emb
+
+	0x0465, 0xDE,   // SRC  0b00101100, DT = 0x1E VC=3
+	0x0466, 0xDE,   // DEST 0b00101100, DT = 0x1E VC=3
+	0x0467, 0xC0,   // SRC  DT = Frame Start
+	0x0468, 0xC0,   // DEST DT = Frame Start
+	0x0469, 0xC1,   // SRC  DT = Frame End
+	0x046a, 0xC1,   // DEST DT = Frame End
+	0x046b, 0xD2,   // SRC  DT = Emb
+	0x046c, 0xD2,   // DEST DT = Emb
+};
+
+uint32_t max96712_mirror_flip_4vc_pipe0_raw12_setting[] = {
+	// Pipe 0 map add vc 1/2/3
+	0x090B, 0xFF,   // Enable 8 Mappings
+	0x090C, 0xFF,   // Enable 8 Mappings
+	0x092E, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x092F, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x0401, 0x0F,   // Enable vc0~3 override pack
+
+	0x0915, 0x6C,   // SRC  0b00101100, DT = 0x2C VC=1
+	0x0916, 0x6C,   // DEST 0b00101100, DT = 0x2C VC=1
+	0x0917, 0x40,   // SRC  DT = Frame Start
+	0x0918, 0x40,   // DEST DT = Frame Start
+	0x0919, 0x41,   // SRC  DT = Frame End
+	0x091a, 0x41,   // DEST DT = Frame End
+	0x091b, 0x52,   // SRC  DT = Emb
+	0x091c, 0x52,   // DEST DT = Emb
+
+	0x091d, 0xAC,   // SRC  0b00101100, DT = 0x2C VC=2
+	0x091e, 0xAC,   // DEST 0b00101100, DT = 0x2C VC=2
+	0x091f, 0x80,   // SRC  DT = Frame Start
+	0x0922, 0x80,   // DEST DT = Frame Start
+	0x0921, 0x81,   // SRC  DT = Frame End
+	0x0922, 0x81,   // DEST DT = Frame End
+	0x0923, 0x92,   // SRC  DT = Emb
+	0x0924, 0x92,   // DEST DT = Emb
+
+	0x0925, 0xEC,   // SRC  0b00101100, DT = 0x2C VC=3
+	0x0926, 0xEC,   // DEST 0b00101100, DT = 0x2C VC=3
+	0x0927, 0xC0,   // SRC  DT = Frame Start
+	0x0928, 0xC0,   // DEST DT = Frame Start
+	0x0929, 0xC1,   // SRC  DT = Frame End
+	0x092a, 0xC1,   // DEST DT = Frame End
+	0x092b, 0xD2,   // SRC  DT = Emb
+	0x092c, 0xD2,   // DEST DT = Emb
+};
+
+uint32_t max96712_mirror_flip_4vc_pipe0_yuv422_setting[] = {
+	// Pipe 0 map add vc 1/2/3
+	0x090B, 0xFF,   // Enable 8 Mappings
+	0x090C, 0xFF,   // Enable 8 Mappings
+	0x092E, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x092F, 0x55,   // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+	0x0401, 0x0F,   // Enable vc0~3 override pack
+
+	0x0915, 0x5E,   // SRC  0b00101100, DT = 0x1E VC=1
+	0x0916, 0x5E,   // DEST 0b00101100, DT = 0x1E VC=1
+	0x0917, 0x40,   // SRC  DT = Frame Start
+	0x0918, 0x40,   // DEST DT = Frame Start
+	0x0919, 0x41,   // SRC  DT = Frame End
+	0x091a, 0x41,   // DEST DT = Frame End
+	0x091b, 0x52,   // SRC  DT = Emb
+	0x091c, 0x52,   // DEST DT = Emb
+
+	0x091d, 0x9E,   // SRC  0b00101100, DT = 0x1E VC=2
+	0x091e, 0x9E,   // DEST 0b00101100, DT = 0x1E VC=2
+	0x091f, 0x80,   // SRC  DT = Frame Start
+	0x0922, 0x80,   // DEST DT = Frame Start
+	0x0921, 0x81,   // SRC  DT = Frame End
+	0x0922, 0x81,   // DEST DT = Frame End
+	0x0923, 0x92,   // SRC  DT = Emb
+	0x0924, 0x92,   // DEST DT = Emb
+
+	0x0925, 0xDE,   // SRC  0b00101100, DT = 0x1E VC=3
+	0x0926, 0xDE,   // DEST 0b00101100, DT = 0x1E VC=3
+	0x0927, 0xC0,   // SRC  DT = Frame Start
+	0x0928, 0xC0,   // DEST DT = Frame Start
+	0x0929, 0xC1,   // SRC  DT = Frame End
+	0x092a, 0xC1,   // DEST DT = Frame End
+	0x092b, 0xD2,   // SRC  DT = Emb
+	0x092c, 0xD2,   // DEST DT = Emb
+};
+
 uint32_t max96712_flip_pipeyz_setting[][2] = {
 	{ 0x00F0, 0x21, },
 	{ 0x00F0, 0x65, },
@@ -224,27 +407,83 @@ static int32_t sensor_config_mirror_flip_dual_setting(sensor_info_t *sensor_info
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 	int32_t setting_size = 0;
 	uint32_t *pdata = NULL;
+	int32_t datatype;
+	const char *dt_desp = "not support";
 
-	if ((deserial_if != NULL) && (sensor_info->serial_addr != INVALID_DEV_ADDR)) {
-		if (serial_is_max9295e_check(sensor_info) == 0) {
-			cam_warn("mirror flip setting but not max9295e\n");
+	if (deserial_if != NULL) {
+		if (strcmp(deserial_if->deserial_name, "max9296") == 0) {
+			if (sensor_info->serial_addr != INVALID_DEV_ADDR) {
+				/* max9296 support dual mode */
+				if (serial_is_max9295e_check(sensor_info) == 0) {
+					cam_warn("mirror flip setting but not max9295e\n");
+				}
+				cam_info("mirror flip setting as PortA-PipeY PortB-PipeZ\n");
+				pdata = max9295e_mirror_flip_dual_setting;
+				setting_size = sizeof(max9295e_mirror_flip_dual_setting)/sizeof(uint32_t)/2;
+				ret = camera_reg_i2c_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+						REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+					cam_err("mirror flip dual ser setting fail\n");
+					return -RET_ERROR;
+				}
+			}
+			pdata = max9296a_mirror_flip_dual_setting;
+			setting_size = sizeof(max9296a_mirror_flip_dual_setting)/sizeof(uint32_t)/2;
+		} else if ((strcmp(deserial_if->deserial_name, "max96718") == 0) ||
+				(strcmp(deserial_if->deserial_name, "max96792") == 0)) {
+			if (deserial_if->deserial_attr & BIT(0)) {
+				pdata = max96718_mirror_flip_tunnel_pipe_setting;
+				setting_size = sizeof(max96718_mirror_flip_tunnel_pipe_setting)/sizeof(uint32_t)/2;
+				cam_info("mirror flip setting as tunnel with PipeYZ\n");
+			} else {
+				/* max96718/max96792 not support dual mode: as 4VC in pipeY */
+				datatype = vin_sensor_emode_parse(sensor_info, 'D');
+				switch (datatype) {
+					case EMODE_RAW12:
+						dt_desp = "raw12";
+						pdata = max96718_mirror_flip_4vc_pipey_raw12_setting;
+						setting_size = sizeof(max96718_mirror_flip_4vc_pipey_raw12_setting)/sizeof(uint32_t)/2;
+						break;
+					case EMODE_YUV422:
+						dt_desp = "yuv422";
+						pdata = max96718_mirror_flip_4vc_pipey_yuv422_setting;
+						setting_size = sizeof(max96718_mirror_flip_4vc_pipey_yuv422_setting)/sizeof(uint32_t)/2;
+						break;
+					default:
+						cam_err("mirror flip setting D%d %s\n", datatype, dt_desp);
+						return -1;
+				}
+				cam_info("mirror flip setting as 4 VC %s in PipeY\n", dt_desp);
+			}
+		} else if ((strcmp(deserial_if->deserial_name, "max96712") == 0) ||
+			(strcmp(deserial_if->deserial_name, "max96722") == 0) ||
+			(strcmp(deserial_if->deserial_name, "max96724") == 0)) {
+			/* max96712/max96722/max96724 not support dual mode: as 4VC in pipe0 */
+			datatype = vin_sensor_emode_parse(sensor_info, 'D');
+			switch (datatype) {
+				case EMODE_RAW12:
+					dt_desp = "raw12";
+					pdata = max96712_mirror_flip_4vc_pipe0_raw12_setting;
+					setting_size = sizeof(max96712_mirror_flip_4vc_pipe0_raw12_setting)/sizeof(uint32_t)/2;
+					break;
+				case EMODE_YUV422:
+					dt_desp = "yuv422";
+					pdata = max96712_mirror_flip_4vc_pipe0_yuv422_setting;
+					setting_size = sizeof(max96712_mirror_flip_4vc_pipe0_yuv422_setting)/sizeof(uint32_t)/2;
+					break;
+				default:
+					cam_err("mirror flip setting D%d %s\n", datatype, dt_desp);
+					return -1;
+			}
+			cam_info("mirror flip setting as 4 VC %s in Pipe0\n", dt_desp);
 		}
-		cam_info("mirror flip setting as PortA-PipeY PortB-PipeZ\n");
-		pdata = max9295e_mirror_flip_dual_setting;
-		setting_size = sizeof(max9295e_mirror_flip_dual_setting)/sizeof(uint32_t)/2;
-		ret = camera_reg_i2c_write_array(sensor_info->bus_num, sensor_info->serial_addr,
-			REG16_VAL8, setting_size, pdata);
-		if (ret < 0) {
-			cam_err("mirror flip dual ser setting fail\n");
-			return -RET_ERROR;
-		}
-		pdata = max9296a_mirror_flip_dual_setting;
-		setting_size = sizeof(max9296a_mirror_flip_dual_setting)/sizeof(uint32_t)/2;
-		ret = camera_reg_i2c_write_array(sensor_info->bus_num, deserial_if->deserial_addr,
-			REG16_VAL8, setting_size, pdata);
-		if (ret < 0) {
-			cam_err("mirror flip dual des setting fail\n");
-			return -RET_ERROR;
+		if (deserial_if->deserial_addr != INVALID_DEV_ADDR) {
+			ret = camera_reg_i2c_write_array(sensor_info->bus_num, deserial_if->deserial_addr,
+					REG16_VAL8, setting_size, pdata);
+			if (ret < 0) {
+				cam_err("mirror flip dual des setting fail\n");
+				return -RET_ERROR;
+			}
 		}
 	}
 
@@ -287,8 +526,9 @@ static int32_t sensor_config_flip_split_setting(sensor_info_t *sensor_info)
 
 	if (SENSOR_CONFIG_ISEN(sensor_info, MIRROR)) {
 		; /* do nothing */
-	} else if ((deserial_if != NULL) && (sensor_info->serial_addr != INVALID_DEV_ADDR)) {
-		if (serial_is_max9295e_check(sensor_info) == 0) {
+	} else if (deserial_if != NULL) {
+		if ((sensor_info->serial_addr != INVALID_DEV_ADDR) &&
+			(serial_is_max9295e_check(sensor_info) == 0)) {
 			cam_warn("flip setting but not max9295e\n");
 		}
 		if ((strcmp(deserial_if->deserial_name, "max9296") == 0) ||
@@ -302,22 +542,26 @@ static int32_t sensor_config_flip_split_setting(sensor_info_t *sensor_info)
 			(strcmp(deserial_if->deserial_name, "max96724") == 0)) {
 			/* max96718/max96722/max96724 not support splitter mode */
 			cam_info("flip setting as PortA-PipeY PortB-PipeZ Link%d\n", sensor_info->deserial_port);
-			pdata = max96712_flip_pipeyz_setting[sensor_info->deserial_port];
-			setting_size = sizeof(max96712_flip_pipeyz_setting[0])/sizeof(uint32_t)/2;
-			ret = camera_reg_i2c_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
-				REG16_VAL8, setting_size, pdata);
-			if (ret < 0) {
-				cam_err("flip split setting des fail\n");
-				return -RET_ERROR;
+			if (deserial_if->deserial_addr != INVALID_DEV_ADDR) {
+				pdata = max96712_flip_pipeyz_setting[sensor_info->deserial_port];
+				setting_size = sizeof(max96712_flip_pipeyz_setting[0])/sizeof(uint32_t)/2;
+				ret = camera_reg_i2c_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+						REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+					cam_err("flip split setting des fail\n");
+					return -RET_ERROR;
+				}
 			}
 			pdata = max9295e_flip_pipeyz_setting;
 			setting_size = sizeof(max9295e_flip_pipeyz_setting)/sizeof(uint32_t)/2;
 		}
-		ret = camera_reg_i2c_write_array(sensor_info->bus_num, sensor_info->serial_addr,
-			REG16_VAL8, setting_size, pdata);
-		if (ret < 0) {
-			cam_err("flip split setting fail\n");
-			return -RET_ERROR;
+		if (sensor_info->serial_addr != INVALID_DEV_ADDR) {
+			ret = camera_reg_i2c_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+					REG16_VAL8, setting_size, pdata);
+			if (ret < 0) {
+				cam_err("flip split setting fail\n");
+				return -RET_ERROR;
+			}
 		}
 	}
 
@@ -591,7 +835,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 				vin_err("max serial init fail\n");
 				return -1;
 			}
-		} else if (!SENSOR_CONFIG_ISEN(sensor_info, MIRROR | FLIP)) {
+		} else if ((sensor_info->isp_addr != 0U) && (sensor_info->isp_addr != INVALID_DEV_ADDR)) {
 			(void)memset((void *)&epipe_info, 0, sizeof(epipe_info));
 			maxops = DESERIAL_MAXOPS(deserial_if);
 

@@ -23,7 +23,7 @@
 #endif
 
 #include "camera_mod_deserial_data.h"
-#include "bosch_camera_deserial_dev.h"
+
 #include "hobot_deserial_uapi.h"
 
 #ifdef __cplusplus

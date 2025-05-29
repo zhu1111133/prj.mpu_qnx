@@ -1,0 +1,12 @@
+menu "veeprom"
+
+config HB_PKG_VEEPROM
+    bool "Build veeprom driver"
+    default y
+
+config HB_PKG_VEEPROM_PATH
+    depends on HB_PKG_VEEPROM
+    string "Path to veeprom driver"
+    default "hbre/hbutils/veeprom"
+
+endmenu

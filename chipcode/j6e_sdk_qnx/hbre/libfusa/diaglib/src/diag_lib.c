@@ -15,6 +15,9 @@
 #include "../include/diag_lib_osal.h"
 #include "../include/diag_lib_internal.h"
 #include "../include/diag_lib.h"
+#ifdef __QNX__
+#include "../include/qnx_diag_lib_id.h"
+#endif
 
 static int32_t send_switch = 1;
 
@@ -552,10 +555,17 @@ int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_
     struct diag_user_msg msg;
     int32_t ret;
 
+#ifdef __QNX__
+    if (module_id < (uint16_t)ModuleDiag_APPMax) {
+        pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x1FFF - 0xFFFF\n", __func__, __LINE__);
+        return DIAGLIB_EINVAL;
+    }
+#else
     if (module_id < (uint16_t)ModuleDiag_KernelMax) {
         pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x0FFF - 0xFFFF\n", __func__, __LINE__);
         return DIAGLIB_EINVAL;
     }
+#endif
     msg.module_id = module_id;
     msg.event_id = event_id;
     msg.event_level = (uint8_t)NCF_LEVEL;
@@ -606,10 +616,19 @@ int32_t hb_diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_
         pr_err("[%s, %d]payload is NULL\n", __func__, __LINE__);
         return DIAGLIB_PAYLOAD_NULL;
     }
+
+#ifdef __QNX__
+    if (module_id < (uint16_t)ModuleDiag_APPMax) {
+        pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x1FFF - 0xFFFF\n", __func__, __LINE__);
+        return DIAGLIB_EINVAL;
+    }
+#else
     if (module_id < (uint16_t)ModuleDiag_KernelMax) {
         pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x0FFF - 0xFFFF\n", __func__, __LINE__);
         return DIAGLIB_EINVAL;
     }
+#endif
+
     msg.module_id = module_id;
     msg.event_id = event_id;
     msg.event_level = (uint8_t)NCF_LEVEL;
@@ -695,6 +714,7 @@ int32_t hb_set_fchm_error_switch(uint16_t fchm_id, uint16_t fchm_err_code, enum 
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_set_fchm_answer_core(uint16_t fchm_id, uint16_t fchm_err_code, uint8_t ans_core)
 {

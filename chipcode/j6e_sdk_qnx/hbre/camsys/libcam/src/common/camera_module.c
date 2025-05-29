@@ -54,12 +54,12 @@ static const char *g_camera_module_type_names[] = CAMERA_MODULE_TYPE_NAMES;
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-static int32_t camera_module_full_check(const camera_module_t *module, camera_module_type_t type)
+static int32_t camera_module_full_check(const camera_module_t *module_ptr, camera_module_type_t type)
 {
 	uint16_t module_size, info_size;
 	bool_t check;
 
-	if (module == NULL) {
+	if (module_ptr == NULL) {
 		cam_err("module NULL error\n");
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	}
@@ -69,31 +69,31 @@ static int32_t camera_module_full_check(const camera_module_t *module, camera_mo
 		module_size = (uint16_t)sizeof(sensor_module_t);
 		info_size = (uint16_t)sizeof(sensor_info_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-		check = CAMERA_MODULE_CHECK(module, type, sensor_module_t, sensor_info_t);
+		check = CAMERA_MODULE_CHECK(module_ptr, type, sensor_module_t, sensor_info_t);
 		break;
 	case CAM_MODULE_CALIB:
 		module_size = (uint16_t)sizeof(calib_module_t);
 		info_size = (uint16_t)sizeof(int32_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-		check = CAMERA_MODULE_CHECK(module, type, calib_module_t, int32_t);
+		check = CAMERA_MODULE_CHECK(module_ptr, type, calib_module_t, int32_t);
 		break;
 	case CAM_MODULE_DESERIAL:
 		module_size = (uint16_t)sizeof(deserial_module_t);
 		info_size = (uint16_t)sizeof(sensor_info_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-		check = CAMERA_MODULE_CHECK(module, type, deserial_module_t, deserial_info_t);
+		check = CAMERA_MODULE_CHECK(module_ptr, type, deserial_module_t, deserial_info_t);
 		break;
 	case CAM_MODULE_POC:
 		module_size = (uint16_t)sizeof(poc_module_t);
 		info_size = (uint16_t)sizeof(poc_info_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-		check = CAMERA_MODULE_CHECK(module, type, poc_module_t, poc_info_t);
+		check = CAMERA_MODULE_CHECK(module_ptr, type, poc_module_t, poc_info_t);
 		break;
 	case CAM_MODULE_TXSER:
 		module_size = (uint16_t)sizeof(txser_module_t);
 		info_size = (uint16_t)sizeof(txser_info_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-		check = CAMERA_MODULE_CHECK(module, type, txser_module_t, txser_info_t);
+		check = CAMERA_MODULE_CHECK(module_ptr, type, txser_module_t, txser_info_t);
 		break;
 	case CAM_MODULE_INVALID:
 	case CAM_MODULE_UNSUPPORTED:
@@ -105,27 +105,27 @@ static int32_t camera_module_full_check(const camera_module_t *module, camera_mo
 	if (check != false)
 		return RET_OK;
 
-	if (module->magic != CAM_MODULE_MAGIC_CODE)
-		cam_err("module %s not a standard module\n", module->name);
-	else if ((CAM_MODULE_GET_VER_MAJOR(module->version)) != CAM_MODULE_VERSION_MAJOR)
-		cam_err("module %s version 0x%x not match camera 0x%x\n", module->name,
-			module->version, CAM_MODULE_VERSION);
-	else if (module->module_type != (uint16_t)type)
-		cam_err("module %s is %s not %s error\n", module->name,
-			g_camera_module_type_names[module->module_type],
+	if (module_ptr->magic != CAM_MODULE_MAGIC_CODE)
+		cam_err("module %s not a standard module\n", module_ptr->name);
+	else if ((CAM_MODULE_GET_VER_MAJOR(module_ptr->version)) != CAM_MODULE_VERSION_MAJOR)
+		cam_err("module %s version 0x%x not match camera 0x%x\n", module_ptr->name,
+			module_ptr->version, CAM_MODULE_VERSION);
+	else if (module_ptr->module_type != (uint16_t)type)
+		cam_err("module %s is %s not %s error\n", module_ptr->name,
+			g_camera_module_type_names[module_ptr->module_type],
 			g_camera_module_type_names[type]);
-	else if (module->module_size != module_size)
+	else if (module_ptr->module_size != module_size)
 		cam_err("%s %s module_size %d != %d error\n",
-			g_camera_module_type_names[module->module_type],
-			module->name, module->module_size, module_size);
-	else if (module->info_size != info_size)
+			g_camera_module_type_names[module_ptr->module_type],
+			module_ptr->name, module_ptr->module_size, module_size);
+	else if (module_ptr->info_size != info_size)
 		cam_err("%s %s info_size %d != %d error\n",
-			g_camera_module_type_names[module->module_type],
-			module->name, module->info_size, info_size);
+			g_camera_module_type_names[module_ptr->module_type],
+			module_ptr->name, module_ptr->info_size, info_size);
 	else
 		cam_err("%s %s check error\n",
-			g_camera_module_type_names[module->module_type],
-			module->name);
+			g_camera_module_type_names[module_ptr->module_type],
+			module_ptr->name);
 
 	return -HBN_STATUS_CAM_ILLEGAL_ATTR;
 }
@@ -231,7 +231,7 @@ int32_t camera_module_lib_pre(const char *name, camera_module_type_t type, camer
 	void *so_fd = NULL, *body = NULL;
 	char so_name[CAM_MODULE_SOLIB_LEN];
 	common_module_t *common;
-	const camera_module_t *module = NULL;
+	const camera_module_t *module_ptr = NULL;
 	int32_t type_show = (type > CAM_MODULE_UNSUPPORTED) ? (int32_t)CAM_MODULE_UNSUPPORTED : (int32_t)type;
 	int32_t calib_legacy = 0, name_haspath = 0, name_islib = 0;
 	const char *sym_name = (type == CAM_MODULE_CALIB) ? CALIB_MODULE_NAME : name;
@@ -279,25 +279,25 @@ int32_t camera_module_lib_pre(const char *name, camera_module_type_t type, camer
 		common = (common_module_t *)body;
 //coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 		if ((int32_t)camera_env_get_bool(CAMENV_MODULE_NOCHECK, (int32_t)FALSE) == (int32_t)FALSE) {
-			module = common->module_st;
-			if (camera_module_full_check(module, type) != 0) {
+			module_ptr = common->module_st;
+			if (camera_module_full_check(module_ptr, type) != 0) {
 				cam_err("module %s check error\n", so_name);
 				dlclose(so_fd);
 				return -HBN_STATUS_CAM_MOD_CHECK_ERROR;
 			}
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		} else if (CAMERA_MODULE_CHECK_VALID(common->module)) {
-			module = common->module_st;
+			module_ptr = common->module_st;
 		} else {
 			cam_warn("module %s magic not match\n", so_name);
-			module = NULL;
+			module_ptr = NULL;
 		}
 	}
 
 	memset(lib, 0, sizeof(camera_module_lib_t));
 	strncpy(lib->so_name, so_name, sizeof(lib->so_name));
 	lib->so_fd = so_fd;
-	lib->module = module;
+	lib->module = module_ptr;
 	lib->body = body;
 
 	camera_module_lib_pre_show(so_name, type);

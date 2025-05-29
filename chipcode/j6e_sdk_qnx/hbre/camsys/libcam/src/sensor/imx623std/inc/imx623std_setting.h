@@ -47,12 +47,11 @@
 
 
 enum BMODE_TYPE {
-	LCE_GM24F100D12_S2R7T8E4, //0
-	LCE_GM24F60D12_S2R7T8E4, //1
-	LCE_GM24F100D12_S2T8E6R0, //2
-	LCE_GM24F60D12_S2T8E6R0, //3
-	HORN_GM24F200D12_S2T8E6R0, //4
-	SUNNY_GM24F100D12_S2T8E3R7, //5
+	LCE_GM24F100D12_S2R7T8E4,
+	LCE_GM24F60D12_S2R7T8E4,
+	LCE_GM24F100D12_S2T8E6R0,
+	LCE_GM24F60D12_S2T8E6R0,
+	HORN_GM24F200D12_S2T8E6R0,
 	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -101,22 +100,13 @@ static uint32_t imx623_fme_shtval_unit[] = {
 };
 
 static uint32_t imx623_stream_on_setting[] = {
-	0xffff, 0x00,
-	IMX623_DELAY_FLAG, 0x01, /*1ms delay is needed*/
 	0xBEF0, 0x53, /* MODE_SET_F_LOCK unlock */
 	0x8A01, 0x80, /* MODE_SET_F [15] streaming state */
 };
 
 static uint32_t imx623_stream_off_setting[] = {
-	0xffff, 0x00,
-	IMX623_DELAY_FLAG, 0x01, /*1ms delay is needed*/
 	0xBEF0, 0x53, /* MODE_SET_F_LOCK unlock */
 	0x8A01, 0x00, /* MODE_SET_F [15] start-up state */
-};
-
-static uint32_t imx623_emb_disable[] = {
-	0x0171, 0x00,
-	0x0172, 0x00,
 };
 
 static uint32_t imx623_crop_setting[] = {

@@ -45,6 +45,7 @@
  */
 static inline int32_t check_debug_level(void)
 {
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	static int32_t debug_flag = -1;
 	const char    *dbg_env;
 	int32_t	       ret;

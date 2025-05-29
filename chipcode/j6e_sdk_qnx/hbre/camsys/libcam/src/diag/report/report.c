@@ -92,6 +92,8 @@ int32_t cam_diag_mapping(uint32_t diag_id, cam_diag_map_s *map_info, void *spec_
 		base_id = CAM_DIAG_SENSOR_BASE;
 	} else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_POC) {
 		base_id = CAM_DIAG_POC_BASE;
+	} else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_TXS) {
+		base_id = CAM_DIAG_TXS_BASE;
 	} else {
 		vin_err("invalid devtype %d, diag_id 0x%x\n",
 			DIAG_DEVTYPE(diag_id), diag_id);

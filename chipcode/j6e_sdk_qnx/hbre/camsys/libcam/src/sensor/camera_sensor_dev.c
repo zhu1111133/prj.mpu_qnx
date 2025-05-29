@@ -18,7 +18,6 @@
 #include <string.h>
 #include <fcntl.h>
 #include <errno.h>
-#include <sys/poll.h>
 
 #include "hb_camera_data_info.h"
 #include "hb_camera_error.h"
@@ -29,7 +28,6 @@
 #include "camera_env.h"
 #include "camera_sensor_dev.h"
 #include "camera_i2c.h"
-#include "hb_camsys_osal.h"
 
 #define DERERIAL_STREAM_FLAG_ADDR   (0x108)
 #define DERERIAL_STREAM_ON_FLAG     (BIT(5) | BIT(6))
@@ -778,34 +776,6 @@ int32_t camera_sensor_dev_event_get(sensor_info_t *sen_if, sensor_event_info_t *
 	return ret;
 }
 
-int32_t camera_sensor_dev_poll_wait(sensor_info_t *sen_if)
-{
-	int32_t ret = 0;
-	if (sen_if == NULL)
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
-
-	struct pollfd pfds = { 0 };
-
-	pfds.fd = sen_if->sen_devfd;
-	pfds.events = (short)((uint16_t)POLLIN | (uint16_t)POLLERR);
-	pfds.revents = 0;
-
-	ret = poll(&pfds, 1, -1);
-	if (ret < 0) {
-		ret = -EAGAIN;
-	}
-	if (((uint16_t)pfds.revents & (uint16_t)POLLIN) != 0u) {
-		ret = 1;
-	} else if (((uint16_t)pfds.revents & (uint16_t)POLLERR) != 0u) {
-		ret = -EAGAIN;
-	} else if (((uint16_t)pfds.revents & (uint16_t)POLLHUP) != 0u) {
-		ret = -ENODATA;
-	} else {
-		ret = -EAGAIN;
-	}
-	return ret;
-}
-
 /**
  * @NO{S10E02C04I}
  * @ASIL{B}
@@ -1457,7 +1427,7 @@ static int32_t camera_sensor_idev_ioctl(calib_info_t *cal_if, int32_t cmd, void 
 			camera_sensor_idev_ioc_name(cmd), arg, -ret, strerror(ret));
 		return -ret;
 #elif defined(__QNX__)
-		cam_dbg("sensor%d %s iq ioctl %s %p ret %d: %s\n",
+		cam_dbg("sensor%d %s iq ioctl %s %p ret %d\n",
 			cal_if->port, cal_if->sensor_name,
 			camera_sensor_idev_ioc_name(cmd), arg, ret);
 		return ret;

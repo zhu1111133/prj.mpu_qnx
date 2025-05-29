@@ -21,6 +21,7 @@ const struct serial_link_info serial_links[] = {
 	[MAX9295A] = { 2, 0, {GMSL_MODE6, GMSL_MODE3}},
 	[MAX96717] = { 2, 0, {GMSL_MODE6, GMSL_MODE3}},
 	[MAX96717F] = { 1, 0, {GMSL_MODE3}},
+	[MAX96793] = { 3, 0, {GMSL_MODE12, GMSL_MODE6, GMSL_MODE3}},
 };
 
 static int32_t  deserial_get_emode_name(deserial_info_t *deserial_if, const char *emode_name[])

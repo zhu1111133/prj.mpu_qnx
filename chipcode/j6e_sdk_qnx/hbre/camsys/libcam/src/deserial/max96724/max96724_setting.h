@@ -28,13 +28,6 @@
 #define LINKC_LOCK_REG		0xb
 #define LINKD_LOCK_REG		0xc
 #define LINK_LOCK_MASK		BIT(3)
-
-#define LINKA_VIDEO_LOCK_REG		0x1DC
-#define LINKB_VIDEO_LOCK_REG		0x1FC
-#define LINKC_VIDEO_LOCK_REG		0x21C
-#define LINKD_VIDEO_LOCK_REG		0x23C
-#define LINK_VIDEO_LOCK_MASK		BIT(0)
-
 #define LINK_LOCK_TIMEOUT	200
 
 #define PHY0_SPEED_REG 0x415
@@ -114,7 +107,6 @@
 #define VID_PXL_CRC_CNT_BZ_96724REG	0x11e3
 #define VID_PXL_CRC_CNT_CZ_96724REG	0x11e7
 #define VID_PXL_CRC_CNT_DZ_96724REG	0x11eb
-#define MEM_ECC_ERR2_CNT_96724REG	0x1250
 
 /* serial errg cfg */
 #define	SER_ERRG_EN		0x29
@@ -137,8 +129,6 @@
 #define MAX96724_PYH1_DPLL		0x418
 #define MAX96724_PYH2_DPLL		0x41b
 #define MAX96724_PYH3_DPLL		0x41e
-
-#define MEM_ECC_FAULT_INJECT_96724REG	0x1253
 
 /* Max96724 reset*/
 uint8_t max96724_reset_seting[]={
@@ -175,6 +165,7 @@ uint32_t max96724_base_setting[] = {
 	// solve unlock issue by excessive jitter on the GMSL link over a narrow temperature range
 	0x06C2, 0x10,
 
+	0x0933, 0x10,   // Un-double 8-bit data on controller 0
 	0x0973, 0x10,   // Un-double 8-bit data on controller 1
 
 	0x040b, 0x00,    // Disable CSI output
@@ -203,36 +194,6 @@ uint32_t max96724_base_setting[] = {
 	0x0944, 0x00,
 };
 
-//max96724_base_setting mask for deserializer read back
-uint32_t max96724_base_setting_mask[] = {
-	0x1449, 0xFF,
-	0x1549, 0xFF,
-	0x1649, 0xFF,
-	0x1749, 0xFF,
-	0x06C2, 0xFF,
-	0x0973, 0x1F,
-	0x040b, 0xFA,
-	0x0006, 0xFF,
-	0x08A1, 0xFF,
-#if 0
-	0x08A0, 0xFF,
-	0x08A3, 0xFF,
-	0x08A4, 0xFF,
-
-	0x090A, 0xF7,
-	0x094A, 0xF7,
-	0x098A, 0xF7,
-	0x09CA, 0xF7,
-
-	0x0903, 0xFF,
-	0x0943, 0xFF,
-	0x0983, 0xFF,
-	0x09c3, 0xFF,
-#endif
-	0x0904, 0xFF,
-	0x0944, 0xFF,
-};
-
 uint32_t max96724_phy_deskew_config[2][8] = {
 	{
 		0x0903, 0x00,  // disable deskew
@@ -258,19 +219,6 @@ uint32_t max96724_phy_mode_config[2][6] = {
 		0x08A0, 0x01,    // 4x2 mode
 		0x08A3, 0x44,    // Map data lanes for PHY 1
 		0x08A4, 0x44,    // Map data lanes for PHY 0
-	}
-};
-//max96724_phy_mode_config mask for readback
-uint32_t max96724_phy_mode_config_mask[2][6] = {
-	{
-		0x08A0, 0xFD,    // 2x4 mode
-		0x08A3, 0xFF,    // Map data lanes for PHY 1
-		0x08A4, 0xFF,    // Map data lanes for PHY 0
-	},
-	{
-		0x08A0, 0xFD,    // 4x2 mode
-		0x08A3, 0xFF,    // Map data lanes for PHY 1
-		0x08A4, 0xFF,    // Map data lanes for PHY 0
 	}
 };
 
@@ -511,6 +459,25 @@ uint32_t max96724_yuv_pipe_to_mipi_config[4][20] = {
 	},
 };
 
+uint32_t max96724_emb_pipe_config[4][4] = {
+	{
+		0x0100,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x0106,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0112,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x0118,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0124,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x012a,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0136,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x013c,  0x0a,	// Disable heartbeat on pipe
+	},
+};
+
 uint32_t max96724_phy_copy_init_setting[] = {
 	0x08A9, 0xC8,
 };
@@ -520,17 +487,11 @@ uint32_t max96724_stream_on_setting[] = {
 uint32_t max96724_stream_off_setting[] = {
 	0x040b, 0x00,    // Disable CSI output
 };
-uint32_t max96724_stream_on_off_setting_mask[] = {
-	0x040b, 0xFA
-};
 uint32_t max96724_force_stream_on_setting[] = {
 	0x08a0, 0x80, 0x80    // Force CSI output
 };
 uint32_t max96724_force_stream_off_setting[] = {
 	0x08a0, 0x04,    // Disable Force CSI output
-};
-uint32_t max96724_force_stream_on_off_setting_mask[] = {
-	0x08a0, 0xFD
 };
 
 uint32_t max96724_force_stream_off_on_setting[] = {
@@ -694,89 +655,16 @@ static uint32_t max96724_datatype_bpp_mux_init_setting[4][18] = {
 	},
 };
 
-static uint32_t max96724_datatype_bpp_mux_init_setting_mask[4][18] = {
-	{
-		0x040E, 0xFF,
-		0x040B, 0xFA,
-		0x041A, 0xFF,
-		0x0415, 0xFF,
-		DELAY_FLAG, 0x00,
-		DELAY_FLAG, 0x00,
-	},
-	{
-		0x040E, 0xFF,
-		0x040F, 0xFF,
-		0x0411, 0xFF,
-		0x041A, 0xFF,
-		0x0415, 0xFF,
-		DELAY_FLAG, 0x00,
-	},
-	{
-		0x040F, 0xFF,
-		0x0410, 0xFF,
-		0x0411, 0xFF,
-		0x0412, 0x7F,
-		0x041A, 0xFF,
-		0x0418, 0xFF,
-	},
-	{
-		0x0410, 0xFF,
-		0x0412, 0x7F,
-		0x041A, 0xFF,
-		0x0418, 0xFF,
-		DELAY_FLAG, 0x00,
-		DELAY_FLAG, 0x00,
-	},
-};
-
 static uint32_t max96724_diag_cfg[] = {
 	0x0005, 0xc8,  // ERRB_EN(bit6, default 1, bit3 errb reset)
-	0x002F, 0x1F,  // Disable ERRB transmit Serializer
 	0x0029, 0x08,  // INTR6 LCRC_ERR_OEN(bit3), FSYNC_ERR_OEN bit(0)
 	0x0025, 0x0f,  // INTR2 DEC_ERR_FLAG_A,B,C,D
-	0x0027, 0x04,  //Line fault detect
-	0x0029, 0x0A,  //Video line fualt? Remote error
 	0x002b, 0x0f,  // INTR8 IDLE_ERR_FLAG_A,B,C,D
-	0x002d, 0x0f,  // INTR10 Only MAX_RT_FLAG_A,B,C,D
-	0x0048, 0xC1,  //VDDBAD INT route errb
-	0x004A, 0xA7,  //VDDCMP_INT route errb
-	0x004D, 0x10,   //Efuse CRC
-	0x00A6, 0x73,  //LinkA GPIO Retransmission error
-	0x00AE, 0x73,  //LinkB GPIO Retransmission error
-	0x00B6, 0x73,  //LinkC GPIO Retransmission error
-	0x00BE, 0x73,  //LinkD GPIO Retransmission error
-	0x0454, 0xFF,  //pipeline0~3 Line memory and cmd FIFO overflow
-	0x0455, 0x0F,  //DPLL UNLOCK route to errb
-	0x0458, 0xF0,  //DPLL UNLOCK route to errb
-	0x0506, 0x72,  // enable linkA CC ARQ, MAX_RT_ERR_OEN_C(b1)
-	0x0516, 0x72,  // enable linkB CC ARQ, MAX_RT_ERR_OEN_C(b1)
-	0x0526, 0x72,  // enable linkC CC ARQ, MAX_RT_ERR_OEN_C(b1)
-	0x0536, 0x72,  // enable linkD CC ARQ, MAX_RT_ERR_OEN_C(b1)
-};
-
-static uint32_t max96724_diag_cfg_mask[] = {
-	0x0005, 0xF0,
-	0x002F, 0x9F,
-	0x0029, 0xFF,
-	0x0025, 0x0f,
-	0x0027, 0xF4,
-	0x0029, 0xFF,
-	0x002b, 0x0f,
-	0x002d, 0xFF,
-	0x0048, 0x80,
-	0x004A, 0xBF,
-	0x004D, 0x70,
-	0x00A6, 0x73,
-	0x00AE, 0x73,
-	0x00B6, 0x73,
-	0x00BE, 0x73,
-	0x0454, 0xFF,
-	0x0455, 0xFF,
-	0x0458, 0xFF,
-	0x0506, 0x73,
-	0x0516, 0x73,
-	0x0526, 0x73,
-	0x0536, 0x73,
+	0x002d, 0xff,  // INTR10 RT_CNT_FLAG_A,B,C,D  MAX_RT_FLAG_A,B,C,D
+	0x0506, 0x72,  // enadble linkA CC ARQ, MAX_RT_ERR_OEN_C(b1)
+	0x0516, 0x72,  // enadble linkB CC ARQ, MAX_RT_ERR_OEN_C(b1)
+	0x0526, 0x72,  // enadble linkC CC ARQ, MAX_RT_ERR_OEN_C(b1)
+	0x0536, 0x72,  // enaable linkD CC ARQ, MAX_RT_ERR_OEN_C(b1)
 };
 
 enum max96724_subid_reg {

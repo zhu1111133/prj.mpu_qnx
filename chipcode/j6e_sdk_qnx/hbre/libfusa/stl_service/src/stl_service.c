@@ -20,96 +20,17 @@
 #include "diag_lib_internal.h"
 #include "diag_lib_osal.h"
 
-static int32_t efd;
-// static fd_set rfds;
+#ifdef __QNX__
+#include "stl_service_qnx.h"
+#endif
+
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static pthread_t testlib_exe_id;
+#ifdef _linux__
 static pthread_t kernel_diag_id;
 static pthread_t inject_diag_id;
-
-
-/**
-* @NO{S20E02C01I}
-* @brief Get period_permit
-*
-* @param[in] period_permit
-* @param[out] None
-*
-* @retval "= 0": success
-* @retval "< 0": Failure
-*
-* @data_read None
-* @data_updated None
-*
-* @callgraph
-* @callergraph
-* @design
-*/
-//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-static int32_t diag_get_period_permit(struct diaglib_period_permit *permit_info)
-{
-    int32_t fd;
-    int32_t ret;
-    int32_t  flags;
-    struct diaglib_period_permit ppermit;
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
-        pr_err("open diag dev error\n");
-        return -1;
-    }
-    ppermit.module_id = permit_info->module_id;
-    ret = osal_ioctl(fd, IOCS_GET_PERIOD_PERMIT, &ppermit, sizeof(ppermit));
-    if (ret < 0) {
-        pr_err("osal_ioctl diag dev error, IOCS_GET_PERIOD_PERMIT\n");
-        close(fd);
-        return -1;
-    }
-    close(fd);
-    permit_info->all_period_permit = ppermit.all_period_permit;
-    permit_info->period_time = ppermit.period_time;
-    permit_info->module_permit = ppermit.module_permit;
-    return 0;
-}
-
-/**
- * @NO{S20E02C01I}
- * @brief The func of the testlib_exe_thread
- *
- * @param[in] args
- * @param[out] args
- *
- * @return None
- *
- * @data_read None
- * @data_updated None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-static void *testlib_exe_thread(void *args)
-{
-    struct diaglib_period_permit period_t = {0};
-    int32_t ret;
-
-    period_t.all_period_permit = (uint32_t)TURN_OFF_STL_PERIOD_CHECK;
-    period_t.period_time = DIAG_DEFAULT_PERIOD_CHECK_TIME;            // Default value 100ms
-    while (1) {
-        ret = diag_get_period_permit(&period_t);
-        if (ret != 0) {
-            pr_err("diag_get_period_permit error!\n");
-            break;
-        }
-        if (period_t.all_period_permit == (uint32_t)TURN_OFF_STL_PERIOD_CHECK) {
-            usleep(DIAG_DEFAULT_TIME);
-            continue;
-        }
-        user_stl_periodic_check();
-        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-        usleep(period_t.period_time * 1000);
-    }
-    return NULL;
-}
+#endif
 
 
 
@@ -129,6 +50,7 @@ static void *testlib_exe_thread(void *args)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 void handle_fchm_err(struct user_stl_func* stl_info)
 {
     int32_t stl_status;
@@ -232,6 +154,50 @@ static int32_t diag_inform_check_stl_result(void)
     return 0;
 }
 
+
+/**
+ * @NO{S20E02C01I}
+ * @brief Set Stl Service Status Function
+ *
+ * @param[in] ioctrlsta
+ * @param[out] None
+ *
+ * @retval "= 0": success
+ * @retval "< 0": Failure
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+static int32_t stl_service_sta_set(uint8_t ioctrlsta)
+{
+    int32_t fd;
+    int32_t ret;
+    uint8_t cmd;
+    int32_t  flags;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    // first of all, test kernel to diag app.
+    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+        pr_err("open diag dev error\n");
+        return -1;
+    }
+
+    cmd = ioctrlsta;
+    ret = osal_ioctl(fd, IOCS_DIAGDRIVER_STA, &cmd, sizeof(cmd));
+    if (ret < 0) {
+        pr_err("osal_ioctl diag dev error\n");
+        close(fd);
+        return -2;
+    }
+
+    close(fd);
+    return 0;
+}
 /**
  * @NO{S20E02C01I}
  * @brief Init stl_service
@@ -250,6 +216,7 @@ static int32_t diag_inform_check_stl_result(void)
  * @design
  */
 //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t stl_service_init(void)
 {
     int32_t ret;
@@ -285,12 +252,11 @@ int32_t stl_service_init(void)
  */
 int32_t stl_service_exec(void)
 {
-    pthread_attr_t kd_attr;
     int32_t ret;
-    void *p = NULL;
-
     pr_info("stl_service_exec begin\n");
 #if defined __linux__
+    pthread_attr_t kd_attr;
+    void *p = NULL;
     thread_attr_mask(&kd_attr);
     ret = pthread_create(&kernel_diag_id,
                  &kd_attr,
@@ -337,4 +303,44 @@ int32_t stl_service_exec(void)
     stl_set_stl_status(STL_OFF_SELFCHECK);
     pr_info("stl_service_exec successfully\n");
     return 0;
+}
+
+
+/**
+ * @NO{S20E02C01I}
+ * @brief Deinit stl_service
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ * @retval "= 0": success
+ * @retval "< 0": Failure
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t stl_service_deinit(void)
+{
+    int32_t ret = 0;
+    void *p = NULL;
+
+    pthread_cancel(testlib_exe_id);
+    pthread_join(testlib_exe_id, &p);
+#if defined __linux__
+    pthread_cancel(kernel_diag_id);
+    pthread_join(kernel_diag_id, &p);
+    pthread_cancel(inject_diag_id);
+    pthread_join(inject_diag_id, &p);
+#endif
+    user_stl_deinit();
+    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+#if defined __linux__
+    (void)diaglib_mq_destroy();
+#endif
+    (void)stl_service_sta_set(DIAGDRIVER_STOPWORK);
+    return ret;
 }

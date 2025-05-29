@@ -45,31 +45,31 @@
  * @callergraph
  * @design
  */
-static int32_t camera_poc_ko_version_check(const camera_module_t *module)
+static int32_t camera_poc_ko_version_check(const camera_module_t *module_ptr)
 {
 	int32_t ret = 0;
 	const char *so_ver;
 	camera_ko_version_t *ko_ver;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module);
+	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module_ptr);
 	if (ko_ver == NULL)
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	so_ver = CAMERA_MODULE_GET_VERSION(module);
+	so_ver = CAMERA_MODULE_GET_VERSION(module_ptr);
 	if (so_ver == NULL)
 		so_ver = "unknown";
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (camera_env_get_bool(CAMENV_DRIVER_NOVERSION, FALSE) == FALSE) {
 		/* ko(of lib) version is valid? */
 		if ((ko_ver->major == 0U) && (ko_ver->minor == 0U)) {
-			cam_dbg("poc %s v%s ko_ver skip check\n", module->name, so_ver);
+			cam_dbg("poc %s v%s ko_ver skip check\n", module_ptr->name, so_ver);
 			return RET_OK;
 		}
 		/* ko(of lib) version show only here */
-		cam_dbg("poc %s v%s ko v%u.%u\n", module->name, so_ver,
+		cam_dbg("poc %s v%s ko v%u.%u\n", module_ptr->name, so_ver,
 			ko_ver->major, ko_ver->minor);
 	}
 

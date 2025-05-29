@@ -126,7 +126,7 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 		return -HB_DISP_INPUT_POINTER_NULL;
 	}
 
-	if (disp_cfg->board_info.type != NONE_BOARD) {
+	if (disp_cfg->board_info.type == SERDES) {
 		ret = hbn_disp_board_deinit(&disp_cfg->board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -134,6 +134,16 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 			vpf_err("[idu%d] Failed to deinit board (ret = %d)\n", vnode->hw_id, ret);
 			return -HB_DISP_FAILED;
 		}
+	} else if (disp_cfg->board_info.type == TXSER) {
+		ret = hbn_disp_txser_deinit(disp_cfg);
+		if (ret) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			vpf_err("[idu%d] Failed to deinit txser (ret = %d)\n", disp_cfg->disp_id, ret);
+			return -HB_DISP_FAILED;
+		}
+	} else {
+		/* Nothing need to do */
 	}
 
 	g_idu_vnode_handle[vnode->hw_id] = 0;
@@ -192,7 +202,6 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 
 
 	for (i = 0; i < (uint32_t)IDU_ICHN_NUM; i++) {
-		disp_channel_cfg_log(&disp_cfg->channel_base_cfg[i]);
 		ret = hbn_vnode_set_ichn_attr(vnode_magic_id, i, &disp_cfg->channel_base_cfg[i]);
 		if (ret < 0) {
 			vpf_err("Set ichn%d attr failed.\n", i);
@@ -211,7 +220,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
 
-	if (disp_cfg->board_info.type != NONE_BOARD) {
+	if (disp_cfg->board_info.type == SERDES || disp_cfg->board_info.type == DSI2HDMI) {
 		ret = hbn_disp_board_init(&g_disp_cfg[disp_cfg->disp_id].board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -220,6 +229,17 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			hbn_vnode_close(vnode_magic_id);
 			return -HB_DISP_FAILED;
 		}
+	} else if (disp_cfg->board_info.type == TXSER) {
+		ret = hbn_disp_txser_init(&g_disp_cfg[disp_cfg->disp_id]);
+		if (ret) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			vpf_err("[idu%d] Failed to init serdes (ret = %d)\n", disp_cfg->disp_id, ret);
+			hbn_vnode_close(vnode_magic_id);
+			return -HB_DISP_FAILED;
+		}
+	} else {
+		/* Nothing need to do */
 	}
 
 	ret = hbn_vnode_set_ochn_attr( vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &disp_cfg->output_cfg);
@@ -228,7 +248,13 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
-		hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		if (disp_cfg->board_info.type == SERDES) {
+			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		} else if (disp_cfg->board_info.type == TXSER) {
+			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
+		} else {
+			/* Nothing need to do */
+		}
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
@@ -244,7 +270,13 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
-		hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		if (disp_cfg->board_info.type == SERDES) {
+			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		} else if (disp_cfg->board_info.type == TXSER) {
+			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
+		} else {
+			/* Nothing need to do */
+		}
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}

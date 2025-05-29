@@ -715,6 +715,7 @@ int32_t hb_zip_has_file(const char *zipfile, const char *file_name)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 int64_t hb_get_zip_size(const char *zipfile, uint64_t *img_size)
 {
 	unzFile		  uf = NULL;
@@ -811,25 +812,25 @@ int64_t hb_all_image_size(const char *path)
 	}
 	while ((ptr = readdir(dir)) != NULL) {
 		tmp_size = 0;
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if (strcmp(ptr->d_name, ".") == 0 ||
 		    strcmp(ptr->d_name, "..") ==
 			    0) ///current dir OR parent dir
 			continue;
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		else if (8 == (unsigned char)8) {
-			//OTA_LOGINFO("file name:%s\n", ptr->d_name);
-			if (0 == is_xxx_file(ptr->d_name, "zip"))
-				continue;
-			ret = hb_get_zip_size(ptr->d_name, &tmp_size);
-			OTA_LOGINFO("zip name:%s, image size:%lu\n",
+		else {
+			if (8U == (unsigned char)8) {
+				//OTA_LOGINFO("file name:%s\n", ptr->d_name);
+				if (0 == is_xxx_file(ptr->d_name, "zip"))
+					continue;
+				ret = hb_get_zip_size(ptr->d_name, &tmp_size);
+				OTA_LOGINFO("zip name:%s, image size:%lu\n",
 				    ptr->d_name, tmp_size);
-			if (ret < 0) {
-				OTA_LOGERR("get zip size error\n");
-				closedir(dir);
-				return -1;
+				if (ret < 0) {
+					OTA_LOGERR("get zip size error\n");
+					closedir(dir);
+					return -1;
+				}
+				total_size += tmp_size;
 			}
-			total_size += tmp_size;
 		}
 	}
 	closedir(dir);
@@ -882,26 +883,26 @@ int64_t hb_get_max_zip_size(const char *path)
 	}
 	while ((ptr = readdir(dir)) != NULL) {
 		img_size = 0;
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if (strcmp(ptr->d_name, ".") == 0 ||
 		    strcmp(ptr->d_name, "..") ==
 			    0) ///current dir OR parent dir
 			continue;
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		else if (8 == (unsigned char)8) {
-			//OTA_LOGINFO("file name:%s\n", ptr->d_name);
-			if (0 == is_xxx_file(ptr->d_name, "zip"))
-				continue;
-			tmp_size = hb_get_zip_size(ptr->d_name, &img_size);
-			if (tmp_size < 0) {
-				OTA_LOGERR("get zip size error\n");
-				closedir(dir);
-				return -1;
-			}
-			OTA_LOGINFO("zip name:%s, zip size:%ld\n", ptr->d_name,
+		else {
+			if (8U == (unsigned char)8) {
+				//OTA_LOGINFO("file name:%s\n", ptr->d_name);
+				if (0 == is_xxx_file(ptr->d_name, "zip"))
+					continue;
+				tmp_size = hb_get_zip_size(ptr->d_name, &img_size);
+				if (tmp_size < 0) {
+					OTA_LOGERR("get zip size error\n");
+					closedir(dir);
+					return -1;
+				}
+				OTA_LOGINFO("zip name:%s, zip size:%ld\n", ptr->d_name,
 				    tmp_size);
-			if (max_size < tmp_size) {
-				max_size = tmp_size;
+				if (max_size < tmp_size) {
+					max_size = tmp_size;
+				}
 			}
 		}
 	}

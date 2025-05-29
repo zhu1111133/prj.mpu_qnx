@@ -10,24 +10,91 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
+#if defined(__linux__)
+#include <sys/time.h>
+#include "logging.h"
+#include "test_libs.h"
+#include <sys/ioctl.h>
+#endif
 #include <stdio.h>
 #include <unistd.h>
 #include <stdint.h>
 #include <signal.h>
-// #include <sys/time.h>
+
 #include "diag_lib.h"
 #include "diaglib.h"
 #include "diag_lib_internal.h"
-#include "logging.h"
-#include "../src/test_libs.h"
+#include "diag_lib_osal.h"
+
+
 #include "stl_service_config.h"
-
 #include "stl_service.h"
-// #include <sys/ioctl.h>
-#include <string.h>
-#include "osal.h"
 
-extern int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info);
+#include <string.h>
+
+#define USER_STL_MAX 23
+uint16_t user_module_list[USER_STL_MAX] = {ModuleId_Emmc0, ModuleId_Timer0, ModuleId_Timer1, ModuleId_Timer3, ModuleId_Timer4, ModuleId_Timer5, 
+                            ModuleId_Vdsp0, ModuleId_Mailbox3, ModuleId_Mailbox4, ModuleId_Hwspinlock1, ModuleId_Hwspinlock2,
+                            ModuleId_Mdma2, ModuleId_Mdma3, ModuleId_Gmac1, ModuleId_Gmac2, ModuleId_Spi0, ModuleId_Xpcs0, ModuleId_Xpcs1,
+                            ModuleId_Gpio0, ModuleId_Gpio1, ModuleId_Gpio2, ModuleId_Gpio3};
+uint8_t stl_location_module_id(uint16_t module_id) {
+    int32_t i;
+
+    for (i = 0; i < USER_STL_MAX; i++) {
+        if (user_module_list[i] != module_id) {
+            continue;
+        }
+        return (uint8_t)USER_SPACE_LOC;
+    }
+    return (uint8_t)KERNEL_SPACE_LOC;
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief Set period_permit
+*
+* @param[in] period_permit
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info)
+{
+    int32_t fd;
+    int32_t ret;
+    int32_t  flags;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+        pr_err("open diag dev error\n");
+        return -1;
+    }
+
+    struct diaglib_period_permit permit_info_to;
+    permit_info_to.all_period_permit = permit_info->all_period_permit;
+    permit_info_to.period_time = permit_info->period_time;
+    permit_info_to.module_id = permit_info->module_id;
+    permit_info_to.module_permit = permit_info->module_permit;
+    ret = osal_ioctl(fd, IOCS_SET_PERIOD_PERMIT, &permit_info_to, sizeof(permit_info_to));
+    if (ret < 0) {
+        pr_err("osal_ioctl diag dev error, IOCS_SET_PERIOD_PERMIT\n");
+        close(fd);
+        return -1;
+    }
+    close(fd);
+    return 0;
+}
+
 static void help_info(void)
 {
     (void)fprintf(stderr,
@@ -106,9 +173,9 @@ static int32_t diag_transfer_diag_driver_msg(uint16_t module_id, uint16_t event_
     msg.send_type = send_type;
     msg.send_num = send_num;
 
-    ret = ioctl(fd, IOCS_TRANSFER_TEST, &msg);
+    ret = osal_ioctl(fd, IOCS_TRANSFER_TEST, &msg, sizeof(msg));
     if (ret < 0) {
-        pr_err("ioctl diag test dev error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag test dev error, ret:%d\n", ret);
         close(fd);
         return ret;
     }
@@ -137,9 +204,9 @@ static int32_t driver_inject_error(uint16_t module_id, uint16_t source_id, uint1
     inject_info.fchm_id = fchm_id;
     inject_info.fchm_err_code = fchm_err_code;
     inject_info.err_bit = err_bit;
-    ret = ioctl(fd, IOCS_INJECT_ERR_INFO, &inject_info);
+    ret = osal_ioctl(fd, IOCS_INJECT_ERR_INFO, &inject_info, sizeof(inject_info));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_INJECT_ERR_INFO error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag dev IOCS_INJECT_ERR_INFO error, ret:%d\n", ret);
         close(fd);
         return -3;
     }
@@ -159,9 +226,9 @@ static int32_t diag_print_switch(int32_t print_switch)
         pr_err("open diag dev error\n");
         return -2;
     }
-    ret = ioctl(fd, IOCS_PRINT_SWITCH, &printswitch);
+    ret = osal_ioctl(fd, IOCS_PRINT_SWITCH, &printswitch, sizeof(printswitch));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_PRINT_SWITCH error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag dev IOCS_PRINT_SWITCH error, ret:%d\n", ret);
         close(fd);
         return -3;
     }
@@ -184,7 +251,22 @@ static int32_t stl_service_inject_error(uint16_t module_id, uint16_t source_id, 
         stl_info.fchm_info.fchm_err_code = fchm_err_code;
         stl_info.source_id = source_id;
         stl_info.err_bit = err_bit;
+#if defined(__QNX__)
+        int32_t fd = 0;
+        fd = open(STL_SERVICE_FILE, O_RDWR);
+        if (fd < 0) {
+            pr_err("[%s, %d] open STL_SERVICE_FILE faild\n", __func__, __LINE__);
+            return -1;
+        }
+        ret = osal_ioctl(fd, IOCS_INJECT_CB, &stl_info, sizeof(stl_info));
+        if (ret) {
+            pr_err("[%s, %d] DIAG_IPC_FILE osal_ioctl failed\n", __func__, __LINE__);
+            close(fd);
+            return -2;
+        }
+#elif
         ret = hb_send_inject_err(&stl_info);
+#endif
         if (0 != ret) {
             pr_err("hb_send_inject_err failed, module_id:%d\n", stl_info.module_id);
             return -1;
@@ -209,9 +291,9 @@ int32_t stl_service_get_errcode_count(uint16_t fchm_id, uint16_t fchm_err_code)
 
     ncf_cnt.fchm_id = fchm_id;
     ncf_cnt.fchm_err_code = fchm_err_code;
-    ret = ioctl(fd, IOCS_NCF_COUNT_INFO, &ncf_cnt);
+    ret = osal_ioctl(fd, IOCS_NCF_COUNT_INFO, &ncf_cnt, sizeof(ncf_cnt));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_NCF_COUNT_INFO error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag dev IOCS_NCF_COUNT_INFO error, ret:%d\n", ret);
         close(fd);
         return -2;
     }
@@ -238,7 +320,7 @@ int32_t stl_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
     inject_info.fchm_id = fchm_id;
     inject_info.fchm_err_code = fchm_err_code;
     inject_info.result = -1;
-    ret = ioctl(fd, IOCS_GET_INJECT_RESULT, &inject_info);
+    ret = osal_ioctl(fd, IOCS_GET_INJECT_RESULT, &inject_info, sizeof(inject_info));
     if (ret < 0) {
         close(fd);
         return -2;
@@ -258,9 +340,9 @@ int32_t stl_service_dynamics_open_fchm(uint16_t fchm_id)
         return -1;
     }
 
-    ret = ioctl(fd, IOCS_DYNAMIC_FCHM_FUNC, &fchmid);
+    ret = osal_ioctl(fd, IOCS_DYNAMIC_FCHM_FUNC, &fchmid, sizeof(fchmid));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_DYNAMIC_FCHM_FUNC error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag dev IOCS_DYNAMIC_FCHM_FUNC error, ret:%d\n", ret);
         close(fd);
         return -2;
     }
@@ -282,9 +364,9 @@ int32_t stl_service_get_register(uint16_t module_id)
 
     result.module_id = module_id;
     result.register_result = 0;
-    ret = ioctl(fd, IOCS_GET_REGISTER_RESULT, &result);
+    ret = osal_ioctl(fd, IOCS_GET_REGISTER_RESULT, &result, sizeof(result));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_GET_REGISTER_RESULT error:%s, ret:%d\n", strerror(errno), ret);
+        pr_err("osal_ioctl diag dev IOCS_GET_REGISTER_RESULT error:%s, ret:%d\n", strerror(errno), ret);
         close(fd);
         return -2;
     }
@@ -309,9 +391,9 @@ int32_t stl_service_get_selfcheck_result(uint16_t module_id)
 
     result.module_id = module_id;
     result.selfcheck_result = 0;
-    ret = ioctl(fd, IOCS_GET_SELFCHECK_RESULT, &result);
+    ret = osal_ioctl(fd, IOCS_GET_SELFCHECK_RESULT, &result, sizeof(result));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_GET_SELFCHECK_RESULT error:%s, ret:%d\n", strerror(errno), ret);
+        pr_err("osal_ioctl diag dev IOCS_GET_SELFCHECK_RESULT error:%s, ret:%d\n", strerror(errno), ret);
         close(fd);
         return -2;
     }
@@ -330,9 +412,9 @@ int32_t stl_service_get_fusa_info(uint16_t module_id)
         return -1;
     }
 
-    ret = ioctl(fd, IOCS_GET_MODULE_ERR_INFO, &moduleid);
+    ret = osal_ioctl(fd, IOCS_GET_MODULE_ERR_INFO, &moduleid, sizeof(moduleid));
     if (ret < 0) {
-        pr_err("ioctl diag dev IOCS_GET_MODULE_ERR_INFO error, ret:%d\n", ret);
+        pr_err("osal_ioctl diag dev IOCS_GET_MODULE_ERR_INFO error, ret:%d\n", ret);
         close(fd);
         return -2;
     }
@@ -798,6 +880,7 @@ int main(int argc, char **argv)
         }
         pr_info("[Send Kernel EVENT]module_id %d, event_id:%d, event_status %d send successfully!\n", module_id,
             event_id, event_status);
+        ret = 0;
         break;
 
     // regmap cpu mp2 inject

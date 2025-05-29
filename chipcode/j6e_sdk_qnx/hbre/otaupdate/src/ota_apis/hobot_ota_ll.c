@@ -137,7 +137,7 @@ int32_t ota_sync_back_part(const char *direction)
 	int32_t		  ret;
 	char		  pri_part[ARRAY_128] = { 0 };
 	char		  bak_part[ARRAY_128] = { 0 };
-	size_t		  len = 0;
+	long		  len = 0;
 	unsigned char part1_md5[16] = { 0 };
 	unsigned char part2_md5[16] = { 0 };
 	const char	    ota_bak_part[bak_count][18] = { HSMFW_PART_NAME, HSMRCA_PART_NAME, KEYIMAGE_PART_NAME, SBL_PART_NAME };
@@ -149,12 +149,12 @@ int32_t ota_sync_back_part(const char *direction)
 		return ret;
 	}
 	/* partition MD5 check */
-	for (int i = 0; i < bak_count; i++) {
+	for (int i = 0; i < (int)bak_count; i++) {
 		snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 	ota_bak_part[i]);
 		snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
 		 	ota_bak_part[i], "_bak");
-		len = bak_size[i];
+		len = (long)bak_size[i];
 		if (MD5DevPart(pri_part,  0, len, part1_md5)) {
 			OTA_LOGERR("md5 %s fail\n", pri_part);
 			return -1;
@@ -163,8 +163,8 @@ int32_t ota_sync_back_part(const char *direction)
 			OTA_LOGERR("md5 %s fail\n", bak_part);
 			return -1;
 		}
-		for (int i = 0; i < (int)sizeof(part1_md5); i++) {
-			if (part1_md5[i] != part2_md5[i]) {
+		for (int j = 0; j < (int)sizeof(part1_md5); j++) {
+			if (part1_md5[j] != part2_md5[j]) {
 				OTA_LOGERR("dev:%s md5 not equal dev:%s\n",
 					pri_part, bak_part);
 				return -1;

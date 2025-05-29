@@ -38,6 +38,7 @@ extern "C" {
  * @NO{S10E02C04}
  */
 typedef struct calib_module_s {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	CAMERA_MODULE_HEADER;
 	uint32_t (*get_calib_dynamic)(ACameraCalibrations *c);
 	uint32_t (*get_calib_static)(ACameraCalibrations *c);

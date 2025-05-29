@@ -4,13 +4,11 @@
 #include <of_fdt.h>
 #include "diag_lib_osal.h"
 
-
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern struct user_stl_run g_stl_array[USER_STL_MAX];
-int32_t hobot_uio_probe(struct platform_device *pdev)
-{    
+static int32_t hobot_uio_probe(struct platform_device *pdev)
+{
     struct resource *res;
-    struct hobot_uio *hb_uio;
-    const char *name;
     uint32_t module_id;
     int32_t ret;
     void __iomem *access_addr = NULL;
@@ -34,7 +32,7 @@ int32_t hobot_uio_probe(struct platform_device *pdev)
         pr_err("devm_ioremap_resource failed");
         return -2;
     }
-    access_size = res->end - res->start;
+    access_size = (int32_t)res->end - (int32_t)res->start;
 
     for (int32_t i = 0; i < USER_STL_MAX; i++) {
         if(g_stl_array[i].module_id == module_id) {

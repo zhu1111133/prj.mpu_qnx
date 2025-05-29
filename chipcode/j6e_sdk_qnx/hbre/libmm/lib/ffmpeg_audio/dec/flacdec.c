@@ -38,7 +38,7 @@ static int32_t ff_audio_destroy(void *ff_decoder) {
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ff_audio_flac_open_decoder(void *ff_decoder_param, void **ff_decoder) {
-	AVCodec *pCodec;
+	const AVCodec *pCodec;
 	enum AVCodecID codec_id = AV_CODEC_ID_FLAC;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	mc_audio_codec_dec_params_t *flac = (mc_audio_codec_dec_params_t *)ff_decoder_param;

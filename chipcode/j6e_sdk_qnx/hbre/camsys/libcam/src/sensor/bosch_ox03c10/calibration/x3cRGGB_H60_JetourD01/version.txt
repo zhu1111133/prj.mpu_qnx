@@ -1,5 +1,0 @@
-version: V4.0_241220
-
-MD5: e07a456ff5d4829d4acc31a4aa2e8471
-
-Lib_Name : lib_OX3C_H60_JetourD01.so

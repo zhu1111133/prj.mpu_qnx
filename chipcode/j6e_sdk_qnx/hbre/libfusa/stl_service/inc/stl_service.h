@@ -25,10 +25,11 @@
 #define IOCS_GET_PERIOD_PERMIT                  _IOWR(FUSA_STL_MAGIC, 0x66, int)
 #define IOCS_SET_ACORE_PWM                      _IOWR(FUSA_STL_MAGIC, 0x13, int)
 #define IOCS_SEND_CASE_RESULT                   _IOWR(FUSA_STL_MAGIC, 0x08, int)
-#define DIAGDRIVER_STARTWORK                    _IOWR(FUSA_STL_MAGIC, 0x01, int)
-#define DIAGDRIVER_STOPWORK                     _IOWR(FUSA_STL_MAGIC, 0x02, int)
-#define IOCS_GET_FCHM_INFO                      _IOWR(FUSA_STL_MAGIC, 0x21, sizeof(struct diag_fchm_info))
-#endif
+#define DIAGDRIVER_STARTWORK                    0x01
+#define DIAGDRIVER_STOPWORK                     0x02
+#define IOCS_GET_FCHM_INFO                      _IOWR(FUSA_STL_MAGIC, 0x21, int)
+#define IOCS_SET_PERIODIC_INFO                  _IOWR(FUSA_STL_MAGIC, 0x22, int)
+
 /* ============== interfaces definition ============= */
 
 /*
@@ -94,3 +95,5 @@ struct stl_service_info {
     int32_t pidd;
     uint32_t event_fd;
 };
+
+#endif

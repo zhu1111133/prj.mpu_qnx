@@ -50,7 +50,7 @@ static int32_t ff_audio_encode_destroy(void *ff_encoder) {
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ff_audio_g726_open_encoder(void *ff_encoder_param, void **ff_encoder) {
 	int32_t ret;
-	AVCodec *pCodec;
+	const AVCodec *pCodec;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	mc_audio_codec_enc_params_t *g726 = (mc_audio_codec_enc_params_t *)ff_encoder_param;
 	mc_g726_enc_config_t *g726_config;

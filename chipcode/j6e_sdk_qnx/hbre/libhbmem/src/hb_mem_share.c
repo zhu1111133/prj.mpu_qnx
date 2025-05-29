@@ -487,11 +487,12 @@ static int32_t mem_check_graph_buf_valid(hb_mem_graphic_buf_t * buf)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mem_try_import_com_buf_locked(mem_manager_ctx_t * ctx,
 				hb_mem_common_buf_t * buf, hb_mem_common_buf_t * out_buf)
 {
 	int32_t ret;
-	size_t size_phy;
+	size_t size_phy = 0UL;
 	mem_tree_mem_node_t *fd_node = NULL, *vaddr_node = NULL, *mmap_node = NULL;
 	mem_osal_alloc_handle_t priv_handle;
 	hb_mem_common_buf_t return_buf = { 0, };

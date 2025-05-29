@@ -17,7 +17,8 @@
 
 #include "stl_service.h"
 #include "diag_lib_osal.h"
-
+#include "diag_lib_internal.h"
+#include "stl_service_qnx.h"
 #include "hobot-uio.h"
 #include "diag_lib.h"
 #include "qnx_cdev.h"
@@ -25,34 +26,38 @@
 #define PATH_NAME_LEN_DIAG 32
 struct hobot_stl_service_os {
 	char name[PATH_NAME_LEN_DIAG];
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;
 };
-struct hobot_stl_service_os os_stl_service;
-static osal_mutex_t run_stl_service_mutex;
+static struct hobot_stl_service_os os_stl_service;
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern void handle_fchm_err(struct user_stl_func* stl_info);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t user_stl_inject(struct user_stl_func *stl_info);
 
-int32_t stl_service_open(struct inode *inode_t, struct file *file_t)
+static int32_t stl_service_open(struct inode *inode_t, struct file *file_t)
 {
     return 0;
 }
 
-int32_t stl_service_close(struct inode *inode_t, struct file *file_t)
+static int32_t stl_service_close(struct inode *inode_t, struct file *file_t)
 {
     return 0;
 }
 
-
-long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg) {
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg) {
     struct user_stl_func stl_info;
     struct timespec ts;
     int32_t ret = 0;
-    osal_mutex_lock(&run_stl_service_mutex);
     switch (cmd) {
         case IOCS_GET_FCHM_INFO: {
             struct diag_fchm_info info;
-            if (osal_copy_from_app(&info, (void __user *)arg, sizeof(struct diag_fchm_info))) {	
+            //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
+            if (osal_copy_from_app(&info, (void __user *)arg, sizeof(struct diag_fchm_info))) {
                 pr_err("[%s, %d]: IOCS_GET_FCHM_INFO error\n", __func__, __LINE__);
 				ret = -EINVAL;
                 break;
@@ -69,15 +74,18 @@ long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg) {
             break;
         }
         case IOCS_INJECT_CB: {
-            struct user_stl_func stl_info;
-            if (osal_copy_from_app(&stl_info, (void __user *)arg, sizeof(struct user_stl_func))) {	
+            //struct user_stl_func stl_info;
+            //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
+            if (osal_copy_from_app(&stl_info, (void __user *)arg, sizeof(struct user_stl_func))) {
                 pr_err("[%s, %d]: IOCS_GET_FCHM_INFO error\n", __func__, __LINE__);
 				ret = -EINVAL;
                 break;
 			}
             pr_debug("inject_err_thread, module_id:%d, magic1_id:%d, magic2_id:%d, err_source_id:%d\n",
                 stl_info.module_id, stl_info.fchm_info.fchm_id, stl_info.fchm_info.fchm_err_code, stl_info.source_id);
+            iofunc_attr_unlock(&os_stl_service.cdev.iofunc_attr);
             ret = user_stl_inject(&stl_info);
+            iofunc_attr_lock(&os_stl_service.cdev.iofunc_attr);
             if (ret) {
                 pr_err("user_stl_inject failed\n");
 				ret = -EINVAL;
@@ -85,16 +93,27 @@ long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg) {
             }
             break;
         }
+        case IOCS_SET_PERIODIC_INFO: {
+            struct diaglib_period_permit set_period_permit = {0};
+            //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
+            if (osal_copy_from_app(&set_period_permit, (void __user *)arg, sizeof(struct diaglib_period_permit))) {
+                pr_err("[%s, %d]: IOCS_SET_PERIODIC_INFO error\n", __func__, __LINE__);
+				ret = -EINVAL;
+                break;
+			}
+            stl_service_set_period_permit(&set_period_permit);
+            ret = 0; 
+            break;
+        }
         default:
             pr_err("stl_service_ioctl Illegal ops\n");
             ret = -EINVAL;
     }
-    osal_mutex_unlock(&run_stl_service_mutex);
     return ret;
 
 }
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-const struct file_operations stl_service_fops = {
+static const struct file_operations stl_service_fops = {
     .owner             =    THIS_MODULE,
     .open              =    stl_service_open,
     .release           =    stl_service_close,
@@ -102,7 +121,19 @@ const struct file_operations stl_service_fops = {
     .compat_ioctl      =    stl_service_ioctl,
 };
 
+
+static void stop_stl_service(int signum)
+{
+    stl_service_deinit();
+    // coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+    // coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    signal(signum, SIG_DFL);
+	raise(signum);
+}
+
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int main(void)
 {
     int32_t ret;
@@ -125,6 +156,15 @@ int main(void)
         pr_err("stl_service_exec error\n");
         return -2;
     }
+
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_handler = stop_stl_service;
+
+	if(sigaction(SIGTERM, &sa, NULL) < 0) {
+		pr_err("sigaction SIGTERM failed");
+		return -1;
+	}
 
     while (1) {
         sleep(10);

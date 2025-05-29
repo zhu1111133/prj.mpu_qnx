@@ -8,6 +8,27 @@
 #include "crypto_accel.h"
 #include "aes_xts.h"
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief 
+ * 
+ * @param[in] key: The key
+ * @param[in] keylen: The key length
+ * @param[in] num_rounds: the num rounds
+ * @param[in] skey: The symmetric key
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int rijndael_setup(const unsigned char *key, size_t keylen, int num_rounds,
 	      symmetric_key *skey)
 {
@@ -39,14 +60,28 @@ static int rijndael_setup(const unsigned char *key, size_t keylen, int num_round
 	return 0;
 }
 
-/** Start XTS mode
-   @param key1        The encrypt key
-   @param key2        The tweak encrypt key
-   @param keylen      The length of the keys (each) in octets
-   @param num_rounds  The number of rounds for the cipher (0 == default)
-   @param xts         [out] XTS structure
-   Returns 0 upon success.
-*/
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief Start XTS mode
+ * 
+ * @param[in] key1: The encrypt key
+ * @param[in] key2: The tweak encrypt key
+ * @param[in] keylen: The length of the keys (each) in octets
+ * @param[in] num_rounds: The number of rounds for the cipher (0 == default)
+ * @param[out] xts: XTS structure
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int armce_xts_start(const unsigned char *key1, const unsigned char *key2, size_t keylen, int num_rounds,
               symmetric_xts *xts)
 {
@@ -99,7 +134,22 @@ int armce_aes_xts_init(struct armce_aes_xts_ctx *c, const uint8_t *key1,
 		return -1;
 }
 
-
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  xts mult
+ * 
+ * @param[in] I: input char
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void xts_mult_x(unsigned char *I)
 {
     int x;
@@ -122,6 +172,27 @@ static void xts_mult_x(unsigned char *I)
     }
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief aes ecb encrypt nblocks
+ * 
+ * @param[in] pt: the pt data
+ * @param[out] ct: the ct data
+ * @param[in] blocks: the blocks data
+ * @param[in] skey: the symmetric key
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int aes_ecb_encrypt_nblocks(const unsigned char *pt, unsigned char *ct,
 				   int blocks,
 				   const symmetric_key *skey)
@@ -135,12 +206,53 @@ static int aes_ecb_encrypt_nblocks(const unsigned char *pt, unsigned char *ct,
 	return 0;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief rijndael_ecb_encrypt
+ * 
+ * @param[in] pt: the pt data
+ * @param[out] ct: the ct data
+ * @param[in] skey: the symmetric key
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int rijndael_ecb_encrypt(const unsigned char *pt, unsigned char *ct,
 			 const symmetric_key *skey)
 {
 	return aes_ecb_encrypt_nblocks(pt, ct, 1, skey);
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief aes ecb decrypt nblocks
+ * 
+ * @param[out] ct: the ct data
+ * @param[in] pt: the pt data
+ * @param[in] blocks: the blocks data
+ * @param[in] skey: the symmetric key
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int aes_ecb_decrypt_nblocks(const unsigned char *ct, unsigned char *pt,
 				   int blocks,
 				   const symmetric_key *skey)
@@ -155,12 +267,55 @@ static int aes_ecb_decrypt_nblocks(const unsigned char *ct, unsigned char *pt,
 	return 0;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief rijndael ecb decrypt
+ * 
+ * @param[out] ct: the ct data
+ * @param[in] pt: the pt data
+ * @param[in] skey: the symmetric key
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int rijndael_ecb_decrypt(const unsigned char *ct, unsigned char *pt,
 			 const symmetric_key *skey)
 {
 	return aes_ecb_decrypt_nblocks(ct, pt, 1, skey);
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief tweak crypt
+ * 
+ * @param[in] P: the pt data
+ * @param[out] C: the ct data
+ * @param[in] T: the tt data
+ * @param[in] xts: xts context
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_read sample_data_read1: desc for sample_data_read1
+ * @data_updated sample_data_updated1: desc for sample_data_updated1
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int s_tweak_crypt(const unsigned char *P, unsigned char *C, unsigned char *T, const symmetric_xts *xts)
 {
     unsigned long x;
@@ -187,6 +342,29 @@ static int s_tweak_crypt(const unsigned char *P, unsigned char *C, unsigned char
     return 0;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  aes xts encrypt nblocks
+ * 
+ * @param[in] pt: Plaintext
+ * @param[out] ct: Ciphertext
+ * @param[in] blocks: The block data
+ * @param[in] tweak: The 128--bit encryption tweak
+ * @param[in] skey1: The symmetric key1
+ * @param[in] skey2: The symmetric key2
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int aes_xts_encrypt_nblocks(const unsigned char *pt, unsigned char *ct,
 				   unsigned long blocks, unsigned char *tweak,
 				   const symmetric_key *skey1,
@@ -207,13 +385,27 @@ static int aes_xts_encrypt_nblocks(const unsigned char *pt, unsigned char *ct,
 	return 0;
 }
 
-/** XTS Encryption
- @param pt     [in]  Plaintext
- @param ptlen  Length of plaintext (and ciphertext)
- @param ct     [out] Ciphertext
- @param tweak  [in] The 128--bit encryption tweak (e.g. sector number)
- @param xts    The XTS structure
- Returns 0 upon success
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  XTS Encryption
+ * 
+ * @param[in] pt: Plaintext 
+ * @param[in] ptlen: Length of plaintext (and ciphertext)
+ * @param[out] ct: Ciphertext
+ * @param[in] tweak: The 128--bit encryption tweak (e.g. sector number)
+ * @param[in] xts: The XTS structure
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int armce_xts_encrypt(const unsigned char *pt, unsigned long ptlen,
@@ -317,6 +509,27 @@ static int armce_xts_encrypt(const unsigned char *pt, unsigned long ptlen,
     return err;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief tweak uncrypt
+ * 
+ * @param[out] C: Plaintext 
+ * @param[in] P: Ciphertext
+ * @param[in] T: the tt data
+ * @param[in] xts:  The XTS structure
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int s_tweak_uncrypt(const unsigned char *C, unsigned char *P, unsigned char *T, const symmetric_xts *xts)
 {
     unsigned long x;
@@ -341,6 +554,31 @@ static int s_tweak_uncrypt(const unsigned char *C, unsigned char *P, unsigned ch
     return err;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief aes xts decrypt nblocks
+ * 
+ * @param[out] ct: Ciphertext
+ * @param[in] pt: Plaintext 
+ * @param[in] blocks: The block data
+ * @param[in] tweak: The 128--bit encryption tweak (e.g. sector number)
+ * @param[in] skey1: The symmetric key1
+ * @param[in] skey2: The symmetric key2
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_read sample_data_read1: desc for sample_data_read1
+ * @data_updated sample_data_updated1: desc for sample_data_updated1
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int aes_xts_decrypt_nblocks(const unsigned char *ct, unsigned char *pt,
 				   unsigned long blocks, unsigned char *tweak,
 				   const symmetric_key *skey1,
@@ -360,13 +598,27 @@ static int aes_xts_decrypt_nblocks(const unsigned char *ct, unsigned char *pt,
     return 0;
 }
 
-/** XTS Decryption
- @param ct     [in] Ciphertext
- @param ptlen  Length of plaintext (and ciphertext)
- @param pt     [out]  Plaintext
- @param tweak  [in] The 128--bit encryption tweak (e.g. sector number)
- @param xts    The XTS structure
- Returns 0 upon success
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  XTS Decryption
+ * 
+ * @param[out] ct: Ciphertext
+ * @param[in] ptlen: Length of plaintext (and ciphertext)
+ * @param[in] pt: Plaintext
+ * @param[in] tweak: The 128--bit encryption tweak (e.g. sector number)
+ * @param[in] xts: The XTS structure
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int armce_xts_decrypt(const unsigned char *ct, unsigned long ptlen,
@@ -492,13 +744,44 @@ int armce_aes_xts_update(struct armce_aes_xts_ctx *c, int mode,
 	return 0;
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief 
+ * 
+ * @param[in] skey:  The symmetric key
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void rijndael_done(symmetric_key *skey)
 {
 }
 
-/** Terminate XTS state
-   @param xts    The state to terminate
-*/
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  Terminate XTS state
+ * 
+ * @param[in] xts: The state to terminate
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int armce_xts_done(symmetric_xts *xts)
 {
    if (NULL == xts)

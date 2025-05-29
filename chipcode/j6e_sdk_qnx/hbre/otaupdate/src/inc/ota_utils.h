@@ -20,7 +20,6 @@
 
 
 #define PROCESS_NAME "ota_process" /**< OTA process name */
-#define VERSION_FILE_PATH "/etc/version" /**< version file path */
 #define NOR_DEV_PATH "/dev/mtd0" /**< nor device file path */
 #ifndef KERNEL_VER
 	#define EMMC_DEV_PATH "/dev/hd0" /**< emmc device file path */
@@ -33,6 +32,7 @@
 	#define OTA_UNZIP_PATH_TMP "/map/ota"
 	#define CMDLINE "/sys/class/boardinfo/cmdline" /**< cmdline file path */
 	#define NOR_PART_INFO "/sys/class/vspiflash/part" /**< mtd file path */
+	#define VERSION_FILE_PATH "/userdata/version" /**< version file path */
 #else
 	#define EMMC_DEV_PATH "/dev/block/platform/by-name/blk" /**< emmc device file path */
 	#define BYNAME_PATH "/dev/block/platform/by-name/" /**< by-name file path */
@@ -43,6 +43,7 @@
 	#define OTA_UNZIP_PATH_TMP "/tmp/ota"
 	#define CMDLINE "/proc/cmdline" /**< cmdline file path */
 	#define NOR_PART_INFO "/sys/class/mtd/mtd" /**< mtd file path */
+	#define VERSION_FILE_PATH "/etc/version" /**< version file path */
 #endif
 #define BACK_SLOT_FILE \
 	"/sys/class/socinfo/back_slot" /**< backup partition slot file path */

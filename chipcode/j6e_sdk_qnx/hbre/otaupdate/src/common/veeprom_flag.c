@@ -197,6 +197,7 @@ static int32_t ota_write_to_veeprom(const char *buffer, uint32_t buffer_len,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ota_init_status(ota_status_t *status)
 {
 	int32_t ret = 0;
@@ -331,6 +332,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
 		break;
 	case OTA_VEEPROM_SYS_VER:
 		memset(status.current_sys_ver, 0, sizeof(status.current_sys_ver));
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 		memcpy(status.current_sys_ver, value, strlen((char *)value));
 		break;
 	default:
@@ -371,6 +373,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t get_veeprom_update_status(ota_veeprom_type_e flag,
 					 uint32_t	   *value)
 {
@@ -428,6 +431,7 @@ static int32_t get_veeprom_update_status(ota_veeprom_type_e flag,
 		*value = (uint32_t)status.current_slot;
 		break;
 	case OTA_VEEPROM_SYS_VER:
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 		memcpy(value, status.current_sys_ver, strlen(status.current_sys_ver));
 		break;
 	default:

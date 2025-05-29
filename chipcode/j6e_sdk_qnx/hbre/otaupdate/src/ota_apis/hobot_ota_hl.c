@@ -137,7 +137,7 @@ static int32_t ota_process(const char *zip_path)
 	//OTA_LOGINFO("LD:%s\n", ld_env);
 	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
 	env[0] = env_ld;
-       env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
+	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
 
 	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);
 
@@ -718,6 +718,7 @@ int32_t otaGetOwnerFlag(ota_update_owner_e *owner)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 int32_t otaCheckUpdate(void)
 {
 	int32_t		  ret = 0;
@@ -778,6 +779,7 @@ int32_t otaCheckUpdate(void)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int32_t otaCloneBackPart(const char *direction)
 {
 	return ota_sync_back_part(direction);
@@ -1042,6 +1044,8 @@ int otaNotifyMCU(hl_ota_msg msg){
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7.01
 int otaSetSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1058,7 +1062,7 @@ int otaSetSysVersion(){
 		return -(int32_t)OTAERR_IO;
 	}
 
-	if (ota_set_current_slot(current_slot) != 0) {
+	if (ota_set_current_slot((uint32_t)current_slot) != 0) {
 		OTA_LOGERR("Set current slot to %d failed\n", current_slot);
 		return -(int32_t)OTAERR_IO;
 	}
@@ -1088,6 +1092,8 @@ int otaSetSysVersion(){
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int otaCheckSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1116,7 +1122,7 @@ int otaCheckSysVersion(){
 		return -(int32_t)OTAERR_IO;
 	}
 
-	if (current_slot != veeprom_slot) {
+	if (current_slot != (int32_t)veeprom_slot) {
 		OTA_LOGERR("OTA compare current slot with veeprom failed, "
 				   "current slot: %d expect slot: %d\n",
 				   current_slot, veeprom_slot);

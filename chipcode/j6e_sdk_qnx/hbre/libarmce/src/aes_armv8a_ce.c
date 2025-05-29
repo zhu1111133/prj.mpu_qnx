@@ -64,12 +64,48 @@ struct aes_block {
 	uint8_t b[TEE_AES_BLOCK_SIZE];
 };
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief ror32 operation
+ * 
+ * @param[in] val: the val data 
+ * @param[in] shift: the  shift data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static uint32_t ror32(uint32_t val, unsigned int shift)
 {
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	return (val >> shift) | (val << (32 - shift));
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  expand encryption key
+ * 
+ * @param[in] enc_key: the encryption key
+ * @param[in] key_len: the key length
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void expand_enc_key(uint32_t *enc_key, size_t key_len)
 {
@@ -114,7 +150,24 @@ static void expand_enc_key(uint32_t *enc_key, size_t key_len)
         }
 	}
 }
-
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  make decryption key
+ * 
+ * @param[in] round_count: the round count
+ * @param[in] key_enc: the encryption key
+ * @param[in] key_dec: the decryption key
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void make_dec_key(unsigned int round_count,
 			 const struct aes_block *key_enc,
 			 struct aes_block *key_dec)

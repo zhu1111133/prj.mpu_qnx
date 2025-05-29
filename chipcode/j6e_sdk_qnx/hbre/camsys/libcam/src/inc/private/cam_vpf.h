@@ -43,6 +43,7 @@ extern int32_t camera_vpf_vin_get_gpio(camera_vin_attr_t *vin_attr, int32_t m_en
 
 extern int32_t camera_vpf_get_vin_attr(vpf_handle_t vin_fd, camera_vin_attr_t *vin_attr);
 extern int32_t camera_vpf_get_vin_attr_tx(vpf_handle_t vin_fd, int32_t tx_index, camera_vin_attr_t *vin_attr);
+//extern int32_t camera_vpf_check_vin_attr(vpf_handle_t vin_fd, mipi_attr_t *mipi_attr, uint32_t mipi_vc);
 extern int32_t camera_vpf_vin_attach_camera(vpf_handle_t vin_fd, int32_t camera_index, mipi_config_t *mipi_config);
 extern int32_t camera_vpf_vin_detach_camera(vpf_handle_t vin_fd, int32_t camera_index, mipi_config_t *mipi_config);
 extern int32_t camera_vpf_vin_attach_deserial(vpf_handle_t vin_fd, int32_t deserial_index, int32_t deserial_link,

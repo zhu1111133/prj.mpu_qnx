@@ -585,11 +585,13 @@ int32_t hbn_camera_start(camera_handle_t cam_fd)
 			hcam->camera_index, hcam->cam_config.name);
 		return -HBN_STATUS_CAM_NOT_INITIALIZED;
 	}
+	camera_handle_lock(hcam);
 	ret = camera_sensor_pre_start(sen_if);
 	if (ret < 0)
 		cam_warn("camera%d %s pre start ret %d\n",
 			hcam->camera_index, hcam->cam_config.name, ret);
 	ret = camera_sensor_start(sen_if);
+	camera_handle_unlock(hcam);
 	if (ret < 0)
 		cam_err("camera%d %s start error %d\n",
 			hcam->camera_index, hcam->cam_config.name, ret);
@@ -621,11 +623,13 @@ int32_t hbn_camera_stop(camera_handle_t cam_fd)
 			hcam->camera_index, hcam->cam_config.name);
 		return -HBN_STATUS_CAM_NOT_INITIALIZED;
 	}
+	camera_handle_lock(hcam);
 	ret = camera_sensor_wait_fe(sen_if);
 	if (ret < 0)
 		cam_warn("camera%d %s wait fe ret %d\n",
 			hcam->camera_index, hcam->cam_config.name, ret);
 	ret = camera_sensor_stop(sen_if);
+	camera_handle_unlock(hcam);
 	if (ret < 0)
 		cam_err("camera%d %s stop error %d\n",
 			hcam->camera_index, hcam->cam_config.name, ret);
@@ -1120,6 +1124,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 		}
 		ncam++;
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_DESERIAL_MAX; i++) {
 		if (cdes[i] == NULL)
 			continue;
@@ -1132,6 +1137,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 		}
 		ndes++;
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ctxs[i] == NULL)
 			continue;
@@ -1156,6 +1162,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 			goto err_config_init_txscreate;
 		}
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] == 0L)
 			continue;
@@ -1243,6 +1250,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 			goto err_config_init_camattach;
 		}
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] == 0L)
 			continue;
@@ -1270,6 +1278,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 	return ret;
 
 err_config_init_txsattach:
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		for (j = 0u; j < (uint32_t)CAMERA_TXS_CSIMAX; j++) {
 			if ((ttxs[i] != 0L) && ((atxs[i] & ((uint32_t)0x1u << j)) != 0u))
@@ -1298,6 +1307,7 @@ err_config_init_camattach:
 	camera_debug_dump_err(NULL);
 
 err_config_init_txscreate:
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] != 0L)
 			hbn_txser_destroy(ttxs[i]);
@@ -1985,6 +1995,7 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 		th->thread_created = 1;
 	}
 	/* scan all txser */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ctxs[i] == NULL)
 			continue;
@@ -2052,6 +2063,7 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 			}
 		}
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		th = &itxs->th;
@@ -2094,6 +2106,7 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 	return ret;
 
 err_config_init_txsthread:
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		th = &itxs->th;
@@ -2143,6 +2156,7 @@ err_config_init_camthread:
 	camera_debug_show();
 	camera_debug_dump_err(NULL);
 	/* destroy handles */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		if (itxs->txs_hdl != 0L) {
@@ -2200,6 +2214,7 @@ static void camera_config_deinit_seq(camera_handle_t *tcam, camera_json_attach_t
 	uint32_t i, j;
 
 	/* detach them */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] == 0L)
 			continue;
@@ -2225,6 +2240,7 @@ static void camera_config_deinit_seq(camera_handle_t *tcam, camera_json_attach_t
 		hbn_camera_detach_from_deserial(tcam[i]);
 	}
 	/* destroy them */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] != 0L)
 			hbn_txser_destroy(ttxs[i]);
@@ -2569,6 +2585,7 @@ static void camera_config_deinit_mul(camera_handle_t *tcam, camera_json_attach_t
 		}
 	}
 	/* scan all txser */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ttxs[i] == 0L)
 			continue;
@@ -2608,6 +2625,7 @@ static void camera_config_deinit_mul(camera_handle_t *tcam, camera_json_attach_t
 			th->thread_created = 0;
 		}
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		th = &itxs->th;
@@ -2684,6 +2702,7 @@ static int32_t camera_config_deinit(void)
 		tdes[i] = hdes->head.fd;
 		ndes++;
 	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		htxs = NULL;
 		ret = camera_run_txs_get(i, NULL, &htxs, NULL);

@@ -250,7 +250,8 @@ typedef struct camera_vin_attr_s {
 #define VIN_ATTR_TO_CAMERA_INDEX(p)	((p)->flow_id)
 #define VIN_ATTR_TO_DESERIAL_INDEX(p)	(((p)->vcon_attr.vcon_type != 2) ? (p)->vcon_attr.rx_phy_index : (p)->vcon_attr.vcon_link)
 #define VIN_ATTR_TO_RX_INDEX(p)		((p)->vcon_attr.rx_phy_index)
-#define VIN_ATTR_TO_TXSER_INDEX(p)	(((p)->vcon_attr.vcon_type != 2) ? (p)->vcon_attr.tx_phy_index : (p)->vcon_attr.vcon_link)
+#define VIN_ATTR_TO_TXSER_INDEX(p, s)	(((p)->vcon_attr.tx_phy_mode > 0) ? (((p)->vcon_attr.vcon_type != 2) ? (p)->vcon_attr.tx_phy_index : (p)->vcon_attr.vcon_link) : \
+						(CAM_CONFIG_TX_MAX + (CAM_CONFIG_DESERIAL_MAX * (s - 1)) + VIN_ATTR_TO_DESERIAL_INDEX(p)))
 
 /**
  * @def VCON_ATTR_V_BUS_MAIN

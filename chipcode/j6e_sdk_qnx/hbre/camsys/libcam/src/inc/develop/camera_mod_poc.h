@@ -17,7 +17,6 @@
 #include <stdint.h>
 
 #include "camera_mod_poc_data.h"
-#include "bosch_camera_mod_poc.h"
 
 #include "cam_module.h"
 
@@ -39,13 +38,13 @@ extern "C" {
  * @NO{S10E02C05}
  */
 typedef struct poc_module_s {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	CAMERA_MODULE_HEADER;
 	int32_t (*init)(poc_info_t *poc_info);
 	int32_t (*power_on)(poc_info_t *poc_info, uint32_t port);
 	int32_t (*power_off)(poc_info_t *poc_info, uint32_t port);
 	int32_t (*deinit)(poc_info_t *poc_info);
 	int32_t (*diag_nodes_init)(poc_info_t *poc_info);
-	BOSCH_POC_FUNC
 } poc_module_t;
 
 /**

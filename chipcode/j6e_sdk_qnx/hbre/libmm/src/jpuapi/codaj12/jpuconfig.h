@@ -52,7 +52,11 @@
 
 #define JPU_CHECK_WRITE_RESPONSE_BVALID_SIGNAL 0
 
+#ifdef __QNX__
+#define JPU_INTERRUPT_TIMEOUT_MS        (8)
+#else
 #define JPU_INTERRUPT_TIMEOUT_MS        (1)
+#endif
 
 #define JPU_INST_CTRL_TIMEOUT_MS        (5000*4)
 
