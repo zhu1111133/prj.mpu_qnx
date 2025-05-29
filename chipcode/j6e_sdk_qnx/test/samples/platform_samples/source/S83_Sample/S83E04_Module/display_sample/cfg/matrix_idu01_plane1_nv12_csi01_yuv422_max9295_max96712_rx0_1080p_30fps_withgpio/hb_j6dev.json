@@ -22,8 +22,8 @@
 	"port_14": {
 		"sensor_name": "dummystd",
 		"calib_lname": "disable",
-		"_isp_addr": "0x40",
-		"serial_addr": "0x40",
+		"isp_addr": "0x40",
+		"serial_addr": "0xFF",
 		"sensor_addr": "0xFF",
 		"sensor_mode": 1,
 		"fps": 30,
@@ -45,7 +45,7 @@
 		"width": 1920,
 		"height": 2160,
 		"extra_mode": 4,
-		"config_index": 8192,
+		"config_index": 0,
 		"format": 0,
 		"deserial_index": 0,
 		"deserial_port": 1

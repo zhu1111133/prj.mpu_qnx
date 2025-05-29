@@ -16,9 +16,9 @@
 extern "C" {
 #endif /* __cplusplus */
 
-#define vio_print_err(format, ...) printf("[ERR] pym: " format, ##__VA_ARGS__)
-#define vio_print_info(format, ...) printf("[INFO] pym: " format, ##__VA_ARGS__)
-#define vio_print_dbg(format, ...) printf("[DBG] pym: " format, ##__VA_ARGS__)
+#define vio_print_err(format, ...) android_printLog_err("[ERR] pym: " format, ##__VA_ARGS__)
+#define vio_print_info(format, ...) android_printLog_info("[INFO] pym: " format, ##__VA_ARGS__)
+#define vio_print_dbg(format, ...) android_printLog_dbg("[DBG] pym: " format, ##__VA_ARGS__)
 
 #define android_printLog_dbg(fmt, ...) android_printLog(3, NULL, fmt, ##__VA_ARGS__)
 #define android_printLog_info(fmt, ...) android_printLog(4, NULL, fmt, ##__VA_ARGS__)

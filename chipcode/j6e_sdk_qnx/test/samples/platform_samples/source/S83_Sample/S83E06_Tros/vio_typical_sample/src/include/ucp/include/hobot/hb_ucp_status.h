@@ -39,6 +39,8 @@ typedef enum {
   HB_UCP_MEM_FLUSH_FAIL = -400003,
   HB_UCP_MEM_INVALIDATE_FAIL = -400004,
   HB_UCP_MEM_IS_INVALID = -400005,
+  HB_UCP_MEM_MAP_FAIL = -400006,
+  HB_UCP_MEM_UNMAP_FAIL = -400007,
   // file
   HB_UCP_FILE_OPEN_FAILED = -500001,
   // model
@@ -54,16 +56,22 @@ typedef enum {
   HB_UCP_DSP_IDMA_BAD_INIT = -700005,
   HB_UCP_DSP_MMAP_FAIL = -700006,
   HB_UCP_DSP_INVALID_SCALE = -700007,
+  HB_UCP_DSP_UNMAP_FAIL = -700008,
   // codec
   HB_UCP_CODEC_OPERATION_NOT_ALLOWED = -800001,
   HB_UCP_CODEC_INSUFFICIENT_RES = -800002,
   HB_UCP_CODEC_NO_FREE_INSTANCE = -800003,
   HB_UCP_CODEC_INVALID_INSTANCE = -800004,
   HB_UCP_CODEC_BUFFER_WAIT_TIMEOUT = -800005,
+  HB_UCP_CODEC_IS_INUSE = -800006,
+  // isp
+  HB_UCP_ISP_NO_AVAILABLE_SLOT = -900001,
+  HB_UCP_ISP_CTX_INUSE = -900002,
 } hbUCPStatus;
 
 /**
- * Get UCP error code description
+ * @brief Get UCP error code description
+ * 
  * @param[in] errorCode error code
  * @return UCP error code description in nature language
  */

@@ -244,8 +244,8 @@
 				"format": 8
 			},
 			"board": {
-				"board_type": 0,
-				"config": "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/matrix_idu01_plane1_nv12_csi01_yuv422_max9295_max96712_rx0_1080p_30fps/matrix_max9295e_yuv422_dual.json"
+				"board_type": 1,
+				"config": "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/matrix_idu01_plane1_nv12_csi01_yuv422_max9295_max96712_rx0_1080p_30fps_withgpio/matrix_max9295e_yuv422_dual_withgpio.json"
 			}
 
 		}
@@ -495,7 +495,7 @@
 				"format": 8
 			},
 			"board": {
-				"board_type": 1,
+				"board_type": 0,
 				"config": "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/matrix_idu01_plane1_nv12_csi01_yuv422_max9295_max96712_rx0_1080p_30fps_withgpio/matrix_max9295e_yuv422_dual_withgpio.json"
 			}
 

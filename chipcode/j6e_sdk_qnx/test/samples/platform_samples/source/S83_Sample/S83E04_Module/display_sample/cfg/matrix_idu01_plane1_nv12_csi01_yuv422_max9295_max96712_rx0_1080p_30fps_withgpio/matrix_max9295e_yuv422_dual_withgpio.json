@@ -1,6 +1,6 @@
 {
 	"port_number": 1,
-	"bus_num": [4],
+	"bus_num": [4, 4],
 	"interface_type": 3,
 	"port_0": {
 		"width": 1920,

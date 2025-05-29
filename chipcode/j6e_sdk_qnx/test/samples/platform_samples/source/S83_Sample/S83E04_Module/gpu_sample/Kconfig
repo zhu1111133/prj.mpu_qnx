@@ -2,6 +2,11 @@ menu "gpu-sample"
 
 config HB_PKG_GPU_SAMPLE
     depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBDISP
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBCAM
+    select HB_PKG_LIBVPF
+    select HB_PKG_LIBVPFHL
     select HB_PKG_LIBHBMEM
     select HB_PKG_LIBGPU
     bool "Build gpu sample"

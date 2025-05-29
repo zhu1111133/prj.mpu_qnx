@@ -8,6 +8,8 @@ config HB_PKG_LIBVIO_TYPICAL_SAMPLE
     select HB_PKG_LIBHBPLAYER
     select HB_PKG_LIBDISP
     select HB_PKG_LIBVPFHL
+		select HB_PKG_LIBIPCFHAL
+		select HB_PKG_LIBVDSP
     bool "Build libvio typical sample"
     default y
 

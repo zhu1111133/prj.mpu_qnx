@@ -477,16 +477,18 @@ void *dp_worker_dump_thread(void *arg)
 		pthread_mutex_lock(&dp->mtx);
 		if (vio_test_list_empty(&dp->dp_done)) {
 			vio_test_dbg("done list is empty.");
-			pthread_mutex_unlock(&dp->mtx);
 			pthreadRet = pthread_cond_wait(&dp->cond, &dp->mtx);
 			if (pthreadRet != 0) {
+				pthread_mutex_unlock(&dp->mtx);
 				break;
 			}
 		}
 
 		//when used for deinit
-		if (vio_test_list_empty(&dp->dp_done))
-			goto next;
+		if (vio_test_list_empty(&dp->dp_done)) {
+			pthread_mutex_unlock(&dp->mtx);
+			continue;
+		}
 
 		d = list_entry(dp->dp_done.next, dp_data_t, node);
 		vio_test_list_del(&d->node);
@@ -499,7 +501,6 @@ void *dp_worker_dump_thread(void *arg)
 
 		pthread_mutex_lock(&dp->mtx);
 		vio_test_list_add_tail(&d->node, &dp->dp_pending);
-next:
 		pthread_mutex_unlock(&dp->mtx);
 	}
 
