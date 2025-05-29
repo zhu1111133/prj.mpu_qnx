@@ -606,25 +606,6 @@ config AVB_VERIFY
 	    * Helpers to access MMC, similar to drivers/fastboot/fb_mmc.c.
 	    * Helpers to alloc/init/free avb ops.
 
-config AVB_USE_KMS_SIGN
-	int "Use KMS key for SPL and Uboot sub images verification"
-	depends on LIBAVB
-	default 0
-	range 0 1
-	help
-		This option enable kms sign for sub images verified by SPL and Uboot:
-		BL31,Uboot,TEE,Boot.
-		0 use local HR key
-		1 use KMS SPL key
-
-config AVB_KMS_PUBKEY
-	string "Path of KMS Public Key"
-	depends on LIBAVB
-
-config AVB_SBL_KMS_PUBKEY
-	string "Path of SBL KMS Public Key"
-	depends on LIBAVB
-
 if AVB_VERIFY
 
 config AVB_BUF_ADDR
