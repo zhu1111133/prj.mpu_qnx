@@ -66,7 +66,7 @@ echo "Shortcut commands: "
 echo -e "\tbuild.sh docker: bd, bdall, bdm, bdkmhb, bdkmk"
 echo -e "\tkernel menuconfig: bkmc"
 echo -e "\tkernel targets: build.sh k_modules bkt <kernel-target>"
-echo -e "\t       kenrel-target:"
+echo -e "\t       kernel-target:"
 echo -e '\t             all		  - Build all targets marked with [*]'
 echo -e '\t             vmlinux	  - Build the bare kernel'
 echo -e '\t             modules	  - Build all modules'

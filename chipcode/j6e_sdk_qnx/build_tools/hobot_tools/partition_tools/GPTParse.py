@@ -6,6 +6,7 @@ import sys
 import json
 import logging
 from core_utils import trans_unit
+from parse_env import env_setup
 
 
 def usage():
@@ -15,189 +16,104 @@ def usage():
     print("attribute=start, end, size, all etc.")
     print("(e.g.) print the size of uboot, run \"GPTParse.py -s uboot:size\"")
 
-
-class env_setup:
-    """
-    @description: export envrionment var
-    ---------
-    @param: None
-    -------
-    @Returns: None
-    -------
-    """
-
-    def __init__(self) -> None:
-        self.blk_sz = int(os.getenv('BLK_SZ'))
-        self.mmc_ufs_erase_size = int(os.getenv('MMC_UFS_ERASE_SIZE'))
-        self.nor_erase_size = int(os.getenv('NOR_ERASE_SIZE'))
-        self.hyper_erase_size = int(os.getenv('HYPER_ERASE_SIZE'))
-        self.rootfs_dir = os.getenv('DEPLOY_ROOTFS_DIR')
-        self.gpt_config = os.getenv('GPT_CONFIG')
-        self.etc_file = os.getenv('HR_TOP_DIR') + "/prebuilt/etc/version"
-        self.out_gpt_config = os.getenv(
-            'PRODUCT_IMAGE_DIR') + "/" + os.path.basename(self.gpt_config)
-        self.gpt_recovery_config = os.getenv('GPT_RECOVERY_CONFIG')
-        self.out_gpt_recovery_config = (os.getenv(
-            'PRODUCT_IMAGE_DIR') + "/" +
-            os.path.basename(self.gpt_recovery_config))
-
 g_env = env_setup()
 
 
 class Partition():
     def __init__(self, part_name, part_conf, part_num, cur_start) -> None:
-        self.base_name = None
         self.part_name = part_name
-        self.part_num = part_num
-        self.components = []
-        self.components_nose = []
-        self.raw_img_list = []
-        self.ota_more_image = []
-        self.depends = []
-        self.is_rootfs = False
-        self.fstype = None
-        self.nose_support = None
-        self.part_type = None
-        self.part_type_guid = None
-        self.pre_cmd = None
-        self.post_cmd = None
-        self.size = None
-        self.start = cur_start
-        self.end = None
-        self.ota_update_mode = None
-        self.ota_is_update = None
-        self.medium = None
-        self.magic = None
-        self.have_anti_ver = None
-        self.load_addr = None
-        self.entry_addr = None
-        self.encrypt_type = None
+        with open(g_env["gpt_sub_tmp_file"]) as f:
+            self.conf = json.load(f)
+        self.conf['part_num'] = part_num
+        self.conf['start'] = cur_start
         self._parse(part_conf)
 
-    def _parse(self, part_conf):
+    def __getitem__(self, key):
+        return self.conf[key]
+
+    def __setitem__(self, key, val):
+        self.conf[key] = val
+
+    def get_conf(self):
+        return self.conf
+
+    def _parse_components(self, components_name, components):
         image_sum = 0
-        image_nose_sum = 0
-        if part_conf.get('components', None):
-            for image in part_conf['components']:
-                image_size = image.split(':')[1]
-                image_size = trans_unit(image_size, 'b', g_env.blk_sz)
-                image = image.split(':')[0] + ":" + str(image_size)
-                image_sum += image_size
-                self.components.append(image)
-        if part_conf.get('components_nose', None):
-            for image in part_conf['components_nose']:
-                image_nose_size = image.split(':')[1]
-                image_nose_size = \
-                    trans_unit(image_nose_size, 'b', g_env.blk_sz)
-                image = image.split(':')[0] + ":" + str(image_nose_size)
-                image_nose_sum += image_nose_size
-                self.components_nose.append(image)
-        if part_conf.get('raw_img_list', None):
-            for raw_img in part_conf['raw_img_list']:
-                parts = raw_img.split(':')
-                raw_img_suffix = parts[2] if len(parts) > 2 else ""
-                raw_img_size = raw_img.split(':')[1]
-                raw_img_size = \
-                    trans_unit(raw_img_size, 'b', g_env.blk_sz)
-                raw_img = raw_img.split(':')[0] + ":" + str(raw_img_size) \
-                    + ":" + raw_img_suffix
-                self.raw_img_list.append(raw_img)
-        if part_conf.get('depends', None):
-            self.depends = part_conf['depends']
-        if part_conf.get('base_name', None):
-            self.base_name = part_conf['base_name']
-        if part_conf.get('pre_cmd', None):
-            self.pre_cmd = part_conf['pre_cmd']
-        if part_conf.get('post_cmd', None):
-            self.post_cmd = part_conf['post_cmd']
-        if part_conf.get('fs_type', None):
-            self.fstype = part_conf['fs_type']
-        if part_conf.get('nose_support', None):
-            self.nose_support = part_conf['nose_support']
-        if part_conf.get('is_rootfs', None):
-            self.is_rootfs = part_conf['is_rootfs']
-        if part_conf.get('medium', None):
-            self.medium = part_conf['medium']
-        if part_conf.get('ota_is_update', None):
-            self.ota_is_update = part_conf['ota_is_update']
-        if part_conf.get('ota_update_mode', None):
-            self.ota_update_mode = part_conf['ota_update_mode']
-        if part_conf.get('part_type', None):
-            self.part_type = part_conf['part_type']
-        if part_conf.get('part_type_guid', None):
-            self.part_type_guid = part_conf['part_type_guid']
+        for image in components:
+            image_size = image.split(':')[1]
+            image_size = trans_unit(image_size, 'b', g_env["blk_sz"])
+            image = image.split(':')[0] + ":" + str(image_size)
+            image_sum += image_size
+            self.conf[components_name].append(image)
+        return image_sum
+
+    def _parse_raw_img_list(self, raw_img_list_name, raw_img_list):
+        for raw_img in raw_img_list:
+            parts = raw_img.split(':')
+            raw_img_suffix = parts[2] if len(parts) > 2 else ""
+            raw_img_size = raw_img.split(':')[1]
+            raw_img_size = \
+                trans_unit(raw_img_size, 'b', g_env["blk_sz"])
+            raw_img = raw_img.split(':')[0] + ":" + str(raw_img_size) \
+                + ":" + raw_img_suffix
+            self.conf[raw_img_list_name].append(raw_img)
+
+    def _parse(self, part_conf):
         if part_conf.get('size', None):
-            self.end, self.size = sz_to_start_end(
-                self.start, part_conf['size'])
-        if part_conf.get('magic', None):
-            self.magic = part_conf['magic']
-        if part_conf.get('have_anti_ver', None):
-            self.have_anti_ver = part_conf['have_anti_ver']
-        if part_conf.get('load_addr', None):
-            self.load_addr = part_conf['load_addr']
-        if part_conf.get('entry_addr', None):
-            self.entry_addr = part_conf['entry_addr']
-        if part_conf.get('encrypt_type', None):
-            prog = re.compile(r'\${(\w+)}')
-            encrypt_type_str = prog.match(part_conf['encrypt_type'])
-            self.encrypt_type = os.getenv(encrypt_type_str.group(1))
-        if part_conf.get('ota_more_image', None):
-            for ota_img in part_conf['ota_more_image']:
-                self.ota_more_image.append(ota_img)
-        if image_sum > self.size:
-            logging.error(
-                "Image size exceeds partition limit in {}"
-                .format(self.part_name))
-            sys.exit(1)
-        if image_nose_sum > self.size:
-            logging.error(
-                "Image size exceeds partition limit in {}"
+            self.conf['end'], self.conf['size'] = sz_to_start_end(
+                self.conf['start'], part_conf['size'])
+        else:
+            logging.error("part {} config without size"
                 .format(self.part_name))
             sys.exit(1)
 
+        env_prog = re.compile(r'\${(\w+)}')
+        env_fun = lambda mh: os.getenv(mh.group(1), "")
+        for key, attr in self.conf.items():
+            if key in ['start', 'end', 'size', 'part_num']:
+                continue
+
+            part_attr = part_conf.get(key, None)
+            if part_attr in [False, None]:
+                continue
+
+            image_sum = 0
+
+            if isinstance(part_attr, str):
+                self.conf[key] = re.sub(env_prog, env_fun, part_attr)
+            if key in ['components', 'components_nose',
+                       'components_bak', 'components_bak_nose']:
+                image_sum = self._parse_components(key, part_attr)
+                if image_sum > self.conf['size']:
+                    logging.error(
+                        "Image size exceeds partition limit in {} {} {}"
+                        .format(self.part_name, type(image_sum),
+                                type(self.conf['size'])))
+                    sys.exit(1)
+            elif key in ['raw_img_list']:
+                self._parse_raw_img_list(key, part_attr)
+            elif key in ['depends']:
+                for dep in part_attr:
+                    self.conf[key].append(dep)
+            elif isinstance(part_attr, list):
+                tmp_list = []
+                for ll in part_attr:
+                    tmp_list.append(re.sub(env_prog, env_fun, ll))
+                self.conf[key] = tmp_list
+            else:
+                self.conf[key] = part_attr
 
 def convertJSON(partition_list) -> list:
     partitions_json = {}
     for partition in partition_list:
-        part_conf = {}
-        part_conf['depends'] = []
-        part_conf['components'] = partition.components
-        part_conf['components_nose'] = partition.components_nose
-        if len(partition.depends) != 0:
-            for depend in partition.depends:
-                part_conf['depends'].append(depend + '_' +
-                                            partition
-                                            .part_name.split('_')[-1])
-        part_conf['raw_img_list'] = partition.raw_img_list
-        part_conf['base_name'] = partition.base_name
-        part_conf['part_num'] = partition.part_num
-        part_conf['start'] = partition.start
-        part_conf['end'] = partition.end
-        part_conf['size'] = partition.size
-        part_conf['medium'] = partition.medium
-        part_conf['fs_type'] = partition.fstype
-        part_conf['nose_support'] = partition.nose_support
-        part_conf['part_type'] = partition.part_type
-        part_conf['is_rootfs'] = partition.is_rootfs
-        part_conf['part_type_guid'] = partition.part_type_guid
-        part_conf['pre_cmd'] = partition.pre_cmd
-        part_conf['post_cmd'] = partition.post_cmd
-        part_conf['ota_update_mode'] = partition.ota_update_mode
-        part_conf['ota_is_update'] = partition.ota_is_update
-        part_conf['magic'] = partition.magic
-        part_conf['have_anti_ver'] = partition.have_anti_ver
-        part_conf['load_addr'] = partition.load_addr
-        part_conf['entry_addr'] = partition.entry_addr
-        part_conf['encrypt_type'] = partition.encrypt_type
-        part_conf['ota_more_image'] = partition.ota_more_image
 
-        partitions_json[partition.part_name] = part_conf
+        partitions_json[partition.part_name] = partition.get_conf()
 
     return partitions_json
 
 
 def get_sys_ver() -> str:
-    ver_file = g_env.etc_file
+    ver_file = g_env["hr_top_dir"] + "/prebuilt/etc/version"
     if not os.path.isfile(ver_file):
         return ""
     ver = None
@@ -211,9 +127,9 @@ class Partition_Table():
         self.nor_part_num = 1
         self.emmc_part_num = 1
         self.nor_cur_start = 0
-        self.emmc_cur_start = g_env.mmc_ufs_erase_size
-        self.nor_align = g_env.nor_erase_size
-        self.emmc_align = g_env.mmc_ufs_erase_size
+        self.emmc_cur_start = g_env["erase_size"]["emmc"]
+        self.nor_align = g_env["erase_size"]["nor"]
+        self.emmc_align = g_env["erase_size"]["emmc"]
         self.nor_partitions_list = []
         self.emmc_partitions_list = []
         self.part_global = None
@@ -268,7 +184,7 @@ class Partition_Table():
         self.nor_partitions_list.append(
             Partition(part_name, part_conf, self.nor_part_num,
                       self.nor_cur_start))
-        part_size = self.nor_partitions_list[-1].size
+        part_size = self.nor_partitions_list[-1]['size']
         if (part_size % self.nor_align != 0):
             logging.error(f"NOR partitions must be {self.nor_align // 1024}k \
                 aligned, current {part_name} partition size is {part_size}"
@@ -281,7 +197,7 @@ class Partition_Table():
         self.emmc_partitions_list.append(
             Partition(part_name, part_conf, self.emmc_part_num,
                       self.emmc_cur_start))
-        part_size = self.emmc_partitions_list[-1].size
+        part_size = self.emmc_partitions_list[-1]['size']
         if (part_size % self.emmc_align != 0):
             logging.error(f"EMMC partitions must be {self.emmc_align // 1024}k\
                  aligned, current {part_name} partition size is {part_size}"
@@ -302,13 +218,13 @@ def sz_to_start_end(start, _size) -> int:
     @Returns: the start end size of the current partition
     -------
     """
-    size = trans_unit(_size, 'b', g_env.blk_sz)
+    size = trans_unit(_size, 'b', g_env["blk_sz"])
     end = start + size - 1
 
     return end, size
 
 
-def _parse(_conf_d, gpt_path, gpt_out_file=g_env.out_gpt_config) -> dict:
+def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
     """
     @description: Parse partition config JSON file,
         add 'start'/'end'/'size'/'part_type'/'mounttype'.
@@ -350,7 +266,7 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env.out_gpt_config) -> dict:
     return conf_d
 
 
-def parse_conf(config_path, gpt_out_file=g_env.out_gpt_config) -> dict:
+def parse_conf(config_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
     """
     @description: Determine which of the parsed JSON and
         the original JSON is updated, and return the latest JSON data
@@ -377,10 +293,10 @@ def search_part(part, attribute) -> any:
     -------
     """
     if not part.endswith('_r'):
-        conf_d = parse_conf(g_env.gpt_config, g_env.out_gpt_config)
+        conf_d = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
     else:
-        conf_d = parse_conf(g_env.gpt_recovery_config,
-                            g_env.out_gpt_recovery_config)
+        conf_d = parse_conf(g_env["gpt_recovery_config"],
+                            g_env["out_gpt_recovery_config"])
     part_a = f"{part}{conf_d['global']['AB_part_a']}"
     if conf_d.get("nor", None) and (part in conf_d['nor'] or
                                     part_a in conf_d['nor']):
@@ -397,7 +313,7 @@ def search_part(part, attribute) -> any:
             part_conf = conf_d['emmc'][part]
         result = part_conf[attribute]
     else:
-        logging.error(part, "not in ", g_env.gpt_config)
+        logging.error(part, "not in ", g_env["gpt_config"])
         sys.exit()
     if attribute == "components" or attribute == "components_nose":
         for res in result:
@@ -408,16 +324,18 @@ def search_part(part, attribute) -> any:
 
 
 def get_mtd_patrs():
-    conf_d = parse_conf(g_env.gpt_config)
+    conf_d = parse_conf(g_env["gpt_config"])
     nor_conf = conf_d['nor']
     mtd_ids = "nor0"
     mtd_patrs = "mtdparts=" + mtd_ids + ":"
     for part_name, part_conf in nor_conf.items():
-        part_size = trans_unit(str(part_conf['size']), "m", g_env.blk_sz)
+        part_size = trans_unit(str(part_conf['size']), "m", g_env["blk_sz"])
         if (part_size != 0):
             part_size = str(part_size) + "m"
         else:
-            part_size = trans_unit(str(part_conf['size']), "k", g_env.blk_sz)
+            part_size = trans_unit(str(part_conf['size']),
+                                   "k",
+                                   g_env["blk_sz"])
             part_size = str(part_size) + "k"
         mtd_patrs += f"{part_size}@{hex(part_conf['start'])}({part_name}),"
     mtd_patrs += "-(others)"
@@ -441,9 +359,9 @@ def main(argv):
                 sys.exit(1)
             search_part(arg[0], arg[1])
         elif opt == "-p":
-            parse_conf(g_env.gpt_config, g_env.out_gpt_config)
-            parse_conf(g_env.gpt_recovery_config,
-                       g_env.out_gpt_recovery_config)
+            parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
+            parse_conf(g_env["gpt_recovery_config"],
+                       g_env["out_gpt_recovery_config"])
         elif opt == "-m":
             get_mtd_patrs()
         else:

@@ -5,7 +5,7 @@
 function export_chip()
 {
 	export REL_CHIP=${BoardConfig%%_*}
-	if [ $REL_CHIP = "j6p" ] || [ $REL_CHIP = "j6e" ] || [ $REL_CHIP = "j6m" ];then
+	if [ $REL_CHIP = "j6p" ] || [ $REL_CHIP = "j6e" ];then
 		export CHIP_DIR=j6
 	else
 		export CHIP_DIR=${REL_CHIP}

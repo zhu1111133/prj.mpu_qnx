@@ -10,6 +10,6 @@ if [ "$QTD_ENABLE" = "yes" ]; then
 	rm -rf ${PRODUCT_IMAGE_DIR}/$2_tmp.img
 else
 	echo "******QTD disabled*******"
-	${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build $1 ${PRODUCT_IMAGE_DIR}/$2.img
+	${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build ${PRODUCT_IMAGE_DIR}/$2.img
 fi
 echo "QTD build End"

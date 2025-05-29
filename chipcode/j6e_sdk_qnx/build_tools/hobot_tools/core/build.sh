@@ -2,10 +2,6 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
-    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
-fi
-
 # Does the capture script fail to execute
 err_handler() {
 	ret=$?
@@ -167,7 +163,7 @@ function build_docker()
 	export uid="${UID}"
 	proj_dir="${HR_TOP_DIR##*/}"
 
-	export container_name="${username}_${proj_dir}_$(openssl rand -hex 3)"
+	export container_name="${username}_${proj_dir}"
 
 	docker_img="${DOCKER_IMG}"
 
@@ -205,14 +201,9 @@ function build_docker()
 	docker_flags+=(--device-cgroup-rule='b 7:* rmw')
 	docker_flags+=(--device-cgroup-rule='b 259:* rmw')
 	docker_flags+=(-v /dev:/tmp/dev:ro)
-		OPT_VOLUME=()
-		[[ -e "/run/pcscd/pcscd.comm" ]] && OPT_VOLUME+=(-v "/run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm")
-		[[ -e "/var/log/client_library_sdk/pbdpclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/pbdpclient.log:/var/log/client_library_sdk/pbdpclient.log")
-		[[ -e "/var/log/client_library_sdk/signingclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/signingclient.log:/var/log/client_library_sdk/signingclient.log")
-		[[ -e "/var/log/client_library_sdk/ecupkiclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/ecupkiclient.log:/var/log/client_library_sdk/ecupkiclient.log")
-	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}/../../":"${HR_TOP_DIR}/../../"  "${OPT_VOLUME[@]}"  -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
-	sleep 60
-    (set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
+
+	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}":"${HR_TOP_DIR}" -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
+	(set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
 	(set -x; docker exec -u "$(whoami)" -t "${container_name}" /bin/bash -c "${container_cmd}")
 
 	docker_cleanup
@@ -341,7 +332,7 @@ function build_symbols
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/lib ${TARGET_PRODUCT_DIR}/symbols/basesystem/
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/bin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/sbin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-
+	cp ${HR_TOP_DIR}/hardware/minsys-qnx/images/*.sym ${TARGET_PRODUCT_DIR}/symbols/basesystem/sbin/
 }
 
 function build_misc
@@ -392,147 +383,23 @@ function build_otapackage
 	fi
     echo "==========Start begin otapackage==========="
 	case "$1" in
-		"all")
-			echo "create all_in_one.zip "
-			mk_otapackage.py sys_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			mk_otapackage.py sys_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full.zip "
-			mk_otapackage.py full_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full_signed.zip "
-			mk_otapackage.py full_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"sys")
-			echo "create all_in_one.zip "
-			mk_otapackage.py sys_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"full")
-			echo "create all_in_one_full.zip "
-			mk_otapackage.py full_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full_signed.zip "
-			mk_otapackage.py full_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+		"all" | "sys" | "full" | "sys_inc")
+			mk_otapackage.py "${@}"
 			;;
 		"app")
-			mk_otapackage.py app_pkg \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--app_dir "${DEPLOY_APP_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py app_pkg "${@:2}"
 			;;
 		"middleware")
-			mk_otapackage.py middleware_pkg \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--middleware_dir "${DEPLOY_MIDDLEWARE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py middleware_pkg "${@:2}"
 			;;
 		"app_inc")
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-
-			echo "create app_inc.zip "
-			mk_otapackage.py app_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--app_dir "${DEPLOY_APP_DIR}_inc/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py app_pkg_inc "${@:2}"
 			;;
 		"middleware_inc")
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-			echo "create middleware_inc.zip "
-			mk_otapackage.py middleware_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--middleware_dir "${DEPLOY_MIDDLEWARE_DIR}/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"sys_inc")
-			echo "create all_in_one_inc.zip "
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-			mk_otapackage.py sys_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py middleware_pkg_inc "${@:2}"
 			;;
 		"clone")
-			echo "create clone.zip "
-			mk_otapackage.py pkg_signed_clone \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py clone_pkg_signed "${@:2}"
 			;;
 		"help")
 			print_help
@@ -600,6 +467,7 @@ function build_cleanall
 	echo "==========Start clean all module==========="
 
 
+	bash ${HR_TOP_DIR}/optee/build.sh clean
 	bash ${HR_TOP_DIR}/uboot/build.sh clean
 
 	# save PATH
@@ -724,6 +592,8 @@ function build_all
 	build_toolchain
 
 	paral_build.py build all
+	# print compile warning
+	print_warning
 
 	# make image
 	build_img all
@@ -732,6 +602,20 @@ function build_all
 
 	build_symbols
 	build_misc
+	# print img pack warning
+	print_warning
+
+	# finish
+	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
+	echo "******************************"
+	echo "* Log path: "
+	echo "* Compile log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 2 | tail -n 1)"
+	echo "* img package log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 1)"
+	echo "* Package log path: $(ls -td "${OUTPUT_LOG_DIR}"/package.log)"
+	echo "******************************"
+	echo "******************************"
+	echo "       build all OK !!!"
+	echo "******************************"
 }
 
 # build disk projects
@@ -767,6 +651,8 @@ function build_disk
 	build_toolchain
 
 	paral_build.py build all
+	# print compile warning
+	print_warning
 
 	# make image
 	build_img disk
@@ -775,6 +661,20 @@ function build_disk
 
 	build_symbols
 	build_misc
+	# print img pack warning
+	print_warning
+
+    # finish
+	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
+    echo "******************************"
+    echo "* Log path: "
+	echo "* Compile log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 2 | tail -n 1)"
+	echo "* img package log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 1)"
+    echo "* Package log path: $(ls -td "${OUTPUT_LOG_DIR}"/package.log)"
+    echo "******************************"
+    echo "******************************"
+    echo "       build all OK !!!"
+    echo "******************************"
 }
 
 ####################################entry to build##########################################
@@ -830,12 +730,6 @@ if [[ $(type -t build_"$1") == function ]];then
 	echo "processing option: $1"
 	if [ -z "$is_in_docker" -a "$1" != "docker" ];then
 		. envsetup.sh full
-	fi
-	if [ -n "$is_in_docker" ] || [ -f /.dockerenv ]; then
-		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/pbdpclient.conf /etc/client_library_sdk/pbdpclient.conf
-		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/ecupkiclient.conf /etc/client_library_sdk/ecupkiclient.conf
-		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/signingclient.conf /etc/client_library_sdk/signingclient.conf
-		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/cbdpclient.conf /etc/client_library_sdk/cbdpclient.conf
 	fi
 	build_"$1" "${@:2}"
 else
