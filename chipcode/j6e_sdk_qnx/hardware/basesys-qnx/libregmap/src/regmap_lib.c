@@ -35,9 +35,7 @@
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
-#define DEVICE_EER  (-1)/**< device no exist*/
-#define NAME_LENGTH (64u)
-#define REGMAP_FILE "/dev/regmap"
+#define REGMAP_FILE "/dev/regmap" /**< regmap device file */
 
 /******************************************************************************/
 /*--------------------------------Enumerations--------------------------------*/
@@ -54,6 +52,7 @@
 /******************************************************************************/
 /*---------------------------- Global variables  -----------------------------*/
 /******************************************************************************/
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct regmap_config syscon_regmap_config = {
 	.reg_bits = 32,
 	.val_bits = 32,
@@ -273,13 +272,29 @@ void regmap_exit(struct regmap *map)
 }
 #endif
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap init
+ *
+ * @param[in] init_info: regmap init information.
+ *
+ * @return the structure of regmap, return NULL when failure
+ *
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static struct regmap* _regmap_init(struct regmap_ioc_init *init_info)
 {
 	int32_t ret = 0;
 	int32_t fd = 0;
 	struct regmap *regmap_new = NULL;
 
-	if (!init_info) {
+	if (init_info == NULL) {
 		regmap_err("init_info is NULL\n");
 		return NULL;
 	}
@@ -296,9 +311,9 @@ static struct regmap* _regmap_init(struct regmap_ioc_init *init_info)
 		close(fd);
 		return NULL;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	regmap_new = osal_calloc(1, sizeof(struct regmap));
-	if (!regmap_new) {
+	if (regmap_new == NULL) {
 		regmap_err("Can not alloc memory: %s\n", strerror(errno));
 		close(fd);
 		return NULL;
@@ -311,36 +326,44 @@ static struct regmap* _regmap_init(struct regmap_ioc_init *init_info)
 	return regmap_new;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 struct regmap *syscon_ipc_node_to_regmap(struct device_node *np, uint32_t idx)
 {
 	struct regmap_ioc_init init_info = {0};
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct regmap *regmap = NULL;
 
-	if (!np) {
+	if (np == NULL) {
 		regmap_err("np is NULL!\n");
 		return NULL;
 	}
 
 	init_info.type = REGMAP_INIT_IPC;
-	init_info.dts_index = idx;
+	init_info.dts_index = (int)idx;
 	init_info.node_id = np->index;
 
 	regmap = _regmap_init(&init_info);
-	if (!regmap) {
+	if (regmap == NULL) {
 		regmap_err("regmap init error!\n");
 	}
 
-	regmap->ops_type = REGMAP_OPS_TYPE_IOCTL;
+	regmap->ops_type = (int)REGMAP_OPS_TYPE_IOCTL;
 
 	return regmap;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 struct regmap *syscon_tee_node_to_regmap(struct device_node *np)
 {
 	struct regmap_ioc_init init_info = {0};
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct regmap *regmap = NULL;
 
-	if (!np) {
+	if (np == NULL) {
 		regmap_err("np is NULL!\n");
 		return NULL;
 	}
@@ -349,11 +372,11 @@ struct regmap *syscon_tee_node_to_regmap(struct device_node *np)
 	init_info.node_id = np->index;
 
 	regmap = _regmap_init(&init_info);
-	if (!regmap) {
+	if (regmap == NULL) {
 		regmap_err("regmap init error!\n");
 	}
 
-	regmap->ops_type = REGMAP_OPS_TYPE_IOCTL;
+	regmap->ops_type = (int)REGMAP_OPS_TYPE_IOCTL;
 
 	return regmap;
 }
@@ -400,6 +423,8 @@ struct regmap *syscon_node_to_regmap(struct device_node *np)
 	return regmap;
 }
 #else
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct regmap *syscon_node_to_regmap(struct device_node *dev_node)
 {
 	struct regmap_config syscon_config = syscon_regmap_config;
@@ -408,6 +433,7 @@ struct regmap *syscon_node_to_regmap(struct device_node *dev_node)
 	uint64_t reg_size = 0;
 	void *reg_base = NULL;
 	struct device *dev = NULL;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct regmap *regmap = NULL;
 
 	regmap_dbg("dev_node:%s\n", dev_node->full_name);
@@ -418,35 +444,36 @@ struct regmap *syscon_node_to_regmap(struct device_node *dev_node)
 	}
 
 	reg_addr = res.start;
-	reg_size = res.end - res.start + 1;
+	reg_size = res.end - res.start + 1UL;
 
 	regmap_dbg("regmap mmio name:%s reg_addr:0x%lx, reg_size:0x%lx\n", 
 					dev_node->name, reg_addr, reg_size);
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	dev = osal_calloc(1, sizeof(*dev));
-	if (!dev) {
+	if (dev == NULL) {
 		regmap_err("No memory left!\n");
 		return NULL;
 	}
 
 	reg_base = osal_iomap(reg_addr, reg_size);
-	if (!reg_base) {
+	if (reg_base == NULL) {
 		regmap_err("osal_iomap error!\n");
 		osal_free(dev);
 		return NULL;
 	}
 
-	syscon_config.max_register = reg_size - 4;
+	syscon_config.max_register = (unsigned int)reg_size - 4U;
 	syscon_config.name = "regmap_mmio";
 
 	regmap = regmap_init_mmio(dev, reg_base, &syscon_config);
-	if (!regmap) {
+	if (regmap == NULL) {
 		regmap_err("regmap_init_mmio error\n");
 		osal_free(dev);
 		return NULL;
 	}
 
-	regmap->ops_type = REGMAP_OPS_TYPE_NATIVE;
+	regmap->ops_type = (int)REGMAP_OPS_TYPE_NATIVE;
 
 	regmap_dbg("regmap addr:0x%x\n", regmap);
 

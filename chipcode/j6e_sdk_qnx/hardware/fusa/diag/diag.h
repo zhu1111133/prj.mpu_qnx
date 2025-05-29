@@ -184,11 +184,7 @@ static inline s64 ktime_to_us(const ktime_t kt)
 #define DIAG_MCORE_VERSION_LEN 12
 #define DIAG_MCORE_VERSION_NUMBER_LEN 9
 #define DIAG_POLLING_CHECK_TIME (3 * HZ)
-#if defined __QNX__
-#define DIAG_DEFAULT_PERIOD_CHECK_TIME 600 //ms
-#else
 #define DIAG_DEFAULT_PERIOD_CHECK_TIME 100 //ms
-#endif
 
 extern int32_t diag_is_ready(void);
 #ifndef NETLINK_DIAG
@@ -492,18 +488,16 @@ void diag_send_open_switch(void);
 void diag_send_close_switch(void);
 void diag_ncf_thread_handle_and_move(void);
 void diag_cf_thread_handler(void);
-void diag_execute_polling_case(void);
 void diag_handle_resource_init(void);
-void diag_kernelsapce_selfcheck_result(uint16_t module_id);
+
+int32_t diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status);
+int32_t diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t payload[MAX_PAYLOAD_SIZE]);
 
 int32_t  diag_probe_inter(void);
 #ifdef __linux__
 int32_t  diag_remove_inter(void);
 int32_t diag_suspend_inter(void);
+void diag_execute_polling_case(void);
 #endif
 int32_t diag_polling_check_service_init(void);
-
-#if defined __QNX__
-void* diag_qnx_kernelsapce_selfcheck_result(void *arg);
-#endif
 #endif  /* end of __DIAGNOSE_DRIVER_HOBOT_H__ */

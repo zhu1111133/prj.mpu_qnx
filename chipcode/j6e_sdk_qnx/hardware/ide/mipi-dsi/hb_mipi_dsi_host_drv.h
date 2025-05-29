@@ -1,8 +1,13 @@
-/***
- *                     COPYRIGHT NOTICE
- *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
- *                   All rights reserved.
- ***/
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Copyright (c) 2016, Fuzhou Rockchip Electronics Co., Ltd
+ * Copyright (C) STMicroelectronics SA 2017
+ *
+ * Modified by Philippe Cornu <philippe.cornu@st.com>
+ * This generic Synopsys DesignWare MIPI DSI host driver is based on the
+ * Rockchip version from rockchip/dw-mipi-dsi.c with phy & bridge APIs.
+ * Horizon Robotics Co., Ltd. Modified it for hb_mipi
+ */
 #ifndef HOBOT_MIPI_DSI_TX_DRV_H
 #define HOBOT_MIPI_DSI_TX_DRV_H
 

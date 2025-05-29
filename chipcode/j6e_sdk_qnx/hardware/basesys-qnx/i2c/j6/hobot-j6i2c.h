@@ -13,16 +13,12 @@
 #include "pinctrl-client.h"
 #include "hobot-j6i2c-recovery.h"
 
-#define HOBOT_J6I2C_TIMEOUT		2500000*50 /* at least 2.5ms*50 */
+#define HOBOT_J6I2C_TIMEOUT		5000000*100 /* wait interrupt timeout 5ms*100 */
 
 #ifndef BIT
 #define BIT(x)              (1 << x)
 #endif
 struct i2c_bus_recovery_info;
-enum {
-	i2c_normal_verbose,
-	i2c_debug_verbose,
-};
 
 /*
  * Create a contiguous bitmask starting at bit position @l and ending at
@@ -30,7 +26,7 @@ enum {
  * GENMASK_ULL(39, 21) gives us the 64bit vector 0x000000ffffe00000.
  */
 #define GENMASK(h, l) \
-	(((~0UL) - (1UL << (l)) + 1) & (~0UL >> (BITS_PER_LONG - 1 - (h))))
+	(((~0UL) - (1UL << (l)) + 1UL) & (~0UL >> (BITS_PER_LONG - 1 - (h))))
 
 #ifdef ARRAY_SIZE
 #undef ARRAY_SIZE	/* PRQA S 0841 */
@@ -330,7 +326,7 @@ enum {
  * values than the one computed based only on the input clock frequency.
  * Leave them to be %0 if not used.
  */
-typedef struct _hobot_j6i2c_t {
+struct _hobot_j6i2c_t {
 	struct device		dev;
     uint32_t			physbase;
     uintptr_t           regbase;
@@ -339,7 +335,8 @@ typedef struct _hobot_j6i2c_t {
     uint32_t			slave_addr;
     i2c_addrfmt_t       slave_addr_fmt;
     int32_t				intr;
-    int32_t				verbose;
+    //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+	int32_t				verbose;
 	struct clk			*i2c_pclk; /* peripheral clock */
 	struct reset_control *i2c_rst;
 	uint32_t			(*get_clk_rate_khz) (const struct _hobot_j6i2c_t *dev);
@@ -393,11 +390,6 @@ typedef struct _hobot_j6i2c_t {
     mtx_t			kfifo_mutex;
     uint64_t             whitelist_low;
     uint64_t             whitelist_high;
-	int32_t				txdebug;
-	int32_t				rx_debug;
-	int32_t				stopdebug;
-	int32_t				txabot;
-	int32_t				intrcnt;
 #endif
 #ifdef CONFIG_I2C_STL
     u32 module_id;
@@ -405,13 +397,14 @@ typedef struct _hobot_j6i2c_t {
     bool is_assert;
 #endif
 
-}hobot_j6i2c_t;
+};
 
 /**
  * hobot_j6i2c_readl - read the i2c register
  * @dev: the data point of hobot_j6i2c_t
  * @offset: the offset of i2c register
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 uint32_t hobot_j6i2c_readl(const hobot_j6i2c_t *dev, uint32_t offset);
 
 /**
@@ -420,6 +413,7 @@ uint32_t hobot_j6i2c_readl(const hobot_j6i2c_t *dev, uint32_t offset);
  * @b: the value will be write to the register
  * @offset: the offset of i2c register
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_writel(const hobot_j6i2c_t *dev, uint32_t val, uint32_t offset);
 
 /**
@@ -427,6 +421,7 @@ void hobot_j6i2c_writel(const hobot_j6i2c_t *dev, uint32_t val, uint32_t offset)
  *
  * For detail "2.15 IC_CLK Frequency Configuration"
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 uint32_t hobot_j6i2c_scl_hcnt(uint32_t ic_clk, uint32_t tSYMBOL, uint32_t tf, uint32_t cond, uint32_t offset);
 
 /**
@@ -434,6 +429,7 @@ uint32_t hobot_j6i2c_scl_hcnt(uint32_t ic_clk, uint32_t tSYMBOL, uint32_t tf, ui
  *
  * For detail "2.15 IC_CLK Frequency Configuration"
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 uint32_t hobot_j6i2c_scl_lcnt(uint32_t ic_clk, uint32_t tLOW, uint32_t tf, uint32_t offset);
 
 /**
@@ -444,6 +440,7 @@ uint32_t hobot_j6i2c_scl_lcnt(uint32_t ic_clk, uint32_t tLOW, uint32_t tf, uint3
  * if enable = 0 the i2c controller will be disabled
  * and if enable = 1 it will be enabled.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_enable(const hobot_j6i2c_t *dev, uint32_t enable);
 
 /**
@@ -454,6 +451,7 @@ void hobot_j6i2c_enable(const hobot_j6i2c_t *dev, uint32_t enable);
  * It is same to hobot_j6i2c_enable, but it will read i2c status
  * register to make sure the status.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_enable_and_wait(const hobot_j6i2c_t *dev, uint32_t enable);
 
 /**
@@ -462,6 +460,7 @@ void hobot_j6i2c_enable_and_wait(const hobot_j6i2c_t *dev, uint32_t enable);
  *
  * It's is not i2c clk, it's i2c module clk.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 uint32_t hobot_j6i2c_clk_rate(const hobot_j6i2c_t *dev);
 
 
@@ -471,12 +470,14 @@ uint32_t hobot_j6i2c_clk_rate(const hobot_j6i2c_t *dev);
  * @prepare: true of false
  * It's is not i2c clk, it's i2c module clk.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_prepare_clk(const hobot_j6i2c_t *dev, bool prepare);
 
 /**
  * hobot_j6i2c_wait_bus_not_busy - Waiting for bus not busy
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_wait_bus_not_busy(const hobot_j6i2c_t *dev);
 
 /**
@@ -485,7 +486,8 @@ int32_t hobot_j6i2c_wait_bus_not_busy(const hobot_j6i2c_t *dev);
  *
  * Tx transfer abort and check the reason.
  */
-int32_t hobot_j6i2c_handle_tx_abort(const hobot_j6i2c_t *dev);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+int32_t hobot_j6i2c_handle_tx_abort(hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_disable - disable i2c
@@ -493,55 +495,65 @@ int32_t hobot_j6i2c_handle_tx_abort(const hobot_j6i2c_t *dev);
  *
  * Like hobot_j6i2c_enable_and_wait, but it will also clear interrupt
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_disable(const hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_disable_int - disable i2c interrupt
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_disable_int(const hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_read_comp_param - get i2c compat parameter
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 uint32_t hobot_j6i2c_read_comp_param(const hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_wait_xfer_completion - wait xfer completeion
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_wait_xfer_completion(hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_parse_options - parse i2c driver parameters
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_parse_options(hobot_j6i2c_t *dev, int32_t argc, char *argv[]);
 
 /**
  * hobot_j6i2c_xfer - i2c data xfer
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num);
 
 /**
  * hobot_j6i2c_master_probe - init i2c master
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_master_probe(hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_init i2c master
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hobot_j6i2c_init_master(hobot_j6i2c_t *dev);
 
 /**
  * hobot_j6i2c_recover_bus
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_recover_bus(const hobot_j6i2c_t *dev);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_isr(hobot_j6i2c_t *dev);
 
 

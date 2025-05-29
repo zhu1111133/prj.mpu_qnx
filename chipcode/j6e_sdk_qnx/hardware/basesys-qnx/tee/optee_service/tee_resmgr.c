@@ -45,6 +45,7 @@
 #include "of_fdt.h"
 
 #include "tee_supplicant.h"
+#include "osal_log_ctx.h"
 
 #define TEE_IOCTL_PARAM_SIZE(x) (sizeof(struct tee_param) * (x))
 
@@ -55,6 +56,7 @@ struct tee_context *teedev_open(struct tee_device *teedev)
 
     if (!tee_device_get(teedev))
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
         return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -79,6 +81,7 @@ err:
     osal_kfree(ctx);
     tee_device_put(teedev);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
     return ERR_PTR(rc);
 }
 
@@ -208,7 +211,7 @@ static int tee_ioctl_shm_alloc(struct tee_context *ctx,
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
         shm = idr_find(&ctx->teedev->idr, data.id);
         if (NULL == shm) {
-            osal_pr_err("Get shm failed\n");
+            osal_pr_err("[%s:%d] Get shm failed\n", __func__, __LINE__);
 		    return -EFAULT;
         }
         tee_shm_put(shm);
@@ -424,7 +427,7 @@ static int tee_ioctl_open_session(struct tee_context *ctx,
 
 	if (arg.clnt_login >= TEE_IOCTL_LOGIN_REE_KERNEL_MIN &&
 	    arg.clnt_login <= TEE_IOCTL_LOGIN_REE_KERNEL_MAX) {
-		osal_pr_debug("login method not allowed for user-space client\n");
+		osal_pr_debug("[%s:%d] login method not allowed for user-space client\n", __func__, __LINE__);
 		rc = -EPERM;
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
@@ -652,7 +655,7 @@ static int tee_ioctl_supp_recv(struct tee_context *ctx,
 	u32 num_params;
 	u32 func;
 
-    iofunc_attr_unlock(&ctx->teedev->tcdev.iofunc_attr);
+    /* iofunc_attr_unlock(&ctx->teedev->tcdev.iofunc_attr); */
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!ctx->teedev->desc->ops->supp_recv)
@@ -708,7 +711,7 @@ static int tee_ioctl_supp_recv(struct tee_context *ctx,
 		return -EFAULT;
 out:
 	osal_free(params);
-    iofunc_attr_lock(&ctx->teedev->tcdev.iofunc_attr);
+    /* iofunc_attr_lock(&ctx->teedev->tcdev.iofunc_attr); */
 	return rc;
 }
 
@@ -774,7 +777,7 @@ static int tee_ioctl_supp_send(struct tee_context *ctx,
 	u32 num_params;
 	u32 ret;
 
-    iofunc_attr_unlock(&ctx->teedev->tcdev.iofunc_attr);
+    /* iofunc_attr_unlock(&ctx->teedev->tcdev.iofunc_attr); */
 	/* Not valid for this driver */
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
@@ -818,7 +821,7 @@ static int tee_ioctl_supp_send(struct tee_context *ctx,
 	rc = ctx->teedev->desc->ops->supp_send(ctx, ret, num_params, params);
 out:
 	osal_free(params);
-    iofunc_attr_lock(&ctx->teedev->tcdev.iofunc_attr);
+    /* iofunc_attr_lock(&ctx->teedev->tcdev.iofunc_attr); */
 	return (int)rc;
 }
 
@@ -919,13 +922,13 @@ static int QNX_priv_enable()
 	ret = procmgr_ability(0, PROCMGR_AID_MEM_PHYS |PROCMGR_AID_IO | PROCMGR_AOP_ALLOW |
 			PROCMGR_ADN_ROOT | PROCMGR_AID_EOL);
 	if(ret != EOK) {
-		osal_pr_err("res not ok, res %d\n", ret);
+		osal_pr_err("[%s:%d] res not ok, res %d\n", __func__, __LINE__, ret);
 		return ret;
 	}
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	ret = ThreadCtl(_NTO_TCTL_IO_PRIV , 0);
 	if(ret != EOK) {
-		osal_pr_err("res not ok, errno %d\n", errno);
+		osal_pr_err("[%s:%d] res not ok, errno %d\n", __func__, __LINE__, errno);
 		return ret;
 	}
 	return ret;
@@ -954,13 +957,13 @@ static void files_set_limit(void)
     x = setrlimit(RLIMIT_NOFILE, &lim);
     if (x != 0) {
         if (euid == 0) {
-            osal_pr_err("setting max > hard limit should have succeeded (euid "
-             "is 0).  Err: %s\n", strerror(errno));
+            osal_pr_err("[%s:%d] setting max > hard limit should have succeeded (euid "
+             "is 0).  Err: %s\n", __func__, __LINE__, strerror(errno));
             errno = 0;
         }
     } else if (euid != 0) {
-        osal_pr_err("setting max > hard limit should have failed (euid "
-            "is %d, not 0).\n", euid);
+        osal_pr_err("[%s:%d] setting max > hard limit should have failed (euid "
+            "is %d, not 0).\n", __func__, __LINE__, euid);
     } else {
         //do nothing
     }
@@ -968,6 +971,7 @@ static void files_set_limit(void)
     return;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int main(int argc, char **argv)
 {
     int ret;
@@ -977,46 +981,47 @@ int main(int argc, char **argv)
     files_set_limit();
 
 	if (QNX_priv_enable()) {
-        osal_pr_err("QNX_priv_enable failed!\n");
+        osal_pr_err("[%s:%d] QNX_priv_enable failed!\n", __func__, __LINE__);
         return -EINVAL;
 	}
 
     pdev = qnx_drv_register_device("optee", NULL, optee_probe);
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     if (pdev) {
-		osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
+		osal_pr_info("[%s:%d] pdev->name:%s, node_name:%s\n", __func__, __LINE__,
+                pdev->name, pdev->dev.of_node->name);
 	} else {
-		osal_pr_err("Can not find optee device\n");
+		osal_pr_err("[%s:%d] Can not find optee device\n", __func__, __LINE__);
         return EXIT_FAILURE;
 	}
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     optee = (struct optee_r *)dev_get_drvdata(&pdev->dev);
-	osal_pr_info("optee_init success!\n");
+	osal_pr_info("[%s:%d] optee_init success!\n", __func__, __LINE__);
 
     ret = qnx_drv_register_ops(&optee->teedev->tcdev, optee->teedev->name,
             0, &optee_iofunc_ops);
 	if(ret != EOK) {
         qnx_drv_unregister(&optee->teedev->tcdev);
-		osal_pr_err("clnt dev init error, errno %d\n", errno);
+		osal_pr_err("[%s:%d] clnt dev init error, errno %d\n", __func__, __LINE__, errno);
 		return ret;
 	}
 
-    ret = qnx_drv_register_ops(&optee->supp_teedev->tcdev, optee->supp_teedev->name,
+    ret = qnx_drv_register_ops_unlocked(&optee->supp_teedev->tcdev, optee->supp_teedev->name,
             1, &optee_iofunc_ops);
 	if(ret != EOK) {
         qnx_drv_unregister(&optee->supp_teedev->tcdev);
-		osal_pr_err("supp dev init error, errno %d\n", errno);
+		osal_pr_err("[%s:%d] supp dev init error, errno %d\n", __func__, __LINE__, errno);
 		return ret;
 	}
-	osal_pr_info("optee register success!\n");
+	osal_pr_info("[%s:%d] optee register success!\n", __func__, __LINE__);
 
     while(1) {
         osal_msleep(1000 * 10);
     }
 
 #if 0
-	osal_pr_info("optee resource manager runing!\n");
+	osal_pr_info("[%s:%d] optee resource manager runing!\n", __func__, __LINE__);
 	return EXIT_SUCCESS;
 #endif
 }

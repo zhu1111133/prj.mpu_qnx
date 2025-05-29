@@ -31,10 +31,15 @@
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 void mipi_csi_init(void)
 {
 	int ret;
 	ret = hobot_mipi_csi_module_init();
 	if (ret < 0)
 		mipi_err(NULL, "%s fail\n", __func__);
+}
+void mipi_csi_deinit(void)
+{
+	hobot_mipi_csi_module_exit();
 }

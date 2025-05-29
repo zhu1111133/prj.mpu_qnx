@@ -134,7 +134,6 @@ int32_t camera_dev_open(struct sensor_device_s *sen)
 	if (p_user->open_cnt == 0U) {
 		osal_mutex_init(&p_user->ops_mutex); /* PRQA S 3334 */ /* mutex_init macro */
 		osal_waitqueue_init(&p_user->pre_wq);
-		p_user->evu_wq.attr = &sen->osdev.miscdev.cdev.iofunc_attr;
 		osal_waitqueue_init(&p_user->evu_wq);
 		osal_waitqueue_init(&p_user->stop_wq);
 		osal_waitqueue_init(&p_user->ctrl_wq);
@@ -152,7 +151,6 @@ int32_t camera_dev_open(struct sensor_device_s *sen)
 		p_user->stop_wait = 0U;
 		p_user->ctrl_wait = 0U;
 		p_user->devflag = 0U;
-		p_user->evu_wake_count = 0U;
 	}
 	p_user->open_cnt++;
 	osal_mutex_unlock(&p_user->open_mutex);
@@ -177,6 +175,7 @@ int32_t camera_dev_open(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_dev_release(struct sensor_device_s *sen)
 {
 
@@ -287,6 +286,9 @@ void sensor_ctrl_done_wait(struct sensor_device_s *sen, uint32_t wait_done_ms)
 	p_user->ctrl_wait = 1U;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	ret = osal_wait_event_interruptible_timeout(p_user->ctrl_wq,
 			(p_user->ctrl_wait == 0U), wait_done_ms);
 	ts_out = osal_time_get_ns();
@@ -350,6 +352,7 @@ static void sensor_ctrl_done_wake_up(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void sensor_frame_end_stop_wait_delay(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user;
@@ -396,6 +399,7 @@ static void sensor_frame_end_stop_wait_delay(struct sensor_device_s *sen)
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 void sensor_frame_end_stop_wait(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user;
@@ -418,7 +422,9 @@ void sensor_frame_end_stop_wait(struct sensor_device_s *sen)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	ret = osal_wait_event_interruptible_timeout(p_user->stop_wq,
 			(frame->event == (uint32_t)SENSOR_FRAME_END), pa->stop_wait_ms);
 	p_user->stop_wait = 0U;
@@ -542,6 +548,7 @@ uint32_t sensor_frame_count_get(struct sensor_device_s *sen, sensor_frame_type_t
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void sensor_fps_record(struct sensor_device_s *sen, uint32_t count, uint64_t ts_ns)
 {
 	struct os_dev *dev = &sen->osdev;
@@ -787,6 +794,7 @@ void sensor_frame_event_record(struct sensor_device_s *sen, enum _sensor_frame_e
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 void sensor_frame_2a_record(struct sensor_device_s *sen, uint32_t step)
 {
 	struct sensor_frame_s *frame;
@@ -974,6 +982,7 @@ int32_t sensor_frame_2a_check(struct sensor_device_s *sen, uint32_t id)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t sensor_ctrl_mode_set(struct sensor_device_s *sen, uint32_t ctrl_mode)
 {
 	struct sensor_param_s *pa;
@@ -1053,6 +1062,7 @@ uint32_t sensor_ctrl_mode_get(struct sensor_device_s *sen)
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t  ret = 0;
@@ -1124,6 +1134,7 @@ int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long ar
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_set_ae_share(struct sensor_device_s *sen, unsigned long arg)
 {
 	struct sensor_user_s *p_user;
@@ -1172,6 +1183,7 @@ int32_t camera_set_ae_share(struct sensor_device_s *sen, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_set_input_param(struct sensor_device_s *sen, unsigned long arg)
 {
 	struct sensor_user_s *p_user;
@@ -1265,7 +1277,7 @@ static void sensor_deinit_done(struct sensor_device_s *des)
  * @callergraph
  * @design
  */
-static void sensor_ev_cancel(struct sensor_device_s *sen)
+void sensor_ev_cancel(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user = &sen->muser;
 	struct os_dev * dev = &sen->osdev;
@@ -1274,12 +1286,8 @@ static void sensor_ev_cancel(struct sensor_device_s *sen)
 	if (p_user->ev_state != (uint32_t)SEN_EV_STATE_DEFAULT) {
 		sen_debug(dev, "cancel wake evu %d evk %d\n", p_user->evu_wait, p_user->evk_wait);
 		p_user->ev_state = (uint32_t)SEN_EV_STATE_CANCEL;
-#ifdef __linux__
 		for (i = 0U; i < p_user->evu_wait; i++)
 			osal_wake_up(&p_user->evu_wq);
-#elif defined(__QNX__)
-		osal_wake_up_all_poll(&p_user->evu_wq);
-#endif
 		for (i = 0U; i < p_user->evk_wait; i++)
 			osal_wake_up(&p_user->evk_wq);
 	}
@@ -1306,23 +1314,17 @@ static void sensor_ev_nop_wake(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user = &sen->muser;
 	struct os_dev * dev = &sen->osdev;
-	uint32_t i;
 
 	if (p_user->ev_state != (uint32_t)SEN_EV_STATE_DEFAULT) {
 		sen_info(dev, "nop wake %s evu %d\n", g_sen_ev_state_names[p_user->ev_state], p_user->evu_wait);
 		p_user->ev_state = (uint32_t)SEN_EV_STATE_NOP_WAKE;
-#ifdef __linux__
-		for (i = 0U; i < p_user->evu_wait; i++)
+		for (int32_t i = 0U; i < p_user->evu_wait; i++)
 			osal_wake_up(&p_user->evu_wq);
-#elif defined(__QNX__)
-		osal_wake_up_all_poll(&p_user->evu_wq);
-#endif
 	}
 
 	return;
 }
 
-#ifdef __linux__
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -1363,6 +1365,7 @@ static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *e
 			p_user->evu_wait);
 	}
 	osal_mutex_unlock(&p_user->ops_mutex);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	ret = osal_wait_event_interruptible(p_user->evu_wq,
 			((p_user->ev_state == (uint32_t)SEN_EV_STATE_CANCEL) ||
 			 (p_user->ev_state == (uint32_t)SEN_EV_STATE_NOP_WAKE) ||
@@ -1390,50 +1393,6 @@ static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *e
 
 	return 0;
 }
-#elif defined(__QNX__)
-/**
- * @NO{S10E02C08}
- * @ASIL{B}
- * @brief sensor operation user wait (in nutex lock)
- *
- * @param[in] sen: sensor device struct
- * @param[out] ev_info: the opreation info to get
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *ev_info)
-{
-	struct sensor_user_s *p_user = &sen->muser;
-	struct os_dev * dev = &sen->osdev;
-	int32_t ret = 0;
-
-	p_user->evu_wait++;
-	if ((p_user->ev_state == (uint32_t)SEN_EV_STATE_DEFAULT) ||
-		(p_user->ev_state == (uint32_t)SEN_EV_STATE_NOP_WAKE) ||
-		(p_user->ev_state == (uint32_t)SEN_EV_STATE_CANCEL) ||
-		(p_user->ev_state == (uint32_t)SEN_EV_STATE_FINISH)) {
-		sen_info(dev, "%s: %s to %s %d", __func__,
-			g_sen_ev_state_names[p_user->ev_state],
-			g_sen_ev_state_names[SEN_EV_STATE_WAIT],
-			p_user->evu_wait);
-		p_user->ev_state = (uint32_t)SEN_EV_STATE_WAIT;
-	}
-
-	p_user->ev_store.ev_info = p_user->ev_info;
-	p_user->ev_store.ev_state = p_user->ev_state;
-	memcpy(ev_info, &p_user->ev_store, sizeof(sensor_event_info_t));
-
-	return ret;
-}
-#endif
 
 /**
  * @NO{S10E02C08}
@@ -1551,9 +1510,13 @@ int32_t camera_init_req(struct sensor_device_s *sen, unsigned long arg)
 		if (timeout_ms != 0U) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			osal_wait_event_interruptible_timeout(p_user->pre_wq,
 				p_user->pre_done, timeout_ms);
 		} else {
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			osal_wait_event_interruptible(p_user->pre_wq, p_user->pre_done);
 		}
 		osal_mutex_lock(&p_user->ops_mutex);
@@ -1668,6 +1631,7 @@ int32_t camera_init_result(struct sensor_device_s *sen, unsigned long arg)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_deinit_req(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1739,6 +1703,7 @@ int32_t camera_deinit_req(struct sensor_device_s *sen, unsigned long arg)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_start(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1789,6 +1754,7 @@ int32_t camera_start(struct sensor_device_s *sen, unsigned long arg)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_stop(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1842,6 +1808,7 @@ int32_t camera_stop(struct sensor_device_s *sen, unsigned long arg)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_event_get(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1897,6 +1864,7 @@ int32_t camera_event_get(struct sensor_device_s *sen, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_event_put(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t ret = 0, result = 0;
@@ -1952,6 +1920,7 @@ int32_t camera_event_put(struct sensor_device_s *sen, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_update_ae_info(struct sensor_device_s *sen, unsigned long arg)
 {
 	struct sensor_user_s *p_user;
@@ -1998,6 +1967,7 @@ int32_t camera_update_ae_info(struct sensor_device_s *sen, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_set_intrinsic_param(struct sensor_device_s *sen,
 		unsigned long arg)
 {
@@ -2064,6 +2034,8 @@ int32_t camera_get_intrinsic_param(struct sensor_device_s *sen,
 		iparam_timeout_ms = pa->iparam_timeout_ms;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		ret = osal_wait_event_interruptible_timeout(p_user->usr_info_wq,
 			p_user->devflag, iparam_timeout_ms);
 		if (p_user->devflag == 0u) {

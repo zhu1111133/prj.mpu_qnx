@@ -1,55 +1,34 @@
-#!/bin/bash
+#!/bin/ksh
 
-echo "/etc/init.d/pre_shudown.sh"
-
+echo "/etc/init.d/pre_shutdown.sh"
+stl_service_tool -F 10 -o 2
 sync
 
-# shut leds process
-slay leds
+killall -s SIGKILL -f wdtkick
+killall -s SIGKILL -f dumper
 
-sync
+if [ -x /app/deinit.sh ];then
+	/app/deinit.sh
+fi
 
-# stop process managed by slm
-arr=($(slmctl "active -v" | sort -k 5 -n | awk '{ print $1 }'))
-id=${#arr[@]}
-
-while [ $id -gt 0 ]
+for line in $(ps -ef | grep hobot-log-start | awk '{print $2}')
 do
-	((id-=1))
-	#echo ${arr[$id]}
-	if [ "${arr[$id]}" = "eth" ]; then
-		continue
-	fi
-
-	pid=$(slmctl "active -v" | grep ${arr[$id]} | awk '{ print $5 }')
-
-	slmctl "stop ${arr[$id]}"
-
-	if [ "$pid" == "" ]; then
-		continue
-	fi
-
-	ps | grep $pid > /dev/null
-	if [ $? -eq 0 ];then
-		kill -9 $pid
-	fi
+	kill -9 $line 2>/dev/null
 done
 
-sync
+for line in $(ps -ef | grep hobot-log | awk '{print $2}')
+do
+	kill -9 $line 2>/dev/null
+done
 
-umount /shadowdata
-umount /userdata
-umount /ota
-umount /map
-umount /log
-umount /asw
-umount /opt
-umount /parameter
-umount /firmware
-umount /persist
-umount /calib
-umount /hpa
-umount /backup
-umount /usr/hobot/
-umount /certificate
-# umount /system # libshutdown.a/libhb_shutdown.so in this partition
+for line in $(ps -ef | grep hobot-qnx-log.sh | awk '{print $2}')
+do
+	kill -9 $line 2>/dev/null
+done
+
+killall hsm_log 2>/dev/null
+
+killall -s SIGKILL -f hrut_remoteproc_log
+
+killall -s SIGKILL -f tee-supplicant-emu-rpmb
+

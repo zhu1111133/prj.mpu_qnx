@@ -77,7 +77,7 @@ struct vio_field_def {
 	u8 bit_width;
 	u32 default_val;
 };
-
+void vio_send_irq_missmatch_error(u32 id, u32 hw_id);
 u32 vio_hw_get_reg(const void __iomem *base_addr, const struct vio_reg_def *reg);
 void vio_hw_set_reg(void __iomem *base_addr, const struct vio_reg_def *reg,
 				u32 val);

@@ -2,16 +2,13 @@ j6 I2C Manager
 
 %C [Generic options] [options]
 
-e.g. i2c-j6 -I0
+e.g. i2c-j6 -I0 --u0 -v5
 
 options:
--p addr             port address (Default: 0x43B40000, I2C0)
--i irq              IRQ (Default: 76, I2C0)
--v                  Verbose level (Default: 0, normal mode)
-                    debug mode (1, dump register info)
+-I interface		I2c bus interface, J6M support:0-5
+-v                  Verbose level (Default :6 _SLOG_DEBUG1)
 
 Generic options:
---b bus_speed       Default bus speed. (Default: 100000)
 --m max_msg_len     Minimum length of resmgr receive buffer.
                     (Default: 128 bytes)
 --n nparts          Minimum number of iov_t's in resmgr context.

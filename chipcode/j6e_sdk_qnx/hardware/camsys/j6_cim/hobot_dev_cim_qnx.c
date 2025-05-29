@@ -17,6 +17,8 @@ extern uint32_t g_cim_tp_blank;
 extern struct sensor_cim_ops_s g_cim_sensor_cops;
 extern struct isp_interface_ops g_cim_isp_cops;
 
+
+#define CIM_INTER_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ + 1)
 /**
  * @def MODULE_NAME
  * dirver name
@@ -86,6 +88,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 
 	cim->regs_start = mem_res->start;
 	cim->regs_end = mem_res->end;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	cim->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (cim->base_reg == NULL) {
 		vio_err( "Failed to remap io region(%p)", cim->base_reg);
@@ -107,7 +110,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 		vio_info("[FRT:D] %s max_width defined\n", __func__);
 	} else {
 		vio_info("max_width not define, use default 4096\n");
-		for (int ipi_index = 0; ipi_index < CIM_IPI_MAX_NUM; ipi_index++)
+		for (uint32_t ipi_index = 0; ipi_index < CIM_IPI_MAX_NUM; ipi_index++)
 			cim_cap->max_width[ipi_index] = WIDTH_MAX;
 	}
 	of_property_read_u32_array(dnode, "rdma-support", cim_cap->rdma_support, CIM_IPI_MAX_NUM);
@@ -125,7 +128,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 		vio_err("vin_device_node_init fail\n");
 	}
 
-	ret = vin_node_device_node_init(cim->hw_id);
+	ret = vin_node_device_node_init((u8)cim->hw_id);
 	if (ret < 0) {
 		vio_err("vin_node_device_node_init fail\n");
 		return ret;
@@ -144,6 +147,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 		return ret;
 	}
 	osal_disable_irq((u32)cim->irq);
+	qnx_drv_set_irq_priority(cim->irq, CIM_INTER_SCHED_PRIORITY);
 
 	ret = sysfs_create_group(&pdev->dev.kobj, &cim_attr_group);
 	if (ret < 0) {
@@ -247,21 +251,29 @@ static s32 j6_cim_remove(struct platform_device *pdev)
 }
 
 
-static char cim_of_node[CIM_MAX_NUM][32] = {"cim0", "cim1", "cim4"};
 
 void *cim_thread(void *arg)
 {
+	u32 index;
+	static char cim_of_node[CIM_MAX_NUM][32] = {"cim0", "cim1", "cim4"};
 	int ret = 0;
 	static int node_init = 0;
-	uint32_t index = *(uint32_t *)arg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct camsys_thread_entity* cim_entity = (struct camsys_thread_entity *)arg;
+	if (cim_entity == NULL) {
+		vio_err("cim_entity is null\n");
+		return NULL;
+	}
 	struct platform_device *pdev = NULL;
 	char path[128];
 #ifdef CIM_TIME_SYNC
 	hobot_global_time_init();
 #endif
+
+	index = cim_entity->index;
 	ret = snprintf(path, sizeof(path), "/sys/devices/platform/soc/%s/", cim_of_node[index]);
 	pdev = qnx_drv_register_device_sysfs(cim_of_node[index], NULL, j6_cim_probe, path);
-	if (pdev) {
+	if (pdev != NULL) {
 		vio_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		vio_err("Can not find cim%d device\n", index);
@@ -273,7 +285,10 @@ void *cim_thread(void *arg)
 		if (ret < 0) {
 			vio_err("j6_cim_device_node_init fail\n");
 		}
+		osal_module_param_init(hobot_cim);
 	}
+	cim_entity->func_driver_remove = j6_cim_remove;
+	cim_entity->pdev[index]= pdev;
 	return NULL;
 }
 

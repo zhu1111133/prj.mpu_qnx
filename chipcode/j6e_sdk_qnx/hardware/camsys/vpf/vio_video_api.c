@@ -167,6 +167,7 @@ static s32 vio_subdev_qbuf_cont(struct vio_subdev *vdev, const struct frame_info
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_subdev_qbuf(struct vio_subdev *vdev, const struct frame_info *frameinfo)
 {
 	s32 ret = 0;
@@ -232,6 +233,7 @@ EXPORT_SYMBOL(vio_subdev_qbuf);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_subdev_dqbuf(struct vio_subdev *vdev, struct frame_info *frameinfo)
 {
 	s32 ret = 0;
@@ -594,6 +596,7 @@ static u32 vio_check_frame_drop(struct vio_subdev *vdev)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_done(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -666,6 +669,7 @@ EXPORT_SYMBOL(vio_frame_done);
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_ndone(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -725,11 +729,12 @@ EXPORT_SYMBOL(vio_frame_ndone);
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_predone(struct vio_subdev *vdev, u32 pre)
 {
 	u64 flags = 0;
 	u32 count;
-	enum FrameEventType event;
+	enum FrameEventType event = 0;
 	struct vio_framemgr *framemgr;
 	struct vio_frame *frame;
 	struct vio_node *vnode;

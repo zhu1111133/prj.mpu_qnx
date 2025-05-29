@@ -22,7 +22,7 @@ typedef int64_t osal_atomic_long_t;
  */
 static  inline osal_atomic_t __osal_cmn_atomic_or(osal_atomic_t *target, int32_t value)
 {
-    return __atomic_fetch_or(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_t)__atomic_fetch_or(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -35,7 +35,7 @@ static  inline osal_atomic_t __osal_cmn_atomic_or(osal_atomic_t *target, int32_t
  */
 static  inline osal_atomic_t __osal_cmn_atomic_and(osal_atomic_t *target, int32_t value)
 {
-    return __atomic_fetch_and(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_t)__atomic_fetch_and(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -48,7 +48,7 @@ static  inline osal_atomic_t __osal_cmn_atomic_and(osal_atomic_t *target, int32_
  */
 static  inline osal_atomic_t __osal_cmn_atomic_xor(osal_atomic_t *target, int32_t value)
 {
-    return __atomic_fetch_xor(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_t)__atomic_fetch_xor(target, value, __ATOMIC_SEQ_CST);
 }
 
 
@@ -62,7 +62,7 @@ static  inline osal_atomic_t __osal_cmn_atomic_xor(osal_atomic_t *target, int32_
  */
 static  inline osal_atomic_long_t __osal_cmn_atomic_long_or(osal_atomic_long_t *target, int64_t value)
 {
-    return __atomic_fetch_or(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_long_t)__atomic_fetch_or(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -75,7 +75,7 @@ static  inline osal_atomic_long_t __osal_cmn_atomic_long_or(osal_atomic_long_t *
  */
 static  inline osal_atomic_long_t __osal_cmn_atomic_long_and(osal_atomic_long_t *target, int64_t value)
 {
-    return __atomic_fetch_and(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_long_t)__atomic_fetch_and(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -88,19 +88,19 @@ static  inline osal_atomic_long_t __osal_cmn_atomic_long_and(osal_atomic_long_t 
  */
 static  inline osal_atomic_long_t __osal_cmn_atomic_long_xor(osal_atomic_long_t *target, int64_t value)
 {
-    return __atomic_fetch_xor(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_long_t)__atomic_fetch_xor(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
  * @brief read long value of an atomic variable
  *
- * @param[out]  v: atomic variable pointer to read
+ * @param[out]  var_ptr: atomic variable pointer to read
  *
  * @return long value read from an atomic pointer
  */
-static inline osal_atomic_long_t osal_cmn_atomic_long_read(osal_atomic_long_t *v)
+static inline osal_atomic_long_t osal_cmn_atomic_long_read(osal_atomic_long_t *var_ptr)
 {
-    return __atomic_load_n(v, __ATOMIC_SEQ_CST);
+    return (osal_atomic_long_t)__atomic_load_n(var_ptr, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -113,7 +113,7 @@ static inline osal_atomic_long_t osal_cmn_atomic_long_read(osal_atomic_long_t *v
  */
 static inline osal_atomic_long_t osal_cmn_atomic_long_set(osal_atomic_long_t *target, int64_t value)
 {
-    return __atomic_exchange_n(target, value, __ATOMIC_SEQ_CST);
+    return (osal_atomic_long_t)__atomic_exchange_n(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -126,7 +126,7 @@ static inline osal_atomic_long_t osal_cmn_atomic_long_set(osal_atomic_long_t *ta
  */
 static inline int32_t osal_cmn_atomic_set(osal_atomic_t *target, int32_t value)
 {
-    return __atomic_exchange_n(target, value, __ATOMIC_SEQ_CST);
+    return (int32_t)__atomic_exchange_n(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -139,7 +139,7 @@ static inline int32_t osal_cmn_atomic_set(osal_atomic_t *target, int32_t value)
  */
 static inline int32_t osal_cmn_atomic_add(osal_atomic_t *target, int32_t value)
 {
-    return __atomic_fetch_add(target, value, __ATOMIC_SEQ_CST);
+    return (int32_t)__atomic_fetch_add(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
@@ -152,63 +152,63 @@ static inline int32_t osal_cmn_atomic_add(osal_atomic_t *target, int32_t value)
  */
 static inline int32_t osal_cmn_atomic_sub(osal_atomic_t *target, int32_t value)
 {
-	return __atomic_fetch_sub(target, value, __ATOMIC_SEQ_CST);
+	return (int32_t)__atomic_fetch_sub(target, value, __ATOMIC_SEQ_CST);
 }
 
 /**
  * @brief increase 1 to an atomic variable
  *
- * @param[out]  v: atomic variable pointer to increase
+ * @param[out]  var_ptr: atomic variable pointer to increase
  */
-static inline void osal_cmn_atomic_inc (osal_atomic_t *v)
+static inline void osal_cmn_atomic_inc (osal_atomic_t *var_ptr)
 {
-	osal_cmn_atomic_add(v, 1);
+	osal_cmn_atomic_add(var_ptr, 1);
 }
 
 /**
  * @brief decrease 1 to an atomic variable
  *
- * @param[out]  v: atomic variable pointer to decrease
+ * @param[out]  var_ptr: atomic variable pointer to decrease
  */
-static inline void osal_cmn_atomic_dec (osal_atomic_t *v)
+static inline void osal_cmn_atomic_dec (osal_atomic_t *var_ptr)
 {
-	osal_cmn_atomic_sub(v, 1);
+	osal_cmn_atomic_sub(var_ptr, 1);
 }
 
 /**
  * @brief read integer value of an atomic variable
  *
- * @param[out]  v: atomic variable pointer to read
+ * @param[out]  var_ptr: atomic variable pointer to read
  *
  * @return integer value read from an atomic pointer
  */
-static inline int32_t osal_cmn_atomic_read (osal_atomic_t *v)
+static inline int32_t osal_cmn_atomic_read (osal_atomic_t *var_ptr)
 {
-    return __atomic_load_n(v, __ATOMIC_SEQ_CST);
+    return (int32_t)__atomic_load_n(var_ptr, __ATOMIC_SEQ_CST);
 }
 
 /**
  * @brief decrease 1 to an atomic variable and return the new value
  *
- * @param[out]  v: atomic variable pointer to decrease
+ * @param[out]  var_ptr: atomic variable pointer to decrease
  *
  * @return integer value after decreased 1
  */
-static inline int32_t osal_cmn_atomic_dec_return (osal_atomic_t *v)
+static inline int32_t osal_cmn_atomic_dec_return (osal_atomic_t *var_ptr)
 {
-	return osal_cmn_atomic_sub(v, 1) - 1;
+	return osal_cmn_atomic_sub(var_ptr, 1) - 1;
 }
 
 /**
  * @brief increase 1 to an atomic variable and return the new value
  *
- * @param[out]  v: atomic variable pointer to increase
+ * @param[out]  var_ptr: atomic variable pointer to increase
  *
  * @return integer value after increased 1
  */
-static inline int32_t osal_cmn_atomic_inc_return (osal_atomic_t *v)
+static inline int32_t osal_cmn_atomic_inc_return (osal_atomic_t *var_ptr)
 {
-	return osal_cmn_atomic_add(v, 1) + 1;
+	return osal_cmn_atomic_add(var_ptr, 1) + 1;
 }
 
 #endif

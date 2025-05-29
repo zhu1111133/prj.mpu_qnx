@@ -254,7 +254,8 @@ static void ion_carveout_heap_free(struct ion_buffer *buffer)
 		CACHE_INVAL(&buffer->dev->cinfo, buffer->vaddr, buffer->priv_phys, buffer->size);
 	}
 
-	qnx_buffer_unmap(buffer);
+	//qnx_buffer_unmap(buffer);
+	qnx_buffer_free(buffer);
 	ion_carveout_free(heap, paddr, buffer->size);
 	sg_free_table(table);
 	osal_kfree(table);

@@ -135,6 +135,7 @@ static int sub_alloc(struct idr_r *idp, int *starting_id, struct idr_layer **pa)
 		bm = ~p->bitmap;
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[ARRAY_VS_SINGLETON:SUPPRESS], ## violation reason ARRAY_VS_SINGLETON_01
+        //coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_03
 		m = (int)osal_find_next_bit(&bm, IDR_SIZE, (unsigned long)n);
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if (m == IDR_SIZE) {
@@ -380,7 +381,8 @@ static void sub_remove(struct idr_r *idp, int shift, int id)
 		if (!*paa)
 			idp->layers = 0;
 	} else {
-		osal_pr_info("idr_remove called for id=%d which is not allocated.\n", id);
+		osal_pr_info("[%s:%d] idr_remove called for id=%d which is not allocated.\n",
+                __func__, __LINE__, id);
 	}
 }
 
@@ -462,6 +464,7 @@ void idr_remove_all(struct idr_r *idp)
 				free_layer(idp, p);
 			}
 			n += IDR_BITS;
+            //coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
 			p = *--paa;
 		}
 	}
@@ -567,6 +570,7 @@ int idr_for_each(struct idr_r *idp,
 		id += 1 << n;
 		while (n < fls(id)) {
 			n += IDR_BITS;
+            //coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
 			p = *--paa;
 		}
 	}
@@ -863,7 +867,8 @@ void ida_remove(struct ida_r *ida, int id)
 	}
 	return;
  err:
-	osal_pr_info("ida_remove called for id=%d which is not allocated.\n", id);
+	osal_pr_info("[%s:%d] ida_remove called for id=%d which is not allocated.\n",
+            __func__, __LINE__, id);
 }
 
 /**

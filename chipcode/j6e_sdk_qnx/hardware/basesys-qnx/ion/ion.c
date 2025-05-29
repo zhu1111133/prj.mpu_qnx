@@ -37,6 +37,7 @@
 #include <sysfs_api.h>
 #include <osal.h>
 #include <debugfs.h>
+#include <sys/resource.h>
 
 #include "hb_mem_log.h"
 #include "ion.h"
@@ -76,6 +77,7 @@
 #define up_write			osal_sema_up
 #define down_read			osal_sema_down_interruptible
 #define down_write			osal_sema_down_interruptible
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define seq_puts			seq_printf
 /**
  * @struct share_pool_monitor_sync
@@ -286,6 +288,48 @@ static void ion_buffer_add(struct ion_device *dev,
 #endif
 }
 
+static int32_t ion_buffer_permission_flag_set(struct ion_buffer *buffer, uint32_t owner_flags,
+		uint32_t group_flags, uint32_t other_flags)
+{
+	if (buffer == NULL) {
+		(void)pr_err("%s: invalid parameter ion_buffer.\n", __FUNCTION__);
+
+		return -EINVAL;
+	}
+	buffer->permission_flags = 0U;
+
+	MEMLOG(TRACE, "%s: get owner_flags:0x%x, group_flags:0x%x, other_flags:0x%x\n",
+		__FUNCTION__, owner_flags, group_flags, other_flags);
+
+	if ((owner_flags & (uint32_t)ION_FLAG_READ_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_OWNER_READ_FLAG;
+	}
+
+	if ((owner_flags & (uint32_t)ION_FLAG_WRITE_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_OWNER_WRITE_FLAG;
+	}
+
+	if ((group_flags & (uint32_t)ION_FLAG_READ_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_GROUP_READ_FLAG;
+	}
+
+	if ((group_flags & (uint32_t)ION_FLAG_WRITE_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_GROUP_WRITE_FLAG;
+	}
+
+	if ((other_flags & (uint32_t)ION_FLAG_READ_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_OTHER_READ_FLAG;
+	}
+
+	if ((other_flags & (uint32_t)ION_FLAG_WRITE_PORT) != 0U) {
+		buffer->permission_flags |= ION_PERMISSION_OTHER_WRITE_FLAG;
+	}
+
+	MEMLOG(TRACE, "%s: set permission_flags done :0x%x\n", __FUNCTION__, buffer->permission_flags);
+
+	return 0;
+}
+
 /* this function should only be called while dev->lock is held */
 /**
  * @NO{S21E04C01U}
@@ -314,7 +358,7 @@ static struct ion_buffer *ion_buffer_create(struct ion_heap *heap,
 				     struct ion_device *dev,
 				     unsigned long len,
 				     unsigned long align,
-				     unsigned long flags)
+				     unsigned long flags, pid_t hb_pid, uid_t hb_uid, gid_t hb_gid)
 {
 	struct ion_buffer *buffer;
 	int ret;
@@ -332,7 +376,13 @@ static struct ion_buffer *ion_buffer_create(struct ion_heap *heap,
 	buffer->dev = dev;
 	buffer->size = len;
 	buffer->priv_buffer = NULL;
+	buffer->permission_flags = 0U;
+	buffer->hb_pid = hb_pid;
+	buffer->hb_uid = hb_uid;
+	buffer->hb_gid = hb_gid;
 	kref_init(&buffer->ref);
+
+	MEMLOG(TRACE, "%s: buffer permission_flags 0x%x\n", __FUNCTION__, buffer->permission_flags);
 
 	ret = heap->ops->allocate(heap, buffer, len, align, flags);
 
@@ -689,6 +739,231 @@ static void ion_share_handle_remove_from_handle(struct ion_share_handle *share_h
 	}
 	osal_wake_up_all(&share_hd->client_cnt_wait_q);
 	osal_mutex_unlock(&share_hd->share_hd_lock);
+}
+
+static int32_t ion_permission_flags_set(struct ion_client *client, pid_t hb_pid, int32_t share_id,
+			uint32_t owner_flags, uint32_t group_flags, uint32_t other_flags)
+{
+	struct ion_buffer *buffer = NULL;
+	struct ion_device *dev = NULL;
+	struct ion_share_handle *share_hd = NULL;
+	int32_t ret = 0;
+
+	if (client == NULL) {
+		(void)pr_err("%s(%d): client struct is NULL\n", __FUNCTION__, __LINE__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	dev = client->dev;
+
+	//first find buffer use share id
+	osal_mutex_lock(&dev->share_lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	share_hd = idr_find(&dev->shd_idr, share_id);
+	if (IS_ERR_OR_NULL(share_hd)) {
+		osal_mutex_unlock(&dev->share_lock);
+		(void)pr_err("%s: find ion share handle failed [%ld].\n",
+				__FUNCTION__, PTR_ERR(share_hd));
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	buffer = share_hd->buffer;
+	ion_buffer_get(buffer);
+	ion_share_handle_get(share_hd);
+	osal_mutex_unlock(&dev->share_lock);
+
+	if (hb_pid != buffer->hb_pid) {
+		(void)pr_err("pid:%d not has the permission to set flags, the buffer owner pid:%d\n",
+				hb_pid, buffer->hb_pid);
+		ion_share_handle_put(share_hd);
+		ion_buffer_put(buffer);
+		return -EPERM;
+	}
+
+	//third change the permission flags
+	osal_mutex_lock(&buffer->lock);
+	ret = ion_buffer_permission_flag_set(buffer, owner_flags, group_flags, other_flags);
+	if (ret < 0) {
+		(void)pr_err("%s: set ion buffer permission flags failed [%d].\n",
+				__FUNCTION__, ret);
+	}
+	osal_mutex_unlock(&buffer->lock);
+	ion_share_handle_put(share_hd);
+	ion_buffer_put(buffer);
+
+	return ret;
+}
+
+static int32_t ion_permission_flags_get(struct ion_client *client, struct ion_permission_data *data,
+		pid_t hb_pid, uid_t hb_uid, gid_t hb_gid)
+{
+	struct ion_buffer *buffer = NULL;
+	struct ion_device *dev = NULL;
+	struct ion_share_handle *share_hd = NULL;
+	int32_t ret = 0;
+
+	if (client == NULL) {
+		(void)pr_err("%s(%d): client struct is NULL\n", __FUNCTION__, __LINE__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	dev = client->dev;
+
+	//first find buffer use share id
+	osal_mutex_lock(&dev->share_lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	share_hd = idr_find(&dev->shd_idr, data->share_id);
+	if (IS_ERR_OR_NULL(share_hd)) {
+		osal_mutex_unlock(&dev->share_lock);
+		(void)pr_err("%s: find ion share handle failed [%ld].\n",
+				__FUNCTION__, PTR_ERR(share_hd));
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	buffer = share_hd->buffer;
+	data->pid_flags = 0U;
+	data->owner_flags = 0U;
+	data->group_flags = 0U;
+	data->other_flags = 0U;
+
+	osal_mutex_lock(&buffer->lock);
+	if (buffer->hb_pid == hb_pid) {
+		MEMLOG(TRACE, "%s: current pid flags get\n", __FUNCTION__);
+		data->pid_flags |= ION_PERMISSION_VALID;
+		if ((buffer->flags & (uint64_t)ION_FLAG_READ_PORT) != 0U) {
+			data->pid_flags |= ION_PERMISSION_READ;
+		}
+		if ((buffer->flags & (uint64_t)ION_FLAG_WRITE_PORT) != 0U) {
+			data->pid_flags |= ION_PERMISSION_WRITE;
+		}
+	} else if (buffer->hb_uid == hb_uid) {
+		MEMLOG(TRACE, "%s: owner flags get\n", __FUNCTION__);
+		data->owner_flags = (ION_PERMISSION_OWNER_VALID_FLAG | buffer->permission_flags) >> ION_PERMISSION_OWNER_OFFSET;
+	} else if (buffer->hb_gid == hb_gid) {
+		MEMLOG(TRACE, "%s: group flags get\n", __FUNCTION__);
+		data->group_flags = (ION_PERMISSION_GROUP_VALID_FLAG | buffer->permission_flags) >> ION_PERMISSION_GROUP_OFFSET;
+	} else {
+		MEMLOG(TRACE, "%s: group flags get\n", __FUNCTION__);
+		data->other_flags = (ION_PERMISSION_OTHER_VALID_FLAG | buffer->permission_flags) >> ION_PERMISSION_OTHER_OFFSET;
+	}
+	osal_mutex_unlock(&buffer->lock);
+	osal_mutex_unlock(&dev->share_lock);
+
+	return ret;
+}
+
+static int32_t ion_buf_gid_set(struct ion_client *client, struct ion_gid_data *data, pid_t hb_pid)
+{
+	struct ion_buffer *buffer = NULL;
+	struct ion_device *dev = NULL;
+	struct ion_share_handle *share_hd = NULL;
+	int32_t ret = 0;
+
+	if (client == NULL) {
+		(void)pr_err("%s(%d): client struct is NULL\n", __FUNCTION__, __LINE__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	dev = client->dev;
+
+	//first find buffer use share id
+	osal_mutex_lock(&dev->share_lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	share_hd = idr_find(&dev->shd_idr, data->share_id);
+	if (IS_ERR_OR_NULL(share_hd)) {
+		osal_mutex_unlock(&dev->share_lock);
+		(void)pr_err("%s: find ion share handle failed [%ld].\n",
+				__FUNCTION__, PTR_ERR(share_hd));
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return -EINVAL;
+	}
+	buffer = share_hd->buffer;
+	ion_buffer_get(buffer);
+	ion_share_handle_get(share_hd);
+	osal_mutex_unlock(&dev->share_lock);
+
+	if (hb_pid != buffer->hb_pid) {
+		(void)pr_err("pid:%d not has the permission to set gid, the buffer owner pid:%d\n",
+				hb_pid, buffer->hb_pid);
+		ion_share_handle_put(share_hd);
+		ion_buffer_put(buffer);
+		return -EPERM;
+	}
+
+	osal_mutex_lock(&buffer->lock);
+	buffer->hb_gid = data->hb_gid;
+	MEMLOG(TRACE, "%s: buffer gid set:%d\n", __FUNCTION__, buffer->hb_gid);
+	osal_mutex_unlock(&buffer->lock);
+	ion_share_handle_put(share_hd);
+	ion_buffer_put(buffer);
+
+	return ret;
+}
+
+static int32_t ion_shm_create_handle(struct ion_buffer *buffer, pid_t hb_pid, uid_t hb_uid, gid_t hb_gid,
+		shm_handle_t *handlep, uint32_t *perm_flags)
+{
+	uint32_t permission_flags = 0U;
+	int32_t flags = 0, ret = 0;
+	shm_handle_t shm_handle;
+
+	osal_mutex_lock(&buffer->lock);
+	if (buffer->hb_pid == hb_pid) {
+		if ((buffer->flags & (uint64_t)ION_FLAG_READ_PORT) != 0U) {
+			permission_flags |= ION_PERMISSION_READ;
+			MEMLOG(TRACE, "%s(%d): permission_flags 0x%x\n", __FUNCTION__, __LINE__, permission_flags);
+		}
+		if ((buffer->flags & (uint64_t)ION_FLAG_WRITE_PORT) != 0U) {
+			permission_flags |= ION_PERMISSION_WRITE;
+			MEMLOG(TRACE, "%s(%d): permission_flags 0x%x\n", __FUNCTION__, __LINE__, permission_flags);
+		}
+	} else if (buffer->hb_uid == hb_uid) {
+		permission_flags = (buffer->permission_flags) >> ION_PERMISSION_OWNER_OFFSET;
+		MEMLOG(TRACE, "%s(%d): permission_flags 0x%x\n", __FUNCTION__, __LINE__, permission_flags);
+	} else if (buffer->hb_gid == hb_gid) {
+		permission_flags = (buffer->permission_flags) >> ION_PERMISSION_GROUP_OFFSET;
+		MEMLOG(TRACE, "%s(%d): permission_flags 0x%x\n", __FUNCTION__, __LINE__, permission_flags);
+	} else {
+		permission_flags = (buffer->permission_flags) >> ION_PERMISSION_OTHER_OFFSET;
+		MEMLOG(TRACE, "%s(%d): permission_flags 0x%x\n", __FUNCTION__, __LINE__, permission_flags);
+	}
+	osal_mutex_unlock(&buffer->lock);
+
+	if (((permission_flags & ION_PERMISSION_READ) != 0U) &&
+		((permission_flags & ION_PERMISSION_WRITE) != 0U)) {
+		MEMLOG(TRACE, "%s, read write flags\n", __FUNCTION__);
+		flags = O_RDWR;
+	} else if ((permission_flags & ION_PERMISSION_WRITE) != 0U) {
+		MEMLOG(TRACE, "%s, write only flags\n", __FUNCTION__);
+		flags = O_RDWR;
+	} else if ((permission_flags & ION_PERMISSION_READ) != 0U) {
+		MEMLOG(TRACE, "%s, read only flags\n", __FUNCTION__);
+		flags = O_RDONLY;
+	} else {
+		MEMLOG(TRACE, "%s, NONE flags\n", __FUNCTION__);
+		flags = 0;
+	}
+	MEMLOG(TRACE, "%s: flags 0x%x, pid: %d\n", __FUNCTION__, flags, hb_pid);
+
+	//ret = shm_create_handle(buffer->shm_fd, hb_pid, O_RDWR, &shm_handle, SHM_CREATE_HANDLE_OPT_NOFD);
+	ret = shm_create_handle(buffer->shm_fd, hb_pid, flags, &shm_handle, 0);
+	if (ret != 0) {
+		ret = errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do shm_create_handle(%s).\n",
+			TAG, __func__, __LINE__, strerror(ret));
+		return -ret;
+	}
+	MEMLOG(TRACE, "%s: share handle :%lx create done\n", __FUNCTION__, shm_handle);
+	*handlep = shm_handle;
+	*perm_flags = permission_flags;
+
+	return ret;
 }
 
 static struct ion_group_data *ion_group_data_create(struct ion_client *client, int32_t group_id)
@@ -1697,7 +1972,7 @@ static struct ion_buffer *ion_sg_buffer_create(struct ion_heap *heap,
 				     struct ion_device *dev,
 				     unsigned long len,
 				     unsigned long align,
-				     unsigned long flags)
+				     unsigned long flags, pid_t hb_pid, uid_t hb_uid, gid_t hb_gid)
 {
 	struct ion_buffer *buffer[ION_SRAM_SG_NUM];
 	int32_t ret, i;
@@ -1717,7 +1992,7 @@ static struct ion_buffer *ion_sg_buffer_create(struct ion_heap *heap,
 		return (struct ion_buffer *)ERR_PTR(-ENOMEM);
 	}
 
-	buffer[ION_SRAM_SG_FIR] = ion_buffer_create(heap, dev, max_contigous, align, flags);
+	buffer[ION_SRAM_SG_FIR] = ion_buffer_create(heap, dev, max_contigous, align, flags, hb_pid, hb_uid, hb_gid);
 	if (IS_ERR_OR_NULL(buffer[ION_SRAM_SG_FIR])) {
 		(void)pr_err("%s: ion alloc memory from sram for scatterlist failed [%p]\n", __FUNCTION__, buffer[ION_SRAM_SG_FIR]);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1726,7 +2001,7 @@ static struct ion_buffer *ion_sg_buffer_create(struct ion_heap *heap,
 	}
 
 	res_mem = len - max_contigous;
-	buffer[ION_SRAM_SG_SEC] = ion_buffer_create(heap, dev, res_mem, align, flags);
+	buffer[ION_SRAM_SG_SEC] = ion_buffer_create(heap, dev, res_mem, align, flags, hb_pid, hb_uid, hb_gid);
 	if (IS_ERR_OR_NULL(buffer[ION_SRAM_SG_SEC])) {
 		heap_id_mask |= (((uint32_t)ION_HEAP_CARVEOUT_MASK | (uint32_t)ION_HEAP_TYPE_DMA_MASK) | (uint32_t)ION_HEAP_TYPE_CMA_RESERVED_MASK);
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -1735,7 +2010,7 @@ static struct ion_buffer *ion_sg_buffer_create(struct ion_heap *heap,
 		osal_list_for_each_entry(heap, &dev->heaps, hb_node) {
 			if ((((uint32_t)1U << (uint32_t)heap->type) & heap_id_mask) == 0U)
 				continue;
-			buffer[ION_SRAM_SG_SEC] = ion_buffer_create(heap, dev, res_mem, align, flags);
+			buffer[ION_SRAM_SG_SEC] = ion_buffer_create(heap, dev, res_mem, align, flags, hb_pid, hb_uid, hb_gid);
 			if (!IS_ERR_OR_NULL(buffer[ION_SRAM_SG_SEC]))
 				break;
 		}
@@ -1909,7 +2184,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 		/* if the caller didn't specify this heap id */
 		if ((((uint32_t)1U << (uint32_t)heap->type) & heap_id_mask) == 0U)
 			continue;
-		buffer = ion_buffer_create(heap, dev, len, align, flags);
+		buffer = ion_buffer_create(heap, dev, len, align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
 		if (IS_ERR(buffer) && ((((uint32_t)1U << (uint32_t)heap->type) & (uint32_t)ION_HEAP_TYPE_CUSTOM_MASK) != 0U)) {
 			if ((flags & (uint32_t)ION_FLAG_USE_POOL) != 0U) {
 				pr_err("%s: alloc from sram heap for pool failed, sg not support for memory pool now\n", __FUNCTION__);
@@ -1920,7 +2195,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 			}
 
 			pr_info("%s: alloc from sram heap failed, ready to alloc sg\n", __FUNCTION__);
-			buffer = ion_sg_buffer_create(heap, dev, len, align, flags);
+			buffer = ion_sg_buffer_create(heap, dev, len, align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
 		} else {
 			break;
 		}
@@ -1973,7 +2248,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 			/* if the caller didn't specify this heap id */
 			if ((((uint32_t)1U << (uint32_t)heap->type) & heap_id_mask) == 0U)
 				continue;
-			buffer = ion_buffer_create(heap, dev, len, align, flags);
+			buffer = ion_buffer_create(heap, dev, len, align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
 			if (!IS_ERR(buffer))
 				break;
 		}
@@ -2006,7 +2281,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 			/* if the caller didn't specify this heap id */
 			if ((((uint32_t)1U << (uint32_t)heap->type) & heap_id_mask) == 0U)
 				continue;
-			buffer = ion_buffer_create(heap, dev, len, align, flags);
+			buffer = ion_buffer_create(heap, dev, len, align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
 			if (!IS_ERR(buffer))
 				break;
 		}
@@ -2028,6 +2303,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 		return (struct ion_handle *)ERR_CAST(buffer);
 	}
 	buffer->private_flags = type;
+	buffer->permission_flags |= client->def_perm_flags;
 
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -2036,7 +2312,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 	//buffer->hb_pid = task_pid_nr(current);
 
 	handle = ion_handle_create(client, buffer);
-	buffer->hb_pid = client->hb_pid;
+	//buffer->hb_pid = client->hb_pid;
 
 	/*
 	 * ion_buffer_create will create a buffer with a ref_cnt of 1,
@@ -3251,6 +3527,7 @@ static int ion_debug_client_open(struct inode *hb_inode, struct file *hb_file)
 	return single_open(hb_file, ion_debug_client_show, hb_inode->i_private);
 }
 
+#if 0
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations debug_client_fops = {
 	.open = ion_debug_client_open,
@@ -3258,6 +3535,7 @@ static const struct file_operations debug_client_fops = {
 	.llseek = seq_lseek,
 	.release = single_release,
 };
+# endif
 
 /**
  * @NO{S21E04C01U}
@@ -3408,6 +3686,9 @@ struct ion_client *ion_client_create(struct ion_device *dev,
 	}
 	osal_spin_init(&client->fifo_lock);
 	up_write(&dev->lock);
+	client->def_perm_flags = dev->def_perm_flags;
+	MEMLOG(TRACE, "%s <%s:%d> default permission flags :0x%x.\n",
+			TAG, __FUNCTION__, __LINE__, client->def_perm_flags);
 
 	return client;
 
@@ -4626,6 +4907,8 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		struct ion_register_buf_group_data register_group_data;
 		struct ion_import_buf_group_data import_group_data;
 		struct ion_import_share_id_data import_share_id_data;
+		struct ion_permission_data permission_data;
+		struct ion_gid_data	gid_data;
 	} data;
 	(void)memset(&data, 0x00, sizeof(data));
 
@@ -4959,23 +5242,39 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 			break;
 			//return PTR_ERR(handle);
 		}
-#ifdef USE_BUFFER_ID
-		data.share_phy_data.hb_fd = ion_buffer_id(client, handle);
-#else
-		osal_mutex_lock(&dev->dev_share_fd.lock);
-		dev->dev_share_fd.share_fd++;
-		if (dev->dev_share_fd.share_fd == 0) {
-		    dev->dev_share_fd.share_fd = 1;
-		}
-		data.share_phy_data.hb_fd = dev->dev_share_fd.share_fd;
-		handle->buffer->hb_fd = data.share_phy_data.hb_fd; //给buf增加hb_fd属性
-		osal_mutex_unlock(&dev->dev_share_fd.lock);
-#endif
-		(void)ion_handle_put(handle);
-		if (data.share_phy_data.hb_fd < 0) {
-			ret = data.share_phy_data.hb_fd;
+#ifdef __QNX__
+		uint32_t permission_flags = 0U;
+		struct ion_buffer *buffer = handle->buffer;
+		shm_handle_t shm_handle = 0U;
+		struct _client_info client_info;
+		uid_t hb_uid;
+		gid_t hb_gid;
+
+		if (ConnectClientInfo(ctp->info.scoid, &client_info, 0) == -1) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to connect client info.\n", TAG, __FUNCTION__, __LINE__);
+			ret = -EFAULT;;
 			break;
 		}
+		hb_uid = client_info.cred.ruid;
+		hb_gid = client_info.cred.rgid;
+
+		ret = ion_shm_create_handle(buffer, ctp->info.pid, hb_uid, hb_gid, &shm_handle, &permission_flags);
+		if (ret != 0) {
+			ret = errno;
+			MEMLOG(ERR, "%s <%s:%d> Fail to do shm_create_handle(%s).\n",
+				TAG, __func__, __LINE__, strerror(ret));
+			(void)ion_handle_put(handle);
+			break;
+		}
+
+		data.share_phy_data.reserved = permission_flags;
+		data.share_phy_data.shm_handle = shm_handle;
+		data.share_phy_data.hb_pid = getpid();
+
+		MEMLOG(TRACE, "ION_IOC_SHARE_AND_PHY, permission_flags:0x%x, shm_handle:0x%lx, pid:%d\n",
+				permission_flags, shm_handle, data.share_phy_data.hb_pid);
+#endif
+		(void)ion_handle_put(handle);
 
 		ret = ion_phys(client, (int)data.share_phy_data.handle,
 					&data.share_phy_data.paddr, &data.share_phy_data.len);
@@ -5170,10 +5469,49 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		data.import_share_id_data.flags = buffer->flags;
 		break;
 	}
+	case ION_IOC_PERMISSION_SET:
+	{
+		//check pid, only the buffer only can change the permission flags
+		ret = ion_permission_flags_set(client, ctp->info.pid, data.permission_data.share_id,
+				data.permission_data.owner_flags, data.permission_data.group_flags, data.permission_data.other_flags);
+		break;
+	}
+	case ION_IOC_PERMISSION_GET:
+	{
+		uid_t hb_uid;
+		gid_t hb_gid;
+#ifdef __QNX__
+		struct _client_info client_info;
+
+		if (ConnectClientInfo(ctp->info.scoid, &client_info, 0) == -1) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to connect client info.\n", TAG, __FUNCTION__, __LINE__);
+			ret = -EFAULT;;
+			break;
+		}
+		hb_uid = client_info.cred.ruid;
+		hb_gid = client_info.cred.rgid;
+#else
+
+#endif
+		//check pid, only the buffer only can change the permission flags
+		ret = ion_permission_flags_get(client, &data.permission_data, ctp->info.pid, hb_uid, hb_gid);
+		if (ret != 0) {
+			pr_err("get permission falied\n");
+		}
+		break;
+	}
+	case ION_IOC_GID_SET:
+	{
+		ret = ion_buf_gid_set(client, &data.gid_data, ctp->info.pid);
+		if (ret != 0) {
+			pr_err("set gid falied\n");
+		}
+		break;
+	}
 	default:
 	{
 		ret = -ENOTTY;
-		
+
 		//return -ENOTTY;
 	}
 	}
@@ -5402,10 +5740,7 @@ static ssize_t ion_debug_config_write(struct file *filp, const char __user *buf,
 	char value[32];
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	if(memcpy(value, buf, len)) {
-		(void)pr_info("read data from user failed\n");
-		return -EFAULT;
-	}
+	(void)memcpy(value, buf, len);
 
 	(void)pr_info("%16s\n", value);
 
@@ -5656,6 +5991,43 @@ static const struct file_operations ion_buf_fops = {
 	.release = single_release,
 };
 
+#define HOBOT_ION_MAX_ULIMIT_FD		20000UL
+
+static int debug_ion_ulimit_set(void *data, u64 val)
+{
+	struct rlimit old, new;
+	pid_t hb_pid = getpid();
+
+	if ((val > 0UL) && (val <= HOBOT_ION_MAX_ULIMIT_FD)) {
+		prlimit(hb_pid, RLIMIT_NOFILE, NULL, &old);
+		pr_info("(%d) old ulimit -n:%ld\n", hb_pid, old.rlim_cur);
+		new.rlim_cur = new.rlim_max = val;
+		prlimit(hb_pid, RLIMIT_NOFILE, &new, NULL);
+		prlimit(hb_pid, RLIMIT_NOFILE, NULL, &old);
+		pr_info("(%d) new ulimit -n:%ld\n", hb_pid, old.rlim_cur);
+	} else {
+		//invalid paramters
+		osal_pr_err("invalid input val:%ld, should between 1 and 20000\n", val);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int debug_ion_ulimit_get(void *data, u64 *val)
+{
+	struct rlimit old;
+	pid_t hb_pid = getpid();
+
+	prlimit(hb_pid, RLIMIT_NOFILE, NULL, &old);
+	pr_info("(%d) current ulimit -n:%ld\n", hb_pid, old.rlim_cur);
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(debug_ion_ulimit_fops, debug_ion_ulimit_get,
+			debug_ion_ulimit_set, "%llu\n");
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct ion_device *ion_device_create(long (*custom_ioctl)
 				     (struct ion_client *client,
@@ -5705,6 +6077,9 @@ struct ion_device *ion_device_create(long (*custom_ioctl)
 
 	idev->ion_buf_debug_file = debugfs_create_file("ion_buf",
 						0644, idev->debug_root, idev, &ion_buf_fops);
+
+	idev->ion_ulimit_debug_file = debugfs_create_file("ion_ulimit",
+						0664, idev->debug_root, idev, &debug_ion_ulimit_fops);
 
 debugfs_done:
 

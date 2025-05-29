@@ -136,6 +136,9 @@ void idu_vnode_isr_inter(int this_irq, void *data)
 	if (!IS_ERR_OR_NULL((void *)idu->hw)) {
 		// read and clear interrupt
 		irq_status = dc_hw_get_irq_status(idu->port);
+		if (irq_status == 0u) {
+			vio_send_irq_missmatch_error(DPU_MODULE, idu->port);
+		}
 		dc_hw_clear_irq_status(idu->port, irq_status);
 #ifdef CONFIG_HOBOT_CHIP_J6X
 		if (irq_status & BIT(IDU_ST_CBUF_FRAME_END)) {
@@ -362,10 +365,10 @@ static int32_t idu_get_buf_attr(struct vio_video_ctx	  *vctx,
 
 static int32_t idu_vpf_wait_vsync_ioctl(struct hobot_idu_dev *idu, unsigned long arg)
 {
-	ulong copy_ret;
 	uint64_t req_seq;
 	int32_t ret;
 #ifdef __linux__
+	ulong copy_ret;
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	copy_ret = osal_copy_from_app(&req_seq, (void __user *)arg, sizeof(req_seq));
 	if (copy_ret != 0u) {
@@ -388,6 +391,7 @@ static int32_t idu_vpf_wait_vsync_ioctl(struct hobot_idu_dev *idu, unsigned long
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_vpf_get_done_flag_ioctl(struct hobot_idu_dev *idu , unsigned long arg)
 {
 	ulong copy_ret;
@@ -400,6 +404,7 @@ static int32_t idu_vpf_get_done_flag_ioctl(struct hobot_idu_dev *idu , unsigned 
 		idu->subnode.frame_end = 0;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -411,7 +416,7 @@ static int32_t idu_vpf_get_done_flag_ioctl(struct hobot_idu_dev *idu , unsigned 
 		return -EFAULT;
 	}
 
-	return copy_ret;
+	return (int32_t)copy_ret;
 }
 
 static int32_t idu_vpf_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
@@ -591,6 +596,9 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 		idu->vps_device[j].vnode = vnode;
 		idu->vps_device[j].max_ctx = MAX_IDU_PROCESS_PIPELINE;
 		idu_init_vps_osdev_os(&idu->vps_device[j], idu);
+#ifdef __QNX__
+		idu->vps_device[j].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 		sprintf(name, "idu%d_ich%d", idu->port, j);
 		ret = vio_register_device_node(name, &idu->vps_device[j]);
 		if (ret != 0) {
@@ -609,6 +617,9 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].max_ctx =
 			MAX_IDU_PROCESS_PIPELINE;
 		idu_init_vps_osdev_os(&idu->vps_device[(uint32_t)IDU_ICHN_NUM + k], idu);
+#ifdef __QNX__
+		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 		sprintf(name, "idu%d_och%d", idu->port, k);
 		ret = vio_register_device_node(name,
 					 &idu->vps_device[(uint32_t)IDU_ICHN_NUM + k]);

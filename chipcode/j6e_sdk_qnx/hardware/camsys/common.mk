@@ -9,7 +9,7 @@ define PINFO
 PINFO DESCRIPTION=J6 camsys driver
 endef
 
-LIBS+=drvr hbmem ion-client regmap qh of camsys slog2 miscfs
+LIBS+=drvr hbmem ion-client regmap qh of camsys slog2 miscfs smmu
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET= -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign

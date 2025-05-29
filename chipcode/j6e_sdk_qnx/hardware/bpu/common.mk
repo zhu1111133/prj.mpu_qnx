@@ -9,13 +9,13 @@ define PINFO
 PINFO DESCRIPTION=bpu driver
 endef
 
-LIBS+=ion-client slog2 qh of fusa-driver miscfs
+LIBS+=ion-client slog2 qh of fusa-driver miscfs smmu
 NAME=bpu_drv
 
 CCFLAGS = -g -O2 -DIPC_QNX -Wno-format
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2
 CCFLAGS+= -DQH_LOG_USER_CONTEXT_NAME="\"bpu\""
-CCFLAGS+= -DENABLE_QNX_SMMU
+#CCFLAGS+= -DENABLE_QNX_SMMU
 #CCFLAGS+= -DENABLE_QNX_SMMU_HP
 #include $(PROJECT_ROOT)/pinfo.mk
 

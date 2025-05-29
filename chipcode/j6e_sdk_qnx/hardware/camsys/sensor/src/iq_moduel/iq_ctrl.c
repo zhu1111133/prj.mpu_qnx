@@ -14,6 +14,7 @@
 #include "camera_subdev.h"
 
 static struct vio_callback_ops *ynr_ops;
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static struct vio_callback_ops *cim_ops;
 
 // inter
@@ -73,6 +74,7 @@ static inline calib_table *iq_calib_lookup_get(IQCameraCalibrations *entry, uint
 	}
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static uint32_t iq_calib_lut_read(IQCameraCalibrations *entry, void *data, uint32_t data_size, uint32_t idx)
 {
 	uint32_t lut_size = 0;
@@ -95,6 +97,7 @@ static uint32_t iq_calib_lut_read(IQCameraCalibrations *entry, void *data, uint3
 	return lut_size;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static uint32_t iq_calib_lut_write(IQCameraCalibrations *entry, const void *data, uint32_t data_size, uint32_t idx)
 {
 	uint32_t lut_size = 0;
@@ -119,6 +122,7 @@ static uint32_t iq_calib_lut_write(IQCameraCalibrations *entry, const void *data
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_iq_calibration_update(sensor_iq_ctx_ptr_t p_ictx, uint32_t id, uint32_t direction, void *data,
 					    uint32_t data_size)
 {
@@ -219,6 +223,7 @@ static inline uint32_t iq_calib_lut_size(IQCameraCalibrations *entry, uint32_t i
 	return size;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static inline void *sensor_iq_get_calib_data(sensor_iq_ctx_ptr_t p_ictx, uint32_t idx, uint32_t *rows, uint32_t *cols,
 					     uint32_t *width)
 {
@@ -773,6 +778,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 //-----------------calc cpd param, update data by calibration
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_cpd_param_t *cpd_ptr)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -853,6 +859,7 @@ static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 //-----------------calc dec param, update data by calibration
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_iq_calc_cim_dec_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_dec_param_t *dec_ptr)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1063,6 +1070,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 //-----------------calc dpc param, update data by calibration
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_iq_calc_cim_dpc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_dpc_param_t *dpc_ptr)
 {
 	uint32_t rows = 0u;
@@ -1401,6 +1409,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_ynr_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret_2dnr = 0;
@@ -1481,6 +1490,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_dec_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1517,6 +1527,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_cpd_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1553,6 +1564,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01S
 static int32_t sensor_iq_update_dpc_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1589,6 +1601,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_blc_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1625,6 +1638,7 @@ err_exit_flag:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_rgbir_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1693,6 +1707,7 @@ static int32_t sensor_iq_update_dynamic_iamge_param(sensor_iq_ctx_ptr_t p_ictx)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_iq_update_all_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
@@ -1967,6 +1982,7 @@ int32_t sensor_iq_set_exposure_param(uint32_t flow_id, uint32_t line, uint32_t a
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t sensor_iq_api_calibration(uint32_t flow_id, uint32_t id, uint32_t direction, void *data, uint32_t data_size)
 {
 	int32_t result = HB_IQ_SUCCESS;
@@ -2020,6 +2036,7 @@ int32_t sensor_iq_api_calibration(uint32_t flow_id, uint32_t id, uint32_t direct
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t sensor_iq_change_rgbir_mode(uint32_t flow_id, color_mode_t mode)
 {
 	int32_t ret = HB_IQ_SUCCESS;

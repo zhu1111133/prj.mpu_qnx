@@ -20,6 +20,7 @@
 #endif
 
 #ifdef __QNX__
+//coverity[misra_c_2012_rule_4_10_violation:SUPPRESS], ## violation reason SYSSW_V_4.10_01
 #include "osal.h"
 #endif
 #define BOOTLOADER_LOG_PROC "bootloader_log"
@@ -64,6 +65,7 @@ static int log_release(struct inode *inode, struct file *file)
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static const struct proc_ops log_proc_ops = {
 	.proc_open = log_open,
 	.proc_read = seq_read,

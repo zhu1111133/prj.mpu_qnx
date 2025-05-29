@@ -172,6 +172,7 @@ bool hb_wdt_stl_check_timeout_err(uint16_t fchm_err_code)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 bool hb_wdt_stl_check_err_status(struct hb_wdt *hb_wdt_ptr)
 {
 	uint32_t wdt_index;
@@ -203,6 +204,7 @@ bool hb_wdt_stl_check_err_status(struct hb_wdt *hb_wdt_ptr)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_wdt_stl_clear_err_status(struct hb_wdt *hb_wdt_ptr)
 {
 	uint32_t wdt_index;
@@ -240,6 +242,7 @@ int32_t hb_wdt_stl_clear_err_status(struct hb_wdt *hb_wdt_ptr)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hb_wdt_stl_switch_timeout_fchm_err_mask(struct hb_wdt *hb_wdt_ptr, int8_t flag)
 {
 	int32_t	 ret;

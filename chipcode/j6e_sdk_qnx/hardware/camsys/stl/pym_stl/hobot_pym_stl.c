@@ -767,7 +767,7 @@ static s32 pym_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 		vio_hw_set_reg(pym->base_reg,
 			&pym_cmn_stl_regs[inject_map[i].reg_set], (u32)1u << inject_map[i].bit_start);
 	}
-	osal_msleep(1000);
+	osal_msleep(100);
 	pym_stl_disable(pym);
 	vio_info("%s: done\n", __func__);
 
@@ -866,6 +866,7 @@ static void pym_stl_ops_deinit(struct vio_stl *vstl)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 pym_stl_register(u32 hw_id)
 {
 	s32 ret = 0;
@@ -950,6 +951,8 @@ static void pym_stl_unregister(u32 hw_id)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int __init hobot_pym_stl_init(void)
 {
 	s32 ret = 0;
@@ -961,13 +964,14 @@ int __init hobot_pym_stl_init(void)
 			for (j = 0u; j < i; j++)
 				pym_stl_unregister(j);
 			vio_err("[P%d] %s: failed(%d)\n", i, __func__, ret);
+			break;
 		}
 	}
 
 	return ret;
 }
 
-#ifndef __QNX__
+
 /**
  * @NO{S09E02C04}
  * @ASIL{B}
@@ -981,7 +985,7 @@ int __init hobot_pym_stl_init(void)
  * @callergraph
  * @design
  */
-static void __exit hobot_pym_stl_exit(void)
+void __exit hobot_pym_stl_exit(void)
 {
 	u32 i;
 
@@ -990,7 +994,7 @@ static void __exit hobot_pym_stl_exit(void)
 
 	vio_info("%s: done\n", __func__);
 }
-
+#ifndef __QNX__
 module_init(hobot_pym_stl_init);
 module_exit(hobot_pym_stl_exit);
 

@@ -9,9 +9,6 @@
 #include <unistd.h>
 #include <ioctl.h>
 
-struct gpio_attr;
-#define IOFUNC_ATTR_T struct gpio_attr
-
 #include <sys/iofunc.h>
 #include <sys/resmgr.h>
 #include "./gpio_resmgr.h"
@@ -19,13 +16,18 @@ struct gpio_attr;
 #include "osal_log_ctx.h"
 #include "osal.h"
 
+
 static gpio_res_t *form_num_to_res(uint32_t gpio_num, uint32_t *gpio)
 {
 	osal_list_head_t *pos, *pos_n;
 	gpio_res_t *gpio_res;
-	int num = 512 - gpio_num;
+	uint32_t num = 512u - gpio_num;
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_safe_reverse(pos, pos_n, &g_gpio_list) {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		gpio_res = (gpio_res_t *)osal_list_entry(pos, gpio_res_t, list);
 		if (gpio_res != NULL) {
 			if (num <= gpio_res->gpio_nr) {
@@ -39,6 +41,9 @@ static gpio_res_t *form_num_to_res(uint32_t gpio_num, uint32_t *gpio)
 	return NULL;
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 {
 
@@ -56,85 +61,124 @@ static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T
 	if (ocb == NULL) {
 		GPIO_ALOGE("ocb NULL pointer\n");
 		status = -EFAULT;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_file = (gpio_file_t *)ocb->reserved;
 	if (gpio_file == NULL) {
 		GPIO_ALOGE("gpio_cdev NULL pointer\n");
 		status = -EFAULT;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
 	gpio_head = (gpio_head_t *)gpio_file->cdev->gpio_head;
 	if ((gpio_head == NULL)) {
 		GPIO_ALOGE("gpio_head or gpio_res NULL pointer\n");
 		status = -EFAULT;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
 	gpio_head->gpio_requested_head = &gpio_file->list_h;
 	status = iofunc_devctl_default(ctp, msg, ocb);
-	if (status != _RESMGR_DEFAULT) {
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+    unsigned int reg = _RESMGR_DEFAULT;
+	if (status != (int)reg) {
 		GPIO_ALOGE("error, status: %d\n", status);
 		return status;
 	}
 	dcmd = msg->i.dcmd;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	packet = (gpio_packet_t*)_DEVCTL_DATA(msg->i);
 
 	gpio_res = form_num_to_res(packet->gpio, &ngpio);
 	if (gpio_res == NULL) {
 		GPIO_ALOGE("gpio_res NULL pointer\n");
 		status = -ENOSYS;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
 	gpio_ops = gpio_res->ops;
 	if (gpio_ops == NULL)
 		return -EFAULT;
 	switch (dcmd) {
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_GET_DIRECTION:
 			if (gpio_ops->get_direction != NULL)
 				status = gpio_ops->get_direction(gpio_res, ngpio);
 			break;
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_GET_VALUE:
 			if (gpio_ops->get_value != NULL)
 				status = gpio_ops->get_value(gpio_res, ngpio);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_SET_VALUE:
 			if (gpio_ops->set_value != NULL)
 				status = gpio_ops->set_value(gpio_res, ngpio, packet->val);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_DIRECTION_IN:
 			if (gpio_ops->direction_input != NULL)
 				status = gpio_ops->direction_input(gpio_res, ngpio);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_DIRECTION_OUT:
 			if (gpio_ops->direction_output != NULL)
 				status = gpio_ops->direction_output(gpio_res, ngpio, packet->val);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_INTR_TRIGGER_MODE_CFG:
 			if (gpio_ops->intr_trigger_mode_cfg != NULL)
 				status = gpio_ops->intr_trigger_mode_cfg(gpio_res, ngpio, packet->val);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_INTR_ENABLE:
 			if (gpio_ops->intr_enable != NULL)
 				status = gpio_ops->intr_enable(gpio_res, ngpio, packet->val);
 			break;
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_INTRNUM_GET:
 			if (gpio_ops->intrnum_get != NULL)
 				status = gpio_ops->intrnum_get(gpio_res, packet->gpio);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_REQUEST:
 			status = j6_gpio_request(gpio_res, ngpio, (void *)gpio_head);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_FREE:
 			status = j6_gpio_free(gpio_res, ngpio, (void *)gpio_head);
 			break;
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_CLEAR_INTR:
 			status = j6_gpio_intr_clear(gpio_res, ngpio);
 			break;
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_IRQ_STATUS:
 			status = j6_gpio_irq_status(gpio_res, ngpio);
 			break;
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_ATTACH:
-			status = j6_attach_connect(gpio_res, ngpio, packet->gpio);
+			status = j6_attach_connect(gpio_res, ngpio, packet->gpio, packet->val, gpio_file);
+			break;
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		case DCMD_GPIO_DEATTACH:
+			status = j6_attach_disconnect(gpio_res, ngpio, packet->val, gpio_file);
 			break;
 		default:
 			status = -ENOSYS;
@@ -144,6 +188,7 @@ exit:
 	memset(&msg->o, 0, sizeof(msg->o));
 	msg->o.nbytes = nbytes;
 	msg->o.ret_val = status;
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	return (_RESMGR_PTR(ctp, &msg->o, sizeof(msg->o) + nbytes));
 }
 
@@ -156,8 +201,11 @@ static int32_t get_gpio_resource(gpio_cdev_t *j6_gpio_cdev, int argc, char* argv
 
 	while ((c = getopt(argc, argv, "vV:")) != -1) {
 		switch (c) {
-			case 'V':
-				j6_gpio_cdev->qnx_dev.version = strtoul(optarg, NULL, 0);
+			case (int)'V':
+//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+				j6_gpio_cdev->qnx_dev.version = (unsigned int)strtoul(optarg, NULL, 0);
 				break;
 			default:
 				ret = -1;
@@ -169,57 +217,97 @@ static int32_t get_gpio_resource(gpio_cdev_t *j6_gpio_cdev, int argc, char* argv
 	return ret;
 }
 
+static int32_t gpio_close_irq(gpio_irq_t *gpio_irq_p)
+{
+	int32_t i;
+	for (i = 0; i < MAX_RETRIES; i++) {
+		if (gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][i] > 0) {
+			break;
+		}
+	}
+	if (i == MAX_RETRIES) {
+		GPIO_ALOGI("close gpio_request->gpio %d\n",gpio_irq_p->gpio_num);
+		gpio_irq_p->res->ops->intr_enable(gpio_irq_p->res, gpio_irq_p->gpio_num, INTR_DISABLE);
+	}
+	return 0;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t gpio_close_ocb(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *ocb)
 {
 
-	gpio_requested_t *gpio_request, *n;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+	gpio_requested_t *gpio_request_p, *n;
+	gpio_irq_t *gpio_irq_p, *gpio_irq_next;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_file_t *gpio_file = (gpio_file_t *)ocb->reserved;
-	osal_list_head_t *gpio_requested_head;
-	gpio_res_t *res ;
+	gpio_res_t *res;
+
 	if (ocb->reserved == NULL)
 		return 0;
-	gpio_requested_head = &gpio_file->list_h;
 
-	osal_list_for_each_entry_safe(gpio_request, n, gpio_requested_head, list) {
-		res = gpio_request->res;
-		res->gpio_requested_flag[gpio_request->gpio] = 0;
-		if (res->gpio_coid[gpio_request->gpio] != 0) {
-			res->ops->intr_enable(res, gpio_request->gpio, INTR_DISABLE);
-			name_close(res->gpio_coid[gpio_request->gpio]);
-		}
-		osal_list_del(&gpio_request->list);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	osal_list_for_each_entry_safe(gpio_request_p, n, &gpio_file->list_h, list) {
+		res = gpio_request_p->res;
+		res->gpio_requested_flag[gpio_request_p->gpio] = 0;
+		osal_list_del(&gpio_request_p->list);
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	osal_list_for_each_entry_safe(gpio_irq_p, gpio_irq_next, &gpio_file->irq_list_h, list) {
+		if(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] > 0) {
+			name_close(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index]);
+			gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] = -1;
+			osal_list_del(&gpio_irq_p->list);
+		}
+		gpio_close_irq(gpio_irq_p);
+
+	}
+
+	osal_kfree(gpio_file);
 	iofunc_ocb_detach(ctp, ocb);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(ocb);
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t gpio_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T *handle, void *extra)
 {
 	iofunc_ocb_t *ocb;
 	int32_t ret;
-	gpio_cdev_t *gpio_cdev = ((struct gpio_attr *)handle)->cdev;
+	gpio_cdev_t *gpio_cdev = ((gpio_attr_t *)handle)->cdev;
 
 	gpio_file_t *gpio_file;
-	ThreadCtl(_NTO_TCTL_IO_PRIV, 0);
+	ThreadCtl(_NTO_TCTL_IO_PRIV, NULL);
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	ocb = (iofunc_ocb_t *)calloc(1, sizeof(iofunc_ocb_t));
 	if (ocb == NULL) {
 		GPIO_ALOGE("can't alloc ocb mem.\n");
 		return -ENOMEM;
 	}
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_file = osal_kzalloc(sizeof(gpio_file_t), OSAL_KMALLOC_KERNEL);
 	if (gpio_file == NULL) {
 		GPIO_ALOGE("can't alloc gpio_file mem.\n");
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(ocb);
 		return -ENOMEM;
 	}
 	gpio_file->cdev = gpio_cdev;
 	osal_list_head_init(&gpio_file->list_h);
-
+	osal_list_head_init(&gpio_file->irq_list_h);
+	osal_mutex_init(&gpio_file->irq_list_lock);
 	ocb->reserved = (void *)gpio_file;
 	ret = iofunc_ocb_attach(ctp, msg, ocb, &gpio_cdev->qnx_dev.hdr, NULL);
 	if (ret != 0) {
 		GPIO_ALOGE("iofunc_ocb_attach error.\n");
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(ocb);
 
 		return ret;
@@ -227,33 +315,45 @@ static int32_t gpio_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T 
 	return 0;
 }
 
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int main(int argc, char *argv[])
 {
 	int32_t status;
-	struct gpio_attr *gpio_attr = NULL;
-	gpio_cdev_t *cdev = NULL;
+
+	gpio_attr_t *gpio_attr = NULL;
+	gpio_cdev_t *gpio_cdev = NULL;
 
 	gpio_head_t *gpio_head;
-	gpio_attr = (struct gpio_attr *)calloc(1, sizeof(struct gpio_attr));/*PRQA S ALL*/
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	gpio_attr = (gpio_attr_t *)calloc(1, sizeof(gpio_attr_t));/*PRQA S ALL*/
 	if (gpio_attr == NULL) {
 		GPIO_ALOGE("gpio attr malloc failed!\n");/*PRQA S ALL*/
 		return -1;
 	}
 
-	cdev = (gpio_cdev_t*)malloc(sizeof(gpio_cdev_t));
-	if (cdev == NULL) {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
+	gpio_cdev = (gpio_cdev_t*)malloc(sizeof(gpio_cdev_t));
+	if (gpio_cdev == NULL) {
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(gpio_attr);
 		GPIO_ALOGE("gpio cdev malloc failed!\n");
 		return -1;
 	}
-	memset(cdev, 0, sizeof(gpio_cdev_t));
-	cdev->exit_flag = false;
+	memset(gpio_cdev, 0, sizeof(gpio_cdev_t));
+	gpio_cdev->exit_flag = 0U;
 
-	status = get_gpio_resource(cdev, argc, argv);
+	status = get_gpio_resource(gpio_cdev, argc, argv);
 	if (status) {
-		free(cdev->gpio_res);
-		free(cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(gpio_cdev->gpio_res);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(gpio_cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(gpio_attr);
 		GPIO_ALOGE("get gpio resource fail\n");
 		return -1;
@@ -263,40 +363,45 @@ int main(int argc, char *argv[])
 	 * their defaults and then override the defaults with the
 	 * functions that we are providing.
 	 */
-	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &cdev->qnx_dev.co_funcs,
-		_RESMGR_IO_NFUNCS, &cdev->qnx_dev.io_funcs);
+	iofunc_func_init((int)_RESMGR_CONNECT_NFUNCS, &gpio_cdev->qnx_dev.co_funcs,
+		(int)_RESMGR_IO_NFUNCS, &gpio_cdev->qnx_dev.io_funcs);
 
 	/* use our own devctl */
-	cdev->qnx_dev.co_funcs.open = gpio_open;
-	cdev->qnx_dev.io_funcs.devctl = gpio_devctl;
-	cdev->qnx_dev.io_funcs.close_ocb = gpio_close_ocb;
-	cdev->qnx_dev.name ="gpio";
-	gpio_attr->cdev = cdev;
+	gpio_cdev->qnx_dev.co_funcs.open = gpio_open;
+	gpio_cdev->qnx_dev.io_funcs.devctl = gpio_devctl;
+	gpio_cdev->qnx_dev.io_funcs.close_ocb = gpio_close_ocb;
+	gpio_cdev->qnx_dev.name ="gpio";
+	gpio_attr->cdev = gpio_cdev;
 	status = register_gpio_dev(gpio_attr);
 	if (status) {
-		free(cdev->gpio_res);
-		free(cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(gpio_cdev->gpio_res);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(gpio_cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(gpio_attr);
 		GPIO_ALOGE("get gpio resource fail\n");
 		return -1;
 	}
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	gpio_head = (gpio_head_t *)calloc(1, sizeof(gpio_head_t));
 	if (gpio_head == NULL) {
 		GPIO_ALOGE("can't alloc gpio_head mem.\n");
 		return -ENOMEM;
 	}
 	pthread_spin_init(&gpio_head->lock, PTHREAD_PROCESS_SHARED);
-	cdev->gpio_head = gpio_head;
+	gpio_cdev->gpio_head = gpio_head;
 	/* config wakeup io */
-	// wakeio_intr_config(cdev->gpio_res);
+	// wakeio_intr_config(gpio_cdev->gpio_res);
 
 	/* Start the resource manager loop */
-	while (!cdev->exit_flag) {
-		if (cdev->qnx_dev.ctp == dispatch_block(cdev->qnx_dev.ctp)) {
-			dispatch_handler(cdev->qnx_dev.ctp);
+	while (gpio_cdev->exit_flag == 0U) {
+		if (gpio_cdev->qnx_dev.ctp == dispatch_block(gpio_cdev->qnx_dev.ctp)) {
+			dispatch_handler(gpio_cdev->qnx_dev.ctp);
 		} else {
-			cdev->exit_flag = true;
+			gpio_cdev->exit_flag = 1U;
 		}
 	}
 
@@ -306,6 +411,7 @@ int main(int argc, char *argv[])
 	// 	res->gpio_requested_flag[res->gpio] = 0;
 	// }
 	pthread_spin_destroy(&gpio_head->lock);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(gpio_head);
 	gpio_head = NULL;
 
@@ -317,8 +423,11 @@ int main(int argc, char *argv[])
 	if (status) {
 		GPIO_ALOGE("unregister_gpio_dev fail\n");
 	}
-	free(cdev->gpio_res);
-	free(cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(gpio_cdev->gpio_res);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(gpio_cdev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(gpio_attr);
 	GPIO_ALOGE("gpio driver abnormal exit\n");
 	return -EXIT_FAILURE;

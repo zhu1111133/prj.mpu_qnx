@@ -13,6 +13,9 @@
 #include "hobot_idu_vnode_dev.h"
 #include "hobot_idu_vnode_debug.h"
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 uint32_t g_rst_en;
 
 /**
@@ -49,8 +52,11 @@ struct device *idu_get_dev_os(struct hobot_idu_dev *idu)
 	return &idu->osdev.pdev->dev;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_irq_init_os(struct hobot_idu_dev *idu, void *pdata)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct platform_device *pdev = (struct platform_device *)pdata;
 	struct device	     *dev = &pdev->dev;
 	int32_t		port = 0;
@@ -152,6 +158,7 @@ void idu_dev_init_os(struct hobot_idu_dev* idu, void *pdata)
 int32_t idu_debug_init_os(struct hobot_idu_dev *idu, void *pdata)
 {
 	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct platform_device *pdev = (struct platform_device *)pdata;
 
 	idu->osdev.debugfs = hobot_idu_vnode_create_debugfs(&idu->debug, (uint8_t)idu->port);
@@ -207,6 +214,7 @@ int32_t hobot_idu_probe(struct platform_device *pdev)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_idu_remove(struct platform_device *pdev) /*PRQA S 3673*/
 {
 	int32_t		      ret = 0;
@@ -235,14 +243,14 @@ int32_t hobot_idu_remove(struct platform_device *pdev) /*PRQA S 3673*/
 int32_t dump_file_func_os(struct frame_info *cap_frame, uint32_t index, uint32_t frame_cnt,
 			  uint32_t port, uint32_t width, uint32_t height)
 {
+	int32_t ret = 0;
+#ifdef __linux__
 	struct ion_client *i_client = NULL;
 	struct ion_handle *i_handle = NULL;
 	void *vaddr;
 	char file_name[60];
 	struct file *dumpfile;
 	uint32_t buf_size;
-	int32_t ret = 0;
-#ifdef __linux__
 #ifndef CONFIG_PCIE_HOBOT_EP_DEV_AI
 	i_client = vio_get_ion_client(0);
 	if (i_client == NULL) {

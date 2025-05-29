@@ -11,6 +11,7 @@ config HB_PKG_CAMSYS
 	select HB_PKG_ION_CLIENT
 	select HB_PKG_LIBPTPCLOCK
 	select HB_PKG_LIBGLOBALTIME
+	select HB_PKG_LIBPWM
 	select HB_PKG_LIBMISCFS
 	select HB_PKG_PINCTRL
 	bool "Build HOBOT Camsys drivers"

@@ -28,7 +28,7 @@ extern "C" {
 #define HB_MEM_DEVICE "/dev/hbmem"
 
 #ifndef MAX_STR_LEN
-#define MAX_STR_LEN 256
+#define MAX_STR_LEN 32
 #endif
 
 #define ION_HANDLE_SET_NUM     4096 
@@ -68,6 +68,36 @@ struct ion_device {
 	//struct ion_share_fd dev_share_fd;	/**< 记录最新的share fd值 */
 };
 
+/**
+ * @struct hobot_vm_region
+ * @brief Define the descriptor of hobot mapping region
+ * @NO{S17E08C01I}
+ */
+struct hobot_vm_region {
+	osal_list_head_t list;	/**< the mapping region list.*/
+	dma_addr_t start;		/**< the io virtual address.*/
+	phys_addr_t phys;		/**< the physical address.*/
+	size_t size;			/**< the mapping size.*/
+	size_t dummy_size;		/**< the dummy size.*/
+	int32_t mmap_flag;
+	int32_t fix_map_flag;
+};
+
+/**
+ * @struct hobot_iovmm
+ * @brief Define the descriptor of hobot iovmm
+ * @NO{S17E08C01I}
+ */
+struct hobot_iovmm {
+	struct device *dev;				/**< the master device structure.*/
+	const char *domain_name;		/**< the domain name.*/
+	osal_list_head_t vm_list;		/**< the vm mapping region list.*/
+	osal_spinlock_t vmlist_lock;			/**< the vm mapping region list spinlock.*/
+	uint32_t num_map;				/**< mapping number.*/
+	uint32_t num_unmap;				/**< unmapping number.*/
+	struct dentry * vmm_dbg_fs;		/**< the debug fs entry.*/
+};
+
 struct smmu_fixed_map_entry {
 	uint64_t fixed_vaddr;
 	uint64_t fixed_paddr;
@@ -87,11 +117,14 @@ struct smmu_client {
 	int32_t (*smmu_unmap_phys)(struct smmu_client *client, uint64_t iova, uint64_t len);
 	int32_t (*smmu_fixed_map)(struct smmu_client *client, struct smmu_fixed_map_entry *entries, uint32_t entry_num);
 	osal_mutex_t lock;
+	struct hobot_iovmm *vmm;
+	struct dentry *debugfs_root;
 };
 
 struct ion_handle_set {
     void    *handle_ptr;
     int     flag; //0:free  1:occupied
+	uint32_t hb_k_ref;
 };
 
 /**
@@ -252,6 +285,7 @@ static inline void os_mutex_unlock(os_mutex_t *mutex)
  */
 struct ion_dma_buf_data {
 	struct ion_client *client;			/**< back pointer to the ion client */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct ion_handle *ion_handle;		/**< back pointer to the ion handle */
 	//struct dma_buf *dma_buf;			/**< dma buffer in the ion handle */
 	//struct dma_buf_attachment *attachment;	/**< dma buffer attachment */
@@ -259,11 +293,6 @@ struct ion_dma_buf_data {
 	dma_addr_t dma_addr;				/**< mapped dma address */
 	uint64_t len;
 };
-
-static inline int32_t ion_iommu_reset_mapping(struct device *dev)
-{
-	return 0;
-}
 
 static inline int32_t ion_iommu_save_mapping(struct device *dev)
 {
@@ -309,7 +338,7 @@ int32_t ion_iommu_map_ion_fd(struct device *dev, struct ion_dma_buf_data *dma,
 void ion_iommu_unmap_ion_fd(struct device *dev, struct ion_dma_buf_data *dma);
 struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t dev_num);
 void smmu_client_destroy(struct smmu_client *p_smmu_client);
-
+int32_t ion_iommu_reset_mapping(struct device *dev);
 
 
 #ifdef __cplusplus

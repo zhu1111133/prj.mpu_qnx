@@ -9,3 +9,4 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/libregmap/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/libinterrupt/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/libof/include/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/libof/src/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/include/

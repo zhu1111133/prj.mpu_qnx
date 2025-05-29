@@ -37,7 +37,8 @@ static void lpwm_single_channel_stream(struct hobot_lpwm_ins *lpwm, uint32_t c_i
 		if (osal_atomic_read(&lpwm->enable_cnt[c_id]) == 0) {
 			lpwm_channel_enable_single(lpwm->base, c_id, 1);
 
-			if (trmode == 0u && !osal_timer_active(&lpwm->swtrigger_timer)) {
+			if (trmode == 0u && osal_timer_active(&lpwm->swtrigger_timer) == 0) {
+				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_01
 				osal_timer_start(&lpwm->swtrigger_timer, ms_to_ktime(1)); //, HRTIMER_MODE_REL);
 			}
 		}
@@ -209,6 +210,7 @@ err_out:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t lpwm_dynamic_param_check(struct hobot_lpwm_ins *lpwm, uint32_t c_id,
 					lpwm_dynamic_fps_t *config, uint32_t sy_on)
 {
@@ -395,6 +397,7 @@ int32_t lpwm_open(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t lpwm_close(struct vio_video_ctx *vctx)
 {
 	uint32_t lpwm_channel_id, i_id, c_id;
@@ -441,6 +444,7 @@ int32_t lpwm_close(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t lpwm_init(struct vio_video_ctx *vctx, void *attr)
 {
 	uint32_t lpwm_channel_id, i_id, c_id;
@@ -506,6 +510,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t lpwm_get_attr(struct vio_video_ctx *vctx, void *attr)
 {
 	uint32_t lpwm_channel_id, i_id, c_id;
@@ -690,6 +695,7 @@ int32_t lpwm_stop(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t lpwm_reset(struct vio_video_ctx *vctx)
 {
 	uint32_t lpwm_channel_id, i_id, c_id;

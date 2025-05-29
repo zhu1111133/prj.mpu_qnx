@@ -19,7 +19,7 @@
 #include "utils/mempool.h"
 #include "message/bpu_message.pb-c.h"
 #include "ipc_os.h"
-
+#include "hobot_diag.h"
 /* Use for diagnose report payload code */
 #define DIAG_ID	209
 
@@ -312,21 +312,22 @@ static __maybe_unused int32_t bpu_core_safe_reg_write(const bpu_core_hw_inst_t *
  */
 static int bpu_hw_io_monitor_thread(void *data)
 {
-	 uint64_t tmp_time_point;
-	 osal_thread_t *thd = NULL;
-
+	uint64_t tmp_time_point;
+	osal_thread_t *thd = NULL;
+	bpu_hw_monitor_t * tmp_monitor;
 #ifdef WDT_CHECK_ENABLE
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	bpu_core_hw_inst_t *core = (bpu_core_hw_inst_t *)data;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
-	bpu_hw_monitor_t * tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
+	tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
 	if (tmp_monitor != NULL)
 		thd = &tmp_monitor->m_task;
 #endif
 
 	 /* send data to fw use bpu_ipc_info to report monitor start */
 	 while (!osal_thread_should_stop(thd)) {
-		bpu_hw_monitor_t * tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
 		if (tmp_monitor != NULL)
 			thd = &tmp_monitor->m_task;
 		else {
@@ -522,10 +523,10 @@ static int32_t bpu_core_hw_init(bpu_core_hw_inst_t *core)
 			if (core->is_sim > 0u) {
 				core->task_map_base[i] = core->task_phy_base[i] - 0x80000000;
 			} else {
-				ret = bpu_core_hp_iommu_map(host_core, core->task_phy_base[i],
-						core->task_range_size + BPU_PAGE_SIZE,
-						(dma_addr_t *)&core->task_map_base[i],
-						IOMMU_READ | IOMMU_WRITE);
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
+				ret = bpu_core_hp_iommu_map(host_core, core->task_phy_base[i], core->task_range_size + BPU_PAGE_SIZE,
+						(dma_addr_t *)&core->task_map_base[i], IOMMU_READ | IOMMU_WRITE);
 				if (ret < 0) {
 					bpu_dev_err(host_core, "bpu core iomap task mem failed\n");
 					return ret;
@@ -682,9 +683,9 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		tmp_monitor->bpu_fw_info->data.bpu.ratio[core->index] = 0;
 		tmp_monitor->bpu_fw_info->data.bpu.vm_ratio[core->index][0]= 0;
 		if (tmp_monitor->id_info_map_base == 0u) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			ret = bpu_core_hp_iommu_map(host_core, core->id_info_mem->phy_addr,
-					tmp_monitor->id_info_size, (dma_addr_t *)&tmp_monitor->id_info_map_base,
-					IOMMU_READ | IOMMU_WRITE);
+					tmp_monitor->id_info_size, (dma_addr_t *)&tmp_monitor->id_info_map_base, IOMMU_READ | IOMMU_WRITE);
 			if (ret < 0) {
 				osal_free(tmp_monitor);
 				bpu_dev_err(host_core, "bpu core map id info mem failed\n");
@@ -720,6 +721,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		}
 #endif
 #if J6_BPU_IPC_ON
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		tmp_monitor->bpu_ipc_info = osal_malloc(sizeof(struct ipc_instance_cfg));
 		if (tmp_monitor->bpu_ipc_info == NULL) {
 			if (core->trace_mem != NULL) {
@@ -768,6 +770,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		ipcf_cfg_instances[host_core.index].trans_flags = 0;
 
 #endif
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		ipc_instance_num = (uint64_t)bpu_ipc_get_instance_num(host_core);
 		core->reserved[1] = ipc_instance_num;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
@@ -809,7 +812,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		osal_complete_init(&tmp_monitor->debug_comp);
 
 		memset(&attr, 0, sizeof(attr));
-		snprintf(attr.name, sizeof(attr.name) - 1, "bpu_hw_io_%um", core->index);
+		snprintf(attr.name, sizeof(attr.name) - 1u, "bpu_hw_io_%um", core->index);
 		ret = osal_thread_init(&tmp_monitor->m_task, &attr, bpu_hw_io_monitor_thread, core);
 		if (ret < 0) {
 			bpu_dev_err(host_core, "bpu core create %s thread failed\n", attr.name);
@@ -1107,6 +1110,7 @@ static int32_t bpu_core_hw_disable(bpu_core_hw_inst_t *core)
 	for (i = 0; i < BPU_PRIO_NUM; i++) {
 		if (core->task_map_base[i] != 0u) {
 			if (core->is_sim == 0u) {
+				//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
 				bpu_core_hp_iommu_unmap(host_core, core->task_map_base[i],
 						core->task_range_size + BPU_PAGE_SIZE);
 			}
@@ -1357,6 +1361,7 @@ static int32_t bpu_core_hw_read_task(const bpu_core_hw_inst_t *core,
 
 	irq_status = bpu_core_reg_read(core, REG_BPU_SYS_REG_TMU_TASK_INTERRUPT_TO_HOST0(0));
 	if (irq_status == 0u) {
+		(void)diag_send_event_software(ModuleId_Bpu0, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
 		return 0;
 	}
 
@@ -1527,6 +1532,7 @@ static int32_t bpu_core_message_send(const bpu_core_hw_inst_t *core,
 	if (len != len2) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		(void)hb_ipc_release_buf(ipc_instance_num, J6_BPU_IPC_CHAN, ipc_buf);
 		return 0;
 	}
@@ -1542,6 +1548,7 @@ static int32_t bpu_core_message_send(const bpu_core_hw_inst_t *core,
 	if (ret < 0) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		(void)hb_ipc_release_buf(ipc_instance_num, J6_BPU_IPC_CHAN, ipc_buf);
 		bpu_dev_err(host_core, "bpu core %d hw io send message data failed(%d, %d)\n",
 				core->index, len, ret);
@@ -1906,7 +1913,7 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 //				bpu_fw_dumpmem();
 				return ret;
 			}
-			if (osal_complete_wait_interruptible_timeout(&tmp_monitor->test_comp, 2 * HZ) == 0u) {
+			if (osal_complete_wait_interruptible_timeout(&tmp_monitor->test_comp, 2 * HZ) == 0) {
 //				bpu_fw_dumpmem();
 				ret = -EBUSY;
 			} else {
@@ -1960,8 +1967,8 @@ static int32_t bpu_core_hw_debug(const bpu_core_hw_inst_t *core,
     host_core = (struct bpu_core*)core->host;
     //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
     tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
-
-    bpu_core_debug_mem = (struct bpu_core_mem*)osal_kzalloc(sizeof(struct bpu_core_mem), OSAL_KMALLOC_KERNEL);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+    bpu_core_debug_mem = (struct bpu_core_mem*)osal_kzalloc_pmc(sizeof(struct bpu_core_mem), OSAL_KMALLOC_KERNEL);
     if (bpu_core_debug_mem == NULL) {
         bpu_pr_err("alloc bpu core fw debug failed\n");
         return -ENOMEM;
@@ -1978,7 +1985,7 @@ static int32_t bpu_core_hw_debug(const bpu_core_hw_inst_t *core,
     /* alloc debug memory */
     ret = bpu_core_mem_alloc(host_core, debug_mem_size, bpu_core_debug_mem);
     if (ret < 0) {
-        osal_kfree(bpu_core_debug_mem);
+        osal_kfree_pmc(bpu_core_debug_mem);
         bpu_pr_err("alloc bpu core fw debug memory failed\n");
         return -ENOMEM;
     }
@@ -1995,14 +2002,14 @@ static int32_t bpu_core_hw_debug(const bpu_core_hw_inst_t *core,
 
     ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_FW_DEBUG, bpu_core_debug_mem->os_iova_addr);
     if (ret == 0) {
-        if (osal_complete_wait_interruptible_timeout(&tmp_monitor->debug_comp, 2 * HZ) == 0u) {
+        if (osal_complete_wait_interruptible_timeout(&tmp_monitor->debug_comp, 2 * HZ) == 0) {
             bpu_pr_err("bpu fw debug timeout\n");
             ret = -EBUSY;
         }
     }
 
     bpu_core_mem_free(host_core, bpu_core_debug_mem);
-    osal_kfree(bpu_core_debug_mem);
+    osal_kfree_pmc(bpu_core_debug_mem);
 
     return ret;
 }

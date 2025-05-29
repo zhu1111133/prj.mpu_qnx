@@ -260,8 +260,8 @@ static inline int32_t hobot_pincfg_getval(struct hobot_pinctrl *p,
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	return (int32_t)(((value & cfg->mask) >> (uint32_t)ffs(cfg->mask)) - 1U);
 }
 
@@ -303,6 +303,7 @@ static inline void hobot_pincfg_setmask(struct hobot_pinctrl *p, uint32_t type,
 		osal_spin_lock_irqsave(&p->lock, &flags);
 		value = hobot_pinctrl_read(reg);
 		value &= ~cfg->mask;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		hobot_pinctrl_write(value | (arg << ((uint32_t)ffs(cfg->mask) - 1U)), reg);
 		osal_spin_unlock_irqrestore(&p->lock, &flags);
 	} else {
@@ -580,6 +581,7 @@ static int32_t hobot_pinctrl_get_resource(struct platform_device *pdev,
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_pinctrl_init(struct platform_device *pdev,
 			   struct hobot_pinctrl_soc_data *pdata, uint32_t num)
 {
@@ -650,6 +652,7 @@ int32_t hobot_pinctrl_init(struct platform_device *pdev,
 	}
 
 	platform_set_drvdata(pdev, pctrl);
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
 	dev_set_drvdata(&pdev->dev, pctrl->pctrl);
 	dev_info(&pdev->dev, "%s init done!\n", pctrl->soc->name);
 

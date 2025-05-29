@@ -185,7 +185,7 @@ int tee_session_calc_client_uuid(uuid_t *uuid, u32 connection_method,
 		uuid_copy(uuid, &uuid_null_r);
 		return 0;
 	} else {
-		osal_pr_err("Not support method, %d\n", connection_method);
+		osal_pr_err("[%s:%d] Not support method, %d\n", __func__, __LINE__, connection_method);
 		return -1;
 	}
 }
@@ -214,7 +214,7 @@ void optee_shm_arg_cache_uninit(struct optee_r *optee)
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         if (osal_find_first_bit(entry->map, MAX_ARG_COUNT_PER_ENTRY) !=
              MAX_ARG_COUNT_PER_ENTRY) {
-            osal_pr_err("Freeing non-free entry\n");
+            osal_pr_err("[%s:%d] Freeing non-free entry\n", __func__, __LINE__);
         }
         tee_shm_free(entry->shm);
         //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
@@ -263,6 +263,7 @@ struct optee_msg_arg *optee_get_msg_arg(struct tee_context *ctx,
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (num_params > MAX_ARG_PARAM_COUNT)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
 	if (optee->shm_arg_cache.flags & OPTEE_SHM_ARG_SHARED)
@@ -350,7 +351,7 @@ void optee_free_msg_arg(struct tee_context *ctx,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (offs > SHM_ENTRY_SIZE || offs % sz) {
-		osal_pr_err("Invalid offs %u\n", offs);
+		osal_pr_err("[%s:%d] Invalid offs %u\n", __func__, __LINE__, offs);
 		return;
 	}
 	bit = offs / sz;
@@ -358,7 +359,7 @@ void optee_free_msg_arg(struct tee_context *ctx,
 	osal_mutex_lock(&optee->shm_arg_cache.mutex);
 
 	if (!osal_test_bit((uint32_t)bit, entry->map))
-		osal_pr_err("Bit pos %lu is already free\n", bit);
+		osal_pr_err("[%s:%d] Bit pos %lu is already free\n", __func__, __LINE__, bit);
 	osal_clear_bit((uint32_t)bit, entry->map);
 
 	osal_mutex_unlock(&optee->shm_arg_cache.mutex);

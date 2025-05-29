@@ -158,7 +158,7 @@ static inline void osal_fifo_reset(osal_fifo_t *fifo)
  */
 static inline bool osal_fifo_initialized(osal_fifo_t *fifo)
 {
-	return (osal_cmn_fifo_initialized(fifo) > (uint32_t)0);
+	return osal_cmn_fifo_initialized(fifo);
 }
 
 /**
@@ -212,7 +212,9 @@ static inline uint32_t osal_fifo_size(osal_fifo_t *fifo)
 
 static inline uint32_t osal_fifo_avail(osal_fifo_t *fifo)
 {
-	return osal_cmn_fifo_size(fifo) - osal_cmn_fifo_len(fifo);
+	uint32_t size = osal_cmn_fifo_size(fifo);
+	uint32_t len = osal_cmn_fifo_len(fifo);
+	return size - len;
 }
 
 
@@ -241,7 +243,8 @@ static inline uint32_t osal_fifo_len(osal_fifo_t *fifo)
  */
 static inline uint32_t osal_fifo_copy_from_user(osal_fifo_t *fifo, const void __user *from, uint32_t len, uint32_t *copied)
 {
-	return osal_cmn_fifo_copy_from_user(fifo, from, len, copied);
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	return (uint32_t)osal_cmn_fifo_copy_from_user(fifo, from, len, copied);
 }
 
 /**
@@ -257,6 +260,7 @@ static inline uint32_t osal_fifo_copy_from_user(osal_fifo_t *fifo, const void __
  */
 static inline int32_t osal_fifo_copy_to_user(osal_fifo_t *fifo, void __user *to, uint32_t len, uint32_t *copied)
 {
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	return osal_cmn_fifo_copy_to_user(fifo, to, len, copied);
 }
 

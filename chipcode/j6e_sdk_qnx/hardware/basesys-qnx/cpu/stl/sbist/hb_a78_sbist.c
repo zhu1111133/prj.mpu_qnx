@@ -40,6 +40,7 @@
 #include "qnx_cdev.h"
 #include "sysfs.h"
 #include "hb_a78_sbist.h"
+#include "osal_log_ctx.h"
 
 #define CPU_AFINITY_MASK	0xFFF
 #define CPU_AFINITY_OFFSET	0x8
@@ -106,6 +107,7 @@ static int is_first[NR_A78_CPUS] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 static int core_index[CORE_MAX_NUM] = {0, 1, 2, 3, 4, 5};
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static int is_enabled[CORE_MAX_NUM] = {0, 0, 0, 0, 0, 0};
+static osal_spinlock_t sbist_lock;
 
 static int hb_a78_sbist_oor(uint32_t cpu)
 {
@@ -161,6 +163,7 @@ static int32_t cpusbist_thread_fun(void* data)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_01
 	uint32_t cpu = *((uint32_t*)data);
+	unsigned long flags;
 	while(!osal_thread_should_stop(&s_cpusbist->sbist_thread[cpu])) {
 		osal_complete_wait_interruptible_timeout(&s_cpusbist->sbist_complete[cpu], 100);
 		if (is_enabled[cpu] == 1) {
@@ -170,6 +173,7 @@ static int32_t cpusbist_thread_fun(void* data)
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
 			(void)ThreadCtl(_NTO_TCTL_RUNMASK, (void *)BIT(cpu));
 
+			osal_spin_lock_irqsave(&sbist_lock, &flags);
 			/* online or out of running */
 			if (is_first[cpu] == 0)
 				hb_a78_sbist_onl(cpu);
@@ -177,6 +181,7 @@ static int32_t cpusbist_thread_fun(void* data)
 				hb_a78_sbist_oor(cpu);
 				is_first[cpu] = 0;
 			}
+			osal_spin_unlock_irqrestore(&sbist_lock, &flags);
 
 			/* enable next core */
 			if (cpu < (CORE_MAX_NUM - 1U)) {
@@ -289,6 +294,8 @@ static int __init hb_a78_sbist_probe(struct platform_device *pdev)
 		DEBUG("Malloc failed\n");
 		return -0;
 	}
+
+	osal_spin_init(&sbist_lock);
 
 	/* init s_cpusbist */
 	s_cpusbist->is_disabled = 0;

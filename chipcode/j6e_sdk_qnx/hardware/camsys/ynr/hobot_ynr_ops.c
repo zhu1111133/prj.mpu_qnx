@@ -420,6 +420,7 @@ static s32 ynr_check_shd_idx(struct hobot_ynr_dev *ynr, u32 idx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 ynr_alloc_shd_idx(struct hobot_ynr_dev * ynr, struct hobot_ynr_subdev *subdev)
 {
 	u32 i;
@@ -621,6 +622,7 @@ static void ynr_ref_clear(struct hobot_ynr_subdev *ref_subdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void ynr_ref_frame_swap(struct hobot_ynr_subdev *ref_subdev, struct vio_frame *frame)
 {
 	u64 flags = 0;
@@ -696,6 +698,7 @@ static inline bool check_ref_frameid(struct vio_node *vnode, struct vio_frame *f
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void ynr_set_ref_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 {
 	u64 flags = 0;
@@ -770,6 +773,7 @@ static void ynr_set_ref_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 ynr_set_src_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 {
 	s32 ret = 0;
@@ -828,6 +832,7 @@ static s32 ynr_set_src_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 ynr_set_dst_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 {
 	s32 ret = 0;
@@ -921,6 +926,7 @@ static void ynr_update_nr_parameter(struct hobot_ynr_subdev *ref_subdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void ynr_frame_work(struct vio_node *vnode)
 {
 	s32 ret;
@@ -1442,6 +1448,7 @@ void ynr_handle_interrupt(struct hobot_ynr_dev *ynr, u32 int_status)
 
 	frame_done = ynr_fdone_status_check(ynr, int_status);
 
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS],  ## violation reason SYSSW_V_4.7_01
 	frame_drop = ynr_error_status_check(ynr, int_status);
 
 	if (frame_done == 1u || frame_drop == 1u) {

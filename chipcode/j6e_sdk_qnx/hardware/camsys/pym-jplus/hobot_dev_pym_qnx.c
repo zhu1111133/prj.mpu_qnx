@@ -58,7 +58,8 @@ static ssize_t pym_reg_dump(struct device *dev, struct device_attribute *attr, c
 
 	return 0;
 }
-static DEVICE_ATTR(regdump, 0444, pym_reg_dump, NULL);/*PRQA S 4501,0636*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(regdumps, 0444, pym_reg_dump, NULL);/*PRQA S 4501,0636*/
 
 /**
  * @NO{S09E02C01}
@@ -101,6 +102,7 @@ VPF_LOADING_SHOW_MACRO(pym, struct j6_pym_dev, loading);
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_01
 VPF_LOADING_STORE_MACRO(pym, struct j6_pym_dev, loading);
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(loading, 0660, pym_loading_show, pym_loading_store);/*PRQA S 4501,0636*/
 
 /**
@@ -175,6 +177,7 @@ static ssize_t pym_stat_show(struct device *dev, struct device_attribute *attr, 
 
 	return (ssize_t)offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(pym_stat, 0444, pym_stat_show, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -210,6 +213,7 @@ static ssize_t pym_force_drop_store(struct device *dev,
 
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(force_drop, 0220, NULL, pym_force_drop_store);/*PRQA S 4501,0636*/
 
 /**
@@ -248,6 +252,7 @@ static ssize_t pym_set_crc_store(struct device *dev,
 
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(crc_value, 0220, NULL, pym_set_crc_store);/*PRQA S 4501,0636*/
 
 /**
@@ -258,7 +263,7 @@ static DEVICE_ATTR(crc_value, 0220, NULL, pym_set_crc_store);/*PRQA S 4501,0636*
  */
 static struct attribute *debug_attributes[] = {
 	&dev_attr_pym_stat.attr,
-	&dev_attr_regdump.attr,
+	&dev_attr_regdumps.attr,
 	&dev_attr_loading.attr,
 	&dev_attr_force_drop.attr,
 	&dev_attr_crc_value.attr,
@@ -271,6 +276,7 @@ static struct attribute *debug_attributes[] = {
  * Range: hobot_dev_pym.c
  * Attention: NA
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct attribute_group pym_attr_group = {
 	.attrs	= debug_attributes,
 };
@@ -300,7 +306,8 @@ static void pym_isr(int irq, void *data)
 	pym = (struct j6_pym_dev *)data;
 	pym_get_intr_status(pym->base_reg, &status);
 	vio_dbg("[P%d] %s: status = 0x%x\n", pym->hw_id, __func__, status);
-
+	if (status == 0u)
+		vio_send_irq_missmatch_error(PYM_MODULE, pym->hw_id);
 	pym_handle_interrupt(pym, status);
 
 	return;
@@ -350,6 +357,8 @@ static void pym_preint_isr(int irq, void *data)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static s32 j6_pym_probe(struct platform_device *pdev)
 {
 	s32 ret;
@@ -373,6 +382,7 @@ static s32 j6_pym_probe(struct platform_device *pdev)
 		return -EBUSY;
 	}
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
 	pym->base_reg = (void __iomem *)mmap_device_io(
 					resource_size(mem_res),
 					mem_res->start);
@@ -403,6 +413,7 @@ static s32 j6_pym_probe(struct platform_device *pdev)
 		return -EBUSY;
 	}
 
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	ret = devm_request_irq(&pdev->dev, (u32)pym->irq, (void *)pym_isr, IRQF_TRIGGER_HIGH, "pym", pym);
 	if (ret < 0) {
 		vio_err("request_irq(IRQ_PYM %d) is fail(%d)", pym->irq, ret);
@@ -414,6 +425,7 @@ static s32 j6_pym_probe(struct platform_device *pdev)
 	if (pym->pre_irq < 0) {
 		vio_warn("Failed to get pre_irq(%d)", pym->pre_irq);
 	} else {
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 		ret = devm_request_irq(&pdev->dev, (u32)pym->pre_irq, (void *)pym_preint_isr,
 			IRQF_TRIGGER_HIGH, "pym_preint", pym);
 		if (ret < 0)
@@ -480,7 +492,6 @@ static s32 j6_pym_remove(struct platform_device *pdev)
 	return ret;
 }
 
-static char pym_of_node[PYM_MAX_NUM][32] = {"pym0", "pym1", "pym4"};
 /**
  * @NO{S09E02C01}
  * @brief PYM platform driver install thread
@@ -498,18 +509,30 @@ void *pym_thread(void *arg)
 {
 	int ret = 0;
 	char path[128];
-	uint32_t index = *(uint32_t *)arg;
+	u32 index;
 	struct platform_device *pdev = NULL;
+	static char pym_of_node[PYM_MAX_NUM][32] = {"pym0", "pym1", "pym4"};
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* pym_entity = (struct camsys_thread_entity *)arg;
+	if (pym_entity == NULL) {
+		vio_err("pym_entity is null\n");
+		return NULL;
+	}
+
+	index = pym_entity->index;
 	ret = snprintf(path, sizeof(path), "/sys/class/vps/%s_src/", pym_of_node[index]);
 	if (ret > 0) {
 		pdev = qnx_drv_register_device_sysfs(pym_of_node[index], NULL, j6_pym_probe, path);
-		if (pdev) {
+		if (pdev != NULL) {
 			vio_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 		} else {
 			vio_err("Can not find pym%d device\n", index);
 		}
 	}
+	osal_module_param_init(hobot_pym_jplus);
+	pym_entity->func_driver_remove = j6_pym_remove;
+	pym_entity->pdev[index] = pdev;
 	return NULL;
 }
 

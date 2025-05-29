@@ -24,7 +24,6 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/rpmsg
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/remoteproc
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../osal/common/src
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/interrupt/lib
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../mailbox/mbox/common
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../mailbox/mbox/os/qnx
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../hwspinlock/common

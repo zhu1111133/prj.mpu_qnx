@@ -9,7 +9,7 @@ define PINFO
 PINFO DESCRIPTION=J6 camsys driver
 endef
 
-LIBS+=fusa-driver drvr hbmem ion-client regmap qh of slog2 ptpclock globaltime \
+LIBS+=fusa-driver drvr hbmem ion-client regmap qh of slog2 ptpclock globaltime pwm \
 	  pinctrl_client
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib

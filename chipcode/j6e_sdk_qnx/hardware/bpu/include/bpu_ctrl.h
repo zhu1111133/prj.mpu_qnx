@@ -56,6 +56,7 @@ int32_t bpu_core_load_fw(struct bpu_core *core);
 int32_t bpu_core_dvfs_register(struct bpu_core *core, const char *name);
 void bpu_core_dvfs_unregister(struct bpu_core *core);
 int32_t bpu_core_set_freq_level(struct bpu_core *core, int32_t level);
+int32_t bpu_core_raw_set_volt(struct bpu_core *core, int32_t volt);
 #else
 static inline int32_t bpu_core_dvfs_register(struct bpu_core *core,
 		const char *name)
@@ -72,14 +73,13 @@ static inline int32_t bpu_core_set_freq_level(struct bpu_core *core,
 		int32_t level)
 {
 	static uint32_t cnt;
-	if (cnt++ % 10 == 0)
+	if (cnt++ % 10U == 0U)
 		osal_pr_err("BPU:Not support change freq level\n");
 	return 0;
 }
 #endif
 
 int32_t bpu_ctrl_reset(struct bpu_core *core);
-int32_t bpu_core_raw_set_volt(struct bpu_core *core, int32_t volt);
 int32_t bpu_core_bind_set_rate_volt(struct bpu_core *core,
 		uint64_t target_rate, uint64_t target_volt);
 uint64_t bpu_core_get_clk(const struct bpu_core *core);

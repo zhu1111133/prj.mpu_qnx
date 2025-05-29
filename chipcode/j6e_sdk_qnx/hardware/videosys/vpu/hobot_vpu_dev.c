@@ -195,87 +195,77 @@ static int32_t vpu_reserved_work_buffer_get(hb_vpu_dev_t *dev,
 static int32_t vpu_reserved_work_buffer_put(hb_vpu_dev_t *dev, hb_vpu_drv_buffer_t *vb);
 
 #ifdef ENABLE_QNX_SMMU
-static struct smmu_client *g_vpu_smmu = NULL;
+static struct smmu_client *g_vpu_smmu;
 static int32_t vpu_smmu_client_create(void)
 {
 	#define J6E_VPU_BASE	0x36020000
 	#define J6E_VPU_SIZE	0x10000
-	#define J6E_VPU_RESERVED_PADDR	0xD0000000
-	#define J6E_VPU_RESERVED_VADDR	0xFA000000
-	#define J6E_VPU_RESERVED_LEN	0x4000000
-	#define J6E_VPU_RESERVED_PADDR2	0xFE000000
-	#define J6E_VPU_RESERVED_VADDR2	0xFE000000
-	#define J6E_VPU_RESERVED_LEN2	0x2000000
 	int ret = 0;
 	uint64_t vpu_smmu_client_dev_info[][2] = {
 		{J6E_VPU_BASE, J6E_VPU_SIZE},
 	};
-	struct smmu_fixed_map_entry vpu_fixed_entry[2] = {
-		[0] = {
-			.fixed_vaddr = J6E_VPU_RESERVED_VADDR,
-			.fixed_paddr = J6E_VPU_RESERVED_PADDR,
-			.mapping_len = J6E_VPU_RESERVED_LEN
-		},
-		[1] = {
-			.fixed_vaddr = J6E_VPU_RESERVED_PADDR2,
-			.fixed_paddr = J6E_VPU_RESERVED_VADDR2,
-			.mapping_len = J6E_VPU_RESERVED_LEN2
-		}
-	};
 
 	g_vpu_smmu = smmu_client_create(vpu_smmu_client_dev_info, \
-			sizeof(vpu_smmu_client_dev_info) / sizeof(vpu_smmu_client_dev_info[0]));
+			(u32)sizeof(vpu_smmu_client_dev_info) / (u32)sizeof(vpu_smmu_client_dev_info[0]));
 	if (IS_ERR((void *)g_vpu_smmu)) {
 		osal_pr_info("%s: vpu smmu client create failed.\n", __func__);
 		return -EFAULT;
 	}
 
-	ret = g_vpu_smmu->smmu_fixed_map(g_vpu_smmu, vpu_fixed_entry, 2);
+	struct smmu_fixed_map_entry fixed_entry[1] = {
+		[0] = {
+			.fixed_vaddr = 0xFE000000,
+			.fixed_paddr = 0xFE000000,
+			.mapping_len = 0x2000000
+		}
+	};
+
+	ret = g_vpu_smmu->smmu_fixed_map(g_vpu_smmu, fixed_entry, 1);
 	return ret;
 }
 
-static struct smmu_client * vpu_get_smmu_handle(void)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
+static int32_t vpu_smmu_client_register(struct device *dev, struct ion_client *client)
 {
-	if (g_vpu_smmu == NULL) {
-		if (vpu_smmu_client_create()) {
-			return NULL;
-		}
+	if (dev == NULL || client == NULL) {
+		osal_pr_err(" %s invalid param.\n", __func__);
+		return -1;
 	}
-	return g_vpu_smmu;
-}
 
-static int32_t vpu_smmu_client_register(struct device *dev)
-{
-	if(dev->iommu == NULL) {
-		dev->iommu = osal_kzalloc(sizeof(struct dev_iommu), 0);
-		if (dev->iommu == NULL) {
-			osal_pr_err(" %s no memory left\n", __func__);
+	if (g_vpu_smmu == NULL) {
+		vpu_smmu_client_create();
+		if (g_vpu_smmu == NULL) {
+			osal_pr_err(" %s no smmu handle.\n", __func__);
 			return -1;
 		}
 	}
 
-	dev->iommu->priv = vpu_get_smmu_handle();
-	if (dev->iommu->priv == NULL) {
-		osal_pr_err(" %s no smmu handle found\n", __func__);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	dev->iommu = osal_kzalloc(sizeof(struct dev_iommu), 0);
+	if (dev->iommu == NULL) {
+		osal_pr_err(" %s no memory left\n", __func__);
 		return -1;
 	}
 
+	dev->iommu->priv = g_vpu_smmu;
+	client->smmu = g_vpu_smmu;
 	return 0;
 }
 
-static int32_t vpu_smmu_client_unregister(struct device *dev)
+static void vpu_smmu_client_unregister(struct device *dev, struct ion_client *client)
 {
-	struct smmu_client *p_vpu_smmu_client;
-
 	if(dev->iommu != NULL) {
-		if (dev->iommu->priv != NULL) {
-			p_vpu_smmu_client = (struct smmu_client *)dev->iommu->priv;
-			smmu_client_destroy(p_vpu_smmu_client);
-		}
+		dev->iommu->priv = NULL;
 		osal_kfree(dev->iommu);
+		dev->iommu = NULL;
 	}
-
-	return 0;
+	if (client != NULL) {
+		client->smmu = NULL;
+	}
+	if (g_vpu_smmu != NULL) {
+		smmu_client_destroy(g_vpu_smmu);
+		g_vpu_smmu = NULL;
+	}
 }
 #endif
 
@@ -318,13 +308,7 @@ static void *get_mutex_base(const hb_vpu_dev_t *dev, uint32_t core, hb_vpu_mutex
 	uint32_t instance_pool_size_per_core;
 	void *vip_base;
 	void *vdi_mutexes_base;
-	void *jdi_mutex;
-
-	if ((core > MAX_NUM_VPU_CORE) || (dev->instance_pool.base == 0UL)) {
-		VPU_ERR_DEV(dev->device, "Invalid parameters.\n");
-		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return NULL;
-	}
+	void *vdi_mutex;
 
 	/* s_instance_pool.size  assigned to the size of all core once call
 	VDI_IOCTL_GET_INSTANCE_POOL by user. */
@@ -335,27 +319,10 @@ static void *get_mutex_base(const hb_vpu_dev_t *dev, uint32_t core, hb_vpu_mutex
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	vdi_mutexes_base = (vip_base + (instance_pool_size_per_core - /* PRQA S 0497 */
 		(sizeof(void *) * VDI_NUM_LOCK_HANDLES)));
-	if (type == VPUDRV_MUTEX_VPU) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(vdi_mutexes_base + ((size_t)VPUDRV_MUTEX_VPU * sizeof(void *)));
-	} else if (type == VPUDRV_MUTEX_DISP_FALG) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(vdi_mutexes_base + ((size_t)VPUDRV_MUTEX_DISP_FALG * sizeof(void *)));
-	} else if (type == VPUDRV_MUTEX_VMEM) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(vdi_mutexes_base + ((size_t)VPUDRV_MUTEX_VMEM * sizeof(void *)));
-	} else if (type == VPUDRV_MUTEX_RESET) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(vdi_mutexes_base + ((size_t)VPUDRV_MUTEX_RESET * sizeof(void *)));
-	} else if (type == VPUDRV_MUTEX_REV1) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(vdi_mutexes_base + ((size_t)VPUDRV_MUTEX_REV1 * sizeof(void *)));
-	} else {
-		VPU_ERR_DEV(dev->device, "unknown MUTEX_TYPE type=%d\n", type);
-		vpu_send_diag_error_event((u16)EventIdVPUDevParamCheckErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return NULL;
-	}
-	return jdi_mutex;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	vdi_mutex = (void *)(vdi_mutexes_base + ((size_t)type * sizeof(void *)));
+
+	return vdi_mutex;
 }
 
 static int32_t vdi_lock(struct file *filp, hb_vpu_dev_t *dev, uint32_t core, hb_vpu_mutex_t type)
@@ -367,11 +334,15 @@ static int32_t vdi_lock(struct file *filp, hb_vpu_dev_t *dev, uint32_t core, hb_
 	int32_t sync_val = osal_get_tgid();
 	volatile int32_t *sync_lock_ptr = NULL;
 
-	mutex = get_mutex_base(dev, core, type);
-	if (mutex == NULL) {
-		VPU_ERR_DEV(dev->device, "Fail to get mutex base, core=%d, type=%d\n", core, type);
+	if (dev->instance_pool.base == 0U) {
+		VPU_INFO_DEV(dev->device, "No instance pool, Ignore(core%d type%d).\n", core, type);
+		return 0;
+	}
+	if (core >= MAX_NUM_VPU_CORE || type >= VPUDRV_MUTEX_MAX) {
+		VPU_ERR_DEV(dev->device, "Inavlid params(core%d type%d).\n", core, type);
 		return -EINVAL;
 	}
+	mutex = get_mutex_base(dev, core, type);
 
 	ret = 0;
 	count = 0;
@@ -400,11 +371,15 @@ static int32_t vdi_unlock(struct file *filp, hb_vpu_dev_t *dev, uint32_t core, h
 	void *mutex;
 	volatile int32_t *sync_lock_ptr = NULL;
 
-	mutex = get_mutex_base(dev, core, type);
-	if (mutex == NULL) {
-		VPU_ERR_DEV(dev->device, "Fail to get mutex base, core=%d, type=%d\n", core, type);
+	if (dev->instance_pool.base == 0U) {
+		VPU_INFO_DEV(dev->device, "No instance pool, Ignore(core%d type%d).\n", core, type);
+		return 0;
+	}
+	if (core >= MAX_NUM_VPU_CORE || type >= VPUDRV_MUTEX_MAX) {
+		VPU_ERR_DEV(dev->device, "Inavlid params(core%d type%d).\n", core, type);
 		return -EINVAL;
 	}
+	mutex = get_mutex_base(dev, core, type);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	sync_lock_ptr = (volatile int32_t *)mutex;
@@ -422,12 +397,15 @@ static int32_t vdi_lock_release(struct file *filp, hb_vpu_dev_t *dev, hb_vpu_ins
 	int32_t sync_val = osal_get_tgid();
 	unsigned long flags_mp;
 
-	mutex = get_mutex_base(dev, core, type);
-	if (mutex == NULL) {
-		VPU_ERR_DEV(dev->device, "Fail to get mutex base, core=%d, type=%d\n", core, type);
+	if (dev->instance_pool.base == 0U) {
+		VPU_INFO_DEV(dev->device, "No instance pool, Ignore(core%d type%d).\n", core, type);
+		return 0;
+	}
+	if (core >= MAX_NUM_VPU_CORE || type >= VPUDRV_MUTEX_MAX) {
+		VPU_ERR_DEV(dev->device, "Inavlid params(core%d type%d).\n", core, type);
 		return -EINVAL;
 	}
-
+	mutex = get_mutex_base(dev, core, type);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	sync_lock_ptr = (volatile int32_t *)mutex;
 
@@ -1847,11 +1825,12 @@ static void vpu_clear_instance_status(hb_vpu_dev_t *dev, hb_vpu_instance_list_t 
 	}
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->poll_event[vil->inst_idx] = LLONG_MIN;
+#ifndef __QNX__
 	osal_wake_up(&dev->poll_wait_q[vil->inst_idx]); /*PRQA S 3469*/
 	osal_wake_up(&dev->poll_int_wait_q[vil->inst_idx]); /*PRQA S 3469*/
-#ifdef __QNX__
-	iofunc_notify_trigger(dev->poll_wait_notify[vil->inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
-	iofunc_notify_trigger(dev->poll_int_notify[vil->inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+	osal_wake_up_poll(&dev->poll_wait_q[vil->inst_idx]); /*PRQA S 3469*/
+	osal_wake_up_poll(&dev->poll_int_wait_q[vil->inst_idx]); /*PRQA S 3469*/
 #endif
 	(void)memset((void *)&dev->vpu_ctx[vil->inst_idx], 0x00,
 		sizeof(dev->vpu_ctx[vil->inst_idx]));
@@ -2519,9 +2498,10 @@ static irqreturn_t vpu_irq_handler(int32_t irq, void *dev_id) /* PRQA S 3206 */
 				VPU_DBG_DEV(dev->device, "inst[%02d] poll_int_event[%02d]=%lld, total_poll=%lld.\n",
 					idx, idx, dev->poll_int_event[idx], dev->total_poll[idx]);
 				osal_spin_unlock((osal_spinlock_t *)&dev->poll_int_wait_q[idx].lock);
+#ifndef __QNX__
 				osal_wake_up(&dev->poll_int_wait_q[idx]);
-#ifdef __QNX__
-				iofunc_notify_trigger(dev->poll_int_notify[idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+				osal_wake_up_poll(&dev->poll_int_wait_q[idx]);	// WAKEUP POLL
 #endif
 				if (!osal_fifo_is_full(&dev->interrupt_pending_q[idx])) {
 					if (inst_reason[idx] == (1U << INT_WAVE5_ENC_PIC)) {
@@ -2534,7 +2514,7 @@ static irqreturn_t vpu_irq_handler(int32_t irq, void *dev_id) /* PRQA S 3206 */
 							&inst_reason[idx], (uint32_t)sizeof(uint32_t));
 					}
 					dev->interrupt_flag[idx] = 1;
-					osal_wake_up(&dev->interrupt_wait_q[idx]);
+					osal_wake_up(&dev->interrupt_wait_q[idx]);	// WAKUP IOCTL
 				} else {
 					VPU_ERR_DEV(dev->device, "inst[%02d] kfifo_is_full kfifo_count=%d \n",
 						idx, osal_fifo_len(&dev->interrupt_pending_q[idx]));
@@ -2627,15 +2607,22 @@ static const struct of_device_id vpu_of_match[] = {
 };
 #endif
 
-static int32_t vpu_parse_dts(const struct device_node *np, const hb_vpu_dev_t * dev)
+static int32_t vpu_init_platform_data(hb_vpu_dev_t * dev)
 {
-	hb_vpu_platform_data_t *pdata = dev->plat_data;
-	int32_t ret;
-	if (np == NULL) {
-		VPU_ERR_DEV(dev->device, "Invalid device node\n");
-		return -EINVAL;
+	int32_t ret = 0;
+	struct device_node *np = NULL;
+	hb_vpu_platform_data_t *pdata = NULL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	pdata = (hb_vpu_platform_data_t *)osal_kzalloc(sizeof(*pdata), 0);
+	if (pdata == NULL) {
+		VPU_ERR_DEV(dev->device, "Not enough memory for VPU platform data\n");
+		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_1, 0, __LINE__);
+		return -ENOMEM;
 	}
 
+	// get platform data from dts
+	np = dev->device->of_node;
 	ret = of_property_read_u32(np, "ip_ver", &pdata->ip_ver);
 	if (ret != 0) {
 		pdata->ip_ver = 0U;
@@ -2649,6 +2636,7 @@ static int32_t vpu_parse_dts(const struct device_node *np, const hb_vpu_dev_t * 
 		pdata->min_rate = 0U;
 	}
 
+	dev->plat_data = pdata;
 	return 0;
 }
 
@@ -2814,7 +2802,7 @@ static hb_user_handle_t *vpu_user_handle_create(struct file *filp, hb_vpu_dev_t 
 	handle = (hb_user_handle_t *)kzalloc(sizeof(*handle), GFP_KERNEL);
 #else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	handle = (hb_user_handle_t *)osal_kzalloc(sizeof(hb_vpu_priv_t), OSAL_KMALLOC_ATOMIC);
+	handle = (hb_user_handle_t *)osal_kzalloc(sizeof(*handle), OSAL_KMALLOC_ATOMIC);
 #endif
 	if (handle == NULL) {
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
@@ -2872,6 +2860,9 @@ static int32_t vpu_user_handle_add(hb_vpu_dev_t *dev, hb_user_handle_t *handle)
 
 	rb_link_node(&handle->hb_node, parent, p);
 	rb_insert_color(&handle->hb_node, &dev->user_handles);
+#ifdef __QNX__
+	hb_vpu_register_client(handle->tgid);
+#endif
 
 	return 0;
 }
@@ -2888,6 +2879,9 @@ static void vpu_user_handle_destroy(hb_vpu_dev_t *dev, hb_user_handle_t *handle)
 	if (!RB_EMPTY_NODE(&handle->hb_node))
 		rb_erase(&handle->hb_node, &dev->user_handles);
 
+#ifdef __QNX__
+	hb_vpu_unregister_client(handle->tgid);
+#endif
 	osal_kfree(handle);
 }
 
@@ -2942,11 +2936,11 @@ static int32_t vpu_open(struct inode *inodes, struct file *filp) /* PRQA S 3673 
 #endif
 	osal_mutex_lock(&dev->user_handle_lock);
 	handle = vpu_user_handle_lookup(dev, osal_get_tgid());
-	if (!IS_ERR(handle)) {
+	if (!IS_ERR_OR_NULL(handle)) {
 		handle->ref_cnt++;
 	} else {
 		handle = vpu_user_handle_create(filp, dev, osal_get_tgid());
-		if (IS_ERR(handle)) {
+		if (IS_ERR_OR_NULL(handle)) {
 			osal_mutex_unlock(&dev->user_handle_lock);
 			osal_kfree((void *)priv);
 			VPU_ERR_DEV(dev->device, "failed to create handle(tgid %d).\n", osal_get_tgid());
@@ -2954,6 +2948,7 @@ static int32_t vpu_open(struct inode *inodes, struct file *filp) /* PRQA S 3673 
 		}
 		ret = vpu_user_handle_add(dev, handle);
 		if (ret != 0) {
+			vpu_user_handle_destroy(dev, handle);
 			osal_mutex_unlock(&dev->user_handle_lock);
 			osal_kfree((void *)priv);
 			VPU_ERR_DEV(dev->device, "failed to add handle %d(tgid %d).\n", ret, osal_get_tgid());
@@ -3051,6 +3046,9 @@ static int32_t vpu_alloc_physical_memory(struct file *filp,
 		osal_spin_lock(&dev->vpu_spinlock);
 		osal_list_add(&vbp->list, &dev->vbp_head);
 		osal_spin_unlock(&dev->vpu_spinlock);
+	} else {
+		osal_kfree((void *)vbp);
+		vbp = NULL;
 	}
 
 	osal_sema_up(&dev->vpu_sem);
@@ -3756,11 +3754,12 @@ static int32_t vpu_close_instance(hb_vpu_dev_t *dev, u_long arg)
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->poll_event[inst_info.inst_idx] = LLONG_MIN;
+#ifndef __QNX__
 	osal_wake_up(&dev->poll_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
 	osal_wake_up(&dev->poll_int_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
-#ifdef __QNX__
-	iofunc_notify_trigger(dev->poll_wait_notify[inst_info.inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
-	iofunc_notify_trigger(dev->poll_int_notify[inst_info.inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+	osal_wake_up_poll(&dev->poll_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
+	osal_wake_up_poll(&dev->poll_int_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
 #endif
 	/* flag just for that vpu is in opened or closed */
 	dev->vpu_open_ref_count--;
@@ -4129,9 +4128,10 @@ static int32_t vpu_poll_wait_instance(struct file *filp,
 				intr_inst_index, dev->poll_event[intr_inst_index]);
 			// PRQA S 3432,4543,4403,4558,4542,1861,3344 --
 			osal_spin_unlock((osal_spinlock_t *)&dev->poll_wait_q[intr_inst_index].lock);
+#ifndef __QNX__
 			osal_wake_up(&dev->poll_wait_q[intr_inst_index]); /*PRQA S 3469*/
-#ifdef __QNX__
-			iofunc_notify_trigger(dev->poll_wait_notify[intr_inst_index], INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+			osal_wake_up_poll(&dev->poll_wait_q[intr_inst_index]); /*PRQA S 3469*/
 #endif
 		} else {
 			VPU_ERR_DEV(dev->device, "VDI_IOCTL_POLL_WAIT_INSTANCE invalid instance reason"
@@ -4990,7 +4990,7 @@ static int32_t vpu_release(struct inode *inodes, struct file *filp) /* PRQA S 36
 #else
 	handle = vpu_user_handle_lookup(dev, osal_get_tgid());
 #endif
-	if (handle == NULL) {
+	if (IS_ERR_OR_NULL(handle)) {
 		VPU_ERR_DEV(dev->device, "failed to find user handle(tgid %d).\n", osal_get_tgid());
 	}
 	priv->handle = handle;
@@ -5315,7 +5315,7 @@ static uint32_t vpu_poll(struct file *filp, struct poll_table_struct *wait) /* P
 		VPU_DBG_DEV(dev->device, "[+]user trig_flag[%02d] = %d\n", priv->inst_index, trig_flag);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mask = (uint32_t)iofunc_notify(wait->ctp, wait->msg, 
-			dev->poll_wait_notify[priv->inst_index], (int32_t)trig_flag, NULL, NULL);
+			dev->poll_wait_q[priv->inst_index].notify, (int32_t)trig_flag, NULL, NULL);
 		if (mask != (uint32_t)-1) {
 			VPU_ERR("inst[%02d]: poll_wait_notify fail(%d).\n",
 				priv->inst_index, mask);
@@ -5337,7 +5337,7 @@ static uint32_t vpu_poll(struct file *filp, struct poll_table_struct *wait) /* P
 		}
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mask = (uint32_t)iofunc_notify(wait->ctp, wait->msg, 
-			dev->poll_int_notify[priv->inst_index], (int32_t)trig_flag, NULL, NULL);
+			dev->poll_int_wait_q[priv->inst_index].notify, (int32_t)trig_flag, NULL, NULL);
 		if (mask != (uint32_t)-1) {
 			VPU_ERR("inst[%02d]: poll_wait_notify fail(%d).\n",
 				priv->inst_index, mask);
@@ -7353,10 +7353,26 @@ static const struct file_operations vpu_loading_fops = {
 //coverity[HIS_metric_violation:SUPPRESS]
 static void vpu_destroy_resource(hb_vpu_dev_t *dev)
 {
+	if (dev == NULL)
+		return ;
+
+	if (dev->debug_root != NULL) {
+		debugfs_remove_recursive(dev->debug_root);
+		dev->debug_root = NULL;
+	}
+
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	if (dev->prio_queue != NULL) {
+		vpu_prio_deinit(dev);
+		dev->prio_queue = NULL;
+	}
+#endif
+
 	if (dev->common_memory_mapped != 0U) {
 		ion_iommu_unmap_ion_phys(dev->device,
 			(dma_addr_t)dev->common_memory.iova,
 			dev->common_memory.size);
+		dev->common_memory_mapped = 0;
 	}
 	if ((dev->common_memory.base != 0UL) &&
 		(dev->common_memory.phys_addr != 0UL)) {
@@ -7380,30 +7396,54 @@ static void vpu_destroy_resource(hb_vpu_dev_t *dev)
 	}
 #endif
 	vpu_reserved_work_buffer_deinit(dev);
+
 #ifdef ENABLE_QNX_SMMU
-	vpu_smmu_client_unregister(dev->device);
+	vpu_smmu_client_unregister(dev->device, dev->vpu_ion_client);
 #endif
-#ifndef __QNX__
 	if (!IS_ERR_OR_NULL((const void *)dev->vpu_ion_client)) {
 		ion_client_destroy(dev->vpu_ion_client);
+		dev->vpu_ion_client = NULL;
 	}
 
+#ifndef __QNX__
 	if (!IS_ERR_OR_NULL((const void *)dev->vpu_dev)) {
-		device_destroy(dev->vpu_class, dev->vpu_dev_num);
+		device_destroy(dev->vpu_dev, dev->vpu_dev_num);
+		dev->vpu_dev = NULL;
 	}
-
 	if (dev->cdev_added != 0U) {
 		cdev_del(&dev->cdev);
+		dev->cdev_added = 0;
 	}
-
 	if (dev->cdev_allocted != 0U) {
 		unregister_chrdev_region(dev->vpu_dev_num, 1);
+		dev->cdev_allocted = 0;
 	}
-
 	if (!IS_ERR_OR_NULL((const void *)dev->vpu_class)) {
 		class_destroy(dev->vpu_class);
+		dev->vpu_class = NULL;
+	}
+#else
+	if (dev->cdev_allocted != 0U) {
+		qnx_drv_unregister(&dev->vpu_cdev);
+		dev->cdev_allocted = 0;
 	}
 #endif
+
+#ifdef __QNX__
+	if (dev->regs_base != NULL) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		munmap_device_io((_Uintptrt)dev->regs_base, resource_size(dev->vpu_mem));
+		dev->regs_base = NULL;
+	}
+#endif
+
+	if (dev->plat_data != NULL) {
+		osal_kfree(dev->plat_data);
+		dev->plat_data = NULL;
+	}
+
+	osal_kfree(dev);
+	dev = NULL;
 }
 
 
@@ -7500,14 +7540,12 @@ static int32_t vpu_reserved_work_buffer_init(const struct platform_device *pdev,
 		}else {
 			VPU_ERR_DEV(&pdev->dev, "Invalid codec_hw_reserved memory\n");
 			ret = -ENOENT;
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_4, 0, __LINE__);
 			return ret;
 		}
 	} else {
 		VPU_ERR_DEV(&pdev->dev, "Failed to get codec_hw_reserved memory\n");
 		ret = -ENOENT;
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_5, 0, __LINE__);
 		return ret;
 	}
@@ -7753,10 +7791,8 @@ static int32_t __init vpu_init_system_mem(struct platform_device *pdev,
 #endif
 	if (dev->regs_base == NULL) {		// check return val.
 		VPU_ERR_DEV(&pdev->dev, "failed to ioremap address region\n");
-		ret = -ENOENT;
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_2, 0, __LINE__);
-		return ret;
+		return -ENOENT;
 	}
 
 #ifdef CONFIG_PCIE_HOBOT_EP_FUN_AI
@@ -7767,7 +7803,6 @@ static int32_t __init vpu_init_system_mem(struct platform_device *pdev,
 		ret = ion_get_heap_range(&tmp_res.ion_phys, &tmp_res.size);
 		if (ret < 0) {
 			VPU_ERR_DEV(&pdev->dev, "ion_get_heap_range failed, ret=%d\n", ret);
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_4, 0, __LINE__);
 			return ret;
 		}
@@ -7775,7 +7810,6 @@ static int32_t __init vpu_init_system_mem(struct platform_device *pdev,
 			tmp_res.ion_phys, tmp_res.size, &tmp_res.ion_vaddr, IOMMU_READ | IOMMU_WRITE);
 		if (ret < 0) {
 			VPU_ERR_DEV(&pdev->dev, "Failed to map ion phys, ret = %d.\n", ret);
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevIonMapErr, (u8)ERR_SEQ_0, 0, __LINE__);
 			return ret;
 		}
@@ -7815,7 +7849,6 @@ static int32_t __init vpu_init_system_irq(struct platform_device *pdev,
 	if (res == NULL) {
 		VPU_ERR_DEV(&pdev->dev, "failed to get irq resource\n");
 		ret = -ENOENT;
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return ret;
 	}
@@ -7839,7 +7872,6 @@ static int32_t __init vpu_init_system_irq(struct platform_device *pdev,
 	if (ret != 0) {
 		VPU_ERR_DEV(&pdev->dev,
 			"failed to install register interrupt handler\n");
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevReqIrqErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return ret;
 	}
@@ -7861,7 +7893,6 @@ static int32_t __init vpu_init_system_device(const struct platform_device *pdev,
 	if (IS_ERR((const void *)dev->vpu_class)) {
 		VPU_ERR_DEV(&pdev->dev, "failed to create class\n");
 		err = (int32_t)PTR_ERR((const void *)dev->vpu_class);
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevCreateDevErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
 	}
@@ -7870,7 +7901,6 @@ static int32_t __init vpu_init_system_device(const struct platform_device *pdev,
 	err = alloc_chrdev_region(&dev->vpu_dev_num, 0, 1, VPU_DEV_NAME);
 	if (err < 0) {
 		VPU_ERR_DEV(&pdev->dev, "failed to allocate character device\n");
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevCreateDevErr, (u8)ERR_SEQ_1, 0, __LINE__);
 		return err;
 	} else {
@@ -7894,7 +7924,6 @@ static int32_t __init vpu_init_system_device(const struct platform_device *pdev,
 	err = cdev_add(&dev->cdev, dev->vpu_dev_num, 1);
 	if (err < 0) {
 		VPU_ERR_DEV(&pdev->dev, "failed to add character device\n");
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevCreateDevErr, (u8)ERR_SEQ_2, 0, __LINE__);
 		return err;
 	}
@@ -7905,23 +7934,23 @@ static int32_t __init vpu_init_system_device(const struct platform_device *pdev,
 	if (IS_ERR((const void *)dev->vpu_dev)) {
 		VPU_ERR_DEV(&pdev->dev, "failed to create device\n");
 		err = (int32_t)PTR_ERR((const void *)dev->vpu_dev);
-		dev->vpu_dev = NULL;
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevCreateDevErr, (u8)ERR_SEQ_3, 0, __LINE__);
 		return err;
 	}
 #else
+	dev->vpu_cdev.io_size = 4096;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->major = (uint32_t)MAJOR(dev->vpu_dev_num);
 	// dev->minor = (uint32_t)MINOR(dev->jpu_dev_num);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	err = qnx_drv_register_ops(&dev->vpu_cdev, VPU_DEV_NAME, MKDEV(dev->major, 1), &vpu_fops);
+	err = qnx_drv_register_ops_unlocked(&dev->vpu_cdev, VPU_DEV_NAME, MKDEV(dev->major, 1), &vpu_fops);
 	if (err != 0) {
 		VPU_ERR("%s: add %s cdev failed, ret(%d)\n", __func__, VPU_DEV_NAME, err);
 		return err;
 	}
+	dev->cdev_allocted = 1U;
 	VPU_INFO("%s done.\n", __func__);
 #endif
 
@@ -7971,7 +8000,6 @@ static int32_t __init vpu_init_reserved_mem(struct platform_device *pdev,
 				s_video_memory.phys_addr, s_video_memory.base,
 				(int32_t)s_video_memory.size);
 			ret = -ENOMEM;
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 			return ret;
 		}
@@ -7980,7 +8008,6 @@ static int32_t __init vpu_init_reserved_mem(struct platform_device *pdev,
 			s_video_memory.size) < 0) {
 			ret = -ENOMEM;
 			VPU_ERR_DEV(&pdev->dev, "fail to init vmem system\n");
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_1, 0, __LINE__);
 			return ret;
 		}
@@ -8026,6 +8053,7 @@ static int32_t vpu_alloc_common_memory(hb_vpu_dev_t *dev) {
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 static int32_t __init vpu_setup_module(const struct platform_device *pdev,
 						hb_vpu_dev_t *dev)
 {
@@ -8037,7 +8065,6 @@ static int32_t __init vpu_setup_module(const struct platform_device *pdev,
 	ret = hb_vpu_clk_get(dev, dev->vpu_freq);
 	if (ret < 0) {
 		VPU_ERR_DEV(&pdev->dev, "failed to get clock\n");
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevClkGetErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return ret;
 	}
@@ -8048,17 +8075,17 @@ static int32_t __init vpu_setup_module(const struct platform_device *pdev,
 	if (IS_ERR((const void *)dev->vpu_ion_client)) {
 		VPU_ERR_DEV(&pdev->dev, "failed to ion_client_create\n");
 		ret = (int32_t)PTR_ERR((const void *)dev->vpu_ion_client);
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return ret;
 	}
 #ifdef ENABLE_QNX_SMMU
-	dev->vpu_ion_client->smmu = vpu_get_smmu_handle();
-	if (dev->vpu_ion_client->smmu == NULL) {
-		VPU_ERR_DEV(&pdev->dev, "No vpu ion smmu handle found\n");
-		return -1;
+	ret = vpu_smmu_client_register(dev->device, dev->vpu_ion_client);
+	if (ret != 0) {
+		VPU_ERR_DEV(&pdev->dev, "VPU register smmu client failed\n");
+		return ret;
 	}
 #endif
+
 #ifdef CONFIG_PCIE_HOBOT_EP_FUN_AI
 	ai_mode = hobot_fun_ai_mode_available();
 	if (!ai_mode) {
@@ -8066,7 +8093,6 @@ static int32_t __init vpu_setup_module(const struct platform_device *pdev,
 		ret = vpu_alloc_common_memory(dev);
 		if (ret != 0) {
 			VPU_ERR_DEV(&pdev->dev, "failed to alloc common memory.\n");
-			vpu_destroy_resource(dev);
 			return ret;
 		}
 #ifdef CONFIG_PCIE_HOBOT_EP_FUN_AI
@@ -8090,12 +8116,8 @@ static int32_t __init vpu_init_list(hb_vpu_dev_t *dev)
 	for (i = 0; i < MAX_NUM_VPU_INSTANCE; i++) {
 		osal_waitqueue_init(&dev->poll_wait_q[i]);
 		osal_waitqueue_init(&dev->poll_int_wait_q[i]);
-#ifdef __QNX__
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		IOFUNC_NOTIFY_INIT(dev->poll_wait_notify[i]);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		IOFUNC_NOTIFY_INIT(dev->poll_int_notify[i]);
-#endif
+		dev->poll_wait_q[i].attr = &dev->vpu_cdev.iofunc_attr;
+		dev->poll_int_wait_q[i].attr = &dev->vpu_cdev.iofunc_attr;
 	}
 
 #ifdef SUPPORT_MULTI_INST_INTR
@@ -8114,7 +8136,6 @@ static int32_t __init vpu_init_list(hb_vpu_dev_t *dev)
 #endif
 		if (ret) {
 			VPU_ERR_DEV(dev->device, "failed to do kfifo_alloc failed 0x%x\n", ret);
-			vpu_destroy_resource(dev);
 			vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 			return ret;
 		}
@@ -8177,7 +8198,6 @@ static int32_t vpu_create_debug_file(hb_vpu_dev_t *dev)
 	dev->debug_root = debugfs_create_dir("vpu", NULL);
 	if (dev->debug_root == NULL) {
 		VPU_ERR_DEV(dev->device, "%s: failed to create debugfs root directory.\n", __func__);
-		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return -EINVAL;
 	}
@@ -8217,7 +8237,8 @@ static int32_t vpu_create_debug_file(hb_vpu_dev_t *dev)
 static int32_t __refdata vpu_probe(struct platform_device *pdev)
 #else
 //coverity[HIS_metric_violation:SUPPRESS]
-static int32_t vpu_probe(struct platform_device *pdev)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t vpu_probe(struct platform_device *pdev)
 #endif
 {
 	hb_vpu_dev_t *dev;
@@ -8244,37 +8265,26 @@ static int32_t vpu_probe(struct platform_device *pdev)
 	}
 	dev->device = &pdev->dev;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	dev->plat_data = (hb_vpu_platform_data_t *)osal_kzalloc(sizeof(hb_vpu_platform_data_t), 0);
-	if (dev->plat_data == NULL) {
-		VPU_ERR_DEV(&pdev->dev, "Not enough memory for VPU platform data\n");
-		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_1, 0, __LINE__);
-		return -ENOMEM;
+	err = vpu_init_platform_data(dev);
+	if (err != 0) {
+		VPU_ERR_DEV(&pdev->dev, "Failed to init platform data\n");
+		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_2, 0, __LINE__);
+		vpu_destroy_resource(dev);
+		return err;
 	}
 	pdev->dev.platform_data = (void *)dev->plat_data;
 
-	err = vpu_parse_dts(dev->device->of_node, dev);
-	if (err != 0) {
-		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_2, 0, __LINE__);
-		return err;
-	}
-#ifdef ENABLE_QNX_SMMU
-	err = vpu_smmu_client_register(dev->device);
-	if (err != 0) {
-		VPU_ERR_DEV(&pdev->dev, "VPU register smmu client failed\n");
-		return err;
-	}
-#endif
 	err = vpu_init_system_res(pdev, dev);
 	if (err != 0) {
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_3, 0, __LINE__);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 
 	err = vpu_setup_module(pdev, dev);
 	if (err != 0) {
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_4, 0, __LINE__);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 
@@ -8284,6 +8294,7 @@ static int32_t vpu_probe(struct platform_device *pdev)
 	err = vpu_init_reserved_mem(pdev, dev);
 	if (err != 0) {
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_5, 0, __LINE__);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 #endif
@@ -8291,6 +8302,7 @@ static int32_t vpu_probe(struct platform_device *pdev)
 	err = vpu_init_list(dev);
 	if (err != 0) {
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_6, 0, __LINE__);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 	vpu_init_lock(dev);
@@ -8299,6 +8311,7 @@ static int32_t vpu_probe(struct platform_device *pdev)
 	err = vpu_prio_init(dev);
 	if (err != 0) {
 		VPU_ERR_DEV(&pdev->dev, "failed to init prio sched 0x%x\n", err);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 #endif
@@ -8306,8 +8319,10 @@ static int32_t vpu_probe(struct platform_device *pdev)
 	err = vpu_create_debug_file(dev);
 	if (err != 0) {
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_7, 0, __LINE__);
+		vpu_destroy_resource(dev);
 		return err;
 	}
+	osal_module_param_init(hobot_vpu);
 
 #if defined(CONFIG_HOBOT_FUSA_DIAG)
 	ret = diagnose_report_startup_status(ModuleDiag_vpu, MODULE_STARTUP_END);
@@ -8336,7 +8351,8 @@ static int32_t vpu_probe(struct platform_device *pdev)
 }
 
 //coverity[HIS_metric_violation:SUPPRESS]
-static int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 {
 #ifdef SUPPORT_MULTI_INST_INTR
 	uint32_t i;
@@ -8361,14 +8377,6 @@ static int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 		}
 	}
 #endif
-#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-	vpu_prio_deinit(dev);
-#endif
-
-	debugfs_remove_recursive(dev->debug_file_venc);
-	debugfs_remove_recursive(dev->debug_file_vdec);
-	debugfs_remove_recursive(dev->debug_file_loading);
-	debugfs_remove_recursive(dev->debug_root);
 
 	if (dev->instance_pool.base != 0UL) {
 #ifndef __QNX__
@@ -8386,17 +8394,15 @@ static int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 #endif
 		dev->instance_pool.base = 0;
 	}
-#ifdef __QNX__
-	if (dev->regs_base != NULL) {
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		munmap_device_io((_Uintptrt)dev->regs_base, resource_size(dev->vpu_mem));
-	}
-#endif
 
 #ifdef SUPPORT_MULTI_INST_INTR
 	for (i = 0; i < MAX_NUM_VPU_INSTANCE; i++) {
 		osal_fifo_free(&dev->interrupt_pending_q[i]);
 	}
+#endif
+
+#ifndef __QNX__
+	idr_destroy(&dev->user_handle_idr);
 #endif
 
 	vpu_destroy_resource(dev);
@@ -8405,32 +8411,8 @@ static int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 	if (ret != 0) {
 		VPU_INFO_DEV(&pdev->dev, "Failed to reset vpu.\n");
 	}
-#ifndef __QNX__
-	idr_destroy(&dev->user_handle_idr);
-#endif
+
+	VPU_INFO_DEV(&pdev->dev, "done\n");
 	return ret;
 }
-
-#ifdef __QNX__
-//coverity[HIS_metric_violation:SUPPRESS]
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void *vpu_thread(void *arg)
-{
-	struct platform_device *pdev = NULL;
-
-	VPU_INFO("%s start.\n", __func__);
-
-	pdev = qnx_drv_register_device("vpu", NULL, vpu_probe);
-	if (pdev != NULL) {
-		VPU_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
-	} else {
-		VPU_ERR("Can not find vpu device\n");
-	}
-	osal_module_param_init(hobot_vpu);
-
-	VPU_INFO("%s done.\n", __func__);
-	return NULL;
-}
-#endif
 

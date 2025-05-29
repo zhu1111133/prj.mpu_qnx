@@ -8,56 +8,96 @@
 #include <stdint.h>
 #include <errno.h>
 #include <string.h>
+#include <sched.h>
+#include <sys/procmgr.h>
 #include <sys/shutdown.h>
+#include <hb_shutdown.h>
 
-static void usage(void)
+#include <osal.h>
+
+static void usage(char *p)
 {
 	printf("\n" \
-	"hb_reboot - shutdown the system\n\n" \
-	"hb_reboot [options]\n" \
-	"Options:\n" \
-	"-S type  Shutdown type. Type: system|reboot (default:reboot).\n" \
-	"-v       Verbose.\n");
+	"%s - shutdown the system\n\n" \
+	"%s [mode]\n" \
+	"mode:normal, main, osoff, whole, wholeoff...\n" \
+	"\n", p, p);
 }
 
+
+/**
+ * @NO{S15E06C01U}
+ * @ASIL{B}
+ * @brief The main function for reboot command.
+ *
+ * @param[in] argv: reboot mode
+ *
+ * @retval 0: Success
+ * @retval <0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+/* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
+/* coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01 */
 int main(int argc, char **argv)
 {
 	int32_t ret = 0;
-	uint32_t flags = 0;
-	const char *reboot_type = "reboot";
 	int32_t type = 0;
-	int ch = 0;
+	uint32_t shut_mode = 0;
+	char *shut_mode_str = NULL;
+	struct sched_param param = {0};
 
-	/* For poweroff command. */
-	if (strcmp(argv[0], "poweroff") == 0) {
-		reboot_type = "system";
-	}
+	param.sched_priority = OSAL_THREAD_PRI_HIGHEST - 1;
+	(void)sched_setscheduler(0, SCHED_RR, &param);
 
-	while ((ch = getopt(argc, argv, "S:v")) != -1) {
-                switch(ch) {
-                case 'S':
-                        reboot_type = optarg;
-                        break;
-                case 'v':
-                        flags |= FLAG_VERY_VERBOSE;
-                        break;
-                case '?':
-                default:
-                        usage();
-			return -EINVAL;
-                }
-	}
-	
-	if (!strcmp(reboot_type, "system")) {
-		type = SHUTDOWN_SYSTEM;
-	} else if (!strcmp(reboot_type, "reboot")) {
-		type = SHUTDOWN_REBOOT;
-	} else {
-		usage();
+	if (argc > 2) {
+		usage(argv[0]);
 		return -EINVAL;
 	}
 
-	shutdown_system(type, flags);
+	/* For poweroff and shutdown command. */
+	if ((strcmp(argv[0], "poweroff") == 0) ||
+	    (strcmp(argv[0], "shutdown") == 0)) {
+		type = SHUTDOWN_SYSTEM;
+	} else {
+		type = SHUTDOWN_REBOOT;
+	}
+
+	ret = hb_shutdown_init();
+	if (ret == 0) {
+		if (argc == 2) {
+			shut_mode_str = argv[1];
+		}
+
+		if (shut_mode_str != NULL) {
+			osal_pr_info("%s system, mode:%s\n", argv[0], shut_mode_str);
+
+			ret = shutdown_mode_get_byname(shut_mode_str, &shut_mode);
+			if (ret == 0) {
+				shutdown_mode_set(shut_mode);
+			} else {
+				osal_pr_err("There is no %s mode\n", shut_mode_str);
+			}
+		}
+
+		shutdown_reason_set((uint32_t)SHUTDOWN_REASON_REBOOT);
+
+		shutdown_run_pre_script();
+
+		shutdown_system(type, FLAG_REVERSE_ORDER);
+	} else {
+		osal_pr_info("system %s!\n", argv[0]);
+
+		shutdown_run_pre_script();
+
+		shutdown_system(type, FLAG_REVERSE_ORDER);
+	}
 
 	return ret;
 }

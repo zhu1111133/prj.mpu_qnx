@@ -20,14 +20,20 @@
 #define CLK_IDX_GATE_CAM_CPE1_ISP_PIXCLK (16)
 #define CLK_IDX_GATE_CAM_CPE1_YNR_PIXCLK (17)
 #define CLK_IDX_GATE_CAM_CPE1_PYM_PIXCLK (18)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_CPELITE_CIM0_AXI (19)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_CPELITE_PYM0_AXI (20)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_CPELITE_STH0_AXI (21)
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU0_DPI (22)
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX0_DPI (23)
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU1_DPI (24)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX1_DPI (25)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU0_AXI (26)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU1_AXI (27)
 #define CLK_IDX_GATE_GPU_EDA_SLICE0 (28)
 #define CLK_IDX_GATE_HSI_PCIE0_SLV_ACLK (29)
@@ -119,6 +125,7 @@
 #define CLK_IDX_TOP_BPU_BPU_PVT (115)
 #define CLK_IDX_TOP_BPU_EXT_REF (116)
 #define CLK_IDX_GATE_CAM_MIPI_PHY_RX_APB (117)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_MIPI_PHY_RX_APB_NOC (118)
 #define CLK_IDX_GATE_CAM_CAM_APB (119)
 #define CLK_IDX_GATE_CAM_CPE0_NOC_AXICLK (120)
@@ -155,16 +162,21 @@
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU0_APB (151)
 #define CLK_IDX_GATE_CAM_IDE_CLK_IDU1_APB (152)
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX0_APB (153)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX1_APB (154)
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX0_CSI2_APB (155)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX1_CSI2_APB (156)
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX0_DSI_APB (157)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_CAM_IDE_CLK_MIPI_TX1_DSI_APB (158)
 #define CLK_IDX_GATE_CAM_IDE_CLK_CMM_APB (159)
 #define CLK_IDX_TOP_PERI_UFS_USB_HOST (160)
 #define CLK_IDX_GATE_PERI_PDMA_APB (161)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_MEDIA_BOTTOM_DMAC_MERGE (162)
 #define CLK_IDX_GATE_MEDIA_BOTTOM_DMAC_A_0 (163)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CLK_IDX_GATE_MEDIA_BOTTOM_DMAC_A_1 (164)
 #define CLK_IDX_MAX (165)
 
@@ -191,25 +203,31 @@
 #define RSTPD_IDX_VDSP_TOP (20)
 #define RSTPD_IDX_GPU_TOP (21)
 #define RST_IDX_IP_DDR0_DDR_CTRL_APB_CH0 (22)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR0_DDR_CTRL_APB_CH1 (23)
 #define RST_IDX_IP_DDR0_DDR_PHY_APB (24)
 #define RST_IDX_IP_DDR0_DDR_CTRL_CORE_CH0 (25)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR0_DDR_CTRL_CORE_CH1 (26)
 #define RST_IDX_IP_DDR0_DDR_PHY_CORE (27)
 #define RST_IDX_IP_DDR0_DDR_PHY_ASYNC (28)
 #define RST_IDX_IP_DDR0_DDR_SYS_ADB (29)
 #define RST_IDX_IP_DDR1_DDR_CTRL_APB_CH0 (30)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR1_DDR_CTRL_APB_CH1 (31)
 #define RST_IDX_IP_DDR1_DDR_PHY_APB (32)
 #define RST_IDX_IP_DDR1_DDR_CTRL_CORE_CH0 (33)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR1_DDR_CTRL_CORE_CH1 (34)
 #define RST_IDX_IP_DDR1_DDR_PHY_CORE (35)
 #define RST_IDX_IP_DDR1_DDR_PHY_ASYNC (36)
 #define RST_IDX_IP_DDR1_DDR_SYS_ADB (37)
 #define RST_IDX_IP_DDR2_DDR_CTRL_APB_CH0 (38)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR2_DDR_CTRL_APB_CH1 (39)
 #define RST_IDX_IP_DDR2_DDR_PHY_APB (40)
 #define RST_IDX_IP_DDR2_DDR_CTRL_CORE_CH0 (41)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_DDR2_DDR_CTRL_CORE_CH1 (42)
 #define RST_IDX_IP_DDR2_DDR_PHY_CORE (43)
 #define RST_IDX_IP_DDR2_DDR_PHY_ASYNC (44)
@@ -243,6 +261,7 @@
 #define RST_IDX_IP_MEDIA_BOTTOM_SMMU_S (72)
 #define RST_IDX_IP_MEDIA_BOTTOM_DMAC_MERGE (73)
 #define RST_IDX_IP_MEDIA_BOTTOM_DMAC_A_0 (74)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_MEDIA_BOTTOM_DMAC_A_1 (75)
 #define RST_IDX_IP_MEDIA_BOTTOM_CSIGHT (76)
 #define RST_IDX_IP_MEDIA_BOTTOM_FCHM (77)
@@ -384,6 +403,7 @@
 #define RST_IDX_RESERVED_213 (213)
 #define RST_IDX_IP_CAM_CPE_LITE_GDC0 (214)
 #define RST_IDX_IP_CAM_CPE_LITE_PYM0_APB (215)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define RST_IDX_IP_CAM_CPE_LITE_PYM0_PA_NOIDLE (216)
 #define RST_IDX_RESERVED_217 (217)
 #define RST_IDX_IP_VIDEO_VPU (218)

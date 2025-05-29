@@ -9,10 +9,10 @@
  * @NO{S17E05C01}
  * @ASIL{B}
  */
-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include "hb_wdt.h"
 #include "hb_wdt_stl.h"
+#include "osal_debug.h"
 
 #define WDT_CLK_RATE (26000000U)
 
@@ -161,9 +161,6 @@ static int32_t hb_wdt_pause(struct hb_wdt *hb_wdt_ptr)
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	set_bit(HB_WDT_PAUSED, &hb_wdt_ptr->status);
-	hb_wdt_ptr->hw.is_alive = false;
-	hb_wdt_ptr->hw.alive_timeMs = 0;
-	hb_wdt_ptr->hw.alive_count = 0;
 exit:
 	return ret;
 }
@@ -1064,72 +1061,6 @@ static long hb_wdt_compat_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	case HB_WDT_PROCEED:
 		ret = hb_wdt_proceed(hb_wdt_ptr);
 		break;
-	case WDIOC_KEEPALIVE:
-		hb_wdt_restart(hb_wdt_ptr);
-		break;
-	case WDIOC_SETTIMEOUT:
-		pr_info("%s: IOCTL WDIOC_SETTIMEOUT function call", hb_wdt_ptr->wdt_name);
-		if (copy_from_user(&val, userp, sizeof(val))) {
-			ret = -EFAULT;
-			break;
-		}
-		hb_wdt_set_timeout_ms(hb_wdt_ptr, val);
-		pr_info("%s: set timeout to %d ms", hb_wdt_ptr->wdt_name, val);
-		break;
-	case WDIOC_GETTIMEOUT:
-		pr_info("%s: IOCTL WDIOC_GETTIMEOUT function call", hb_wdt_ptr->wdt_name);
-		val = hb_wdt_ptr->hw.timeout;
-		pr_info("%s: get timeout %d ms", hb_wdt_ptr->wdt_name, val);
-		ret = copy_to_user(userp, &val, sizeof(val));
-		break;
-	case WDIOC_GETTIMELEFT:
-		pr_info("%s: IOCTL WDIOC_GETTIMELEFT function call", hb_wdt_ptr->wdt_name);
-		val = hb_wdt_get_timeleft_ms(hb_wdt_ptr);
-		pr_info("%s: get timeleft %d ms", hb_wdt_ptr->wdt_name, val);
-		ret = copy_to_user(userp, &val, sizeof(val));
-		break;
-	case WDIOC_SETOPTIONS:
-		if (copy_from_user(&val, userp, sizeof(val))) {
-			ret = -EFAULT;
-			break;
-		}
-		if (val == WDIOS_DISABLECARD)
-		{
-			pr_info("%s: IOCTL WDIOS_DISABLECARD function call", hb_wdt_ptr->wdt_name);
-			ret = hb_wdt_stop(hb_wdt_ptr);
-		}
-		else if (val == WDIOS_ENABLECARD)
-		{
-			pr_info("%s: IOCTL WDIOS_ENABLECARD function call", hb_wdt_ptr->wdt_name);
-			hb_wdt_set_mode(hb_wdt_ptr, HW_RESET);
-			ret = hb_wdt_start(hb_wdt_ptr);
-		}
-		else
-		{
-			pr_err("%s: IOCTL WDIOC_SETOPTIONS function with invalid flag %d", hb_wdt_ptr->wdt_name, val);
-			ret = -EINVAL;
-		}
-		break;
-	case WDIOC_GETSTATUS:
-		ret = -ENOSYS;
-		(void)pr_err("%s: WDIOC_GETSTATUS is not supported\n", hb_wdt_ptr->wdt_name);
-		break;
-	case WDIOC_GETBOOTSTATUS:
-		ret = -ENOSYS;
-		(void)pr_err("%s: WDIOC_GETBOOTSTATUS is not supported\n", hb_wdt_ptr->wdt_name);
-		break;
-	case WDIOC_GETTEMP:
-		ret = -ENOSYS;
-		(void)pr_err("%s: WDIOC_GETTEMP is not supported\n", hb_wdt_ptr->wdt_name);
-		break;
-	case WDIOC_SETPRETIMEOUT:
-		ret = -ENOSYS;
-		(void)pr_err("%s: WDIOC_SETPRETIMEOUT is not supported\n", hb_wdt_ptr->wdt_name);
-		break;
-	case WDIOC_GETPRETIMEOUT:
-		ret = -ENOSYS;
-		(void)pr_err("%s: WDIOC_GETPRETIMEOUT is not supported\n", hb_wdt_ptr->wdt_name);
-		break;
 	default:
 		ret = -EFAULT;
 		(void)pr_err("%s: %d error cmd\n", hb_wdt_ptr->wdt_name, cmd);
@@ -1262,6 +1193,7 @@ static const struct file_operations fops = {
 static int32_t hb_wdt_alloc_chardev(struct hb_wdt *hb_wdt_ptr, const char *name)
 {
 	int32_t ret;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev_t devno = hb_wdt_ptr->id;
 
 	ret =  qnx_drv_register_ops(&hb_wdt_ptr->wdt_cdev, name, devno, &fops);
@@ -1789,6 +1721,7 @@ static int32_t hb_wdt_stl_deinit(struct hb_wdt *hb_wdt_ptr)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hb_wdt_drv_probe(struct platform_device *pdev)
 {
 	struct device	   *dev = &pdev->dev;
@@ -1886,6 +1819,8 @@ exit:
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_wdt_drv_remove(struct platform_device *pdev)
 {
 	struct device *dev;

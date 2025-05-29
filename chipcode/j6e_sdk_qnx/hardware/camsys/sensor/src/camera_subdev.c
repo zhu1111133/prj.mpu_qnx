@@ -33,6 +33,7 @@ static sensor_data_t sensor_param[FIRMWARE_CONTEXT_NUMBER];
 // used for ae ctrl.
 static sensor_event_header_t sensor_event_header[CAMERA_TOTAL_NUMBER];
 static sensor_event_node_t *sensor_event_arr = NULL;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t sensor_update_flag = 0u;
 module_param(sensor_update_flag, uint, 0644); /* PRQA S 0605,0636,4501 */ /* module_param macro */
 
@@ -67,6 +68,7 @@ static int32_t common_alloc_digital_gain(uint32_t chn, int32_t *gain_ptr)
 }
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t common_alloc_integration_time(uint32_t chn, uint32_t *line_ptr)
 {
 	int32_t ret = 0;
@@ -104,6 +106,7 @@ static int32_t common_alloc_integration_time(uint32_t chn, uint32_t *line_ptr)
 }
 
 // add list
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void cmd_add_to_work(uint32_t chn, uint32_t cmd, void *arg)
 {
 	osal_list_head_t *list;
@@ -131,6 +134,7 @@ static void cmd_add_to_work(uint32_t chn, uint32_t cmd, void *arg)
 }
 
 // wake up from cim or cim_dma
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void wake_up_ae_update(uint32_t pipeline)
 {
 	struct os_dev* dev = sensor_osdev_get(pipeline);
@@ -180,6 +184,7 @@ void wake_up_release_work(uint32_t pipeline)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void write_isp_work(struct work_struct *data)
 {
 	int ret = 0;
@@ -242,6 +247,8 @@ static void write_isp_work(struct work_struct *data)
 	} while (count < try_write_num);
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t common_update(uint32_t chn, struct sensor_priv_old *updata, int32_t effect)
 {
 	int32_t ret = 0;
@@ -389,6 +396,7 @@ int32_t common_get_param(uint32_t chn, struct _setting_param_t *user_para)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t common_awb_param(uint32_t chn, uint32_t rgain, uint32_t bgain,
 				uint32_t grgain, uint32_t gbgain, uint32_t temper)
 {
@@ -458,6 +466,7 @@ static int32_t camera_set_led(uint32_t chn, uint32_t brightness, struct sensor_l
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t common_set_led(uint32_t chn, int32_t brightness)
 {
 	int32_t ret = 0;
@@ -535,6 +544,7 @@ struct sensor_cim_ops_s sensor_cim_ops = {
 	.end_magic = SENSOR_OPS_END_MAGIC,
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_subdev_init(void)
 {
 	uint32_t i = 0, j = 0;

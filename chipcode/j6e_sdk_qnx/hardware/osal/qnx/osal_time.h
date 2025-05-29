@@ -9,11 +9,14 @@
 #include <sys/neutrino.h>
 
 #include <stdint.h>
+#include <stdbool.h>
 #include <inttypes.h>
 #include <unistd.h>
 #include <time.h>
 #include <signal.h>
 #include <errno.h>
+
+#include "./osal_mutex.h"
 
 #define NS_PER_SEC  (1000000000ULL)
 
@@ -27,14 +30,17 @@ typedef struct {
 	struct sigevent se;
 	struct sigaction sa;
 	struct itimerspec its;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 	osal_timer_fn_ret_t (*cb_func)(void *);
 	void *data;
 	bool is_active;
+	osal_mutex_t mlock;
 } osal_timer_t;
 
 typedef struct {
 	int64_t tv_sec;
 	uint64_t tv_nsec;
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 } osal_time_t;
 
 /**
@@ -59,7 +65,7 @@ static inline void osal_time_get(osal_time_t *t)
     clock_gettime(CLOCK_MONOTONIC, &ts);
 
     t->tv_sec = ts.tv_sec;
-    t->tv_nsec = ts.tv_nsec;
+    t->tv_nsec = (uint64_t)ts.tv_nsec;
 }
 
 /**
@@ -92,7 +98,7 @@ static inline osal_time_t osal_time_sub(osal_time_t *te, osal_time_t *ts)
 static inline uint64_t osal_time_sub_us(osal_time_t *te, osal_time_t *ts)
 {
        osal_time_t delta = osal_time_sub(te, ts);
-       return (delta.tv_sec * 1000000 + delta.tv_nsec/1000);
+       return (((uint64_t)delta.tv_sec) * 1000000UL + delta.tv_nsec/1000UL);
 }
 
 /**
@@ -117,7 +123,7 @@ static inline void osal_time_get_real(osal_time_t *t)
     clock_gettime(CLOCK_REALTIME, &ts);
 
     t->tv_sec = ts.tv_sec;
-    t->tv_nsec = ts.tv_nsec;
+    t->tv_nsec = (uint64_t)ts.tv_nsec;
 }
 
 /**
@@ -135,9 +141,10 @@ static inline void osal_usleep(uint32_t us)
  *
  * @param[in] milliseconds to sleep
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void osal_msleep(uint32_t ms)
 {
-     (void)usleep((useconds_t)ms * 1000);;
+     (void)usleep((useconds_t)ms * 1000U);;
 }
 
 /**
@@ -147,7 +154,7 @@ static inline void osal_msleep(uint32_t ms)
  */
 static inline void osal_udelay(uint32_t us)
 {
-    nanospin_ns(us * 1000);
+    nanospin_ns(((uint64_t)us) * 1000UL);
 }
 
 /**
@@ -157,15 +164,22 @@ static inline void osal_udelay(uint32_t us)
  */
 static inline void osal_mdelay(uint32_t ms)
 {
-    nanospin_ns(ms * 1000 * 1000);
+    nanospin_ns(((uint64_t)ms) * 1000UL * 1000UL);
 }
 
 static inline void _osal_sigev_notify_function(union sigval uv)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	osal_timer_t *timer = (osal_timer_t *)uv.sival_ptr;
 
-	timer->cb_func(timer->data);
-	timer->is_active = false;
+	osal_mutex_lock(&timer->mlock);
+
+	if (timer->is_active == true) {
+		timer->is_active = false;
+		timer->cb_func(timer->data);
+	}
+
+	osal_mutex_unlock(&timer->mlock);
 }
 
 /**
@@ -179,7 +193,7 @@ static inline void _osal_sigev_notify_function(union sigval uv)
  */
 static inline int32_t osal_timer_init(osal_timer_t *timer, osal_timer_fn_ret_t (func)(void *), void *data)
 {
-	if (timer == NULL || func == NULL)
+	if ((timer == NULL) || (func == NULL))
 	    return -EINVAL;
 
 	timer->se.sigev_notify = SIGEV_THREAD;
@@ -188,8 +202,10 @@ static inline int32_t osal_timer_init(osal_timer_t *timer, osal_timer_fn_ret_t (
 	timer->cb_func = func;
 	timer->data = data;
 
+	osal_mutex_init(&timer->mlock);
+
 	if (timer_create(CLOCK_REALTIME, &timer->se, &timer->timer) == -1) {
-		osal_pr_err("failed to create timer\n");
+		osal_pr_err("failed to create timer, %s\n", strerror(errno));
 		return -ENOMEM;
 	}
 	timer->is_active = false;
@@ -204,15 +220,25 @@ static inline int32_t osal_timer_init(osal_timer_t *timer, osal_timer_fn_ret_t (
  * @param[in] interval_us: timer expired time in microseconds
  *
  */
-static inline void osal_timer_start(osal_timer_t *timer, uint32_t interval_us)
+static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
 {
-	if (timer == NULL || interval_us == 0)
+	struct itimerspec new_timer_tolerance = {0};
+
+	if ((timer == NULL) || (interval_us == 0UL))
 		return;
 
-	timer->its.it_value.tv_sec = interval_us / 1000000;
-	timer->its.it_value.tv_nsec = (interval_us % 1000000) * 1000;
+	osal_mutex_lock(&timer->mlock);
+
+	timer->its.it_value.tv_sec = ((long)interval_us) / 1000000L;
+	timer->its.it_value.tv_nsec = (((long)interval_us) % 1000000L) * 1000L;
+	new_timer_tolerance.it_value.tv_nsec = 1000;
+	if (timer_settime(timer->timer, (int)TIMER_TOLERANCE, &new_timer_tolerance, NULL) == -1) {
+		osal_pr_warn("failed(%s) to set TIMER_TOLERANCE\n", strerror(errno));
+	}
 	timer_settime(timer->timer, 0, &timer->its, NULL);
 	timer->is_active = true;
+
+	osal_mutex_unlock(&timer->mlock);
 }
 
 /**
@@ -222,10 +248,22 @@ static inline void osal_timer_start(osal_timer_t *timer, uint32_t interval_us)
  * @param[in] interval_us: timer expired time in microseconds
  *
  */
-static inline osal_timer_fn_ret_t osal_timer_restart(osal_timer_t *timer, uint32_t interval_ms)
+static inline osal_timer_fn_ret_t osal_timer_restart(osal_timer_t *timer, uint64_t interval_us)
 {
-	osal_timer_start(timer, interval_ms);
+	struct itimerspec new_timer_tolerance = {0};
+
+	if ((timer == NULL) || (interval_us == 0UL))
+		return OSAL_TIMER_RESTART;
+
+	timer->its.it_value.tv_sec = ((long)interval_us) / 1000000L;
+	timer->its.it_value.tv_nsec = (((long)interval_us) % 1000000L) * 1000L;
+	new_timer_tolerance.it_value.tv_nsec = 1000;
+	if (timer_settime(timer->timer, (int)TIMER_TOLERANCE, &new_timer_tolerance, NULL) == -1) {
+		osal_pr_warn("failed(%s) to set TIMER_TOLERANCE\n", strerror(errno));
+	}
+	timer_settime(timer->timer, 0, &timer->its, NULL);
 	timer->is_active = true;
+
 	return OSAL_TIMER_RESTART;
 }
 
@@ -244,6 +282,8 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	if (timer == NULL)
 		return -EINVAL;
 
+	osal_mutex_lock(&timer->mlock);
+
 	timer->its.it_value.tv_sec = 0;
 	timer->its.it_value.tv_nsec = 0;
 	timer->its.it_interval.tv_sec = 0;
@@ -251,11 +291,13 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	timer_settime(timer->timer, 0, &timer->its, NULL);
 	timer->is_active = false;
 
+	osal_mutex_unlock(&timer->mlock);
+
 	return ret;
 }
 
-static inline bool osal_timer_active(osal_timer_t *timer)
+static inline int32_t osal_timer_active(osal_timer_t *timer)
 {
-    return timer->is_active;
+    return (timer->is_active ? 1 : 0);
 }
 #endif

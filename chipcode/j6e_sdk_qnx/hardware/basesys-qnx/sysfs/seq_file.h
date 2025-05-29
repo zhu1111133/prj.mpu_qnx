@@ -17,7 +17,7 @@ struct seq_file {
 	osal_mutex_t lock;
 	const struct seq_operations *op;
 	int poll_event;
-	const struct file *file;
+	const struct file *file_info;
 	void *private;
 };
 

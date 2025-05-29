@@ -24,9 +24,10 @@
 #include "camsys.h"
 
 /* YNR driver version number */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static int g_rst_en = 1;	/* switch of dynamic reset */
-module_param(g_rst_en, int, 0644);
-
+osal_module_param(g_rst_en, int, 0644);
+osal_module_param_define(hobot_ynr, MODULE_PARAM(g_rst_en));
 /* YNR driver version number */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason  SYSSW_V_8.9_02
 static struct vio_version_info g_ynr_version = { .major = 1, .minor = 2 };
@@ -215,7 +216,8 @@ static irqreturn_t hobot_ynr_isr(int32_t irq, void *data)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	ynr = (struct hobot_ynr_dev *)data;
 	int_status = ynr_hw_get_irq_status(ynr->base_reg);
-
+	if (int_status == 0u)
+		vio_send_irq_missmatch_error(YNR_MODULE, ynr->hw_id);
 	ynr_handle_interrupt(ynr, int_status);
 	ynr_hw_clear_irq_status(ynr->base_reg, int_status);
 	ynr_dbg("int_status = %#x\n", int_status);
@@ -370,6 +372,7 @@ static ssize_t hobot_ynr_vblank_show(struct device *dev, struct device_attribute
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t hobot_ynr_switch2d3d_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
 {
 	uint32_t ctx_id, status;
@@ -523,12 +526,15 @@ static ssize_t ynr_hw_timeout_store(struct device *dev, struct device_attribute 
 	return (ssize_t)len;
 }
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason  SYSSW_V_20.7_02
 static DEVICE_ATTR(hw_timeout, 0660, ynr_hw_timeout_show, ynr_hw_timeout_store);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason  SYSSW_V_5.8_02
 static DEVICE_ATTR(regdump, (S_IRUGO), (hobot_ynr_reg_dump), (NULL));
 static DEVICE_ATTR(ynr_hblank, S_IWUSR | S_IRUGO, (hobot_ynr_hblank_show), (hobot_ynr_hblank_store));
 static DEVICE_ATTR(ynr_vblank, S_IWUSR | S_IRUGO, (hobot_ynr_vblank_show), (hobot_ynr_vblank_store));
 static DEVICE_ATTR(switch2d3d, S_IWUSR | S_IRUGO, (hobot_ynr_switch2d3d_show), (hobot_ynr_switch2d3d_store));
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason  SYSSW_V_8.9_02
 static struct attribute *debug_attributes[] = {
 	&dev_attr_hw_timeout.attr,
 	&dev_attr_regdump.attr,
@@ -536,10 +542,6 @@ static struct attribute *debug_attributes[] = {
 	&dev_attr_ynr_vblank.attr,
 	&dev_attr_switch2d3d.attr,
 	NULL,
-};
-
-static struct attribute_group ynr_attr_group = {
-	.attrs = debug_attributes,
 };
 
 static void hobot_ynr_clk_enable(struct hobot_ynr_stl *stl, u32 enable)
@@ -701,6 +703,8 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 	ynr->vps_device[0].max_ctx = YNR_MAX_STREAM;
 #ifdef __linux__
 	ynr->vps_device[0].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
+	ynr->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 	ynr->vps_device[0].iommu_dev = &ynr->pdev->dev;
 
@@ -721,6 +725,8 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 	ynr->vps_device[1].max_ctx = YNR_MAX_STREAM;
 #ifdef __linux__
 	ynr->vps_device[1].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
+	ynr->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 
 	ynr->vps_device[1].iommu_dev = &ynr->pdev->dev;
@@ -743,6 +749,8 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 	ynr->vps_device[2].max_ctx = YNR_MAX_STREAM;
 #ifdef __linux__
 	ynr->vps_device[2].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
+	ynr->vps_device[2].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 	ynr->vps_device[2].iommu_dev = &ynr->pdev->dev;
 
@@ -774,6 +782,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t hobot_ynr_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
@@ -781,6 +790,9 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 	struct resource *mem_res = NULL;
 	struct device_node *dnode = NULL;
 	struct device *dev = NULL;
+	static struct attribute_group ynr_attr_group = {
+		.attrs = debug_attributes,
+	};
 
 	dev = &pdev->dev;
 	dnode = dev->of_node;
@@ -801,6 +813,7 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 
 	ynr->regs_start = mem_res->start;
 	ynr->regs_end = mem_res->end;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason  SYSSW_V_11.6_02
 	ynr->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (ynr->base_reg == NULL) {
 		ynr_err("%s Failed to remap io region(%pK)", __func__, ynr->base_reg);
@@ -828,6 +841,7 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 		return -EBUSY;
 	}
 
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason  SYSSW_V_11.1_01
 	ret = devm_request_irq(dev, (u32)ynr->irq, (void *)hobot_ynr_isr, IRQF_TRIGGER_HIGH, "ynr", (void *)ynr);
 	if (ret != 0) {
 		ynr_err("%s request_irq(IRQ_ynr %d) is fail(%d)", __func__, ynr->irq, ret);
@@ -869,6 +883,7 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_ynr_remove(struct platform_device *pdev)
 {
 	struct hobot_ynr_dev *ynr = NULL;
@@ -897,8 +912,6 @@ static int32_t hobot_ynr_remove(struct platform_device *pdev)
 	return -EFAULT;
 }
 
-
-static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
 /**
  * @NO{S09E01C01}
  * @brief YNR platform driver install thread
@@ -914,15 +927,26 @@ static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
  */
 void *ynr_thread(void *arg)
 {
-	int ret = 0;
-	uint32_t index = *(uint32_t *)arg;
+	u32 index;
 	struct platform_device *pdev = NULL;
+	static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
+	struct camsys_thread_entity* ynr_entity = (struct camsys_thread_entity *)arg;
+	if (ynr_entity == NULL) {
+		vio_err("ynr_entity is null\n");
+		return NULL;
+	}
+
+	index = ynr_entity->index;
 	pdev = qnx_drv_register_device_sysfs(ynr_of_node[index], NULL, hobot_ynr_probe, "/sys/class/vps/ynr1_src/");
-	if (pdev) {
+	if (pdev != NULL) {
 		vio_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		vio_err("Can not find ynr%d device\n", index);
 	}
+	ynr_entity->func_driver_remove = hobot_ynr_remove;
+	ynr_entity->pdev[index] = pdev;
+	osal_module_param_init(hobot_ynr);
 	return NULL;
 }

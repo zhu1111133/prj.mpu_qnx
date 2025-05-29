@@ -33,7 +33,10 @@
  * Range: hobot_dev_pym.c
  * Attention: NA
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static int g_rst_en = 1;
+osal_module_param(g_rst_en, int, 0644);/*PRQA S 0605,0636,4501*/
+osal_module_param_define(hobot_pym_jplus, MODULE_PARAM(g_rst_en));
 
 /**
  * Purpose: save struct j6_pym_dev piont;
@@ -489,12 +492,17 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	}
 
 	pym_init_vdevice(pym);
+#ifdef __QNX__
+	pym->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[0]);
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err;
-
+#ifdef __QNX__
+	pym->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[1]);
 	if (ret < 0)

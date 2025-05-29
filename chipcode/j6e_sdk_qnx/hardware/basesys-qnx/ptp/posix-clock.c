@@ -14,52 +14,53 @@
  */
 static struct posix_clock *get_posix_clock(struct file *fp)
 {
-	struct posix_clock *clk = fp->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct posix_clock *ptp_clk = fp->private_data;
 
 	//osal_sema_down_interruptible(&clk->sem);
 
-	if (!clk->zombie)
-		return clk;
+	if (!ptp_clk->zombie)
+		return ptp_clk;
 
-	//osal_sema_up(&clk->sem);
+	//osal_sema_up(&ptp_clk->sem);
 
 	return NULL;
 }
 
-static void put_posix_clock(struct posix_clock *clk)
+static void put_posix_clock(struct posix_clock *ptp_clk)
 {
-	//osal_sema_up(&clk->sem);
+	//osal_sema_up(&ptp_clk->sem);
 }
 
 static ssize_t posix_clock_read(struct file *fp, char __user *buf,
 				size_t count, loff_t *ppos)
 {
-	struct posix_clock *clk = get_posix_clock(fp);
+	struct posix_clock *ptp_clk = get_posix_clock(fp);
 	int err = -EINVAL;
 
-	if (!clk)
+	if (NULL == ptp_clk)
 		return -ENODEV;
 
-	if (clk->ops.read)
-		err = clk->ops.read(clk, fp->f_flags, buf, count);
+	if (ptp_clk->ops.read != NULL)
+		err = (int)ptp_clk->ops.read(ptp_clk, fp->f_flags, buf, count);
 
-	put_posix_clock(clk);
+	put_posix_clock(ptp_clk);
 
-	return err;
+	return (ssize_t)err;
 }
 
 static __poll_t posix_clock_poll(struct file *fp, struct poll_table_struct *wait)
 {
-	struct posix_clock *clk = get_posix_clock(fp);
+	struct posix_clock *ptp_clk = get_posix_clock(fp);
 	__poll_t result = 0;
 
-	if (!clk)
+	if (NULL == ptp_clk)
 		return POLLERR;
 
-	if (clk->ops.poll)
-		result = clk->ops.poll(clk, fp, wait);
+	if (ptp_clk->ops.poll != NULL)
+		result = ptp_clk->ops.poll(ptp_clk, fp, wait);
 
-	put_posix_clock(clk);
+	put_posix_clock(ptp_clk);
 
 	return result;
 }
@@ -67,20 +68,21 @@ static __poll_t posix_clock_poll(struct file *fp, struct poll_table_struct *wait
 static long posix_clock_ioctl(struct file *fp,
 			      unsigned int cmd, unsigned long arg)
 {
-	struct posix_clock *clk = get_posix_clock(fp);
+	struct posix_clock *ptp_clk = get_posix_clock(fp);
 	int err = -ENOTTY;
 	struct timespec ts;
 	struct __kernel_timex tx;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	void __user *uarg = (void __user *) arg;
 
-	if (!clk)
+	if (NULL == ptp_clk)
 		return -ENODEV;
 
 	switch (cmd) {
 	case PTP_CLOCK_GETTIME:
-        if (clk->ops.clock_gettime) {
-            err = clk->ops.clock_gettime(clk, &ts);
-            if (copy_to_user(uarg, &ts, sizeof(struct timespec))) {
+        if (ptp_clk->ops.clock_gettime != NULL) {
+            err = ptp_clk->ops.clock_gettime(ptp_clk, &ts);
+            if (copy_to_user(uarg, (void *)&ts, sizeof(struct timespec)) != 0) {
                 err = -EFAULT;
             }
         } else {
@@ -88,22 +90,24 @@ static long posix_clock_ioctl(struct file *fp,
         }
         return err;
 	case PTP_CLOCK_SETTIME:
-        if (copy_from_user(&ts, uarg, sizeof(struct timespec))) {
+        if (copy_from_user((void *)&ts, uarg, sizeof(struct timespec)) != 0) {
             err = -EFAULT;
+			return err;
         }
-        if (clk->ops.clock_settime) {
-            err = clk->ops.clock_settime(clk, &ts);
+        if (ptp_clk->ops.clock_settime != NULL) {
+            err = ptp_clk->ops.clock_settime(ptp_clk, &ts);
         } else {
             err = -EOPNOTSUPP;
         }
         return err;
 	case PTP_CLOCK_ADJTIME:
-        if (copy_from_user(&tx, uarg, sizeof(struct __kernel_timex))) {
+        if (copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex)) != 0) {
             err = -EFAULT;
+			return err;
         }
-        if (clk->ops.clock_adjtime) {
-            err = clk->ops.clock_adjtime(clk, &tx);
-            if (copy_to_user(uarg, &tx, sizeof(struct __kernel_timex))) {
+        if (ptp_clk->ops.clock_adjtime != NULL) {
+            err = ptp_clk->ops.clock_adjtime(ptp_clk, &tx);
+            if (copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex)) != 0) {
                 err = -EFAULT;
             }
         } else {
@@ -111,13 +115,14 @@ static long posix_clock_ioctl(struct file *fp,
         }
         return err;
 	default:
+		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
         break;
 	}
 
-	if (clk->ops.ioctl)
-		err = clk->ops.ioctl(clk, cmd, arg);
+	if (ptp_clk->ops.ioctl != NULL)
+		err = (int)ptp_clk->ops.ioctl(ptp_clk, cmd, arg);
 
-	put_posix_clock(clk);
+	put_posix_clock(ptp_clk);
 
 	return err;
 }
@@ -125,20 +130,21 @@ static long posix_clock_ioctl(struct file *fp,
 static long posix_clock_compat_ioctl(struct file *fp,
 				     unsigned int cmd, unsigned long arg)
 {
-	struct posix_clock *clk = get_posix_clock(fp);
+	struct posix_clock *ptp_clk = get_posix_clock(fp);
 	int err = -ENOTTY;
 	struct timespec ts;
 	struct __kernel_timex tx;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	void __user *uarg = (void __user *) arg;
 
-	if (!clk)
+	if (NULL == ptp_clk)
 		return -ENODEV;
 
 	switch (cmd) {
 	case PTP_CLOCK_GETTIME:
-        if (clk->ops.clock_gettime) {
-            err = clk->ops.clock_gettime(clk, &ts);
-            if (copy_to_user(uarg, &ts, sizeof(struct timespec))) {
+        if (ptp_clk->ops.clock_gettime != NULL) {
+            err = ptp_clk->ops.clock_gettime(ptp_clk, &ts);
+            if (copy_to_user(uarg, (void *)&ts, sizeof(struct timespec)) != 0) {
                 err = -EFAULT;
             }
         } else {
@@ -146,22 +152,24 @@ static long posix_clock_compat_ioctl(struct file *fp,
         }
         return err;
 	case PTP_CLOCK_SETTIME:
-        if (copy_from_user(&ts, uarg, sizeof(struct timespec))) {
+        if (copy_from_user((void *)&ts, uarg, sizeof(struct timespec)) != 0) {
             err = -EFAULT;
+			return err;
         }
-        if (clk->ops.clock_settime) {
-            err = clk->ops.clock_settime(clk, &ts);
+        if (ptp_clk->ops.clock_settime != NULL) {
+            err = ptp_clk->ops.clock_settime(ptp_clk, &ts);
         } else {
             err = -EOPNOTSUPP;
         }
         return err;
 	case PTP_CLOCK_ADJTIME:
-        if (copy_from_user(&tx, uarg, sizeof(struct __kernel_timex))) {
+        if (copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex)) != 0) {
             err = -EFAULT;
+			return err;
         }
-        if (clk->ops.clock_adjtime) {
-            err = clk->ops.clock_adjtime(clk, &tx);
-            if (copy_to_user(uarg, &tx, sizeof(struct __kernel_timex))) {
+        if (ptp_clk->ops.clock_adjtime != NULL) {
+            err = ptp_clk->ops.clock_adjtime(ptp_clk, &tx);
+            if (copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex)) != 0) {
                 err = -EFAULT;
             }
         } else {
@@ -169,55 +177,61 @@ static long posix_clock_compat_ioctl(struct file *fp,
         }
         return err;
 	default:
+		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
         break;
 	}
 
-	if (clk->ops.ioctl)
-		err = clk->ops.ioctl(clk, cmd, arg);
+	if (ptp_clk->ops.ioctl != NULL)
+		err = (int)ptp_clk->ops.ioctl(ptp_clk, cmd, arg);
 
-	put_posix_clock(clk);
+	put_posix_clock(ptp_clk);
 
 	return err;
 }
 
-static int posix_clock_open(struct inode *inode, struct file *fp)
+static int posix_clock_open(struct inode *ptp_inode, struct file *fp)
 {
 	int err;
-	struct posix_clock *clk =
-		container_of(inode->i_cdev, struct posix_clock, cdev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct posix_clock *ptp_clk = container_of(ptp_inode->i_cdev, struct posix_clock, cdev);
 
-	//osal_sema_down_interruptible(&clk->sem);
+	//osal_sema_down_interruptible(&ptp_clk->sem);
 
-	if (clk->zombie) {
+	if (ptp_clk->zombie) {
 		err = -ENODEV;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 	}
-	if (clk->ops.open)
-		err = clk->ops.open(clk, fp->f_mode);
+	if (ptp_clk->ops.open != NULL)
+		err = ptp_clk->ops.open(ptp_clk, fp->f_mode);
 	else
 		err = 0;
 
-	if (!err) {
-		fp->private_data = clk;
+	if (0 == err) {
+		fp->private_data = ptp_clk;
 	}
 out:
-	//osal_sema_up(&clk->sem);
+	//osal_sema_up(&ptp_clk->sem);
 	return err;
 }
 
-static int posix_clock_release(struct inode *inode, struct file *fp)
+static int posix_clock_release(struct inode *ptp_inode, struct file *fp)
 {
-	struct posix_clock *clk = fp->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct posix_clock *ptp_clk = fp->private_data;
 	int err = 0;
 
-	if (clk->ops.release)
-		err = clk->ops.release(clk);
+	if (ptp_clk->ops.release != NULL)
+		err = ptp_clk->ops.release(ptp_clk);
 
 	fp->private_data = NULL;
 
 	return err;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations posix_clock_file_operations = {
 	.owner		= THIS_MODULE,
 	.llseek		= no_llseek,
@@ -229,18 +243,18 @@ static const struct file_operations posix_clock_file_operations = {
 	.compat_ioctl	= posix_clock_compat_ioctl,
 };
 
-int posix_clock_register(struct posix_clock *clk, struct device *dev)
+int posix_clock_register(struct posix_clock *ptp_clk, struct device *dev)
 {
 	int err;
 
-	//osal_sema_init(&clk->sem, 1);
+	//osal_sema_init(&ptp_clk->sem, 1);
 
-	err = qnx_drv_register_ops(&clk->cdev, dev->name, 0, &posix_clock_file_operations);
-	if (err) {
+	err = qnx_drv_register_ops(&ptp_clk->cdev, dev->name, 0, &posix_clock_file_operations);
+	if (err != 0) {
 		osal_pr_err("Failed register char device %s\n", dev->name);
 		return err;
 	}
-	clk->dev = dev;
+	ptp_clk->dev = dev;
 
 	return 0;
 }
@@ -248,13 +262,13 @@ int posix_clock_register(struct posix_clock *clk, struct device *dev)
 EXPORT_SYMBOL_GPL(posix_clock_register);
 #endif
 
-void posix_clock_unregister(struct posix_clock *clk)
+void posix_clock_unregister(struct posix_clock *ptp_clk)
 {
-	qnx_drv_unregister(&clk->cdev);
+	qnx_drv_unregister(&ptp_clk->cdev);
 
-	//osal_sema_down_interruptible(&clk->sem);
-	clk->zombie = true;
-	//osal_sema_up(&clk->sem);
+	//osal_sema_down_interruptible(&ptp_clk->sem);
+	ptp_clk->zombie = true;
+	//osal_sema_up(&ptp_clk->sem);
 }
 #ifdef __linux__
 EXPORT_SYMBOL_GPL(posix_clock_unregister);

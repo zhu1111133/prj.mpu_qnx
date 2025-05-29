@@ -8,7 +8,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-LIBS=of regmap ion-client fusa-driver alog qh slog2 miscfs
+LIBS=of regmap ion-client fusa-driver interrupt alog qh slog2 miscfs smmu
 
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-format
 #DEBUG_SET = -DRPROC_DEBUG -DDEV_DEBUG

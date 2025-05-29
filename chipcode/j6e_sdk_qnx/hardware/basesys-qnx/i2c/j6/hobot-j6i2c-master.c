@@ -120,7 +120,8 @@ static void hobot_j6i2c_configure_fifo(const hobot_j6i2c_t *dev)
 	/* Configure Tx/Rx FIFO threshold levels */
 	hobot_j6i2c_writel(dev, dev->tx_fifo_depth / I2C_FIFO_LEN_DIV, DW_IC_TX_TL);
 #ifdef CONFIG_I2C_STL
-    hobot_j6i2c_readback_check((hobot_j6i2c_t *)dev, DW_IC_TX_TL, dev->tx_fifo_depth / I2C_FIFO_LEN_DIV);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	hobot_j6i2c_readback_check((hobot_j6i2c_t *)dev, DW_IC_TX_TL, dev->tx_fifo_depth / I2C_FIFO_LEN_DIV);
 #endif
 	hobot_j6i2c_writel(dev, 0, DW_IC_RX_TL);
 
@@ -148,13 +149,16 @@ int32_t hobot_j6i2c_init_master(hobot_j6i2c_t *dev)
 	} else if (reg == (DW_IC_COMP_TYPE_VALUE & DW_IC_COMP_TYPE_MASK)) {
 		/* Configure register access mode 16bit */
 		dev->flags |= ACCESS_16BIT;
-	} else if (reg != DW_IC_COMP_TYPE_VALUE) {			/* PRQA S 2004 */
-		dev_err(dev, "Unknown Synopsys component type: 0x%08x\n", reg);
-		mtx_unlock(&dev->lock);
-		return -ENODEV;
+	} else {
+		if (reg != DW_IC_COMP_TYPE_VALUE) {			/* PRQA S 2004 */
+			dev_err(dev, "Unknown Synopsys component type: 0x%08x\n", reg);
+			mtx_unlock(&dev->lock);
+			return -ENODEV;
+		}
 	}
 	/* Disable the adapter */
-	hobot_j6i2c_enable_and_wait(dev, false);
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_02
+	hobot_j6i2c_enable_and_wait(dev, (uint32_t)false);
 
 	/* Set SCL timing parameters for standard-mode */
 	hobot_j6i2c_configure_scl_timing_standard_mode(dev);
@@ -183,7 +187,8 @@ static void hobot_j6i2c_xfer_init(hobot_j6i2c_t *dev)
 	uint32_t ic_con, ic_tar = 0;
 
 	/* Disable the adapter */
-	hobot_j6i2c_enable_and_wait(dev, false);
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_02
+	hobot_j6i2c_enable_and_wait(dev, (uint32_t)false);
 
 	/* If the slave address is ten bit address, enable 10BITADDR */
 	ic_con = hobot_j6i2c_readl(dev, DW_IC_CON);
@@ -232,10 +237,27 @@ static void hobot_j6i2c_xfer_init(hobot_j6i2c_t *dev)
 	hobot_j6i2c_writel(dev, DW_IC_INTR_MASTER_MASK, DW_IC_INTR_MASK);
 
 	/* Enable the adapter */
-	hobot_j6i2c_enable(dev, true);
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_02
+	hobot_j6i2c_enable(dev, (uint32_t)true);
 
 	/* Dummy read to avoid the register getting stuck on Bay Trail */
 	(void)hobot_j6i2c_readl(dev, DW_IC_ENABLE_STATUS);
+}
+
+static bool hobot_j6i2c_xfer_msg_helper_writel(hobot_j6i2c_t *dev,struct i2c_msg *msgs,uint32_t cmd,
+		uint32_t *rx_limit,uint8_t **buf){
+	if ((msgs[dev->msg_write_idx].flags & (uint16_t)I2C_M_RD)) {	/* PRQA S 4542, 1861 */
+			/* Avoid rx buffer overrun */
+			if (dev->rx_outstanding >= dev->rx_fifo_depth)
+				return true;
+			hobot_j6i2c_writel(dev, cmd | (uint32_t)DW_IC_DATA_CMD_READ, DW_IC_DATA_CMD);
+			(*rx_limit)--;
+			dev->rx_outstanding++;
+		} else {
+			hobot_j6i2c_writel(dev, cmd | **buf, DW_IC_DATA_CMD);
+			(*buf)++;
+		}
+	return false;
 }
 
 static void hobot_j6i2c_xfer_msg_helper(hobot_j6i2c_t *dev)
@@ -280,10 +302,7 @@ static void hobot_j6i2c_xfer_msg_helper(hobot_j6i2c_t *dev)
 		 * Thus we can't stop the transaction here.
 		 */
 		if ((dev->msg_write_idx == (dev->msgs_num - 1)) && (buf_len == 1u)
-				&& ((flags & I2C_M_RECV_LEN) == 0u))	/* PRQA S 4542, 1841 */ {
-#ifdef CONFIG_I2C_DEBUG
-			dev->stopdebug = 1;
-#endif
+				&& ((flags & (uint32_t)I2C_M_RECV_LEN) == 0u))	/* PRQA S 4542, 1841 */ {
 			cmd |= (uint32_t)DW_IC_DATA_CMD_STOP;
 		}
 
@@ -292,20 +311,8 @@ static void hobot_j6i2c_xfer_msg_helper(hobot_j6i2c_t *dev)
 			need_restart = (bool)false;
 		}
 
-		if ((msgs[dev->msg_write_idx].flags & I2C_M_RD)) {	/* PRQA S 4542, 1861 */
-			/* Avoid rx buffer overrun */
-			if (dev->rx_outstanding >= dev->rx_fifo_depth)
-				break;
-			hobot_j6i2c_writel(dev, cmd | (uint32_t)DW_IC_DATA_CMD_READ, DW_IC_DATA_CMD);
-			rx_limit--;
-			dev->rx_outstanding++;
-		} else {
-#ifdef CONFIG_I2C_DEBUG
-			dev->txdebug++;
-#endif
-			hobot_j6i2c_writel(dev, cmd | *buf, DW_IC_DATA_CMD);
-			buf++;
-		}
+		if(hobot_j6i2c_xfer_msg_helper_writel(dev,msgs,cmd,&rx_limit,&buf))
+			break;
 
 		tx_limit--;
 		buf_len--;
@@ -352,7 +359,7 @@ static void hobot_j6i2c_xfer_msg(hobot_j6i2c_t *dev)
 		* I2C_FUNC_SMBUS_BLOCK_DATA case, we can't stop
 		* the transaction here.
 		*/
-		if ((buf_len > 0u) || ((flags & I2C_M_RECV_LEN) != 0u)) {	/* PRQA S 1841, 4542 */
+		if ((buf_len > 0u) || ((flags & (uint32_t)I2C_M_RECV_LEN) != 0u)) {	/* PRQA S 1841, 4542 */
 			/* more bytes to be written */
 			dev->status |= STATUS_WRITE_IN_PROGRESS;
 			break;
@@ -384,10 +391,10 @@ static uint8_t hobot_j6i2c_recv_len(hobot_j6i2c_t *dev, uint8_t len)
 	 * Adjust the buffer length and mask the flag
 	 * after receiving the first byte.
 	 */
-	tmp += ((flags & I2C_CLIENT_PEC) > 0u) ? 2u : 1u;	/* PRQA S 4542, 1841, 3120 */
+	tmp += ((flags & (uint32_t)I2C_CLIENT_PEC) > 0u) ? 2u : 1u;	/* PRQA S 4542, 1841, 3120 */
 	dev->tx_buf_len = (uint32_t)(tmp - min(tmp, dev->rx_outstanding));	/* PRQA S ALL */
 	msgs[dev->msg_read_idx].len = tmp;
-	msgs[dev->msg_read_idx].flags &= ~I2C_M_RECV_LEN;	/* PRQA S ALL */
+	msgs[dev->msg_read_idx].flags &= ~((uint16_t)I2C_M_RECV_LEN);	/* PRQA S ALL */
 
 	return tmp;
 }
@@ -401,7 +408,7 @@ static void hobot_j6i2c_read(hobot_j6i2c_t *dev)
 		uint32_t len;
 		uint8_t *buf;
 
-		if ((msgs[dev->msg_read_idx].flags & I2C_M_RD) == 0u)	/* PRQA S 4542, 1861 */
+		if ((msgs[dev->msg_read_idx].flags & (uint16_t)I2C_M_RD) == 0u)	/* PRQA S 4542, 1861 */
 			continue;
 
 		if ((dev->status & STATUS_READ_IN_PROGRESS) == 0u) {
@@ -418,7 +425,7 @@ static void hobot_j6i2c_read(hobot_j6i2c_t *dev)
 			uint32_t flags = msgs[dev->msg_read_idx].flags;
 			*buf = (uint8_t)hobot_j6i2c_readl(dev, DW_IC_DATA_CMD);
 			/* Ensure length byte is a valid value */
-			if (((flags & I2C_M_RECV_LEN) != 0u)	/* PRQA S 4542, 1841 */
+			if (((flags & (uint32_t)I2C_M_RECV_LEN) != 0u)	/* PRQA S 4542, 1841 */
 					&& (*buf <= (uint8_t)I2C_SMBUS_BLOCK_MAX) && (*buf > 0u))
 				len = hobot_j6i2c_recv_len(dev, *buf);
 
@@ -427,9 +434,6 @@ static void hobot_j6i2c_read(hobot_j6i2c_t *dev)
 			rx_valid--;
 			len--;
 
-#ifdef CONFIG_I2C_DEBUG
-			dev->rx_debug++;
-#endif
 		}
 
 		if (len > 0u) {
@@ -443,10 +447,7 @@ static void hobot_j6i2c_read(hobot_j6i2c_t *dev)
 	}
 }
 
-int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
-{
-	int32_t ret;
-
+static bool hobot_j6i2c_xfer_setdev(hobot_j6i2c_t *dev,struct i2c_msg *msg,int num,int32_t *ret){
 	dev->msgs_num = num;
 	dev->msgs = msg;
 	dev->cmd_err = 0;
@@ -460,36 +461,44 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 
 	/* no need use lock */
 	//mtx_lock(&dev->lock);
+	pthread_setschedprio(pthread_self(), OSAL_THREAD_PRI_IRQ);
 
-	ret = hobot_j6i2c_wait_bus_not_busy(dev);
-	if (ret < 0) {
+	*ret = hobot_j6i2c_wait_bus_not_busy(dev);
+	if (*ret < 0) {
 		dev_err(dev, "hobot_j6i2c_wait_bus_not_busy error");
-		dev->status |= I2C_STATUS_BUSY;
-		goto done;	/* PRQA S 2001 */
+		dev->status |= (uint32_t)I2C_STATUS_BUSY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;	/* PRQA S 2001 */
 	}
-#ifdef CONFIG_I2C_DEBUG
-	if (dev->verbose == i2c_debug_verbose) {
-		dev->rx_debug = 0;
-		dev->txdebug = 0;
-		dev->stopdebug = 0;
-		dev->txabot = 0;
-		dev->intrcnt = 0;
-	}
-#endif
 
 	/* Start the transfers */
 	hobot_j6i2c_xfer_init(dev);
 
 	//usleep(2);
-	ret = hobot_j6i2c_wait_xfer_completion(dev);
-	if (ret < 0) {
+	*ret = hobot_j6i2c_wait_xfer_completion(dev);
+	if (*ret < 0) {
 		dev_err(dev, "%s: wait xfer complete faild\n", __func__);
 		hobot_j6i2c_recover_bus(dev);
 		hobot_j6i2c_init_master(dev);
-		ret = -ETIMEDOUT;
-		dev->status |= I2C_STATUS_ERROR;
-		goto done;
+		*ret = -ETIMEDOUT;
+		dev->status |= (uint32_t)I2C_STATUS_ERROR;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;
 	}
+	return false;
+
+}
+
+
+int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
+{
+	int32_t ret = 0;
+
+	if(hobot_j6i2c_xfer_setdev(dev,msg,num,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto done;	/* PRQA S 2001 */
+	}
+
 	/*
 	 * We must disable the adapter before returning and signaling the end
 	 * of the current transfer. Otherwise the hardware might continue
@@ -502,7 +511,8 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 
 	if (dev->msg_err != 0) {
 		dev_err(dev, "msg err = %d\n", dev->msg_err);
-		dev->status |= I2C_STATUS_ERROR;
+		dev->status |= (uint32_t)I2C_STATUS_ERROR;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto done;	/* PRQA S 2001 */
 	}
 
@@ -510,22 +520,20 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 	if ((dev->cmd_err == 0u) && (dev->status == 0u)) {
 		ret = dev->msgs_num;
 	} else {
-		ret = -EIO;
 		/* We have an error */
 		if (dev->cmd_err == DW_IC_ERR_TX_ABRT) {
 			ret = hobot_j6i2c_handle_tx_abort(dev);
-			dev_err(dev, "%s: DW_IC_ERR_TX_ABRT, abort_source error=%x\n", __FUNCTION__, dev->abort_source);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto done;
 		}
-		if (dev->status != 0u)
+		if (dev->status != 0u) {
 			dev_err(dev, "transfer terminated early - interrupt latency too high?\n");
-
-		dev->status |= I2C_STATUS_ABORT;
+			ret = 0;
+		}
 	}
 
+done:
 #ifdef CONFIG_I2C_DEBUG
-	if (dev->verbose == i2c_debug_verbose) {
-		dev_info(dev, "%s: after intr txdebug = %d stopdebug = %d rxdebug=%d intrcnt = %d\n", __FUNCTION__, dev->txdebug, dev->stopdebug, dev->rx_debug, dev->intrcnt);
-	}
     if (dev->abort_source != 0U || dev->msg_err != 0 || dev->cmd_err != 0U) {
         /* If a transfer error occurs, we need to dump msgs and error code */
         hobot_j6i2c_msgs_rel_dump(dev, ERR_RELDUMP_ENABLE);
@@ -535,10 +543,10 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 
     hobot_j6i2c_msgs_fifo_in(dev);
 #endif
-done:
+
 	/* no need use lock */
 	//mtx_unlock(&dev->lock);
-	dev->status |= I2C_STATUS_DONE;
+	dev->status |= (uint32_t)I2C_STATUS_DONE;
 	return ret;
 }
 
@@ -580,9 +588,6 @@ static uint32_t hobot_j6i2c_read_clear_intrbits(hobot_j6i2c_t *dev)
 		 * The IC_TX_ABRT_SOURCE register is cleared whenever
 		 * the IC_CLR_TX_ABRT is read.  Preserve it beforehand.
 		 */
-#if CONFIG_I2C_DEBUG
-		dev->txabot++;
-#endif
 		dev->abort_source = hobot_j6i2c_readl(dev, DW_IC_TX_ABRT_SOURCE);
 		(void)hobot_j6i2c_readl(dev, DW_IC_CLR_TX_ABRT);
 	}
@@ -604,11 +609,9 @@ static uint32_t hobot_j6i2c_read_clear_intrbits(hobot_j6i2c_t *dev)
  * Interrupt service routine. This gets called whenever an I2C master interrupt
  * occurs.
  */
-int hobot_j6i2c_irq_handler_master(hobot_j6i2c_t *dev)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+static int hobot_j6i2c_irq_handler_master(hobot_j6i2c_t *dev)
 {
-#ifdef CONFIG_I2C_DEBUG
-	dev->intrcnt++;
-#endif
 	uint32_t stat = hobot_j6i2c_read_clear_intrbits(dev);
 	if ((stat & DW_IC_INTR_TX_ABRT) != 0u) {
 		dev->cmd_err |= DW_IC_ERR_TX_ABRT;
@@ -618,6 +621,7 @@ int hobot_j6i2c_irq_handler_master(hobot_j6i2c_t *dev)
 		 * buffers are flushed. Make sure to skip them.
 		 */
 		hobot_j6i2c_writel(dev, 0, DW_IC_INTR_MASK);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto tx_aborted;/* PRQA S 2001 */
 	}
 
@@ -637,11 +641,13 @@ int hobot_j6i2c_irq_handler_master(hobot_j6i2c_t *dev)
 tx_aborted:
 	if (((stat & (DW_IC_INTR_TX_ABRT | DW_IC_INTR_STOP_DET)) != 0u) || (dev->msg_err != 0)) {
 		return EOK;
-	} else if ((dev->flags & ACCESS_INTR_MASK) != 0u) {
-		/* Workaround to trigger pending interrupt */
-		stat = hobot_j6i2c_readl(dev, DW_IC_INTR_MASK);
-		hobot_j6i2c_disable_int(dev);
-		hobot_j6i2c_writel(dev, stat, DW_IC_INTR_MASK);
+	} else {
+		if ((dev->flags & ACCESS_INTR_MASK) != 0u) {
+			/* Workaround to trigger pending interrupt */
+			stat = hobot_j6i2c_readl(dev, DW_IC_INTR_MASK);
+			hobot_j6i2c_disable_int(dev);
+			hobot_j6i2c_writel(dev, stat, DW_IC_INTR_MASK);
+		}
 	}
 
 	return EAGAIN;
@@ -657,10 +663,13 @@ int hobot_j6i2c_isr(hobot_j6i2c_t *dev)		/* PRQA S 3206 */
 	stat = hobot_j6i2c_readl(dev, DW_IC_RAW_INTR_STAT);
 
 	if ((enabled == 0u) || ((stat & ~DW_IC_INTR_ACTIVITY) == 0u))
-    {
-        dev_err(dev, "r null\n");
+	{
+#ifdef CONFIG_I2C_STL
+		hobot_j6i2c_report_irq_mismatch(dev);
+#endif
+		dev_err(dev, "r null\n");
 		return 0;
-    }
+	}
 
 	return hobot_j6i2c_irq_handler_master(dev);
 }
@@ -681,7 +690,7 @@ int32_t hobot_j6i2c_master_probe(hobot_j6i2c_t *dev)
 
 	 /* Initialize interrupt handler */
     SIGEV_INTR_INIT(&dev->intrevent);
-	dev->intr = InterruptAttachEvent(dev->irq, &dev->intrevent, _NTO_INTR_FLAGS_TRK_MSK);
+	dev->intr = InterruptAttachEvent((int)dev->irq, &dev->intrevent, _NTO_INTR_FLAGS_TRK_MSK);
     if (dev->intr == -1) {
 		dev_err(dev, "%s: fail InterruptAttach %x", __FUNCTION__, dev->irq);
         perror("InterruptAttach");

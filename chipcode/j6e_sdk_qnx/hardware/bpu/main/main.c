@@ -7,9 +7,7 @@
 
 #define DIAG_ID	211
 
-extern void *bpu_core_thread(void *arg);
-extern void *bpu_drv_thread(void *arg);
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char *argv[])
 {
 

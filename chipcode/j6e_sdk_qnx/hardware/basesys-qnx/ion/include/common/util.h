@@ -16,9 +16,9 @@
 #define virt_to_page(ptr)		((struct page *)((unsigned long)ptr & ~(PAGE_SIZE - 1)))
 
 #define pfn_to_page(pfn)	    (struct page *)(PFN_PHYS(pfn))
-#define page_to_pfn(page)       ((unsigned long)page >> PAGE_SHIFT)
+#define page_to_pfn(page_num)       ((unsigned long)page_num >> PAGE_SHIFT)
 #define atomic_read(v)			(*v)
-#define nth_page(page,n)        pfn_to_page(page_to_pfn((page)) + (n))
+#define nth_page(page_num,n)        pfn_to_page(page_to_pfn((page_num)) + (n))
 
 //#define min(x, y)               ((x) < (y) ? (x) : (y))
 //#define max(x, y)               ((x) > (y) ? (x) : (y))

@@ -22,11 +22,11 @@ enum {
 	MIPI_HOST_PORT5,
 };
 #define MIPI_HOST_STL_DBG_LEVEL_DEFAULT		(0)
-#define MIPI_HOST_STL_FUN_MASK_DEFAULT		(0x820U)
+#define MIPI_HOST_STL_FUN_MASK_DEFAULT		(0x1020U)
 #if 0 /* disable setup test */
-#define MIPI_HOST_STL_SETUP_DO_DEFAULT		(0x826U)
+#define MIPI_HOST_STL_SETUP_DO_DEFAULT		(0x1026U)
 #endif
-#define MIPI_HOST_STL_INJ_AUTO_DEFAULT		(0x826U)
+#define MIPI_HOST_STL_INJ_AUTO_DEFAULT		(0x1026U)
 
 #define HOST_DPHY_LANE_MAX          (4U)
 #define HOST_DPHY_CHECK_MAX			(1000U)
@@ -285,6 +285,7 @@ static const struct mipi_csi_stl_event_desp mipi_host_stl_events[] = {
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostIntFatalErr",     EventId_HardwareStatusErr, CF_LEVEL),
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostFaultInjectErr",  EventId_InjectErr,         CF_LEVEL),
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostSanityCheckErr",  EventId_ProtocolErr,       CF_LEVEL),
+	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostMaskregCheckErr",  EventId_MaskRegErr,       NCF_LEVEL),
 };
 /* events table index, see mipi_host_stl_events[] */
 enum {
@@ -299,6 +300,7 @@ enum {
 	ESTL_MipiHostIntFatalErr,
 	ESTL_MipiHostFaultInjectErr,
 	ESTL_MipiHostSanityCheckErr,
+	ESTL_MipiHostMaskCheckErr,
 	ESTL_MipiHostEventCnt,
 };
 
@@ -450,6 +452,41 @@ static int32_t mipi_host_fusa_regs_check(struct mipi_csi_stl_priv *stl)
 	}
 
 	return ret;
+}
+
+/* check fusa mask regs */
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
+{
+	uint32_t mask = 1U;
+	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
+
+	if (mstl_isen(stl, ESTL_MipiHostMaskCheckErr) == 0) {
+		return;
+	}
+
+	if (stl->ops_cb != NULL) {
+		mask = (uint32_t)stl->ops_cb(stl, MIPI_HOST_OPS_DISABLE_MASK_GET, 0);
+		if (mask != MIPI_HOST_FUSA_ENABLE_ALL) {
+			mstl_err(stl, "rx fusa mask reg check fail, mask 0x%08x\n", mask);
+			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
+			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
+					payload, (uint32_t)sizeof(payload));
+			return;
+		}
+
+		mask = (uint32_t)stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK_GET, 0);
+		if (mask != 0U) {
+			mstl_err(stl, "ipimis fusa mask reg check fail, mask 0x%08x\n", mask);
+			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
+			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
+					payload, (uint32_t)sizeof(payload));
+			return;
+		}
+	} else {
+		return;
+	}
 }
 
 /* fusa clear by icnt mask */
@@ -899,6 +936,7 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 
 	if ((stl_p == NULL) || (cb_info == NULL))
 		return -EINVAL;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	env = (struct mipi_host_fusa_env *)stl->priv;
 	if (env == NULL)
@@ -913,6 +951,7 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 	if (osal_test_bit((uint32_t)CSI_STL_FLAGS_START, &stl->flags) != false) {
 		(void)mipi_host_fusa_regs_check(stl);
 		(void)mipi_host_fusa_int_failed_check(stl);
+		(void)mipi_host_fusa_mask_check(stl);
 	}
 
 	if (cb_info->fchm_err.fchm_err_code != 0U) {
@@ -923,7 +962,7 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static void mipi_host_ipi_auto_ignore(struct mipi_csi_stl_priv *stl, uint32_t icnt, uint32_t fatal)
 {
@@ -1113,6 +1152,14 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 		status = mstl_getreg(stl, ieap->st_main);
 		mstl_dbg(stl, "  ST_AP_MAIN(0x%03X) = 0x%x\n",
 			ieap->st_main, status);
+#ifdef __QNX__
+		if (status == 0U) {
+			mstl_info(stl, "not detect error, open %d, %d interrupt\n",
+					stl->fchm_id, errcode);
+			fchm_code_detect_switch(stl->fchm_id, errcode, 1);
+			return 0;
+		}
+#endif
 		for (i = 0; i < ieap->num; i++) { /* qacfix: conversion */
 			ireg = &ieap->iregs[i];
 			if ((status & ireg->st_mask) == 0U) {
@@ -1500,6 +1547,7 @@ static int32_t mipi_host_fusa_rcompare_isneed(struct mipi_csi_stl_priv *stl, uin
 	return 1;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t mipi_host_fusa_rcompare(struct mipi_csi_stl_priv *stl, uint32_t reg, uint32_t value)
 {
@@ -1607,6 +1655,7 @@ static int32_t mipi_host_fusa_inject_fault(struct mipi_csi_stl_priv *stl, const 
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t mipi_host_fusa_inject_lcrc_fault(struct mipi_csi_stl_priv *stl, uint32_t lmask)
 {
@@ -2053,6 +2102,8 @@ static struct mipi_csi_stl_ops mipi_host_stl_ops = {
 	.stl_disable = mipi_host_fusa_disable,
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t mipi_host_stl_port_init(struct mipi_csi_stl_priv *stl, int32_t port)
 {
@@ -2126,6 +2177,7 @@ static int32_t mipi_host_stl_port_init(struct mipi_csi_stl_priv *stl, int32_t po
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01

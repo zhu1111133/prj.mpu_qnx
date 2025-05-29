@@ -111,6 +111,9 @@ int32_t bpu_hw_io_register(bpu_hw_io_t *hw_io)
 
 	osal_mutex_lock(&g_bpu->m_lock);
 	g_bpu_hw_io = hw_io;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		osal_mutex_lock(&tmp_core->m_lock);
 		osal_spin_lock_irqsave(&tmp_core->hw_io_spin_lock, &flags);
@@ -169,6 +172,9 @@ int32_t bpu_hw_io_unregister(bpu_hw_io_t *hw_io)
 	}
 
 	g_bpu_hw_io = NULL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		osal_mutex_lock(&tmp_core->m_lock);
 		ret = bpu_core_disable(tmp_core);
@@ -298,7 +304,9 @@ static int32_t bpu_task_bind_user(struct bpu_task *task, struct bpu_user *buser)
 static struct bpu_user *list_find_user(const osal_list_head_t *user_list, uint64_t task_user_id)
 {
 	struct bpu_user *b_user;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(b_user, user_list, list) {
 		if (b_user->id == task_user_id) {
 			return b_user;
@@ -349,6 +357,9 @@ struct bpu_user *bpu_get_user(struct bpu_task *task,
 	}
 
 	/* for hotplug user's task */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		if (&tmp_core->user_list == user_list) {
 			continue;
@@ -378,13 +389,16 @@ EXPORT_SYMBOL(bpu_get_user);
  * @callergraph
  * @design
  */
-struct bpu_task_group *bpu_find_group(uint32_t group_id)
+static struct bpu_task_group *bpu_find_group(uint32_t group_id)
 {
 	struct bpu_task_group *tmp_group;
 	struct bpu_task_group *group = NULL;
 	uint64_t flags;
 
 	osal_spin_lock_irqsave(&g_bpu->group_spin_lock, &flags);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_group, &g_bpu->group_list, list) {
 		if (tmp_group->id == group_id) {
 			group = tmp_group;
@@ -411,13 +425,14 @@ struct bpu_task_group *bpu_find_group(uint32_t group_id)
  * @callergraph
  * @design
  */
-struct bpu_task_group *bpu_create_group(uint32_t group_id)
+static struct bpu_task_group *bpu_create_group(uint32_t group_id)
 {
 	struct bpu_task_group *tmp_group;
 	uint64_t flags;
 
 	tmp_group = bpu_find_group(group_id);
 	if (tmp_group == NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		tmp_group = (struct bpu_task_group *)osal_kzalloc(sizeof(struct bpu_task_group), OSAL_KMALLOC_KERNEL);
 		if (tmp_group == NULL) {
 			bpu_pr_err("BPU create group[%d] failed\n", group_id);
@@ -449,7 +464,7 @@ struct bpu_task_group *bpu_create_group(uint32_t group_id)
  * @callergraph
  * @design
  */
-void bpu_delete_group(uint32_t group_id)
+static void bpu_delete_group(uint32_t group_id)
 {
 	struct bpu_task_group *tmp_group;
 	uint64_t flags;
@@ -949,7 +964,9 @@ static struct bpu_core *bpu_opt_core(const struct bpu *bpu_dev, uint64_t core_ma
 {
 	struct bpu_core *tmp_core, *tmp_opt_core = NULL;
 	int32_t tmp_val, tmp_last_val = -1;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &bpu_dev->core_list, list) {
 		if (bpu_core_is_online(tmp_core)) {
 			if ((core_mask & ((uint64_t)0x1u << (uint32_t)tmp_core->index)) != 0u) {
@@ -1093,14 +1110,13 @@ static int32_t bpu_task_to_bypass_sched(struct bpu_core *core,
 		struct bpu_task *task)
 {
 	struct bpu_task *tmp_bpu_task;
-	int32_t ret = 1;
 	int32_t write_task_num;
 
 	if ((core == NULL) || (task == NULL) || (task->info.id == 0u)) {
 		return -EINVAL;
 	}
-
-	tmp_bpu_task = osal_malloc(sizeof(struct bpu_task));
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	tmp_bpu_task = (struct bpu_task *)osal_malloc(sizeof(struct bpu_task));
 	if (tmp_bpu_task == NULL) {
 		return -ENOMEM;
 	}
@@ -1122,12 +1138,13 @@ static int32_t bpu_task_to_bypass_sched(struct bpu_core *core,
 	write_task_num = hw_io_write_task(core, task, 0);
 	if (write_task_num != (int32_t)task->info.slice_num) {
 		bpu_task_bypass_clear(tmp_bpu_task);
-		ret = -EBUSY;
+		osal_mutex_unlock(&core->m_lock);
+		return -EBUSY;
 	}
-
+	osal_free(tmp_bpu_task);
 	osal_mutex_unlock(&core->m_lock);
 
-	return ret;
+	return 0;
 }
 
 /**
@@ -1174,7 +1191,7 @@ int32_t bpu_write_with_user(struct bpu_core *core,
 
 	while (((uint32_t)len - use_len) > (uint32_t)sizeof(struct user_bpu_task)) {
 		if (osal_copy_from_app(&user_task, &buf[use_len],
-					sizeof(struct user_bpu_task)) != 0) {
+					sizeof(struct user_bpu_task)) != 0U) {
 			bpu_pr_err("%s: copy data failed from userspace when bpu write\n", __func__);
 			return -EFAULT;
 		}
@@ -1253,7 +1270,7 @@ int32_t bpu_read_with_user(struct bpu_core *core,
 	}
 
 	osal_mutex_lock(&buser->m_lock);
-
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_02
 	ret = osal_fifo_copy_to_user(&buser->done_task_fifo, (void __user *)buf,
 			(uint32_t)(len * sizeof(struct user_bpu_task)), &copied);
 	if (ret < 0) {
@@ -1266,7 +1283,7 @@ int32_t bpu_read_with_user(struct bpu_core *core,
 	return (int32_t)copied;
 }
 EXPORT_SYMBOL(bpu_read_with_user);
-#ifndef __QNX__
+#ifndef __QNX__ 
 /**
  * @NO{S04E02C01I}
  * @brief register callback to notifier chain
@@ -1531,7 +1548,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_SET_GROUP:
-		if (osal_copy_from_app(&tmp_group, (void __user *)arg, _IOC_SIZE(cmd))) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_from_app(&tmp_group, (void __user *)arg, (size_t)_IOC_SIZE(cmd))) {
 			bpu_pr_err("%s: BPU: copy data failed from userspace\n", __func__);
 			return -EFAULT;
 		}
@@ -1574,7 +1593,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_GET_GROUP:
-		if (osal_copy_from_app(&tmp_group, (void __user *)arg, _IOC_SIZE(cmd))) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_from_app(&tmp_group, (void __user *)arg, (size_t)_IOC_SIZE(cmd))) {
 			bpu_pr_err("%s: BPU: copy data failed from userspace\n", __func__);
 			return -EFAULT;
 		}
@@ -1587,8 +1608,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 			tmp_group.ratio = bpu_task_group_ratio(group);
 		}
 		osal_mutex_unlock(g_bpu_m_lock);
-
-		if (osal_copy_to_app((void __user *)arg, &tmp_group, _IOC_SIZE(cmd)) != 0) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_to_app((void __user *)arg, &tmp_group, (size_t)_IOC_SIZE(cmd)) != 0U) {
 			bpu_pr_err("BPU: copy data to userspace failed\n");
 			return -EFAULT;
 		}
@@ -1606,10 +1628,16 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 			bpu_pr_err("BPU: Can't get bpu global id\n");
 			return -EFAULT;
 		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		osal_set_bit((long)tmp_val, (void *)g_bpu->id_bitmap);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		osal_set_bit((long)tmp_val, (void *)tmp_user->id_bitmap);
 		osal_mutex_unlock(g_bpu_m_lock);
-		if (osal_copy_to_app((void __user *)arg, &tmp_val, _IOC_SIZE(cmd)) != 0) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_to_app((void __user *)arg, &tmp_val, (size_t)_IOC_SIZE(cmd)) != 0U) {
 			bpu_pr_err("BPU: copy data to userspace failed\n");
 			return -EFAULT;
 		}
@@ -1618,7 +1646,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_PUT_ID:
-		if (osal_copy_from_app(&tmp_val, (void __user *)arg, _IOC_SIZE(cmd))) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_from_app(&tmp_val, (void __user *)arg, (size_t)_IOC_SIZE(cmd))) {
 			bpu_pr_err("%s: BPU: copy data failed from userspace\n", __func__);
 			return -EFAULT;
 		}
@@ -1628,7 +1658,11 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 			bpu_pr_err("BPU: To put invalid bpu global id(%d)\n", tmp_val);
 			return -EFAULT;
 		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		osal_clear_bit((long)tmp_val, (void *)tmp_user->id_bitmap);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		osal_clear_bit((long)tmp_val, (void *)g_bpu->id_bitmap);
 		osal_mutex_unlock(g_bpu_m_lock);
 		break;
@@ -1650,7 +1684,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_USER_VERSION:
-		if (osal_copy_from_app(&tmp_val, (void __user *)arg, _IOC_SIZE(cmd))) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_from_app(&tmp_val, (void __user *)arg, (size_t)_IOC_SIZE(cmd))) {
 			bpu_pr_err("%s: BPU: copy data failed from userspace\n", __func__);
 			return -EFAULT;
 		}
@@ -1661,8 +1697,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 		tmp_val = g_bpu->id_info_mem.size;
 		osal_pr_debug("tmp_val %lx\n", tmp_val);
 		osal_mutex_unlock(g_bpu_m_lock);
-
-		if (osal_copy_to_app((void __user *)arg, &tmp_val, _IOC_SIZE(cmd)) != 0) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_to_app((void __user *)arg, &tmp_val, (size_t)_IOC_SIZE(cmd)) != 0U) {
 			bpu_pr_err("BPU: copy data to userspace failed\n");
 			return -EFAULT;
 		}
@@ -1672,7 +1709,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_ERR_REPORT:
-		if (osal_copy_from_app(&tmp_err, (void __user *)arg, _IOC_SIZE(cmd))) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		if (osal_copy_from_app(&tmp_err, (void __user *)arg, (size_t)_IOC_SIZE(cmd))) {
 			bpu_pr_err("%s: BPU: copy data failed from userspace\n", __func__);
 			return -EFAULT;
 		}
@@ -1717,7 +1756,9 @@ void bpu_core_config_fw_range(struct bpu_core *core)
 	}
 
 	fw_mem = &core->inst.fw_mem;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		if (hyper_idx < tmp_core->hyper_idx) {
 			hyper_idx = tmp_core->hyper_idx;
@@ -1781,7 +1822,7 @@ struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev)
 {
 	int32_t ret;
 	struct bpu_user *buser;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	buser = (struct bpu_user *)osal_kzalloc(sizeof(struct bpu_user), OSAL_KMALLOC_KERNEL);
 	if (buser == NULL) {
 
@@ -1790,7 +1831,8 @@ struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev)
 	}
 
 	bpu_user_lock_init(buser);
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	buser->id_bitmap = osal_kzalloc(BPU_BITS_TO_U64(BPU_MAX_ID_NUM) * sizeof(uint64_t),
 						 OSAL_KMALLOC_KERNEL);
 	if (buser->id_bitmap == NULL) {
@@ -1842,7 +1884,9 @@ void release_real_bpu(struct bpu *bpu_dev)
 
 	osal_spin_lock_irqsave(&bpu_dev->spin_lock, &flags);
 	osal_spin_lock(&bpu_dev->group_spin_lock);
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry_safe(tmp_group, tmp_group_next, &g_bpu->group_list, list) {
 		osal_list_del((osal_list_head_t *)tmp_group);
 		osal_kfree((void *)tmp_group);
@@ -1873,7 +1917,9 @@ void release_user_resource(struct bpu *bpu_dev, struct bpu_user *buser)
 
 	osal_spin_lock_irqsave(&bpu_dev->spin_lock, &flags);
 	osal_spin_lock(&bpu_dev->group_spin_lock);
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry_safe(tmp_group, tmp_group_next, &g_bpu->group_list, list) {
 		if (bpu_group_user(tmp_group->id) == (uint32_t)(buser->id & USER_MASK)) {
 			osal_list_del((osal_list_head_t *)tmp_group);
@@ -2107,7 +2153,7 @@ static void bpu_dev_data_init(struct bpu *bpu_dev)
 struct bpu *bpu_dev_alloc(void)
 {
 	struct bpu *bpu_dev;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	bpu_dev = (struct bpu *)osal_kzalloc(sizeof(struct bpu), OSAL_KMALLOC_KERNEL);
 	if (bpu_dev == NULL) {
 		bpu_pr_err("BPU: Can't alloc bpu mem\n");

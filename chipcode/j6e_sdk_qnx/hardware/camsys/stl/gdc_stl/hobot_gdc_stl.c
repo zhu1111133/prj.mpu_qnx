@@ -752,7 +752,7 @@ static s32 gdc_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	gdc_stl_enable(gdc);
 	gdc_mission_0_err_set(gdc, 0);
 	gdc_mission_1_err_set(gdc, 0);
-	osal_msleep(1000);
+	osal_msleep(100);
 	gdc_stl_disable(gdc);
 
 	vio_info("%s: done\n", __func__);
@@ -776,6 +776,18 @@ static s32 gdc_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
  * @callergraph
  * @design
  */
+static s32 gdc_fusa_check_mask(void __iomem *base_reg)
+{
+	u32 val = 0;
+	val |= vio_hw_get_reg(base_reg, &gdc_stl_regs[MISSION_INT_0_MASK]);
+	val |= vio_hw_get_reg(base_reg, &gdc_stl_regs[MISSION_INT_1_MASK]);
+	if (val != 0u)
+		return -1;
+	return 0;
+}
+
+
+
 static s32 gdc_stl_periodic_check_cb(void *dev, struct diag_cb_info* cb_info)
 {
 	s32 ret = 0;
@@ -790,6 +802,11 @@ static s32 gdc_stl_periodic_check_cb(void *dev, struct diag_cb_info* cb_info)
 		if (value != DEFAULT_PASSWD_KEY) {
 			vio_err("%s: check error\n", __func__);
 			ret = -EFAULT;
+		}
+		if (gdc_fusa_check_mask(gdc->base_reg) != 0) {
+			vio_warn("mask check faild\n");
+			diag_send_event_software(gdc_stl_get_module_id(gdc->hw_id), (uint16_t)EventId_MaskRegErr , (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+			ret = -1;
 		}
 	}
 	osal_mutex_unlock(&gdc->mlock);
@@ -850,6 +867,7 @@ static void gdc_stl_ops_deinit(struct vio_stl *vstl)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 gdc_stl_register(u32 hw_id)
 {
 	s32 ret = 0;
@@ -934,6 +952,8 @@ static void gdc_stl_unregister(u32 hw_id)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int __init hobot_gdc_stl_init(void)
 {
 	s32 ret = 0;
@@ -945,13 +965,14 @@ int __init hobot_gdc_stl_init(void)
 			for (j = 0u; j < i; j++)
 				gdc_stl_unregister(j);
 			vio_err("[P%d] %s: failed(%d)\n", i, __func__, ret);
+			break;
 		}
 	}
 
 	return ret;
 }
 
-#ifndef __QNX__
+
 /**
  * @NO{S09E03C04}
  * @ASIL{B}
@@ -965,7 +986,7 @@ int __init hobot_gdc_stl_init(void)
  * @callergraph
  * @design
  */
-static void __exit hobot_gdc_stl_exit(void)
+void __exit hobot_gdc_stl_exit(void)
 {
 	u32 i;
 
@@ -975,6 +996,7 @@ static void __exit hobot_gdc_stl_exit(void)
 	vio_info("%s: done\n", __func__);
 }
 
+#ifndef __QNX__
 module_init(hobot_gdc_stl_init);
 module_exit(hobot_gdc_stl_exit);
 

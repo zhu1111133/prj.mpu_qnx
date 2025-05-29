@@ -54,11 +54,7 @@ void mem_osal_log(int32_t level, const char *format, ...)
 	if (level > max_log_level) {
 		return;
 	}
-#ifndef LOG_LEVEL_ALL
-	if (level == TRACE) {
-		return;
-	}
-#endif
+
 	postfix = ANSI_COLOR_RESET;
 	switch (level) {
 	case INFO:

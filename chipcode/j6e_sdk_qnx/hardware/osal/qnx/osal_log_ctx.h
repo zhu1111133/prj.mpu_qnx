@@ -16,6 +16,10 @@
 #include <sys/siginfo.h>
 #include <qh/log.h>
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 QH_LOG_DEFAULT_CONTEXT_INIT()
 
 #define SIG_LOGLV_GET 0
@@ -39,7 +43,7 @@ static void qh_log_signal_handler(int signo, siginfo_t *info, void *other)
 	}
 
 	buf = slog2_find_buffer("low", __progname);
-	if (!buf) {
+	if (buf == NULL) {
 		printf("%s, failed to get high buf set\n", __progname);
 		return;
 	}
@@ -49,10 +53,11 @@ static void qh_log_signal_handler(int signo, siginfo_t *info, void *other)
 		slog2_set_verbosity(buf, (uint8_t)info->si_value.sival_int);
 		break;
 	case SIG_LOGLV_GET:
-		int8_t ret = slog2_get_verbosity(buf);
+		int8_t ret = (int8_t)slog2_get_verbosity(buf);
 		printf("process %s log level: %d\n", __progname, ret);
 		break;
 	default:
+		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 		break;
 	}
 }

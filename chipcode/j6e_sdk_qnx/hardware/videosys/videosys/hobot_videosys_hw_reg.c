@@ -32,7 +32,7 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 {
 	int32_t ret;
 
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#if defined(VIDEOSYS_RST_NEED_REQ_IDLE)
 	int32_t loop = IDLEREQ_TIME;
 	uint32_t value;
 	ret = regmap_write_bits(regmaps, POWER_NIU, idlereq, idlereq);
@@ -69,7 +69,7 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 		return ret;
 	}
 
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#if defined(VIDEOSYS_RST_NEED_REQ_IDLE)
 	ret = regmap_write_bits(regmaps, POWER_NIU, idlereq, 0x0);
 	if (ret) {
 		(void)osal_pr_err("%s:%d: failed to write req\n", __func__, __LINE__);
@@ -97,7 +97,7 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-int32_t videosys_module_reset(struct regmap *regmaps, uint32_t modules)
+int32_t videosys_reset_submodule(struct regmap *regmaps, uint32_t modules)
 {
 	int32_t ret = 0;
 

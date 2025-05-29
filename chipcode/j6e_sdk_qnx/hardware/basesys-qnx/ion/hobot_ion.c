@@ -34,6 +34,7 @@
 #include <osal.h>
 #include "hb_mem_log.h"
 #include "ion.h"
+#include "ion_dma.h"
 
 #define TAG "[HbmemServer]"
 
@@ -76,6 +77,7 @@
  * store ion device, ion heaps and dma channel information
  */
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 struct hobot_ion *hb_ion;
 
 /**
@@ -176,7 +178,6 @@ static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_
 {
 
 	int32_t ret = 0;
-#if 0
 	struct ion_buffer *dst_buffer, *src_buffer;
 	struct ion_handle *dst_handle, *src_handle;
 
@@ -214,21 +215,21 @@ static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_
 		// the src handle buffer is not alloc from ion or not import
 		if (dst_buffer->priv_buffer != NULL) {
 			//this buffer is sg buffer
-			ret = hobot_ion_dma_copy_contig2sg(src_buffer, dst_buffer, dst, src, len);
+			//ret = hobot_ion_dma_copy_contig2sg(src_buffer, dst_buffer, dst, src, len);
 		} else {
 			//this dst buffer is not sg buffer
+			osal_mutex_lock(&hb_ion->dma_lock);
 			ret = hobot_ion_dma_transfer(dst, src, len);
+			osal_mutex_unlock(&hb_ion->dma_lock);
 		}
 	} else {
 		// the src handle buffer is alloc from ion
-		src_buffer = src_handle->buffer;
-		ret = hobot_ion_dma_copy_sg2contig(src_buffer, dst_buffer, dst, src, len);
+		//src_buffer = src_handle->buffer;
+		//ret = hobot_ion_dma_copy_sg2contig(src_buffer, dst_buffer, dst, src, len);
 	}
 	ion_handle_put(dst_handle);
 	ion_handle_put(src_handle);
-#else
-	ret = 0;
-#endif
+
 	return ret;
 }
 
@@ -676,6 +677,7 @@ static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 	return 0;
 }
 #else
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 {
 	hobot_heaps[ION_HEAP_TYPE_DMA].base = ION_CMA_START_ADDR;
@@ -686,6 +688,14 @@ static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 
 	hobot_heaps[ION_HEAP_TYPE_CARVEOUT].base = ION_CARVEOUT_START_ADDR;
 	hobot_heaps[ION_HEAP_TYPE_CARVEOUT].size = ION_CARVEOUT_SIZE;
+
+	osal_pr_info("Reserved ion-cma MEM start 0x%lx, size 0x%lx\n",
+					hobot_heaps[ION_HEAP_TYPE_DMA].base, hobot_heaps[ION_HEAP_TYPE_DMA].size);
+	osal_pr_info("Reserved ion-carveout MEM start 0x%lx, size 0x%lx\n",
+					hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].base, hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].size);
+	osal_pr_info("Reserved ion-pool MEM start 0x%lx, size 0x%lx\n",
+					hobot_heaps[ION_HEAP_TYPE_CARVEOUT].base, hobot_heaps[ION_HEAP_TYPE_CARVEOUT].size);
+
 	return 0;
 }
 
@@ -821,6 +831,7 @@ static void hobot_ion_cma_carveout_prepare(struct hobot_ion *hb_ion_data)
 	}
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t ion_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
@@ -997,6 +1008,7 @@ static void hobot_ion_exit(void)
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #endif
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer, 
         size_t len, uint64_t flags)
 {
@@ -1004,7 +1016,7 @@ int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer,
 	int32_t prot_flags = (int32_t)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE);
 	int32_t map_flags = 0; //MAP_PHYS | MAP_ANON;
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	uint64_t size = PAGE_ALIGN(len), i;
+	uint64_t size = PAGE_ALIGN(len);
 
 	MEMLOG(TRACE, "%s <%s:%d> heap name=%s, len=%lu, flags=%lu [+]\n", TAG, __FUNCTION__, __LINE__,
 		heap->name, len, flags);
@@ -1034,19 +1046,42 @@ int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer,
 		return -EFAULT;
 	}
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	buffer->shm_fd = shm_open(SHM_ANON, O_RDWR, 0666);
+	if (buffer->shm_fd < 0) {
+		ret = errno;
+		munmap(buffer->vaddr, size);
+		MEMLOG(ERR, "%s <%s:%d> Fail to do shm_open(%s).\n",
+			TAG, __func__, __LINE__, strerror(ret));
+		return -ret;
+	}
+
+	/* if (ftruncate(buffer->shm_fd, size) == -1) {
+		ret = errno;
+		close(buffer->shm_fd);
+		munmap(buffer->vaddr, size);
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ftruncate(%s).\n",
+			TAG, __func__, __LINE__, strerror(ret));
+		return -ret;
+	} */
+
+	//ret = shm_ctl(buffer->shm_fd, SHMCTL_REVOCABLE | SHMCTL_PHYS, (uint64_t)buffer->priv_phys, size);
+	ret = shm_ctl(buffer->shm_fd, SHMCTL_PHYS, (uint64_t)buffer->priv_phys, size);
+	if (ret < 0) {
+		ret = errno;
+		close(buffer->shm_fd);
+		munmap(buffer->vaddr, size);
+		MEMLOG(ERR, "%s <%s:%d> Fail to do shm_ctl(%s).\n",
+			TAG, __func__, __LINE__, strerror(ret));
+		return -ret;
+	}
+
 	buffer->size = size;
 
-	if (((flags & (uint64_t)ION_FLAG_INITIALIZED) != 0ULL) || ((flags & (uint64_t)ION_FLAG_UNINITIALIZED) == 0ULL)) {
-		// TODO try to improve this
-		if ((flags & (uint64_t)ION_FLAG_CACHED) == 0ULL) {
-			for (i = 0; i < size; i++) {
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				*((char*)buffer->vaddr + i) = 0x00U;
-			}
-		} else {
-			memset(buffer->vaddr, 0x00, size);
+	if ((flags & (uint64_t)ION_FLAG_INITIALIZED) != 0ULL) {
+		memset(buffer->vaddr, 0x00, size);
+		if ((flags & (uint64_t)ION_FLAG_CACHED) != 0ULL) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			CACHE_FLUSH(&heap->dev->cinfo, buffer->vaddr, buffer->priv_phys, size);
@@ -1061,6 +1096,26 @@ int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer,
 	return 0;
 }
 
+void qnx_buffer_free(struct ion_buffer *buffer)
+{
+	MEMLOG(TRACE, "%s <%s:%d> Buffer phys=0x%lx, virt=%p, size=%lu [+]\n", TAG, __func__, __LINE__,
+		buffer->priv_phys, buffer->vaddr, buffer->size);
+
+	if (munmap(buffer->vaddr, buffer->size) != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do munmap(%s).\n", TAG, __func__, __LINE__, strerror(errno));
+	}
+	/* if(shm_revoke(buffer->shm_fd, -1) != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do shm_revoke(shm_fd=%d)(%s).\n",
+			TAG, __func__, __LINE__, buffer->shm_fd, strerror(errno));
+	} */
+	if(close(buffer->shm_fd) != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do close(fd=%d)(%s).\n",
+			TAG, __func__, __LINE__, buffer->shm_fd, strerror(errno));
+	}
+
+	MEMLOG(TRACE, "%s <%s:%d> [-]\n", TAG, __func__, __LINE__);
+}
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 		struct ion_buffer *buffer, phys_addr_t paddr, size_t len,
@@ -1070,7 +1125,7 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 	int32_t prot_flags = (int32_t)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE);
 	int32_t map_flags = 0; //MAP_PHYS | MAP_ANON;
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	uint64_t size = PAGE_ALIGN(len), i;
+	uint64_t size = PAGE_ALIGN(len);
 
 	MEMLOG(TRACE, "%s <%s:%d> heap name=%s, len=%lu, flags=%lu [+]\n", TAG, __FUNCTION__, __LINE__,
 		heap->name, len, flags);
@@ -1107,17 +1162,9 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 	}
 	buffer->size = size;
 
-	if (((flags & (uint64_t)ION_FLAG_INITIALIZED) != 0ULL) || ((flags & (uint64_t)ION_FLAG_UNINITIALIZED) == 0ULL)) {
-		// TODO try to improve this
-		if ((flags & (uint64_t)ION_FLAG_CACHED) == 0ULL) {
-			for (i = 0; i < size; i++) {
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				*((char*)buffer->vaddr + i) = 0x00U;
-			}
-		} else {
-			memset(buffer->vaddr, 0x00, size);
+	if ((flags & (uint64_t)ION_FLAG_INITIALIZED) != 0ULL) {
+		memset(buffer->vaddr, 0x00, size);
+		if ((flags & (uint64_t)ION_FLAG_CACHED) != 0ULL) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			CACHE_FLUSH(&heap->dev->cinfo, buffer->vaddr, buffer->priv_phys, size);
@@ -1132,6 +1179,7 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void qnx_buffer_unmap(struct ion_buffer *buffer)
 {
 	MEMLOG(TRACE, "%s <%s:%d> Buffer phys=0x%llx, virt=0x%llx, size=%llu [+]\n", TAG, __FUNCTION__, __LINE__,
@@ -1164,6 +1212,8 @@ static int32_t hb_mem_server_open(resmgr_context_t *ctp, io_open_t *msg,
 	struct ion_device *dev = mem_server->ion_dev;
 	struct ion_client *client;
 	char debug_name[64];
+	struct _client_info client_info;
+	int32_t rc;
 
 	MEMLOG(TRACE, "%s <%s:%d> [+]\n", TAG, __FUNCTION__, __LINE__);
 
@@ -1183,7 +1233,17 @@ static int32_t hb_mem_server_open(resmgr_context_t *ctp, io_open_t *msg,
 	}
 	ctx->server = mem_server;
 
+	iofunc_attr_lock(&mem_server->dev.attr_base);
+	if ((rc = iofunc_open(ctp, msg, &mem_server->dev.attr_base, 0, 0)) != EOK) {
+		osal_pr_err("%s iofunc_open error, rc %d \n", __func__, rc);
+		iofunc_attr_unlock(&mem_server->dev.attr_base);
+		osal_free(ctx);
+		osal_free(ocb);
+		return -EFAULT;
+	}
+
 	ret = iofunc_ocb_attach(ctp, msg, ocb, &mem_server->dev.attr_base, NULL);
+	iofunc_attr_unlock(&mem_server->dev.attr_base);
 	if (ret != 0) {
 		osal_free(ctx);
 		osal_free(ocb);
@@ -1203,13 +1263,24 @@ static int32_t hb_mem_server_open(resmgr_context_t *ctp, io_open_t *msg,
 		MEMLOG(ERR, "%s <%s:%d> Fail to create client.\n", TAG, __FUNCTION__, __LINE__);
 		return (int32_t)PTR_ERR(client);
 	}
+	if (ConnectClientInfo(ctp->info.scoid, &client_info, 0) == -1) {
+		ion_client_destroy(client);
+		iofunc_ocb_detach(ctp, ocb);
+		osal_free(ctx);
+		osal_free(ocb);
+		MEMLOG(ERR, "%s <%s:%d> Fail to connect client info.\n", TAG, __FUNCTION__, __LINE__);
+		return -EFAULT;
+	}
 	client->hb_pid = ctp->info.pid; //hb_pid保存了client的进程id
 	client->hb_tid = ctp->info.tid; //hb_tid保持了client的线程id
+	client->hb_uid = client_info.cred.ruid;
+	client->hb_gid = client_info.cred.rgid;
 	ctx->client = client;
 
 	ocb->reserved = (void *)ctx;
 
-	MEMLOG(TRACE, "%s <%s:%d> opened by client <%ld>[-]\n", TAG, __FUNCTION__, __LINE__, ctp->info.pid);
+	MEMLOG(TRACE, "%s <%s:%d> opened by client <%ld>, uid<%ld>, gid<%ld>[-]\n", TAG, __FUNCTION__, __LINE__,
+			ctp->info.pid, client->hb_uid, client->hb_gid);
 
 	return 0;
 }
@@ -1218,6 +1289,7 @@ static int32_t hb_mem_server_close(resmgr_context_t *ctp, void *reserved, RESMGR
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hb_mem_ctx *ctx = (struct hb_mem_ctx *)ocb->reserved;
+	struct hobot_ion *mem_server = (struct hobot_ion *)ctx->server;
 
 	MEMLOG(TRACE, "%s <%s:%d> share client=%d <%ld>[+]\n", TAG, __FUNCTION__, __LINE__, ctx->share_client, ctp->info.pid);
 
@@ -1228,7 +1300,9 @@ static int32_t hb_mem_server_close(resmgr_context_t *ctp, void *reserved, RESMGR
 	} else {
 		ion_client_destroy(ctx->client);
 	}
+	iofunc_attr_lock(&mem_server->dev.attr_base);
 	iofunc_ocb_detach(ctp, ocb);
+	iofunc_attr_unlock(&mem_server->dev.attr_base);
 	osal_free((void *)ctx);
 	osal_free(ocb);
 
@@ -1299,8 +1373,20 @@ static int32_t hb_mem_server_openfd(resmgr_context_t *ctp, io_openfd_t *msg, RES
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void ion_buf_rw_def_permission_set(uint32_t permission_flags)
+{
+	if (hb_ion_dev == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> hb_ion_dev has not been init.\n", TAG, __FUNCTION__, __LINE__);
+	}
+
+	hb_ion_dev->def_perm_flags = permission_flags;
+	MEMLOG(INFO, "%s <%s:%d> default permission flags :0x%x.\n",
+			TAG, __FUNCTION__, __LINE__, hb_ion_dev->def_perm_flags);
+}
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-struct hobot_ion * hb_mem_server_init(void)
+struct hobot_ion * hb_mem_server_init(uint32_t default_perm)
 {
 	struct hobot_ion *mem_server;
 	struct hb_mem_attr *mem_attr;
@@ -1376,6 +1462,8 @@ struct hobot_ion * hb_mem_server_init(void)
 		MEMLOG(ERR, "%s <%s:%d> Fail to init hobot ion.\n", TAG, __FUNCTION__, __LINE__);
 		return NULL;
 	}
+
+	ion_buf_rw_def_permission_set(default_perm);
 
 	hb_mem_print_cmd();
 	memset(&pool_attr, 0, sizeof pool_attr);

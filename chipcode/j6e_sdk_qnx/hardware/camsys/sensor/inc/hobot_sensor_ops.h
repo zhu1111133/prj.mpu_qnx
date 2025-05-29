@@ -69,7 +69,7 @@ extern struct sensor_device_s* sensor_dev_get_by_flow(int32_t flow_id);
 extern int32_t sensor_device_open(struct sensor_device_s *sen);
 extern int32_t sensor_device_close(struct sensor_device_s *sen);
 extern int32_t sensor_device_ioctl(struct sensor_device_s *sen, uint32_t cmd, unsigned long arg);
-extern int32_t sensor_device_poll(struct sensor_device_s *sen, struct poll_table_struct *wait);
+extern int32_t sensor_device_unblock(struct sensor_device_s *sen);
 extern int32_t sensor_device_status_info_show(struct sensor_device_s *sen, char *buf);
 extern int32_t sensor_device_status_cfg_show(struct sensor_device_s *sen, char *buf);
 extern int32_t sensor_device_status_iparam_show(struct sensor_device_s *sen, char *buf);

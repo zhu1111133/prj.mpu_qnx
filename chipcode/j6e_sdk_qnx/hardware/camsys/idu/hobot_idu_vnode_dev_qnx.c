@@ -20,6 +20,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <fcntl.h>
+#include "camsys.h"
 
 /*common helper function*/
 #include "osal.h"
@@ -48,18 +49,15 @@
 #include "hobot_idu_vnode_dev.h"
 #include "hobot_idu_vnode_debug.h"
 
-static char idu_of_node[MAX_DISP_NUM][32] = {"idu0", "idu1"};
-static char mipidev_of_node[MAX_DISP_NUM][32] = {"mipi_dev0", "mipi_dev1"};
-static char mipidsi_of_node[MAX_DISP_NUM][32] = {"mipi_dsi_host0", "mipi_dsi_host1"};
-static char mipidphy_of_node[MAX_DISP_NUM][32] = {"mipi_tx_dphy"};
-static char ide_of_node[MAX_DISP_NUM][32] = {"ide"};
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 {
 	struct mipi_csi_dev_priv_s *csi_priv;
 	int32_t ret = 0;
 	int32_t port;
-	uint64_t clk_rate;
 	struct resource *res;
 	struct device	     *dev = &pdev->dev;
 	struct hobot_mipi_tx_dphy_state *ctrl;
@@ -146,11 +144,41 @@ int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 		ret = -EFAULT;
 		return ret;
 	}
+	platform_set_drvdata(pdev, csi_priv);
 
 	return 0;
 
 }
 
+int32_t hobot_mipi_csi_tx_remove_os(struct platform_device *pdev)
+{
+	int32_t ret = 0;
+	struct device *dev = &pdev->dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+
+	struct mipi_csi_dev_priv_s *csi_priv = platform_get_drvdata(pdev);
+
+	csi_priv = mipi_csi_get_priv_data(csi_priv->port);
+	if (IS_ERR_OR_NULL(csi_priv)) {
+		DRM_DEV_ERROR(dev, "Failed to get mipi csi dev priv data.\n");
+		return -ENOMEM;
+	}
+
+	debugfs_remove(csi_priv->debugfs);
+
+	ret = hobot_mipi_tx_dphy_unregister(MIPI_CSI_TX_TYPE, csi_priv->port);
+	if (ret) {
+		return ret;
+	}
+	osal_pr_info("hobot mipi csi tx remove.\n");
+
+	return 0;
+}
+
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_mipi_dsi_host_probe_qnx(struct platform_device *pdev)
 {
 	struct mipi_dsi_host_priv_s *dsi_priv;
@@ -208,17 +236,37 @@ int32_t hb_mipi_dsi_host_probe_qnx(struct platform_device *pdev)
 	if (0 != ret) {
 		MIPI_ERR("mipi_dsi%d register to dphy failed[%d].\n", dsi_priv->port, ret);
 	}
+	platform_set_drvdata(pdev, dsi_priv);
 
 	return ret;
 }
 
+static int32_t hb_mipi_dsi_host_remove_os(struct platform_device *pdev)
+{
+	int32_t ret = 0;
+	struct device *dev = &pdev->dev;
+	struct mipi_dsi_host_priv_s *priv = platform_get_drvdata(pdev);
+
+	if (NULL != priv) {
+		ret = hobot_mipi_tx_dphy_unregister(MIPI_DSI_TYPE, (int32_t)priv->port);
+		if (ret) {
+			osal_pr_err("hobot mipi_dsi%d detach fail.\n", priv->port);
+		}
+		debugfs_remove(priv->debugfs);
+	}
+	osal_pr_info("hobot mipi dsi host remove.\n");
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *ide_thread(void *arg)
 {
-	int ret = 0;
+	static char ide_of_node[MAX_DISP_NUM][32] = {"ide"};
 	struct platform_device *pdev = NULL;
 
 	pdev = qnx_drv_register_device(ide_of_node[0], NULL, ide_wrapper_probe_os);
-	if (pdev) {
+	if (pdev != NULL) {
 		IDU_VNODE_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		IDU_VNODE_ERR("Can not probe ide wrapper device\n");
@@ -227,13 +275,14 @@ void *ide_thread(void *arg)
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *mipidphy_thread(void *arg)
 {
-	int ret = 0;
+	static char mipidphy_of_node[MAX_DISP_NUM][32] = {"mipi_tx_dphy"};
 	struct platform_device *pdev = NULL;
 
 	pdev = qnx_drv_register_device(mipidphy_of_node[0], NULL, hobot_mipi_tx_dphy_probe_os);
-	if (pdev) {
+	if (pdev != NULL) {
 		IDU_VNODE_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		IDU_VNODE_ERR("Can not probe mipi tx dphy device\n");
@@ -242,51 +291,82 @@ void *mipidphy_thread(void *arg)
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *idu_thread(void *arg)
 {
-	int ret = 0;
-  	uint32_t index = *(uint32_t *)arg;
+  	uint32_t index;
 	struct platform_device *pdev = NULL;
+	static char idu_of_node[MAX_DISP_NUM][32] = {"idu0", "idu1"};
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* idu_entity = (struct camsys_thread_entity *)arg;
+	if (idu_entity == NULL) {
+		vio_err("idu_entity is null\n");
+		return NULL;
+	}
 
+	index = idu_entity->index;
 	pdev = qnx_drv_register_device(idu_of_node[index], NULL, hobot_idu_probe);
-	if (pdev) {
+	if (pdev != NULL) {
 		IDU_VNODE_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		IDU_VNODE_ERR("Can not probe idu%d device\n", index);
 	}
 
+	idu_entity->func_driver_remove = hobot_idu_remove;
+	idu_entity->pdev[index]= pdev;
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *mipidev_thread(void *arg)
 {
-	int ret = 0;
-  	uint32_t index = *(uint32_t *)arg;
+	uint32_t index;
 	struct platform_device *pdev = NULL;
+	static char mipidev_of_node[MAX_DISP_NUM][32] = {"mipi_dev0", "mipi_dev1"};
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* mipi_dev_entity = (struct camsys_thread_entity *)arg;
+	if (mipi_dev_entity == NULL) {
+		vio_err("mipi_dev_entity is null\n");
+		return NULL;
+	}
 
+	index = mipi_dev_entity->index;
 	pdev = qnx_drv_register_device(mipidev_of_node[index], NULL, hobot_mipi_csi_tx_probe_os);
-	if (pdev) {
+	if (pdev != NULL) {
 		IDU_VNODE_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		IDU_VNODE_ERR("Can not probe mipi dev %d device\n", index);
 	}
 
+	mipi_dev_entity->func_driver_remove = hobot_mipi_csi_tx_remove_os;
+	mipi_dev_entity->pdev[index]= pdev;
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *mipidsi_thread(void *arg)
 {
-	int ret = 0;
-  	uint32_t index = *(uint32_t *)arg;
+  	uint32_t index ;
 	struct platform_device *pdev = NULL;
+	static char mipidsi_of_node[MAX_DISP_NUM][32] = {"mipi_dsi_host0", "mipi_dsi_host1"};
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* mipi_dsi_entity = (struct camsys_thread_entity *)arg;
+	if (mipi_dsi_entity == NULL) {
+		vio_err("mipi_dsi_entity is null\n");
+		return NULL;
+	}
+
+	index = mipi_dsi_entity->index;
 	pdev = qnx_drv_register_device(mipidsi_of_node[index], NULL, hb_mipi_dsi_host_probe_qnx);
-	if (pdev) {
+	if (pdev != NULL) {
 		IDU_VNODE_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		IDU_VNODE_ERR("Can not probe mipi dsi %d device\n", index);
 	}
 
+	mipi_dsi_entity->func_driver_remove = hb_mipi_dsi_host_remove_os;
+	mipi_dsi_entity->pdev[index]= pdev;
 	return NULL;
 }
 

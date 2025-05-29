@@ -15,12 +15,14 @@
  * @var dummy_ok
  * dummy is ok if no sub insmod
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t dummy_ok = 0;
 
 /**
  * @var attr_show
  * attr info show level when insmod
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t attr_show = 0;
 
 #ifdef __linux__

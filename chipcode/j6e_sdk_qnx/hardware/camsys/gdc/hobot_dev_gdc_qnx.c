@@ -29,12 +29,14 @@
 #include "camsys.h"
 
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 VPF_LOADING_SHOW_MACRO(gdc, struct hobot_gdc_dev, loading);
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 VPF_LOADING_STORE_MACRO(gdc, struct hobot_gdc_dev, loading);
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(loading, 0660, gdc_loading_show, gdc_loading_store);/*PRQA S 4501,0636*/
-
 
 static ssize_t gdc_reg_dump(struct device *dev, struct device_attribute *attr, char* buf)
 {
@@ -48,6 +50,7 @@ static ssize_t gdc_reg_dump(struct device *dev, struct device_attribute *attr, c
 
 	return 0;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(regdump, 0444, gdc_reg_dump, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -57,6 +60,7 @@ static DEVICE_ATTR(regdump, 0444, gdc_reg_dump, NULL);/*PRQA S 4501,0636*/
  * Attention: NA
  */
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct attribute *debug_attributes[] = {
 	&dev_attr_regdump.attr,
 	&dev_attr_loading.attr,
@@ -69,12 +73,6 @@ static struct attribute *debug_attributes[] = {
  * Range: hobot_dev_gdc.c
  * Attention: NA
  */
-
-static struct attribute_group gdc_attr_group = {
-	.attrs	= debug_attributes,
-};
-
-
 
 /**
 * @NO{S09E03C01}
@@ -114,6 +112,8 @@ static irqreturn_t gdc_isr(s32 irq, void *data)
  	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 	gdc = (struct hobot_gdc_dev *)data;
 	status = gdc_fusa_get_irq_status(gdc->base_reg);
+	if (status == 0u)
+		vio_send_irq_missmatch_error(GDC_MODULE, gdc->hw_id);
 	gdc_handle_interrupt(gdc, status);
 
 	return IRQ_HANDLED;
@@ -134,6 +134,8 @@ static irqreturn_t gdc_isr(s32 irq, void *data)
 * @callergraph
 * @design
 */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 hobot_gdc_probe(struct platform_device *pdev)
 {
 	s32 ret;
@@ -141,6 +143,9 @@ static s32 hobot_gdc_probe(struct platform_device *pdev)
 	struct resource *mem_res;
 	struct device_node *dnode;
 	struct device *dev;
+	static struct attribute_group gdc_attr_group = {
+		.attrs	= debug_attributes,
+	};
 
 	dev = &pdev->dev;
 	dnode = dev->of_node;
@@ -160,6 +165,7 @@ static s32 hobot_gdc_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
 	gdc->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (gdc->base_reg == NULL) {
 		vio_err("Failed to remap io region(%pK)", gdc->base_reg);
@@ -249,7 +255,6 @@ static s32 hobot_gdc_remove(struct platform_device *pdev)
 	return ret;
 }
 
-static char gdc_of_node[GDC_MAX_NUM][32] = {"gdc0"};
 /**
  * @NO{S09E03C01}
  * @brief GDC platform driver install thread
@@ -263,22 +268,35 @@ static char gdc_of_node[GDC_MAX_NUM][32] = {"gdc0"};
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void *gdc_thread(void *arg)
 {
-	uint32_t index = *(uint32_t *)arg;
+	u32 index;
 	struct platform_device *pdev = NULL;
+	static char gdc_of_node[GDC_MAX_NUM][32] = {"gdc0"};
 
-	if (index > GDC_MAX_NUM) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
+	struct camsys_thread_entity* gdc_entity = (struct camsys_thread_entity *)arg;
+	if (gdc_entity == NULL) {
+		vio_err("gdc_entity is null\n");
+		return NULL;
+	}
+
+	index = gdc_entity->index;
+	if (index > (uint32_t)GDC_MAX_NUM) {
 		vio_err("gdc init index %d not support\n", index);
 		return NULL;
 	}
 
 	pdev = qnx_drv_register_device_sysfs(gdc_of_node[index], NULL, hobot_gdc_probe, "/sys/class/vps/gdc0_src/");
-	if (pdev) {
+	if (pdev != NULL) {
 		vio_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		vio_err("Can not find gdc%d device\n", index);
 	}
 	osal_module_param_init(hobot_gdc);
+
+	gdc_entity->func_driver_remove = hobot_gdc_remove;
+	gdc_entity->pdev[index] = pdev;
 	return NULL;
 }

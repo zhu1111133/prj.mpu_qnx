@@ -7,6 +7,7 @@
 #ifdef __QNX__
 #include <regmap.h>
 #include "irq_router.h"
+#include "hobot_diag.h"
 #endif
 
 uint32_t j6_rtc_binary_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time *bin_tm);
@@ -181,6 +182,7 @@ static int32_t j6_rtc_set_time(struct j6_rtc_dev *dev, struct rtc_time *rtc_tm)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t j6_rtc_read_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm)
 {
     struct rtc_time *alarm_tm = &alrm->time;
@@ -645,6 +647,12 @@ static irqreturn_t j6_rtc_irq_handle(int32_t irq, void *data)
 {
     int32_t ret;
 
+    ret = hobot_irq_router_check_sw_interrupt_status(ROUTER_CPUSYS_ENUM, 0, 4);
+    if (ret != 1) {
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+        diag_send_event_software(ModuleId_Rtc0, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+    }
+
     ret = hobot_irq_router_clear_sw_interrupt(ROUTER_CPUSYS_ENUM, 0, 4);
     if (ret) {
         pr_err("Rtc clear interrupt failed\n");
@@ -675,6 +683,7 @@ static irqreturn_t j6_rtc_irq_handle(int32_t irq, void *data)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct j6_rtc_dev *rtc_dev)
 {
     int32_t ret;
@@ -742,6 +751,7 @@ static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct
  * @design
  */
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 int32_t j6_rtc_probe(struct platform_device *pdev)
 {
     int32_t ret;
@@ -769,6 +779,7 @@ int32_t j6_rtc_probe(struct platform_device *pdev)
         pr_err("Can't get mem resource.\n");
         return -ENOMEM;
     }
+    memset((void *)rtc_dev, 0, sizeof(*rtc_dev));
 
     ret = j6_rtc_get_platform_resource(pdev, rtc_dev);
     if (ret != 0) {

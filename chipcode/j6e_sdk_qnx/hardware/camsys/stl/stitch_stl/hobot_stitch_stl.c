@@ -175,6 +175,17 @@ static void sth_fusa_enable_irq(void __iomem *base_reg, uint32_t enable)
 	}
 }
 
+
+static s32 sth_fusa_check_mask(void __iomem *base_reg)
+{
+	u32 val = 0;
+	val |= vio_hw_get_reg(base_reg, &sth_stl_regs[STH_INT_MISSION0_MASK]);
+	val |= vio_hw_get_reg(base_reg, &sth_stl_regs[STH_INT_MISSION1_MASK]);
+	val |= vio_hw_get_reg(base_reg, &sth_stl_regs[STH_INT_MISSION2_MASK]);
+	if (val != 0u)
+		return -1;
+	return 0;
+}
 /**
  * @NO{S09E04C04}
  * @ASIL{B}
@@ -837,6 +848,7 @@ static int32_t err_info_check(uint16_t err_code, uint8_t err_source_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t sth_stl_fusa_handler_cb(void *dev, struct diag_cb_info* cb_info)
 {
 	struct fchm_info info;
@@ -1003,7 +1015,7 @@ static int32_t sth_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	sth_wdma_crc_error_set(sth_stl->base_reg);
 	sth_rdma_crc_error_set(sth_stl->base_reg);
 	sth_parity_error_set(sth_stl->base_reg, 0);
-	osal_msleep(1000);
+	osal_msleep(100);
 	sth_fusa_enable(sth_stl, 0);
 	return 0;
 }
@@ -1022,6 +1034,7 @@ static int32_t sth_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t sth_stl_clear_cb(void *dev, struct diag_cb_info* cb_info)
 {
 	struct fchm_info info;
@@ -1085,6 +1098,11 @@ static int32_t sth_stl_periodic_check_cb(void *dev, struct diag_cb_info* cb_info
 			sth_stl_warn("check faild, value = %#x\n", value);
 			ret = -1;
 		}
+		if (sth_fusa_check_mask(sth_stl->base_reg) != 0) {
+			sth_stl_warn("mask check faild\n");
+			diag_send_event_software((uint16_t)ModuleId_Stitch0, (uint16_t)EventId_MaskRegErr , (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+			ret = -1;
+		}
 	}
 	osal_mutex_unlock(&sth_stl->mlock);
 	return ret;
@@ -1126,6 +1144,9 @@ static struct sth_stl_ops stl_ops = {
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t __init hobot_stitch_stl_init(void)
 {
 	int32_t ret;
@@ -1172,7 +1193,7 @@ err:
 	return -1;
 }
 
-#ifndef __QNX__
+
 /**
  * @NO{S09E04C04I}
  * @ASIL{B}
@@ -1186,7 +1207,7 @@ err:
  * @callergraph
  * @design
  */
-static void __exit hobot_stitch_stl_exit(void)
+void __exit hobot_stitch_stl_exit(void)
 {
 	vio_info("hobot STH stl exit\n");
 	struct hobot_stitch_stl *sth_stl;
@@ -1197,6 +1218,7 @@ static void __exit hobot_stitch_stl_exit(void)
 	return;
 }
 
+#ifndef __QNX__
 late_initcall(hobot_stitch_stl_init);
 module_exit(hobot_stitch_stl_exit);
 

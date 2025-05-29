@@ -45,6 +45,8 @@
 *.tar
 *.xz
 *.zst
+*.dep
+*.pinfo
 Module.symvers
 modules.builtin
 modules.order

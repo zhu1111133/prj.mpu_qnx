@@ -192,7 +192,45 @@ alloc_chrdev_error:
     return ret;
 }
 
+void diag_execute_polling_case(void)
+{
+    struct diag_module *diag_module_t = NULL;
+    uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
+    struct diag_cb_info error;
+    int32_t ret = -1;
 
+    error.fchm_err.fchm_err_code = (uint16_t)0;
+    error.fchm_err.fchm_id = (uint16_t)0;
+
+    if (g_period_permit.all_period_permit != (uint32_t)TURN_ON_STL_PERIOD_CHECK) {
+        return;
+    }
+    osal_mutex_lock(&g_diag_info->module_list_mutex);
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+    //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+    osal_list_for_each_entry(diag_module_t, &g_diag_info->module_list, list) {
+        if (diag_module_t->periodic_check == NULL) {
+            continue;
+        }
+        error.module_id = diag_module_t->module_id;
+        ret = diag_module_t->periodic_check(diag_module_t->data, &error);
+        if (ret != 0) {
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+            payload[0] = (uint8_t)((diag_module_t->module_id & 0xFF00) >> 8);
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+            payload[1] = (uint8_t)(diag_module_t->module_id & 0xFF);
+            (void)diag_send_event_software_payload((uint16_t)ModuleId_AcoreDiag0, (uint16_t)EventId_PeriodCheckFail, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+        }
+    }
+    osal_mutex_unlock(&g_diag_info->module_list_mutex);
+}
 
 static int32_t  diag_dev_probe(struct platform_device *pdev)
 {

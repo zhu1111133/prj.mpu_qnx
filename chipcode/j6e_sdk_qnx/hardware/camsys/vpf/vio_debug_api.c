@@ -72,6 +72,7 @@ static void frame_delay_calcalate(struct frame_delay *fdelay, struct frame_id_de
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_loading_calculate(struct vio_hw_loading *loading, enum vio_stat_type stype)
 {
 	u64 fe_timestamp = 0;
@@ -184,6 +185,13 @@ void vio_fps_calculate(struct frame_debug *fdebug, struct frame_id_desc *frameid
 	else
 		type = FE_EVENT;
 
+#ifdef __QNX__
+	if (vpf_get_debug_en() == 2) {
+		(void)osal_pr_info("[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
+		(u8)idset->flow_id, (u8)(idset->module_id << 4 | idset->hw_id), (u8)idset->chn_id, type,
+							fdebug->frame_id, frameid->timestamps, osal_time_get_ns());
+	}
+#endif
 #ifdef ENABLE_VIOTRACE
 	trace_vio_frame_info((u8)(idset->module_id << 4 | idset->hw_id), type,
 						(u8)idset->flow_id, (u8)idset->chn_id,
@@ -208,6 +216,7 @@ EXPORT_SYMBOL(vio_fps_calculate);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_drop_calculate(struct frame_debug *fdebug, enum vio_drop_type drop_type,
 	struct frame_id_desc *frameid)
 {
@@ -234,6 +243,13 @@ void vio_drop_calculate(struct frame_debug *fdebug, enum vio_drop_type drop_type
 	drop_stats->cur_timestamps = osal_time_get_ns();
 
 	idset = &fdebug->idset;
+#ifdef __QNX__
+	if (vpf_get_debug_en() == 2) {
+		(void)osal_pr_info("[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
+		(u8)idset->flow_id, (u8)(idset->module_id << 4 | idset->hw_id), (u8)idset->chn_id, DROP_EVENT,
+							fdebug->frame_id, frameid->timestamps, osal_time_get_ns());
+	}
+#endif
 #ifdef ENABLE_VIOTRACE
 	trace_vio_frame_info((u8)(idset->module_id << 4 | idset->hw_id), DROP_EVENT,
 						(u8)idset->flow_id, (u8)idset->chn_id,

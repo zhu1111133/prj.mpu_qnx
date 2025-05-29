@@ -41,9 +41,11 @@
 #include <hb_mem_mgr.h>
 #include <ion.h>
 #include <pm_runtime.h>
+
+#define kstrtou64 kstrtoull
 #endif
 
-#define BPU_PAGE_SIZE  65536
+#define BPU_PAGE_SIZE  65536u
 #define POLLIN		0x0001
 #define POLLRDNORM	0x0040
 
@@ -54,8 +56,10 @@
 struct bpu_osdev {
 #if  defined(__linux__)
 	struct miscdevice miscdev;
-	struct bus_type *bus;
+
 #elif defined(__QNX__)
+	struct device *dev;
+	struct bus_type *bus;
 	dispatch_t *dpp;
 	thread_pool_t *tpp;
 	resmgr_io_funcs_t io_funcs;
@@ -64,6 +68,7 @@ struct bpu_osdev {
 	iofunc_attr_t iofunc_attr;
 	int32_t link_id;
 	pthread_t io_thd;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sysfs sysfs;
 #endif
 
@@ -84,6 +89,8 @@ struct bpu_core_osdev {
 	struct device *stl_dev;
 	struct bpu_clocks *clks;
 	struct reset_control *rst;
+	struct proc_dir_entry *log_msg_proc;
+	struct proc_dir_entry *trace_msg_proc;
 #if defined(__linux__)
 	struct miscdevice miscdev;
 	struct regulator *regu;
@@ -94,8 +101,7 @@ struct bpu_core_osdev {
 #else
 	void *dvfs;
 #endif
-	struct proc_dir_entry *log_msg_proc;
-	struct proc_dir_entry *trace_msg_proc;
+
 #ifdef CONFIG_HOBOT_XJ3
 	struct pm_qos_request pm_qos_req;
 #endif
@@ -112,6 +118,7 @@ struct bpu_core_osdev {
 	iofunc_attr_t iofunc_attr;
 	int32_t link_id;
 	pthread_t io_thd;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sysfs sysfs;
 	struct proc_entry log_entry;
 	struct proc_entry trace_entry;
@@ -141,6 +148,7 @@ struct bpu_extra_ops {
 
 	struct platform_driver *driver;
 #elif __QNX__
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct platform_device *device;
 #endif
 	/**
@@ -244,38 +252,62 @@ struct bpu_clocks {
 	char *names[6];
 };
 #ifdef __QNX__
+#define poll_table struct poll_table_struct
+#define LOGLEVEL_ERR 0
+struct kobj_attribute {
+	struct attribute attr;
+	ssize_t (*show)(struct kobject *kobj, struct kobj_attribute *attr,
+			char *buf);
+	ssize_t (*store)(struct kobject *kobj, struct kobj_attribute *attr,
+			 const char *buf, size_t count);
+};
+
+static inline int mutex_lock_interruptible(osal_mutex_t *lock)
+{
+	osal_mutex_lock(lock);
+	return 0;
+}
+
+static inline int device_add_group(struct device *dev,
+					const struct attribute_group *grp)
+{
+	const struct attribute_group *groups[] = { grp, NULL };
+
+	return  sysfs_create_groups(&dev->kobj, groups);
+}
+
+static inline void device_remove_group(struct device *dev,
+				       const struct attribute_group *grp)
+{
+	const struct attribute_group *groups[] = { grp, NULL };
+
+	return sysfs_remove_groups(&dev->kobj, groups);
+}
+static inline void bus_unregister(struct bus_type *bus)
+{
+	// printf("$$$$$$ ERROR: %s not implemented\n", __func__);
+}
+static void inline sysfs_remove_link(struct kobject *kobj, const char *name)
+{
+	// printf("$$$$$$ ERROR: %s not implemented\n", __func__);
+}
 
 struct device *bpu_stl_so_init(void);
-unsigned long inline find_next_zero_bit(const unsigned long *bitmap, unsigned long bits, unsigned long start) {
-    unsigned long byte_idx = start / (sizeof(unsigned long) * 8);
-    unsigned long bit_idx = start % (sizeof(unsigned long) * 8);
-
-    // Ensure the search starts within a valid range
-    if (byte_idx >= (bits / (sizeof(unsigned long) * 8))) {
-        return bits; // Out of range
-    }
-
-    // Traverse the bitmap
-    for (; byte_idx < (bits / (sizeof(unsigned long) * 8)); byte_idx++) {
-        unsigned long current_byte = bitmap[byte_idx];
-
-        // Look for a 0 bit in the current byte
-        for (bit_idx = (bit_idx % (sizeof(unsigned long) * 8)); bit_idx < (sizeof(unsigned long) * 8); bit_idx++) {
-            if (!(current_byte & (1UL << bit_idx))) {
-                return byte_idx * (sizeof(unsigned long) * 8) + bit_idx; // Return the found bit index
-            }
-        }
-        bit_idx = 0; // Reset bit index to check the next byte
-    }
-
-    return bits; // Not found
-} 
-
+unsigned long find_next_zero_bit(const unsigned long *bitmap, unsigned long bits, unsigned long start);
+void dev_vprintk_emit(int level, const struct device *dev,
+		     const char *fmt, va_list args);
+void vprintk_emit(int facility, int level,
+			    void* dev_info,
+			    const char *fmt, va_list args);
+struct file* filp_open(const char *filename, int flags, umode_t mode);
+int filp_close(struct file *fp, ...);
+ssize_t kernel_write(struct file *fp, const void *buf, size_t count, loff_t *pos);
 typedef struct {
 	iofunc_notify_t notify[3];
 } os_poll_wait_t;
 static inline void os_poll_wait_init(os_poll_wait_t *poll_wait)
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	IOFUNC_NOTIFY_INIT(poll_wait->notify);
 }
 

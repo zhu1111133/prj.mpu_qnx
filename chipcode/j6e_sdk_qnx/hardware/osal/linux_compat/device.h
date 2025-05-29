@@ -20,9 +20,13 @@ struct kobject
 struct device_node;
 #define DEV_NAME_SIZE 32
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define dev_info(dev, fmt, ...) ({ (void)(dev); osal_pr_info("dev_info: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__); })
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define dev_err(dev, fmt, ...)  ({ (void)(dev); osal_pr_err("dev_err: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__); })
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define dev_warn(dev, fmt, ...) ({ (void)(dev); osal_pr_warn("dev_warn: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__); })
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define dev_dbg(dev, fmt, ...)  ({ (void)(dev); osal_pr_debug("dev_dbg: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__); })
 
 typedef uint32_t phandle;
@@ -32,6 +36,7 @@ struct device_type {
 	void (*release)(struct device *dev);
 };
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct device {
 	void *driver_data;
 	void *priv_data;
@@ -40,6 +45,7 @@ struct device {
 	struct device_node *of_node; /* associated device tree node */
 	struct kobject kobj;
 	struct device *parent;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	void *driver;
 	void *platform_data;
 	struct bus_type	*bus;
@@ -63,6 +69,7 @@ struct property {
 struct device_node {
 	const char *name;
 	int	index;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 	phandle phandle;
 	const char *full_name;
 	// struct fwnode_handle fwnode;
@@ -190,6 +197,7 @@ struct device_attribute {
 			 const char *buf, size_t count);
 };
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define __stringify_1(x...)	#x
 #define __stringify(x...)	__stringify_1(x)
 #define VERIFY_OCTAL_PERMISSIONS(perms)	perms
@@ -200,13 +208,16 @@ struct device_attribute {
 	.store	= _store,						\
 }
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define __ATTR_RO(_name) {                      \
     .attr   = { .name = __stringify(_name), .mode = 0444 },     \
     .show   = _name##_show,                     \
 }
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define DEVICE_ATTR(_name, _mode, _show, _store) \
 	struct device_attribute dev_attr_##_name = __ATTR(_name, _mode, _show, _store)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define DEVICE_ATTR_RO(_name) \
 	struct device_attribute dev_attr_##_name = __ATTR_RO(_name)
 
@@ -215,6 +226,7 @@ static inline void *dev_get_drvdata(const struct device *dev)
 	return dev->driver_data;
 };
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 static inline void dev_set_drvdata(struct device *dev, void *data)
 {
 	dev->driver_data = data;
@@ -225,6 +237,7 @@ struct platform_device {
 	uint32_t	      id;
 	struct device   dev;
 	uint32_t	      num_resources;
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct resource *resource;
 };
 
@@ -232,6 +245,7 @@ struct platform_driver {
 	int (*probe)(struct platform_device *);
 	int (*remove)(struct platform_device *);
 	void (*remove_new)(struct platform_device *);
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct device_driver driver;
 };
 
@@ -251,18 +265,21 @@ struct attribute_group;
 struct miscdevice  {
 	int minor;
 	const char *name;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	const struct file_operations *fops;
 	struct list_head list;
 	const struct attribute_group **groups;
 	struct device *this_device;
 	const char *nodename;
 	umode_t mode;
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	qnx_cdev_t cdev;
 };
 
 static inline int misc_register(struct miscdevice *misc)
 {
 	struct device *dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	dev = osal_calloc(1, sizeof(struct device));
 	misc->this_device = dev;
 	if (is_lock_init == false) {
@@ -271,21 +288,22 @@ static inline int misc_register(struct miscdevice *misc)
 	}
 	if (misc->groups != NULL) {
 		snprintf(dev->kobj.sfs.path, sizeof(dev->kobj.sfs.path), "%s%s", MISC_SYSFS_PATH, misc->name);
+		dev->kobj.dev = dev;
 		sysfs_create_groups(&dev->kobj, misc->groups);
 	}
 	osal_mutex_lock(&misc_mtx);
 	if (misc->minor == MISC_DYNAMIC_MINOR)
-		misc->minor = osal_find_first_zero_bit(misc_minors, MISC_DYNAMIC_MINOR);
-	osal_set_bit(misc->minor, misc_minors);
+		misc->minor = (int)osal_find_first_zero_bit(misc_minors, MISC_DYNAMIC_MINOR);
+	osal_set_bit((uint32_t)misc->minor, misc_minors);
 	osal_mutex_unlock(&misc_mtx);
-	return qnx_drv_register_ops_unlocked(&misc->cdev, misc->name,  MKDEV(MISC_MAJOR, misc->minor), misc->fops);
+	return qnx_drv_register_ops_unlocked(&misc->cdev, misc->name, (dev_t)MKDEV((unsigned int)MISC_MAJOR, (unsigned int)misc->minor), misc->fops);
 }
 
 static inline void misc_deregister(struct miscdevice *misc)
 {
 	qnx_drv_unregister(&misc->cdev);
 	osal_mutex_lock(&misc_mtx);
-	osal_clear_bit(misc->minor, misc_minors);
+	osal_clear_bit((uint32_t)misc->minor, misc_minors);
 	osal_mutex_unlock(&misc_mtx);
 	sysfs_remove_groups(&misc->this_device->kobj, misc->groups);
 	osal_free(misc->this_device);
@@ -300,9 +318,12 @@ struct module {
 
 #define THIS_MODULE NULL
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct cdev {
 	struct module *owner;
 	const struct file_operations *ops;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	struct list_head list;
 	dev_t dev;
 	unsigned int count;
@@ -327,7 +348,7 @@ struct resource {
 
 static inline resource_size_t resource_size(const struct resource *res)
 {
-	return res->end - res->start + 1;
+	return res->end - res->start + 1UL;
 }
 
 #define __init
@@ -336,7 +357,7 @@ static inline resource_size_t resource_size(const struct resource *res)
 static inline const char *dev_name(const struct device *dev)
 {
 	/* Use the init name until the kobject becomes available */
-	if (dev->init_name)
+	if (dev->init_name != NULL)
 		return dev->init_name;
 
 	return "NoName";
@@ -353,11 +374,14 @@ static inline void put_device(struct device *dev)
 
 static inline int dev_set_name(struct device *dev, const char *fmt, ...)
 {
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_list vargs;
 	int err;
 
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(vargs, fmt);
 	err = snprintf(dev->name, DEV_NAME_SIZE, fmt, vargs);
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(vargs);
 
 	if (err < 0)

@@ -609,44 +609,7 @@ static void diag_ncf_work_handler(struct work_struct *work)
 }
 
 
-void diag_execute_polling_case(void)
-{
-    struct diag_module *diag_module_t = NULL;
-    uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
-    struct diag_cb_info error;
-    int32_t ret = -1;
 
-    error.fchm_err.fchm_err_code = (uint16_t)0;
-    error.fchm_err.fchm_id = (uint16_t)0;
-
-    if (g_period_permit.all_period_permit != (uint32_t)TURN_ON_STL_PERIOD_CHECK) {
-        return;
-    }
-    osal_mutex_lock(&g_diag_info->module_list_mutex);
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-    //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
-    osal_list_for_each_entry(diag_module_t, &g_diag_info->module_list, list) {
-        if (diag_module_t->periodic_check == NULL) {
-            continue;
-        }
-        ret = diag_module_t->periodic_check(diag_module_t->data, &error);
-        if (ret != 0) {
-            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-            payload[0] = (uint8_t)((diag_module_t->module_id & 0xFF00) >> 8);
-            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-            payload[1] = (uint8_t)(diag_module_t->module_id & 0xFF);
-            (void)diag_send_event_software_payload((uint16_t)ModuleId_AcoreDiag0, (uint16_t)EventId_PeriodCheckFail, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
-        }
-    }
-    osal_mutex_unlock(&g_diag_info->module_list_mutex);
-}
 
 void diag_set_stl_period(struct diaglib_period_permit *pinfo)
 {
@@ -654,7 +617,7 @@ void diag_set_stl_period(struct diaglib_period_permit *pinfo)
     if (pinfo->period_time != (uint32_t)0)
         g_period_permit.period_time = pinfo->period_time;
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    if (pinfo->all_period_permit != 0)
+    if (pinfo->all_period_permit != (uint32_t)0)
         g_period_permit.all_period_permit = pinfo->all_period_permit;
     g_period_permit.module_id = pinfo->module_id;
     g_period_permit.module_permit = pinfo->module_permit;
@@ -1554,7 +1517,7 @@ static void diag_traverse_module_error_result(uint16_t module_id, uint32_t *self
                 return;
             }
             (void)diag_send_event_hardware(module_id, (uint8_t)EventId_SelfcheckFail, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info);
-        } 
+        }
 #if defined __QNX__
         else {
         /* In Linux, clear cb is used to open interrupts after synchronous calls
@@ -1604,7 +1567,7 @@ void diag_userspace_selfcheck_result(void)
     }
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-void diag_kernelsapce_selfcheck_result(uint16_t module_id)
+static void diag_kernelsapce_selfcheck_result(uint16_t module_id)
 {
     uint32_t selfcheck_error_cnt = 0;
     uint32_t clear_fail_cnt = 0;
@@ -1706,19 +1669,10 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info)
     /* Begin selfcheck */
     diag_fusa_run_selfcheck(register_info);
 
-#if defined __QNX__
-    pthread_t pth_selfcheck;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-    uint16_t *selfcheck_module_id = (uint16_t *)osal_kzalloc(sizeof(uint16_t), OSAL_KMALLOC_ATOMIC);
-    *selfcheck_module_id = register_info->module_id;
-    pthread_create(&pth_selfcheck, NULL, diag_qnx_kernelsapce_selfcheck_result, selfcheck_module_id);
-#else
-/* linux */
     /* Sleep 10ms */
     osal_msleep(STL_SELFCHECK_WAIT_TIME);
     /* Check self inspection results */
     diag_kernelsapce_selfcheck_result(register_info->module_id);
-#endif
     return DIAG_SUCC;
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -1771,7 +1725,7 @@ int32_t diag_fusa_func_unregister(uint16_t module_id)
     }
     osal_raw_spin_unlock_irqrestore(&g_diag_info->module_list_spinlock, &flags);
     osal_mutex_unlock(&g_diag_info->module_list_mutex);
-    osal_pr_err("[%s,%d]module_id = %d unregisted fail\n", __func__, __LINE__, module_id);
+    osal_pr_warn("[%s,%d]module_id = %d unregisted repeatedly\n", __func__, __LINE__, module_id);
     return DIAG_UNREGISTER_FAIL;
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01

@@ -94,7 +94,6 @@ extern int cim_clk_freq(void);
 extern int cim_tpn_fps(void);
 extern int cim_reset_en(void);
 extern struct device_attribute dev_attr_regdump;
-extern struct device_attribute dev_attr_simu_irq;
 extern struct device_attribute dev_attr_cim_stat;
 extern struct device_attribute dev_attr_cim_sync;
 extern struct device_attribute dev_attr_tp_blank;

@@ -42,6 +42,8 @@ static uint32_t g_dhdev_mask;
  * @var g_dhdevs
  * the struct array of debug devices.
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 struct mipi_dhdev_s *g_dhdevs;
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
@@ -49,8 +51,7 @@ static int32_t hobot_mipi_host_probe_cdev(struct mipi_dhdev_s *dhdev)
 {
 	int32_t ret;
 	dev_t devno;
-	char dev_name[20];
-	char file_path[128];
+	char device_name[20];
 	struct os_dev *osdev = &dhdev->osdev;
 	struct qnx_cdev *p_cdev;
 	struct class *p_class = NULL;
@@ -67,17 +68,20 @@ static int32_t hobot_mipi_host_probe_cdev(struct mipi_dhdev_s *dhdev)
 	devno = MKDEV(g_mh_major, (uint32_t)(dhdev->port));
 	osdev->devno = devno;
 	p_cdev = &osdev->cdev_s;
-	snprintf(dev_name, sizeof(dev_name), "%s%d", MIPI_HOST_DNAME, dhdev->port);
-	ret = qnx_drv_register_ops_unlocked(p_cdev, dev_name, devno, &hobot_mipi_host_fops);
+	p_cdev->pool_attr.hi_water = 1U;
+	snprintf(device_name, sizeof(device_name), "%s%d", MIPI_HOST_DNAME, dhdev->port);
+	ret = qnx_drv_register_ops_unlocked(p_cdev, device_name, devno, &hobot_mipi_host_fops);
 	if (ret != 0) {
 		mipi_err(NULL, "[%s] qnx cdev add error %d\n", __func__, ret);
 		qnx_drv_unregister(p_cdev);
 		dhdev->dops->class_host(0);
 		return ret;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	osdev->dev = osal_malloc(sizeof (struct device));
+	memset(osdev->dev, 0, sizeof (struct device));
 	snprintf(osdev->dev->kobj.sfs.path, sizeof(osdev->dev->kobj.sfs.path), "%s%s",
-					MIPIHOST_SYSFS_PATH, dev_name);
+					MIPIHOST_SYSFS_PATH, device_name);
 	ret = sysfs_create_groups(&osdev->dev->kobj, host_attr_groups);
 	if (ret < 0) {
 		mipi_err(NULL, "[%s] sysfs create error %d\n", __func__, ret);
@@ -107,6 +111,7 @@ static void hobot_mipi_host_remove_cdev(struct mipi_dhdev_s *dhdev)
 	osdev->dev = NULL;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 int32_t hobot_mipi_host_debug_remove(uint32_t mask)
 {
@@ -152,7 +157,6 @@ int32_t hobot_mipi_host_debug_probe(uint32_t mask, const struct mipi_sub_ops_s *
 		const struct mipi_dbg_ops_s *dops)
 {
 	struct mipi_dhdev_s *dhdev;
-	dev_t devno;
 	int32_t ret;
 	uint32_t done = 0U;
 	uint32_t size = 0;

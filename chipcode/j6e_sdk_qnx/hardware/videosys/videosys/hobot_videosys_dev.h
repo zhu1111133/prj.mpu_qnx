@@ -21,6 +21,13 @@
 
 #include "osal.h"
 
+#ifndef __QNX__
+#define VIDEOSYS_SUPPORT_PM
+#define VIDEOSYS_RST_BY_RESETCONTRL
+#else
+#define VIDEOSYS_RST_BY_REGMAP
+#endif
+
 #define VIDEO_RST 0
 #define MJPEG_RST 1
 
@@ -44,10 +51,20 @@ struct videosys_dev {
 	void __iomem *base_reg;
 	resource_size_t regs_start;
 	resource_size_t regs_end;
+#if defined(VIDEOSYS_RST_BY_REGMAP)
 	struct regmap *regmaps;
-	osal_sem_t rst_sem;
+#endif
+#if defined(VIDEOSYS_RST_BY_RESETCONTRL)
 	struct reset_control *vpu_rst;
 	struct reset_control *jpu_rst;
+#endif
+	osal_sem_t rst_sem;
+
+#ifdef __QNX__
+	osal_list_head_t client_list;
+	osal_sem_t client_sem;
+#endif
+
 	/* fusa features */
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 	uint32_t set_err_testing;
@@ -73,5 +90,10 @@ struct videosys_stl_ops {
 
 int32_t videosys_set_module_reset(uint32_t module);
 int32_t hobot_videosys_module_init(void);
+int32_t hobot_videosys_register_submodule(void);
+#ifdef __QNX__
+int32_t videosys_register_client(int32_t tgid);
+int32_t videosys_unregister_client(int32_t tgid);
+#endif
 
 #endif//HOBOT_VIDEOSYS_DEV_H

@@ -8,7 +8,7 @@
  * @NO{S15E05C01}
  * @ASIL{B}
  */
-
+#define KBUILD_MODNAME "qga"
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #ifdef __KERNEL__
@@ -129,13 +129,13 @@ static int32_t qga_msgfwd(struct qga_msgfwd_info *qm_info, void *buf,
 	if (size < QGA_MSG_MAX_SIZE)
 		msgfifo.msg[size] = '\0';
 	else
-		msgfifo.msg[QGA_MSG_MAX_SIZE-1] = '\0';
+		msgfifo.msg[QGA_MSG_MAX_SIZE-1U] = '\0';
 
 	dev_dbg(qm_info->dev, "qga msg: %ld %s\n", msgfifo.len, (char *)msgfifo.msg);
 
 	osal_spin_lock_irqsave(&qm_info->lock, &flags);
-	if (osal_fifo_avail(&qm_info->msg_fifo) > 0 ) {
-		osal_fifo_in(&qm_info->msg_fifo, &msgfifo, sizeof(msgfifo));	
+	if (osal_fifo_avail(&qm_info->msg_fifo) > 0U) {
+		osal_fifo_in(&qm_info->msg_fifo, &msgfifo, (uint32_t)sizeof(msgfifo));
 	}else{
 		osal_pr_err("msg fifo is full, dropping msg\n");
 	}
@@ -182,6 +182,7 @@ static void data_chan_rx_cb(uint8_t *userdata, int32_t instance,
 	return;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t qga_msgfwd_ipc_chan_init(struct device *dev, struct ipc_instance_info *custom_cfg)
 {
 	int32_t ret;
@@ -220,6 +221,7 @@ static int32_t qga_msgfwd_ipc_chan_init(struct device *dev, struct ipc_instance_
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t qga_msgfwd_ipc_customcfg_data_init(struct device *dev, struct ipc_instance_info *custom_cfg)
 {
 	int32_t ret;
@@ -233,6 +235,7 @@ static int32_t qga_msgfwd_ipc_customcfg_data_init(struct device *dev, struct ipc
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t qga_msgfwd_ipc_customcfg_ctrl_init(struct device *dev, struct ipc_instance_info *custom_cfg)
 {
 	int32_t ret;
@@ -262,6 +265,7 @@ static int32_t qga_msgfwd_ipc_customcfg_init(struct device *dev, struct ipc_inst
 	return qga_msgfwd_ipc_chan_init(dev, custom_cfg);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01s
 static int32_t qga_msgfwd_ipc_inscfg_init(struct device *dev, struct ipc_instance_cfg *ipc_cfg)
 {
 	int32_t ret;
@@ -492,7 +496,8 @@ struct qga_info {
 	uint32_t mode;
 };
 
-static int32_t qga_msg_parse(struct qga_msgfwd_msgfifo *msgfifo, struct qga_info *qga_info)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t qga_msg_parse(struct qga_msgfwd_msgfifo *msgfifo, struct qga_info *qgainfo)
 {
 	cJSON *root = NULL;
 	cJSON *arguments = NULL;
@@ -500,50 +505,50 @@ static int32_t qga_msg_parse(struct qga_msgfwd_msgfifo *msgfifo, struct qga_info
 	char *mode_str = NULL;
 	char *str_tmp = NULL;
 
-	if (!msgfifo || !qga_info) {
-		osal_pr_err("msgfifo or qga_info is NULL\n");
+	if (msgfifo == NULL || qgainfo == NULL) {
+		osal_pr_err("msgfifo or qgainfo is NULL\n");
 		return -EINVAL;
 	}
 
 	/* Change to json string */
-	str_tmp = strchr(msgfifo->msg, '\'');
-	while (str_tmp) {
+	str_tmp = strchr(msgfifo->msg, (int)'\'');
+	while (str_tmp != NULL) {
 		*str_tmp = '\"';
-		str_tmp = strchr(msgfifo->msg, '\'');
+		str_tmp = strchr(msgfifo->msg, (int)'\'');
 	}
 
 	// osal_pr_debug("json_str:%s\n", msgfifo->msg);
 
 	root = cJSON_Parse(msgfifo->msg);
-	if (!root) {
+	if (root == NULL) {
 		osal_pr_err("cJSON_Parse ERROR: str:%s\n", msgfifo->msg);
 		return -EINVAL;
 	}
 
 	execute_str = cJSON_GetStringValue(cJSON_GetObjectItem(root, "execute"));
-	if (execute_str) { 
-		if (!strcmp(execute_str, "guest-shutdown")) {
+	if (execute_str != NULL) {
+		if (strcmp(execute_str, "guest-shutdown") == 0) {
 			// osal_pr_debug("exec: guest-shutdown\n");
-			qga_info->execute = EXEC_TYPE_GUEST_SHUTDOWN;
-		} else if (!strcmp(execute_str, "guest-suspend-ram")) {
+			qgainfo->execute = (uint32_t)EXEC_TYPE_GUEST_SHUTDOWN;
+		} else if (strcmp(execute_str, "guest-suspend-ram") == 0) {
 			// osal_pr_debug("exec: guest-suspend-ram\n");
-			qga_info->execute = EXEC_TYPE_GUEST_SUSPEND;			
+			qgainfo->execute = (uint32_t)EXEC_TYPE_GUEST_SUSPEND;
 		} else {
 			osal_pr_err("%s: execute type error: %s\n", __func__, execute_str);
 			return -EFAULT;
 		}
 	}
 
-	if (qga_info->execute == EXEC_TYPE_GUEST_SHUTDOWN) {
+	if (qgainfo->execute == (uint32_t)EXEC_TYPE_GUEST_SHUTDOWN) {
 		arguments = cJSON_GetObjectItem(root, "arguments");
-		if (arguments) {
+		if (arguments != NULL) {
 			mode_str = cJSON_GetStringValue(cJSON_GetObjectItem(arguments, "mode"));
-			if (!strcmp(mode_str, "reboot")) {
+			if (strcmp(mode_str, "reboot") == 0) {
 				// osal_pr_debug("mode: reboot\n");
-				qga_info->mode = GUEST_SHUT_MODE_REBOOT;
-			} else if (!strcmp(mode_str, "powerdown")) {
+				qgainfo->mode = (uint32_t)GUEST_SHUT_MODE_REBOOT;
+			} else if (strcmp(mode_str, "powerdown") == 0) {
 				// osal_pr_debug("mode: powerdown\n");
-				qga_info->mode = GUEST_SHUT_MODE_PWROFF;
+				qgainfo->mode = (uint32_t)GUEST_SHUT_MODE_PWROFF;
 			} else {
 				osal_pr_err("%s: mode error: %s\n", __func__, mode_str);
 				return -EFAULT;
@@ -554,36 +559,43 @@ static int32_t qga_msg_parse(struct qga_msgfwd_msgfifo *msgfifo, struct qga_info
 	return 0;
 }
 
-static int32_t qga_info_exec(struct qga_info *qga_info)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t qga_info_exec(struct qga_info *qgainfo)
 {
 	int ret = 0;
-	char *reboot_cmd = "hb_reboot -S reboot";
-	char *poweroff_cmd = "hb_reboot -S system";
+	char *reboot_cmd = "reboot";
+	char *poweroff_cmd = "shutdown";
 
-	if (!qga_info) {
-		osal_pr_err("qga_info is NULL\n");
+	if (qgainfo == NULL) {
+		osal_pr_err("qgainfo is NULL\n");
 		return -EINVAL;
 	}
 
-	if (qga_info->execute == EXEC_TYPE_GUEST_SHUTDOWN) {
-		if (qga_info->mode == GUEST_SHUT_MODE_REBOOT) {
+	if (qgainfo->execute == (uint32_t)EXEC_TYPE_GUEST_SHUTDOWN) {
+		if (qgainfo->mode == (uint32_t)GUEST_SHUT_MODE_REBOOT) {
 			osal_pr_info("main system reboot\n");
+			printf("reboot_ipc: main system reboot\n");
 			ret = system(reboot_cmd);
-		} else if (qga_info->mode == GUEST_SHUT_MODE_PWROFF) {
+		} else if (qgainfo->mode == (uint32_t)GUEST_SHUT_MODE_PWROFF) {
 			osal_pr_info("main system poweroff\n");
+			printf("reboot_ipc: main system poweroff\n");
 			ret = system(poweroff_cmd);
 		} else {
-			osal_pr_err("reboot mode error:%d\n", qga_info->mode);
+			osal_pr_err("reboot mode error:%d\n", qgainfo->mode);
 			return -EINVAL;
 		}
-	} else if (qga_info->execute == EXEC_TYPE_GUEST_SUSPEND) {
+	} else if (qgainfo->execute == (uint32_t)EXEC_TYPE_GUEST_SUSPEND) {
 		osal_pr_info("Do not support suspend, poweroff instead.\n");
+		printf("reboot_ipc: Do not support suspend, poweroff instead.\n");
 		ret = system(poweroff_cmd);
+	} else {
+		osal_pr_err("wrong type of execute cmd:%d:\n", qgainfo->execute);
 	}
 
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t qga_msg_handler(void *data)
 {
 	int32_t ret;
@@ -591,7 +603,7 @@ static int32_t qga_msg_handler(void *data)
 	/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02 */
 	struct qga_msgfwd_info *qm_info = (struct qga_msgfwd_info *)data;
 	struct qga_msgfwd_msgfifo msgfifo;
-	struct qga_info qga_info = {0};
+	struct qga_info qgainfo = {0};
 
 	while (!osal_thread_should_stop(&qm_info->thread)) {
 		osal_spin_lock_irqsave(&qm_info->lock, &flags);
@@ -615,9 +627,9 @@ static int32_t qga_msg_handler(void *data)
 
 		dev_dbg(qm_info->dev,"%ld %s\n", msgfifo.len, (char *)msgfifo.msg);
 
-		ret = qga_msg_parse(&msgfifo, &qga_info);
+		ret = qga_msg_parse(&msgfifo, &qgainfo);
 		if (ret == 0) {
-			ret = qga_info_exec(&qga_info);
+			ret = qga_info_exec(&qgainfo);
 			if (ret) {
 				osal_pr_err("qga_info_exec error: ret:%d\n", ret);
 			}
@@ -689,7 +701,7 @@ static int32_t qga_msgfwd_probe(struct platform_device *pdev)
 	/* coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01 */
 	/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	qm_info = osal_kzalloc(sizeof(struct qga_msgfwd_info), OSAL_KMALLOC_KERNEL);
+	qm_info = osal_kzalloc((uint32_t)sizeof(struct qga_msgfwd_info), (uint32_t)OSAL_KMALLOC_KERNEL);
 	if (qm_info == NULL) {
 		dev_info(dev,"%s kzalloc failed\n", __func__);
 		return -ENOMEM;
@@ -699,7 +711,7 @@ static int32_t qga_msgfwd_probe(struct platform_device *pdev)
 	dev_set_drvdata(dev, qm_info);
 	osal_spin_init(&qm_info->lock);
 	osal_fifo_alloc(&qm_info->msg_fifo,
-		sizeof(struct qga_msgfwd_msgfifo) * QGA_MSGFWD_BUF_SIZE, OSAL_KMALLOC_KERNEL);
+		(uint32_t)sizeof(struct qga_msgfwd_msgfifo) * QGA_MSGFWD_BUF_SIZE, (uint32_t)OSAL_KMALLOC_KERNEL);
 
 	ret = qga_msgfwd_chn_init(qm_info->dev);
 	if (ret < 0) {
@@ -825,6 +837,7 @@ MODULE_AUTHOR("XIN ZHU <xin01.zhu@horizon.cc>");
 MODULE_DESCRIPTION("Horizon QGA Message Forwarding Driver");
 MODULE_LICENSE("GPL");
 #else
+/* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
 int32_t reboot_ipc_qga_probe(struct platform_device *pdev)
 {
 	return qga_msgfwd_probe(pdev);

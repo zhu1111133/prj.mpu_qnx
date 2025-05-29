@@ -124,6 +124,7 @@ static u32 vio_regmap_read(struct regmap *map,
 	return reg_value;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void vio_regmap_set_field(struct regmap *map,
 		const struct vio_reg_def *reg,
 		const struct vio_field_def *field, u32 val)
@@ -178,6 +179,13 @@ void cpe_set_mission_mask(struct regmap *map, u32 cfg)
 	vio_regmap_write(map, &cpe_top_regs[MISSION_9_MASK], cfg);
 }
 
+u32 cpe_get_mission_mask(struct regmap *map)
+{
+	u32 mask;
+	mask = vio_regmap_read(map, &cpe_top_regs[MISSION_9_MASK]);
+	return mask;
+}
+
 void cpe_set_mission_set(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_top_regs[MISSION_9_SET], cfg);
@@ -199,6 +207,13 @@ void cpe_set_rx_diag_mask(struct regmap *map, u32 mask)
 	vio_regmap_write(map, &cpe_top_regs[RX_DIAG_MASK], mask);
 }
 
+u32 cpe_get_rx_diag_mask(struct regmap *map)
+{
+	u32 mask;
+	mask = vio_regmap_read(map, &cpe_top_regs[RX_DIAG_MASK]);
+	return mask;
+}
+
 void cpe_set_passwd(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_top_regs[PASSWD], cfg);
@@ -207,6 +222,13 @@ void cpe_set_passwd(struct regmap *map, u32 cfg)
 void cpel_set_mission_mask(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_1_MASK], cfg);
+}
+
+u32 cpel_get_mission_mask(struct regmap *map)
+{
+	u32 mask;
+	mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_MISSION_1_MASK]);
+	return mask;
 }
 
 void cpel_set_mission_set(struct regmap *map, u32 cfg)
@@ -228,6 +250,13 @@ u32 cpel_get_mission_status(struct regmap *map, u8 clear)
 void cpel_set_rx_diag_mask(struct regmap *map, u32 mask)
 {
 	vio_regmap_write(map, &cpe_lite_regs[CPEL_RX_DIAG_MASK], mask);
+}
+
+u32 cpel_get_rx_diag_mask(struct regmap *map)
+{
+	u32 mask;
+	mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_RX_DIAG_MASK]);
+	return mask;
 }
 
 void cpel_set_passwd(struct regmap *map, u32 cfg)

@@ -3,7 +3,7 @@
  *
  * @NO{S18E15C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2023 Horizon Robotics, Inc.
@@ -21,19 +21,21 @@
 
 #include <osal.h>
 
-#include <regmap/regmap.h>
-#include <regmap/internal.h>
+#include <regmap.h>
+// #include <regmap/internal.h>
 #include "regmap-ipc.h"
 
 #ifdef REGMAP_DEBUG
-#define regmap_dbg(fmt, ...)	printf("regmap: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define regmap_dbg(fmt, ...)	osal_pr_debug("regmap: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
 #define regmap_dbg(fmt, ...) do {} while(0)
 #endif
-
-#define regmap_err(fmt, ...)	printf("regmap: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
-#define regmap_info(fmt, ...)	printf("regmap: %s()[%d] info : "fmt, __func__, __LINE__, ##__VA_ARGS__)
-#define pr_warn(fmt, ...)  	printf("regmap: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define regmap_err(fmt, ...)	osal_pr_err("regmap: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define regmap_info(fmt, ...)	osal_pr_info("regmap: %s()[%d] info : "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define pr_warn(fmt, ...)  	osal_pr_warn("regmap: %s(%d)"fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 #define for_each_possible_cpu(cpu)	for ((cpu) = 0; (cpu) < 1; (cpu)++)
 #define for_each_online_cpu(cpu)	for ((cpu) = 0; (cpu) < 1; (cpu)++)
@@ -70,10 +72,12 @@ struct arm_smccc_quirk {
 	} state;
 };
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 asmlinkage void __arm_smccc_smc(unsigned long a0, unsigned long a1,
 			unsigned long a2, unsigned long a3, unsigned long a4,
 			unsigned long a5, unsigned long a6, unsigned long a7,
 			struct arm_smccc_res *res, struct arm_smccc_quirk *quirk);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 			unsigned long a2, unsigned long a3, unsigned long a4,
 			unsigned long a5, unsigned long a6, unsigned long a7,

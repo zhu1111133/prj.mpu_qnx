@@ -57,6 +57,7 @@ int32_t hobot_j6i2c_wait_xfer_completion(hobot_j6i2c_t *dev)
 }
 #endif
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t hobot_j6i2c_wait_xfer_completion(hobot_j6i2c_t *dev)
 {
     int interr;
@@ -72,10 +73,10 @@ int32_t hobot_j6i2c_wait_xfer_completion(hobot_j6i2c_t *dev)
 
         interr = hobot_j6i2c_isr(dev);
         if(interr == EAGAIN) {
-            InterruptUnmask(dev->irq, dev->intr);
+            InterruptUnmask((int)dev->irq, dev->intr);
             continue;
         }
-        InterruptUnmask(dev->irq, dev->intr);
+        InterruptUnmask((int)dev->irq, dev->intr);
         return EOK;
     } while (1);
 }

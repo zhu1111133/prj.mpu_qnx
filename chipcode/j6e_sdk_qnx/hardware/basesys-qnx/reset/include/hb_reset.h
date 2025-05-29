@@ -35,6 +35,5 @@ struct hb_reset_attr{
 };
 
 int j6x_reset_probe(struct platform_device *pdev);
-int32_t j6x_reset_remove(struct j6x_reset_data *data);
 
 #endif

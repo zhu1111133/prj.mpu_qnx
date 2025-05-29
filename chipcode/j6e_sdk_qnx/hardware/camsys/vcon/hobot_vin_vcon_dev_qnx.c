@@ -38,7 +38,8 @@
  * @callergraph
  * @design
  */
-int32_t hobot_vin_vcon_get_index(struct platform_device *pdev)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static int32_t hobot_vin_vcon_get_index(struct platform_device *pdev)
 {
 	int32_t index;
 
@@ -113,15 +114,16 @@ uint32_t hobot_vin_vcon_of_read_array(struct vcon_device_s *vcon, const char *na
  * @callergraph
  * @design
  */
-static void vcon_set_pinctrl(struct platform_device *pdev)
+static int32_t vcon_set_pinctrl(struct platform_device *pdev)
 {
 
 	int ret;
 	ret = devm_pinctrl_set(pdev->dev.of_node->index, "default");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
 	if (ret) {
-		vcon_info(NULL, "vcon pinctrl set failed\n");
+		vcon_err(NULL, "vcon pinctrl set failed\n");
 	}
+	return ret;
 }
 
 /**
@@ -168,6 +170,7 @@ static int32_t hobot_vin_vcon_probe(struct platform_device *pdev)
 	struct vcon_device_s *vcon = NULL;
 	int32_t ret;
 	int32_t index;
+	struct property *prop = NULL;
 	/* uint32_t node_val; */
 
 	/* prepare: hdev */
@@ -195,10 +198,13 @@ static int32_t hobot_vin_vcon_probe(struct platform_device *pdev)
 		return ret;
 	}
 	vcon_device_attr_show(vcon);
-	/* if need, vcon set pinctrl */
-	vcon_set_pinctrl(pdev);
 
-	return 0;
+	/* if need, vcon set pinctrl */
+	prop = of_find_property(pdev->dev.of_node, "pinctrl-names", NULL);
+	if (prop != NULL)
+		ret = vcon_set_pinctrl(pdev);
+
+	return ret;
 }
 
 /**
@@ -215,10 +221,10 @@ static int32_t hobot_vin_vcon_probe(struct platform_device *pdev)
  * @callergraph
  * @design
  */
-
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int hobot_vin_vcon_module_init(void)
 {
-	int32_t ret, index, i;
+	int32_t ret;
 	struct platform_device *pdev;
 	pdev = qnx_drv_register_device(NULL, "hobot,vin-vcon", hobot_vin_vcon_probe);
 	if (pdev == NULL) {

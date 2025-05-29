@@ -74,12 +74,17 @@
 #define VDSP_SLEEP_TIMEOUT			(2000)
 #define VDSP_COREDUMP_TIMEOUT			(500)
 #define VDSP_RESET_COUNT_TIMEOUT		(10000)
+#define VDSP_RPMSG_RECV_TIMEOUT		(500)
 
 #define VDSP_BOOT_MODE_SYNC			(-1)
 #define VDSP_BOOT_MODE_ASYNC			(0)
 
 #define VDSP_PATH_SIZE				(256U)
 #define VDSP_PATHNAME_SIZE			(512U)
+/**< bootargs is stored at the beginning of the log shm and must be <
+ * log_size(which defined in dts)
+ */
+#define VDSP_BOOTARGS_SIZE			(512U)
 
 #define MAX_R_INDEX_NUM				(16U)
 /**< mbox wait time for ack*/
@@ -199,6 +204,7 @@ struct hobot_rproc_vdsp_pdata {
 	int32_t irq_wwdt_early_reset;			/*wwdt early reset irq number*/
 	int32_t is_wwdt_enable;				/*wwdt early reset irq flag*/
 	int32_t irq_sw0_trig_int;			/*vdspsys trig cpu irq number*/
+	int32_t irq_sw0_trig_int_mismatch;		/*vdspsys trig cpu irq mismatch fusa report flag*/
 	struct reset_control *vdsp_rst;			/*reset*/
 	struct clk *dsp_clk;				/*vdsp clk*/
 	uint32_t clock_max_freq;			/*vdsp max clock freq*/
@@ -281,6 +287,8 @@ struct hobot_rproc_vdsp_pdata {
 	uint16_t module_id;				/*vdsp stl module id*/
 	uint32_t vdsp_boot_flag;			/*vdsp boot flag*/
 	uint32_t vdsp_is_stop_flag;			/*vdsp is stop flag*/
+	uint32_t vdsp_coredump_flag;			/*vdsp is coredump flag*/
+	uint32_t vdsp_started_by_user;			/*vdsp ctrl by user flag*/
 
 	//stl
 	uint32_t reset_count;				/*reset count for stl*/
@@ -291,6 +299,12 @@ struct hobot_rproc_vdsp_pdata {
 
 	uint32_t ctrl_evt_seq;
 	struct completion completion_ctrl;
+
+	// notify support
+	hb_vdsp_notifier vdsp_notifier;
+
+	// pm
+	bool stopped_by_pm;
 };
 
 /**
@@ -337,6 +351,10 @@ module_param(rpmsg_connect_timeout_ms, int, 0644);
 static bool fw_compitable_check = (bool)false;
 module_param(fw_compitable_check, bool, 0644);
 MODULE_PARM_DESC(fw_compitable_check, "fw version compitable check enable flag");
+
+static char vdsp_bootargs[VDSP_BOOTARGS_SIZE];
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+module_param_string(bootargs, vdsp_bootargs, sizeof(vdsp_bootargs), 0644);
 
 // control heartbeat policy on/off
 static bool g_heartbeat_enable = (bool)false;
@@ -398,6 +416,55 @@ static struct hobot_rproc_vdsp_pdata * get_vdsp_pdata(int32_t dsp_id)
 
 	return pdata;
 }
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_remoteproc_set_notifier(int32_t dsp_id, hb_vdsp_notifier notifier)
+{
+	int32_t ret = -EINVAL;
+
+	struct hobot_rproc_vdsp_pdata *pdata = get_vdsp_pdata(dsp_id);
+	if (NULL != pdata) {
+		pdata->vdsp_notifier = notifier;
+		ret = 0;
+	}
+
+	return ret;
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL(hobot_remoteproc_set_notifier);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+const char* hobot_remoteproc_vdsp_notification_str(struct hb_vdsp_notification *notification)
+{
+	uint64_t i = 0;
+	const char *type_str = "unknown";
+
+	const struct {
+		enum hb_vdsp_notification_type type;
+		const char *type_str;
+	} tbl [] = {
+		{HB_VDSP_NOTIFICATION_OFFLINE, "offline"},
+		{HB_VDSP_NOTIFICATION_RUNNING, "running"},
+	};
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	for (; i < ARRAY_SIZE(tbl); i++) {
+		if (tbl[i].type == notification->type) {
+			type_str = tbl[i].type_str;
+			break;
+		}
+	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (i == ARRAY_SIZE(tbl)) {
+		pr_warn("unsupport notification type:%d\n", notification->type);
+	}
+
+	return type_str;
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL(hobot_remoteproc_vdsp_notification_str);
 
 /**
  * @NO{S05E05C01U}
@@ -1144,22 +1211,30 @@ static void hobot_remoteproc_coredump_process(struct hobot_rproc_vdsp_pdata *pda
 		iounmap(pdata->mem_reserved[i]);
 	}
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 static void hobot_remoteproc_vdsp_ctrl_coredump(struct hobot_rproc_vdsp_pdata *pdata)
 {
 	struct device *dev = &pdata->hbrproc->dev;
 	int32_t dsp_id = pdata->device_index;
+	uint32_t status = (uint32_t)RPROC_OFFLINE;
 
 	dev_info(&pdata->hbrproc->dev, "vdsp%d get a crash event, need coredump\n", dsp_id);
 
 	mutex_lock(&pdata->mutex_boot);
 
-	hobot_remoteproc_coredump_process(pdata);
-
-	dev_warn(dev, "vdsp%d will be shutdown due to wwdt-coredump\n", dsp_id);
-	(void)hobot_remoteproc_shutdown_vdsp_nolock(dsp_id);
-
 	pdata->is_wwdt_enable = (int32_t)WWDT_DISABLE;
+	pdata->vdsp_coredump_flag = 1;
+
+	(void)hobot_remoteproc_get_vdsp_status(dsp_id, &status);
+	if (status == ((uint32_t)RPROC_RUNNING)) {
+		hobot_remoteproc_coredump_process(pdata);
+		dev_warn(dev, "vdsp%d will be shutdown due to wwdt-coredump\n", dsp_id);
+		(void)hobot_remoteproc_shutdown_vdsp_nolock(dsp_id);
+	} else {
+		dev_warn(dev, "vdsp%d skip coredump process due to not running\n", dsp_id);
+	}
+
+	pdata->vdsp_coredump_flag = 0;
 	pdata->vdsp_is_stop_flag = 1;
 	complete(&pdata->completion_boot);
 
@@ -1167,7 +1242,11 @@ static void hobot_remoteproc_vdsp_ctrl_coredump(struct hobot_rproc_vdsp_pdata *p
 
 	// reset move to stl handle
 	// (void)hobot_remoteproc_reset_vdsp(dsp_id);
+#if defined __QNX__
+	hb_hwspinlock_reset(pdata->shm_log_lock->lock_id);
+#endif
 }
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 static void hobot_remoteproc_vdsp_ctrl_reset(struct hobot_rproc_vdsp_pdata *pdata)
 {
@@ -1215,6 +1294,10 @@ static void hobot_remoteproc_vdsp_ctrl_stl_boot(struct hobot_rproc_vdsp_pdata *p
 	mutex_lock(&pdata->mutex_boot);
 
 	do {
+		if (0u == pdata->vdsp_started_by_user) {
+			dev_warn(dev, "vdsp not started by user will skip stl boot\n");
+			break;
+		}
 		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -1257,6 +1340,19 @@ static void hobot_remoteproc_vdsp_ctrl_stl_handle(struct hobot_rproc_vdsp_pdata 
 		}
 	}
 }
+
+static void hobot_remoteproc_vdsp_notify(
+	struct hobot_rproc_vdsp_pdata *pdata, enum hb_vdsp_notification_type type)
+{
+	struct device *dev = &pdata->hbrproc->dev;
+	if (NULL != pdata->vdsp_notifier) {
+		struct hb_vdsp_notification notification = { .type = type, };
+		pdata->vdsp_notifier(pdata->device_index, &notification);
+	} else {
+		dev_warn(dev, "vdsp_notifier is NULL when notify type(%d)\n", type);
+	}
+}
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 static void hobot_remoteproc_vdsp_ctrl_work(struct work_struct *work)
 {
@@ -1392,6 +1488,9 @@ static int32_t vdsp_core_reset(struct hobot_rproc_vdsp_pdata *pdata, int32_t ass
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		dev_dbg(&pdata->hbrproc->dev, "vdsp%d core reset assert pass\n", dsp_id);
+		// 0x35010004/bit0: vdsp0_soft_rst=0
+		regmap_write_bits(pdata->vdsp_regmap, 0x04, 0x01, 0x00);
+		dev_info(&pdata->hbrproc->dev, "vdsp%d core reset deassert again\n", dsp_id);
 	}
 	if ((int32_t)VDSP_CORE_RESET_DEASSERT == assert) {
 		ret = reset_control_deassert(pdata->vdsp_rst);
@@ -1527,7 +1626,6 @@ static void get_read_index_by_euid(struct hobot_rproc_vdsp_pdata *pdata,
 
 	spin_lock(&(pdata->r_index_lock));
 	for (i=0;i<MAX_R_INDEX_NUM;i++) {
-		dev_info(&pdata->hbrproc->dev, "new: %d, %d   %d\n",parampid,i,r_index_p[i].read_pid);
 		if (r_index_p[i].read_pid==0) {
 			r_index_p[i].read_pid=parampid;
 			*r_i=r_index_p[i].read_index;
@@ -1563,16 +1661,57 @@ static void clr_euid_by_euid(struct hobot_rproc_vdsp_pdata *pdata,int32_t paramp
 	uint32_t i;
 	struct log_readindex_addr_pid *r_index_p;
 	r_index_p=pdata->r_index_array;
-	dev_info(&pdata->hbrproc->dev, "clr: %d\n",parampid);
 
 	for (i=0;i<MAX_R_INDEX_NUM;i++) {
 		if (r_index_p[i].read_pid==parampid) {
-			dev_info(&pdata->hbrproc->dev, "clr: %d, %d   %d\n",parampid,i,r_index_p[i].read_pid);
 			r_index_p[i].read_pid=0;
 			r_index_p[i].read_index=0;
 			break;
 		}
 	}
+}
+
+static void hobot_log_clear_readindexs(struct hobot_rproc_vdsp_pdata *pdata)
+{
+	uint32_t i;
+	spin_lock(&(pdata->r_index_lock));
+	atomic_long_set(&pdata->log_write_index, 0);
+	for (i=0; i < MAX_R_INDEX_NUM; i++) {
+		pdata->r_index_array[i].read_index = 0;
+	}
+	spin_unlock(&(pdata->r_index_lock));
+
+#if defined __QNX__
+	hb_hwspinlock_reset(pdata->shm_log_lock->lock_id);
+#endif
+}
+
+static uint32_t hobot_log_consume(
+	void __iomem *log_addr_va, uint32_t log_size, uint32_t read_index, uint32_t write_index, char *buf, uint32_t buf_size)
+{
+	uint32_t copy_size1 = 0;
+	uint32_t copy_size2 = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	char *log_addr = (char *)log_addr_va;
+
+	if (read_index > write_index) {
+		copy_size1 = min(log_size - read_index, buf_size);
+		if (copy_size1 < buf_size) {
+			copy_size2 = min(write_index, buf_size - copy_size1);
+		}
+	} else {
+		copy_size1 = min(write_index - read_index, buf_size);
+	}
+
+	if (0u != copy_size1) {
+		log_memcpy(&buf[0], &log_addr[read_index], copy_size1);
+	}
+
+	if (0u != copy_size2) {
+		log_memcpy(&buf[copy_size1], &log_addr[0], copy_size2);
+	}
+
+	return copy_size1 + copy_size2;
 }
 
 /**
@@ -1602,36 +1741,33 @@ static int32_t hobot_log_show(struct device *dev, struct device_attribute *attr,
 {
 	uint32_t write_index=0;
 	uint32_t read_index=0;
-	uint32_t pos;
-	uint8_t *p;
 	uint32_t len=0;
-	uint32_t need_read;
 	void __iomem *log_addr_va;
 	uint32_t log_size;
-	//uint32_t count=15;
 	int32_t ret;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-	unsigned long  flags;
+	unsigned long flags;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	struct rproc *localrproc = container_of(dev, struct rproc, dev);/*PRQA S 2810, 0497*/
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct hobot_rproc_vdsp_pdata *pdata = localrproc->priv;
-	char *buftmp;
 
 	log_addr_va = pdata->log_addr_va;
 	log_size = pdata->log_size;
 
-	write_index = (uint32_t)atomic_long_read(&pdata->log_write_index);
-	get_read_index_by_euid(pdata, current->pid, &read_index);
+	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
+	for (;;) {
+		write_index = (uint32_t)atomic_long_read(&pdata->log_write_index) % log_size;
+		get_read_index_by_euid(pdata, current->pid, &read_index);
+		if (write_index != read_index) {
+			break;
+		}
 
-#ifdef __QNX__
-	if (write_index == read_index)
+#if defined __QNX__
 		return 0;
-#endif
-
-	while (write_index == read_index) {
+#else
 		if (signal_pending(current)) {
 			clr_euid_by_euid(pdata, current->pid);
 			//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
@@ -1650,7 +1786,7 @@ static int32_t hobot_log_show(struct device *dev, struct device_attribute *attr,
 			dev_dbg(dev, "wait_for_completion_interruptible ret %d\n", ret);
 			return -EINTR;
 		}
-		write_index = (uint32_t)atomic_long_read(&pdata->log_write_index);
+#endif
 	}
 
 	ret = mutex_lock_interruptible(&(pdata->mutex_log_read));
@@ -1670,81 +1806,14 @@ static int32_t hobot_log_show(struct device *dev, struct device_attribute *attr,
 		}
 	}
 
-	write_index = (uint32_t)atomic_long_read(&pdata->log_write_index);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	write_index=(uint32_t)roundup(write_index,32u);
-
-	if (write_index<log_size) {
-		if (read_index > write_index) {
-			read_index =0;
-		}
-		need_read=write_index-read_index;
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-		p=(uint8_t *)(log_addr_va+read_index);
-		log_memcpy(buf,p,need_read);
-		//*(buf+need_read-1)='\0';
-		len+=need_read;
-	} else {
-		if ((write_index-read_index)<log_size) {
-			if ((write_index/log_size)==(read_index/log_size)) {
-				pos= (read_index) % log_size;
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				p=(uint8_t *)(log_addr_va+pos);
-				need_read=write_index-read_index;
-				len+=need_read;
-				log_memcpy(buf,p,need_read);
-			} else {
-				pos = (read_index) % log_size;
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				p=(uint8_t *)(log_addr_va+pos);
-
-				need_read=log_size-(read_index%log_size);
-				len+=need_read;
-				log_memcpy(buf,p,need_read);
-				buftmp = buf;
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				buftmp = buftmp+need_read;
-				need_read=write_index%log_size;
-				if (need_read!=0U) {
-					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-					//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-					p=(uint8_t *)(log_addr_va);
-					log_memcpy(buftmp, p, need_read);
-					//*(buf+need_read-1)='\0';
-					len+=need_read;
-				}
-			}
-		} else {
-				pos = (write_index) % log_size;
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				p=(uint8_t *)(log_addr_va+pos);
-				need_read=log_size-(write_index%log_size);
-				len+=need_read;
-				log_memcpy(buf,p,need_read);
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-				buf=buf+need_read;
-				need_read=write_index%log_size;
-				if (need_read!=0U) {
-					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-					p=(uint8_t *)(log_addr_va);
-					log_memcpy(buf,p,need_read);
-					//*(buf+need_read-1)='\0';
-					len+=need_read;
-				}
-		}
-	}
+	len = hobot_log_consume(log_addr_va, log_size, read_index, write_index, buf, (uint32_t)PAGE_SIZE - 1u);
 
 	if (pdata->shm_log_use_hwspin) {
 		hwspin_unlock_irqrestore(pdata->shm_log_lock, &flags);
 	}
 	mutex_unlock(&(pdata->mutex_log_read));
 
-	set_read_index_by_euid(pdata,current->pid,write_index);
+	set_read_index_by_euid(pdata, current->pid, (read_index + len) % log_size);
 
 	if (signal_pending(current)) {
 		clr_euid_by_euid(pdata,current->pid);
@@ -1871,6 +1940,39 @@ static void *hobot_vdsp_rproc_da_to_va(struct rproc *localrproc, u64 da,
 	return va;
 }
 
+static void vdsp_make_boot_data(struct hobot_rproc_vdsp_pdata *pdata)
+{
+#define VDSP_BOOTDATA_MAGIC (0xCCDDEEFFU)
+#define VDSP_BOOTDATA_VERSION (0x01U)
+	struct vdsp_boot_data {
+		uint32_t magic_code;
+		uint32_t version;
+		//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+		uint8_t boot_args[VDSP_BOOTARGS_SIZE];
+		timesync_event ts;
+	};
+
+	struct vdsp_boot_data boot_data;
+	memset(&boot_data, 0, sizeof(boot_data));
+
+	boot_data.magic_code = VDSP_BOOTDATA_MAGIC;
+	boot_data.version = VDSP_BOOTDATA_VERSION;
+	snprintf(boot_data.boot_args, VDSP_BOOTARGS_SIZE, "boottime=1 %s", vdsp_bootargs);
+
+	timesync_event ts_evt = { 0 };
+	ktime_t boottime;
+	boottime = ktime_get_boottime();
+	ts_evt.boottime_enable_flag = 1;
+	ts_evt.boottime_sec = s64_2_u32(ktime_to_ms(boottime) / 1000ll);
+	ts_evt.boottime_usec = s64_2_u32(ktime_to_us(boottime) % 1000000ll);
+	boot_data.ts = ts_evt;
+
+	// reuse log shm
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct vdsp_boot_data* boot_data_fw = (struct vdsp_boot_data*)pdata->log_addr_va;
+	memcpy_toio(boot_data_fw, &boot_data, (long)sizeof(boot_data));
+}
+
 /**
  * @NO{S05E05C01U}
  * @ASIL{B}
@@ -1902,6 +2004,8 @@ static int32_t hobot_vdsp_rproc_pre_load(struct rproc *localrproc)
 		if (mem->da ==  pdata->vdsp_ddr_addr)
 			memset_io(mem->va, 0, mem->len);
 #endif
+
+	vdsp_make_boot_data(pdata);
 
 	return 0;
 }
@@ -1971,7 +2075,7 @@ static struct rproc_ops hobot_vdsp_rproc_ops = {
 	.prepare = hobot_vdsp_rproc_pre_load,
 	// .pre_load = hobot_vdsp_rproc_pre_load,
 	.unprepare = hobot_vdsp_rproc_unprepare,
- 	.pre_stop = hobot_vdsp_rproc_pre_stop,
+	.pre_stop = hobot_vdsp_rproc_pre_stop,
 	.log = hobot_log_show,
 	.timesync = hobot_timesync,
 #ifdef CONFIG_VDSP_NEED_DEBUG
@@ -2250,6 +2354,7 @@ static void vdsp_unprepare_remoteproc(void *priv)
 
 #endif
 	pdata->vdsp_boot_flag = 0U;
+	hobot_remoteproc_vdsp_notify(pdata, HB_VDSP_NOTIFICATION_OFFLINE);
 }
 
 /**
@@ -2275,6 +2380,8 @@ static void vdsp_pre_load_remoteproc(void *priv)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct hobot_rproc_vdsp_pdata *pdata = (struct hobot_rproc_vdsp_pdata *)priv;
+
+	hobot_log_clear_readindexs(pdata);
 
 	regmap_write(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_clk_gate_en,
 		pdata->cvsysapb_reg_value_clk_gate_en);
@@ -2321,6 +2428,77 @@ static int32_t hb_rpmsg_disconnect_server_free(struct rpmsg_handle *handle)
 
 	return 0;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
+static int32_t hobot_remoteproc_vdsp_wwdt_request(struct hobot_rproc_vdsp_pdata *pdata, uint32_t enable)
+{
+	int32_t ret = 0;
+	char send_buf[RPMSG_SIZE] = {0};
+	char recv_buf[RPMSG_SIZE] = {0};
+	struct device *dev = &pdata->hbrproc->dev;
+
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	dev_dbg(dev, "send request wwdt_enable(%d)\n", enable);
+
+	if (1u == pdata->vdsp_coredump_flag || 1u == pdata->vdsp_is_stop_flag) {
+		dev_info(dev, "skip send wwdt request, vdsp_coredump_flag:%d vdsp_is_stop_flag:%d\n",
+			 pdata->vdsp_coredump_flag, pdata->vdsp_is_stop_flag);
+		return 0;
+	}
+
+	if (NULL != pdata->vdsp_dev_handle) {
+		(void)snprintf(send_buf, sizeof(send_buf), "%s", (WWDT_ENABLE == enable) ? WWDT_ENABLE_STR : WWDT_DISABLE_STR);
+		ret = hb_rpmsg_send(pdata->vdsp_dev_handle, send_buf, (int32_t)sizeof(send_buf));
+		if (ret < 0) {
+			dev_err(dev, "rpmsg_send error[%d]: %s\n",
+				ret, hb_rpmsg_error_message(ret));
+			return -EFAULT;
+		}
+		ret = hb_rpmsg_recv_timeout(pdata->vdsp_dev_handle, (char*)&recv_buf, (int32_t)sizeof(recv_buf), VDSP_RPMSG_RECV_TIMEOUT);
+		if (ret < 0) {
+			dev_warn(dev, "wait wwdt_enable(%d) reply fail with timeout:%dms, ret:%d\n",
+				enable, VDSP_RPMSG_RECV_TIMEOUT, ret);
+		} else {
+			dev_info(dev, "wait wwdt_enable(%d) reply success\n", enable);
+		}
+	} else {
+		ret = -EFAULT;
+	}
+
+	return ret;
+}
+
+static void hobot_remoteproc_vdsp_wwdt_sysreg_ctrl(struct hobot_rproc_vdsp_pdata *pdata, uint32_t enable)
+{
+	//vdsp0_Wwdt_extCounterDis
+	if (WWDT_ENABLE == enable) {
+		regmap_write_bits(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_ctl_status, 0x100, 0x000);
+	} else {
+		regmap_write_bits(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_ctl_status, 0x100, 0x100);
+	}
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+int32_t hobot_remoteproc_wwdt_enable(int32_t dsp_id, uint32_t enable)
+{
+	struct hobot_rproc_vdsp_pdata *pdata = NULL;
+
+	pdata = get_vdsp_pdata(dsp_id);
+	if (NULL == pdata) {
+		return -EINVAL;
+	}
+
+	(void)hobot_remoteproc_vdsp_wwdt_request(pdata, enable);
+	hobot_remoteproc_vdsp_wwdt_sysreg_ctrl(pdata, enable);
+
+	return 0;
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL(hobot_remoteproc_wwdt_enable);/*PRQA S 0307*//*kernel macro*/
 
 /**
  * @NO{S05E05C01U}
@@ -2343,21 +2521,23 @@ static int32_t hb_rpmsg_disconnect_server_free(struct rpmsg_handle *handle)
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_LEVEL_01
 static void vdsp_rproc_pre_stop(void *priv)
 {
-	int32_t ret;
+	int32_t ret = 0;
 	char msg_buf[] = "sleep";
 	uint32_t timeout = VDSP_SLEEP_TIMEOUT;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct hobot_rproc_vdsp_pdata *pdata = (struct hobot_rproc_vdsp_pdata *)priv;
 
-	hobot_remoteproc_wwdt_enable(pdata->device_index, WWDT_DISABLE);
+	hobot_remoteproc_vdsp_wwdt_sysreg_ctrl(pdata, WWDT_DISABLE);
 
 	if (NULL != pdata->vdsp_dev_handle) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-		ret = hb_rpmsg_send(pdata->vdsp_dev_handle, msg_buf, sizeof(msg_buf));
-		if (ret < 0) {
-			dev_err(&pdata->hbrproc->dev, "vdsp%d rpmsg_send error[%d]: %s\n",
-				pdata->device_index, ret, hb_rpmsg_error_message(ret));
-			return;
+		if (0u == pdata->vdsp_coredump_flag) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			ret = hb_rpmsg_send(pdata->vdsp_dev_handle, msg_buf, sizeof(msg_buf));
+			if (ret < 0) {
+				dev_err(&pdata->hbrproc->dev, "vdsp%d rpmsg_send error[%d]: %s\n",
+					pdata->device_index, ret, hb_rpmsg_error_message(ret));
+				return;
+			}
 		}
 		hb_rpmsg_disconnect_server(pdata->vdsp_dev_handle);
 		pdata->vdsp_dev_handle = NULL;
@@ -2375,12 +2555,15 @@ static void vdsp_rproc_pre_stop(void *priv)
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		dev_dbg(&pdata->hbrproc->dev, "vdsp%d pre_stop wait vdsp.\n", pdata->device_index);
-		ret = (int32_t)wait_for_completion_timeout(&pdata->completion_vdspsleep, msecs_to_jiffies(timeout));
-		if (ret <= 0) {
-			pdata->vdsp_is_stop_flag = 1;
-			dev_err(&pdata->hbrproc->dev, "%s, vdsp%d wait_for_completion_timeout failed\n",
-				__func__, pdata->device_index);
-			return;
+		if (0u == pdata->vdsp_coredump_flag) {
+			ret = (int32_t)wait_for_completion_timeout(&pdata->completion_vdspsleep, msecs_to_jiffies(timeout));
+			if (ret <= 0) {
+				pdata->vdsp_is_stop_flag = 1;
+				ret = hobot_irq_router_check_sw_interrupt_status(ROUTER_CPUSYS_ENUM, 0, 3);
+				dev_err(&pdata->hbrproc->dev, "%s, vdsp%d wait_for_completion_timeout failed, sw_intr status:%d\n",
+					__func__, pdata->device_index, ret);
+				return;
+			}
 		}
 		dev_info(&pdata->hbrproc->dev, "vdsp%d pre_stop waiti success.\n", pdata->device_index);
 		//sleep wait for vdsp waiti
@@ -2411,6 +2594,23 @@ static int32_t hobot_remoteproc_rpmsg_work_cb(int32_t id, void *ptr, void *data)
 	return 0;
 }
 
+static void vdsp_intr_check_report_diag(struct hobot_rproc_vdsp_pdata *pdata, bool fail)
+{
+	struct device *dev = &pdata->hbrproc->dev;
+	if ((pdata->irq_sw0_trig_int_mismatch != 0) == fail) {
+		return;
+	}
+	pdata->irq_sw0_trig_int_mismatch = (fail ? 1 : 0);
+
+	dev_info(dev, "%s: vdsp%d intr report diag:%d\n",
+		__func__, pdata->device_index, pdata->irq_sw0_trig_int_mismatch);
+
+	int32_t dsp_id = pdata->device_index;
+	uint16_t module_id[2] = {(uint16_t)ModuleId_Vdsp0, (uint16_t)ModuleId_Vdsp1};
+	uint16_t event_id[2] = {(uint16_t)EventId_IrqMismatch, (uint16_t)EventId_IrqMismatch};
+	diag_send_event_software(module_id[dsp_id], event_id[dsp_id], (uint8_t)NCF_LEVEL, (uint8_t)(fail ? EventStaFail : EventStaSuccess));
+}
+
 /**
  * @NO{S05E05C01U}
  * @ASIL{B}
@@ -2431,6 +2631,7 @@ static int32_t hobot_remoteproc_rpmsg_work_cb(int32_t id, void *ptr, void *data)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 static irqreturn_t hb_rproc_swtrig_isr(int32_t irq, void *param)
 {
 	int32_t ret = 0;
@@ -2438,6 +2639,15 @@ static irqreturn_t hb_rproc_swtrig_isr(int32_t irq, void *param)
 	struct hobot_rproc_vdsp_pdata *pdata = (struct hobot_rproc_vdsp_pdata *)param;
 
 	//cpusys(0) register interrupt, use interrupt num 3.
+	ret = hobot_irq_router_check_sw_interrupt_status(ROUTER_CPUSYS_ENUM, 0, 3);
+	if (ret < 0) {
+		dev_err(&pdata->hbrproc->dev, "irq router check ret:%d\n", ret);
+	} if (ret != 1) { // irq not triggered
+		vdsp_intr_check_report_diag(pdata, true);
+	} else {
+		vdsp_intr_check_report_diag(pdata, false);
+	}
+
 	ret = hobot_irq_router_clear_sw_interrupt(ROUTER_CPUSYS_ENUM, 0, 3);
 	if (ret) {
 		dev_err(&pdata->hbrproc->dev, "%s: vdsp%d clear_sw_int failed.\n", __func__, pdata->device_index);
@@ -2531,6 +2741,25 @@ static void hobot_log_handler(struct mbox_client *cl, void *mssg)
 	complete(&pdata->completion_log);
 }
 
+// wait vdsp jump into pwait mode
+static void hobot_remoteproc_vdsp_pwait_mode_sync(struct hobot_rproc_vdsp_pdata *pdata)
+{
+	uint32_t time_max = 1000;  // unit:ms
+	uint32_t time_interval = 100;  // unit:ms
+	uint32_t cnt = 0;
+	do {
+		uint32_t val = 0;
+		regmap_read(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_ctl_status, &val);
+		// bit6: vdsp*_PWaitMode, 0:Y/1:N
+		if (0u == (BIT(6) & val)) {
+			break;
+		}
+		msleep(time_interval);
+		cnt++;
+		dev_warn(&pdata->hbrproc->dev, "try wait vdsp pwait mode cnt:%d val:0x%x\n", cnt, val);
+	} while (cnt * time_interval < time_max);
+}
+
 static int32_t hobot_remoteproc_shutdown_vdsp_nolock(int32_t dsp_id)
 {
 	int32_t ret = 0;
@@ -2555,6 +2784,7 @@ static int32_t hobot_remoteproc_shutdown_vdsp_nolock(int32_t dsp_id)
 		(void)vdsp_heartbeat_stop(pdata);
 	}
 
+	(void)hobot_remoteproc_vdsp_wwdt_request(pdata, WWDT_DISABLE);
 	rproc_shutdown(prproc);
 	pdata->boot_state = (uint32_t)RPROC_OFFLINE;
 
@@ -2603,6 +2833,7 @@ int32_t hobot_remoteproc_shutdown_vdsp(int32_t dsp_id)
 	}
 
 	ret = hobot_remoteproc_shutdown_vdsp_nolock(dsp_id);
+	pdata->vdsp_started_by_user = 0;
 
 	mutex_unlock(&(pdata->mutex_boot));
 
@@ -2699,6 +2930,8 @@ static int32_t diag_vdsp_thread(void *arg)
 				return -1;
 			}
 		}
+
+		msleep(1000);
 	}
 
 	dev_info(localdev, "%s vdsp%d end\n", __func__, pdata->device_index);
@@ -2792,6 +3025,7 @@ static int32_t vdsp_wait_ipc_connect(struct rproc *rproc_vdsp)
 #endif
 
 	pdata->boot_state = (uint32_t)RPROC_RUNNING;
+	hobot_remoteproc_vdsp_notify(pdata, HB_VDSP_NOTIFICATION_RUNNING);
 
 	// only start to assign enable flag, avoid be changed during runtime
 	pdata->vdsp_heartbeat.enable = g_heartbeat_enable;
@@ -3145,6 +3379,7 @@ int32_t hobot_remoteproc_boot_vdsp(int32_t dsp_id, int32_t timeout, const char *
 			return ret;
 		}
 	}
+	pdata->vdsp_started_by_user = 1;
 	mutex_unlock(&(pdata->mutex_boot));
 
 	return ret;
@@ -3459,58 +3694,6 @@ int32_t hb_rproc_set_vdsp_fwname(int32_t dsp_id, const char *name)
 //coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(hb_rproc_set_vdsp_fwname);/*PRQA S 0307*//*kernel macro*/
-
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
-int32_t hobot_remoteproc_wwdt_enable(int32_t dsp_id, uint32_t enable)
-{
-	int32_t ret = 0;
-	uint32_t val = 0;
-	struct hobot_rproc_vdsp_pdata *pdata = NULL;
-	char msg_buf[RPMSG_SIZE] = {0};
-
-	pdata = get_vdsp_pdata(dsp_id);
-	if (NULL == pdata) {
-		pr_err("%s ,vdsp%d pdata is NULL\n", __func__, dsp_id);
-		return -EINVAL;
-	}
-	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
-	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	dev_dbg(&pdata->hbrproc->dev, "%s vdsp%d regmap wwdt_enable val=0x%x.\n", __func__, dsp_id, val);
-
-	if (NULL != pdata->vdsp_dev_handle) {
-		if (WWDT_ENABLE == enable) {
-			strncpy(msg_buf, WWDT_ENABLE_STR, strlen(WWDT_ENABLE_STR)+1U);
-		} else {
-			strncpy(msg_buf, WWDT_DISABLE_STR, strlen(WWDT_DISABLE_STR)+1U);
-		}
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-		ret = hb_rpmsg_send(pdata->vdsp_dev_handle, msg_buf, sizeof(msg_buf));
-		if (ret < 0) {
-			dev_err(&pdata->hbrproc->dev, "rpmsg_send error[%d]: %s\n",
-				ret, hb_rpmsg_error_message(ret));
-			return -EFAULT;
-		}
-		dev_info(&pdata->hbrproc->dev, "vdsp%d %s success.\n", pdata->device_index, msg_buf);
-	} else {
-		return -EFAULT;
-	}
-
-	//vdsp0_Wwdt_extCounterDis
-	if (WWDT_ENABLE == enable) {
-		regmap_write_bits(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_ctl_status, 0x100, 0x000);
-	} else {
-		regmap_write_bits(pdata->vdsp_regmap, pdata->cvsysapb_reg_regoffset_ctl_status, 0x100, 0x100);
-	}
-
-	return ret;
-}
-//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
-EXPORT_SYMBOL(hobot_remoteproc_wwdt_enable);/*PRQA S 0307*//*kernel macro*/
 
 /**
  * @NO{S05E05C01U}
@@ -4093,7 +4276,8 @@ static int32_t irq_init(struct platform_device *pdev)
 	pdata->reset_count = 0;
 	pdata->reset_fisrt_timeinms = 0;
 	pdata->reset_current_timeinms = 0;
-
+	pdata->vdsp_coredump_flag = 0;
+	pdata->vdsp_started_by_user = 0;
 
 	snprintf(pdata->vdsp_device_server, sizeof(pdata->vdsp_device_server), "dcore%d_device_op", dsp_id);
 #ifdef CONFIG_HOBOT_VDSP_STL
@@ -4413,7 +4597,7 @@ static int32_t hobot_remoteproc_probe(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_rproc_out;
 	}
-	dev_info(&pdev->dev, "vdsp%d fix_map_mode = %d\n", device_index, pdata->fix_map_mode);
+	dev_info(&pdev->dev, "vdsp%d fix_map_mode = %d", device_index, pdata->fix_map_mode);
 	localrproc->fix_map_mode = (uint32_t)pdata->fix_map_mode;
 
 	ret = ipc_interrupt_init(pdev);
@@ -4529,11 +4713,6 @@ static int32_t hobot_rproc_vdsp_suspend(struct device *dev)
 	dev_info(dev, "%s vdsp%d.\n", __func__, pdata->device_index);
 
 	if (pdata->vdsp_boot_flag == 0U) {
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-		dev_dbg(dev, "vdsp%d NOT start\n", pdata->device_index);
 		return 0;
 	}
 
@@ -4549,6 +4728,8 @@ static int32_t hobot_rproc_vdsp_suspend(struct device *dev)
 		}
 	}
 
+	hobot_remoteproc_vdsp_pwait_mode_sync(pdata);
+
 	disable_irq((uint32_t)pdata->irq_wwdt_early_reset);
 	disable_irq((uint32_t)pdata->irq_sw0_trig_int);
 
@@ -4559,6 +4740,10 @@ static int32_t hobot_rproc_vdsp_suspend(struct device *dev)
 	}
 
 	pm_runtime_put_sync(dev);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	pdata->stopped_by_pm = true;
+
+	dev_info(dev, "%s vdsp%d end\n", __func__, pdata->device_index);
 
 	return ret;
 }
@@ -4590,16 +4775,13 @@ static int32_t hobot_rproc_vdsp_resume(struct device *dev)
 	struct hobot_rproc_vdsp_pdata *pdata =
 		(struct hobot_rproc_vdsp_pdata *)dev_get_drvdata(dev);
 
-	dev_info(dev, "%s vdsp%d.\n", __func__, pdata->device_index);
+	dev_info(dev, "%s vdsp%d stopped_by_pm:%d\n", __func__, pdata->device_index, pdata->stopped_by_pm);
 
-	if (pdata->vdsp_boot_flag == 0U) {
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-		dev_dbg(dev, "vdsp%d NOT start\n", pdata->device_index);
-		return 0;
+	if (pdata->stopped_by_pm != true) {
+		return ret;
 	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	pdata->stopped_by_pm = false;
 
 	ret = pm_runtime_get_sync(dev);
 	if (ret < 0) {
@@ -4617,11 +4799,7 @@ static int32_t hobot_rproc_vdsp_resume(struct device *dev)
 	enable_irq((uint32_t)pdata->irq_wwdt_early_reset);
 	enable_irq((uint32_t)pdata->irq_sw0_trig_int);
 
-	ret = hobot_remoteproc_boot_vdsp(pdata->device_index, VDSP_BOOT_MODE_SYNC, NULL);
-	if (ret < 0) {
-		dev_err(dev, "%s: vdsp%d hobot_remoteproc_boot_vdsp failed\n",
-			__func__, pdata->device_index);
-	}
+	dev_info(dev, "%s vdsp%d end\n", __func__, pdata->device_index);
 
 	return ret;
 }
@@ -4683,12 +4861,6 @@ static struct platform_driver hobot_remoteproc_driver = {
 	.probe = hobot_remoteproc_probe,
 	.remove = hobot_remoteproc_remove,
 };
-
-static int32_t hobot_remoteproc_probe_wrap(struct platform_device *pdev)
-{
-	pdev->dev.driver = &hobot_remoteproc_driver.driver;
-	return hobot_remoteproc_probe(pdev);
-}
 
 #if defined __linux__
 /**
@@ -4757,4 +4929,13 @@ module_exit(hobot_remoteproc_exit);
 MODULE_VERSION(HB_REMOTEPROC_DRV_VERSION);
 MODULE_DESCRIPTION("Hobot remote processor driver");
 MODULE_LICENSE("GPL v2");
+
+#else
+
+static int32_t hobot_remoteproc_probe_wrap(struct platform_device *pdev)
+{
+	pdev->dev.driver = &hobot_remoteproc_driver.driver;
+	return hobot_remoteproc_probe(pdev);
+}
+
 #endif

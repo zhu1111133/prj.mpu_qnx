@@ -31,12 +31,14 @@ CCFLAGS += -mno-outline-atomics
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign
 CCFLAGS += $(WARNING_SET)
 CCFLAGS += -g -O2
+CCFLAGS+= -DENABLE_OSAL_PR_SLOG2
+CCFLAGS+= -DQH_LOG_USER_CONTEXT_NAME="\"hb_mem_mgr\""
 
 define PINFO
 PINFO DESCRIPTION= Hobot Memory Manager Driver.
 endef
 
-LIBS += cache of miscfs
+LIBS += cache of miscfs qh slog2 j6e-mdma
 NAME=hb_mem_mgr
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

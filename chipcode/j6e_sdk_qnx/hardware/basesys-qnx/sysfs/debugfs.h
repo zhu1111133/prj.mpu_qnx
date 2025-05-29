@@ -3,7 +3,8 @@
 #include "osal.h"
 #include "sysfs_api.h"
 #include "seq_file.h"
-#define MAX_DEBUGFS_CHILED_NODE 16
+
+#define MAX_DEBUGFS_CHILED_NODE 32
 #define MAX_NAME_LENGTH 64
 #define MAX_DEBUGFS_DATA_SIZE (0x20000)	// 128KB
 
@@ -14,8 +15,6 @@ static inline void __simple_attr_check_format(const char *fmt, ...)
 	/* don't do anything, just let the compiler check the arguments; */
 }
 
-ssize_t simple_read_from_buffer(void __user *to, size_t count, loff_t *ppos,
-				const void *from, size_t available);
 
 int simple_attr_open(struct inode *inode, struct file *file,
 		     int (*get)(void *, u64 *), int (*set)(void *, u64),
@@ -30,7 +29,7 @@ ssize_t simple_attr_write_signed(struct file *file, const char __user *buf,
 			  size_t len, loff_t *ppos);
 ssize_t simple_read_from_buffer(void __user *to, size_t count, loff_t *ppos,
 				const void *from, size_t available);
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define DEFINE_SIMPLE_ATTRIBUTE_XSIGNED(__fops, __get, __set, __fmt, __is_signed)	\
 static int __fops ## _open(struct inode *inode, struct file *file)	\
 {									\
@@ -44,7 +43,7 @@ static const struct file_operations __fops = {				\
 	.read	 = simple_attr_read,					\
 	.write	 = (__is_signed) ? simple_attr_write_signed : simple_attr_write,	\
 }
-
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_1
 typedef unsigned short		umode_t;
 struct dentry {
 	struct dentry *d_parent;
@@ -54,8 +53,8 @@ struct dentry {
 	osal_spinlock_t d_lock;
 	uint32_t child_cnt;
 	struct sysfs sys_fs;
-	struct inode inode;
-	struct file file;
+	struct inode inode_info;
+	struct file file_info;
 	void *priv_data;
 	const struct file_operations *ops;
 	struct sysfs_node node[MAX_DEBUGFS_CHILED_NODE];
@@ -72,7 +71,7 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 				   struct dentry *parent, void *data,
 				   const struct file_operations *fops);
 void debugfs_remove(struct dentry *dentry);
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define DEFINE_SHOW_ATTRIBUTE(__name)					\
 static int __name ## _open(struct inode *inode, struct file *file)	\
 {									\

@@ -23,23 +23,6 @@
 #include "ion.h"
 #endif
 
-#ifdef ENABLE_QNX_SMMU
-u64 vio_smmu_client_dev_info[][2] = {
-	{J6E_CIM0_BASE, J6E_CIM_SIZE},
-	{J6E_CIM1_BASE, J6E_CIM_SIZE},
-	{J6E_CIM4_BASE, J6E_CIM_SIZE},
-	{J6E_ISP0_BASE, J6E_ISP_SIZE},
-	{J6E_ISP1_BASE, J6E_ISP_SIZE},
-	{J6E_PYM0_BASE, J6E_PYM_SIZE},
-	{J6E_PYM1_BASE, J6E_PYM_SIZE},
-	{J6E_PYM2_BASE, J6E_PYM_SIZE},
-	{J6E_YNR_BASE, J6E_YNR_SIZE},
-	{J6E_STITCH_BASE, J6E_STITCH_SIZE},
-	{J6E_GDC_BASE, J6E_GDC_SIZE},
-	{J6E_IDU0_BASE, J6E_IDU_BASE},
-	{J6E_IDU1_BASE, J6E_IDU_BASE},
-};
-#endif
 /**
  * Purpose: global point to struct ion_client
  * Value: NULL
@@ -47,9 +30,7 @@ u64 vio_smmu_client_dev_info[][2] = {
  * Attention: NA
  */
 static struct ion_client *g_iclient;
-#ifdef ENABLE_QNX_SMMU
-static struct smmu_client *g_smmu_client;
-#endif
+
 static void free_vbuf(struct ion_client *iclient, struct ion_handle **ion_hdl,
 	struct vbuf_info *info, u8 mmap, u32 is_contig);
 
@@ -95,10 +76,29 @@ EXPORT_SYMBOL(vio_get_ion_client);
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 s32 vio_ion_create(void)
 {
 	s32 ret = 0;
 	struct ion_device *hb_ion_dev = NULL;
+#ifdef ENABLE_QNX_SMMU
+	static u64 vio_smmu_client_dev_info[][2] = {
+	{J6E_CIM0_BASE, J6E_CIM_SIZE},
+	{J6E_CIM1_BASE, J6E_CIM_SIZE},
+	{J6E_CIM4_BASE, J6E_CIM_SIZE},
+	{J6E_ISP0_BASE, J6E_ISP_SIZE},
+	{J6E_ISP1_BASE, J6E_ISP_SIZE},
+	{J6E_PYM0_BASE, J6E_PYM_SIZE},
+	{J6E_PYM1_BASE, J6E_PYM_SIZE},
+	{J6E_PYM2_BASE, J6E_PYM_SIZE},
+	{J6E_YNR_BASE, J6E_YNR_SIZE},
+	{J6E_STITCH_BASE, J6E_STITCH_SIZE},
+	{J6E_GDC_BASE, J6E_GDC_SIZE},
+	{J6E_IDU0_BASE, J6E_IDU_BASE},
+	{J6E_IDU1_BASE, J6E_IDU_BASE},
+};
+	static struct smmu_client *g_smmu_client;
+#endif
 
 	hb_ion_dev = hobot_ion_get_ion_device();
 	if (hb_ion_dev == NULL) {
@@ -106,19 +106,20 @@ s32 vio_ion_create(void)
 		return -EFAULT;
 	}
 #ifdef ENABLE_QNX_SMMU
+	size_t smmu_size = sizeof(vio_smmu_client_dev_info) / sizeof(vio_smmu_client_dev_info[0]);
 	g_smmu_client = smmu_client_create(vio_smmu_client_dev_info, \
-		sizeof(vio_smmu_client_dev_info) / sizeof(vio_smmu_client_dev_info[0]));
-	#if 0
-	if ((long)g_smmu_client < 0) {
+		(u32)smmu_size);
+	if (IS_ERR_OR_NULL(g_smmu_client)) {
 		vio_err("%s: smmu client create failed.\n", __func__);
 		osal_free(hb_ion_dev);
 		return -EFAULT;
 	}
-	#endif
+
 	if (g_iclient == NULL) {
 		g_iclient = ion_client_create(hb_ion_dev, "vio_driver_ion");
 		if (IS_ERR((void *)g_iclient)) {
 			vio_err("%s: ion client create failed.\n", __func__);
+			smmu_client_destroy(g_smmu_client);
 			osal_free(hb_ion_dev);
 			return -EFAULT;
 		}
@@ -278,6 +279,7 @@ static s32 alloc_vbuf(struct ion_client *iclient, struct ion_handle **ion_hdl,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vio_buffer_check(struct vio_buffer *vbuf)
 {
 	u32 i, j;
@@ -332,6 +334,7 @@ static s32 vio_buffer_check(struct vio_buffer *vbuf)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_ion_alloc(struct vio_buffer *vbuf)
 {
 	s32 ret = 0;
@@ -427,7 +430,9 @@ void vio_ion_sync_for_device(const struct vio_buffer *vbuf)
 	u32 plane_count;
 	size_t length;
 	const struct vbuf_group_info *vgroup_info;
+#if defined(__linux__)
 	struct device dev = {0};
+#endif
 
 	vgroup_info = &vbuf->vgroup_info;
 	if (vbuf->ion_cachesync == 1u) {
@@ -439,7 +444,9 @@ void vio_ion_sync_for_device(const struct vio_buffer *vbuf)
 				plane_count = 1u;
 
 			for (j = 0u; j < plane_count; j++) {
+				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 				paddr = vgroup_info->info[i].paddr[j];
+				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 				length =vgroup_info->info[i].planeSize[j];
 #if defined(__linux__)
 				dma_sync_single_for_device(&dev, paddr, length, DMA_TO_DEVICE);
@@ -474,7 +481,9 @@ void vio_ion_sync_for_cpu(const struct vio_buffer *vbuf)
 	u32 plane_count;
 	size_t length;
 	const struct vbuf_group_info *vgroup_info;
+#if defined(__linux__)
 	struct device dev = {0};
+#endif
 
 	vgroup_info = &vbuf->vgroup_info;
 	if (vbuf->ion_cachesync == 1u) {
@@ -487,7 +496,9 @@ void vio_ion_sync_for_cpu(const struct vio_buffer *vbuf)
 				plane_count = 1u;
 
 			for (j = 0u; j < plane_count; j++) {
+				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 				paddr = vgroup_info->info[i].paddr[j];
+				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 				length =vgroup_info->info[i].planeSize[j];
 #if defined(__linux__)
 				dma_sync_single_for_device(&dev, paddr, length, DMA_FROM_DEVICE);
@@ -600,6 +611,7 @@ static void free_vbuf(struct ion_client *iclient, struct ion_handle **ion_hdl,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_handle_ext_buffer(struct vio_buffer *vbuf)
 {
 	s32 ret = 0;
@@ -664,6 +676,7 @@ s32 vio_handle_ext_buffer(struct vio_buffer *vbuf)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_ion_free(struct vio_buffer *vbuf)
 {
 	u32 i;
@@ -823,6 +836,7 @@ EXPORT_SYMBOL(vio_iommu_map);/*PRQA S 0605,0307*/
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_iommu_unmap(void *iommu_dev, struct vio_buffer *vbuf)
 {
 	u32 i, j;

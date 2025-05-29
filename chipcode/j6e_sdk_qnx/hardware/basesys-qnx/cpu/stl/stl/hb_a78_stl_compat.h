@@ -198,6 +198,8 @@ static inline int smp_call_function_single(int cpuid, smp_call_func_t func, void
 	ret = osal_thread_init(thread, attr, manage_thread_func, stl_info);
 	if (ret != 0) {
 		DEBUG("osal_thread_init failed\n");
+		//coverity[resource_leak], ## violation reason:
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		return -1;
 	}
 	ret = osal_thread_start(thread);

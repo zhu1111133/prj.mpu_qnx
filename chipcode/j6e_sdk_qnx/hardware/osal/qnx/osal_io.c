@@ -12,6 +12,7 @@
 #include <osal_io.h>
 
 typedef struct {
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	osal_list_head_t list_head;
 	osal_mutex_t lock;
 } osal_iomap_t;
@@ -23,18 +24,23 @@ typedef struct osal_map_node {
 	osal_list_head_t list_entry;
 } osal_map_node_t;
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 osal_iomap_t *g_map = NULL;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 osal_mutex_t init_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static int _osal_map_node_add(uint64_t paddr, void *vaddr, size_t size)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	osal_map_node_t *node = osal_malloc(sizeof(osal_map_node_t));
 
-	if (!node) {
+	if (node == NULL) {
 		osal_pr_err("failed to create rb_tree node\n");
 		return -ENOMEM;
 	}
-
 	node->paddr = paddr;
 	node->vaddr = vaddr;
 	node->size = size;
@@ -52,6 +58,9 @@ static int _osal_map_node_del(void *vaddr)
 	osal_map_node_t *tmp = NULL;
 
 	osal_mutex_lock(&g_map->lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_entry_safe(node, tmp, &g_map->list_head, list_entry) {
 		if (vaddr == node->vaddr) {
 			osal_list_del(&node->list_entry);
@@ -70,6 +79,9 @@ static size_t _osal_map_size_get(void *vaddr)
 	size_t size = 0;
 
 	osal_mutex_lock(&g_map->lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_entry(node, &g_map->list_head, list_entry) {
 		if (vaddr == node->vaddr) {
 			size = node->size;
@@ -81,10 +93,12 @@ static size_t _osal_map_size_get(void *vaddr)
 	return size;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int osal_iomap_init(void)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	g_map = osal_malloc(sizeof(*g_map));
-	if (!g_map) {
+	if (g_map == NULL) {
 		osal_pr_err("Not enough memory\n");
 		return -ENOMEM;
 	}
@@ -95,9 +109,10 @@ int osal_iomap_init(void)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int osal_iomap_deinit(void)
 {
-	if (g_map) {
+	if (g_map != NULL) {
 		osal_free(g_map);
 	}
 
@@ -117,15 +132,15 @@ void *osal_iomap(uint64_t paddr, size_t size)
 	void *vaddr = NULL;
 
 	osal_mutex_lock(&init_lock);
-	if (!g_map) {
+	if (g_map == NULL) {
 		if (osal_iomap_init()) {
 			return NULL;
 		}
 	}
 	osal_mutex_unlock(&init_lock);
-
-	vaddr = (void *)mmap_device_io(size, paddr);
-	if (!vaddr) {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	vaddr = (void *)mmap_device_memory(NULL, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, 0, paddr);
+	if (vaddr == NULL) {
 		return NULL;
 	}
 
@@ -140,25 +155,26 @@ void *osal_iomap(uint64_t paddr, size_t size)
  * @param[in] vaddr virtual address
  */
 // fixme: munmap_device_io need len param, similar case as osal_kmalloc, deal with it later
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 void osal_iounmap(void *vaddr)
 {
 	size_t size = 0;
 	int ret = 0;
 
-	if (!g_map) {
+	if (g_map == NULL) {
 		osal_pr_err("Please call osal_iomap first\n");
 		return;
 	}
 
 	size = _osal_map_size_get(vaddr);
-	if (size == 0) {
+	if (size == 0UL) {
 		osal_pr_err("Failed to get memory size with vaddr\n");
 		return;
 	}
-
-	ret = munmap_device_io((uint64_t)vaddr, size);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	ret = munmap_device_memory(vaddr, size);
 	if (ret == -1) {
-		osal_pr_err("Failed to unmap memory, vaddr:0x%p\n", vaddr);
+		osal_pr_err("Failed to unmap memory, vaddr:0x%p, %s\n", vaddr, strerror(errno));
 		return;
 	}
 

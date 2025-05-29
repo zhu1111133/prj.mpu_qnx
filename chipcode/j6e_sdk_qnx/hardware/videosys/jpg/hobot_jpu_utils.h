@@ -143,12 +143,6 @@ typedef struct hb_jpu_dev {
 	int64_t poll_int_event;
 	osal_waitqueue_t poll_wait_q[MAX_NUM_JPU_INSTANCE];
 	osal_waitqueue_t poll_int_wait;
-#ifdef __QNX__
-	// notify for poll
-	iofunc_notify_t poll_wait_notify[MAX_NUM_JPU_INSTANCE][3];
-	iofunc_notify_t poll_int_notify[3];
-	// shm_handle_t instance_pool_shm_handle;
-#endif
 	int64_t total_poll;
 	int64_t total_release;
 	int32_t inst_open_flag[MAX_NUM_JPU_INSTANCE];

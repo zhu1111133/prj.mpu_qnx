@@ -41,20 +41,25 @@ unsigned long cmpxchg(void *ptr, unsigned long old, unsigned long new)
 	return *tmp;
 }
 #else
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 unsigned long cmpxchg(void *ptr, unsigned long old, unsigned long new)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	volatile atomic_ulong *tmp = (volatile atomic_ulong *)ptr;
 	unsigned long *p_old = &old;
 
 	if (atomic_compare_exchange_strong(tmp, p_old, new)) {
 		return old;
 	} else {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		return *(unsigned long *)ptr;
 	}
 }
 
 #endif
-
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void cpu_relax(void)
 {
 	sleep(1);
@@ -79,11 +84,12 @@ int get_process_name_by_pid(pid_t hb_pid, char *name_buf, int name_max_len)
             return ret;
         }
         // exefile内容为：/usr/sbin/xxx, 最后部分为进程名称
-        pch = strrchr(buf, ch);
-        if (pch) {
-            snprintf(name_buf, name_max_len, "%s", pch+1);
+        pch = strrchr(buf, (int)ch);
+        if (pch != NULL) {
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+            snprintf(name_buf, (size_t)name_max_len, "%s", pch+1);
         } else {
-            snprintf(name_buf, name_max_len, "%s", buf);
+            snprintf(name_buf, (size_t)name_max_len, "%s", buf);
         }
         fclose(fp);
         ret = 0;
@@ -97,10 +103,12 @@ int get_process_name_by_pid(pid_t hb_pid, char *name_buf, int name_max_len)
 int32_t ion_snprintf(char *buf, size_t max_len, int32_t *written_len, const char *format, ...)
 {
 	int32_t n = 0;
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
     va_list args;
-
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
     va_start(args, format);
 	n = vsnprintf(buf, max_len, format, args);
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
     va_end(args);
 	if (n < 0) {
 		MEMLOG(WARN, "%s <%s:%d> Failed to do snprintf (%d).\n", TAG, __FUNCTION__, __LINE__, n);
@@ -108,7 +116,7 @@ int32_t ion_snprintf(char *buf, size_t max_len, int32_t *written_len, const char
 		return -1;
 	}
 
-	if (n >= max_len) {
+	if ((size_t)n >= max_len) {
 		MEMLOG(WARN, "%s <%s:%d> Input string len %d exceed max buf limit (%ld).\n", TAG, __FUNCTION__, __LINE__, n, max_len);
 		*written_len = (int32_t)max_len;
 		return -2;

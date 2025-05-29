@@ -24,25 +24,31 @@
 #define REG_BPU_SYS_REG_ACU_FUSA_UNMASK          (0x0020)
 #define REG_BPU_SYS_REG_ACU_FUSA_FAULT_INJ       (0x0024)
 /* hypervisor and vm */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_APM_SPU0_FUSA_STATUS     (0x0028)
 #define REG_BPU_SYS_REG_APM_SPU0_FUSA_MASK       (0x002C)
 #define REG_BPU_SYS_REG_APM_SPU0_FUSA_SETMASK    (0x0030)
 #define REG_BPU_SYS_REG_APM_SPU0_FUSA_UNMASK     (0x0034)
 #define REG_BPU_SYS_REG_APM_SPU0_FUSA_FAULT_INJ  (0x0038)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_APM_SPU1_FUSA_STATUS     (0x003C)
 #define REG_BPU_SYS_REG_APM_SPU1_FUSA_MASK       (0x0040)
 #define REG_BPU_SYS_REG_APM_SPU1_FUSA_SETMASK    (0x0044)
 #define REG_BPU_SYS_REG_APM_SPU1_FUSA_UNMASK     (0x0048)
 #define REG_BPU_SYS_REG_APM_SPU1_FUSA_FAULT_INJ  (0x004C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_APM_SPU2_FUSA_STATUS     (0x0050)
 #define REG_BPU_SYS_REG_APM_SPU2_FUSA_MASK       (0x0054)
 #define REG_BPU_SYS_REG_APM_SPU2_FUSA_SETMASK    (0x0058)
 #define REG_BPU_SYS_REG_APM_SPU2_FUSA_UNMASK     (0x005C)
 #define REG_BPU_SYS_REG_APM_SPU2_FUSA_FAULT_INJ  (0x0060)
 /* vm only */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_BPU_TOP_MEM_FUSA_STATUS  (0x0064)
 #define REG_BPU_SYS_REG_BPU_TOP_MEM_FUSA_MASK    (0x0068)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_BPU_TOP_MEM_FUSA_SETMASK  (0x006C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_BPU_TOP_MEM_FUSA_UNMASK  (0x0070)
 #define REG_BPU_SYS_REG_BPU_TOP_MEM_FUSA_FAULT_INJ  (0x0074)
 #define REG_BPU_SYS_REG_LOAD0_FUSA_STATUS        (0x0078)
@@ -119,24 +125,36 @@
 #define REG_BPU_SYS_REG_SYSCTRL_FUSA_UNMASK      (0x0188)
 #define REG_BPU_SYS_REG_SYSCTRL_FUSA_FAULT_INJ   (0x018C)
 /* vm only */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP0_FUSA_STATUS   (0x0190)
 #define REG_BPU_SYS_REG_L1MPHYGRP0_FUSA_MASK     (0x0194)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP0_FUSA_SETMASK  (0x0198)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP0_FUSA_UNMASK   (0x019C)
 #define REG_BPU_SYS_REG_L1MPHYGRP0_FUSA_FAULT_INJ  (0x01A0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP1_FUSA_STATUS   (0x01A4)
 #define REG_BPU_SYS_REG_L1MPHYGRP1_FUSA_MASK     (0x01A8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP1_FUSA_SETMASK  (0x01AC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP1_FUSA_UNMASK   (0x01B0)
 #define REG_BPU_SYS_REG_L1MPHYGRP1_FUSA_FAULT_INJ  (0x01B4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP2_FUSA_STATUS   (0x01B8)
 #define REG_BPU_SYS_REG_L1MPHYGRP2_FUSA_MASK     (0x01BC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP2_FUSA_SETMASK  (0x01C0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP2_FUSA_UNMASK   (0x01C4)
 #define REG_BPU_SYS_REG_L1MPHYGRP2_FUSA_FAULT_INJ  (0x01C8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP3_FUSA_STATUS   (0x01CC)
 #define REG_BPU_SYS_REG_L1MPHYGRP3_FUSA_MASK     (0x01D0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP3_FUSA_SETMASK  (0x01D4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHYGRP3_FUSA_UNMASK   (0x01D8)
 #define REG_BPU_SYS_REG_L1MPHYGRP3_FUSA_FAULT_INJ  (0x01DC)
 #define REG_BPU_SYS_REG_HPM_FUSA_STATUS          (0x01E0)
@@ -166,9 +184,12 @@
 #define REG_BPU_SYS_REG_IPC_FUSA_SETMASK         (0x0238)
 #define REG_BPU_SYS_REG_IPC_FUSA_UNMASK          (0x023C)
 #define REG_BPU_SYS_REG_IPC_FUSA_FAULT_INJ       (0x0240)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_SYSREG_EXCEPT_TOP_FUSA_STATUS  (0x0244)
 #define REG_BPU_SYS_REG_SYSREG_EXCEPT_TOP_FUSA_MASK  (0x0248)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_SYSREG_EXCEPT_TOP_FUSA_SETMASK  (0x024C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_SYSREG_EXCEPT_TOP_FUSA_UNMASK  (0x0250)
 #define REG_BPU_SYS_REG_SYSREG_EXCEPT_TOP_FUSA_FAULT_INJ  (0x0254)
 #define REG_BPU_SYS_REG_AAE1_FUSA_STATUS          (0x0258)
@@ -253,85 +274,132 @@
 #define REG_BPU_SYS_VPU1_FUSA_MASK                  (0x1FFFFFFF)
 #define REG_BPU_SYS_VAE2_FUSA_MASK                  (0x00F3FF31)
 
-
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY0_EXCEPT_STATUS    (0x0000)
 #define REG_BPU_SYS_REG_L1MPHY0_EXCEPT_MASK      (0x0004)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY0_EXCEPT_SETMASK   (0x0008)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY0_EXCEPT_UNMASK    (0x000C)
 #define REG_BPU_SYS_REG_L1MPHY0_EXCEPT_FAULT_INJECTJ  (0x0010)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY1_EXCEPT_STATUS    (0x0014)
 #define REG_BPU_SYS_REG_L1MPHY1_EXCEPT_MASK      (0x0018)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY1_EXCEPT_SETMASK   (0x001C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY1_EXCEPT_UNMASK    (0x0020)
 #define REG_BPU_SYS_REG_L1MPHY1_EXCEPT_FAULT_INJECTJ  (0x0024)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY2_EXCEPT_STATUS    (0x0028)
 #define REG_BPU_SYS_REG_L1MPHY2_EXCEPT_MASK      (0x002C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY2_EXCEPT_SETMASK   (0x0030)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY2_EXCEPT_UNMASK    (0x0034)
 #define REG_BPU_SYS_REG_L1MPHY2_EXCEPT_FAULT_INJECTJ  (0x0038)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY3_EXCEPT_STATUS    (0x003C)
 #define REG_BPU_SYS_REG_L1MPHY3_EXCEPT_MASK      (0x0040)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY3_EXCEPT_SETMASK   (0x0044)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY3_EXCEPT_UNMASK    (0x0048)
 #define REG_BPU_SYS_REG_L1MPHY3_EXCEPT_FAULT_INJECTJ  (0x004C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY4_EXCEPT_STATUS    (0x0050)
 #define REG_BPU_SYS_REG_L1MPHY4_EXCEPT_MASK      (0x0054)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY4_EXCEPT_SETMASK   (0x0058)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY4_EXCEPT_UNMASK    (0x005C)
 #define REG_BPU_SYS_REG_L1MPHY4_EXCEPT_FAULT_INJECTJ  (0x0060)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY5_EXCEPT_STATUS    (0x0064)
 #define REG_BPU_SYS_REG_L1MPHY5_EXCEPT_MASK      (0x0068)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY5_EXCEPT_SETMASK   (0x006C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY5_EXCEPT_UNMASK    (0x0070)
 #define REG_BPU_SYS_REG_L1MPHY5_EXCEPT_FAULT_INJECTJ  (0x0074)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY6_EXCEPT_STATUS    (0x0078)
 #define REG_BPU_SYS_REG_L1MPHY6_EXCEPT_MASK      (0x007C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY6_EXCEPT_SETMASK   (0x0080)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY6_EXCEPT_UNMASK    (0x0084)
 #define REG_BPU_SYS_REG_L1MPHY6_EXCEPT_FAULT_INJECTJ  (0x0088)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY7_EXCEPT_STATUS    (0x008C)
 #define REG_BPU_SYS_REG_L1MPHY7_EXCEPT_MASK      (0x0090)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY7_EXCEPT_SETMASK   (0x0094)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY7_EXCEPT_UNMASK    (0x0098)
 #define REG_BPU_SYS_REG_L1MPHY7_EXCEPT_FAULT_INJECTJ  (0x009C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY8_EXCEPT_STATUS    (0x00A0)
 #define REG_BPU_SYS_REG_L1MPHY8_EXCEPT_MASK      (0x00A4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY8_EXCEPT_SETMASK   (0x00A8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY8_EXCEPT_UNMASK    (0x00AC)
 #define REG_BPU_SYS_REG_L1MPHY8_EXCEPT_FAULT_INJECTJ  (0x00B0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY9_EXCEPT_STATUS    (0x00B4)
 #define REG_BPU_SYS_REG_L1MPHY9_EXCEPT_MASK      (0x00B8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY9_EXCEPT_SETMASK   (0x00BC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY9_EXCEPT_UNMASK    (0x00C0)
 #define REG_BPU_SYS_REG_L1MPHY9_EXCEPT_FAULT_INJECTJ  (0x00C4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY10_EXCEPT_STATUS   (0x00C8)
 #define REG_BPU_SYS_REG_L1MPHY10_EXCEPT_MASK     (0x00CC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY10_EXCEPT_SETMASK  (0x00D0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY10_EXCEPT_UNMASK   (0x00D4)
 #define REG_BPU_SYS_REG_L1MPHY10_EXCEPT_FAULT_INJECTJ  (0x00D8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY11_EXCEPT_STATUS   (0x00DC)
 #define REG_BPU_SYS_REG_L1MPHY11_EXCEPT_MASK     (0x00E0)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY11_EXCEPT_SETMASK  (0x00E4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY11_EXCEPT_UNMASK   (0x00E8)
 #define REG_BPU_SYS_REG_L1MPHY11_EXCEPT_FAULT_INJECTJ  (0x00EC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY12_EXCEPT_STATUS   (0x00F0)
 #define REG_BPU_SYS_REG_L1MPHY12_EXCEPT_MASK     (0x00F4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY12_EXCEPT_SETMASK  (0x00F8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY12_EXCEPT_UNMASK   (0x00FC)
 #define REG_BPU_SYS_REG_L1MPHY12_EXCEPT_FAULT_INJECTJ  (0x0100)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY13_EXCEPT_STATUS   (0x0104)
 #define REG_BPU_SYS_REG_L1MPHY13_EXCEPT_MASK     (0x0108)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY13_EXCEPT_SETMASK  (0x010C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY13_EXCEPT_UNMASK   (0x0110)
 #define REG_BPU_SYS_REG_L1MPHY13_EXCEPT_FAULT_INJECTJ  (0x0114)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY14_EXCEPT_STATUS   (0x0118)
 #define REG_BPU_SYS_REG_L1MPHY14_EXCEPT_MASK     (0x011C)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY14_EXCEPT_SETMASK  (0x0120)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY14_EXCEPT_UNMASK   (0x0124)
 #define REG_BPU_SYS_REG_L1MPHY14_EXCEPT_FAULT_INJECTJ  (0x0128)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY15_EXCEPT_STATUS   (0x012C)
 #define REG_BPU_SYS_REG_L1MPHY15_EXCEPT_MASK     (0x0130)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY15_EXCEPT_SETMASK  (0x0134)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_L1MPHY15_EXCEPT_UNMASK   (0x0138)
 #define REG_BPU_SYS_REG_L1MPHY15_EXCEPT_FAULT_INJECTJ  (0x013C)
 #define REG_BPU_SYS_REG_PIOPT_EXCEPT_STATUS      (0x0140)
@@ -384,11 +452,13 @@
 #define REG_BPU_SYS_REG_LOAD1_EXCEPT_SETMASK     (0x01FC)
 #define REG_BPU_SYS_REG_LOAD1_EXCEPT_UNMASK      (0x0200)
 #define REG_BPU_SYS_REG_LOAD1_EXCEPT_FAULT_INJECTJ  (0x0204)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_STORE0_EXCEPT_STATUS     (0x0208)
 #define REG_BPU_SYS_REG_STORE0_EXCEPT_MASK       (0x020C)
 #define REG_BPU_SYS_REG_STORE0_EXCEPT_SETMASK    (0x0210)
 #define REG_BPU_SYS_REG_STORE0_EXCEPT_UNMASK     (0x0214)
 #define REG_BPU_SYS_REG_STORE0_EXCEPT_FAULT_INJECTJ  (0x0218)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_STORE1_EXCEPT_STATUS     (0x021C)
 #define REG_BPU_SYS_REG_STORE1_EXCEPT_MASK       (0x0220)
 #define REG_BPU_SYS_REG_STORE1_EXCEPT_SETMASK    (0x0224)
@@ -399,6 +469,7 @@
 #define REG_BPU_SYS_REG_HPM_EXCEPT_SETMASK       (0x0238)
 #define REG_BPU_SYS_REG_HPM_EXCEPT_UNMASK        (0x023C)
 #define REG_BPU_SYS_REG_HPM_EXCEPT_FAULT_INJECTJ  (0x0240)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_TOPNOC_EXCEPT_STATUS     (0x0244)
 #define REG_BPU_SYS_REG_TOPNOC_EXCEPT_MASK       (0x0248)
 #define REG_BPU_SYS_REG_TOPNOC_EXCEPT_SETMASK    (0x024C)
@@ -429,11 +500,13 @@
 #define REG_BPU_SYS_REG_AAE2_EXCEPT_SETMASK       (0x02B0)
 #define REG_BPU_SYS_REG_AAE2_EXCEPT_UNMASK        (0x02B4)
 #define REG_BPU_SYS_REG_AAE2_EXCEPT_FAULT_INJECTJ  (0x02B8)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_TRANS1_EXCEPT_STATUS        (0x02BC)
 #define REG_BPU_SYS_REG_TRANS1_EXCEPT_MASK          (0x02C0)
 #define REG_BPU_SYS_REG_TRANS1_EXCEPT_SETMASK       (0x02C4)
 #define REG_BPU_SYS_REG_TRANS1_EXCEPT_UNMASK        (0x02C8)
 #define REG_BPU_SYS_REG_TRANS1_EXCEPT_FAULT_INJECTJ  (0x02CC)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_TRANS2_EXCEPT_STATUS        (0x02D0)
 #define REG_BPU_SYS_REG_TRANS2_EXCEPT_MASK          (0x02D4)
 #define REG_BPU_SYS_REG_TRANS2_EXCEPT_SETMASK       (0x02D8)
@@ -693,5 +766,7 @@ static inline uint32_t bpu_stl_readl(uint64_t base, uint32_t offset)
 #define BPU_EXCEP_REG_SETMASK(_role, _type)     bpu_excep_reg((_role), 0x8, (_type))
 #define BPU_EXCEP_REG_UNMASK(_role, _type)     bpu_excep_reg((_role), 0xc, (_type))
 #define BPU_EXCEP_REG_INJECT(_role, _type)      bpu_excep_reg((_role), 0x10, (_type))
+
+struct platform_device *bpu_stl_init(void);
 
 #endif

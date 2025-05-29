@@ -26,6 +26,7 @@
  * @var sensor_num
  * sensor device number
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t sensor_num = SENSOR_NUM_DEFAULT;
 module_param(sensor_num, uint, 0644);
 
@@ -46,6 +47,7 @@ module_param(sensor_num, uint, 0644);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 static struct sensor_device_s* sensor_dev_by_minor(int32_t minor)
 {
 	uint32_t i;
@@ -81,6 +83,8 @@ static struct sensor_device_s* sensor_dev_by_minor(int32_t minor)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 struct sensor_device_s *sensor_dev_by_device(struct device *dev)
 {
 	uint32_t i;
@@ -191,15 +195,17 @@ static long sensor_fop_ioctl(struct file *pfile, uint32_t cmd, unsigned long arg
 	return ret;
 }
 
-static __poll_t sensor_fop_poll(struct file *pfile, struct poll_table_struct *wait)
+#ifdef __QNX__
+static int sensor_fop_unblock(struct inode *pinode, struct file *pfile)
 {
-	int32_t ret = 0;
+	int32_t ret;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct sensor_device_s *sen = (struct sensor_device_s *)pfile->private_data;
 
-	ret = sensor_device_poll(sen, wait);
+	ret = sensor_device_unblock(sen);
 	return ret;
 }
-
+#endif
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -489,65 +495,85 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	/* sysfs attr for sensor devices' status */
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(info, S_IRUGO, sensor_status_info_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(iparam, S_IRUGO, sensor_status_iparam_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(cfg, S_IRUGO, sensor_status_cfg_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(regs, S_IRUGO, sensor_status_regs_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(user, S_IRUGO, sensor_status_user_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(frame, S_IRUGO, sensor_status_frame_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(fps, S_IRUGO, sensor_status_fps_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(fps_record, S_IRUGO, sensor_status_fps_record_show, NULL);
 
 	/* sysfs for sensor devices' param */
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(i2c_debug, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(frame_debug, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(stop_wait_ms, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ctrl_mode, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ae_share_flag, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ae_event_flag, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ts_compensate, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(iparam_timeout_ms, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ctrl_timeout_ms, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ev_timeout_ms, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(ev_retry_max, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(vtime_percent, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 
 	static struct attribute *param_attr[] = {
@@ -604,7 +630,9 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 		.release = sensor_fop_release,
 		.unlocked_ioctl = sensor_fop_ioctl,
 		.compat_ioctl = sensor_fop_ioctl,
-		.poll = sensor_fop_poll,
+	#ifdef __QNX__
+		.unblock = sensor_fop_unblock,
+	#endif
 	};
 
 	snprintf(mdev->name, SENSOR_NAME_LEN_MAX, "%s%d", SENSOR_DEV_NAME, sen->port);
@@ -612,7 +640,9 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	dev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	dev->miscdev.fops = &sensor_fops;
 	dev->miscdev.groups = attr_groups;
-
+#ifdef __QNX__
+	dev->miscdev.cdev.pool_attr.hi_water = 2U;
+#endif
 	ret = misc_register(&dev->miscdev);
 	if (ret < 0) {
 		sen_err(NULL, "misc_register failed %d\n", ret);
@@ -725,6 +755,7 @@ static void sensor_dev_exit(struct sensor_device_s *sen)
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t hobot_sensor_module_init(void)
 {
 	int32_t ret;
@@ -799,6 +830,8 @@ init_error_devexit:
  * @callergraph
  * @senign
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hobot_sensor_module_exit(void)
 {
 	uint32_t i;

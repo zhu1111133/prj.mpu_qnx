@@ -98,6 +98,7 @@ static mipi_ioc_ret_t hobot_mipi_host_ioctl(struct file *fileptr, uint32_t cmd, 
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct file_operations hobot_mipi_host_fops = {
 	.owner		= THIS_MODULE,
 	.open		= hobot_mipi_host_open,
@@ -609,6 +610,7 @@ static const struct attribute_group fault_injection_attr_group = {
 
 /* sysfs attr groups */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct attribute_group *host_attr_groups[] = {
 	&param_attr_group,
 	&status_attr_group,

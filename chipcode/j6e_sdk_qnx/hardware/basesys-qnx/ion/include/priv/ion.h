@@ -181,6 +181,7 @@ struct ion_client;
 struct ion_device {
 	//struct miscdevice dev;	/**< the actual misc device */
 	struct device *dev;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sysfs sysfs;
 	struct rb_root buffers;	/**< an rb tree of all the existing buffers */
 	osal_mutex_t buffer_lock;	/**< lock protecting the tree of buffers */
@@ -202,8 +203,10 @@ struct ion_device {
 	int32_t multi_cma;		/**< the number of cma heaps */
 	struct rb_root share_pool_buffers;	/**< ion share pool handle rbtree.*/
 	struct dentry *ion_buf_debug_file;	/**< the ion buffer debugfs.*/
+	struct dentry *ion_ulimit_debug_file;
 	struct cache_ctrl cinfo;	/**< for ion dev cache ctrl */
 	struct ion_share_fd dev_share_fd;	/**< 记录最新的share fd值 */
+	uint32_t def_perm_flags;
 };
 
 /**
@@ -249,6 +252,9 @@ struct ion_client {
 	osal_spinlock_t fifo_lock;	/**< fifo lock*/
 	osal_mutex_t group_lock;
 	struct rb_root group_datas;
+	uid_t hb_uid;
+	gid_t hb_gid;
+	uint32_t def_perm_flags;
 };
 
 /**
@@ -315,6 +321,13 @@ struct ion_buffer {
 	char task_comm[TASK_COMM_LEN];	/**< taskcomm of last client to reference this buffer in a handle, used for debugging */
 	pid_t hb_pid;					/**< pid of last client to reference this buffer in a handle, used for debugging*/
 	void *priv_buffer;			/**< the next buffer address for sram scatterlist.*/
+#ifdef __QNX__
+	int32_t shm_fd;
+	shm_handle_t shm_hd;
+#endif
+	uid_t hb_uid;
+	gid_t hb_gid;
+	uint32_t permission_flags;
 };
 
 /**
@@ -450,6 +463,7 @@ struct ion_heap {
 	osal_list_head_t free_list;	/**< free list head if deferred free is used */
 	size_t free_list_size;		/**< size of the deferred free list in bytes */
 	osal_spinlock_t free_lock;		/**< protects the free list */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	osal_waitqueue_t waitqueue;	/**< queue to wait on from deferred free thread */
 	struct task_struct *task;	/**< task struct of deferred free thread */
 	size_t total_size;			/**< the heap total size.*/
@@ -489,6 +503,7 @@ void ion_device_del_heap(struct ion_device *dev, struct ion_heap *heap);
  * @heap:		the heap to map
  * @buffer:		the buffer to map
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void *ion_heap_map_kernel(struct ion_heap *heap, struct ion_buffer *buffer);
 
 /**
@@ -496,8 +511,9 @@ void *ion_heap_map_kernel(struct ion_heap *heap, struct ion_buffer *buffer);
  * @heap:		the heap to unmap
  * @buffer:		the buffer to unmap
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void ion_heap_unmap_kernel(struct ion_heap *heap, struct ion_buffer *buffer);
-
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 struct dma_buf *ion_share_dma_buf(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -513,12 +529,14 @@ struct dma_buf *ion_share_dma_buf(struct ion_client *client, struct ion_handle *
  * ion_heap_buffer_zero_ex - make heap buffer zero
  * @buffer:	  the buffer to do zero
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int ion_heap_buffer_zero_ex(struct sg_table * table, unsigned long flags);
 
 /**
  * ion_heap_buffer_zero - make heap buffer zero
  * @buffer:		the buffer to do zero
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int ion_heap_buffer_zero(struct ion_buffer *buffer);
 
 /**
@@ -623,6 +641,7 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data);
  * used to back an architecture specific custom heap
  */
 int32_t get_carveout_info(struct ion_heap *heap, uint64_t *avail, uint64_t *max_contigous);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 phys_addr_t ion_carveout_allocate(struct ion_heap *heap, unsigned long size,
 				      unsigned long align);
 void ion_carveout_free(struct ion_heap *heap, phys_addr_t addr,
@@ -693,6 +712,7 @@ int ion_page_pool_shrink(struct ion_page_pool *pool, uint32_t gfp_mask,
  *
  * returns a valid device or -PTR_ERR
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 struct ion_device *ion_device_create(long (*custom_ioctl)
 				     (struct ion_client *client,
 				      unsigned int cmd,
@@ -833,6 +853,7 @@ int ion_phys(struct ion_client *client, int handle_id, phys_addr_t *addr, size_t
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void *ion_map_kernel(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -852,6 +873,7 @@ void *ion_map_kernel(struct ion_client *client, struct ion_handle *handle);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void ion_unmap_kernel(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -885,6 +907,7 @@ size_t hobot_get_heap_size(uint32_t heap_id);
  * @client:    the client
  * @handle:    the handle
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -954,6 +977,7 @@ struct ion_handle *ion_import_dma_buf_with_shareid(struct ion_client *client, in
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 struct ion_device *hobot_ion_get_ion_device(void);
 
 #ifdef CONFIG_HOBOT_IOMMU
@@ -1078,10 +1102,11 @@ struct ion_device *ion_device_create(long (*custom_ioctl)
 				     (struct ion_client *client,
 				      unsigned int cmd,
 				      unsigned long arg));
-struct hobot_ion * hb_mem_server_init(void);
+struct hobot_ion * hb_mem_server_init(uint32_t default_perm);
 //int32_t qnx_common_alloc(struct ion_heap *heap, void *vaddr, void *paddr, size_t len);
 int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer, 
         size_t len, uint64_t flags);
+void qnx_buffer_free(struct ion_buffer *buffer);
 int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb);
 struct ion_handle *ion_handle_get_by_id(struct ion_client *client, int id);
 int ion_buffer_put(struct ion_buffer *buffer);
@@ -1093,4 +1118,5 @@ void hb_mem_print_cmd(void);
 int32_t hb_mem_cache_flush(struct ion_client *client, struct ion_phy_data *custom);
 int32_t hb_mem_cache_invalidate(struct ion_client *client, struct ion_phy_data *custom);
 int32_t ion_create_sys(struct hobot_ion *mem_server);
+void ion_buf_rw_def_permission_set(uint32_t permission_flags);
 #endif /* _ION_H */

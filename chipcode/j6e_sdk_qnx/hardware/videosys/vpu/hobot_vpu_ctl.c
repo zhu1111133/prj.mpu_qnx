@@ -19,3 +19,15 @@ int32_t hb_vpu_hw_reset(void)
 #endif
 	return ret;
 }
+
+#ifdef __QNX__
+int32_t hb_vpu_register_client(int32_t tgid)
+{
+	return videosys_register_client(tgid);
+}
+
+int32_t hb_vpu_unregister_client(int32_t tgid)
+{
+	return videosys_unregister_client(tgid);
+}
+#endif

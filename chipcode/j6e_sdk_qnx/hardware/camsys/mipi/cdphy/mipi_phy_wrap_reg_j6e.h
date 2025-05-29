@@ -19,7 +19,7 @@
 #define DISABLE								(0x0)
 #define CLEAR								(0x0)
 
-enum mipi_phy_wrap_reg_name {
+enum mipi_phy_wrap_reg_names {
 	MIPI_PHY_WRAP_R_PHY_ENABLE_DCK,
 	MIPI_PHY_WRAP_R_RX0_FORCERXMODE,
 	MIPI_PHY_WRAP_R_RX0_FORCETXMODE,
@@ -124,7 +124,7 @@ enum mipi_phy_wrap_reg_name {
 	{0x0320, NAME(MIPI_PHY_WRAP_R_MISSIONINTSTATUSSET0)}, \
 	{0x0330, NAME(MIPI_PHY_WRAP_R_MISSIONINTSTATUS0)}, \
 }
-enum mipi_phy_wrap_field_name {
+enum mipi_phy_wrap_field_names {
 	MIPI_PHY_WRAP_R_PHY_ENABLE_DCK_F_REG_MIPI_RX2_ENABLE_DCK,
 	MIPI_PHY_WRAP_R_PHY_ENABLE_DCK_F_REG_MIPI_RX1_ENABLE_DCK,
 	MIPI_PHY_WRAP_R_PHY_ENABLE_DCK_F_REG_MIPI_RX0_ENABLE_DCK,

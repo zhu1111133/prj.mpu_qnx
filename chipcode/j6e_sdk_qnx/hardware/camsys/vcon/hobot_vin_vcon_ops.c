@@ -291,6 +291,7 @@ static struct vcon_ctx_s* vcon_ctx_first_from_mask(struct vcon_device_s *vcon, u
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t vcon_deserial_attach(struct vcon_device_s *vcon, struct vcon_inter_attr_s *pinattr)
 {
 	struct vcon_user_s *p_user;
@@ -1044,6 +1045,7 @@ static struct vcon_device_s* vcon_by_flow(int32_t flow_id, struct vcon_ctx_s **p
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void vcon_attr_show(struct vcon_device_s *vcon, struct vcon_attr_s *attr_info)
 {
 	struct vin_vcon_os_dev *dev = &vcon->osdev;
@@ -1480,6 +1482,7 @@ static int32_t vcon_close(struct vio_video_ctx *vctx)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t vcon_set_init_attr(struct vio_video_ctx *vctx, void *arg)
 {
 	struct vcon_device_s *vcon = vcon_get_by_vctx(vctx);
@@ -2198,6 +2201,7 @@ static int32_t vcon_subs_ops_setup(void)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t vcon_device_init_get(int32_t index, struct vcon_device_s **pvcon)
 {
 	struct vcon_device_s *vcon;
@@ -2210,7 +2214,7 @@ int32_t vcon_device_init_get(int32_t index, struct vcon_device_s **pvcon)
 	(void)memset((void *)vcon, 0, sizeof(struct vcon_device_s));
 	/* prepare: report */
 	vcon->index = index;
-	vcon_device_get_devnum(vcon, index);
+	vcon_device_get_devnum(vcon, (uint32_t)index);
 
 	osal_mutex_init(&vcon->vuser.open_mutex);
 	osal_mutex_init(&vcon->vuser.ops_mutex);
@@ -2277,6 +2281,7 @@ void vcon_device_exit_put(struct vcon_device_s *vcon)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t vcon_device_attr_parse(struct vcon_device_s *vcon)
 {
 	struct vin_vcon_os_dev *dev = &vcon->osdev;
@@ -2409,6 +2414,7 @@ int32_t vcon_driver_init_done(void)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 void vcon_driver_exit_done(void)
 {
 	vin_unregister_device_node(VIN_VCON);

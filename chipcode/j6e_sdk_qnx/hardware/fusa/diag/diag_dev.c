@@ -149,7 +149,37 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
     struct task_struct *userspace_task = NULL; //...to userspace program's task struct
     struct file *efd_file = NULL;              //...to eventfd's file struct
     uint32_t eventfd;
+#else
+    struct diaglib_period_permit period_permit = {0};
 #endif
+
+    if (cmd == (uint32_t)IOCS_SET_PERIOD_PERMIT) {
+        ktime_t ns;
+        int64_t ms;
+        ns = ktime_get_boottime();
+        ms = ktime_to_ms(ns);
+        osal_pr_info("diag dev: Set stl period check func start![%lld s, %lld ms]\n", 
+                    ms / 1000, 
+                    ms % 1000);
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        if (osal_copy_from_app(&period_permit, (void __user *)arg, sizeof(struct diaglib_period_permit))) {
+            osal_pr_err("diag dev: IOCS_SET_PERIOD_PERMIT copy from user error\n");
+            ret = -EINVAL;
+            return ret;
+        }
+        diag_set_stl_period(&period_permit);
+#ifdef __QNX__
+        diag_notify_stl_period_info();
+        diag_set_stl_service_period(&period_permit);
+#endif
+        ns = ktime_get_boottime();
+        ms = ktime_to_ms(ns);
+        osal_pr_info("diag dev: %s stl period check func done![%lld s, %lld ms]\n", 
+                    (period_permit.all_period_permit == (uint32_t)1)? "Open":"Close", 
+                    ms / 1000, 
+                    ms % 1000);
+        return ret;
+    }
 
     osal_mutex_lock(&diag_dev_ioctl_mutex);
     switch (cmd) {
@@ -226,7 +256,7 @@ static long diag_dev_ioctl_inter(uint32_t cmd, unsigned long arg)
 #endif
     struct diag_record_stl *record_info;
     uint16_t module_id = 0;
-    struct diaglib_period_permit period_permit;
+    struct diaglib_period_permit period_permit = {0};
     uint16_t source_id = 0;
     uint16_t err_bit = 0;
     uint16_t fchm_id = 0;
@@ -516,18 +546,18 @@ static long diag_dev_ioctl_inter(uint32_t cmd, unsigned long arg)
         efd_ctx = eventfd_ctx_fileget(efd_file);
         break;
 */
-    case IOCS_SET_PERIOD_PERMIT:
+    case IOCS_GET_PERIOD_PERMIT:
+#ifdef __QNX__
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         if (osal_copy_from_app(&period_permit, (void __user *)arg, sizeof(struct diaglib_period_permit))) {
             osal_pr_err("diag dev: IOCS_SET_PERIOD_PERMIT copy from user error\n");
             ret = -EINVAL;
             break;
         }
-        diag_set_stl_period(&period_permit);
-        osal_pr_warn("diag dev: set period info, all_period_time:%d, all_permit:%d\n", period_permit.period_time, period_permit.all_period_permit);
-        break;
-
-    case IOCS_GET_PERIOD_PERMIT:
+        if (period_permit.module_id != 0U) {
+            diag_wake_up_peiodic_notify(period_permit.module_id);
+        }
+#endif
         period_permit.all_period_permit = TURN_OFF_STL_PERIOD_CHECK;
         period_permit.period_time = DIAG_DEFAULT_PERIOD_CHECK_TIME;
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -540,7 +570,7 @@ static long diag_dev_ioctl_inter(uint32_t cmd, unsigned long arg)
             ret = -EINVAL;
             break;
         }
-        //osal_pr_warn("diag dev: get period info, all_period_time:%d, all_permit:%d\n", period_permit.period_time, period_permit.all_period_permit);
+        // osal_pr_warn("diag dev: get period info, all_period_time:%d, all_permit:%d\n", period_permit.period_time, period_permit.all_period_permit);
         break;
 
     case IOCS_STL_MODULEID_FUNC:

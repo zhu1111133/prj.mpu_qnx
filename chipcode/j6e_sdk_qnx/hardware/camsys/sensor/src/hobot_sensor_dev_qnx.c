@@ -33,14 +33,19 @@
  * @callergraph
  * @design
  */
-
-void *hobot_sensor_thread(void *arg)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+int hobot_sensor_init(void)
 {
 	int32_t ret;
 	ret = hobot_sensor_module_init();
 	if (ret < 0)
 		sen_info(NULL, "sensor init error %d\n", ret);
-	return ((void *)0);
+	return ret;
+}
+
+void hobot_sensor_exit(void)
+{
+	hobot_sensor_module_exit();
 }
 
 

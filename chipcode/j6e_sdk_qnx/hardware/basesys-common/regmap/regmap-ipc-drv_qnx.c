@@ -3,7 +3,7 @@
  *
  * @NO{S18E15C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2023 Horizon Robotics, Inc.
@@ -18,6 +18,7 @@
 #include <hw/inout.h>
 #include <devctl.h>
 #include <linux_compat.h>
+#include <osal_log_ctx.h>
 
 #include "regmap-ipc_qnx.h"
 #include "regmap-tee.h"
@@ -27,7 +28,7 @@
 
 #define SZ_4G	(0x100000000UL)
 
-typedef struct os_dev {
+typedef struct os_dev_st {
 	dispatch_t *dpp;
 	resmgr_attr_t resmgr_attr;
 	resmgr_connect_funcs_t connect_funcs;
@@ -44,8 +45,8 @@ static int32_t syscon_ipc_device_tree_get_addr(struct device_node *np, uint32_t 
 			      uint32_t *addr);
 
 /**
- * @NO{S18E15C02I}
- * @ASIL{D}
+ * @NO{S18E15C02U}
+ * @ASIL{B}
  * @brief Callback function for regmap_config's member volatile_reg
  *
  * @param[in] dev: the pointer of device
@@ -67,7 +68,7 @@ static bool syscon_ipc_volatile_reg(struct device *dev, unsigned int reg)
 {
 	return true;
 }
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct regmap_config syscon_tee_regmap_config = {
 	.reg_bits = 32,
 	.val_bits = 32,
@@ -187,19 +188,17 @@ static int regmap_tee_addr_get(char *node_name, uint64_t *addr, uint64_t *size)
 }
 #endif
 
-struct platform_device g_regmap_pdev;
-
 struct regmap_ginfo {
 	struct platform_device *regmap_ipc_pdev;
 	struct platform_device *regmap_tee_pdev;
-	struct os_dev os_dev;
+	struct os_dev_st os_dev;
 };
 
 struct regmap_file_st {
-	struct regmap_ginfo *regmap_info;
+	struct regmap_ginfo *regmap_infor;
 };
 
-struct regmap_ginfo g_regmap_info;
+static struct regmap_ginfo g_regmap_info;
 
 
 static struct device *regmap_ipc_dev(void)
@@ -207,7 +206,7 @@ static struct device *regmap_ipc_dev(void)
 	struct device *dev = NULL;
 
 	dev = &g_regmap_info.regmap_ipc_pdev->dev;
-	if (!dev) {
+	if (dev == NULL) {
 		regmap_err("regmap ipc dev is null!\n");
 		return NULL;
 	}
@@ -220,7 +219,7 @@ static struct device *regmap_tee_dev(void)
 	struct device *dev = NULL;
 
 	dev = &g_regmap_info.regmap_tee_pdev->dev;
-	if (!dev) {
+	if (dev == NULL) {
 		regmap_err("regmap tee dev is null!\n");
 		return NULL;
 	}
@@ -233,7 +232,7 @@ void *__devm_alloc_percpu(struct device *dev, size_t size)
 	void __percpu *pcpu;
 
 	pcpu = osal_kzalloc(size, 0);
-	if (!pcpu)
+	if (pcpu == NULL)
 		return NULL;
 
 	return pcpu;
@@ -250,6 +249,7 @@ static int QNX_priv_enable(void)
 	// 	return ret;
 	// }
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
 	if(ret != EOK) {
 		printf("res not ok, errno %d\n", errno);
@@ -261,7 +261,7 @@ static int QNX_priv_enable(void)
 #if 0
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Get info from device tree
  *
  * @param[in] dev: the pointer of device
@@ -315,7 +315,7 @@ regmap_ipc_get_info_from_node(struct device *dev,
 #if 0
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Init regmap share mem for specific syscon
  *
  * @param[in] pdev: the pointer of struct platform_device
@@ -367,6 +367,25 @@ err:
 #endif
 #endif
 
+/**
+ * @NO{S18E15C02U}
+ * @ASIL{B}
+ * @brief Get addresss from device tree node
+ *
+ * @param[in] np: the pointer of device tree node
+ * @param[in] addr_cell: How many cell of addr
+ * @param[out] addr: Length of reg range
+ *
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t
 syscon_ipc_device_tree_get_addr(struct device_node *np, uint32_t addr_cell,
 			      uint32_t *addr)
@@ -397,7 +416,7 @@ syscon_ipc_device_tree_get_addr(struct device_node *np, uint32_t addr_cell,
 
 /**
  * @NO{S18E15C02U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Get size from device tree node
  *
  * @param[in] np: the pointer of device tree node
@@ -408,7 +427,6 @@ syscon_ipc_device_tree_get_addr(struct device_node *np, uint32_t addr_cell,
  * @retval =0: success
  * @retval <=0: failure
  *
- * @data_read g_syscon: core data of syscon-ipc driver
  * @data_updated None
  * @compatibility None
  *
@@ -458,19 +476,36 @@ syscon_ipc_device_tree_get_size(struct device_node *np, uint32_t addr_cell,
 	return 0;
 }
 
-static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap ioctl init
+ *
+ * @param[in] init_info: regmap ioctl init information
+ *
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+static int32_t regmap_ioctl_init(struct regmap_ioc_init *init_info)
 {
 	int ret = 0;
 	uint64_t reg_addr = 0;
 	uint32_t reg_size = 0;
-	void *reg_base = NULL;
 	struct device *dev = NULL;
-	struct regmap *regmap = NULL;
+	struct regmap *regmap_ins = NULL;
 	int node_id = 0;
 	int index = 0;
 	struct device_node *dev_node = NULL;
 
-	if (!init_info) {
+	if (init_info == NULL) {
 		regmap_err("ioctl init info is null\n");
 		return -EINVAL;
 	}
@@ -483,26 +518,19 @@ static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
 		node_id = init_info->node_id;
 		index = init_info->dts_index;
 
-#if 0
-		ret = regmap_addr_get_by_parent(name, index, &reg_addr, &reg_size);
-		if (ret) {
-			regmap_err("Can not find device node %s\n", name);
-			return -EINVAL;
-		}
-#else
 		phandle regmap_phandle;
 		struct device_node *regmap_node = NULL;
 		uint32_t addr_cell, size_cell;
 
 		dev_node = of_find_node_by_index(NULL, node_id);
-		if (!dev_node) {
+		if (dev_node == NULL) {
 			osal_pr_err("Can not find dev node, index:%d\n", index);
 			return -EINVAL;
 		}
 
 		regmap_dbg("regmap parent node:%s\n", dev_node->full_name);
 
-		ret = of_property_read_u32_index(dev_node, "regmap-reg", index,
+		ret = of_property_read_u32_index(dev_node, "regmap-reg", (u32)index,
 						&regmap_phandle);
 		if (ret) {
 			regmap_err("%pOF reg regmap-reg failed, ret is %d\n", dev_node, ret);
@@ -547,28 +575,28 @@ static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
 			regmap_err("%pOF get size failed, ret is %d\n", regmap_node, ret);
 			return ret;
 		}
-#endif
+
 		regmap_dbg("regmap ipc name:%s reg_addr:0x%lx, reg_size:0x%lx\n",
 						regmap_node->name, reg_addr, reg_size);
 
 		dev = regmap_ipc_dev();
-		if (!dev) {
+		if (dev == NULL) {
 			regmap_err("ipc dev is NULL!\n");
 			return -ENOMEM;
 		}
 
-		syscon_config.max_register = reg_size - 4;
+		syscon_config.max_register = reg_size - 4U;
 		syscon_config.name = "regmap_ipc";
 
-		regmap = regmap_init_ipc(dev, reg_addr, reg_size, &syscon_config);
-		if (!regmap) {
+		regmap_ins = regmap_init_ipc(dev, (uint32_t)reg_addr, reg_size, &syscon_config);
+		if (regmap_ins == NULL) {
 			regmap_err("regmap_init_ipc error\n");
 			return -EFAULT;
 		}
 
-		regmap->ops_type = REGMAP_OPS_TYPE_NATIVE;
+		regmap_ins->ops_type = (int)REGMAP_OPS_TYPE_NATIVE;
 
-		init_info->regmap_usr.drv_map_addr = (void*)regmap;
+		init_info->regmap_usr.drv_map_addr = (void*)regmap_ins;
 		regmap_dbg("drv_map_adrr:0x%x\n", init_info->regmap_usr.drv_map_addr);
 
 		break;
@@ -580,15 +608,8 @@ static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
 		regmap_dbg("REGMAP_INIT_TEE\n");
 		node_id = init_info->node_id;
 
-#if 0
-		ret = regmap_tee_addr_get(name, &reg_addr, &reg_size);
-		if (ret) {
-			regmap_err("Can not find device node %s\n", init_info->dev_node_name);
-			return -EINVAL;
-		}
-#else
 		dev_node = of_find_node_by_index(NULL, node_id);
-		if (!dev_node) {
+		if (dev_node == NULL) {
 			osal_pr_err("Can not find dev node, node_id:%d\n", node_id);
 			return -EINVAL;
 		}
@@ -599,129 +620,32 @@ static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
 		}
 
 		reg_addr = res.start;
-#endif
 
 		regmap_dbg("regmap tee name:%s reg_addr:0x%lx\n", dev_node->name, reg_addr);
 
-		syscon_config.max_register = reg_size - 4;
+		syscon_config.max_register = reg_size - 4U;
 		syscon_config.name = "regmap_tee";
 
-		regmap = regmap_init_tee(NULL, dev_node, (void*)reg_addr, &syscon_config);
-		if (!regmap) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		regmap_ins = regmap_init_tee(NULL, dev_node, (void*)reg_addr, &syscon_config);
+		if (regmap_ins == NULL) {
 			regmap_err("regmap_init_ipc error\n");
 			return -EFAULT;
 		}
 
-		regmap->ops_type = REGMAP_OPS_TYPE_NATIVE;
+		regmap_ins->ops_type = (int)REGMAP_OPS_TYPE_NATIVE;
 
-		init_info->regmap_usr.drv_map_addr = (void*)regmap;
+		init_info->regmap_usr.drv_map_addr = (void*)regmap_ins;
 		regmap_dbg("drv_map_adrr:0x%x\n", init_info->regmap_usr.drv_map_addr);
 
 		break;
 	}
-#if 1
+
 	case REGMAP_INIT_MMIO:
 	case REGMAP_INIT_MMIO_REG:
 		regmap_err("Regmap service do not support mmio\n");
 		break;
 
-#else
-	case REGMAP_INIT_MMIO: {
-		struct regmap_config syscon_config = syscon_regmap_config;
-		struct resource res;
-
-		regmap_dbg("REGMAP_INIT_MMIO\n");
-		node_id = init_info->node_id;
-#if 0
-		ret = regmap_addr_get(name, &reg_addr, &reg_size);
-		if (ret) {
-			regmap_err("Can not find device node %s\n", init_info->dev_node_name);
-			return -EINVAL;
-		}
-#else
-		dev_node = of_find_node_by_index(NULL, node_id);
-		if (!dev_node) {
-			osal_pr_err("Can not find dev node, node_id:%s\n", node_id);
-			return NULL;
-		}
-
-		if (of_address_to_resource(dev_node, 0, &res)) {
-			osal_pr_err("Can not get resource, name:%s\n", dev_node->full_name);
-			return NULL;
-		}
-
-		reg_addr = (void *)res.start;
-		reg_size = res.end - res.start + 1;
-#endif
-		regmap_dbg("regmap mmio name:%s reg_addr:0x%lx, reg_size:0x%lx\n", 
-						dev_node->name, reg_addr, reg_size);
-
-		dev = osal_calloc(1, sizeof(*dev));
-		if (!dev) {
-			regmap_err("No memory left!\n");
-			return -ENOMEM;
-		}
-
-		reg_base = osal_iomap(reg_addr, reg_size);
-		if (!reg_base) {
-			regmap_err("osal_iomap error!\n");
-			osal_free(dev);
-			return -ENOMEM;
-		}
-
-		syscon_config.max_register = reg_size - 4;
-		syscon_config.name = "regmap_mmio";
-
-		regmap = regmap_init_mmio(dev, reg_base, &syscon_config);
-		if (!regmap) {
-			regmap_err("regmap_init_ipc error\n");
-			osal_free(dev);
-			return -EFAULT;
-		}
-
-		init_info->regmap_usr.drv_map_addr = (void*)regmap;
-		regmap_dbg("drv_map_adrr:0x%x\n", init_info->regmap_usr.drv_map_addr);
-
-		break;
-	}
-	case REGMAP_INIT_MMIO_REG: {
-		struct regmap_config syscon_config = {0};
-
-		regmap_dbg("REGMAP_INIT_MMIO_REG\n");
-
-		syscon_config.reg_bits = init_info->regmap_conf_usr.reg_bits;
-		syscon_config.val_bits = init_info->regmap_conf_usr.val_bits;
-		syscon_config.reg_stride = init_info->regmap_conf_usr.reg_stride;
-		syscon_config.name = "regmap_mmio_reg";
-		reg_addr = init_info->reg_base;
-		reg_size = init_info->reg_size;
-
-		dev = osal_calloc(1, sizeof(*dev));
-		if (!dev) {
-			regmap_err("No memory left!\n");
-			return -ENOMEM;
-		}
-
-		reg_base = osal_iomap(reg_addr, reg_size);
-		if (!reg_base) {
-			regmap_err("osal_iomap error!\n");
-			osal_free(dev);
-			return -ENOMEM;
-		}
-
-		regmap = regmap_init_mmio(dev, reg_base, &syscon_config);
-		if (!regmap) {
-			regmap_err("regmap_init_ipc error\n");
-			osal_free(dev);
-			return -EFAULT;
-		}
-
-		init_info->regmap_usr.drv_map_addr = (void*)regmap;
-		regmap_dbg("drv_map_adrr:0x%x\n", init_info->regmap_usr.drv_map_addr);
-
-		break;
-	}
-#endif
 	case REGMAP_INIT_I2C: {
 		regmap_dbg("REGMAP_INIT_I2C\n");
 		break;
@@ -734,13 +658,13 @@ static int32_t regmap_ioc_init(struct regmap_ioc_init *init_info)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t _regmap_cdev_ioctl(struct regmap_file_st *regmap_file, uint32_t cmd, void *arg)
 {
 	int32_t	retval = 0;
 	int ret = 0;
-	iofunc_attr_t *ioattr = &(regmap_file->regmap_info->os_dev.attr_base);
 	struct regmap_ioc_ops *regmap_ops = NULL;
-	struct regmap *regmap = NULL;
+	struct regmap *regmap_ins = NULL;
 
 	ret = QNX_priv_enable();
 	if (ret) {
@@ -751,7 +675,8 @@ static int32_t _regmap_cdev_ioctl(struct regmap_file_st *regmap_file, uint32_t c
 	switch (cmd) {
 	case REGMAP_IO_INIT: {
 		regmap_dbg("ioctl REGMAP_IO_INIT:0x%x\n", REGMAP_IO_INIT);
-		retval = regmap_ioc_init((struct regmap_ioc_init *)arg);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		retval = regmap_ioctl_init((struct regmap_ioc_init *)arg);
 		if (retval) {
 			regmap_dbg("ioctl init error:%d\n", retval);
 			return retval;
@@ -761,80 +686,89 @@ static int32_t _regmap_cdev_ioctl(struct regmap_file_st *regmap_file, uint32_t c
 
 	case REGMAP_IO_READ: {
 		regmap_dbg("ioctl REGMAP_IO_READ:0x%x\n", REGMAP_IO_READ);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		regmap_ops = (struct regmap_ioc_ops *)arg;
-		regmap = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		regmap_ins = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
 
-		if (!regmap) {
+		if (regmap_ins == NULL) {
 			regmap_err("read: regmap is NULL\n");
 			return -EINVAL;
 		}
 
-		retval = regmap_read(regmap, regmap_ops->reg, &regmap_ops->val);
-		regmap_dbg("regmap_read:reg:0x%x, val:0x%x\n", 
-				regmap_ops->reg, regmap_ops->val);		
+		retval = regmap_read(regmap_ins, regmap_ops->reg, &regmap_ops->val);
+		regmap_dbg("regmap_read:reg:0x%x, val:0x%x\n",
+				regmap_ops->reg, regmap_ops->val);
 		break;
 	}
 
 	case REGMAP_IO_WRITE: {
 		regmap_dbg("ioctl REGMAP_IO_WRITE:0x%x\n", REGMAP_IO_WRITE);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		regmap_ops = (struct regmap_ioc_ops *)arg;
-		regmap = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		regmap_ins = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
 
-		if (!regmap) {
+		if (regmap_ins == NULL) {
 			regmap_err("read: regmap is NULL\n");
 			return -EINVAL;
 		}
 
-		regmap_dbg("regmap_write:reg:0x%x, val:0x%x\n", 
+		regmap_dbg("regmap_write:reg:0x%x, val:0x%x\n",
 				regmap_ops->reg, regmap_ops->val);
-		retval = regmap_write(regmap, regmap_ops->reg, regmap_ops->val);
+		retval = regmap_write(regmap_ins, regmap_ops->reg, regmap_ops->val);
 		break;
 	}
 
 	case REGMAP_IO_WRITEBITS: {
 		regmap_dbg("ioctl REGMAP_IO_WRITE:0x%x\n", REGMAP_IO_WRITE);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		regmap_ops = (struct regmap_ioc_ops *)arg;
-		regmap = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		regmap_ins = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
 
-		if (!regmap) {
+		if (regmap_ins == NULL) {
 			regmap_err("read: regmap is NULL\n");
 			return -EINVAL;
 		}
-		regmap_dbg("regmap_write_bits:reg:0x%x, mask:0x%x, val:0x%x\n", 
+		regmap_dbg("regmap_write_bits:reg:0x%x, mask:0x%x, val:0x%x\n",
 				regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
-		retval = regmap_write_bits(regmap, regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
+		retval = regmap_write_bits(regmap_ins, regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
 		break;
 	}
 
 	case REGMAP_IO_UPDATE: {
 		regmap_dbg("ioctl REGMAP_IO_UPDATE:0x%x\n", REGMAP_IO_UPDATE);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		regmap_ops = (struct regmap_ioc_ops *)arg;
-		regmap = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		regmap_ins = (struct regmap *)regmap_ops->regmap_usr.drv_map_addr;
 
-		if (!regmap) {
+		if (regmap_ins == NULL) {
 			regmap_err("read: regmap is NULL\n");
 			return -EINVAL;
 		}
 
-		regmap_dbg("regmap_update_bits:reg:0x%x, mask:0x%x, val:0x%x\n", 
+		regmap_dbg("regmap_update_bits:reg:0x%x, mask:0x%x, val:0x%x\n",
 				regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
-		retval = regmap_update_bits(regmap, regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
+		retval = regmap_update_bits(regmap_ins, regmap_ops->reg, regmap_ops->mask, regmap_ops->val);
 
 		break;
 	}
 
 	case REGMAP_IO_RELEASE: {
 		regmap_dbg("ioctl REGMAP_IO_RELEASE:0x%x\n", REGMAP_IO_RELEASE);
-
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		struct regmap *regmap_usr = (struct regmap *)arg;
-		regmap = (struct regmap *)regmap_usr->drv_map_addr;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		regmap_ins = (struct regmap *)regmap_usr->drv_map_addr;
 
-		if (!regmap) {
+		if (regmap_ins == NULL) {
 			regmap_err("read: regmap is NULL\n");
 			return -EINVAL;
 		}
 
-		regmap_exit(regmap);
+		regmap_exit(regmap_ins);
 
 		// ret = iofunc_attr_unlock(ioattr);
 		// if (ret != EOK)
@@ -871,6 +805,25 @@ static int32_t regmap_cdev_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OC
 	return -EIO;
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap device ioctl handler
+ *
+ * @param[in] ctp: the device context
+ * @param[in] msg: ioctl message
+ * @param[in] ocb: message control block
+ * 
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t regmap_cdev_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 {
 	int32_t retval = 0;
@@ -880,6 +833,7 @@ static int32_t regmap_cdev_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR
 	regmap_dbg("ioctl\n");
 
 	retval = iofunc_devctl_default(ctp, msg, ocb);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (retval != _RESMGR_DEFAULT) {
 		regmap_err("iofunc devctrl failed\n");
 		return retval;
@@ -890,39 +844,74 @@ static int32_t regmap_cdev_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR
 		return -EFAULT;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	regmap_file = (struct regmap_file_st *)ocb->reserved;
 
 	regmap_dbg("ioctl: cmd:0x%x\n", msg->i.dcmd);
 
-	retval = _regmap_cdev_ioctl(regmap_file, msg->i.dcmd, _DEVCTL_DATA(msg->i));
-
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	retval = _regmap_cdev_ioctl(regmap_file, (uint32_t)msg->i.dcmd, _DEVCTL_DATA(msg->i));
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	d_size = _IOC_SIZE(msg->i.dcmd);
 	memset(&msg->o, 0, sizeof(msg->o));
 	msg->o.ret_val = retval;
 	msg->o.nbytes = d_size;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return (_RESMGR_PTR(ctp, &msg->o, sizeof(msg->o) + d_size));
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap device open handler
+ *
+ * @param[in] ctp: the device context
+ * @param[in] msg: ioctl message
+ * @param[in] handle: message handle information
+ * @param[in] extra: extra information
+ * 
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t regmap_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
 		RESMGR_HANDLE_T *handle, void *extra)
 {
-	struct os_dev *os_dev = NULL;
-	struct regmap_ginfo *regmap_info = NULL;
+	struct os_dev_st *os_dev = NULL;
+	struct regmap_ginfo *regmap_infor = NULL;
 	struct regmap_file_st *regmap_file = NULL;
 	iofunc_ocb_t *ocb;
 	int32_t ret;
 
 	regmap_dbg("open...\n");
 
-	os_dev = (struct os_dev *)container_of(handle, struct os_dev, attr_base);
-	regmap_info = (struct regmap_ginfo *)container_of(os_dev, struct regmap_ginfo, os_dev);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	os_dev = (struct os_dev_st *)container_of(handle, struct os_dev_st, attr_base);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	regmap_infor = (struct regmap_ginfo *)container_of(os_dev, struct regmap_ginfo, os_dev);
 
-	if (regmap_info == NULL) {
+	if (regmap_infor == NULL) {
 		regmap_err("[x][x] regmap file get inode cdev failed\n");
 		return -EINVAL;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ocb = (iofunc_ocb_t *)osal_calloc(1, sizeof(iofunc_ocb_t));
 	if (ocb == NULL) {
 		regmap_err("Can't bpu user ocb  mem");
@@ -931,7 +920,7 @@ static int32_t regmap_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
 
 	ret = iofunc_ocb_attach(ctp, msg, ocb, handle, NULL);
 	if (ret != 0) {
-		free(ocb);
+		osal_free(ocb);
 		regmap_err("Attach ocb Failed!!\n");
 		return ret;
 	}
@@ -944,7 +933,7 @@ static int32_t regmap_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
 	}
 
 	/* init regmap_file member is invalid value*/
-	regmap_file->regmap_info = regmap_info;
+	regmap_file->regmap_infor = regmap_infor;
 
 	ocb->reserved = (void *)regmap_file;
 
@@ -953,6 +942,25 @@ static int32_t regmap_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
 	return 0;
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap device release handler
+ *
+ * @param[in] ctp: the device context
+ * @param[in] reserved: reserved information
+ * @param[in] ocb: message control block
+ * 
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t regmap_cdev_release(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *ocb)
 {
@@ -984,10 +992,27 @@ static int32_t regmap_cdev_release(resmgr_context_t *ctp, void *reserved, RESMGR
 	return retval;
 }
 
-static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_info)
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief regmap device init
+ *
+ * @param[in] regmap_infor: regmap information
+ *
+ * @retval =0: success
+ * @retval <=0: failure
+ *
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_infor)
 {
-	struct os_dev *os_dev = &regmap_info->os_dev;
-	int32_t ret;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	struct os_dev_st *os_dev = &regmap_infor->os_dev;
 	char dev_path[OS_DEV_NAME_LEN + 8];
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
@@ -1003,6 +1028,7 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_info)
 		return -EINVAL;
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &os_dev->connect_funcs,
 					_RESMGR_IO_NFUNCS, &os_dev->io_funcs);
 
@@ -1018,7 +1044,8 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_info)
 	os_dev->resmgr_attr.nparts_max = 1;
 	os_dev->resmgr_attr.msg_max_size = REGMAP_MAX_MSG_SIZE;
 
-	iofunc_attr_init(&os_dev->attr_base, S_IFCHR | 0666, 0, 0);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	iofunc_attr_init(&os_dev->attr_base, S_IFCHR | 0666, NULL, 0);
 
 	os_dev->device_id = resmgr_attach(os_dev->dpp, &os_dev->resmgr_attr, dev_path, _FTYPE_ANY, 0,
 				&os_dev->connect_funcs, &os_dev->io_funcs, &os_dev->attr_base);
@@ -1030,11 +1057,17 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_info)
 
 	memset(&pool_attr, 0, sizeof(pool_attr));
 	pool_attr.handle = os_dev->dpp;
-	pool_attr.context_alloc = (void*)dispatch_context_alloc;
-	pool_attr.block_func = (void*)dispatch_block;
-	pool_attr.unblock_func = (void*)dispatch_unblock;
-	pool_attr.handler_func = (void*)dispatch_handler;
-	pool_attr.context_free = (void*)dispatch_context_free;
+
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.context_alloc = (resmgr_context_t *(*)(dispatch_t *))dispatch_context_alloc;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.block_func = (resmgr_context_t *(*)(resmgr_context_t *))dispatch_block;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.unblock_func = (void (*)(resmgr_context_t *))dispatch_unblock;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.handler_func = (int (*)(resmgr_context_t *))dispatch_handler;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.context_free = (void (*)(resmgr_context_t *))dispatch_context_free;
 	pool_attr.lo_water = 2;
 	pool_attr.hi_water = 10;
 	pool_attr.increment = 1;
@@ -1058,7 +1091,7 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_info)
 	return 0;
 }
 
-int regmap_tee_probe(struct platform_device *pdev)
+static int regmap_tee_probe(struct platform_device *pdev)
 {
 	return 0;
 }
@@ -1078,15 +1111,15 @@ int32_t main(int32_t argc, char *argv[])
 	}
 
 	pdev = qnx_drv_register_device("regmap-ipc", "regmap-ipc", regmap_ipc_probe);
-	if (!pdev) {
+	if (pdev == NULL) {
 		regmap_err("regmap_ipc_probe error:%d\n", ret);
-		return ret;	
+		return ret;
 	}
 
 	tee_pdev = qnx_drv_register_device("tee_regmap_services", "syscon-tee", regmap_tee_probe);
-	if (!tee_pdev) {
+	if (tee_pdev == NULL) {
 		regmap_err("regmap_ipc_probe error:%d\n", ret);
-		return ret;	
+		return ret;
 	}
 
 	g_regmap_info.regmap_ipc_pdev = pdev;
@@ -1095,7 +1128,7 @@ int32_t main(int32_t argc, char *argv[])
 	ret = init_regmap_chrdev(&g_regmap_info);
 	if (ret) {
 		regmap_err("init_regmap_chrdev error:%d\n", ret);
-		return ret;	
+		return ret;
 	}
 
 	regmap_info("regmap: main init: OK\n");

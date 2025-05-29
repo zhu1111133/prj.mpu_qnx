@@ -14,11 +14,15 @@
 #define REG_BPU_SYS_REG_APM_PLICADDR_HI          (0x001CU)
 #define REG_BPU_SYS_REG_SPU_PLICADDR_LO          (0x0020U)
 #define REG_BPU_SYS_REG_SPU_PLICADDR_HI          (0x0024U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_APM_PLIC_INT_CFG_LO      (0x0028U)
 #define REG_BPU_SYS_REG_APM_PLIC_INT_CFG_HI      (0x002cU)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_APM_PLIC_INT_CFG_HI_1    (0x0030U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_SPU_PLIC_INT_CFG_LO      (0x0034U)
 #define REG_BPU_SYS_REG_SPU_PLIC_INT_CFG_HI      (0x0038U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_SPU_PLIC_INT_CFG_HI_1    (0x003cU)
 #define REG_BPU_SYS_REG_C906_STATUS              (0x0040U)
 #define REG_BPU_SYS_REG_DM_CORE_UNAVAIL          (0x0044U)
@@ -42,24 +46,34 @@
 #define REG_BPU_SYS_REG_VM1_ARMMUID              (0x0318U)
 #define REG_BPU_SYS_REG_CURRENT_VZ_STATE         (0x031CU)
 #define REG_BPU_SYS_REG_STORE0_WDMA_CTRL         (0x0400U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_STORE0_WDMA_CTRL_OUTS    (0x0404U)
 #define REG_BPU_SYS_REG_STORE0_WDMA_STA          (0x0408U)
 #define REG_BPU_SYS_REG_STORE1_WDMA_CTRL         (0x040cU)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_STORE1_WDMA_CTRL_OUTS    (0x0410U)
 #define REG_BPU_SYS_REG_STORE1_WDMA_STA          (0x0414U)
 #define REG_BPU_SYS_REG_LOAD0_RDMA_CTRL_0        (0x0418U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD0_RDMA_CTRL_1        (0x041cU)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD0_RDMA_CTRL_OUTS_0   (0x0420U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD0_RDMA_CTRL_OUTS_1   (0x0424U)
 #define REG_BPU_SYS_REG_LOAD0_RDMA_STA           (0x0428U)
 #define REG_BPU_SYS_REG_LOAD0_RDMA_STA_CH_OUTS_0  (0x042cU)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD0_RDMA_STA_CH_OUTS_1  (0x0430U)
 #define REG_BPU_SYS_REG_LOAD1_RDMA_CTRL_0        (0x0434U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD1_RDMA_CTRL_1        (0x0438U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD1_RDMA_CTRL_OUTS_0   (0x043cU)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD1_RDMA_CTRL_OUTS_1   (0x0440U)
 #define REG_BPU_SYS_REG_LOAD1_RDMA_STA           (0x0444U)
 #define REG_BPU_SYS_REG_LOAD1_RDMA_STA_CH_OUTS_0  (0x0448U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_LOAD1_RDMA_STA_CH_OUTS_1  (0x044cU)
 #define REG_BPU_SYS_REG_ACU_RDMA_CTRL            (0x0450U)
 #define REG_BPU_SYS_REG_ACU_RDMA_CTRL_OUTS       (0x0454U)
@@ -67,9 +81,11 @@
 #define REG_BPU_SYS_REG_HPM_WDMA_CTRL_0          (0x045cU)
 #define REG_BPU_SYS_REG_HPM_WDMA_CTRL_1          (0x0460U)
 #define REG_BPU_SYS_REG_HPM_WDMA_CTRL_OUTS_0     (0x0464U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_HPM_WDMA_CTRL_OUTS_1     (0x0468U)
 #define REG_BPU_SYS_REG_HPM_WDMA_STA             (0x046cU)
 #define REG_BPU_SYS_REG_HPM_WDMA_STA_CH_OUTS_0   (0x0470U)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_BPU_SYS_REG_HPM_WDMA_STA_CH_OUTS_1   (0x0474U)
 #define REG_BPU_SYS_REG_L2M_DMA_BASE_ADDR        (0x0480U)
 #define REG_BPU_SYS_REG_PASSWORD                 (0x0FFCU)

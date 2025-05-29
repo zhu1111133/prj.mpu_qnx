@@ -45,6 +45,4 @@ int kstrtoll(const char *s, unsigned int base, long long *res);
 
 void __memcpy_fromio(void *to, const volatile void *from, size_t count);
 char *kstrndup(const char *s, size_t max, gfp_t gfp);
-
-
 #endif

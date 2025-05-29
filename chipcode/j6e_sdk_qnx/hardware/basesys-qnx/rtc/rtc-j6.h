@@ -120,6 +120,7 @@ typedef unsigned long timeu64_t;
  * source is self contained, allowing cross-compiles, etc. etc.
  */
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 typedef struct rtc_time {
         int tm_sec;
         int tm_min;

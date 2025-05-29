@@ -3,11 +3,11 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-LIBS+=drvr of
+LIBS+=drvr of qh slog2
 NAME=interrupt
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"interrupt\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 
