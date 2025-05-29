@@ -11,6 +11,7 @@
 **                      Include Section                                       **
 *******************************************************************************/
 #include <Platform_Types.h>             /* platform specific type definitions */
+#include <arm.h>
 
 /* File version information */
 #define STD_MAJOR_VERSION  (4U)

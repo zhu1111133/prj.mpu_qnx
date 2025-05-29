@@ -17,15 +17,19 @@
 #include <string.h>
 #include <tee/uuid.h>
 #include <user_ta_header.h>
+#ifndef CFG_USE_MINI_HSM
 #include <hsm_crypto_drv.h>
 #include <pta_rng.h>
+#endif
 
 #define PTA_NAME "device.pta"
 
 static void add_ta(uint32_t flags, const TEE_UUID *uuid, uint8_t *buf,
 		   uint32_t blen, uint32_t *pos, uint32_t rflags)
 {
+#ifndef CFG_USE_MINI_HSM
 	const TEE_UUID rng_uuid = PTA_RNG_UUID;
+#endif
 
 	if ((flags & TA_FLAG_DEVICE_ENUM) &&
 	    (flags & TA_FLAG_DEVICE_ENUM_SUPP)) {
@@ -33,10 +37,12 @@ static void add_ta(uint32_t flags, const TEE_UUID *uuid, uint8_t *buf,
 		return;
 	}
 
+#ifndef CFG_USE_MINI_HSM
 	if ((!memcmp(&rng_uuid, uuid, sizeof(TEE_UUID))) && (TEE_SUCCESS != hsm_check_ipc_ready())) {
 		EMSG("skip trng pta");
 		return;
 	}
+#endif
 
 	if (flags & rflags) {
 		if (*pos + sizeof(*uuid) <= blen)

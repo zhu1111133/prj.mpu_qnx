@@ -13,11 +13,26 @@
 #include <kernel/pseudo_ta.h>
 #include <pta_rng.h>
 #include <rng_support.h>
+#include <arm.h>
 
 #define PTA_NAME "rng.pta"
 
 /* This PTA only works with hardware random number generators */
 //static_assert(!IS_ENABLED(CFG_WITH_SOFTWARE_PRNG));
+
+#ifdef CFG_USE_MINI_HSM
+static TEE_Result get_random_bytes_dummy(void *buf, size_t len)
+{
+	size_t i = 0;
+
+	for (i = 0; i < len; i++) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		((uint8_t *)buf)[i] = barrier_read_counter_timer();
+	}
+
+	return TEE_SUCCESS;
+}
+#endif
 
 static TEE_Result rng_get_entropy(uint32_t types,
 				  TEE_Param params[TEE_NUM_PARAMS])
@@ -36,7 +51,12 @@ static TEE_Result rng_get_entropy(uint32_t types,
 	if (!e)
 		return TEE_ERROR_BAD_PARAMETERS;
 
+#ifndef CFG_USE_MINI_HSM
+
 	return hw_get_random_bytes(e, params[0].memref.size);
+#else
+	return get_random_bytes_dummy(e, params[0].memref.size);
+#endif
 }
 
 static TEE_Result rng_get_info(uint32_t types,

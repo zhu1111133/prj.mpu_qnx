@@ -15,7 +15,9 @@
 #include <sm/optee_smc.h>
 #include <tee/entry_fast.h>
 
+#ifndef CFG_USE_MINI_HSM
 #include "hsm_log.h"
+#endif
 
 #define HB_OPTEE_SMC_LOG_CONFIG 0x8200000a
 
