@@ -22,13 +22,13 @@ function mk_mcu
 {
 	mkdir -p ${SRC_HBBIN_DIR}/mcubin/mcu/J6_MCU_ALL/
 	if [ "${HR_TARGET_MODE}" = "debug" ]; then
-		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_debug/* ${SRC_HBBIN_DIR}/mcubin/mcu/J6_MCU_ALL/
+		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_debug/J6_MCU.zip ${SRC_HBBIN_DIR}/mcubin/mcu/J6_MCU_ALL/
 	elif [ "${HR_TARGET_MODE}" = "release" ]; then
-		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_release/* ${SRC_HBBIN_DIR}/mcubin/mcu/J6_MCU_ALL/
+		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_release/J6_MCU.zip ${SRC_HBBIN_DIR}/mcubin/mcu/J6_MCU_ALL/
 	fi
 	mkdir -p ${TARGET_DEPLOY_DIR}/mcu/
 	cpfiles ${SRC_HBBIN_DIR}/mcubin/mcu/ ${TARGET_DEPLOY_DIR}/
-	# unzip -o ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6_MCU.zip -d ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
+	unzip -o ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6_MCU.zip -d ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 }
 
 function mk_mcu_cfg

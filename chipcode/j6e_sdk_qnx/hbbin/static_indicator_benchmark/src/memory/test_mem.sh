@@ -1,7 +1,9 @@
 #!/bin/bash
 out_put_file=$1
+
+set -x
+
 mem_bench_func() {
-    echo "-----------------------mem bench begin-----------------------" >> $out_put_file
     #Seq Read
     ./bw_mem -P 4 -W 1 -N 3 1024M rd > srd.log 2>&1
     srd=`cat srd.log | awk '{print $2}'`
@@ -38,21 +40,40 @@ mem_bench_func() {
     latency_result="1024MB latency is: $latency ns"
     echo $latency_result >> $out_put_file
     rm latency.log
-    echo "-----------------------mem bench end-----------------------" >> $out_put_file
-    echo "" >> $out_put_file
 }
 
-dma_bench_func() {
-    echo "-----------------------dma bench begin-----------------------" >> $out_put_file
-    if [ ! -f "/app/testcase/S17_SOC_System/S17E03_DMA/mdma/testsuite/j6e_mdmac_test.sh" ]; then
-        chmod +x j6e_mdmac_test.sh
-        ./j6e_mdmac_test.sh | grep speed | awk {'print $3 " " $4 $5 " " $6 " " $7'} >> $out_put_file
-    else
-        /app/testcase/S17_SOC_System/S17E03_DMA/mdma/testsuite/j6e_mdmac_test.sh | grep speed | awk {'print $3 " " $4 $5 " " $6 " " $7'} >> $out_put_file
-    fi
-    echo "-----------------------dma bench end-----------------------" >> $out_put_file
-    echo "" >> $out_put_file
+sysbench_mem_func() {
+    cd ../sysbench
+    thread_num_array=(1 2 3 4 5 6 8 16)
+    for num in "${thread_num_array[@]}"; do
+        echo "--------memory sysbench thread_num: $num begin--------" >> $out_put_file
+        ./sysbench memory --threads=$num --memory-total-size=6G --memory-oper=read --memory-access-mode=seq run > sysbench_mem.log 2>&1
+        srd=`cat sysbench_mem.log  | grep transferred | awk {'print $4'} | awk -F "(" '{print $2}'`
+        srd_result="Sysbench seq read(MB/s): $srd"
+        echo $srd_result >> $out_put_file
+
+        ./sysbench memory --threads=$num --memory-total-size=6G --memory-oper=read --memory-access-mode=rnd run > sysbench_mem.log 2>&1
+        frd=`cat sysbench_mem.log  | grep transferred | awk {'print $4'} | awk -F "(" '{print $2}'`
+        frd_result="Sysbench rnd read(MB/s): $frd"
+        echo $frd_result >> $out_put_file
+
+        ./sysbench memory --threads=$num --memory-total-size=6G --memory-oper=write --memory-access-mode=seq run > sysbench_mem.log 2>&1
+        swr=`cat sysbench_mem.log  | grep transferred | awk {'print $4'} | awk -F "(" '{print $2}'`
+        swr_result="Sysbench seq write(MB/s): $srd"
+        echo $swr_result >> $out_put_file
+
+        ./sysbench memory --threads=$num --memory-total-size=6G --memory-oper=write --memory-access-mode=rnd run > sysbench_mem.log 2>&1
+        fwr=`cat sysbench_mem.log  | grep transferred | awk {'print $4'} | awk -F "(" '{print $2}'`
+        fwr_result="Sysbench rnd write(MB/s): $fwr"
+        echo $fwr_result >> $out_put_file
+        echo "--------memory sysbench thread_num: $num end--------" >> $out_put_file
+    done
+    rm sysbench_mem.log
+    cd $BENCH_MARK_PATH
 }
 
+echo "-----------------------mem bench begin-----------------------" >> $out_put_file
 mem_bench_func
-#dma_bench_func
+sysbench_mem_func
+echo "-----------------------mem bench end-----------------------" >> $out_put_file
+echo "" >> $out_put_file

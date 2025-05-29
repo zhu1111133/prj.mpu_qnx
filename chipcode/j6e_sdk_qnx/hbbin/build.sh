@@ -21,35 +21,7 @@ function mk_fpt
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
 	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
-	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-	    if [ -n "${RB_CUSTOMER_NAME}" ]; then
-			PRJ_ROOT_DIR_XX="${SRC_HBBIN_DIR%/*/*/*}"
-			PRJ_ROOT_DIR_XX="$(realpath "${PRJ_ROOT_DIR_XX}")"
-			if [[ "$RB_CUSTOMER_NAME" == *_qnx ]]; then
-			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME%_qnx}"
-			else
-			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME}"
-			fi
-			echo "RB_CUSTOMER_NAME: ${RB_CUSTOMER_NAME}"
-			DEST_PATH="${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg"
-			FILE_PATH="${PRJ_ROOT_DIR_XX}/system/security/${RB_CUSTOMER_FOLDER}/kms_sign_scripts/flash_key_kms.pkg"
-            if [ -e "$FILE_PATH" ]; then
-			    echo "flash pub key copyed for:${RB_CUSTOMER_FOLDER}"
-				echo "flash pub key file src:${FILE_PATH} "
-				echo "flash pub key file dest:${DEST_PATH} "
-                cp ${FILE_PATH} ${DEST_PATH}
-            else
-                echo "flash pub key no exit: ${FILE_PATH}"
-				exit 1;
-            fi
-        else
-            echo "No customer specified when copy ser flash pub key"
-			exit 1;
-        fi
-		cp ${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
-	else
-		cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
-	fi
+	cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/
 	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_nose.pkg
 	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_se.pkg
 }
@@ -87,24 +59,12 @@ function mk_hsm
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm/
 	cp -r ${SRC_HBBIN_DIR}/hsm/${HR_TARGET_MODE}/${PART_MISC_ENC_MODE}/flash/* ${TARGET_DEPLOY_DIR}/hsm/
-	cp -r ${SRC_HBBIN_DIR}/hsm/${HR_TARGET_MODE}/${PART_MISC_ENC_MODE}/flash/* ${PRODUCT_IMAGE_DIR}/
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_ohp/
 	cp -r ${SRC_HBBIN_DIR}/hsm/ohp/* ${TARGET_DEPLOY_DIR}/hsm_ohp/
 }
 
 function mk_keyimage
 {
-	if [ "${PART_SBL_ENCRYPT_TYPE}" = "aes256" ]; then
-		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.json
-		cp ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/out/keyimage.bin ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/keyimage.bin
-		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug recovery ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.json
-		cp ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/out/keyimage_r.bin ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/recovery/keyimage.bin
-	else
-		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image_oscca.json
-		cp ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/out/keyimage.bin ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/keyimage.bin
-		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug recovery ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image_oscca.json
-		cp ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/out/keyimage_r.bin ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/recovery/keyimage.bin
-	fi
 	mkdir -p ${TARGET_DEPLOY_DIR}/keyimage
 	cp -r ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/keyimage/
 }
