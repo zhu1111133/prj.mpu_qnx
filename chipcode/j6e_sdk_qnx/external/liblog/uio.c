@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2007 The Android Open Source Project
- * Copyright (C) 2023 Horizon Robotics
+ * Copyright 2023, Horizon Robotics Modified it for log use
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -72,7 +72,7 @@ int  writev_l( int  fd, const struct iovec_l*  vecs, int  count )
 			len   -= ret;
 		}
 	}
-Exit:    
+Exit:
 	return total;
 }
 

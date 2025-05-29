@@ -1,7 +1,7 @@
 /* utils/logger.h
-** 
+**
 ** Copyright 2007, The Android Open Source Project
-** Copyright 2023, Horizon Robotics
+** Copyright 2023, Horizon Robotics Modified it for log use
 **
 ** This file is dual licensed.  It may be redistributed and/or modified
 ** under the terms of the Apache 2.0 License OR version 2 of the GNU

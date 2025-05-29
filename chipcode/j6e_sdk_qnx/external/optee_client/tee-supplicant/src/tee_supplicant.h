@@ -31,15 +31,6 @@
 #include <stdbool.h>
 #include <pthread.h>
 
-#if 0
-#define TEE_PRINT(fmt, ...) \
-    do { \
-        printf("<DEBUG: %s:%d> " fmt "\n", __func__, __LINE__, ##__VA_ARGS__); \
-    } while (0)
-#else
-#define TEE_PRINT(fmt, ...) (void)0
-#endif // !DEBUG
-
 /* Helpers to access memref parts of a struct tee_ioctl_param */
 #define MEMREF_SHM_ID(p)	((p)->c)
 #define MEMREF_SHM_OFFS(p)	((p)->a)
