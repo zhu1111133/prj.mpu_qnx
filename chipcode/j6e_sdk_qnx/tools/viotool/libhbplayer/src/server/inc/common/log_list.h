@@ -4,24 +4,10 @@
 #include <stdarg.h>
 #include <string.h>
 
-typedef enum __log_level_e {
-    ELogNothing = 0,    // 0
-    ELogError,          // 1
-    ELogWarning,        // 2
-    ELogInfo,           // 3
-    ELogDebug           // 4
-} log_level_t;
-
-void set_log_level(const log_level_t lvl);
-
-void vm_log_err(const char* context, const char* format, ... );
-void vm_log_warning(const char* context, const char* format, ... );
-void vm_log_info(const char* context, const char* format, ... );
-void vm_log_debug(const char* context, const char* format, ... );
-
-#define vmon_err(format, ...) printf("[%s]%s[%d] hbplayer E: "format"\n",__TIME__, __func__, __LINE__, ##__VA_ARGS__)
-#define vmon_info(format, ...) printf("[%s]%s[%d] hbplayer L: "format"\n",__TIME__, __func__, __LINE__, ##__VA_ARGS__)
-// #define vmon_dbg(format, ...) printf("[%s]%s[%d] hbplayer D: "format"\n",__TIME__, __func__, __LINE__, ##__VA_ARGS__)
+void vmon_utils_log_wrapper(const char *format, ...);
+#define vmon_err(format, ...) vmon_utils_log_wrapper("%s[%d] hbplayer E: "format"\n", __func__, __LINE__, ##__VA_ARGS__)
+#define vmon_info(format, ...) vmon_utils_log_wrapper("%s[%d] hbplayer L: "format"\n", __func__, __LINE__, ##__VA_ARGS__)
+// #define vmon_dbg(format, ...) vmon_utils_log_wrapper("%s[%d] hbplayer D: "format"\n", __func__, __LINE__, ##__VA_ARGS__)
 #define vmon_dbg(format, ...)                                       \
 	do {                                                            \
 		static uint32_t loglevel_check = 0;                         \
@@ -35,8 +21,8 @@ void vm_log_debug(const char* context, const char* format, ... );
 			}                                                       \
 		}                                                           \
 		if (vmon_debug >= 4) {                                      \
-			printf("[%s]%s[%d] hbplayer D: "format"\n",             \
-					__TIME__, __func__, __LINE__, ##__VA_ARGS__);   \
+			vmon_utils_log_wrapper("%s[%d] hbplayer D: "format"\n",             \
+					__func__, __LINE__, ##__VA_ARGS__);   \
 		}                                                           \
 	} while(0)
 

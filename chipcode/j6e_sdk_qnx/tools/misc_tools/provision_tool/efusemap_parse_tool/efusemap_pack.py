@@ -35,7 +35,7 @@ def main(efusemap_path):
     append_hash_to_file(efusemap_path, file_hash)
 
     # The key must same as "build_tools/hobot_tools/keyimage_tools/sym/AES_256_for_efusemap_in_keyimage.txt"
-    key = "0000000000000000000000000000000000000000000000000000000000000000"
+    key = "7e6ef65edb4f5ef665f47f78d957d772618876118ed5d536d2edecc3e6de22f8"
 
     # Note: don't change IV
     iv = "50faa2625cc7d9124e0804e539c50d53"

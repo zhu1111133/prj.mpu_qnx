@@ -268,7 +268,7 @@ int32_t start_socket_service(tool_base_t *t_base)
 		printf("start_hbplayer_thread start failed. \n");
 		return -1;
 	} else {
-		printf("start_hbplayer_thread start success. pid %ld\n", t_base->socket.socket_pid);
+		printf("start_hbplayer_thread start success. pid %d\n", t_base->socket.socket_pid);
 	}
 
 	return 0;
