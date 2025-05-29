@@ -4,6 +4,7 @@
 			"[ -d ${DEPLOY_MIDDLEWARE_DIR}/ ] || mkdir -p ${DEPLOY_MIDDLEWARE_DIR}/",
 			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/middleware.build ${DEPLOY_MIDDLEWARE_DIR} ${PRODUCT_IMAGE_DIR}/middleware.img"
 		],
+		"depends": ["boot_a"],
 		"medium": "emmc",
 		"is_rootfs": true,
 		"ota_is_update": true,
@@ -12,4 +13,3 @@
 		"size": "1638m"
 	}
 }
-

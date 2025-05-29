@@ -7,8 +7,7 @@
 #
 # Docker configurations
 #
-#export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
-export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
+export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
 
 #
 # horizon
@@ -61,12 +60,13 @@ export SRC_DEFCONFIG_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/defconfig"
 export SRC_GPT_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/partition_config_files"
 export SRC_ROOTFS_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/rootfs_config_files"
 export SRC_SDK_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/SDK_config_files"
+export PART_CRYPT_KEY_PATH="${SRC_DEVICE_CONFIG_DIR}/secure_keys_files"
 
 #
 # build tools
 #
 export SRC_ANDROID_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/android_tools"
-export SRC_AVBTOOLS_DIR="${SRC_ANDROID_TOOLS_DIR}/avb"
+export SRC_AVBTOOLS_DIR="${SRC_SECURE_TOOLS_DIR}/avb"
 export SRC_BUILD_IMAGE_DIR="${SRC_ANDROID_TOOLS_DIR}/build_image"
 export SRC_HOBOT_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/hobot_tools"
 export SRC_KBUILD_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/kbuild_tools"
@@ -98,12 +98,7 @@ export HR_TARGET_MODE="debug"
 #
 export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt.json"
 export BLK_SZ=512
-export MMC_UFS_ERASE_SIZE=524288
-export NOR_ERASE_SIZE=262144
-export HYPER_ERASE_SIZE=262144
 export NOR_IMG_HEADER_SUPPORT="true"
-export NOR_IMG_SPLIT_SIZE=2097152
-export NOR_IMG_SIGN_SIZE=2048
 
 #
 # os runtime config
@@ -455,5 +450,5 @@ export SDK_CONFIG="${SRC_SDK_CONFIG_DIR}/SDK_config.json"
 #
 # ota
 #
-export ECC_P256_PRI_KEY="${SRC_OTA_TOOLS_DIR}/keys/p256.key"
+export ECC_P256_PRI_KEY="${PART_CRYPT_KEY_PATH}/p256.key"
 export BOARD_CONFIG="j6e_debug_defconfig"

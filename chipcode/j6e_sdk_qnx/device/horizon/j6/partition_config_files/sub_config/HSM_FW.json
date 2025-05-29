@@ -2,8 +2,7 @@
 	"HSM_FW_common": {
 		"components":["${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg:512k"],
 		"post_cmd":[
-			"cp ${PRODUCT_IMAGE_DIR}/HSM_FW.img ${PRODUCT_IMAGE_DIR}/HSM_FW_signed.img",
-			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/HSM_FW_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
+			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
 		],
 		"fs_type": null,
 		"medium": "nor",

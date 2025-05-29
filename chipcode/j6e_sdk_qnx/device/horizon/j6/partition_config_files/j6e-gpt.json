@@ -39,7 +39,7 @@
 	"app_param": "app_param_common",
 	"ota": "ota_common",
 	"log": "log_common",
-	"shadowdata": "shadowdata_common",
+	"backhaul": "backhaul_common",
 	"userdata": "userdata_common",
 	"map": "map_common"
 }
