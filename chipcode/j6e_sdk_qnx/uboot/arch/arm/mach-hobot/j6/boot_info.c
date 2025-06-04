@@ -20,73 +20,14 @@
 
 
 struct hb_boardinfo_t g_board_info[BOARD_TYPE_NUM] = {
-	/* J6E CVB */
-    {0x22, "J6E", "CVB", "rc", "V1.0"},
-    {0x23, "J6E", "CVB", "ep", "V1.0"},
-    /* J6E/M EVM */
-    {0x30, "J6M", "EVM", "ep", "V1.0"},
-    {0x39, "J6M", "EVM", "rc", "V1.0"},
-    {0x3A, "J6E", "EVM", "rc", "V1.0"},
-    {0x3B, "J6E", "EVM", "ep", "V1.0"},
-    /* J6E Matrix */
-    {0x40, "J6E", "Matrix", "rc", "V1.0"},
-    {0x41, "J6E", "Matrix", "ep", "V1.0"},
-    {0x42, "J6E", "Matrix", "rc", "V1.1"},
-    {0x43, "J6E", "Matrix", "ep", "V1.1"},
-    {0x44, "J6E", "Matrix", "rc", "V2.0"},
-    {0x45, "J6E", "Matrix", "ep", "V2.0"},
-    /* J6M Matrix */
-    {0x48, "J6M", "Matrix", "rc", "V1.0"},
-    {0x49, "J6M", "Matrix", "ep", "V1.0"},
-    {0x4A, "J6M", "Matrix", "rc", "V1.1"},
-    {0x4B, "J6M", "Matrix", "ep", "V1.1"},
-    {0x4C, "J6M", "Matrix", "rc", "V2.0"},
-    {0x4D, "J6M", "Matrix", "ep", "V2.0"},
-    /* J6E/M EMC */
-    {0x50, "J6E", "EMC", "", "V1.0"},
-    {0x51, "J6M", "EMC", "", "V1.0"},
-    /* J6M SIP Matrix */
-    {0x60, "J6M", "SIP_Matrix", "rc", "V1.0"},
-    {0x61, "J6M", "SIP_Matrix", "ep", "V1.0"},
-    /* J6M SIPA Matrix */
-    {0x62, "J6M", "SIP_Matrix", "rc", "V1.1"},
-    {0x63, "J6M", "SIP_Matrix", "ep", "V1.1"},
-    /* J6M SIPB Matrix */
-    {0x64, "J6M", "SIP_Matrix", "rc", "V2.0"},
-    {0x65, "J6M", "SIP_Matrix", "ep", "V2.0"},
-    /* J6E SIPA Matrix */
-    {0x68, "J6E", "SIP_Matrix", "rc", "V1.0"},
-    {0x69, "J6E", "SIP_Matrix", "ep", "V1.0"},
-    /* J6E SIPB Matrix */
-    {0x6A, "J6E", "SIP_Matrix", "rc", "V2.0"},
-    {0x6B, "J6E", "SIP_Matrix", "ep", "V2.0"},
-    /* J6E SIP CVB */
-    {0x70, "J6E", "SIP_CVB", "rc", "V1.0"},
-    {0x71, "J6E", "SIP_CVB", "ep", "V1.0"},
-    /* J6M PCA */
-    {0x80, "J6M", "PCA", "", "V1.0"},
-    {0x81, "J6M", "PCA", "", "V1.0"},
-    /* J6E SLT */
-    {0x90, "J6E", "SLT", "", "V1.0"},
-    /* J6E SIP EMC */
-    {0xA0, "J6E", "SIP_EMC", "", "V1.0"},
-    /* Other */
-    {0xC0, "J6E", "Matrix_GALAXY", "rc", "V1.1"},
-    {0xC1, "J6E", "Matrix_GALAXY", "ep", "V1.1"},
-    {0xC2, "J6M", "Matrix_GALAXY", "rc", "V1.1"},
-    {0xC3, "J6M", "Matrix_GALAXY", "ep", "V1.1"},
-    {0xD8, "J6M", "Brandy", "", "V1.0"},
-    {0xDA, "J6M", "Brandy", "", "V2.0"},
-    {0xDB, "J6M", "Brandy", "", "V2.0"},
-    {0xE8, "J6E", "SIP_Starfish", "", "V1.0"},
-    {0xE9, "J6E", "SIP_Starfish", "", "V2.0"},
-    {0xEA, "J6M", "SIP_Starfish", "", "V2.0"},
-    {0xEB, "J6E", "SIP_Starfish", "", "V2.0"},
-    {0xF0, "J6E", "Galaxy", "", "V1.0"},
-    {0xF1, "J6E", "Galaxy", "", "V1.0"},
-    {0xF2, "J6E", "Galaxy", "", "V1.0"},
-    {0xF3, "J6E", "Galaxy", "", "V1.0"},
-    {0xB3, "J6E", "Galaxy", "", "V1.0"},
+    /* J6E Midtrim*/
+    {0x42, "J6E", "MPC4", "rc", "A"},
+    {0x44, "J6E", "MPC4", "rc", "A"},
+    {0x45, "J6E", "MPC4", "rc", "A"},
+    {0x46, "J6E", "MPC4", "rc", "A"},
+    {0x47, "J6E", "MPC4", "rc", "A"},
+    {0x4C, "J6E", "MPC4", "rc", "B"},
+    {0x4D, "J6E", "MPC4", "rc", "B"},
 };
 
 struct hb_ddrinfo_t g_ddr_info[DDR_TYPE_NUM] = {
@@ -230,45 +171,13 @@ struct hb_j6x_btype_node {
 };
 
 const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-    {0x3, 0x9, "strappin"},
-    {0x3, 0xA, "strappin"},
-    {0x3, 0xB, "strappin"},
-    {0x4, 0x2, "strappin"},
-    {0x4, 0x3, "strappin"},
-    {0x4, 0x4, "strappin"},
-    {0x4, 0x5, "strappin"},
-    {0x4, 0x8, "strappin"},
-    {0x4, 0xA, "strappin"},
-    {0x4, 0xB, "strappin"},
-    {0x4, 0xC, "strappin"},
-    {0x4, 0xD, "strappin"},
-    {0x6, 0x0, "strappin"},
-    {0x6, 0x1, "strappin"},
-    {0x6, 0x2, "strappin"},
-    {0x6, 0x3, "strappin"},
-    {0x6, 0x4, "strappin"},
-    {0x6, 0x5, "strappin"},
-    {0x6, 0x8, "strappin"},
-    {0x6, 0x9, "strappin"},
-    {0x6, 0xA, "strappin"},
-    {0x6, 0xB, "strappin"},
-    {0xC, 0x0, "strappin"},
-    {0xC, 0x1, "strappin"},
-    {0xC, 0x2, "strappin"},
-    {0xC, 0x3, "strappin"},
-    {0xD, 0x8, "emmc"},
-    {0xD, 0xA, "emmc"},
-    {0xD, 0xB, "ufs"},
-    /* starfish board 0xE8-EB */
-    {0xE, 0x8, "emmc"},
-    {0xE, 0x9, "emmc"},
-    {0xE, 0xA, "emmc"},
-    {0xE, 0xB, "emmc"},
-    {0xF, 0x0, "strappin"},
-    {0xF, 0x1, "strappin"},
-    {0xF, 0x2, "strappin"},
-    {0xF, 0x3, "strappin"},
-    {0xB, 0x3, "strappin"},
+    {0x4, 0x2, "ufs"},
+    {0x4, 0x4, "ufs"},
+    {0x4, 0x5, "ufs"},
+    {0x4, 0x6, "ufs"},
+    {0x4, 0x7, "ufs"},
+    {0x4, 0xC, "ufs"},
+    {0x4, 0xD, "ufs"},
 };
 
 int hb_boot_dev_get(void)

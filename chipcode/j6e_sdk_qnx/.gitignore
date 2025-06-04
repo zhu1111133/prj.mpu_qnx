@@ -1,1 +1,7 @@
 .repo/
+out/
+install/
+build_tools/
+hbre/
+test/
+external/

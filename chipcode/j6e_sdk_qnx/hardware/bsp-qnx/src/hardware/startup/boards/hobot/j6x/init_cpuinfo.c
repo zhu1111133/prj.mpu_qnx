@@ -33,50 +33,14 @@ struct hobot_board_info {
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_board_info board_of_id[] = {
-	/* J6M EVM */
-	{"0x30", "J6M", "EVM", "ep", "V1.0"},
-	{"0x39", "J6M", "EVM", "rc", "V1.0"},
-	/* J6E EVM */
-	{"0x3A", "J6E", "EVM", "rc", "V1.0"},
-	{"0x3B", "J6E", "EVM", "ep", "V1.0"},
-	/* J6E Matrix */
-	{"0x40", "J6E", "Matrix", "rc", "V1.0"},
-	{"0x41", "J6E", "Matrix", "ep", "V1.0"},
-	{"0x42", "J6E", "Matrix", "rc", "V1.1"},
-	{"0x43", "J6E", "Matrix", "ep", "V1.1"},
-	/* J6E Matrix B*/
-	{"0x44", "J6E", "Matrix", "rc", "V2.0"},
-	{"0x45", "J6E", "Matrix", "ep", "V2.0"},
-	/* J6M Matrix */
-	{"0x48", "J6M", "Matrix", "rc", "V1.0"},
-	{"0x49", "J6M", "Matrix", "ep", "V1.0"},
-	{"0x4A", "J6M", "Matrix", "rc", "V1.1"},
-	{"0x4B", "J6M", "Matrix", "ep", "V1.1"},
-	/* J6M Matrix B*/
-	{"0x4C", "J6M", "Matrix", "rc", "V2.0"},
-	{"0x4D", "J6M", "Matrix", "ep", "V2.0"},
-	/* J6E/M EMC */
-	{"0x50", "J6E", "EMC", "", "V1.0"},
-	{"0x51", "J6M", "EMC", "", "V1.0"},
-	/* J6M SIP Matrix */
-	{"0x60", "J6M", "SIP_Matrix", "rc", "V1.0"},
-	{"0x61", "J6M", "SIP_Matrix", "ep", "V1.0"},
-	{"0x62", "J6M", "SIP_Matrix", "rc", "V1.1"},
-	{"0x63", "J6M", "SIP_Matrix", "ep", "V1.1"},
-	{"0x64", "J6M", "SIP_Matrix", "rc", "V2.0"},
-	{"0x65", "J6M", "SIP_Matrix", "ep", "V2.0"},
-	/* J6E SIP Matrix */
-	{"0x68", "J6E", "SIP_Matrix", "rc", "V1.1"},
-	{"0x69", "J6E", "SIP_Matrix", "ep", "V1.1"},
-	{"0x6A", "J6E", "SIP_Matrix", "rc", "V2.0"},
-	{"0x6B", "J6E", "SIP_Matrix", "ep", "V2.0"},
-	/* J6M PAC */
-	{"0x80", "J6M", "PAC", "", "V1.0"},
-	{"0x81", "J6M", "PAC", "", "V1.0"},
-	/* J6E SLT */
-	{"0x90", "J6E", "SLT", "", "V1.0"},
-	/* J6E SIP EMC */
-	{"0xA0", "J6E", "SIP_EMC", "", "V1.0"},
+	/* J6E Midtrim */
+	{"0x42", "J6E", "MPC4", "rc", "A"},
+	{"0x44", "J6E", "MPC4", "rc", "A"},
+	{"0x45", "J6E", "MPC4", "rc", "A"},
+	{"0x46", "J6E", "MPC4", "rc", "A"},
+	{"0x47", "J6E", "MPC4", "rc", "A"},
+	{"0x4C", "J6E", "MPC4", "rc", "B"},
+	{"0x4D", "J6E", "MPC4", "rc", "B"},
 };
 
 #define J6X_BOOT_FLAGS_BASE 0xa0000000U

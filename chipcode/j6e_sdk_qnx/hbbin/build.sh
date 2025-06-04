@@ -59,6 +59,7 @@ function mk_hsm
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm/
 	cp -r ${SRC_HBBIN_DIR}/hsm/${HR_TARGET_MODE}/${PART_MISC_ENC_MODE}/flash/* ${TARGET_DEPLOY_DIR}/hsm/
+	cp -r ${SRC_HBBIN_DIR}/hsm/${HR_TARGET_MODE}/${PART_MISC_ENC_MODE}/flash/* ${PRODUCT_IMAGE_DIR}/
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_ohp/
 	cp -r ${SRC_HBBIN_DIR}/hsm/ohp/* ${TARGET_DEPLOY_DIR}/hsm_ohp/
 }
