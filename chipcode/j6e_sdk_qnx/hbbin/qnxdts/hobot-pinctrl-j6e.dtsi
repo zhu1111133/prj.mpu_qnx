@@ -425,7 +425,18 @@
 					drive-strength = <1>;
 				};
 			};
-
+			cam_lpwm0_dout012: cam_lpwm0_dout012_func {
+				pinmux {
+					function = "cam_lpwm0";
+					pins = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2";
+				};
+				pinconf {
+					pins = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2";
+					drive-strength = <1>;
+				};
+			};
 			cam_gpio: cam_gpio_func {
 				pinmux {
 					function = "cam_gpio";
