@@ -34,11 +34,11 @@ function check_file()
 
 function dfu_boot_uboot()
 {
-	cd ${TOP_DIR}/xmodem_tools/
+	cd ${TOP_DIR}/img_packages/
     #secure
-    echo ${bootmode} | grep -w secure && ./usb_serial_download_secure.sh ../img_packages/
+    echo ${bootmode} | grep -w secure && bash ./usb_serial_download_secure.sh ../img_packages/
     #nonsecure
-    echo ${bootmode} | grep -w nonsecure && ./usb_serial_download.sh
+    echo ${bootmode} | grep -w nonsecure && bash ./usb_serial_download.sh
     sleep 2
 }
 

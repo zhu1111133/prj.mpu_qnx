@@ -98,9 +98,9 @@ export PART_RECOVERY_ENABLE=y
 #
 # partition infomation
 #
-export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt.json"
-#export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-midtrim.json"
-#export GPT_RECOVERY_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-midtrim-recovery.json"
+# export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt.json"
+export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-mpc4.json"
+# export GPT_RECOVERY_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-mpc4-recovery.json"
 export BLK_SZ=512
 export NOR_IMG_HEADER_SUPPORT="true"
 

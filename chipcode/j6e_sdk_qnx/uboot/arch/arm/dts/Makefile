@@ -1219,7 +1219,7 @@ dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
 dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-qemu.dtb \
 			hobot-j6p-fpga.dtb
 dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-qemu.dtb \
-						hobot-j6e-mpc4.dtb \
+						hobot-j6e-mpc4A.dtb \
                         hobot-j6e-midtrimA.dtb \
                         hobot-j6e-midtrimB.dtb \
 						hobot-j6e-evm.dtb

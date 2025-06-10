@@ -4,7 +4,7 @@
 
 # For Horizon
 dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-evm.dtb
-dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-mpc4.dtb
+dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-mpc4A.dtb
 dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-midtrimA.dtb
 dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-midtrimB.dtb
 # dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-cvb.dtb
