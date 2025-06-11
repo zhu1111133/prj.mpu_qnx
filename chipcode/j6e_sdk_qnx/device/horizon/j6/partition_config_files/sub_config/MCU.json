@@ -33,5 +33,23 @@
 		"part_type": "AB",
 		"magic": "MSOS",
 		"size": "6656k"
+	},
+	"MCU_mpc4": {
+		"components":["${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MPC4_A.bin:6656k"],
+		"raw_img_list":[
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V1.1.bin:6656k:J6E_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MPC4_A.bin:6656k:J6E_MPC4_A"
+		],
+		"post_cmd":[
+			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"medium": "nor",
+		"load_addr": "0x0c800000",
+        "entry_addr": "0x0c800000",
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+		"part_type": "AB",
+		"magic": "MSOS",
+		"size": "6656k"
 	}
 }

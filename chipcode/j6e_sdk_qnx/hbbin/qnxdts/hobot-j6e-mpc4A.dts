@@ -153,6 +153,6 @@
 	num-cs = <1>;
 };
 
-#include "hobot-j6e-mpc4-camsys.dtsi"
+#include "hobot-j6e-mpc4A-camsys.dtsi"
 #include "hobot-j6e-pm.dtsi"
 #include "hobot-j6e-videosys.dtsi"

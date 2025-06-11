@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0+
 /*
- * Robert Bosch MPC4 Development Board device tree
+ * Robert Bosch MPC4 A Development Board device tree
  *
  * Copyright (C) 2024 Robert Bosch.
  */
@@ -8,8 +8,8 @@
 #include "hobot-j6e-soc.dtsi"
 
 / {
-	model = "Robert Bosch MPC4 Development Board";
-	compatible = "hobot,j6e-mpc4";
+	model = "Robert Bosch MPC4 A Development Board";
+	compatible = "hobot,j6e-mpc4A";
 
 	soc: soc {
 		eth0: eth0 {
