@@ -73,7 +73,7 @@ int32_t main(int32_t argc, char *argv[])
 	qnx_drv_register_device("ipc_instance2", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance3", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance4", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance5", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance5", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance6", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance7", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance8", NULL, hb_ipc_probe);

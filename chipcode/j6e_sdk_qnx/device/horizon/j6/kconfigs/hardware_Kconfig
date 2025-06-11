@@ -44,6 +44,7 @@ source "hardware/basesys-qnx/commiucation/Kconfig"
 source "hardware/basesys-qnx/watchdog/Kconfig.qnx"
 source "hardware/basesys-qnx/ddr_monitor/Kconfig"
 
+source "hardware/basesys-common/ipc_instance/Kconfig.qnx"
 source "hardware/basesys-common/mailbox/Kconfig.qnx"
 source "hardware/basesys-common/regmap/Kconfig.qnx"
 source "hardware/basesys-common/remoteproc/Kconfig.qnx"

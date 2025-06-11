@@ -1,0 +1,13 @@
+menu "ipc_instance"
+
+config HB_PKG_IPC_INSTANCE
+    depends on HB_COMP_HARDWARE
+    bool "Build package ipc_instance"
+    default y
+
+config HB_PKG_IPC_INSTANCE_PATH
+    depends on HB_PKG_IPC_INSTANCE
+    string "Path to ipc_instance driver"
+    default "hardware/basesys-common/ipc_instance"
+
+endmenu
