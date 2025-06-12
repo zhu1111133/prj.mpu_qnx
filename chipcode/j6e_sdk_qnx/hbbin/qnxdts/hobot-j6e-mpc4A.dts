@@ -94,6 +94,20 @@
 		status = "okay";
 	};
 
+	ipc_mpu: ipc_mpu@F0100000 {
+		compatible = "ipc-mpu";
+		reg = <0x0 0xF0100000 0x0 0x00500000>;
+		no-map;
+		status = "okay";
+	};
+
+	ipc_mcu: ipc_mcu@F0600000 {
+		compatible = "ipc-mcu";
+		reg = <0x0 0xF0600000 0x0 0x00500000>;
+		no-map;
+		status = "okay";
+	};
+
 	etas_pcie {
         compatible = "etas-pcie,reserved-memory";
         memory-region = <&etas_dma_buffer>;
