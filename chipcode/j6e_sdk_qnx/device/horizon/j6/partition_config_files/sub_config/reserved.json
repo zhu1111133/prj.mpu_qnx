@@ -1,0 +1,10 @@
+{
+	"reserved_mpc4": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "4096m"
+	}
+}
