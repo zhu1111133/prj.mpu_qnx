@@ -131,6 +131,7 @@ function mount_all
 	mount_part basesystem"$slot_suffix"
 	mount_part app_param
 	mount_part map
+	mount_part reserved
 	mount_part ota
 	mount_part userdata
 	mount_part backhaul

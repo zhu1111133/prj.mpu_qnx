@@ -41,5 +41,6 @@
 	"log": "log_common",
 	"backhaul": "backhaul_common",
 	"userdata": "userdata_common",
-	"map": "map_mpc4"
+	"map": "map_common",
+	"reserved": "reserved_mpc4"
 }

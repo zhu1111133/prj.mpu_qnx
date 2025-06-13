@@ -103,6 +103,7 @@ allow_attach devb_ufs_t {
     /usr/hobot
     /app_param
     /map
+    /reserved
     /ota
     /userdata
     /backhaul
