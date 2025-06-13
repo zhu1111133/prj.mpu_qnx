@@ -4,7 +4,6 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../mailbox/ipc/common/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../mailbox/ipc/os/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/qnx/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/linux_compat/
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../libof/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/
 
