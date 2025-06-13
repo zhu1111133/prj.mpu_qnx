@@ -2880,9 +2880,9 @@ static int32_t mem_check_paddr(uint64_t paddr)
 {
 #ifdef ENABLE_QNX_SMMU
 	#define J6E_RESERVED_ADDR   0x400000000
-	#define J6E_RESERVED_SIZE   0x80000000
+	#define J6E_RESERVED_SIZE   0x68000000
 	#define J6E_CARVEOUT_ADDR   0x800000000
-	#define J6E_CARVEOUT_SIZE   0x80000000
+	#define J6E_CARVEOUT_SIZE   0x30000000
 	#define J6E_CMA_ADDR        0xC80000000
 	#define J6E_CMA_SIZE        0x20000000
 #else
