@@ -89,9 +89,9 @@ enum ion_heap_type {
 //直接包含头文件的话，编译宏被忽略，导致拿到了错误分支的定义
 #ifdef ENABLE_QNX_SMMU
 #define J6E_RESERVED_ADDR   0x400000000
-#define J6E_RESERVED_SIZE   0x80000000
+#define J6E_RESERVED_SIZE   0x68000000
 #define J6E_CARVEOUT_ADDR   0x800000000
-#define J6E_CARVEOUT_SIZE   0x80000000
+#define J6E_CARVEOUT_SIZE   0x30000000
 #define J6E_CMA_ADDR        0xC80000000
 #define J6E_CMA_SIZE        0x20000000
 #else
