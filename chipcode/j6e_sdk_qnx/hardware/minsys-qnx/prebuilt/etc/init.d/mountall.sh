@@ -16,6 +16,8 @@ function get_info
 function mount_part
 {
 	local mount_part_name="$1"
+	local mount_rdwr_type="rw"
+	local logfile="/dev/shmem/$mount_part_name.mounted"
 
 	local partition_index=0
 	for part_name in ${partition_name_list[@]};
@@ -43,7 +45,19 @@ function mount_part
 	fi
 
 	if [ "$mount_part_name" == "basesystem" ]; then
-		mount_part_name="/usr/hobot"
+		mount_part_name="usr/hobot"
+	fi
+
+	if [ "$mount_part_name" == "bsw" ]; then
+		mount_part_name="opt"
+	fi
+
+	if [ "$mount_part_name" == "sys_param" ]; then
+		mount_part_name="parameter"
+	fi
+
+	if [ "$2" == "ro" ]; then
+		mount_rdwr_type="ro"
 	fi
 
 	# local is_mount=$(mount | grep /$mount_part_name)
@@ -51,26 +65,57 @@ function mount_part
 	# 	return 0
 	# fi
 
-	if [ -e /dev/$dev_name ]; then
+	if [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "rw" ]; then
+		echo "******** start mounting partition $mount_part_name ********" >> $logfile 2>&1
 		if [ "$2" != "qtd" ]; then
-			mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
+			#if [ "$mount_part_name" != "userdata" ]; then
+			chkqnx6fs -sp /dev/$dev_name >> $logfile 2>&1
+			#fi
+			if [ $? -eq 0 ]; then
+				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> $logfile 2>&1
+			else
+				echo "partition /dev/$dev_name chkqnx6fs failed, try formatting" >> $logfile 2>&1
+				mkqnx6fs -q /dev/$dev_name
+			fi
+			mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
 			if [ $? -ne 0 ]; then
-				chkqnx6fs -wpf /dev/$dev_name > /dev/null 2>&1
-				echo "chkqnx6fs /dev/$dev_name $?"
-				mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
-				if [ $? -ne 0 ]; then
-					mkqnx6fs -q /dev/$dev_name
-					mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
-					if [ $? -eq 0 ]; then
-						echo "format and mount /dev/$dev_name on /$mount_part_name successfully"
-					fi
+				echo "partition /dev/$dev_name mount failed, retry formatting" >> $logfile 2>&1
+				mkqnx6fs -q /dev/$dev_name
+				mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
+				if [ $? -eq 0 ]; then
+					echo "format and mount /dev/$dev_name on /$mount_part_name successfully" >> $logfile 2>&1
+					df -g /dev/$dev_name >> $logfile 2>&1
+				else
+					echo "partition /dev/$dev_name mounting failed!!!" >> $logfile 2>&1
 				fi
+			else
+				echo "mounting /dev/$dev_name on /$mount_part_name successfully" >> $logfile 2>&1
+				df -g /dev/$dev_name >> $logfile 2>&1
 			fi
 		else
-			echo "qtd mount $mount_part_name dev_name=$dev_name"
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> $logfile 2>&1
 			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
 			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
 		fi
+		echo "******** end mounting partition $mount_part_name ********" >> $logfile 2>&1
+	elif [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "ro" ]; then
+		echo "******** start mounting partition $mount_part_name ********" >> $logfile 2>&1
+		if [ "$2" != "qtd" ]; then
+			chkqnx6fs -sp /dev/$dev_name >> $logfile 2>&1
+			if [ $? -eq 0 ]; then
+				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> $logfile 2>&1
+			else
+				echo "partition /dev/$dev_name chkqnx6fs failed" >> $logfile 2>&1
+				mkqnx6fs -q /dev/$dev_name
+			fi
+			mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
+			df -g /dev/$dev_name >> $logfile 2>&1
+		else
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> $logfile 2>&1
+			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
+			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+		fi
+		echo "******** end mounting partition $mount_part_name ********" >> $logfile 2>&1
 	fi
 }
 
@@ -122,25 +167,42 @@ function mount_all
 	if [ "$qtd_enable_ret" -eq 1 ]; then
 		mount_part system"$slot_suffix" qtd
 	else
-		mount_part system"$slot_suffix"
+		mount_part system"$slot_suffix" ro
 	fi
-	mount_part log
+	mount_part log rw
 	record_timestamp mount
-	mount_part app"$slot_suffix"
-	mount_part middleware"$slot_suffix"
-	mount_part basesystem"$slot_suffix"
-	mount_part app_param
-	mount_part map
-	mount_part reserved
-	mount_part ota
-	mount_part userdata
-	mount_part backhaul
+	mount_part app"$slot_suffix" rw
+	mount_part middleware"$slot_suffix" rw
+	mount_part basesystem"$slot_suffix" rw
+	mount_part app_param rw
+	mount_part map rw
+	mount_part reserved rw
+	mount_part ota rw
+	mount_part userdata rw
+	mount_part backhaul rw
 	mount -ur /app
 	rm -rf /userdata/tmp
 	mkdir -p /userdata/tmp
 	mkdir -p /log/coredump/
 	rm -rf /tmp/initrc.pid
 	touch /tmp/initrc.pid
+}
+
+function mount_recovery
+{
+	qtd_enable
+	qtd_enable_ret=$?
+
+	get_slot_suffix
+	if [ "$qtd_enable_ret" -eq 1 ]; then
+		mount_part system"$slot_suffix" qtd
+	else
+		mount_part system"$slot_suffix" ro
+	fi
+	mount_part log rw
+	mount_part userdata rw
+	mkdir -p /ota
+	mkdir -p /log/coredump/
 }
 
 function create_mtd_alias
@@ -189,4 +251,8 @@ elif [ "$1" == "byname" ]; then
 	make_byname_links
 	cp -f /etc/version /userdata/version
 	secure_board_modify_vspi &
+elif [ "$1" == "recovery" ]; then
+	echo "Mounting in recovery mode..."
+	get_info
+	mount_recovery
 fi
