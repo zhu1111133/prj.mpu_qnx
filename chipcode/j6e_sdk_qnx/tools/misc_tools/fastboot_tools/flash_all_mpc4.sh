@@ -194,36 +194,6 @@ fastboot_flash_blk() {
         fastboot flash -S 32M basesystem_b "${img_dir}/basesystem.img"
     fi
 
-    if [ x"${slot_a}" == x"true" ];then
-        fastboot flash -S 32M bsw_a ${img_dir}/bsw.img
-    fi
-    if [ x"${slot_b}" == x"true" ];then
-        fastboot flash -S 32M bsw_b ${img_dir}/bsw.img
-    fi
-
-    if [ x"${slot_a}" == x"true" ];then
-        fastboot flash -S 32M asw_a ${img_dir}/asw.img
-    fi
-    if [ x"${slot_b}" == x"true" ];then
-        fastboot flash -S 32M asw_b ${img_dir}/asw.img
-    fi
-
-    if [ x"${slot_a}" == x"true" ];then
-        fastboot flash -S 32M sys_param_a ${img_dir}/sys_param.img
-    fi
-    if [ x"${slot_b}" == x"true" ];then
-        fastboot flash -S 32M sys_param_b ${img_dir}/sys_param.img
-    fi
-
-    if [ x"${slot_a}" == x"true" ];then
-        fastboot flash -S 32M firmware_a ${img_dir}/firmware.img
-    fi
-    if [ x"${slot_b}" == x"true" ];then
-        fastboot flash -S 32M firmware_b ${img_dir}/firmware.img
-    fi
-
-    fastboot flash -S 32M log ${img_dir}/log.img
-
 }
 
 fastboot_flash_app() {

@@ -175,33 +175,33 @@ int is_waitfor_done(char* path)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 void print_status(Service *local_services) {
-    printf("Service %s:\n", local_services->name);
-    printf("  PID: %d\n", local_services->pid);
-    printf("  Running: %d\n", local_services->is_running);
-    printf("  Affinity: %d\n", local_services->affinity);
-    printf("  Sched: %d %d\n", local_services->sched, local_services->priority);
-    printf("  Id: %d %d\n", local_services->uid, local_services->gid);
-    printf("  Type: %s\n", local_services->type_name);
-    printf("  Limit: %ld\n", local_services->limit_mem);
-    printf("  Dependencies: ");
+    osal_pr_info("Service %s:\n", local_services->name);
+    osal_pr_info("  PID: %d\n", local_services->pid);
+    osal_pr_info("  Running: %d\n", local_services->is_running);
+    osal_pr_info("  Affinity: %d\n", local_services->affinity);
+    osal_pr_info("  Sched: %d %d\n", local_services->sched, local_services->priority);
+    osal_pr_info("  Id: %d %d\n", local_services->uid, local_services->gid);
+    osal_pr_info("  Type: %s\n", local_services->type_name);
+    osal_pr_info("  Limit: %ld\n", local_services->limit_mem);
+    osal_pr_info("  Dependencies: ");
     if (local_services->dep_count == 0) {
-        printf("None");
+        osal_pr_info("None");
     } else {
         for (int j = 0; j < local_services->dep_count; j++) {
-            printf("%s ", local_services->dependencies[j]);
+            osal_pr_info("%s ", local_services->dependencies[j]);
         }
     }
-    printf("\n");
+    osal_pr_info("\n");
 
-    printf("  Depended on by: ");
+    osal_pr_info("  Depended on by: ");
     if (local_services->dep_count_reverse == 0) {
-        printf("None");
+        osal_pr_info("None");
     } else {
         for (int j = 0; j < local_services->dep_count_reverse; j++) {
-            printf("%s ", services[local_services->dependents[j]].name);
+            osal_pr_info("%s ", services[local_services->dependents[j]].name);
         }
     }
-    printf("\n");
+    osal_pr_info("\n");
     return;
 }
 
@@ -247,7 +247,7 @@ void handle_command(const char *cmd) {
                     return;
                 }
             }
-            printf("Service %s not found.\n", target);
+            osal_pr_info("Service %s not found.\n", target);
         }
     } else if (strcmp(operation, "stop") == 0) {
         if (strcmp(target, "all") == 0) {
@@ -273,18 +273,18 @@ void handle_command(const char *cmd) {
                             kill(services[i].pid, SIGKILL);
                             waitpid(services[i].pid, NULL, 0);
                             services[i].is_running = 0;
-                            printf("Service %s stopped.\n", services[i].name);
+                            osal_pr_info("Service %s stopped.\n", services[i].name);
                         }
                     }
                     return;
                 }
             }
-            printf("Service %s not found.\n", target);
+            osal_pr_info("Service %s not found.\n", target);
         }
     } else if (strcmp(operation, "close") == 0) {
         is_monitor = 0;
     } else {
-        printf("Invalid command: %s\n", cmd);
+        osal_pr_info("Invalid command: %s\n", cmd);
     }
 }
 
@@ -611,7 +611,7 @@ void start_service(Service *local_services) {
     posix_spawnattr_setxflags(&attr, flags);
     ret = posix_spawn(&local_services->pid, exec_args[0], NULL, &attr, exec_args, NULL);
     if (ret != 0) {
-        printf("posix_spawn: %s\n", strerror(ret));
+        osal_pr_info("posix_spawn: %s, exec_args: %s\n", strerror(ret), exec_args);
         local_services->is_running = false;
     }
 
@@ -854,7 +854,7 @@ void parse_init_rc(const char *filename) {
     //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
-        perror("Failed to open init.rc");
+        osal_pr_info("Failed to open init.rc");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
         exit(EXIT_FAILURE);
     }
@@ -1111,7 +1111,7 @@ void *service_control_thread(void *arg) {
 
     dispatch_t *dpp = dispatch_create();
     if (dpp == NULL) {
-        perror("dispatch_create failed");
+        osal_pr_info("dispatch_create failed");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
         exit(EXIT_FAILURE);
     }
@@ -1119,7 +1119,7 @@ void *service_control_thread(void *arg) {
     int id = resmgr_attach(dpp, &resmgr_attr, DEVICE_NAME, _FTYPE_ANY, 0,
                            &connect_funcs, &io_funcs, &io_attr);
     if (id == -1) {
-        perror("resmgr_attach failed");
+        osal_pr_info("resmgr_attach failed");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
         exit(EXIT_FAILURE);
     }
@@ -1129,7 +1129,7 @@ void *service_control_thread(void *arg) {
 
     while (1) {
         if (dispatch_block(ctp) == NULL) {
-            perror("dispatch_block failed");
+            osal_pr_info("dispatch_block failed");
             break;
         }
         dispatch_handler(ctp);
@@ -1267,16 +1267,16 @@ int main(int argc, char *argv[]) {
     }
 
     if (filename == NULL || sec_mode == -1) {
-        printf("filename or sec_mode lost\n");
+        osal_pr_info("filename or sec_mode lost\n");
         return -1;
     }
 
     if (sec_mode == 1) {
         is_secure = 1U;
-        printf("Open securepolicy\n");
+        osal_pr_info("Open securepolicy\n");
     }
 
-    printf("Filename: %s\nSec_Mode: %d\nMonitor_memory_mode: %d", filename, sec_mode, monitor_memory_mode);
+    osal_pr_info("Filename: %s\nSec_Mode: %d\nMonitor_memory_mode: %d", filename, sec_mode, monitor_memory_mode);
 
     qnx_drv_register_ops(&cdev, "initrc", 0, &fops);
 
@@ -1295,5 +1295,7 @@ int main(int argc, char *argv[]) {
     pthread_join(monitor_service_thread, NULL);
     pthread_join(control_thread, NULL);
     pthread_join(heartbeat_service_thread, NULL);
+    osal_pr_info("testinitrc exist!\n");
+
     return 0;
 }

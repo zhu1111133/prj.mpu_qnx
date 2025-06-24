@@ -41,33 +41,70 @@
 }
 
 [+script] .script = {
+	display_msg ">Starting BOSCH J6 board ..."
 	# Initialise the console
 	procmgr_symlink ../../proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
 
 	# Setup Environment variables
 	ENV=/etc/profile
 
-	LOGLEVEL=3
+	slogger2 -s512k
+	LOGLEVEL=7
 	QH_LOG_CONFIG_CTX=all:slog2=info
 	QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 
-	secpolgenerate
+	pipe
+
+	######################################################################
+	## UFS flash driver
+	#######################################################################
+	display_msg ">Starting boardinfo ..."
+	boardinfo &
+
+	display_msg ">Starting pinmux configuration ..."
+	on -w /bin/devmem /bin/pinctrl.sh &
+	waitfor /tmp/ufs_pinmux.done
+
+	display_msg ">Starting devb-ufs ..."
+	devb-ufs ufs hc=hobot-j6x,ioport=0x39410000,irq=203,wb=on blk naming=0#@
+	waitfor /dev/hd0
+	waitfor /sys/class/boardinfo
+	/etc/init.d/mountall.sh mount
+	#devb-sdmmc-hobotj6x sdio addr=0x394e0200,irq=197,emmc disk name=mmc@0
+
+	#secpolpush
+
+	#######################################################################
+	## SERIAL driver
+	#######################################################################
+	display_msg "Starting serial driver (/dev/ser1) ..."
+
+	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394a0000^2,185
+	display_msg "Starting serial driver (/dev/ser2) ..."
+	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394b0000^2,186
+	waitfor /dev/ser2 4
+	reopen /dev/ser2
+	display_msg "Starting serial driver (/dev/ser3) ..."
+	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394c0000^2,187
+	display_msg "Starting serial driver (/dev/ser4) ..."
+	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394d0000^2,188
 
 	#######################################################################
 	## INITRC
 	#######################################################################
-	testinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
-
-	reopen /dev/ser2
+	
+	testinitrc -f /etc/slm/init_qnx.rc -m 0 &
 
 	waitfor /dev/service_ctl 10
+	[+session] ksh &
 
+	start_sshd
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
 	pfctl -e
 
-	[+session] ksh &
+	
 
 	# For uptime command
 	touch /var/log/utmp
@@ -140,27 +177,17 @@ name=spi0
 base=0x39800000
 irq=195
 input_clock=200000000
-bs=cs_max=2,dma_rx_chan=8,dma_tx_chan=9
+bs=cs_max=1,dma_rx_chan=8,dma_tx_chan=9
 dma_attach_opts=typed_mem=sysram
-dma_thld=8
+dma_thld=2
 
 [dev]
 parent_busno=0
 devno=0
 name=dev0
 clock_rate=5000000
-cpha=1
-cpol=1
-bit_order=msb
-word_width=8
-
-[dev]
-parent_busno=0
-devno=1
-name=dev1
-clock_rate=5000000
-cpha=1
-cpol=1
+cpha=0
+cpol=0
 bit_order=msb
 word_width=8
 
@@ -170,19 +197,19 @@ name=spi1
 base=0x39810000
 irq=196
 input_clock=200000000
-bs=cs_max=2,loopback,dma_rx_chan=10,dma_tx_chan=11
+bs=cs_max=1,dma_rx_chan=10,dma_tx_chan=11
 dma_attach_opts=typed_mem=sysram
-dma_thld=8
+dma_thld=2
 
 [dev]
 parent_busno=1
 devno=0
 name=dev0
 clock_rate=5000000
-cpha=1
-cpol=1
+cpha=0
+cpol=0
 bit_order=msb
-word_width=32
+word_width=8
 
 }
 
@@ -453,6 +480,7 @@ qnxuser:x:1000
 [uid=0 gid=0 type=dir dperms=0755] /ota
 [uid=0 gid=0 type=dir dperms=0755] /userdata
 [uid=0 gid=0 type=dir dperms=0755] /backhaul
+[uid=0 gid=0 type=dir dperms=0755] /log
 
 ################################################################################################
 ## Shared libraries for logging and debugging
@@ -577,6 +605,8 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/testinitrc=../../../install/aarch64le/sbin/testinitrc
 [uid=0 gid=0 perms=755] /bin/bash=../../../install/aarch64le/bin/bash
+
+[uid=0 gid=0 perms=0744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
 
 ###########################################################################
 ## tools
@@ -814,7 +844,6 @@ libiconv.so.1
 [type=link] /usr/bin/xxd=/usr/bin/toybox
 [type=link] /usr/bin/yes=/usr/bin/toybox
 [type=link] /usr/bin/zcat=/usr/bin/toybox
-
 
 # Create a profile so telnet sessions will get environment variables
 /etc/profile={
