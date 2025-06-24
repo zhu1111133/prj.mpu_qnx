@@ -1,0 +1,76 @@
+menu "Bosch Pakcage Configurations"
+
+menu "vrtes"
+
+config HB_COMP_VRTES
+    bool "Build package vrtes"
+    default y
+
+#source "boschadpter/packages/vrte/Kconfig"
+
+#source "boschadpter/packages/diag/Kconfig"
+
+#source "boschadpter/packages/esm/Kconfig"
+
+#source "boschadpter/packages/inc/Kconfig"
+
+#source "boschadpter/packages/ota/Kconfig"
+
+#source "boschadpter/packages/variant/Kconfig"
+
+#source "boschadpter/packages/logServer/Kconfig"
+
+#source "boschadpter/packages/timesync/Kconfig"
+
+#source "boschadpter/packages/lcm/Kconfig"
+
+#source "boschadpter/packages/prd/Kconfig"
+
+#source "boschadpter/packages/fdbus/Kconfig"
+
+#source "boschadpter/packages/hwmonitor/Kconfig"
+
+#source "boschadpter/packages/dvdiag/Kconfig"
+
+#source "boschadpter/packages/camera/Kconfig"
+
+#source "boschadpter/packages/hbmdecrypt/Kconfig"
+
+endmenu
+
+menu "dbg"
+
+config HB_COMP_DBG
+    bool "Build debug tools"
+    default y
+
+#source "boschadpter/packages/pstack/Kconfig"
+
+endmenu
+
+#source "boschadpter/packages/lion_app/Kconfig"
+
+#source "boschadpter/packages/fdbus/Kconfig"
+
+#source "boschadpter/packages/rtsp/Kconfig"
+
+endmenu
+
+
+menu "secm"
+
+#config HB_COMP_SECM
+#    bool "Build package SecManager"
+#    default y
+
+#source "boschadpter/packages/secm/Kconfig"
+
+
+
+endmenu
+
+menu "rb_mt"
+
+source "boschadpter/packages/rb_mt/Kconfig"
+
+endmenu
