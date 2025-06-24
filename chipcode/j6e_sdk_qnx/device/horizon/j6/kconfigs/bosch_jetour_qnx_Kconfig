@@ -6,35 +6,35 @@ config HB_COMP_VRTES
     bool "Build package vrtes"
     default y
 
-source "boschadpter/packages/vrte/Kconfig"
+#source "boschadpter/packages/vrte/Kconfig"
 
-source "boschadpter/packages/diag/Kconfig"
+#source "boschadpter/packages/diag/Kconfig"
 
-source "boschadpter/packages/esm/Kconfig"
+#source "boschadpter/packages/esm/Kconfig"
 
-source "boschadpter/packages/inc/Kconfig"
+#source "boschadpter/packages/inc/Kconfig"
 
-source "boschadpter/packages/ota/Kconfig"
+#source "boschadpter/packages/ota/Kconfig"
 
-source "boschadpter/packages/variant/Kconfig"
+#source "boschadpter/packages/variant/Kconfig"
 
-source "boschadpter/packages/logServer/Kconfig"
+#source "boschadpter/packages/logServer/Kconfig"
 
-source "boschadpter/packages/timesync/Kconfig"
+#source "boschadpter/packages/timesync/Kconfig"
 
-source "boschadpter/packages/lcm/Kconfig"
+#source "boschadpter/packages/lcm/Kconfig"
 
-source "boschadpter/packages/prd/Kconfig"
+#source "boschadpter/packages/prd/Kconfig"
 
-source "boschadpter/packages/fdbus/Kconfig"
+#source "boschadpter/packages/fdbus/Kconfig"
 
-source "boschadpter/packages/hwmonitor/Kconfig"
+#source "boschadpter/packages/hwmonitor/Kconfig"
 
-source "boschadpter/packages/dvdiag/Kconfig"
+#source "boschadpter/packages/dvdiag/Kconfig"
 
-source "boschadpter/packages/camera/Kconfig"
+#source "boschadpter/packages/camera/Kconfig"
 
-source "boschadpter/packages/hbmdecrypt/Kconfig"
+#source "boschadpter/packages/hbmdecrypt/Kconfig"
 
 endmenu
 
@@ -59,11 +59,11 @@ endmenu
 
 menu "secm"
 
-config HB_COMP_SECM
-    bool "Build package SecManager"
-    default y
+#config HB_COMP_SECM
+#    bool "Build package SecManager"
+#    default y
 
-source "boschadpter/packages/secm/Kconfig"
+#source "boschadpter/packages/secm/Kconfig"
 
 
 
