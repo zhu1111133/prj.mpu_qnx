@@ -59,14 +59,14 @@
 	######################################################################
 	## UFS flash driver
 	#######################################################################
-        display_msg ">Starting boardinfo ..."
+	display_msg ">Starting boardinfo ..."
 	boardinfo &
 
-        display_msg ">Starting pinmux configuration ..."
-        on -w /bin/devmem /bin/pinctrl.sh &
-        waitfor /tmp/ufs_pinmux.done
+	display_msg ">Starting pinmux configuration ..."
+	on -w /bin/devmem /bin/pinctrl.sh &
+	waitfor /tmp/ufs_pinmux.done
 
-        display_msg ">Starting devb-ufs ..."
+	display_msg ">Starting devb-ufs ..."
 	devb-ufs ufs hc=hobot-j6x,ioport=0x39410000,irq=203,wb=on blk naming=0#@
 	waitfor /dev/hd0
 	waitfor /sys/class/boardinfo
@@ -85,7 +85,7 @@
 	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394b0000^2,186
 	waitfor /dev/ser2 4
 	reopen /dev/ser2
-        display_msg "Starting serial driver (/dev/ser3) ..."
+	display_msg "Starting serial driver (/dev/ser3) ..."
 	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394c0000^2,187
 	display_msg "Starting serial driver (/dev/ser4) ..."
 	devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394d0000^2,188
@@ -97,7 +97,7 @@
 	testinitrc -f /etc/slm/init_qnx.rc -m 0 &
 
 	waitfor /dev/service_ctl 10
-        [+session] ksh &
+	[+session] ksh &
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
 	pfctl -e
