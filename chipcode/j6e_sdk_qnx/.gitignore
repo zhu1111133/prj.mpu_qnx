@@ -1,7 +1,6 @@
 .repo/
 out/
-install/
-build_tools/
-hbre/
-test/
-external/
+.config
+.config.old
+.vscode/
+.gitignore
