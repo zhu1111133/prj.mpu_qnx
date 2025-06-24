@@ -1,0 +1,9 @@
+app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh  tr_1v_raw_cim0_ddr_4k_dummystd_vpg config_TX0_VPG_LOOP_MAX96717_MAX96712_CPHY -r 10000
+app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh  tr_1v_raw_cim0_ddr_4k_dummystd_vpg config_TX1_VPG_LOOP_MAX96717_MAX96712_CPHY -r 10000
+
+
+#环视TX
+
+/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh tr_1v_yuv_cim0_ddr_1080p_dummystd_vpg config_TX0_VPG_LOOP_MAX96717_MAX96712_CPHY t33554432 
+
+/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh tr_1v_yuv_cim0_ddr_1080p_dummystd_vpg config_TX1_VPG_LOOP_MAX96717_MAX96712_CPHY t33554432

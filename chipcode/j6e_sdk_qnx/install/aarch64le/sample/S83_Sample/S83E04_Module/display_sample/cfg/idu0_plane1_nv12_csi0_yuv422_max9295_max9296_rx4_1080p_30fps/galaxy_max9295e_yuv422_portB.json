@@ -1,0 +1,35 @@
+{
+	"port_number": 1,
+	"bus_num": [4, 4],
+	"interface_type": 3,
+	"port_0": {
+		"width": 1920,
+		"height": 1080,
+		"fps": 30,
+		"format": "yuv422"
+	},
+	"serial": {
+		"serial_addr": "0x40",
+		"serial_name": "max9295",
+		"work_mode": 1,
+                "pin_ctrl":[
+                        [
+                                {
+                                        "gpio_pin": 501,
+                                        "gpio_level": 1,
+                                        "power_delay": 10
+                                },
+                                {
+                                        "gpio_pin": 499,
+                                        "gpio_level": 1,
+                                        "power_delay": 10
+                                },
+                                {
+                                        "gpio_pin": 479,
+                                        "gpio_level": 1,
+                                        "power_delay": 10
+                                }
+                        ]
+                ]
+	}
+}

@@ -1,0 +1,13 @@
+{
+        "global": {
+                "diag_disable": 0
+        },
+        "txser_0": {
+                "txser_name": "tmax9295e",
+                "txser_addr": "0x40",
+                "bus_select": 4,
+                "extra_mode": 9,
+                "gpio_enable": 430,
+                "txser_gpio": [509, 510]
+        }
+}
