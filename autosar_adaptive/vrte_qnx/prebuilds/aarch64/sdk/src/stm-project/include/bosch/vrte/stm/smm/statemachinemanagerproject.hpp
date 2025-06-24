@@ -42,7 +42,7 @@ class CIEventHandler;
 namespace persistency
 {
 class CIPersistencyHandler;
-}   // namespace persistency
+}  // namespace persistency
 namespace smm
 {
 
@@ -59,10 +59,10 @@ public:
     /// @param f_ecucfg        Reference to ConfigManager.
     /// @param f_persistency   Reference to Persistency Handler
     /// @param f_subsystemName Unique name of the STM subsystem.
-    CStateMachineManagerProject(eh::CIEventHandler&      f_eh,
-                                ecucfg::CIConfigManager& f_ecucfg,
+    CStateMachineManagerProject(eh::CIEventHandler&                f_eh,
+                                ecucfg::CIConfigManager&           f_ecucfg,
                                 persistency::CIPersistencyHandler& f_persistency,
-                                const String&            f_subsystemName);
+                                const String&                      f_subsystemName);
 
     /// @brief          Called to destroy the CStateMachineManagerProject object.
     ~CStateMachineManagerProject() override;
@@ -211,21 +211,26 @@ protected:
     void updateSotaStateMachineList(const String& f_data);
 
 private:
-
     /// @brief  Verifies via if an update session is active already since startup phase,
     ///         and if so requests the Controller to switch to ContinueUpdate state instead
     ///         of continue normal startup.
-    ///         An ongoing update session at startup can happen if the UCM requested a 
+    ///         An ongoing update session at startup can happen if the UCM requested a
     ///         ResetMachine() or if hard reset was triggered, e.g. low voltage.
     void selectStartupMode();
 
-    /// @brief  Verifies via the persisted update_session value if an update session is ongoing 
+    /// @brief  Verifies via the persisted update_session value if an update session is ongoing
     ///         already since startup phase.
     ///         This can happen if the UCM requested a ResetMachine() or if hard reset was
     ///         triggered, e.g. low voltage.
     /// @return returns false, if no update session persisted OR if
     ///         reading from persistency failed.
     bool isOngoingUpdateSession();
+
+    /// @brief Verifies if during the same recovery phase of the same StateMachine got more than the expected maximum number
+    ///         of identical consecutive recovery requests.
+    /// @param  f_identicalConsecutiveErrorRecoveriesCounter current counter value from a StateMachine
+    /// @return true if the counter value is higher as the defined threshold
+    bool isThresholdIdenticalErrorRecoveryRequestOverpassed(const uint16_t& f_identicalConsecutiveErrorRecoveriesCounter);
 
     /// @brief Process the action items for controller if MachineFG.
     ///
@@ -269,6 +274,11 @@ private:
     /// @param f_data  Optional string data.
     void handleSOTAEvents(uint64_t f_event, const String& f_data);
 
+    /// @brief Handle EcuReset related events
+    /// @param f_event Received event.
+    /// @param f_data  Optional string data.
+    void handleEventEcuReset(uint64_t f_event, const String& f_data);
+
 protected:
     /// @brief Mapping the name of state machine to CStateMachine and CTransitionTable
     Map<String, StateMachineMap> m_stateMachines;
@@ -285,8 +295,14 @@ protected:
     // Whether SOTA is currently active and all restart/shutdown trigger have to be rejected.
     bool m_updateActive = false;
 
+    // Whether a diagnostic session is active or not due to ecu reset call.
+    bool m_diagnosticSessionActive = false;
+
     // Boolean for alive supervision. If it's false then SMM is in an unrecoverable state.
     bool m_sendAliveTokenResponse{true};
+
+    // Boolean for tracing the status of the Controller. False by default; Controller has not started yet
+    bool m_initStarted{false};
 
     // Vector with all the state machines involved in an update session
     Vector<String> m_inSotaStateMachines;
@@ -300,9 +316,16 @@ protected:
 
     String                  m_controllerName;
     static constexpr size_t MIN_SPLIT_SIZE{2U};
+    // coverity[autosar_cpp14_a0_1_1_violation:FALSE] variable is used, but Coverity does not detect all references
     static constexpr size_t MAX_SPLIT_SIZE{3U};
 
     Vector<String> m_actionItemSplit;
+
+    /// @brief Since PHM and EXM can report the same ExecutionErrorEvent almost simultaneously, 
+    ///         some tolerance in regards identical recovery requests is needed.
+    ///         Current threshold value considers a maximum of 2 times reporting the same error
+    ///         by PHM and EXM during the same recovery phase.
+    static constexpr uint8_t THRESHOLD_IDENTICAL_CONSECUTIVE_RECOVERY_REQUESTS{static_cast<uint8_t>(4)};
 };
 
 }  // namespace smm

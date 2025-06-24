@@ -485,6 +485,9 @@ function(vrteb_generate_flatcfg)
     # create the options file for vrte_fs
     set(optionsFile ${CMAKE_CURRENT_BINARY_DIR}/vbtemp/vrte_fs_${flatcfg_lib}.opt)
     
+    ## set the temp file inorder to call the flatcfg generator ##
+    set(vrteFsStampBuild ${CMAKE_CURRENT_BINARY_DIR}/vbtemp/${flatcfg_lib}.stamp)  
+    
     vrtefs_version_validation(version_validate_flag)
     if(NOT ${version_validate_flag})
         set(flatc_depend ${flatcfg_lib}_gen)
@@ -504,7 +507,7 @@ function(vrteb_generate_flatcfg)
         # this folder structure is using in older functionality
         set(baseoutputdir ${baseoutputdir}/flatc)
         message(STATUS "vrte_fs flatc config files are geneated in : ${baseoutputdir}")
-        set(flatc_depend ${baseoutputdir})
+        set(flatc_depend ${vrteFsStampBuild} ${baseoutputdir})
         vrteb_rb_generate_options_file(OUTDIR ${baseoutputdir} 
                                        OUTFILE ${optionsFile} 
                                        COMMAND "flatc" 
@@ -520,12 +523,13 @@ function(vrteb_generate_flatcfg)
                                        )                                   
     endif()
     
-    set(VRTE_FS_EXE_COMMAND "${VRTE_FS_PROCESSOR_CLI_EXE}" "@${optionsFile}")
+    set(VRTE_FS_EXE_COMMAND "${VRTE_FS_PROCESSOR_CLI_EXE}" "@${optionsFile}")  
     
     # Invoking the vrte_fs flatbuffers for generating schema and json files
      add_custom_command(
-           OUTPUT ${baseoutputdir}
+           OUTPUT ${vrteFsStampBuild} ${baseoutputdir}
            COMMAND ${CMAKE_COMMAND} -DNAME_TOOL="vrte_fs_processor_cli" -DCONTINUE_ON_ERROR="${VRTEB_CONTINUE_ON_ERROR}" -P "${VRTEB_FS_CLI_HOME}/../scripts/vrteb_exec_tool.cmake" "${VRTE_FS_EXE_COMMAND}" 
+           COMMAND ${CMAKE_COMMAND} -E touch ${vrteFsStampBuild} 
            DEPENDS ${dsl} ${dsls} ${arxml_files}
            COMMENT "Start ecucfg flatbuffers generation"
            VERBATIM     
@@ -535,7 +539,7 @@ function(vrteb_generate_flatcfg)
      if(NOT ${version_validate_flag})   
         add_custom_target(${flatcfg_lib}_gen 
                 COMMAND ${CMAKE_COMMAND} -DOUTDIR=${baseoutputdir} -DFLAGS=${flags} -DINCLUDES=${includes} -P "${VRTEB_FS_CLI_HOME}/../scripts/vrteb_exec_flatcfg.cmake"
-                DEPENDS ${baseoutputdir}
+                DEPENDS ${vrteFsStampBuild} ${baseoutputdir}
                 COMMENT "flatbuffers header and binary generation"
                 VERBATIM
                 )
@@ -551,7 +555,7 @@ function(vrteb_generate_flatcfg)
     if("${version_validate_flag}" AND "${VRTEB_FLATC_BIN_COMPATIBILITY_MODE}")   
         add_custom_target(${flatcfg_lib}_gen_cp 
             COMMAND ${CMAKE_COMMAND} -DOUTDIR=${baseoutputdir} -P "${VRTEB_FS_CLI_HOME}/../scripts/vrteb_exec_flatcfg_bw.cmake"
-            DEPENDS ${baseoutputdir}
+            DEPENDS ${vrteFsStampBuild} ${baseoutputdir}
             COMMENT "Copying flatbuffers binaries to output dir"
             VERBATIM
             )

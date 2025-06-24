@@ -96,6 +96,8 @@ enum class PerErrc : ara::core::ErrorDomain::CodeType
     kInvalidOpenMode = 17,
     /// SetFileSize tried to set a new size that is bigger than the current file size.
     kInvalidSize = 18,
+    /// Authentication failed.
+    kAuthenticationFailed = 19,
 
     /// Additional VRTE specific generic error codes
 
@@ -107,10 +109,6 @@ enum class PerErrc : ara::core::ErrorDomain::CodeType
     kExtInternal = 258,
     /// The feature has not been implemented
     kExtNotImplemented = 259,
-    // Recovery failed, reset required
-    kExtRecoveryFailed = 267,
-    // Recovery was partially successful, reset is required for some files
-    kExtPartialRecovery = 268,
 
     /// Additional VRTE specific config error codes
     ///   These error codes are only raised during initialisation when the config is loaded, and are not raised at runtime.
@@ -127,8 +125,15 @@ enum class PerErrc : ara::core::ErrorDomain::CodeType
     kExtConfigInconsistent = 264,
     /// Field value expected to be set is missing from the configuration (this may include empty strings).
     kExtConfigFieldNotSet = 265,
+    /// Buffer provided for serialization or deserialization is not large enough.
+    kExtBufferTooSmall = 266,
+    // Recovery failed, reset required
+    kExtRecoveryFailed = 267,
+    // Recovery was partially successful, reset is required for some files
+    kExtPartialRecovery = 268,
     /// An Over flow error occurred in the error check of the arithmetic operation.
-    kExtArithmeticOverflow = 266
+    kExtArithmeticOverflow = 269,
+
 };
 
 /// @brief Exception type thrown by Persistency.
@@ -170,6 +175,7 @@ static constexpr char msgInvalidPosition[]        = { "SetPosition tried to move
 static constexpr char msgIsEof[]                  = { "The application tried to read from the end of the file or from an empty file" };
 static constexpr char msgInvalidOpenMode[]        = { "Opening a file failed because the requested combination of OpenModes is invalid" };
 static constexpr char msgInvalidSize[]            = { "SetFileSize tried to set a new size that is bigger than the current file size" };
+static constexpr char msgAuthenticationFailed[]   = { "Authentication failed" };
 static constexpr char msgUnknownError[]           = { "Unknown error" };
 
 static constexpr char msgExtGeneric[]             = { "Generic internal error" };
@@ -186,6 +192,8 @@ static constexpr char msgExtConfigAmbiguous[]               = { "Configuration f
 static constexpr char msgExtConfigInconsistent[]            = { "Multiple configuration fields representing the same information with different values exist" };
 static constexpr char msgExtConfigFieldNotSet[]             = { "Configuration field expected to be set is null or empty" };
 static constexpr char msgExtArithmeticOverflowFailed[]      = { "An over flow error occurred in the error check of the arithmetic operation" };
+
+static constexpr char msgExtBufferTooSmall[]   = { "Buffer provided for serialization or deserialization is not large enough" };
 
 // clang-format on
 }  // namespace internal
@@ -342,6 +350,11 @@ public:
                 retVal = internal::msgInvalidSize;
                 break;
             }
+            case PerErrc::kAuthenticationFailed:
+            {
+                retVal = internal::msgAuthenticationFailed;
+                break;
+            }
             case PerErrc::kExtGeneric:
             {
                 retVal = internal::msgExtGeneric;
@@ -405,6 +418,11 @@ public:
             case PerErrc::kExtArithmeticOverflow:
             {
                 retVal = internal::msgExtArithmeticOverflowFailed;
+                break;
+            }
+            case PerErrc::kExtBufferTooSmall:
+            {
+                retVal = internal::msgExtBufferTooSmall;
                 break;
             }
             default:

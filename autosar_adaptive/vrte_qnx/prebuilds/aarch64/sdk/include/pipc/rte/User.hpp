@@ -137,22 +137,18 @@ public:
      */
     void onProviderOnline(Socket& socket, Port port) override
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         onProviderOnline(socket, port, utils::NoLock{});
     }
 
     /** @brief Inform the app that a Provider has become unavailable. */
     void onProviderOffline() override
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         if (getSessionLayer().getState() != protocol::LayerState::kInvalid)
         {
             protocol::ForwardNotification<static_cast<size_t>(
@@ -163,11 +159,9 @@ public:
     /** @brief Inform the app that a socket has become unavailable. */
     void onSocketOffline(Socket& socket) override
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         if ((getNetworkLayer().getSocket() == &socket)
             && (getSessionLayer().getState() != protocol::LayerState::kInvalid))
         {
@@ -191,9 +185,7 @@ public:
     /**
      * @brief Function to initialize the user.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false)
     void init(bool) override
     {
         // Nothing to do for a default user..
@@ -260,11 +252,9 @@ private:
             auto resultRegister = runtime_.registerUser(*this);
             if (resultRegister != ReturnCode::kOk)
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
                 PIPC_LOG_ERROR() << "Couldn't register User with ProviderId " << providerId.toString()
-                                 << ". Error: " << ToString(resultRegister) ;
-                // clang-format on
+                                 << ". Error: " << ToString(resultRegister);
 
                 dispatcher.unregisterCbk(port);
                 getTransportLayer().setSrcPort(transport::INVALID_PORT);
@@ -272,10 +262,8 @@ private:
         }
         else
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Couldn't register User with ProviderId " << providerId.toString() ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Couldn't register User with ProviderId " << providerId.toString();
         }
     }
 
@@ -288,18 +276,14 @@ private:
     /** @brief Receive a control msg. */
     void receive(network::Socket& socket, protocol::Placeholder& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         auto resultReceive = endpoint_.receive(msg, socket);
         if (resultReceive != ReturnCode::kOk)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_WARN() << "Error in receiving a message: " << ToString(resultReceive) ;
-            // clang-format on
+            PIPC_LOG_WARN() << "Error in receiving a message: " << ToString(resultReceive);
         }
     }
 
@@ -320,16 +304,12 @@ private:
      */
     void receiveData()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
         PIPC_LOG_WARN() << "User " << getSessionLayer().getProviderId().toString() << ": Unexpected data msg received.";
-        // clang-format on
     }
 
 protected:
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect)
     /** @brief Mutex for critical sections. */
     mutable Mutex mutex_;
     /** @brief Endpoint info. */

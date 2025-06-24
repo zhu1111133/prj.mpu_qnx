@@ -469,6 +469,141 @@
                           <GID>safeMemoryInMB</GID>
                           <MIN>5</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>loadDiagMonitorIf</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">loadDiagMonitorIf</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Optional attribute. If set to false, DiagnosticMonitor functionality in StateManagement will be disabled. By default the functionality is enabled. Default: True </L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>loadDiagMonitorIf</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>loadEcuResetIf</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">loadEcuResetIf</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Optional attribute. If set to false, EcuReset functionality in StateManagement will be disabled. By default the functionality is enabled. Default: True </L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>loadEcuResetIf</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>loadNetworkStateIf</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">loadNetworkStateIf</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Optional attribute. If set to false, NetworkState functionality in StateManagement will be disabled. By default the functionality is enabled. Default: True </L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>loadNetworkStateIf</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>loadUpdateAllowedIfAndUpdateRequestIf</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">loadUpdateAllowedIfAndUpdateRequestIf</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Optional attribute. If set to false, UpdateAllowed and UpdateRequest functionality in StateManagement will be disabled. By default the functionality is enabled. Default: True </L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>loadUpdateAllowedIfAndUpdateRequestIf</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>loadPhmRecoveryIf</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">loadPhmRecoveryIf</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Optional attribute. If set to false, PhmRecovery functionality in StateManagement will be disabled. By default the functionality is enabled. Default: True </L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>loadPhmRecoveryIf</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
                     <SDG-CLASS>

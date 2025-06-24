@@ -35,7 +35,7 @@
                               <L-1 L="FOR-ALL">COM ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">The Id of the Provided Service Instance</L-1>
+                              <L-1 L="FOR-ALL">The Id of the Provided Service Instance in a range from 0 to 4294967294 (0xFFFF FFFE). The value 4294967295 (0xFFFF FFFF) is reserved for ALL_INSTANCE_IDS, which is not valid for the provider.</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -44,7 +44,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>Service-Instance-Id</GID>
-                          <MIN>1</MIN>
+                          <MAX>4294967294</MAX>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -55,7 +56,7 @@
                       <ATTRIBUTES>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>requiredServiceInstanceId</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
+                          <CATEGORY>STRING</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">COM</L-1>
@@ -70,7 +71,7 @@
                               <L-1 L="FOR-ALL">COM ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">The required Service Instance Id.</L-1>
+                              <L-1 L="FOR-ALL">The required Service Instance Id in a range from 0 to 4294967294 (0xFFFF FFFE), or "ALL".</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -79,7 +80,7 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>Service-Instance-Id</GID>
-                          <MIN>1</MIN>
+                          <PATTERN>^(?:ALL|([0-9]|[1-9][0-9]{0,8}|1[0-9]{9}|2[0-9]{9}|3[0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-5]))$</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -114,7 +115,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>Service-Id</GID>
-                          <MIN>1</MIN>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -149,7 +151,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>Event-Id</GID>
-                          <MIN>1</MIN>
+                          <MAX>32767</MAX>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -184,7 +187,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>Method-Id</GID>
-                          <MIN>1</MIN>
+                          <MAX>32767</MAX>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -549,6 +553,42 @@
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4RequiredSomeipServiceInstance</SHORT-NAME>
+                      <GID>VRTE</GID>
+                      <EXTENDS-META-CLASS>RequiredSomeipServiceInstance</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>client_id</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">COM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">client_id</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">HADL/xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">COM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Unique identifier of the client which calls the Client Server Operation(The value range must be in the range 0 to 65535 and Unique value)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>client_id</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
                   </SDG-CLASSES>
                 </SDG-DEF>
               </ELEMENTS>
@@ -559,3 +599,4 @@
     </AR-PACKAGE>
   </AR-PACKAGES>
 </AUTOSAR>
+

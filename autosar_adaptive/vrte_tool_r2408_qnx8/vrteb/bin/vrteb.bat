@@ -97,7 +97,7 @@ rem #######################################
 
 
 rem ## Set target specific paths
-set RB_VRTE_VERSION=R24-10
+set RB_VRTE_VERSION=R25-03
 set RB_VRTE_6i_HOME=C:\VRTE\%RB_VRTE_VERSION%
 set RB_VRTE_6i_SDKS=%RB_VRTE_6i_HOME%\SDKs
 
@@ -136,7 +136,10 @@ echo.
 
 if not exist %RB_VRTEB_JAVA_JRE_HOME% (echo.Path to jave jre '%RB_VRTEB_JAVA_JRE_HOME%' doesn't exist, set RB_VRTEB_JAVA_JRE_HOME do define one.)
 
-rem TODO -Dcom.bosch.vrte.build.arch_config_path=%RB_VRTE_BUILD_HOME%\compiler_suites\win
+
+rem # If no additional arguments are defined then set the heap min and max allocation memory
+if not defined VRTEB_ADDITIONAL_JAVA_ARGS (set VRTEB_ADDITIONAL_JAVA_ARGS=-Xms128m -Xmx4096m)
+
 %RB_VRTEB_JAVA_JRE_HOME%\bin\java.exe %VRTEB_ADDITIONAL_JAVA_ARGS% -Dcom.bosch.vrte.build.arch_config_path=%RB_VRTE_BUILD_HOME%\compiler_suites\win -Dcom.bosch.vrte.build.build_config_file=%RB_VRTE_BUILD_HOME%\vrteb_win.config -jar %RB_VRTE_BUILD_HOME%\_vrteb.jar %~1
 
 goto :exit

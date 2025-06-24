@@ -16,7 +16,7 @@
 #ifndef ARA_CORE_PMR_INTERNAL_NEW_DELETE_MEMORY_RESOURCE_H_
 #define ARA_CORE_PMR_INTERNAL_NEW_DELETE_MEMORY_RESOURCE_H_
 
-#include "../memory_resource.h"
+#include "ara/core/pmr/memory_resource.h"
 
 namespace ara {
 namespace core {
@@ -57,7 +57,7 @@ class new_delete_memory_resource final : public memory_resource {
     void do_deallocate(void* p, std::size_t bytes, std::size_t alignment) noexcept override {
         (void)bytes;
         (void)alignment;
-        ::operator delete(p, std::nothrow);  // operator delete is noexcept since c++11
+        ::operator delete(p);  // operator delete is noexcept since c++11
     }
 
     /// @brief Compares whether this memory resource is equal to another.

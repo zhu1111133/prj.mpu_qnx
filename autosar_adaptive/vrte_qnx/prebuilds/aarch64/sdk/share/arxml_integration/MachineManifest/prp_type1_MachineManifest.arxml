@@ -28,15 +28,15 @@
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Network</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Console</LOG-SINK-REF>
-                        <!-- <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Console</LOG-SINK-REF> -->
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Network</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dummy_fg_app_DLTLogChannel</LOG-SINK-REF>
-                        <!-- <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</LOG-SINK-REF> -->
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</LOG-SINK-REF>
                       </LOG-SINK-REFS>
@@ -47,7 +47,7 @@
                         <SDGS>
                           <SDG GID="NM-CONFIG">
                             <SDG GID="SERVICE-INSTANCE-ID-TO-NM-NETWORK-HANDLE-MAPPING">
-                              <SD GID="InstanceId">60000</SD>
+                              <SD GID="InstanceId">1</SD>
                               <SDG GID="NmNetworkHandleRef">
                                 <SDX-REF DEST="NM-NETWORK-HANDLE">/RB/VRTE/Machines/FlexibleSafety/NM_Instantiation_PN1/NM_NetworkHandle_PN1</SDX-REF>
                               </SDG>
@@ -1498,24 +1498,6 @@
                         </SDGS>
                       </ADMIN-DATA>
                     </GENERIC-MODULE-INSTANTIATION>
-                    <!-- <IDSM-MODULE-INSTANTIATION UUID="">
-                      <SHORT-NAME>idsmModuleInstantiation</SHORT-NAME>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG>
-                            <SD GID="MinBuffer">1</SD>
-                            <SD GID="MaxBuffer">10</SD>
-                            <SD GID="SendPort">50002</SD>
-                            <SD GID="TMin">1000</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <NETWORK-INTERFACE-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/ARRoot/PlatformModuleEthernetEndpoint</NETWORK-INTERFACE-REF>
-                      <REPORTABLE-SECURITY-EVENT-REFS>
-                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping1</REPORTABLE-SECURITY-EVENT-REF>
-                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping2</REPORTABLE-SECURITY-EVENT-REF>
-                      </REPORTABLE-SECURITY-EVENT-REFS>
-                    </IDSM-MODULE-INSTANTIATION> -->
                     <GENERIC-MODULE-INSTANTIATION>
                       <SHORT-NAME>PhmModuleInstantiation</SHORT-NAME>
                       <ADMIN-DATA>
@@ -1535,7 +1517,7 @@
                         </SDGS>
                       </ADMIN-DATA>
                     </GENERIC-MODULE-INSTANTIATION>
-                    <!-- <UCM-MODULE-INSTANTIATION>
+                    <UCM-MODULE-INSTANTIATION>
                       <SHORT-NAME>UcmModuleInstantiation</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
@@ -1562,351 +1544,40 @@
                                   <SD GID="sync_io">false</SD>
                                   <SD GID="align_io">false</SD>
                                   <SD GID="erase">false</SD>
-                                  <SD GID="size">471859200</SD>
+                                  <SD GID="size">608174080</SD>
                                   <SD GID="block_size">512</SD>
                                   <SD GID="erase_size">512</SD>
                                   <SD GID="address">0x00000000</SD>
-                                  <SDG GID="MemSlots">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>MemSlots</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_0</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">0</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x00000000</SD>
-                                      <SD GID="swc_group">install_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_1</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">1</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x00A00000</SD>
-                                      <SD GID="swc_group">install_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_2</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">2</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x01400000</SD>
-                                      <SD GID="swc_group">install_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_3</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">3</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x01E00000</SD>
-                                      <SD GID="swc_group">fail_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_4</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">4</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x02800000</SD>
-                                      <SD GID="swc_group">remove_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_5</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">5</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x03200000</SD>
-                                      <SD GID="swc_group">remove_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_6</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">6</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x03C00000</SD>
-                                      <SD GID="swc_group">swc_1_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_7</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">7</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x04600000</SD>
-                                      <SD GID="swc_group">remove_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_8</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">8</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x05000000</SD>
-                                      <SD GID="swc_group">remove_fail_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_9</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">9</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x05A00000</SD>
-                                      <SD GID="swc_group">get_history_install_pkg_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_10</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">10</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x06400000</SD>
-                                      <SD GID="swc_group">get_history_install_pkg2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_11</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">11</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x06E00000</SD>
-                                      <SD GID="swc_group">update_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_12</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">12</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x07800000</SD>
-                                      <SD GID="swc_group">update_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_13</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">13</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x08200000</SD>
-                                      <SD GID="swc_group">install_pkg_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_14</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">14</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x08C00000</SD>
-                                      <SD GID="swc_group">install_pkg2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_15</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">15</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x09600000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_16</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">16</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0A000000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_17</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">17</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0AA00000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc3_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_18</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">18</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0B400000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc4_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_19</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">19</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="swc_group">reboot_success_img</SD>
-                                      <SD GID="offset">0x0BE00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_20</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">20</SD>
-                                      <SD GID="swc_group">reboot_no_response_img</SD>
-                                      <SD GID="offset">0x0C800000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_21</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">21</SD>
-                                      <SD GID="swc_group">reboot_reject_img</SD>
-                                      <SD GID="offset">0x0D200000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_22</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">22</SD>
-                                      <SD GID="swc_group">ipc_install_swc_img</SD>
-                                      <SD GID="offset">0x0DC00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_23</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">23</SD>
-                                      <SD GID="swc_group">ipc_install_rollback_img</SD>
-                                      <SD GID="offset">0x0E600000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_24</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">24</SD>
-                                      <SD GID="swc_group">activate_nochecksum_img</SD>
-                                      <SD GID="offset">0x0F000000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_25</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">25</SD>
-                                      <SD GID="swc_group">activate_verification_img</SD>
-                                      <SD GID="offset">0x0FA00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_26</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">26</SD>
-                                      <SD GID="swc_group">rollback_verification_img</SD>
-                                      <SD GID="offset">0x10400000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_27</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">27</SD>
-                                      <SD GID="swc_group">enable_verification_img</SD>
-                                      <SD GID="offset">0x10E00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_28</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">28</SD>
-                                      <SD GID="swc_group">nochecksum_img</SD>
-                                      <SD GID="offset">0x11800000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_29</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">29</SD>
-                                      <SD GID="swc_group">corrupt_verification_img</SD>
-                                      <SD GID="offset">0x12200000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_30</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">30</SD>
-                                      <SD GID="swc_group">disable_verification_img</SD>
-                                      <SD GID="offset">0x12C00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_31</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">31</SD>
-                                      <SD GID="swc_group">error_check_img</SD>
-                                      <SD GID="offset">0x13600000</SD>
-                                    </SDG>
-                                  </SDG>
+                                </SDG>
+                                <SDG GID="Device">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Device_1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">1</SD>
+                                  <SD GID="type">POSIX_blkdev</SD>
+                                  <SD GID="node">/dev/loop1</SD>
+                                  <SD GID="exclusive_io">false</SD>
+                                  <SD GID="sync_io">false</SD>
+                                  <SD GID="align_io">false</SD>
+                                  <SD GID="erase">false</SD>
+                                  <SD GID="size">10485760</SD>
+                                  <SD GID="block_size">512</SD>
+                                  <SD GID="erase_size">512</SD>
+                                  <SD GID="address">0x00000000</SD>
                                 </SDG>
                               </SDG>
                               <SDG GID="General">
                                 <SD GID="path_scratch_folder">/opt/vrte/ucm-pkgmanager/data</SD>
                                 <SD GID="path_swc_db_folder">/opt/vrte/ucm-pkgmanager/ucmdb</SD>
-                                <SD GID="fc_stm_enable">true</SD>
-                                <SD GID="fc_crypto_enable">false</SD>
-                                <SD GID="fc_exm_enable">true</SD>
+                                <SD GID="fc_crypto_enable">true</SD>
                                 <SD GID="transfer_block_size">64512</SD>
-                                <SD GID="path_initial_update_manifest">/opt/vrte/ucm-pkgmanager/init_manifests</SD>
+                                <SD GID="path_initial_update_manifest">/opt/vrte/ucm-pkgmanager/data/manifests</SD>
                                 <SD GID="write_verification">Never</SD>
+                                <SD GID="api_processing_mode">Event</SD>
                                 <SD GID="transfer_persist_frequency">10</SD>
                                 <SD GID="mem_maximum_number_of_transactions">10</SD>
                                 <SD GID="mem_maximum_number_of_artefacts">16</SD>
                                 <SD GID="mem_maximum_size_of_update_manifest">64</SD>
-                                <SD GID="mem_pool_size">8</SD>
                                 <SD GID="tmo_prepare_rollback_maximum_number_of_retries">3</SD>
                                 <SD GID="tmo_prepare_rollback_retry_interval_time">10</SD>
                                 <SD GID="tmo_prepare_update_maximum_number_of_retries">3</SD>
@@ -1914,11 +1585,10 @@
                                 <SD GID="tmo_verify_update_maximum_number_of_retries">3</SD>
                                 <SD GID="tmo_verify_update_retry_interval_time">10</SD>
                                 <SD GID="dep_update_management">ucm_pkgmanager/RootSwComponentPrototypeUCMS/PPortPackageManagement</SD>
-                                <SD GID="dep_update_request">1</SD>
+                                <SD GID="dep_update_request">ucm_pkgmanager/RootSwComponentPrototypeUCMS/RP_UpdateRequest</SD>
                                 <SDG GID="ref_ucms_process">
                                   <SDX-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/ucm_pkgmanager</SDX-REF>
                                 </SDG>
-                                <SD GID="api_processing_mode">Event</SD>
                               </SDG>
                               <SDG GID="Pipeline">
                                 <SD GID="ppl_generic_timeout">10</SD>
@@ -1933,266 +1603,2517 @@
                                     <SHORT-NAME>Image_0</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">0</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_swc_img</SD>
+                                  <SD GID="associated_artefact">install_swc_img</SD>
+                                  <SD GID="max_size">10485760</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x00000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_0</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_0</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="supported_artefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_0</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                          </SDG>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_1</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_0</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_1</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">1</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_revert_img</SD>
+                                  <SD GID="associated_artefact">install_revert_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x00a00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_1</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_1</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_1</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_2</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">2</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_rollback_img</SD>
+                                  <SD GID="associated_artefact">install_rollback_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_2</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x01400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_2</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_2</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_2</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_2</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_3</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">3</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">fail_rollback_img</SD>
+                                  <SD GID="associated_artefact">fail_rollback_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_3</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x01e00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_3</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_3</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_3</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_3</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_4</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">4</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_swc_img</SD>
+                                  <SD GID="associated_artefact">remove_swc_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_4</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x02800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_4</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_4</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_4</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_4</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_5</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">5</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_revert_img</SD>
+                                  <SD GID="associated_artefact">remove_revert_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_5</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x03200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_5</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_5</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_5</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_6</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">6</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">swc_1_img</SD>
+                                  <SD GID="associated_artefact">swc_1_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_6</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_6</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x03c00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_6</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_6</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_6</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_7</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">7</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_rollback_img</SD>
+                                  <SD GID="associated_artefact">remove_rollback_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_7</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_7</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x04600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_7</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_7</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_7</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_8</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">8</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_fail_rollback_img</SD>
+                                  <SD GID="associated_artefact">remove_fail_rollback_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_8</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_8</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x05000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_8</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_8</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_8</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_9</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">9</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_install_pkg_img</SD>
+                                  <SD GID="associated_artefact">get_history_install_pkg_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_9</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_9</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x05a00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_9</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_9</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_9</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_10</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">10</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_install_pkg2_img</SD>
+                                  <SD GID="associated_artefact">get_history_install_pkg2_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_10</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_10</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x06400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_10</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_10</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_10</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_11</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">11</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">update_revert_img</SD>
+                                  <SD GID="associated_artefact">update_revert_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_11</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_11</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x06e00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_11</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_11</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_11</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_12</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">12</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">update_swc_img</SD>
+                                  <SD GID="associated_artefact">update_swc_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_12</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_12</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x07800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_12</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_12</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_12</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_13</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">13</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_pkg_img</SD>
+                                  <SD GID="associated_artefact">install_pkg_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_13</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_13</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x08200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_13</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_13</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_13</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_14</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">14</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_pkg2_img</SD>
+                                  <SD GID="associated_artefact">install_pkg2_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_14</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_14</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x08c00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_14</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_14</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_14</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_15</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">15</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc_img</SD>
+                                  <SD GID="associated_artefact">get_history_verify_swc_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_15</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_15</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x09600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_15</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_15</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_15</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_16</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">16</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc2_img</SD>
+                                  <SD GID="associated_artefact">get_history_verify_swc2_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_16</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_16</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0a000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_16</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_16</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_16</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_17</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">17</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc3_img</SD>
+                                  <SD GID="associated_artefact">get_history_verify_swc3_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_17</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_17</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0aa00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_17</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_17</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_17</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_18</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">18</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc4_img</SD>
+                                  <SD GID="associated_artefact">get_history_verify_swc4_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_18</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_18</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0b400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_18</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_18</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_18</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_19</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">19</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_success_img</SD>
+                                  <SD GID="associated_artefact">reboot_success_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_19</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_19</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0be00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_19</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_19</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_19</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_20</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">20</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_no_response_img</SD>
+                                  <SD GID="associated_artefact">reboot_success2_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_20</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_20</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0c800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_20</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_20</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_20</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_21</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">21</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_reject_img</SD>
+                                  <SD GID="associated_artefact">reboot_no_response_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_21</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_21</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0d200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_21</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_21</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_21</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_22</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">22</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">ipc_install_swc_img</SD>
+                                  <SD GID="associated_artefact">reboot_reject_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_22</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_22</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0dc00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_22</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_22</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_22</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_23</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">23</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">ipc_install_rollback_img</SD>
+                                  <SD GID="associated_artefact">ipc_install_swc_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_23</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_23</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0e600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_23</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_23</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_23</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_24</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">24</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">activate_nochecksum_img</SD>
+                                  <SD GID="associated_artefact">ipc_install_rollback_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_24</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_24</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0f000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_24</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_24</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_24</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_25</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">25</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">activate_verification_img</SD>
+                                  <SD GID="associated_artefact">activate_nochecksum_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_25</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_25</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x0fa00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_25</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_25</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_25</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_26</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">26</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">rollback_verification_img</SD>
+                                  <SD GID="associated_artefact">activate_verification_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_26</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_26</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x10400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_26</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_26</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_26</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_27</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">27</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">enable_verification_img</SD>
+                                  <SD GID="associated_artefact">rollback_verification_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_27</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_27</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x10e00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_27</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_27</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_27</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_28</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">28</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">nochecksum_img</SD>
+                                  <SD GID="associated_artefact">enable_verification_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_28</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_28</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x11800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_28</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_28</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_28</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_29</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">29</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">corrupt_verification_img</SD>
+                                  <SD GID="associated_artefact">nochecksum_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_29</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_29</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x12200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_29</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_29</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_29</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_29</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_30</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">30</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">disable_verification_img</SD>
+                                  <SD GID="associated_artefact">corrupt_verification_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_30</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_30</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x12c00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_30</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_30</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_30</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_30</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
                                 </SDG>
                                 <SDG GID="Image">
                                   <SDG-CAPTION>
                                     <SHORT-NAME>Image_31</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="id">31</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">error_check_img</SD>
+                                  <SD GID="associated_artefact">disable_verification_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_31</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_31</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x13600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_31</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_31</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_31</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_31</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_32</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">32</SD>
+                                  <SD GID="associated_artefact">error_check_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_32</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_32</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x14000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_32</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_32</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_32</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_32</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_33</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">33</SD>
+                                  <SD GID="associated_artefact">stream_install</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_33</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_33</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x14a00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_33</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_33</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_33</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_33</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_34</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">34</SD>
+                                  <SD GID="associated_artefact">stream_process</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_34</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_34</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x15400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_34</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_34</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_34</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_34</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_35</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">35</SD>
+                                  <SD GID="associated_artefact">batch_process</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_35</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_35</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x15e00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_35</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_35</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_35</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_35</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_36</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">36</SD>
+                                  <SD GID="associated_artefact">stream_parallel_swp1</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_36</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_36</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x16800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_36</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_36</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_36</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_36</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_37</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">37</SD>
+                                  <SD GID="associated_artefact">stream_parallel_swp2</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_37</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_37</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x17200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_37</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_37</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_37</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_37</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_38</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">38</SD>
+                                  <SD GID="associated_artefact">process_parallel_swp2</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_38</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_38</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x17c00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_38</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_38</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_38</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_38</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_39</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">39</SD>
+                                  <SD GID="associated_artefact">process_parallel_swp1</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_39</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_39</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x18600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_39</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_39</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_39</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_39</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_40</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">40</SD>
+                                  <SD GID="associated_artefact">error_stream_swp1</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_40</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_40</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x19000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_40</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_40</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_40</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_40</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_41</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">41</SD>
+                                  <SD GID="associated_artefact">swp_resume_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_41</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_41</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x19a00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_41</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_41</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_41</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_41</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_42</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">42</SD>
+                                  <SD GID="associated_artefact">error_missing_cluster</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_42</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_42</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1a400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_42</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_42</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_42</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_42</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_43</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">43</SD>
+                                  <SD GID="associated_artefact">stream_recovery_a</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_43</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_43</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1ae00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_43</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_43</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_43</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_43</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_44</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">44</SD>
+                                  <SD GID="associated_artefact">stream_recovery_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_44</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_44</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1b800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_44</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_44</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_44</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_44</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_45</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">45</SD>
+                                  <SD GID="associated_artefact">install_swc_img_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_45</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_45</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1c200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_45</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_45</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_45</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_45</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_46</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">46</SD>
+                                  <SD GID="associated_artefact">remove_swc_img_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_46</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_46</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1cc00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_46</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_46</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_46</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_46</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_47</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">47</SD>
+                                  <SD GID="associated_artefact">update_swc_img_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_47</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_47</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1d600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_47</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_47</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_47</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_47</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_48</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">48</SD>
+                                  <SD GID="associated_artefact">get_history_install_pkg_img_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_48</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_48</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1e000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_48</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_48</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_48</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_48</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_49</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">49</SD>
+                                  <SD GID="associated_artefact">ipc_install_swc_img_b</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_49</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_49</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1ea00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_49</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_49</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_49</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_49</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_50</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">50</SD>
+                                  <SD GID="associated_artefact">cancel_batch_swp_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_50</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_50</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1f400000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_50</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_50</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_50</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_50</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_51</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">51</SD>
+                                  <SD GID="associated_artefact">cancel_process_swp_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_51</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_51</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x1fe00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_51</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_51</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_51</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_51</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_52</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">52</SD>
+                                  <SD GID="associated_artefact">cancel_stream_swp</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_52</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_52</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x20800000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_52</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_52</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_52</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_52</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_53</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">53</SD>
+                                  <SD GID="associated_artefact">cancel_error_swp_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_53</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_53</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x21200000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_53</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_53</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_53</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_53</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_54</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">54</SD>
+                                  <SD GID="associated_artefact">cancel_error_swp1_img</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_54</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_54</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x21c00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_54</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_54</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_54</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_54</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_55</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">55</SD>
+                                  <SD GID="associated_artefact">cancel_parallel_swp</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_55</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_55</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x22600000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_55</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_55</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_55</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_55</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_56</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">56</SD>
+                                  <SD GID="associated_artefact">cancel_parallel_swp1</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_56</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_56</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x23000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_56</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_56</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_56</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_56</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_57</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">57</SD>
+                                  <SD GID="associated_artefact">stream_install_2mb</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_57</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_57</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x23a00000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_57</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_57</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">0</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_57</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_57</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_1_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">100</SD>
+                                  <SD GID="associated_artefact">dummy_slot</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>Memslots_1_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>Memslot_1_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="partition">A</SD>
+                                      <SD GID="offset">0x00000000</SD>
+                                      <SDG GID="AssociatedDevices">
+                                        <SDG-CAPTION>
+                                          <SHORT-NAME>AssociatedDevices_1_0</SHORT-NAME>
+                                        </SDG-CAPTION>
+                                        <SDG GID="AssociatedDevice">
+                                          <SDG-CAPTION>
+                                            <SHORT-NAME>AssociatedDevice_1_0</SHORT-NAME>
+                                          </SDG-CAPTION>
+                                          <SD GID="device_id">1</SD>
+                                          <SD GID="access_mode">READ_WRITE</SD>
+                                          <SDG GID="SupportedArtefacts">
+                                            <SDG-CAPTION>
+                                              <SHORT-NAME>SupportedArtefacts_1_0</SHORT-NAME>
+                                            </SDG-CAPTION>
+                                            <SDG GID="SupportedArtefact">
+                                              <SDG-CAPTION>
+                                                <SHORT-NAME>SupportedArtefact_1_0</SHORT-NAME>
+                                              </SDG-CAPTION>
+                                              <SD GID="type">Image</SD>
+                                            </SDG>
+                                          </SDG>
+                                        </SDG>
+                                      </SDG>
+                                    </SDG>
+                                  </SDG>
+                                  <SD GID="max_size">10485760</SD>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="SWClusterPolicies">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>SWClusterPolicies</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="Policy">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Policy_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="name">user_defined</SD>
+                                  <SD GID="max_count">1</SD>
+                                  <SD GID="action_type_install">false</SD>
+                                  <SD GID="action_type_update">true</SD>
+                                  <SD GID="action_type_remove">false</SD>
+                                  <SD GID="update_type_application">false</SD>
+                                  <SD GID="update_type_image">true</SD>
                                 </SDG>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <IDENTIFIER>UCMS_FlexibleSafety</IDENTIFIER>
-                      <MAX-NUMBER-OF-PARALLEL-TRANSFERS>4</MAX-NUMBER-OF-PARALLEL-TRANSFERS>
-                      <UCM-SOFTWARE-VERSION>3.11.0-0</UCM-SOFTWARE-VERSION>
-                    </UCM-MODULE-INSTANTIATION> -->
+                      <IDENTIFIER>UCMS_BT</IDENTIFIER>
+                      <MAX-NUMBER-OF-PARALLEL-TRANSFERS>8</MAX-NUMBER-OF-PARALLEL-TRANSFERS>
+                      <UCM-SOFTWARE-VERSION>2.7.0-alpha+001</UCM-SOFTWARE-VERSION>
+                    </UCM-MODULE-INSTANTIATION>
+                    <IAM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>IAMModuleInstantiation</SHORT-NAME>
+                      <GRANT-REFS>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Controller_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Controller_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Agent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Agent_01_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutController_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_StopUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
+                      </GRANT-REFS>
+                      <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
+                    </IAM-MODULE-INSTANTIATION>
                     <DO-IP-INSTANTIATION>
                       <SHORT-NAME>DoIpInstantiation</SHORT-NAME>
                       <ADMIN-DATA>
@@ -2283,6 +4204,26 @@
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
+                    <IDSM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>IdsmModuleInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SDG GID="IDSM">
+                              <SD GID="MaxBuffer">10</SD>
+                              <SD GID="MinBuffer">1</SD>
+                              <SD GID="SendPort">1</SD>
+                              <SD GID="TMin">1000</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <NETWORK-INTERFACE-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/ARRoot/PlatformModuleEthernetEndpoint</NETWORK-INTERFACE-REF>
+                      <REPORTABLE-SECURITY-EVENT-REFS>
+                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping1</REPORTABLE-SECURITY-EVENT-REF>
+                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping2</REPORTABLE-SECURITY-EVENT-REF>
+                      </REPORTABLE-SECURITY-EVENT-REFS>
+                    </IDSM-MODULE-INSTANTIATION>
                   </MODULE-INSTANTIATIONS>
                 </MACHINE>
                 <FUNCTION-GROUP-SET>
@@ -2355,7 +4296,7 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-                    <!-- <DLT-APPLICATION>
+                    <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_UCMS</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>UCM subordinate</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>UCMS</APPLICATION-ID>
@@ -2364,7 +4305,12 @@
                       <SHORT-NAME>DltApplication_UCMM</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>UCM Master</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>UCMM</APPLICATION-ID>
-                    </DLT-APPLICATION> -->
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_NM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>Dlt Application for NM daemon</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>NM</APPLICATION-ID>
+                    </DLT-APPLICATION>
                   </APPLICATIONS>
                 </DLT-ECU>
               </ELEMENTS>
@@ -2490,6 +4436,8 @@
                       </AP-APPLICATION-ENDPOINTS>
                     </ETHERNET-COMMUNICATION-CONNECTOR>
                   </COMMUNICATION-CONNECTORS>
+                  <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
+                  <PNC-PREPARE-SLEEP-TIMER>3.0</PNC-PREPARE-SLEEP-TIMER>
                   <SERVICE-DISCOVERY-CONFIGS>
                     <SOMEIP-SERVICE-DISCOVERY>
                       <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</MULTICAST-SD-IP-ADDRESS-REF>
@@ -2514,7 +4462,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>192.168.62.11</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>192.168.115.20</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
@@ -2525,7 +4473,7 @@
                               <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -35,9 +35,7 @@ public:
     /**
      * @brief Default constructor.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Due to the fact that std::mutex and std::condition_variable cannot be initialized with the default initializer in c++14, full initialization in constructor is not possible.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Due to the fact that std::mutex and std::condition_variable cannot be initialized with the default initializer in c++14, full initialization in constructor is not possible.", true_no_defect)
     ThreadPool() : m_methodsCallback{}, m_threads{}, m_stopThreads{true}, m_callbacksCount{0}
     {
     }
@@ -108,9 +106,7 @@ private:
 
     std::atomic<int> m_callbacksCount;
 
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_incomplete_data_member_construction, "std::mutex and std::condition_variable cannot be initialized with the default initializer in c++14.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_incomplete_data_member_construction, "std::mutex and std::condition_variable cannot be initialized with the default initializer in c++14.", true_no_defect)
     std::mutex m_poolMutex;
     std::condition_variable m_poolCv;
 };

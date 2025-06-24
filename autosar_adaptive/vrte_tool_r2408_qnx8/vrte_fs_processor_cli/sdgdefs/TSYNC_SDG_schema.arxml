@@ -38,7 +38,7 @@
                               <L-1 L="FOR-ALL">Enable processing of the *Status* SubTLV AUTOSAR protocol extension</L-1>
                             </P>
                             <P SI="Status">
-                              <L-1 L="FOR-ALL">prototype</L-1>
+                              <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
@@ -65,7 +65,7 @@
                               <L-1 L="FOR-ALL">Enable processing of the *Time secured* SubTLV AUTOSAR protocol extension</L-1>
                             </P>
                             <P SI="Status">
-                              <L-1 L="FOR-ALL">prototype</L-1>
+                              <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
@@ -92,12 +92,40 @@
                               <L-1 L="FOR-ALL">Enable processing of the *Userdata* SubTLV AUTOSAR protocol extension</L-1>
                             </P>
                             <P SI="Status">
-                              <L-1 L="FOR-ALL">prototype</L-1>
+                              <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>USER_DATA-SUB-TLV</GID>
+                          <GID>USER-DATA-SUB-TLV</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>globalTimeSequenceCounterJumpWidth</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">TSYNC</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">globalTimeSequenceCounterJumpWidth</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">TSYNC ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Enable processing of the *Sequence Counter Jump* in AUTOSAR protocol extension</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>GLOBAL-TIME-SEQUENCE-COUNTER-JUMP-WIDTH</GID>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>

@@ -15,6 +15,7 @@
 
 #include "ara/com/ISkeletonMethod.hpp"
 #include "binding/MethodQueue.hpp"
+#include "binding/SerializedSample.hpp"
 #include "binding_pipc/ProviderIdGenerator.hpp"
 #include "com/Types.hpp"
 #include "config/Service.hpp"
@@ -56,9 +57,7 @@ public:
     using Command           = pipc::utils::Command<void(utils::Placeholder&)>;
     using RequestTuple      = std::tuple<TArgs...>;
     using PipcServer        = typename PipcFFServerSelector<TArgs...>::Server;
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     using Method    = std::function<void(const TArgs&...)>;
     using BaseClass = ara::com::ISkeletonMethodFireForget<TArgs...>;
 
@@ -70,9 +69,7 @@ public:
     //   named-parameter-pattern is not feasible.
     // - Parameter 'argsChecker' is not meant to be changed, so removing from constructor parameter list
     //   and adding a setter is not a viable option.
-    // clang-format off
-    // RULECHECKER_comment(3, 8, check_max_parameters, "Constructor of the MethodServerFireForget class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Constructor of the MethodServerFireForget class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename MethodCfgT>
     MethodServerFireForget(const config::DeploymentContext& context,
                            const MethodCfgT& methodConfig,
@@ -163,13 +160,16 @@ private:
         uint32_t dataId{0U};
         uint32_t sourceId{0U};
         uint32_t message_counter{0U};
-        ::com::e2e::InternalResult checkResult = argsChecker_->check(e2e::MessageType::kRequest,
-                                                                     e2e::MessageResult::kOk,
-                                                                     dataId,
-                                                                     sourceId,
-                                                                     message_counter,
-                                                                     requestData.data(),
-                                                                     requestData.size());
+        ::com::e2e::InternalResult checkResult
+            = argsChecker_->check(e2e::MessageType::kRequest,
+                                  e2e::MessageResult::kOk,
+                                  dataId,
+                                  sourceId,
+                                  message_counter,
+                                  // coverity[autosar_cpp14_m5_0_15_violation] There is no workaround available for using iterators with C-style arrays.
+                                  requestData.data() + binding::SerializedSample::SOMEIP_HEADER_SIZE,
+                                  // coverity[autosar_cpp14_a4_7_1_violation] No data loss since request size is at least equal with SOMEIP_HEADER_SIZE.
+                                  requestData.size() - binding::SerializedSample::SOMEIP_HEADER_SIZE);
         if ((checkResult.checkStatus == ::com::e2e::InternalProfileCheckStatus::kOk)
             || (checkResult.checkStatus == ::com::e2e::InternalProfileCheckStatus::kCheckDisabled))
         {

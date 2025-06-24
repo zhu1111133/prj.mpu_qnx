@@ -122,6 +122,12 @@ class X509CustomExtensionsParser {
   /// \brief Type alias
   using UtcTime = ara::core::StringView;
 
+  /// @traceid{SWS_CRYPT_40981}@tracestatus{draft}
+  /// @uptrace{RS_CRYPTO_02306}
+  /// @brief Destructor.
+  virtual ~X509CustomExtensionsParser () noexcept = default;
+
+
   /// @traceid{SWS_CRYPT_40916}@tracestatus{draft}
   /// @uptrace{RS_CRYPTO_02306}
   /// @brief Called when a sequence starts.

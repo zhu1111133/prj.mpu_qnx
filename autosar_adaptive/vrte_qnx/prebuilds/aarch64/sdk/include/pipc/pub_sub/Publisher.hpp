@@ -43,10 +43,8 @@ public:
      */
     inline ReturnCode send(const T& value)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return send(value, utils::NoLock{});
     }
 
@@ -59,10 +57,8 @@ public:
     {
         if (EXPECT_UNLIKELY(!this->isOffering()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Publisher: Cannot send while not offering." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Publisher: Cannot send while not offering.";
             return ReturnCode::kServiceNotOffered;
         }
 

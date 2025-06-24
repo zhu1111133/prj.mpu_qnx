@@ -48,6 +48,9 @@ setup()
   # Set the default path to the gcc compiler for yocto linux archs.
   if [ -z ${RB_VRTE_6I_SDK_LINUX_X86_64_HOME+x} ]; then export RB_VRTE_6I_SDK_LINUX_X86_64_HOME=/opt/rta-vrte-linux/3.6.0; fi
   if [ -z ${RB_VRTE_6I_SDK_LINUX_AARCH64_HOME+x} ]; then export RB_VRTE_6I_SDK_LINUX_AARCH64_HOME=/opt/rta-vrte-linux/3.6.0; fi
+
+  # Set the default path to the gcc compiler for horizon linux archs.
+  if [ -z ${RB_VRTE_6I_SDK_LINUX_HORIZON_HOME+x} ]; then export RB_VRTE_6I_SDK_LINUX_HORIZON_HOME=~/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin; fi
   
   
   # Set the java home if TB_JAVA_JRE_HOME is defined
@@ -98,7 +101,7 @@ setup_non_tb()
   
   
   # set target specific paths
-  RB_VRTE_VERSION=R24-10
+  RB_VRTE_VERSION=R25-03
   RB_VRTE_6i_HOME=/opt/VRTE/$RB_VRTE_VERSION
   RB_VRTE_6i_SDKS=$RB_VRTE_6i_HOME/SDKs
   
@@ -110,6 +113,7 @@ setup_non_tb()
   if [ -z ${RB_VRTE_6i_SDK_QNX8_X86_64_TARGET_FS1+x} ]; then export RB_VRTE_6i_SDK_QNX8_X86_64_TARGET_FS1="${RB_VRTE_6i_SDKS}/qnx8_x86_64"; fi
   if [ -z ${RB_VRTE_6i_SDK_LINUX_AARCH64_TARGET_FS1+x} ]; then export RB_VRTE_6i_SDK_LINUX_AARCH64_TARGET_FS1="${RB_VRTE_6i_SDKS}/linux_aarch64"; fi
   if [ -z ${RB_VRTE_6i_SDK_LINUX_X86_64_TARGET_FS1+x} ]; then export RB_VRTE_6i_SDK_LINUX_X86_64_TARGET_FS1="${RB_VRTE_6i_SDKS}/linux_x86_64"; fi
+  if [ -z ${RB_VRTE_6i_SDK_LINUX_HORIZON_AARCH64_TARGET_FS1+x} ]; then export RB_VRTE_6i_SDK_LINUX_HORIZON_AARCH64_TARGET_FS1="${RB_VRTE_6i_SDKS}/linux_horizon_aarch64"; fi
   
   # Define this variables to set a default sdk path for the domains
   # export RB_VRTE_6i_SDK_QNX_AARCH64_TARGET_FS2=
@@ -137,10 +141,11 @@ build()
   
   if [ -z ${VRTEB_ADDITIONAL_JAVA_ARGS+x} ]; then
     # set VRTEB_ADDITIONAL_JAVA_ARGS variable with empty value to avoid unbound error when sourcing activate.sh
-    VRTEB_ADDITIONAL_JAVA_ARGS=""
+    # If no additional arguments are defined then set the heap min and max allocation memory
+    VRTEB_ADDITIONAL_JAVA_ARGS="-Xms128m -Xmx4096m"
   fi
 
-  # the JRE has to be packaged within the delivery 
+  # the JRE has to be packaged within the delivery
   $RB_VRTEB_JAVA_JRE_HOME/bin/java $VRTEB_ADDITIONAL_JAVA_ARGS -Dcom.bosch.vrte.build.arch_config_path=$RB_VRTE_BUILD_HOME/compiler_suites/linux -Dcom.bosch.vrte.build.build_config_file=$RB_VRTE_BUILD_HOME/vrteb_linux.config -jar $RB_VRTE_BUILD_HOME/_vrteb.jar  "$@"
 }
 

@@ -51,7 +51,7 @@ struct IpcAndSomeipProviderIdFormat
         this->componentId  = componentId;
         this->majorVersion = baseProviderId->majorVersion;
     }
-    
+
     /** @brief The instance id. */
     InstanceId instanceId{}; // data_[0] START
     /** @brief The service id. */

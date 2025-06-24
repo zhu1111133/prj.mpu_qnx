@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -101,9 +101,7 @@ public:
      * @todo
      * Change API to return different kinds of errors (provide class similar to ara::core::Result?)
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     TValue* get(const TKey& key, bool& created)
     {
         created = false;
@@ -136,9 +134,7 @@ public:
     /**
      * @brief Get an entry with the specified key from the registry without creating the entry if the key is not found.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     TValue* find(const TKey& key)
     {
         for (size_t i = 0UL; i < size_; i++)
@@ -176,9 +172,7 @@ public:
      * @todo
      * Change API to return different kinds of errors (provide class similar to ara::core::Result?)
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     TValue* get(const TKey& key)
     {
         bool created{};

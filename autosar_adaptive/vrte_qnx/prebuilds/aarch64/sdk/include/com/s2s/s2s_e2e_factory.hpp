@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -78,11 +78,9 @@ inline uint32_t getLength(const SignalVectorT* iSignals, uint32_t startPos)
     // rational for the rulechecker below: endPos, startPos and lenOfEnd will never reach the max of uint32_t. endPos -
     // startPos >=0 due to the logic of the implementation and thus the entire expression is >=0, so it will not reach
     // values beyond the minimal accepted value for size_t data type.
-    
-    // clang-format off
-    // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t. 
+
+    // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
     return (endPos - startPos + lenOfEnd + 7U) / 8U;
-    // clang-format on
 }
 
 /**

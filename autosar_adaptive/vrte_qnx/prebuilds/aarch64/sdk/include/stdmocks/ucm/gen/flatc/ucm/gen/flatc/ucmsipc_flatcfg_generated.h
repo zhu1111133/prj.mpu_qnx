@@ -15,15 +15,19 @@ namespace vrte {
 
 class UCMSIPC : public FcBase<UCMSIPC> {
 private:
+/* coverity[autosar_cpp14_a0_1_3_violation] The private method _versionMajor() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr int32_t _versionMajor() noexcept {
     return static_cast<int32_t>(1L);
   }
+/* coverity[autosar_cpp14_a0_1_3_violation] The private method _versionMinor() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr int32_t _versionMinor() noexcept {
-    return static_cast<int32_t>(0L);
+    return static_cast<int32_t>(1L);
   }
+/* coverity[autosar_cpp14_a0_1_3_violation] The private method _name() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr const char * _name() noexcept {
     return "UCMSIPC";
   }
+/* RULECHECKER_comment(1, 1, check_friend_declaration, "The CRTP class FcBase<UCMSIPC> requires a friend declaration to access private methods. However, these methods should not be accessible through the user API.", true) */
   friend FcBase<UCMSIPC>;
 };
 
@@ -41,6 +45,7 @@ class IPCSettingsBuilder;
 class UCMSIPCEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = UCMSIPCEcuCfgBuilder;
+/* RULECHECKER_comment(1, 5, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_FUNCTIONCLUSTER = 4,
     VT_VERSIONMAJOR = 6,
@@ -152,6 +157,7 @@ inline flatbuffers::Offset<UCMSIPCEcuCfg> CreateUCMSIPCEcuCfgDirect(
 class IPCSettings FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = IPCSettingsBuilder;
+/* RULECHECKER_comment(1, 2, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_UID = 4
   };

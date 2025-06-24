@@ -1,10 +1,7 @@
-#ifndef IE2ECHECKER_HPP
-#define IE2ECHECKER_HPP
-
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2020-2024 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
+// @copyright (c) 2020-2025 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -12,6 +9,9 @@
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
 //=====================================================================================
+
+#ifndef IE2ECHECKER_HPP
+#define IE2ECHECKER_HPP
 
 #include "ara/com/e2e/result.h"
 #include "e2e/e2e_types.hpp"
@@ -104,7 +104,7 @@ public:
      *
      * @param[in] messageType Message type
      * @param[in] messageResult Message result
-     * @param[out] dataId Configured data ID.Used for error handling.
+     * @param[out] dataId Configured data ID. Used for error handling.
      * @param[out] sourceId Source ID contained in the e2e-protection header.Used for e2e protect function.
      * @param[out] counter E2E counter contained in the e2e-protection header.Used for e2e protect function.
      * @param[in] buffer Input buffer for the checker

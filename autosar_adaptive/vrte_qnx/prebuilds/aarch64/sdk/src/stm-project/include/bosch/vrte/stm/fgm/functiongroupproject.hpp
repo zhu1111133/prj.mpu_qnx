@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      include/bosch/vrte/stm/fgm/functiongroupproject.hpp
 /// @brief     State Management subcomponent FunctionGroup, project class
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -113,6 +113,8 @@ protected:
     std::shared_ptr<ara::exec::FunctionGroup>                  m_fgroup;
     std::function<void(const ara::exec::ExecutionErrorEvent&)> m_undefinedStateCallback;
     String                                                     m_diagMonitorInstanceId;
+
+    std::atomic<bool> m_stop;
 
 private:
     /// @brief Function to be call when received EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT

@@ -15,6 +15,7 @@
 
 #include "ara/com/IProxyMethodFireForget.hpp"
 #include "ara/com/types.h"
+#include "binding/SerializedSample.hpp"
 #include "binding_pipc/ProviderIdGenerator.hpp"
 #include "config/Service.hpp"
 #include "e2e/IE2EProtector.hpp"
@@ -204,20 +205,16 @@ public:
      * @param methodConfig
      */
     template<typename TContext, typename TMethodCfg>
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false);
     MethodClientFireForget(const TContext& context,
                            const TMethodCfg& methodConfig,
                            UniquePtr<e2e::IE2EProtector>&& protector)
         : BaseClass(),
           methodClientImpl_(ProviderIdGenerator::Generate(context, methodConfig), pipc::sd::Runtime::GetInstance()),
           protector_(std::move(protector)),
-          // clang-format off
           // coverity[cert_exp34_c_violation] The Adaptive Studio will check for valid configuration so conversion of methodConfig.name() to c_str cannot be nullptr in the code.
           // coverity[NULL_RETURNS] The Adaptive Studio will check for valid configuration so conversion of methodConfig.name() to c_str cannot be nullptr in the code.
           readableComponentId_{context, methodConfig.name()->c_str()},
-          // clang-format on
           bufferedRequest_{}
     {
         methodClientImpl_.registerServerAvailabilityCbk(
@@ -251,16 +248,20 @@ public:
             return;
         }
 
-        size_t sampleSize{protector_->getE2EHeaderLength()};
+        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the result is over the max of size_t.
+        const size_t sampleSize{protector_->getE2EHeaderLength() + binding::SerializedSample::SOMEIP_HEADER_SIZE};
         FixedCapacityData request(sampleSize);
 
         // Apply end-to-end protection if required.
         uint32_t e2eCounter{0U};
-        e2e::ProtectStatus protectStatus = protector_->protect(e2e::MessageType::kRequest,
-                                                               e2e::MessageResult::kOk,
-                                                               e2eCounter,
-                                                               request.data(),
-                                                               request.size());
+        e2e::ProtectStatus protectStatus = protector_->protect(
+            e2e::MessageType::kRequest,
+            e2e::MessageResult::kOk,
+            e2eCounter,
+            // coverity[autosar_cpp14_m5_0_15_violation] There is no workaround available for using iterators with C-style arrays.
+            request.data() + binding::SerializedSample::SOMEIP_HEADER_SIZE,
+            // coverity[autosar_cpp14_a4_7_1_violation] No data loss since request size is at least equal with SOMEIP_HEADER_SIZE.
+            request.size() - binding::SerializedSample::SOMEIP_HEADER_SIZE);
 
         // The method will be sent only if protect function worked ok or if there is no profile configuration
         if ((protectStatus != e2e::ProtectStatus::kOk) && (protectStatus != e2e::ProtectStatus::kProtectDisabled))

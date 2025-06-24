@@ -22,7 +22,13 @@
 #include "ucm/ucms-ipc-config.h"
 
 #if defined(UCMS_CPPTYPES_ARACORE)
+
+// RULECHECKER_comment(1, 4, check_pragma_usage, "suppressed warning as error from imported files", false);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include "ucm/ipc/lib/fun/ara/string.h"
+#pragma GCC diagnostic pop
+
 #elif defined(UCMS_CPPTYPES_UCMCORE)
 #include "ucm/ipc/lib/fun/ucm/string.h"
 #elif defined(UCMS_CPPTYPES_STDLIBC)

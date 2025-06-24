@@ -74,11 +74,9 @@ ara::log::LogStream& operator<<(ara::log::LogStream& stream, PduPosition pos);
  * @param arg The first value.
  * @return The calculated maximum.
  */
-// clang-format off
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 // coverity[autosar_cpp14_a2_10_4_violation:FALSE] #56899: Static function overloading is not a case of concern for this rule.
 static inline constexpr size_t maxOf(size_t arg)
-// clang-format on
 {
     return arg;
 }
@@ -91,10 +89,8 @@ static inline constexpr size_t maxOf(size_t arg)
  * @return The calculated maximum.
  */
 template<typename... T>
-// clang-format off
 // coverity[autosar_cpp14_a2_10_4_violation:FALSE] #56899: This function is template function, so there is no problem.
 constexpr size_t maxOf(size_t arg0, T... args)
-// clang-format on
 {
     return std::max(arg0, maxOf(args...));
 }

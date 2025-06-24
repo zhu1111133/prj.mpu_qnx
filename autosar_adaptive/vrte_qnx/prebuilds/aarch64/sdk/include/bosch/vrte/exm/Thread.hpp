@@ -370,6 +370,7 @@ private:
     }
 
     /// @brief Setting of the thread name consisting of prefix and suffix
+    // coverity[autosar_cpp14_a0_1_3_violation:FALSE] #75647: This function is used.
     ::exm::StdReturnType setThreadName(const char* threadNameSuffix)
     {
         if (threadNameSuffix != nullptr)
@@ -398,6 +399,7 @@ private:
     }
 
     /// @brief Return value processing of the pthread calls within Thread class
+    // coverity[autosar_cpp14_a0_1_3_violation:FALSE] #75647: This function is used.
     ::exm::StdReturnType processPThreadRetVal(::exm::Integer err)
     {
         ::exm::StdReturnType rv = ::exm::StdReturnType::GENERAL_ERROR;

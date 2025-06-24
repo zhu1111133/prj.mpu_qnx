@@ -9,7 +9,7 @@ import java.util.List;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.sphinx.emf.util.EObjectUtil;
 
-import com.bosch.vrte.diag.m2m.interfacing.impl.ContextLogger;
+import com.bosch.vrte.diag.m2m.utils.ContextLogger;
 import com.bosch.vrte.diag.m2m.interfacing.interfaces.IJavaM2MAction;
 import com.bosch.vrte.diag.m2m.interfacing.interfaces.IJavaM2MContext;
 

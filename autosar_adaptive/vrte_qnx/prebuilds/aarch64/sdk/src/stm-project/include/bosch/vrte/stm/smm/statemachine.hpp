@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by DENSO Corporation. All rights reserved.
+// Copyright (c) 2018-2025 by DENSO Corporation. All rights reserved.
 //
 // This file is property of DENSO Corporation. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      include/bosch/vrte/stm/smm/statemachine.hpp
 /// @brief     State Machine header file
-/// @copyright DENSO Corporation 2018-2024
+/// @copyright DENSO Corporation 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -86,6 +86,11 @@ public:
     /// @param f_currentTrigger The new current trigger value.
     void setCurrentTrigger(const String& f_currentTrigger);
 
+    /// @brief Get the current trigger for the current state transition request.
+    ///
+    /// @return f_currentTrigger The current trigger value for the current state transition request
+    const String& getCurrentTrigger() const;
+
     /// @brief Set the type.
     ///
     /// @param f_type The new type value.
@@ -95,6 +100,22 @@ public:
     ///
     /// @param f_affectedFG the affected FG.
     void setAffectedFG(const String f_affectedFG);
+
+    /// @brief Get the affected FG during ErrorRecovery
+    ///
+    /// @return The affected FG
+    const String& getAffectedFG() const;
+
+    /// @brief Resets to the value 0 the counter, which is tracing identical consecutive error recovery requests during a recovery phase.
+    void resetIdenticalErrorRecoveryRequestCounter();
+
+    /// @brief Increases by 1 the counter, which is tracing identical consecutive error recovery requests during a recovery phase.
+    void increaseIdenticalErrorRecoveryRequestCounter();
+
+    /// @brief Get number of identical consecutive 
+    ///
+    /// @return Get current m_identical_consecutive_error_recoveries_counter value
+    const uint16_t& getIdenticalErrorRecoveryRequestCounter() const;
 
     /// @brief Set the state machine running status.
     ///
@@ -110,6 +131,11 @@ public:
     ///
     /// @param f_recovery the new errorRecoveryOngoing value.
     void setErrorRecoveryOngoing(bool f_recovery);
+
+    /// @brief Set the status of expected failure flag.
+    ///
+    /// @param f_state the new expectedFunctionGroupFailureInCaseOfRecovery value.
+    void setExpectedFGFailureInCaseOfRecovery(bool f_state);
 
     /// @brief Get the initial state.
     ///
@@ -181,6 +207,11 @@ public:
     /// @return Size of requests vector.
     bool isRequestsEmpty() const;
 
+    /// @brief Return true if state machine is in a shutdown or restart trigger
+    ///
+    /// @return True if restart/shutdown trigger ongoing, false otherwise
+    bool isInShutdownOrRestartTransition() const;
+
     /// @brief Get the status of the latest timeout result.
     bool isInternalRecoveryStarted() const;
 
@@ -188,6 +219,11 @@ public:
     ///
     /// @return True or False depending on the status of the flag
     bool isErrorRecoveryOngoing() const;
+
+    /// @brief Get the status of the expectedFunctionGroupFailureInCaseOfRecovery flag.
+    ///
+    /// @return True or False depending on the status of the flag
+    bool isExpectedFunctionGroupFailureInCaseOfRecovery() const;
 
     /// @brief Method that is enqueuing all the action items and creates a vector that we will process further on
     ///
@@ -279,6 +315,7 @@ protected:
     bool                               m_running{};
     bool                               m_syncWaiting{};
     bool                               m_errorRecoveryOngoing{false};
+    bool                               m_expectedFunctionGroupFailureInCaseOfRecovery{false};
     bool                               m_sleepWaiting{};
     bool                               m_controllerInitialized{false};
     bool                               m_timeoutExceeded{false};
@@ -298,7 +335,12 @@ protected:
     CTimeout                           m_sleep_thread;
     CTimeout                           m_actionItemTimeout;
     std::chrono::milliseconds          m_timeoutValue{};
+    // coverity[autosar_cpp14_a0_1_1_violation:FALSE] variable is used, but Coverity does not detect all references
     static constexpr size_t            SPLIT_STRING_EXPECTED_VALUE{2U};
+
+    /// @brief counter tracing identical error recovery request coming for this same machine during the same error recovery phase.
+    uint16_t                           m_identical_consecutive_error_recoveries_counter{};
+
 };
 
 }  // namespace smm

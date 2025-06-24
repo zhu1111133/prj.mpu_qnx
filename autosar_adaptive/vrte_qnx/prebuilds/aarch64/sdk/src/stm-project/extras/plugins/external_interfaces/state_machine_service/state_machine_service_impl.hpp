@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by DENSO Corporation. All rights reserved.
+// Copyright (c) 2018-2025 by DENSO Corporation. All rights reserved.
 //
 // This file is property of DENSO Corporation. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/state_machine_service/state_machine_service_impl.hpp
 /// @brief     StateMachineService interface implementation header file
-/// @copyright DENSO Corporation 2018-2024
+/// @copyright DENSO Corporation 2018-2025
 /// @author    PiNTeam
 //
 //=============================================================================
@@ -51,11 +51,14 @@ public:
     /// @brief          Called to destroy the StateMachineServiceImpl object
     ~StateMachineServiceImpl() override;
 
-    /// @brief      Method to accept events from internal Stm components e.g cm, fgm,etc via EH
+    /// @brief      Method to accept events from SMM via EH
     /// @details    The event message is 64 bit variable which format can be found in src/inc/bosch/vrte/stm/event.hpp
     /// @param[in] f_event: Received 64-bit event
     /// @param[in] f_data : Event payload
     void acceptEventFromEh(const uint64_t f_event, const String& f_data) override;
+
+    // // Memory to be used bv skeleton
+    ara::core::pmr::safe_memory_resource skeletonResource_{15840};
 
 private:
     /// @brief Method to handle EV_EH_SET_SM_SERVICE_INSTANCE event
@@ -87,7 +90,8 @@ protected:
                                                    {EV_EH_SET_SM_STATE_RECOVERY_TRANSITION_ONGOING, 12U},
                                                    {EV_EH_SET_SM_STATE_TRANSITION_FAILED, 13U},
                                                    {EV_EH_SET_SM_STATE_CANCELED, 14U},
-                                                   {EV_EH_SET_SM_UPDATE_IN_PROGRESS, 15U}};
+                                                   {EV_EH_SET_SM_UPDATE_IN_PROGRESS, 15U},
+                                                   {EV_SMM_SET_SM_STATE_DIAGNOSTIC_IN_PROGRESS, 16U}};
     /// @brief Handle received event.
     /// @param f_event : received event
     /// @param f_data  : event payload

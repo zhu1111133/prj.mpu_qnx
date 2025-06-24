@@ -238,6 +238,7 @@ public:
     virtual ara::core::Result<std::size_t> GetDigest(ReadWriteMemRegion output,
                                                      std::size_t offset = 0U) const noexcept = 0;
 
+    /// @traceid{SWS_CRYPT_EXT_00025}@tracestatus{draft}
     /// @brief Executes one-shot hashing on the provided message (@c dataIn) and the optional
     /// initialization vector @c iv; then writes the processed data into dataOut. Returns the number
     /// of Bytes written.

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -29,7 +29,11 @@ namespace qnx
  * Required to send a response to an incoming message, the
  * reply token shall have every information for that.
  */
+#if defined(__QNX__) && __QNX__ >= 800
+using ReplyToken = rcvid_t;
+#else
 using ReplyToken = int;
+#endif
 
 /** @brief Class for setting up a QNX channel. */
 class Channel
@@ -67,7 +71,7 @@ public:
     template<typename T>
     bool receive(Message<T>& msg, MsgInfo& info, ReplyToken& replyToken)
     {
-        /* RULECHECKER_comment(1, 1, check_reinterpret_cast, "No illegal casts occur", true) */
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "No illegal casts occur", true)
         return receive(*reinterpret_cast<Message<void>*>(&msg), sizeof(Message<T>), info, replyToken);
     }
 
@@ -84,7 +88,7 @@ public:
     bool receive(Message<T>& msg, MsgInfo& info)
     {
         ReplyToken replyToken;
-        /* RULECHECKER_comment(1, 1, check_reinterpret_cast, "No illegal casts occur", true) */
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "No illegal casts occur", true)
         bool running = receive(*reinterpret_cast<Message<void>*>(&msg), sizeof(Message<T>), info, replyToken);
         if (running && replyToken > 0)
         {

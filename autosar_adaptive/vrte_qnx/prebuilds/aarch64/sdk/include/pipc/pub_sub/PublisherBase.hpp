@@ -43,7 +43,9 @@ namespace internal
  * publishers, meaning the same function will be registered at the
  * MsgDispatcher.
  */
-template<size_t NSubscribers = PIPC_MAX_USERS_PER_PROVIDER, typename TPublisherPtmpLayer = PublisherPtmpLayer<>, typename TPublisherPtpLayer = protocol::DefaultLayer>
+template<size_t NSubscribers          = PIPC_MAX_USERS_PER_PROVIDER,
+         typename TPublisherPtmpLayer = PublisherPtmpLayer<>,
+         typename TPublisherPtpLayer  = protocol::DefaultLayer>
 class PublisherBase : public rte::Provider<NSubscribers, TPublisherPtpLayer, TPublisherPtmpLayer>
 {
     static_assert(NSubscribers <= 64U, "Pub/Sub implementation currently supports max. 64 subscribers.");
@@ -88,11 +90,9 @@ public:
      */
     inline void startOfferSubscription()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         startOfferSubscription(utils::NoLock{});
     }
 
@@ -114,11 +114,9 @@ public:
      */
     inline void stopOfferSubscription()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         stopOfferSubscription(utils::NoLock{});
     }
 

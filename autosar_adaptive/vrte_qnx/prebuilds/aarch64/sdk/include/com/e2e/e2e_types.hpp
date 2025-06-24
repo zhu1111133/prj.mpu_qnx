@@ -1,19 +1,14 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2022 by DENSO CORPORATION and Robert Bosch GmbH.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2022-2024 by DENSO CORPORATION and Robert Bosch GmbH.
 // All rights reserved.
 //
 // This file is property of DENSO CORPORATION and Robert Bosch GmbH. Any
 // unauthorized copy, use or distribution is an offensive act against
 // international law and may be prosecuted under federal law. Its content is
 // company confidential.
-//=============================================================================
-//
-/// @file      e2e_types.hpp
-/// @brief     Common types for E2E
-/// @copyright Robert Bosch GmbH  2022
-//=============================================================================
+//==================================================================================================
 
 #ifndef E2ETYPES_HPP
 #define E2ETYPES_HPP
@@ -72,7 +67,7 @@ public:
         };
         constexpr size_t lastIdx{(sizeof(errorCodes) / sizeof(ara::core::ErrorDomain::CodeType)) - 1U};
         size_t n{static_cast<size_t>(checkStatus)};
-        n                        = (n < lastIdx) ? n : lastIdx;
+        n = (n < lastIdx) ? n : lastIdx;
 
         return errorCodes[n];
     }

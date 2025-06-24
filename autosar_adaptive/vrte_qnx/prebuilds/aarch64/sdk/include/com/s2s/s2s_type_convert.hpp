@@ -47,24 +47,21 @@ typename std::enable_if<std::is_integral<T>::value && std::is_signed<T>::value &
         std::array<uint8_t, sizeof(T)> fullData{};
         if (isBig())
         {
-            static_cast<void>(std::copy(iSignalData.begin(),
-                                        iSignalData.end(),
-                                        std::next(fullData.begin(), static_cast<std::ptrdiff_t>(sizeof(T) - iSignalData.size()))));
+            static_cast<void>(
+                std::copy(iSignalData.begin(),
+                          iSignalData.end(),
+                          std::next(fullData.begin(), static_cast<std::ptrdiff_t>(sizeof(T) - iSignalData.size()))));
         }
         else
         {
             static_cast<void>(std::copy(iSignalData.begin(), iSignalData.end(), fullData.begin()));
         }
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The pointer to the byte vector fullData object is reinterpreted as a data object T*. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The pointer to the byte vector fullData object is reinterpreted as a data object T*. See rationale.", true)
         convertValue = *reinterpret_cast<const T*>(fullData.data());
     }
     else
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The pointer to the byte vector iSignalData object is reinterpreted as a data object T*. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The pointer to the byte vector iSignalData object is reinterpreted as a data object T*. See rationale.", true)
         convertValue = *reinterpret_cast<const T*>(iSignalData.data());
     }
 
@@ -102,24 +99,21 @@ typename std::enable_if<!(std::is_integral<T>::value && std::is_signed<T>::value
         std::array<uint8_t, sizeof(T)> fullData{};
         if (isBig())
         {
-            static_cast<void>(std::copy(iSignalData.begin(),
-                                        iSignalData.end(),
-                                        std::next(fullData.begin(), static_cast<std::ptrdiff_t>(sizeof(T) - iSignalData.size()))));
+            static_cast<void>(
+                std::copy(iSignalData.begin(),
+                          iSignalData.end(),
+                          std::next(fullData.begin(), static_cast<std::ptrdiff_t>(sizeof(T) - iSignalData.size()))));
         }
         else
         {
             static_cast<void>(std::copy(iSignalData.begin(), iSignalData.end(), fullData.begin()));
         }
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The pointer to the byte vector fullData object is reinterpreted as a data object T*. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The pointer to the byte vector fullData object is reinterpreted as a data object T*. See rationale.", true)
         return *reinterpret_cast<const T*>(fullData.data());
     }
     else
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The pointer to the byte vector iSignalData object is reinterpreted as a data object T*. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The pointer to the byte vector iSignalData object is reinterpreted as a data object T*. See rationale.", true)
         return *reinterpret_cast<const T*>(iSignalData.data());
     }
 }

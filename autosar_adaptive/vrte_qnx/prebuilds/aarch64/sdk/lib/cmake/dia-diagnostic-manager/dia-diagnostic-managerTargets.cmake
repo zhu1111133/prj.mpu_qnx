@@ -60,7 +60,12 @@ add_library(dia-diagnostic-manager::rb-diag SHARED IMPORTED)
 
 set_target_properties(dia-diagnostic-manager::rb-diag PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
+  INTERFACE_LINK_LIBRARIES "ara::core;COM::com-communication-manager;xaap::exec;vrte::flatcfg"
 )
+
+if(CMAKE_VERSION VERSION_LESS 2.8.12)
+  message(FATAL_ERROR "This file relies on consumers using CMake 2.8.12 or greater.")
+endif()
 
 # Load information for each installed configuration.
 file(GLOB _cmake_config_files "${CMAKE_CURRENT_LIST_DIR}/dia-diagnostic-managerTargets-*.cmake")

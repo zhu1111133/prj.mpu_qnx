@@ -1,0 +1,3684 @@
+/// @copyright : 2023-2025 DENSO Corporation. All rights reserved.
+structure(SOMEIP, 4.2, FBS) {
+   // HINT: Need to start with id 3 due to internal values
+   // string functionCluster(0)
+   // int versionMajor(1)
+   // int versionMinor(2)
+   container<Service> services(3)
+   container<Service> required_services(4)
+   container<ThreadConfig> thread_config(5)
+   container<ReceivedTP> received_tp(6)
+   container<MachineSettings> machine_settings(7)
+   container<SocketPolling> socket_polling(8)
+   container<MonitorLinkState> monitor_link_state(9)
+   container<MulticastLoop> multicast_loop(10)
+   container<MethodResponse> method_response(11)
+
+   node MonitorLinkState {
+      uint monitor_link_state(0)
+    }
+
+   node MulticastLoop {
+      bool multicast_loop(0)
+    }
+
+   node MethodResponse {
+      uint method_response(0)
+    }
+
+   node MachineSettings {
+      uint max_tx_buffer_size_for_someip_msg(0)
+      double sd_collection_timeout(1)
+   }
+
+   node ReceivedTP {
+      uint udp_maximum_receive_buffer_size(0)
+      bool udp_cancel_overlapped_data(1)
+      uint wait_timer_for_segmented_data(2)
+   }
+
+   node ThreadConfig {
+      bool is_aa(0)
+      int max_threads(1)
+      int max_timers(2)
+      int max_dispatchers(3)
+      int dispatch_queue_limit(4)
+   }
+
+   node SocketPolling{
+      bool is_aa(0)
+      int timeout(1)
+      int period(2)
+   }
+
+   node Service {
+      int service_id(0)
+      int instance_id(1)
+      int service_instance_priority(2)
+      uint major_version(3)
+      uint minor_version(4)
+      container<VLAN> vlans(5)
+      bool static_sd_enable(6)
+      container<StaticSdConfig> static_sd_config(7)
+      container<SoRcvBuf> so_rcv_buf(8)
+      container<InitialSdDelayConfig> initial_offer(9)
+      container<InitialSdDelayConfig> initial_find(10)
+      double cyclic_offer(11)
+      container<RequestResponse> request_response(12)
+      int offer_ttl(13)
+      int find_ttl(14)
+      container<Event> events(15)
+      container<Method> methods(16)
+      container<EventGroup> eventgroups(17)
+   }
+
+   node Event {
+      int event_id(0)
+      bool is_field(1)
+      bool is_reliable(2)
+      int event_burstSize(3)
+      int event_maximum_segment_length(4)
+      float event_separation_time(5)
+      string session_handling(6)
+      int udp_collection_trigger(7)
+      float udp_collection_buffer_timeout(8)
+      string serializer(9)
+   }
+
+   node Method {
+      int method_id(0)
+      bool is_field(1)
+      bool is_reliable(2)
+      int method_burstSize_response(3)
+      int method_burstSize_request(4)
+      int method_maximum_segment_length_response(5)
+      int method_maximum_segment_length_request(6)
+      double method_separation_time_response(7)
+      double method_separation_time_request(8)
+      int udp_collection_trigger(9)
+      double udp_collection_buffer_timeout(10)
+   }
+
+   node EventID {
+      int event_id(0)
+   }
+
+   node Multicast {
+      string dst_ipv4_address(0)
+      int dst_port(1)
+   }
+
+   node EventGroup {
+      int eventgroup_id(0)
+      int multicast_threshold(1)
+      container<Multicast> multicast(2)
+      container<EventID> events(3)
+      container<RequestResponse> request_response(4)
+      int ttl(5)
+      double subscribe_retry_delay(6)
+      int subscribe_retry_max(7)
+   }
+
+   node KeepAlive {
+      int interval(0)
+      int probes_max(1)
+      int time(2)
+      bool enable(3)
+   }
+
+   node SrcPort {
+      int src_unreliable_port(0)
+      int src_unreliable_port_priority(1)
+      int src_reliable_port(2)
+      int src_reliable_port_priority(3)
+   }
+
+   node VLAN {
+      string src_ipv4_address(0)
+      int src_ipv4_address_priority(1)
+      int ipv4_ttl(2)
+      container<SrcPort> src_port(3)
+      container<ServiceDiscovery> service_discovery(4)
+      container<KeepAlive> keep_alive(5)
+      int udp_collection_buffer_size_threshold(6)
+      container<TlsSecureComProps> tls_secure_com_props(7)
+   }
+
+   node TlsSecureComProps {
+      container<CryptoServicePrimitive> key_exchange(0)
+      container<TlsCipherSuite> tls_cipher_suite (1)
+   }
+   
+   node CryptoServicePrimitive {
+      string algorithm_family(0)
+      string algorithm_mode(1)
+      string algorithm_secondary_family(2)
+   }
+   
+   node CryptoServiceCertificate 
+   {
+      enum<CryptoCertificateAlgorithmFamilyEnum> algorithm_family(0)
+      enum<CryptoCertificateFormatEnum> format(1)
+       int maximum_length(2)
+       string crypto_certificate_mapping_path(3)
+   }
+
+   node PskIdentity
+   {
+      string psk_identity(0)
+      string crypto_key_slot_mapping_path(1)
+   }
+
+   node TlsCipherSuite {
+      container<CryptoServicePrimitive> authentication(0)
+      container<CryptoServiceCertificate> certificate(1)
+      container<PskIdentity> psk_identity(2)
+      container<CryptoServicePrimitive> encryption(3)
+      container<CryptoServicePrimitive> key_exchange(4)
+      int cipher_suite_id(5)
+      string cipher_suite_short_label(6)
+      int priority(7)
+      enum<TlsVersionEnum> version(8)
+   }
+
+   node ServiceDiscovery {
+      string sd_dst_ipv4_multicast_address(0)
+      int sd_port(1)
+      int sd_priority(2)
+      string network_mask(3)
+   }
+
+   node StaticSdConfig {
+      string static_sd_src_ipv4_address(0)
+      int static_sd_src_ipv4_address_priority(1)
+      container<StaticSdSrcPort> static_sd_src_port(2)
+      string static_sd_src_ipv4_multicast_address(3)
+      int static_sd_src_multicast_port(4)
+      string static_sd_dst_ipv4_address(5)
+      container<StaticSdDstPort> static_sd_dst_port(6)
+      container<StaticSdDestinationList> static_sd_destination_lists(7)
+   }
+
+   node StaticSdSrcPort {
+      int static_sd_src_unreliable_port(0)
+      int static_sd_src_unreliable_port_priority(1)
+      int static_sd_src_reliable_port(2)
+      int static_sd_src_reliable_port_priority(3)
+   }
+
+   node StaticSdDstPort {
+      int static_sd_dst_unreliable_port(0)
+      int static_sd_dst_reliable_port(1)
+   }
+
+   node StaticSdDestinationList {
+      string static_sd_dst_ipv4_address(0)
+      container<StaticSdDstPort> static_sd_dst_port(1)
+   }
+
+   node SoRcvBuf {
+      int so_rcv_buf_for_unreliable_port(0)
+      int so_rcv_buf_for_reliable_port(1)
+   }
+
+   node InitialSdDelayConfig {
+      double minimum(0)
+      double maximum(1)
+      double repetition_base(2)
+      uint repetition_max(3)
+   }
+
+   node RequestResponse {
+      double minimum(0)
+      double maximum(1)
+   }
+}
+
+transform(SOMEIP, 4.2) {
+   // Enable unit tests
+   bool unitTests = true
+
+   // Enable do log(...)
+   bool dbg = false
+
+   bool enableProvidingOnMultipleVLANs = true
+
+   // Null/invalid values
+   int ZZ_null_value_Long = - 1
+   string ZZ_null_value_String = ""
+
+   // For type checking
+   string StringType = "String"
+   string LongType = "Long"
+   string DoubleType = "Double"
+   string ListType = "ArrayList"
+   string TlsVersionEnum = "TlsVersionEnum"
+   string CryptoCertificateAlgorithmFamilyEnum = "CryptoCertificateAlgorithmFamilyEnum"
+   string CryptoCertificateFormatEnum = "CryptoCertificateFormatEnum"
+
+   // Default values   
+   uint MINOR_VERSION_DEFAULT = 4294967295
+   uint MAJOR_VERSION_DEFAULT = 1
+   uint UDP_COLLECTION_BUFFER_SIZE_THRESHOLD_DEFAULT = 1400
+   uint SERVICE_DISCOVERY_SD_PORT_DEFAULT = 30490
+   string SERVICE_DISCOVERY_NETWORK_MASK_DEFAULT = "255.255.255.0"
+   uint TTL_DEFAULT = 16777215
+   uint MAXIMUM_SEGMENT_LENGTH_DEFAULT = 1392
+   string SESSION_HANDLING_DEFAULT = "SESSION-HANDLING-INACTIVE"
+   uint CFG_MAX_THREADS_DEFAULT = 255
+   uint CFG_MAX_TIMERS_DEFAULT = 255
+   uint CFG_MAX_DISPATCHERS_DEFAULT = 255
+   uint CFG_DISPATCH_QUEUE_LIMIT_DEFAULT = 100
+   uint CFG_SOCKET_POLLING_PERIOD_DEFAULT = 100
+   uint CFG_SOCKET_POLLING_TIMEOUT_DEFAULT = 0
+   uint CFG_UDP_MAXIMUM_RECEIVE_BUFFER_SIZE_DEFAULT = 1 // MB
+   bool CFG_UDP_CANCEL_OVERLAPPED_DATA_DEFAULT = false
+   uint CFG_WAIT_TIMER_FOR_SEGMENTED_DATA_DEFAULT = 180000 // ms
+   double CFG_SD_COLLECTION_TIMEOUT_DEFAULT = 0.0 // s
+   uint CFG_MAX_TX_BUFFER_SIZE_FOR_SOMEIP_MSG_DEFAULT = 100 // KB
+   // The values below can be turned into uint with a script when releasing
+   // to optimize comparisons.
+
+   // Classes
+   uint ZZ_cl_object = "ZZ_cl_object" // root of the object-oriented hierarchy
+   uint ZZ_cl_service_key = "ZZ_cl_service_key" // service key
+   uint ZZ_cl_raw_service_common = "ZZ_cl_raw_service_common" // raw service
+   uint ZZ_cl_raw_service = "ZZ_cl_raw_service" //
+   uint ZZ_cl_raw_required_service = "ZZ_cl_raw_required_service" //
+   uint ZZ_cl_service__vlan__service_discovery = "ZZ_cl_service__vlan__service_discovery" // service discovery
+   uint ZZ_cl_service = "ZZ_cl_service" // filtered service
+   uint ZZ_cl_required_service = "ZZ_cl_required_service"
+   uint ZZ_cl_service__events_common = "ZZ_cl_service__events_common" // events common
+   uint ZZ_cl_service__events = "ZZ_cl_service__events" // events
+   uint ZZ_cl_service__event_groups = "ZZ_cl_service__event_groups" // event groups
+   uint ZZ_cl_service__event_groups_multicast = "ZZ_cl_service__event_groups_multicast" // event groups multicast
+   uint ZZ_cl_service__event_groups_events = "ZZ_cl_service__event_groups_events" // event groups events
+   uint ZZ_cl_service__event_groups_request_response = "ZZ_cl_service__event_groups_request_response" // event groups request response
+   uint ZZ_cl_service__vlan_common = "ZZ_cl_service__vlan_common" // vlan
+   uint ZZ_cl_service__vlan = "ZZ_cl_service__vlan" // vlan
+   uint ZZ_cl_service__vlan__ip = "ZZ_cl_service__vlan__ip"
+   uint ZZ_cl_service__vlan__src_port = "ZZ_cl_service__vlan__src_port"
+   uint ZZ_cl_service__vlan__keep_alive = "ZZ_cl_service__vlan__keep_alive" // keep alive for tcp 
+   uint ZZ_cl_service__vlan_tls_secure_com_props = "ZZ_cl_service__vlan_tls_secure_com_props"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_key_exchange = "ZZ_cl_service__vlan_tls_secure_com_props_key_exchange"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_tls_cipher_suite = "ZZ_cl_service__vlan_tls_secure_com_props_tls_cipher_suite"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_authentication = "ZZ_cl_service__vlan_tls_secure_com_props_authentication"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_encryption = "ZZ_cl_service__vlan_tls_secure_com_props_encryption"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_certificate = "ZZ_cl_service__vlan_tls_secure_com_props_certificate"
+   uint ZZ_cl_service__vlan_tls_secure_com_props_psk_identity = "ZZ_cl_service__vlan_tls_secure_com_props_psk_identity"
+   uint ZZ_cl_service__static_sd_config_common = "ZZ_cl_service__static_sd_config_common"
+   uint ZZ_cl_service__static_sd_config = "ZZ_cl_service__static_sd_config"
+   uint ZZ_cl_required_service__static_sd_config = "ZZ_cl_required_service__static_sd_config"
+   uint ZZ_cl_service__static_sd_config__static_sd_src_port = "ZZ_cl_service__static_sd_config__static_sd_src_port"
+   uint ZZ_cl_service__static_sd_config__static_sd_dst = "ZZ_cl_service__static_sd_config__static_sd_dst"
+   uint ZZ_cl_service__static_sd_config__static_sd_dst_port = "ZZ_cl_service__static_sd_config__static_sd_dst_port"
+   uint ZZ_cl_service__so_rcv_buf = "ZZ_cl_service__so_rcv_buf"
+   uint ZZ_cl_service__initial_sd_delay_config = "ZZ_cl_service__initial_sd_delay_config"
+   uint ZZ_cl_service__request_response = "ZZ_cl_service__request_response"
+   uint ZZ_cl_service__methods = "ZZ_cl_service__methods"
+   uint ZZ_cl_thread_config = "ZZ_cl_thread_config"
+   uint ZZ_cl_socket_polling = "ZZ_cl_socket_polling"
+   uint ZZ_cl_service__static_configuration_common = "ZZ_cl_service__static_configuration_common"
+   uint ZZ_cl_service__static_configuration = "ZZ_cl_service__static_configuration"
+   uint ZZ_cl_required_service__static_configuration = "ZZ_cl_required_service__static_configuration"
+
+   // Attributes
+   uint ZZ_at_service__service_id = ["ZZ_at_service__service_id", LongType]
+   uint ZZ_at_service__instance_id = ["ZZ_at_service__instance_id", LongType]
+   uint ZZ_at_service__major_version = ["ZZ_at_service__major_version", LongType]
+   uint ZZ_at_service__minor_version = ["ZZ_at_service__minor_version", LongType]
+   uint ZZ_at_service__is_provided = ["ZZ_at_service__is_provided", LongType]
+   uint ZZ_at_service__vlan = ["ZZ_at_service__vlan", ListType + "<" + ZZ_cl_service__vlan] // list of vlans
+   uint ZZ_at_service__static_sd_enable = ["ZZ_at_service__static_sd_enable", LongType]
+   uint ZZ_at_service__static_sd_config = ["ZZ_at_service__static_sd_config", ZZ_cl_service__static_sd_config]
+   uint ZZ_at_required_service__static_sd_config = ["ZZ_at_required_service__static_sd_config", ZZ_cl_required_service__static_sd_config]
+   uint ZZ_at_service__so_rcv_buf = ["ZZ_at_service__so_rcv_buf", ZZ_cl_service__so_rcv_buf]
+
+   uint ZZ_at_service__instance_priority = ["ZZ_at_service__instance_priority", LongType]
+
+   uint ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address = ["ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address", StringType]
+   uint ZZ_at_service__vlan__service_discovery__sd_port = ["ZZ_at_service__vlan__service_discovery__sd_port", LongType]
+   uint ZZ_at_service__vlan__service_discovery__sd_priority = ["ZZ_at_service__vlan__service_discovery__sd_priority", LongType]
+   uint ZZ_at_service__vlan__service_discovery__network_mask = ["ZZ_at_service__vlan__service_discovery__network_mask", StringType]
+
+   uint ZZ_at_service__events = ["ZZ_at_service__events", ListType + "<" + ZZ_cl_service__events] // list of events
+   uint ZZ_at_service__events__event_id = ["ZZ_at_service__events__event_id", LongType]
+   uint ZZ_at_service__events__is_reliable = ["ZZ_at_service__events__is_reliable", LongType]
+   uint ZZ_at_service__events__serializer = ["ZZ_at_service__events__serializer", StringType]
+   uint ZZ_at_service__events__is_field = ["ZZ_at_service__events__is_field", LongType]
+   uint ZZ_at_service__events__burstSize = ["ZZ_at_service__events__burstSize", LongType]
+   uint ZZ_at_service__events__maximum_segment_length = ["ZZ_at_service__events__maximum_segment_length", LongType]
+   uint ZZ_at_service__events__separation_time = ["ZZ_at_service__events__separation_time", DoubleType]
+   uint ZZ_at_service__events__session_handling = ["ZZ_at_service__events__session_handling", StringType]
+   uint ZZ_at_service__events__udp_collection_trigger = ["ZZ_at_service__events__udp_collection_trigger", LongType]
+   uint ZZ_at_service__events__udp_collection_buffer_timeout = ["ZZ_at_service__events__udp_collection_buffer_timeout", DoubleType]
+
+   uint ZZ_at_service__event_groups = ["ZZ_at_service__event_groups", ListType + "<" + ZZ_cl_service__event_groups] // list of event groups
+   uint ZZ_at_service__event_groups__event_id = ["ZZ_at_service__event_groups__event_id", LongType]
+   uint ZZ_at_service__event_groups__eventgroup_id = ["ZZ_at_service__event_groups__eventgroup_id", LongType]
+   uint ZZ_at_service__event_groups__multicast_threshhold = ["ZZ_at_service__event_groups__multicast_threshold", LongType]
+   uint ZZ_at_service__event_groups__ttl = ["ZZ_at_service__event_groups__ttl", LongType]
+   uint ZZ_at_service__event_groups__subscribe_retry_delay = ["ZZ_at_service__event_groups__subscribe_retry_delay", DoubleType]
+   uint ZZ_at_service__event_groups__subscribe_retry_max = ["ZZ_at_service__event_groups__subscribe_retry_max", LongType]
+   uint ZZ_at_service__event_groups_multicast = ["ZZ_at_service__event_groups_multicast", ZZ_cl_service__event_groups_multicast] // list of event groups multicast
+   uint ZZ_at_service__event_groups_events = ["ZZ_at_service__event_groups_events", ListType + "<" + LongType] // list of event groups events
+   uint ZZ_at_service__event_groups_request_response = ["ZZ_at_service__event_groups_request_response", ZZ_cl_service__event_groups_request_response] // request response
+   uint ZZ_at_service__event_groups__multicast_ip = ["ZZ_at_service__event_groups__multicast_ip", StringType]
+   uint ZZ_at_service__event_groups__multicast_port = ["ZZ_at_service__event_groups__multicast_port", LongType]
+   uint ZZ_at_service__event_groups__request_response_min = ["ZZ_at_service__event_groups__request_response_min", DoubleType]
+   uint ZZ_at_service__event_groups__request_response_max = ["ZZ_at_service__event_groups__request_response_max", DoubleType]
+
+   uint ZZ_at_service__methods = ["ZZ_at_service__methods", ListType + "<" + ZZ_cl_service__methods] // list of methods
+   uint ZZ_at_service__methods__method_id = ["ZZ_at_service__methods__method_id", LongType]
+   uint ZZ_at_service__methods__is_field = ["ZZ_at_service__methods__is_field", LongType]
+   uint ZZ_at_service__methods__is_reliable = ["ZZ_at_service__methods__is_reliable", LongType]
+   uint ZZ_at_service__methods__burstSize = ["ZZ_at_service__methods__burstSize", LongType]
+   uint ZZ_at_service__methods__maximum_segment_length = ["ZZ_at_service__methods__maximum_segment_length", LongType]
+   uint ZZ_at_service__methods__separation_time = ["ZZ_at_service__methods__separation_time", DoubleType]
+   uint ZZ_at_service__methods__udp_collection_trigger = ["ZZ_at_service__methods__udp_collection_trigger", LongType]
+   uint ZZ_at_service__methods__udp_collection_buffer_timeout = ["ZZ_at_service__methods__udp_collection_buffer_timeout", DoubleType]
+
+   uint ZZ_at_service__vlan__ip = ["ZZ_at_service__vlan__ip", ZZ_cl_service__vlan__ip]
+   uint ZZ_at_service__vlan__ip__ipv4_src_address = ["ZZ_at_service__vlan__ip__ipv4_src_address", StringType]
+   uint ZZ_at_service__vlan__ip__ipv4_src_address_priority = ["ZZ_at_service__vlan__ip__ipv4_src_address_priority", LongType]
+   uint ZZ_at_service__vlan__ip__ipv4_ttl = ["ZZ_at_service__vlan__ip__ipv4_ttl", LongType]
+   uint ZZ_at_service__vlan__ip__network_mask = ["ZZ_at_service__vlan__ip__network_mask", StringType]
+
+   uint ZZ_at_service__vlan__src_port = ["ZZ_at_service__vlan__src_port", ZZ_cl_service__vlan__src_port]
+   uint ZZ_at_service__vlan__src_port__src_reliable_port = ["ZZ_at_service__vlan__src_port__src_reliable_port", LongType]
+   uint ZZ_at_service__vlan__src_port__src_unreliable_port = ["ZZ_at_service__vlan__src_port__src_unreliable_port", LongType]
+   uint ZZ_at_service__vlan__src_port__src_reliable_port_priority = ["ZZ_at_service__vlan__src_port__src_reliable_port_priority", LongType]
+   uint ZZ_at_service__vlan__src_port__src_unreliable_port_priority = ["ZZ_at_service__vlan__src_port__src_unreliable_port_priority", LongType]
+
+   uint ZZ_at_service__vlan__service_discovery = ["ZZ_at_service__vlan__service_discovery", ZZ_cl_service__vlan__service_discovery] // field is a service discovery
+   uint ZZ_at_service__vlan__udp_collection_buffer_size_threshold = ["ZZ_at_service__vlan__udp_collection_buffer_size_threshold", LongType]
+
+   uint ZZ_at_service__vlan__keep_alive = ["ZZ_at_service__vlan__keep_alive", ZZ_cl_service__vlan__keep_alive]
+   uint ZZ_at_service__vlan__keep_alive__interval = ["ZZ_at_service__vlan__keep_alive__interval", LongType]
+   uint ZZ_at_service__vlan__keep_alive__probes_max = ["ZZ_at_service__vlan__keep_alive__probes_max", LongType]
+   uint ZZ_at_service__vlan__keep_alive__time = ["ZZ_at_service__vlan__keep_alive__time", LongType]
+   uint ZZ_at_service__vlan__keep_alive__enable = ["ZZ_at_service__vlan__keep_alive__enable", LongType]
+
+   //tls attribute
+   uint ZZ_at_service__vlan_tls_secure_com_props = ["ZZ_at_service__vlan_tls_secure_com_props", ZZ_cl_service__vlan_tls_secure_com_props]
+   uint ZZ_at_service__vlan_tls_secure_com_props_key_exchange = ["ZZ_at_service__vlan_tls_secure_com_props_key_exchange", ListType + "<" + ZZ_cl_service__vlan_tls_secure_com_props_key_exchange]
+   uint ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family = ["ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode = ["ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family = ["ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite = ["ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite", ListType + "<" + ZZ_cl_service__vlan_tls_secure_com_props_tls_cipher_suite]
+   uint ZZ_at_service__vlan_tls_secure_com_props_authentication = ["ZZ_at_service__vlan_tls_secure_com_props_authentication", ZZ_cl_service__vlan_tls_secure_com_props_authentication]
+   uint ZZ_at_service__vlan_tls_secure_com_props_encryption = ["ZZ_at_service__vlan_tls_secure_com_props_encryption", ZZ_cl_service__vlan_tls_secure_com_props_encryption]
+   uint ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id = ["ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id", LongType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label = ["ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority = ["ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority", LongType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version = ["ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version", TlsVersionEnum]
+   uint ZZ_at_service__vlan_tls_secure_com_props_certificate = ["ZZ_at_service__vlan_tls_secure_com_props_certificate", ZZ_cl_service__vlan_tls_secure_com_props_certificate]
+   uint ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family = ["ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family", CryptoCertificateAlgorithmFamilyEnum]
+   uint ZZ_at_service__vlan_tls_secure_com_props_certificate_format = ["ZZ_at_service__vlan_tls_secure_com_props_certificate_format", CryptoCertificateFormatEnum]
+   uint ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length = ["ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length", LongType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path = ["ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_psk_identity = ["ZZ_at_service__vlan_tls_secure_com_props_psk_identity", ZZ_cl_service__vlan_tls_secure_com_props_psk_identity]
+   uint ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server = ["ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server", StringType]
+   uint ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path = ["ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path", StringType]
+
+   uint ZZ_at_service__initial_sd_delay_config = ["ZZ_at_service__initial_sd_delay_config", ZZ_cl_service__initial_sd_delay_config]
+   uint ZZ_at_service__initial_sd_delay_config__minimum = ["ZZ_at_service__initial_sd_delay_config__minimum", DoubleType]
+   uint ZZ_at_service__initial_sd_delay_config__maximum = ["ZZ_at_service__initial_sd_delay_config__maximum", DoubleType]
+   uint ZZ_at_service__initial_sd_delay_config__repetition_base = ["ZZ_at_service__initial_sd_delay_config__repetition_base", DoubleType]
+   uint ZZ_at_service__initial_sd_delay_config__repetition_max = ["ZZ_at_service__initial_sd_delay_config__repetition_max", LongType]
+
+   uint ZZ_at_service__cyclic_offer = ["ZZ_at_service__cyclic_offer", DoubleType]
+   uint ZZ_at_service__request_response = ["ZZ_at_service__request_response", ZZ_cl_service__request_response]
+   uint ZZ_at_service__request_response__minimum = ["ZZ_at_service__request_response__minimum", DoubleType]
+   uint ZZ_at_service__request_response__maximum = ["ZZ_at_service__request_response__maximum", DoubleType]
+   uint ZZ_at_service__ttl = ["ZZ_at_service__ttl", LongType]
+
+   uint ZZ_at_service__static_configuration = ["ZZ_at_service__static_configuration", ZZ_cl_service__static_configuration]
+   uint ZZ_at_required_service__static_configuration = ["ZZ_at_required_service__static_configuration", ZZ_cl_required_service__static_configuration]
+
+   uint ZZ_at_service__static_sd_config__sd_src_ipv4_address = ["ZZ_at_service__static_sd_config__sd_src_ipv4_address", StringType]
+   uint ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority = ["ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority", LongType]
+   uint ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address = ["ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address", StringType]
+   uint ZZ_at_service__static_sd_config__static_sd_src_multicast_port = ["ZZ_at_service__static_sd_config__static_sd_src_multicast_port", LongType]
+
+   uint ZZ_at_service__static_sd_config__static_sd_src_port = ["ZZ_at_service__static_sd_config__static_sd_src_port", ZZ_cl_service__static_sd_config__static_sd_src_port]
+   uint ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port = ["ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port", LongType]
+   uint ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority = ["ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority", LongType]
+   uint ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port = ["ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port", LongType]
+   uint ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority = ["ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority", LongType]
+
+   uint ZZ_at_service__static_sd_config__static_sd_dst = ["ZZ_at_service__static_sd_config__static_sd_dst", ListType + "<" + ZZ_cl_service__static_sd_config__static_sd_dst]
+   uint ZZ_at_service__static_sd_config__sd_dst_ipv4_address = ["ZZ_at_service__static_sd_config__sd_dst_ipv4_address", StringType]
+   uint ZZ_at_service__static_sd_config__static_sd_dst_port = ["ZZ_at_service__static_sd_config__static_sd_dst_port", ZZ_cl_service__static_sd_config__static_sd_dst_port]
+   uint ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port = ["ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port", LongType]
+   uint ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port = ["ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port", LongType]
+
+   uint ZZ_at_service__so_rcv_buf__for_unreliable_port = ["ZZ_at_service__so_rcv_buf__for_unreliable_port", LongType]
+   uint ZZ_at_service__so_rcv_buf__for_reliable_port = ["ZZ_at_service__so_rcv_buf__for_reliable_port", LongType]
+
+   uint ZZ_at_thread_config__is_aa = ["ZZ_at_thread_config__is_aa", LongType]
+   uint ZZ_at_thread_config__max_thread_count = ["ZZ_at_thread_config__max_thread_count", LongType]
+   uint ZZ_at_thread_config__max_timer_count = ["ZZ_at_thread_config__max_timer_count", LongType]
+   uint ZZ_at_thread_config__max_dispatcher_count = ["ZZ_at_thread_config__max_dispatcher_count", LongType]
+   uint ZZ_at_thread_config__dispatch_queue_limit = ["ZZ_at_thread_config__dispatch_queue_limit", LongType]
+
+   uint ZZ_at_socket_polling__is_aa = ["ZZ_at_socket_polling__is_aa", LongType]
+   uint ZZ_at_socket_polling__timeout = ["ZZ_at_socket_polling__timeout", LongType]
+   uint ZZ_at_socket_polling__period = ["ZZ_at_socket_polling__period", LongType]
+
+
+   // List of classes
+   list<any> classes = [
+      [ZZ_cl_object, [], []]]
+
+   uint ANY_ALL_INSTANCE_ID_VALUE = 65535
+   uint ANY_MINOR_VERSION = MINOR_VERSION_DEFAULT
+
+   function initClasses() : uint {
+      do defineClass(ZZ_cl_service_key, //
+      [], //
+      [ //
+      ZZ_at_service__service_id, //
+      ZZ_at_service__instance_id, //
+      ZZ_at_service__major_version, //
+      ZZ_at_service__minor_version, //
+      ZZ_at_service__is_provided //               
+      ])
+
+      do defineClass(ZZ_cl_service__vlan__keep_alive, //
+      [], //
+      [ //
+      ZZ_at_service__vlan__keep_alive__interval, //
+      ZZ_at_service__vlan__keep_alive__probes_max, //
+      ZZ_at_service__vlan__keep_alive__time, //
+      ZZ_at_service__vlan__keep_alive__enable //
+      ])
+
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props, //
+      [], //
+      [ //
+      ZZ_at_service__vlan_tls_secure_com_props_key_exchange, //
+      ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite
+      ])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_key_exchange, //
+      [], //
+      [ //
+      ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family, //
+      ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode, //
+      ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family //
+      ])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_tls_cipher_suite, //
+      [], //
+      [ //
+      ZZ_at_service__vlan_tls_secure_com_props_authentication, //
+      ZZ_at_service__vlan_tls_secure_com_props_certificate, //
+      ZZ_at_service__vlan_tls_secure_com_props_psk_identity, //
+      ZZ_at_service__vlan_tls_secure_com_props_encryption, //
+      ZZ_at_service__vlan_tls_secure_com_props_key_exchange, //
+      ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id, //
+      ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label, //
+      ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority,
+      ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version //
+      ])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
+      [
+      ZZ_cl_service__vlan_tls_secure_com_props_key_exchange
+      ], //
+      [])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_certificate, //
+      [], //
+      [
+         ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family, //
+         ZZ_at_service__vlan_tls_secure_com_props_certificate_format, //
+         ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length, //
+         ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path
+      ])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_psk_identity, //
+      [], //
+      [
+         ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server, //
+         ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path
+      ])
+      
+      do defineClass(ZZ_cl_service__vlan_tls_secure_com_props_encryption, //
+      [
+      ZZ_cl_service__vlan_tls_secure_com_props_key_exchange
+      ], //
+      [])
+      
+      do defineClass(ZZ_cl_service__vlan__ip, //
+      [], //
+      [ //
+      ZZ_at_service__vlan__ip__ipv4_src_address, //
+      ZZ_at_service__vlan__ip__ipv4_src_address_priority, //
+      ZZ_at_service__vlan__ip__ipv4_ttl, //
+      ZZ_at_service__vlan__ip__network_mask //
+      ])
+
+      do defineClass(ZZ_cl_service__events_common, //
+      [], //
+      [ //
+      ZZ_at_service__events__event_id, //
+      ZZ_at_service__events__is_reliable, //
+      ZZ_at_service__events__serializer //
+      ])
+
+      do defineClass(ZZ_cl_service__events, //
+      [ZZ_cl_service__events_common], //
+      [ //
+      ZZ_at_service__events__is_field, //
+      ZZ_at_service__events__burstSize, //
+      ZZ_at_service__events__maximum_segment_length, //
+      ZZ_at_service__events__separation_time, //
+      ZZ_at_service__events__session_handling, //
+      ZZ_at_service__events__udp_collection_trigger, //      
+      ZZ_at_service__events__udp_collection_buffer_timeout //
+      ])
+
+      do defineClass(ZZ_cl_service__event_groups_events, //
+      [], //
+      [ //
+      ZZ_at_service__event_groups__event_id //
+      ])
+
+      do defineClass(ZZ_cl_service__event_groups_multicast, //
+      [], //
+      [ //
+      ZZ_at_service__event_groups__multicast_ip, //
+      ZZ_at_service__event_groups__multicast_port //
+      ])
+
+      do defineClass(ZZ_cl_service__event_groups_request_response, //
+      [], //
+      [ //
+      ZZ_at_service__event_groups__request_response_min, //
+      ZZ_at_service__event_groups__request_response_max //
+      ])
+
+      do defineClass(ZZ_cl_service__event_groups, //
+      [], //
+      [ //
+      ZZ_at_service__event_groups__eventgroup_id, //
+      ZZ_at_service__event_groups__multicast_threshhold, //
+      ZZ_at_service__event_groups_multicast, //
+      ZZ_at_service__event_groups_events, //
+      ZZ_at_service__event_groups_request_response, //
+      ZZ_at_service__event_groups__ttl, //
+      ZZ_at_service__event_groups__subscribe_retry_delay, //
+      ZZ_at_service__event_groups__subscribe_retry_max //
+      ])
+
+      do defineClass(ZZ_cl_service__vlan__src_port, //
+      [], //
+      [ //
+      ZZ_at_service__vlan__src_port__src_reliable_port, //
+      ZZ_at_service__vlan__src_port__src_unreliable_port, //
+      ZZ_at_service__vlan__src_port__src_reliable_port_priority, //
+      ZZ_at_service__vlan__src_port__src_unreliable_port_priority //      
+      ])
+
+      do defineClass(ZZ_cl_service__vlan_common, //
+      [], //
+      [ //
+      ZZ_at_service__vlan__ip, //
+      ZZ_at_service__vlan__src_port, //
+      ZZ_at_service__vlan__service_discovery, //
+      ZZ_at_service__vlan__udp_collection_buffer_size_threshold, //
+      ZZ_at_service__vlan__keep_alive, //
+      ZZ_at_service__vlan_tls_secure_com_props //
+      ] //
+      )
+
+      do defineClass(ZZ_cl_service__vlan, //
+      [ZZ_cl_service__vlan_common], //
+      [])
+
+      do defineClass(ZZ_cl_raw_service_common, //
+      [ //
+      ZZ_cl_service_key, //
+      ZZ_cl_service__vlan_common //
+      ], //
+      [ //
+      ZZ_at_service__initial_sd_delay_config, //
+      ZZ_at_service__ttl, //
+      ZZ_at_service__events, //
+      ZZ_at_service__event_groups, //
+      ZZ_at_service__methods, //
+      ZZ_at_service__so_rcv_buf //
+      ])
+
+      do defineClass(ZZ_cl_raw_service, //
+      [ //
+      ZZ_cl_raw_service_common //
+      ], //
+      [ //
+      ZZ_at_service__instance_priority, //
+      ZZ_at_service__cyclic_offer, //
+      ZZ_at_service__request_response__minimum, //
+      ZZ_at_service__request_response__maximum, //                  
+      ZZ_at_service__static_configuration //
+      ])
+
+      do defineClass(ZZ_cl_raw_required_service, //
+      [ //
+      ZZ_cl_raw_service_common //
+      ], //
+      [ //
+      ZZ_at_required_service__static_configuration //
+      ])
+
+      do defineClass(ZZ_cl_service__vlan__service_discovery, //
+      [], //
+      [ //
+      ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address, //
+      ZZ_at_service__vlan__service_discovery__sd_port, //
+      ZZ_at_service__vlan__service_discovery__sd_priority, //
+      ZZ_at_service__vlan__service_discovery__network_mask //
+      ])
+
+      do defineClass(ZZ_cl_service, //
+      [ZZ_cl_service_key], //
+      [ //
+      ZZ_at_service__instance_priority, //
+      ZZ_at_service__vlan, //
+      ZZ_at_service__initial_sd_delay_config, //
+      ZZ_at_service__cyclic_offer, //
+      ZZ_at_service__request_response, //
+      ZZ_at_service__ttl, //
+      ZZ_at_service__static_configuration, //
+      ZZ_at_required_service__static_configuration, //
+      ZZ_at_service__events, //
+      ZZ_at_service__event_groups, //
+      ZZ_at_service__methods, //
+      ZZ_at_service__so_rcv_buf //
+      ])
+
+      do defineClass(ZZ_cl_service__static_sd_config__static_sd_src_port, //
+      [], //
+      [ //
+      ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port, //
+      ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority, //
+      ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port, //
+      ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority //
+      ])
+
+      do defineClass(ZZ_cl_service__static_sd_config__static_sd_dst_port, //
+      [], //
+      [ //
+      ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port, //
+      ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port //
+      ])
+
+      do defineClass(ZZ_cl_service__static_sd_config_common, //
+      [], //
+      [ //
+      ZZ_at_service__static_sd_config__sd_src_ipv4_address, //
+      ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority, //
+      ZZ_at_service__static_sd_config__static_sd_src_port //
+      ])
+
+      do defineClass(ZZ_cl_service__static_sd_config__static_sd_dst, //
+      [], //
+      [ //
+      ZZ_at_service__static_sd_config__sd_dst_ipv4_address, //
+      ZZ_at_service__static_sd_config__static_sd_dst_port //
+      ])
+
+      do defineClass(ZZ_cl_service__static_sd_config, //
+      [ //
+      ZZ_cl_service__static_sd_config_common //
+      ], //
+      [ //
+      ZZ_at_service__static_sd_config__static_sd_dst //
+      ])
+
+      do defineClass(ZZ_cl_required_service__static_sd_config, //
+      [ //
+      ZZ_cl_service__static_sd_config_common //
+      ], //
+      [ //
+      ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address, //
+      ZZ_at_service__static_sd_config__static_sd_src_multicast_port, //
+      ZZ_at_service__static_sd_config__sd_dst_ipv4_address, //
+      ZZ_at_service__static_sd_config__static_sd_dst_port //
+      ])
+
+      do defineClass(ZZ_cl_service__so_rcv_buf, //
+      [], //
+      [ //
+      ZZ_at_service__so_rcv_buf__for_unreliable_port, //
+      ZZ_at_service__so_rcv_buf__for_reliable_port //
+      ])
+
+      do defineClass(ZZ_cl_service__initial_sd_delay_config, //
+      [], //
+      [ //
+      ZZ_at_service__initial_sd_delay_config__minimum, //
+      ZZ_at_service__initial_sd_delay_config__maximum, //
+      ZZ_at_service__initial_sd_delay_config__repetition_base, //
+      ZZ_at_service__initial_sd_delay_config__repetition_max //
+      ])
+
+      do defineClass(ZZ_cl_thread_config, //
+      [], //
+      [ //
+      ZZ_at_thread_config__is_aa, //
+      ZZ_at_thread_config__max_thread_count, //
+      ZZ_at_thread_config__max_timer_count, //
+      ZZ_at_thread_config__max_dispatcher_count, //
+      ZZ_at_thread_config__dispatch_queue_limit //
+      ])
+
+      do defineClass(ZZ_cl_socket_polling, //
+      [], //
+      [ //
+      ZZ_at_socket_polling__is_aa, //
+      ZZ_at_socket_polling__timeout, //
+      ZZ_at_socket_polling__period
+      ])
+
+      do defineClass(ZZ_cl_service__request_response, //
+      [], //
+      [ //
+      ZZ_at_service__request_response__minimum, //
+      ZZ_at_service__request_response__maximum //
+      ])
+
+      do defineClass(ZZ_cl_service__methods, //
+      [], //
+      [ //
+      ZZ_at_service__methods__method_id, //
+      ZZ_at_service__methods__is_field, //
+      ZZ_at_service__methods__is_reliable, //
+      ZZ_at_service__methods__burstSize, //
+      ZZ_at_service__methods__maximum_segment_length, //
+      ZZ_at_service__methods__separation_time, //
+      ZZ_at_service__methods__udp_collection_trigger, //
+      ZZ_at_service__methods__udp_collection_buffer_timeout //
+      ])
+
+      do defineClass(ZZ_cl_service__static_configuration_common, //
+      [], //
+      [ //
+      ZZ_at_service__static_sd_enable //
+      ])
+
+      do defineClass(ZZ_cl_service__static_configuration, //
+      [ZZ_cl_service__static_configuration_common], //
+      [ //
+      ZZ_at_service__static_sd_config //
+      ])
+
+      do defineClass(ZZ_cl_required_service__static_configuration, //
+      [ZZ_cl_service__static_configuration_common], //
+      [ //
+      ZZ_at_required_service__static_sd_config //
+      ])
+
+      return size(classes)
+   }
+
+   function testNewObjectKV() : any {
+      var service_id = 0x63
+      var instance_id = 0x13
+      var major_version = 1
+      var minor_version = 0
+      var is_provided = true
+      // check KV constructor
+      var serviceKeyKV = newObjectKV(ZZ_cl_service_key, //
+      [ //
+      ZZ_at_service__service_id, service_id, //
+      ZZ_at_service__instance_id, instance_id, //
+      ZZ_at_service__major_version, major_version, //
+      ZZ_at_service__minor_version, minor_version, //
+      ZZ_at_service__is_provided, is_provided //
+      ])
+      assert getValue(serviceKeyKV, ZZ_at_service__service_id) is service_id
+      assert getValue(serviceKeyKV, ZZ_at_service__instance_id) is instance_id
+      assert getValue(serviceKeyKV, ZZ_at_service__major_version) is major_version
+      assert getValue(serviceKeyKV, ZZ_at_service__minor_version) is minor_version
+      assert getValue(serviceKeyKV, ZZ_at_service__is_provided) is is_provided
+
+      // check setters
+      serviceKeyKV = setValue(serviceKeyKV, ZZ_at_service__service_id, service_id + 1)
+      serviceKeyKV = setValues(serviceKeyKV, [ZZ_at_service__instance_id, instance_id + 1, ZZ_at_service__is_provided, ! is_provided])
+      assert getValue(serviceKeyKV, ZZ_at_service__service_id) is service_id + 1
+      assert getValue(serviceKeyKV, ZZ_at_service__instance_id) is instance_id + 1
+      assert getValue(serviceKeyKV, ZZ_at_service__is_provided) is ! is_provided
+   }
+
+   function testNewObject() : any {
+      var ip_address = "127.0.0.01"
+      var ip_address_priority = 1
+      var ip_ttl = 64
+      var ip_netmask = "255.255.255.0"
+      var ip = newObject(ZZ_cl_service__vlan__ip, //
+      [ //
+      ip_address, //
+      ip_address_priority, //
+      ip_ttl, //
+      ip_netmask //
+      ])
+      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_src_address) is ip_address
+      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl
+      ip = setValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl, ip_ttl + 1)
+      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl + 1
+
+      var tcp_port = 1337
+      var udp_port = 31337
+
+      var sd_ip = "244.220.221.224"
+      var sd_port = 30490
+      var sd_priority = 5
+      var sd_netmask = "255.255.0.0"
+      var service_discovery = newObject(ZZ_cl_service__vlan__service_discovery, //
+      [ //
+      sd_ip, //
+      sd_port, //
+      sd_priority, //
+      sd_netmask //
+      ])
+
+      var ka_interval = 1
+      var ka_probes = 2
+      var ka_time = 3
+      var ka_enable = true
+      var keepAlive = newObject(ZZ_cl_service__vlan__keep_alive, //
+      [ //
+      ka_interval, //
+      ka_probes, //
+      ka_time, //
+      ka_enable //
+      ])
+      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__interval) is ka_interval
+      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__probes_max) is ka_probes
+      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__time) is ka_time
+      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__enable) is ka_enable
+
+      var udp_collection_buffer_size_threshold = 1090
+      var src_port = newObject(ZZ_cl_service__vlan__src_port, //
+      [1, 2, 3, 4] //
+      )
+      
+      // testing tls parameters
+      // key_exchange
+      var algorithm_family = "rsa"
+        var algorithm_mode  = "T1"
+        var algorithm_secondary_family = "AES"
+       var key_exchange = newObject(ZZ_cl_service__vlan_tls_secure_com_props_key_exchange, //
+       [ //
+          algorithm_family, //
+          algorithm_mode, //
+          algorithm_secondary_family //
+       ])
+      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
+      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
+      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
+
+      // authentication
+      var authentication = newObject(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
+       [ //
+          algorithm_family, //
+          algorithm_mode, //
+          algorithm_secondary_family //
+       ])
+      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
+      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
+      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
+
+      // encryption
+      var encryption = newObject(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
+       [ //
+          algorithm_family, //
+          algorithm_mode, //
+          algorithm_secondary_family //
+       ])
+      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
+      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
+      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
+
+      // psk_identity
+      var psk_identity_server = "PSKIdentityServer"
+        var key_slot_mapping_path = "/someip_domain_gateway/RootSwComponent_someip_app/RP_TLS_RSA_ServerSingle_port"
+      var psk_identity = newObject(ZZ_cl_service__vlan_tls_secure_com_props_psk_identity, //
+       [ //
+          psk_identity_server, //
+          key_slot_mapping_path //
+       ])
+      assert getValue(psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server) is psk_identity_server
+      assert getValue(psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path) is key_slot_mapping_path
+
+        var tls_secure_com_props = newEmptyTlsObject(ZZ_cl_service__vlan_tls_secure_com_props)
+      var vlan = newObject(ZZ_cl_service__vlan, //
+      [ //
+      ip, //
+      src_port, //
+      service_discovery, //
+      udp_collection_buffer_size_threshold, //
+      keepAlive, //
+      tls_secure_com_props //
+      ])
+      assert getValue( //
+      getValue(vlan, ZZ_at_service__vlan__service_discovery), //
+      ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address) is sd_ip
+      assert getValue( //
+      getValue(vlan, ZZ_at_service__vlan__ip), //
+      ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl + 1
+      var keepAliveChanged = setValue(keepAlive, ZZ_at_service__vlan__keep_alive__interval, ka_interval + 1)
+      vlan = setValue(vlan, ZZ_at_service__vlan__keep_alive, keepAliveChanged)
+      assert getValue( //
+      getValue(vlan, ZZ_at_service__vlan__keep_alive), ZZ_at_service__vlan__keep_alive__interval) is ka_interval + 1
+   }
+
+   function testMap() : any {
+      var m = []
+      m = mapPut(m, 1, "a")
+      assert size(m) is 1
+      assert mapGet(m, 1) is "a"
+      m = mapPut(m, 1, "b")
+      assert size(m) is 1
+      assert mapGet(m, 1) is "b"
+      m = mapPut(m, 2, "c")
+      assert size(m) is 2
+      assert mapGet(m, 1) is "b"
+      assert mapGet(m, 2) is "c"
+      assert mapPut(m, 3, "d") is [[1, "b"], [2, "c"], [3, "d"]]
+   }
+
+   function tests() : any {
+      do log("Running unit tests...")
+      do testMap()
+      do testNewObjectKV()
+      do testNewObject()
+      do log("Unit tests OK.")
+   }
+
+   function init() : any {
+      do initClasses()
+      if unitTests {
+         do tests()
+      }
+   }
+
+   uint dummyInit = init()
+
+
+   rootentrypoint SoftwareCluster {
+      foreach containedProcess {
+         file(filename(it.parent(), it)) {
+            referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance referredby SomeipServiceInstanceToMachineMapping with serviceInstances
+               on communicationConnector is EthernetCommunicationConnector {
+                  var machineDesign = container(it)
+                  on machineDesign {
+                      var machine = getMachine(it)
+                        do populateReceivedTPAndMachineSettings(machine)
+                        do populateThreadConfigs(machine)
+                        do populateSocketPolling(machine)
+                        do populateAdminData(machine)
+                        var services = getServices(machine)
+                    }
+                }            
+         }
+      }
+   }
+   
+   function getMachine(MachineDesign machine) : any {
+      var machine_t = null
+      on machine referredby Machine with machineDesign {
+         machine_t = it
+      }
+      return machine_t
+   }
+
+   function isSet(any value) : bool {
+      var null_long =(type(value) == "Long") &&(value == ZZ_null_value_Long)
+      var null_string =(type(value) == "String") &&(value == ZZ_null_value_String)
+      if(null_long == 1 || null_string == 1) {
+         return false
+      }
+      return true
+   }
+
+   function populateReceivedTPAndMachineSettings(Machine machine) : any {
+      var design = machine.machineDesign
+      on design is MachineDesign {
+         var cfg = [CFG_DSOMEIP_CONFIG]
+         var tmp = null
+         // received_tp
+         new received_tp {
+            tmp = long(getSdValue(it, cfg + CFG_UDP_MAXIMUM_RECEIVE_BUFFER_SIZE, CFG_UDP_MAXIMUM_RECEIVE_BUFFER_SIZE_DEFAULT))
+            if isSet(tmp) {
+               set udp_maximum_receive_buffer_size = tmp
+            }
+            tmp = getSdValue(it, cfg + CFG_UDP_CANCEL_OVERLAPPED_DATA, CFG_UDP_CANCEL_OVERLAPPED_DATA_DEFAULT)
+            if isSet(tmp) {
+               set udp_cancel_overlapped_data = tmp
+            }
+            tmp = getSdValue(it, cfg + CFG_WAIT_TIMER_FOR_SEGMENTED_DATA, CFG_WAIT_TIMER_FOR_SEGMENTED_DATA_DEFAULT)
+            if isSet(tmp) {
+               set wait_timer_for_segmented_data = tmp
+            }
+         }
+         // misc machine settings
+         new machine_settings {
+            tmp = double(getSdValue(it, cfg + CFG_SD_COLLECTION_TIMEOUT, CFG_SD_COLLECTION_TIMEOUT_DEFAULT))
+            if isSet(tmp) {
+               set sd_collection_timeout = tmp
+            }
+            tmp = long(getSdValue(it, cfg + CFG_MAX_TX_BUFFER_SIZE_FOR_SOMEIP_MSG, CFG_MAX_TX_BUFFER_SIZE_FOR_SOMEIP_MSG_DEFAULT))
+            if isSet(tmp) {
+               set max_tx_buffer_size_for_someip_msg = tmp
+            }
+
+         }
+      }
+   }
+
+   function getServices(Machine machine) : list<any> {
+      var design = machine.machineDesign
+      var rawServices = []
+      // get all provided instances from the model, as they are neede for static sd heuristic configuration
+      var allMappings = allElementsOf('SomeipServiceInstanceToMachineMapping', '')
+      on design is MachineDesign {
+         foreach communicationConnectors is EthernetCommunicationConnector referredby SomeipServiceInstanceToMachineMapping with communicationConnector {
+            var mappedServices = getMappingServices(it, allMappings)
+            foreach mappedServices {
+               rawServices += it
+            }
+         }
+      }
+      do log("raw_services " + rawServices)
+      var filteredServices = getFilteredServices(rawServices)
+      do log("filtered_services: " + filteredServices)
+      do populateServices(filteredServices)
+   }
+
+   function populateProvidedService(list<any> service) : any {
+      var tmp = null
+      new services {
+         set service_id = getValue(service, ZZ_at_service__service_id)
+         set instance_id = getValue(service, ZZ_at_service__instance_id)
+         var instance_priority = getValue(service, ZZ_at_service__instance_priority)
+         if instance_priority != ZZ_null_value_Long {
+            set service_instance_priority = instance_priority
+         }
+         set major_version = getValue(service, ZZ_at_service__major_version)
+         set minor_version = getValue(service, ZZ_at_service__minor_version)
+         var vlans = getValue(service, ZZ_at_service__vlan)
+         foreach vlans new vlans {
+            var ip_config = getValue(it, ZZ_at_service__vlan__ip)
+            set src_ipv4_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
+            tmp = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address_priority)
+            if isSet(tmp) {
+               set src_ipv4_address_priority = tmp
+            }
+            tmp = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_ttl)
+            if isSet(tmp) {
+               set ipv4_ttl = tmp
+            }
+            var src_port = getValue(it, ZZ_at_service__vlan__src_port)
+            new src_port {
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_unreliable_port)
+               if isSet(tmp) {
+                  set src_unreliable_port = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_unreliable_port_priority)
+               if isSet(tmp) {
+                  set src_unreliable_port_priority = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port)
+               if isSet(tmp) {
+                  set src_reliable_port = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port_priority)
+               if isSet(tmp) {
+                  set src_reliable_port_priority = tmp
+               }
+            }
+            var service_discovery = getValue(it, ZZ_at_service__vlan__service_discovery)
+            //            do log(service_discovery)
+            new service_discovery {
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address)
+               if isSet(tmp) {
+                  set sd_dst_ipv4_multicast_address = tmp
+               }
+               set sd_port = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__sd_port)
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__sd_priority)
+               if isSet(tmp) {
+                  set sd_priority = tmp
+               }
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__network_mask)
+               if isSet(tmp) {
+                  set network_mask = tmp
+               }
+            }
+            tmp = getValue(it, ZZ_at_service__vlan__udp_collection_buffer_size_threshold)
+            if isSet(tmp) {
+               set udp_collection_buffer_size_threshold = tmp
+            }
+            tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port)
+            if isSet(tmp) {
+               var keep_alive = getValue(it, ZZ_at_service__vlan__keep_alive)
+               new keep_alive {
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__interval)
+                  if isSet(tmp) {
+                     set interval = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__probes_max)
+                  if isSet(tmp) {
+                     set probes_max = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__enable)
+                  if isSet(tmp) {
+                     set enable = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__time)
+                  if isSet(tmp) {
+                     set time = tmp
+                  }
+               }
+            }
+            var secure_com_props = getValue(it, ZZ_at_service__vlan_tls_secure_com_props)
+            new tls_secure_com_props {
+               var key_exchanges = getValue(secure_com_props, ZZ_at_service__vlan_tls_secure_com_props_key_exchange)
+               foreach key_exchanges new key_exchange {
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                  if isSet(tmp){
+                     set algorithm_family = tmp
+                  }
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                  if isSet(tmp){
+                     set algorithm_mode = tmp
+                  }
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                  if isSet(tmp){
+                     set algorithm_secondary_family = tmp
+                  }
+               }
+               var cipher_suites = getValue(secure_com_props, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite)
+               foreach cipher_suites new tls_cipher_suite{
+                  var cipher_suites_authentication = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_authentication)
+                  new authentication {
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  var cipher_suites_certificate = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_certificate)
+                  new certificate {
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_format)
+                     if isSet(tmp){
+                        set format = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length)
+                     if isSet(tmp){
+                        set maximum_length = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path)
+                     if isSet(tmp){
+                        set crypto_certificate_mapping_path = tmp
+                     }
+                  }
+                  var cipher_suites_encryption = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_encryption)
+                  new encryption {
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  var cipher_suite_key_exchanges = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange)
+                  foreach cipher_suite_key_exchanges new key_exchange {
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  set cipher_suite_id = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id)
+                  set cipher_suite_short_label = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label)
+                  set priority = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority)
+                  var cipher_suites_psk_identity = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_psk_identity)
+                  new psk_identity {
+                     var tmp = getValue(cipher_suites_psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server)
+                     if isSet(tmp){
+                        set psk_identity = tmp
+                     }
+                     var tmp = getValue(cipher_suites_psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path)
+                     if isSet(tmp){
+                        set crypto_key_slot_mapping_path = tmp
+                     }
+                  }
+                  set version = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version)
+               }
+            }
+         }
+         var initial_offer = getValue(service, ZZ_at_service__initial_sd_delay_config)
+         new initial_offer {
+            set minimum = getValue(initial_offer, ZZ_at_service__initial_sd_delay_config__minimum)
+            set maximum = getValue(initial_offer, ZZ_at_service__initial_sd_delay_config__maximum)
+            tmp = getValue(initial_offer, ZZ_at_service__initial_sd_delay_config__repetition_base)
+            if isSet(tmp) {
+               set repetition_base = tmp
+            }
+            tmp = getValue(initial_offer, ZZ_at_service__initial_sd_delay_config__repetition_max)
+            if isSet(tmp) {
+               set repetition_max = tmp
+            }
+         }
+         tmp = getValue(service, ZZ_at_service__cyclic_offer)
+         if isSet(tmp) {
+            set cyclic_offer = tmp
+         }
+         var request_response = getValue(service, ZZ_at_service__request_response)
+         new request_response {
+            set minimum = getValue(request_response, ZZ_at_service__request_response__minimum)
+            set maximum = getValue(request_response, ZZ_at_service__request_response__maximum)
+         }
+         set offer_ttl = getValue(service, ZZ_at_service__ttl)
+         var events = getValue(service, ZZ_at_service__events)
+         foreach events new events {
+            // do log(it)
+            set event_id = getValue(it, ZZ_at_service__events__event_id) + 32768
+            set is_field = getValue(it, ZZ_at_service__events__is_field)
+            set is_reliable = getValue(it, ZZ_at_service__events__is_reliable)
+            tmp = getValue(it, ZZ_at_service__events__burstSize)
+            if isSet(tmp) {
+               set event_burstSize = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__maximum_segment_length)
+            if isSet(tmp) {
+               set event_maximum_segment_length = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__separation_time)
+            if isSet(tmp) {
+               set event_separation_time = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__session_handling)
+            if isSet(tmp) {
+               set session_handling = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__udp_collection_trigger)
+            if isSet(tmp) {
+               set udp_collection_trigger = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__udp_collection_buffer_timeout)
+            if isSet(tmp) {
+               set udp_collection_buffer_timeout = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__events__serializer)
+            if isSet(tmp) {
+               set serializer = tmp
+            }
+         }
+         var service_methods = getValue(service, ZZ_at_service__methods)
+         foreach service_methods new methods {
+            set method_id = getValue(it, ZZ_at_service__methods__method_id)
+            set is_field = getValue(it, ZZ_at_service__methods__is_field)
+            set is_reliable = getValue(it, ZZ_at_service__methods__is_reliable)
+            tmp = getValue(it, ZZ_at_service__methods__burstSize)
+            if isSet(tmp) {
+               set method_burstSize_response = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__maximum_segment_length)
+            if isSet(tmp) {
+               set method_maximum_segment_length_response = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__separation_time)
+            if isSet(tmp) {
+               set method_separation_time_response = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__udp_collection_trigger)
+            if isSet(tmp) {
+               set udp_collection_trigger = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__udp_collection_buffer_timeout)
+            if isSet(tmp) {
+               set udp_collection_buffer_timeout = tmp
+            }
+         }
+         var event_grps = getValue(service, ZZ_at_service__event_groups)
+         foreach event_grps new eventgroups {
+            // do log(it)
+            set eventgroup_id = getValue(it, ZZ_at_service__event_groups__eventgroup_id)
+            set multicast_threshold = getValue(it, ZZ_at_service__event_groups__multicast_threshhold)
+            var multicast_local = getValue(it, ZZ_at_service__event_groups_multicast)
+            new multicast {
+               if isSet(multicast_local[1]) {
+                  set dst_ipv4_address = multicast_local[1]
+               }
+               if isSet(multicast_local[2]) {
+                  set dst_port = multicast_local[2]
+               }
+            }
+            var evts = getValue(it, ZZ_at_service__event_groups_events)
+            foreach evts new events {
+               set event_id = it + 32768
+            }
+         }
+         var static_configuration = getValue(service, ZZ_at_service__static_configuration)
+         tmp = getValue(static_configuration, ZZ_at_service__static_sd_enable)
+         if isSet(tmp) {
+            set static_sd_enable = tmp
+         }
+         var static_sd_config = getValue(static_configuration, ZZ_at_service__static_sd_config)
+         new static_sd_config {
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__sd_src_ipv4_address)
+            if isSet(tmp) {
+               set static_sd_src_ipv4_address = tmp
+            }
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority)
+            if isSet(tmp) {
+               set static_sd_src_ipv4_address_priority = tmp
+            }
+            var static_sd_src_port = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_src_port)
+            new static_sd_src_port {
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port)
+               if isSet(tmp) {
+                  set static_sd_src_unreliable_port = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority)
+               if isSet(tmp) {
+                  set static_sd_src_unreliable_port_priority = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port)
+               if isSet(tmp) {
+                  set static_sd_src_reliable_port = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority)
+               if isSet(tmp) {
+                  set static_sd_src_reliable_port_priority = tmp
+               }
+            }
+            var static_sd_destination_lists = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_dst)
+            foreach static_sd_destination_lists new static_sd_destination_lists {
+               tmp = getValue(it, ZZ_at_service__static_sd_config__sd_dst_ipv4_address)
+               if isSet(tmp) {
+                  set static_sd_dst_ipv4_address = tmp
+               }
+               var static_sd_dst_port = getValue(it, ZZ_at_service__static_sd_config__static_sd_dst_port)
+               new static_sd_dst_port {
+                  tmp = getValue(static_sd_dst_port, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port)
+                  if isSet(tmp) {
+                     set static_sd_dst_unreliable_port = tmp
+                  }
+                  tmp = getValue(static_sd_dst_port, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port)
+                  if isSet(tmp) {
+                     set static_sd_dst_reliable_port = tmp
+                  }
+               }
+            }
+         }
+         var so_rcv_buf = getValue(service, ZZ_at_service__so_rcv_buf)
+         new so_rcv_buf {
+            tmp = getValue(so_rcv_buf, ZZ_at_service__so_rcv_buf__for_unreliable_port)
+            if isSet(tmp) {
+               set so_rcv_buf_for_unreliable_port = tmp
+            }
+            tmp = getValue(so_rcv_buf, ZZ_at_service__so_rcv_buf__for_reliable_port)
+            if isSet(tmp) {
+               set so_rcv_buf_for_reliable_port = tmp
+            }
+         }
+      }
+   }
+
+   function populateRequiredService(list<any> service) : any {
+      var tmp = null
+      new required_services {
+         set service_id = getValue(service, ZZ_at_service__service_id)
+         set instance_id = getValue(service, ZZ_at_service__instance_id)
+         set major_version = getValue(service, ZZ_at_service__major_version)
+         set minor_version = getValue(service, ZZ_at_service__minor_version)
+         var vlans = getValue(service, ZZ_at_service__vlan)
+         foreach vlans new vlans {
+            var ip_config = getValue(it, ZZ_at_service__vlan__ip)
+            set src_ipv4_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
+            tmp = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address_priority)
+            if isSet(tmp) {
+               set src_ipv4_address_priority = tmp
+            }
+            tmp = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_ttl)
+            if isSet(tmp) {
+               set ipv4_ttl = tmp
+            }
+            var src_port = getValue(it, ZZ_at_service__vlan__src_port)
+            new src_port {
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_unreliable_port)
+               if isSet(tmp) {
+                  set src_unreliable_port = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_unreliable_port_priority)
+               if isSet(tmp) {
+                  set src_unreliable_port_priority = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port)
+               if isSet(tmp) {
+                  set src_reliable_port = tmp
+               }
+               tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port_priority)
+               if isSet(tmp) {
+                  set src_reliable_port_priority = tmp
+               }
+            }
+            var service_discovery = getValue(it, ZZ_at_service__vlan__service_discovery)
+            new service_discovery {
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address)
+               if isSet(tmp) {
+                  set sd_dst_ipv4_multicast_address = tmp
+               }
+               set sd_port = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__sd_port)
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__sd_priority)
+               if isSet(tmp) {
+                  set sd_priority = tmp
+               }
+               tmp = getValue(service_discovery, ZZ_at_service__vlan__service_discovery__network_mask)
+               if isSet(tmp) {
+                  set network_mask = tmp
+               }
+            }
+            tmp = getValue(it, ZZ_at_service__vlan__udp_collection_buffer_size_threshold)
+            if isSet(tmp) {
+               set udp_collection_buffer_size_threshold = tmp
+            }
+            tmp = getValue(src_port, ZZ_at_service__vlan__src_port__src_reliable_port)
+            if isSet(tmp) {
+               var keep_alive = getValue(it, ZZ_at_service__vlan__keep_alive)
+               new keep_alive {
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__interval)
+                  if isSet(tmp) {
+                     set interval = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__probes_max)
+                  if isSet(tmp) {
+                     set probes_max = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__enable)
+                  if isSet(tmp) {
+                     set enable = tmp
+                  }
+                  tmp = getValue(keep_alive, ZZ_at_service__vlan__keep_alive__time)
+                  if isSet(tmp) {
+                     set time = tmp
+                  }
+               }
+            }
+            var secure_com_props = getValue(it, ZZ_at_service__vlan_tls_secure_com_props)
+            new tls_secure_com_props {
+               var key_exchanges = getValue(secure_com_props, ZZ_at_service__vlan_tls_secure_com_props_key_exchange)
+               foreach key_exchanges new key_exchange {
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                  if isSet(tmp){
+                     set algorithm_family = tmp
+                  }
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                  if isSet(tmp){
+                     set algorithm_mode = tmp
+                  }
+                  var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                  if isSet(tmp){
+                     set algorithm_secondary_family = tmp
+                  }
+               }
+               var cipher_suites = getValue(secure_com_props, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite)
+               foreach cipher_suites new tls_cipher_suite{
+                  var cipher_suites_authentication = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_authentication)
+                  new authentication {
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(cipher_suites_authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  var cipher_suites_certificate = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_certificate)
+                  new certificate {
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_format)
+                     if isSet(tmp){
+                        set format = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length)
+                     if isSet(tmp){
+                        set maximum_length = tmp
+                     }
+                     var tmp = getValue(cipher_suites_certificate, ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path)
+                     if isSet(tmp){
+                        set crypto_certificate_mapping_path = tmp
+                     }
+                  }
+                  var cipher_suites_encryption = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_encryption)
+                  new encryption {
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(cipher_suites_encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  var cipher_suite_key_exchanges = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange)
+                  foreach cipher_suite_key_exchanges new key_exchange {
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family)
+                     if isSet(tmp){
+                        set algorithm_family = tmp
+                     }
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode)
+                     if isSet(tmp){
+                        set algorithm_mode = tmp
+                     }
+                     var tmp = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family)
+                     if isSet(tmp){
+                        set algorithm_secondary_family = tmp
+                     }
+                  }
+                  set cipher_suite_id = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id)
+                  set cipher_suite_short_label = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label)
+                  set priority = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority)
+                  set version = getValue(it, ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version)
+               }
+            }
+         }
+         var initial_find = getValue(service, ZZ_at_service__initial_sd_delay_config)
+         new initial_find {
+            set minimum = getValue(initial_find, ZZ_at_service__initial_sd_delay_config__minimum)
+            set maximum = getValue(initial_find, ZZ_at_service__initial_sd_delay_config__maximum)
+            tmp = getValue(initial_find, ZZ_at_service__initial_sd_delay_config__repetition_base)
+            if isSet(tmp) {
+               set repetition_base = tmp
+            }
+            tmp = getValue(initial_find, ZZ_at_service__initial_sd_delay_config__repetition_max)
+            if isSet(tmp) {
+               set repetition_max = tmp
+            }
+         }
+         set find_ttl = getValue(service, ZZ_at_service__ttl)
+         var events = getValue(service, ZZ_at_service__events)
+         foreach events new events {
+            // do log(it)
+            set event_id = getValue(it, ZZ_at_service__events__event_id) + 32768
+            set is_reliable = getValue(it, ZZ_at_service__events__is_reliable)
+            tmp = getValue(it, ZZ_at_service__events__serializer)
+            if isSet(tmp) {
+               set serializer = tmp
+            }
+         }
+         var service_methods = getValue(service, ZZ_at_service__methods)
+         foreach service_methods new methods {
+            set method_id = getValue(it, ZZ_at_service__methods__method_id)
+            set is_field = getValue(it, ZZ_at_service__methods__is_field)
+            set is_reliable = getValue(it, ZZ_at_service__methods__is_reliable)
+            tmp = getValue(it, ZZ_at_service__methods__burstSize)
+            if isSet(tmp) {
+               set method_burstSize_request = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__maximum_segment_length)
+            if isSet(tmp) {
+               set method_maximum_segment_length_request = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__separation_time)
+            if isSet(tmp) {
+               set method_separation_time_request = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__udp_collection_trigger)
+            if isSet(tmp) {
+               set udp_collection_trigger = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__methods__udp_collection_buffer_timeout)
+            if isSet(tmp) {
+               set udp_collection_buffer_timeout = tmp
+            }
+         }
+         var event_grps = getValue(service, ZZ_at_service__event_groups)
+         foreach event_grps new eventgroups {
+            // do log(it)
+            set eventgroup_id = getValue(it, ZZ_at_service__event_groups__eventgroup_id)
+            var request_response_local = getValue(it, ZZ_at_service__event_groups_request_response)
+            new request_response {
+               set minimum = request_response_local[1]
+               set maximum = request_response_local[2]
+            }
+            var evts = getValue(it, ZZ_at_service__event_groups_events)
+            foreach evts new events {
+               set event_id = it + 32768
+            }
+            set ttl = getValue(it, ZZ_at_service__event_groups__ttl)
+            tmp = getValue(it, ZZ_at_service__event_groups__subscribe_retry_delay)
+            if isSet(tmp) {
+               set subscribe_retry_delay = tmp
+            }
+            tmp = getValue(it, ZZ_at_service__event_groups__subscribe_retry_max)
+            if isSet(tmp) {
+               set subscribe_retry_max = tmp
+            }
+         }
+         var static_configuration = getValue(service, ZZ_at_required_service__static_configuration)
+         tmp = getValue(static_configuration, ZZ_at_service__static_sd_enable)
+         if isSet(tmp) {
+            set static_sd_enable = tmp
+         }
+         var static_sd_config = getValue(static_configuration, ZZ_at_required_service__static_sd_config)
+         new static_sd_config {
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__sd_src_ipv4_address)
+            if isSet(tmp) {
+               set static_sd_src_ipv4_address = tmp
+            }
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority)
+            if isSet(tmp) {
+               set static_sd_src_ipv4_address_priority = tmp
+            }
+            var static_sd_src_port = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_src_port)
+            new static_sd_src_port {
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port)
+               if isSet(tmp) {
+                  set static_sd_src_unreliable_port = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority)
+               if isSet(tmp) {
+                  set static_sd_src_unreliable_port_priority = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port)
+               if isSet(tmp) {
+                  set static_sd_src_reliable_port = tmp
+               }
+               tmp = getValue(static_sd_src_port, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority)
+               if isSet(tmp) {
+                  set static_sd_src_reliable_port_priority = tmp
+               }
+            }
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address)
+            if isSet(tmp) {
+               set static_sd_src_ipv4_multicast_address = tmp
+            }
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_src_multicast_port)
+            if isSet(tmp) {
+               set static_sd_src_multicast_port = tmp
+            }
+            tmp = getValue(static_sd_config, ZZ_at_service__static_sd_config__sd_dst_ipv4_address)
+            if isSet(tmp) {
+               set static_sd_dst_ipv4_address = tmp
+            }
+            var static_sd_dst_port = getValue(static_sd_config, ZZ_at_service__static_sd_config__static_sd_dst_port)
+            new static_sd_dst_port {
+               tmp = getValue(static_sd_dst_port, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port)
+               if isSet(tmp) {
+                  set static_sd_dst_unreliable_port = tmp
+               }
+               tmp = getValue(static_sd_dst_port, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port)
+               if isSet(tmp) {
+                  set static_sd_dst_reliable_port = tmp
+               }
+
+            }
+         }
+         var so_rcv_buf = getValue(service, ZZ_at_service__so_rcv_buf)
+         new so_rcv_buf {
+            tmp = getValue(so_rcv_buf, ZZ_at_service__so_rcv_buf__for_unreliable_port)
+            if isSet(tmp) {
+               set so_rcv_buf_for_unreliable_port = tmp
+            }
+            tmp = getValue(so_rcv_buf, ZZ_at_service__so_rcv_buf__for_reliable_port)
+            if isSet(tmp) {
+               set so_rcv_buf_for_reliable_port = tmp
+            }
+         }
+      }
+   }
+
+   function populateServices(list<any> filteredServices) : any {
+      foreach filteredServices {
+         var service = it
+         if getValue(it, ZZ_at_service__is_provided) {
+            do populateProvidedService(it)
+         }
+         else {
+            do populateRequiredService(it)
+         }
+      }
+   }
+
+   function isEventAdded(uint newEvent, list<any> addedEvents) : bool {
+      var found = false
+      foreach addedEvents {
+         if(newEvent == it) {
+            found = true
+         }
+      }
+      return found
+   }
+
+   function getMappingServices(SomeipServiceInstanceToMachineMapping mapping, list<SomeipServiceInstanceToMachineMapping> allMappings) : list<any> {
+      var services = []
+      var ip_config = null
+      var sd = null
+      var enable = false
+      var src_port = getSrcPort(mapping)
+      var tls_secure_com_props = getTlsSecureComProps(mapping)
+      var udp_collection_buffer_size_threshold = mapping.udpCollectionBufferSizeThreshold ?: UDP_COLLECTION_BUFFER_SIZE_THRESHOLD_DEFAULT
+      var communicationConnector = mapping.communicationConnector
+      on communicationConnector is EthernetCommunicationConnector {
+         on unicastNetworkEndpoint is NetworkEndpoint {
+            ip_config = getIpv4Address(it)
+            sd = getSd(it)
+         }
+      }
+      var serviceInstanceRefs = mapping.serviceInstances
+      var keep_alive = getKeepAlive(mapping)
+      foreach serviceInstanceRefs is ProvidedSomeipServiceInstance {
+         var service_id = null
+         var instance_id = null
+         var major_version = null
+         var minor_version = null
+         var instance_priority = null
+         var static_configuration = null
+         var so_rcv_buf = null
+         var initial_delay_min_value = null
+         var initial_delay_max_value = null
+         var initial_repetition_base_delay = null
+         var initial_repetition_max = null
+         var request_response_min = null
+         var request_response_max = null
+         var cyclic_offer = null
+         var offer_ttl = null
+         var cProps = []
+         var events = []
+         var event_groups = []
+         var methods = []
+         foreach eventProps is SomeipEventProps {
+            cProps = mapPut(cProps, it.event.eventId, it.collectionProps)
+         }
+         var eventsAdded = []
+         foreach providedEventGroups is SomeipProvidedEventGroup {
+            //events
+            var eventgroup_events = []
+            var eventgroup_eventsAdded = []
+            on eventGroup is SomeipEventGroup {
+               foreach evt in events is SomeipEventDeployment {
+                  var<SomeipFieldDeployment> theContainer = container(evt)
+                  var session_handling = SESSION_HANDLING_DEFAULT
+                  on event is VariableDataPrototype referredby TransformationPropsToServiceInterfaceElementMapping with events {
+                     on transformationProps is ApSomeipTransformationProps on sessionHandling {
+                        session_handling = "" + it
+                     }
+                  }
+                  on theContainer is SomeipFieldDeployment {
+                     on field is Field referredby TransformationPropsToServiceInterfaceElementMapping with fields {
+                        on transformationProps is ApSomeipTransformationProps on sessionHandling {
+                           session_handling = "" + it
+                        }
+                     }
+                  }
+                  if isEventAdded(it.eventId, eventgroup_eventsAdded) == false {
+                     eventgroup_eventsAdded += it.eventId
+                     eventgroup_events += it.eventId
+                  }
+                  if isEventAdded(it.eventId, eventsAdded) == false {
+                     eventsAdded += it.eventId
+
+                     var newEvent = newObjectKV(ZZ_cl_service__events, //
+                     [ //
+                     ZZ_at_service__events__event_id, it.eventId, //
+                     ZZ_at_service__events__is_reliable, false, //
+                     ZZ_at_service__events__serializer, "someip", //
+                     ZZ_at_service__events__is_field, false, //
+                     ZZ_at_service__events__burstSize, it.burstSize ?: 1, //
+                     ZZ_at_service__events__maximum_segment_length, it.maximumSegmentLength ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                     ZZ_at_service__events__separation_time, it.separationTime ?: 0.0, //
+                     ZZ_at_service__events__session_handling, session_handling, //
+                     ZZ_at_service__events__udp_collection_trigger, 0, //
+                     ZZ_at_service__events__udp_collection_buffer_timeout, 0.0 //
+                     ])
+                     if(it.serializer == "SIGNAL-BASED") {
+                        newEvent = setValue(newEvent, ZZ_at_service__events__serializer, "signalBased")
+                     }
+                     if(it.transportProtocol == "TCP") {
+                        newEvent = setValue(newEvent, ZZ_at_service__events__is_reliable, true)
+                     }
+                     on theContainer is SomeipFieldDeployment {
+                        newEvent = setValue(newEvent, ZZ_at_service__events__is_field, true)
+                     }
+                     var<SomeipCollectionProps> props = mapGet(cProps, it.eventId)
+                     if(exists(props)) {
+                        if(exists(props.udpCollectionBufferTimeout)) {
+                           newEvent = setValue(newEvent, ZZ_at_service__events__udp_collection_buffer_timeout, props.udpCollectionBufferTimeout)
+                        }
+                        if(props.udpCollectionTrigger != "ALWAYS") {
+                           newEvent = setValue(newEvent, ZZ_at_service__events__udp_collection_trigger, 1)
+                        }
+                     }
+                     events += newEvent
+                  }
+               }
+            }
+            var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
+            [ //
+            ZZ_at_service__event_groups__multicast_ip, it.ipv4MulticastIpAddress ?: "0", //
+            ZZ_at_service__event_groups__multicast_port, it.eventMulticastUdpPort ?: 0 //
+            ])
+            var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
+            [ //
+            ZZ_at_service__event_groups__request_response_min, 0.0, //
+            ZZ_at_service__event_groups__request_response_max, 0.0 //
+            ])
+            var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
+            [ //
+            ZZ_at_service__event_groups__eventgroup_id, it.eventGroup.eventGroupId, //
+            ZZ_at_service__event_groups__multicast_threshhold, it.multicastThreshold ?: 0, //
+            ZZ_at_service__event_groups__ttl, 0, //
+            ZZ_at_service__event_groups__subscribe_retry_delay, 0.0, //
+            ZZ_at_service__event_groups__subscribe_retry_max, 0, //
+            ZZ_at_service__event_groups_events, eventgroup_events, //
+            ZZ_at_service__event_groups_multicast, newMulticast, //
+            ZZ_at_service__event_groups_request_response, newRequestResponse //
+            ])
+            event_groups += newEventGrp
+         }
+         var sorted_events = sort(events)
+         var collectionPropsResponse = []
+         foreach methodResponseProps is SomeipMethodProps {
+            collectionPropsResponse = mapPut(collectionPropsResponse, it.method, it.collectionProps)
+         }
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            minor_version = serviceInterfaceVersion.minorVersion
+            foreach fieldDeployments is SomeipFieldDeployment {
+               on get {
+                  var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
+                  [ //
+                  ZZ_at_service__methods__method_id, it.methodId, //
+                  ZZ_at_service__methods__is_field, true, //
+                  ZZ_at_service__methods__is_reliable, false, //
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, // 
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //                        
+                  ])
+                  if(it.transportProtocol == "TCP") {
+                     newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
+                  }
+                  var<SomeipCollectionProps> collection_props = mapGet(collectionPropsResponse, it)
+                  if(exists(collection_props)) {
+                     if(exists(collection_props.udpCollectionBufferTimeout)) {
+                        newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                     }
+                     if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                        newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__udp_collection_trigger, 1)
+                     }
+                  }
+                  methods += newMethod_get
+               }
+               on set {
+                  var newMethod_set = newObjectKV(ZZ_cl_service__methods, //
+                  [ //
+                  ZZ_at_service__methods__method_id, it.methodId, //
+                  ZZ_at_service__methods__is_field, true, //
+                  ZZ_at_service__methods__is_reliable, false, //
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, // 
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ])
+                  if(it.transportProtocol == "TCP") {
+                     newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
+                  }
+                  var<SomeipCollectionProps> collection_props = mapGet(collectionPropsResponse, it)
+                  if(exists(collection_props)) {
+                     if(exists(collection_props.udpCollectionBufferTimeout)) {
+                        newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                     }
+                     if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                        newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__udp_collection_trigger, 1)
+                     }
+                  }
+                  methods += newMethod_set
+               }
+            }
+            foreach methodDeployments is SomeipMethodDeployment {
+               var newMethod = newObjectKV(ZZ_cl_service__methods, //
+               [ //
+               ZZ_at_service__methods__method_id, it.methodId, //
+               ZZ_at_service__methods__is_field, false, //
+               ZZ_at_service__methods__is_reliable, false, //
+               ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
+               ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+               ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
+               ZZ_at_service__methods__udp_collection_trigger, 0, //
+               ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+               ])
+               if(it.transportProtocol == "TCP") {
+                  newMethod = setValue(newMethod, ZZ_at_service__methods__is_reliable, true)
+               }
+               var<SomeipCollectionProps> collection_props = mapGet(collectionPropsResponse, it)
+               if(exists(collection_props)) {
+                  if(exists(collection_props.udpCollectionBufferTimeout)) {
+                     newMethod = setValue(newMethod, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                  }
+                  if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                     newMethod = setValue(newMethod, ZZ_at_service__methods__udp_collection_trigger, 1)
+                  }
+               }
+               methods += newMethod
+            }
+         }
+         var sorted_methods = sort(methods)
+         on sdServerConfig is SomeipSdServerServiceInstanceConfig {
+            initial_delay_min_value = initialOfferBehavior.initialDelayMinValue
+            initial_delay_max_value = initialOfferBehavior.initialDelayMaxValue
+            initial_repetition_base_delay = initialOfferBehavior.initialRepetitionsBaseDelay
+            initial_repetition_max = initialOfferBehavior.initialRepetitionsMax
+            request_response_min = requestResponseDelay.minValue
+            request_response_max = requestResponseDelay.maxValue
+            cyclic_offer = it.offerCyclicDelay
+            offer_ttl = it.serviceOfferTimeToLive
+         }
+         on adminData {
+            enable = getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_STATIC_SD_ENABLE], false)
+            if enable {
+               static_configuration = get_static_sd_config(it, serviceInstanceRefs, mapping, allMappings, true, true)
+            }
+         }
+         so_rcv_buf = get_so_rcv_buf(it)
+
+         instance_id = serviceInstanceId
+         instance_priority = priority
+         var sd_priority = long(it.sdServerConfig.priority) ?: ZZ_null_value_Long
+         var update_sd = setValue(sd, ZZ_at_service__vlan__service_discovery__sd_priority, sd_priority)
+         var initial_offer = newObject(ZZ_cl_service__initial_sd_delay_config, [initial_delay_min_value ?: 0.0, initial_delay_max_value ?: 0.0, initial_repetition_base_delay ?: 0.0, initial_repetition_max ?: 0])
+         services += newObjectKV(ZZ_cl_raw_service, //
+         [ //
+         ZZ_at_service__service_id, service_id, //
+         ZZ_at_service__instance_id, instance_id, //
+         ZZ_at_service__major_version, major_version ?: 1, //
+         ZZ_at_service__minor_version, minor_version ?: 0, //
+         ZZ_at_service__is_provided, true, //
+         ZZ_at_service__vlan__ip, ip_config, //
+         ZZ_at_service__vlan__src_port, src_port, //
+         ZZ_at_service__vlan__service_discovery, update_sd, //
+         ZZ_at_service__vlan__udp_collection_buffer_size_threshold, udp_collection_buffer_size_threshold, //
+         ZZ_at_service__vlan__keep_alive, keep_alive, //
+         ZZ_at_service__vlan_tls_secure_com_props, tls_secure_com_props ?: [],
+         ZZ_at_service__initial_sd_delay_config, initial_offer, //
+         ZZ_at_service__ttl, offer_ttl ?: TTL_DEFAULT, //
+         ZZ_at_service__instance_priority, instance_priority ?: ZZ_null_value_Long, //
+         ZZ_at_service__cyclic_offer, cyclic_offer ?: 0.0, //
+         ZZ_at_service__request_response__minimum, request_response_min ?: 0.0, //
+         ZZ_at_service__request_response__maximum, request_response_max ?: 0.0, //
+         ZZ_at_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, true, false), //
+         ZZ_at_service__so_rcv_buf, so_rcv_buf, //
+         ZZ_at_service__events, sorted_events, //
+         ZZ_at_service__event_groups, event_groups, //
+         ZZ_at_service__methods, sorted_methods //
+         ])
+      }
+      foreach serviceInstanceRefs is RequiredSomeipServiceInstance {
+         var service_id = null
+         var instance_id = null
+         var major_version = null
+         var minor_version = null
+         var static_configuration = null
+         var so_rcv_buf = null
+         var initial_delay_min_value = null
+         var initial_delay_max_value = null
+         var initial_repetition_base_delay = null
+         var initial_repetition_max = null
+         var find_ttl = null
+         var events = []
+         var sorted_events = []
+         var event_groups = []
+         var methods = []
+         var collectionPropsRequest = []
+         var eventsAdded = []
+         foreach requiredEventGroups is SomeipRequiredEventGroup {
+            var eventgroup_events = []
+            var eventgroup_eventsAdded = []
+            on eventGroup is SomeipEventGroup {
+               foreach evt in events is SomeipEventDeployment {
+                  if isEventAdded(it.eventId, eventgroup_eventsAdded) == false {
+                     eventgroup_eventsAdded += it.eventId
+                     eventgroup_events += it.eventId
+                  }
+                  if isEventAdded(it.eventId, eventsAdded) == false {
+                     eventsAdded += it.eventId
+                     var newEvent = newObjectKV(ZZ_cl_service__events, //
+                     [ //
+                     ZZ_at_service__events__event_id, it.eventId, //
+                     ZZ_at_service__events__is_reliable, false, //
+                     ZZ_at_service__events__serializer, "someip", //
+                     ZZ_at_service__events__is_field, false, //
+                     ZZ_at_service__events__burstSize, it.burstSize ?: ZZ_null_value_Long, //
+                     ZZ_at_service__events__maximum_segment_length, it.maximumSegmentLength ?: ZZ_null_value_Long, //
+                     ZZ_at_service__events__separation_time, it.separationTime ?: - 1.0, //
+                     ZZ_at_service__events__session_handling, "", //
+                     ZZ_at_service__events__udp_collection_trigger, 0, //
+                     ZZ_at_service__events__udp_collection_buffer_timeout, 0.0 //
+                     ])
+                     if(it.transportProtocol == "TCP") {
+                        newEvent = setValue(newEvent, ZZ_at_service__events__is_reliable, true)
+                     }
+                     if(it.serializer == "SIGNAL-BASED") {
+                        newEvent = setValue(newEvent, ZZ_at_service__events__serializer, "signalBased")
+                     }
+                     events += newEvent
+                  }
+               }
+            }
+            sorted_events = sort(events)
+            var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
+            [ //
+            ZZ_at_service__event_groups__multicast_ip, "", //
+            ZZ_at_service__event_groups__multicast_port, 0 //
+            ])
+            var eventGrpId = it.eventGroup.eventGroupId
+            var hasTimingConfig = false
+            on sdClientEventGroupTimingConfig is SomeipSdClientEventGroupTimingConfig {
+               hasTimingConfig = true
+               var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
+               [ //
+               ZZ_at_service__event_groups__request_response_min, it.requestResponseDelay.minValue ?: 0.0, //
+               ZZ_at_service__event_groups__request_response_max, it.requestResponseDelay.maxValue ?: 0.0 //
+               ])
+               var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
+               [ //
+               ZZ_at_service__event_groups__eventgroup_id, eventGrpId, //
+               ZZ_at_service__event_groups__multicast_threshhold, 0, //
+               ZZ_at_service__event_groups__ttl, it.timeToLive, //
+               ZZ_at_service__event_groups__subscribe_retry_delay, it.subscribeEventgroupRetryDelay ?: 0.0, //
+               ZZ_at_service__event_groups__subscribe_retry_max, it.subscribeEventgroupRetryMax ?: 0, //
+               ZZ_at_service__event_groups_events, eventgroup_events, //
+               ZZ_at_service__event_groups_multicast, newMulticast, //
+               ZZ_at_service__event_groups_request_response, newRequestResponse //
+               ])
+               event_groups += newEventGrp
+            }
+            do assertIt(hasTimingConfig, "The Attribute <sdClientEventGroupTimingConfig> of <Someip Required Event Group> is missing from <SomeipRequiredEventGroup " + it.shortName + "> but declared mandatory in the Adaptive AUTOSAR meta-model.")
+         }
+         foreach methodRequestProps is SomeipMethodProps {
+            collectionPropsRequest = mapPut(collectionPropsRequest, it.method, it.collectionProps)
+         }
+         minor_version = getRequiredMinorVersion(it.requiredMinorVersion)
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            foreach fieldDeployments is SomeipFieldDeployment {
+               on get {
+                  var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
+                  [ //
+                  ZZ_at_service__methods__method_id, it.methodId, //
+                  ZZ_at_service__methods__is_field, true, //
+                  ZZ_at_service__methods__is_reliable, false, //
+                  ZZ_at_service__methods__burstSize, it.burstSizeRequest ?: 1, //
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ])
+                  if(it.transportProtocol == "TCP") {
+                     newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
+                  }
+                  var<SomeipCollectionProps> collection_props = mapGet(collectionPropsRequest, it)
+                  if(exists(collection_props)) {
+                     if(exists(collection_props.udpCollectionBufferTimeout)) {
+                        newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                     }
+                     if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                        newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__udp_collection_trigger, 1)
+                     }
+                  }
+                  methods += newMethod_get
+               }
+               on set {
+                  var newMethod_set = newObjectKV(ZZ_cl_service__methods, //
+                  [ //
+                  ZZ_at_service__methods__method_id, it.methodId, //
+                  ZZ_at_service__methods__is_field, true, //
+                  ZZ_at_service__methods__is_reliable, false, //
+                  ZZ_at_service__methods__burstSize, it.burstSizeRequest ?: 1, //
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ])
+                  if(it.transportProtocol == "TCP") {
+                     newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
+                  }
+                  var<SomeipCollectionProps> collection_props = mapGet(collectionPropsRequest, it)
+                  if(exists(collection_props)) {
+                     if(exists(collection_props.udpCollectionBufferTimeout)) {
+                        newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                     }
+                     if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                        newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__udp_collection_trigger, 1)
+                     }
+                  }
+                  methods += newMethod_set
+               }
+            }
+            foreach methodDeployments is SomeipMethodDeployment {
+               var newMethod = newObjectKV(ZZ_cl_service__methods, //
+               [ //
+               ZZ_at_service__methods__method_id, it.methodId, //
+               ZZ_at_service__methods__is_field, false, //
+               ZZ_at_service__methods__is_reliable, false, //
+               ZZ_at_service__methods__burstSize, it.burstSizeRequest ?: 1, //
+               ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+               ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
+               ZZ_at_service__methods__udp_collection_trigger, 0, //
+               ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //            
+               ])
+               if(it.transportProtocol == "TCP") {
+                  newMethod = setValue(newMethod, ZZ_at_service__methods__is_reliable, true)
+               }
+               var<SomeipCollectionProps> collection_props = mapGet(collectionPropsRequest, it)
+               if(exists(collection_props)) {
+                  if(exists(collection_props.udpCollectionBufferTimeout)) {
+                     newMethod = setValue(newMethod, ZZ_at_service__methods__udp_collection_buffer_timeout, collection_props.udpCollectionBufferTimeout)
+                  }
+                  if(collection_props.udpCollectionTrigger != "ALWAYS") {
+                     newMethod = setValue(newMethod, ZZ_at_service__methods__udp_collection_trigger, 1)
+                  }
+               }
+               methods += newMethod
+            }
+         }
+         var sorted_methods = sort(methods)
+         on sdClientConfig is SomeipSdClientServiceInstanceConfig {
+            initial_delay_min_value = initialFindBehavior.initialDelayMinValue
+            initial_delay_max_value = initialFindBehavior.initialDelayMaxValue
+            initial_repetition_base_delay = initialFindBehavior.initialRepetitionsBaseDelay
+            initial_repetition_max = initialFindBehavior.initialRepetitionsMax
+            find_ttl = it.serviceFindTimeToLive
+         }
+         on adminData {
+            enable = getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_STATIC_SD_ENABLE], false)
+            if enable {
+                   static_configuration = get_static_sd_config(it, serviceInstanceRefs, mapping, allMappings, false, true)
+            }
+         }
+         so_rcv_buf = get_so_rcv_buf(it)
+         instance_id = getRequiredInstanceId(requiredServiceInstanceId)
+         var sd_priority = long(it.sdClientConfig.priority) ?: ZZ_null_value_Long
+         var update_sd = setValue(sd, ZZ_at_service__vlan__service_discovery__sd_priority, sd_priority)
+         var initial_find = newObject(ZZ_cl_service__initial_sd_delay_config, //
+         [ //
+         initial_delay_min_value ?: 0.0, //
+         initial_delay_max_value ?: 0.0, //
+         initial_repetition_base_delay ?: 0.0, //
+         initial_repetition_max ?: 0 //   
+         ])
+         services += newObjectKV(ZZ_cl_raw_required_service, //
+         [ //
+         ZZ_at_service__service_id, service_id, //
+         ZZ_at_service__instance_id, instance_id, //
+         ZZ_at_service__major_version, major_version != null ? major_version : MAJOR_VERSION_DEFAULT, //
+         ZZ_at_service__minor_version, minor_version != null ? minor_version : MINOR_VERSION_DEFAULT, //
+         ZZ_at_service__is_provided, false, //
+         ZZ_at_service__vlan__ip, ip_config, //
+         ZZ_at_service__vlan__src_port, src_port, //
+         ZZ_at_service__vlan__service_discovery, update_sd, //
+         ZZ_at_service__vlan__udp_collection_buffer_size_threshold, udp_collection_buffer_size_threshold, //
+         ZZ_at_service__vlan__keep_alive, keep_alive, //
+         ZZ_at_service__vlan_tls_secure_com_props, tls_secure_com_props ?: [],
+         ZZ_at_service__initial_sd_delay_config, initial_find, //
+         ZZ_at_service__ttl, find_ttl ?: TTL_DEFAULT, //
+         ZZ_at_required_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, false, false), //
+         ZZ_at_service__so_rcv_buf, so_rcv_buf, //
+         ZZ_at_service__events, sorted_events, //
+         ZZ_at_service__event_groups, event_groups, //
+         ZZ_at_service__methods, sorted_methods //
+         ])
+      }
+      return services
+   }
+
+   function getFilteredServices(list<any> rawServices) : list<any> {
+      var filteredServices = []
+      if rawServices == [] {
+         return filteredServices
+      }
+      for rawServiceIndex in 0 .. size(rawServices) - 1 {
+         var service = rawServices[rawServiceIndex]
+         var serviceKey = newObject(ZZ_cl_service_key, //
+         [ //
+         getValue(service, ZZ_at_service__service_id), //
+         getValue(service, ZZ_at_service__instance_id), //
+         getValue(service, ZZ_at_service__major_version), //
+         getValue(service, ZZ_at_service__minor_version), //
+         getValue(service, ZZ_at_service__is_provided) //
+         ])
+         var alreadyAdded = findAllServicesInList(filteredServices, service, 0)
+         do log("already added " + alreadyAdded)
+         if alreadyAdded == [] {
+            var allDeploymentsOfService = findAllServicesInList(rawServices, serviceKey, rawServiceIndex)
+            do log("deploymentsOnDifferentNetworks: " + allDeploymentsOfService)
+            var is_provided = getValue(serviceKey, ZZ_at_service__is_provided)
+            var instance_priority = ZZ_null_value_Long
+            var request_response_min = null
+            var request_response_max = null
+            var events = getValue(service, ZZ_at_service__events)
+            var event_grp = getValue(service, ZZ_at_service__event_groups)
+            if is_provided {
+               instance_priority = getValue(service, ZZ_at_service__instance_priority) ?: ZZ_null_value_Long
+               request_response_min = getValue(service, ZZ_at_service__request_response__minimum)
+               request_response_max = getValue(service, ZZ_at_service__request_response__maximum)
+            }
+            var request_response = newObject(ZZ_cl_service__request_response, //
+            [ //
+            request_response_min ?: 0.0, //
+            request_response_max ?: 0.0 //
+            ])
+            var addService = newObject(ZZ_cl_service, //
+            [ //
+            getValue(serviceKey, ZZ_at_service__service_id), //
+            getValue(serviceKey, ZZ_at_service__instance_id), //
+            getValue(serviceKey, ZZ_at_service__major_version), //
+            getValue(serviceKey, ZZ_at_service__minor_version), //
+            getValue(serviceKey, ZZ_at_service__is_provided), //
+            instance_priority, //
+            [], // VLAN shall be computed below
+            getValue(service, ZZ_at_service__initial_sd_delay_config), //
+            is_provided ? getValue(service, ZZ_at_service__cyclic_offer) : - 1.0, //
+            request_response, //
+            getValue(service, ZZ_at_service__ttl), //
+            is_provided ? getValue(service, ZZ_at_service__static_configuration) : get_static_sd_config(null, null, null, null, true, false), //
+            ! is_provided ? getValue(service, ZZ_at_required_service__static_configuration) : get_static_sd_config(null, null, null, null, false, false), //
+            events, event_grp, //
+            getValue(service, ZZ_at_service__methods), //
+            getValue(service, ZZ_at_service__so_rcv_buf) //                       
+            ])
+            var vlans = []
+            foreach allDeploymentsOfService {
+               //               do log("deployment: " + it)
+               var vlan = newObject(ZZ_cl_service__vlan, //
+               [ //
+               getValue(it, ZZ_at_service__vlan__ip), //
+               getValue(it, ZZ_at_service__vlan__src_port), //
+               getValue(it, ZZ_at_service__vlan__service_discovery), //
+               getValue(it, ZZ_at_service__vlan__udp_collection_buffer_size_threshold), //
+               getValue(it, ZZ_at_service__vlan__keep_alive), //
+               getValue(it, ZZ_at_service__vlan_tls_secure_com_props) //
+               ])
+               //               do log("vlan: " + vlan)
+               var vlanAlreadyAdded = isVLANAlreadyAdded(vlan, vlans)
+               if ! vlanAlreadyAdded {
+                  vlans += vlan
+               }
+            }
+            if ! enableProvidingOnMultipleVLANs {
+               var c = vlans.size()> 1
+               if c {
+                  error "SomeipServiceInstance must not be mapped multiple times until multiple VLANs feature is supported! " + " service_id: " + getValue(serviceKey, ZZ_at_service__service_id) + " instance_id: " + getValue(serviceKey, ZZ_at_service__instance_id) + " major_version: " + getValue(serviceKey, ZZ_at_service__major_version) + " is_provided: " + getValue(serviceKey, ZZ_at_service__is_provided)
+                  assert c is false
+               }
+            }
+            //            do log("vlans: " + vlans)
+            addService = setValue(addService, ZZ_at_service__vlan, vlans)
+            //            do log("addService: " + addService)
+            filteredServices += addService
+         }
+      }
+      //      do log("filtered: " + filteredServices)
+      return filteredServices
+   }
+
+   function isVLANAlreadyAdded(list<any> vlan, list<any> vlans) : bool {
+      var searchIp = getValue(vlan, ZZ_at_service__vlan__ip)
+      var searchSrcPort = getValue(it, ZZ_at_service__vlan__src_port)
+      foreach vlans {
+         var currentIp = getValue(it, ZZ_at_service__vlan__ip)
+         var currentSrcPort = getValue(it, ZZ_at_service__vlan__src_port)
+         if(searchIp == currentIp && searchSrcPort == currentSrcPort) {
+            return true
+         }
+      }
+      return false
+   }
+
+   function findAllServicesInList(list<any> services, list<any> serviceKey, uint from) : list<any> {
+      var result = []
+      var i = 0
+      foreach services {
+         if(i >= from) {
+            if((getValue(it, ZZ_at_service__is_provided) == getValue(serviceKey, ZZ_at_service__is_provided)) //
+            &&(getValue(it, ZZ_at_service__service_id) == getValue(serviceKey, ZZ_at_service__service_id)) //
+            &&(getValue(it, ZZ_at_service__instance_id) == getValue(serviceKey, ZZ_at_service__instance_id)) //
+            &&(getValue(it, ZZ_at_service__major_version) == getValue(serviceKey, ZZ_at_service__major_version))) {
+               result += it
+            }
+         }
+         i += 1
+      }
+      return result
+   }
+
+   function getRequiredInstanceId(string instance_id) : uint {
+      var r = instance_id.trim().replace("^ANY|ALL$", ANY_ALL_INSTANCE_ID_VALUE)
+      return(r ~= "^\\d+$") ? long(r) : null
+   }
+
+   function getRequiredMinorVersion(string minorVersion) : uint {
+      var r = minorVersion.trim().replace("^ANY$", ANY_MINOR_VERSION)
+      return(r ~= "^\\d+$") ? long(r) : null
+   }
+
+   function getKeepAlive(SomeipServiceInstanceToMachineMapping mapping) : list<any> {
+      var tcpPort = mapping.tcpPort
+      var keep_alive_interval = ZZ_null_value_Long
+      var keep_alive_probes_max = ZZ_null_value_Long
+      var keep_alive_time = ZZ_null_value_Long
+      var keep_alive_enable = 0
+      if exists(mapping) {
+         on tcpPort is ApApplicationEndpoint {
+            on tpConfiguration is TcpTp {
+               keep_alive_interval = long(it.keepAliveInterval) ?: keep_alive_interval
+               keep_alive_probes_max = long(it.keepAliveProbesMax) ?: keep_alive_probes_max
+               keep_alive_time = long(it.keepAliveTime) ?: keep_alive_time
+               keep_alive_enable =(it.keepAlives ?: keep_alive_enable) ? 1 : 0
+            }
+         }
+      }
+      var keepAlive = newObject(ZZ_cl_service__vlan__keep_alive, //
+      [ //
+      keep_alive_interval, //
+      keep_alive_probes_max, //
+      keep_alive_time, //
+      keep_alive_enable //
+      ])
+      return keepAlive
+   }
+
+   function getTlsSecureComProps(SomeipServiceInstanceToMachineMapping mapping) : uint {
+      var result = []
+        var keyExchangeList = []
+        var cipherSuiteList = []
+      var tcpSecureComProps = mapping.secureComPropsForTcp
+      on tcpSecureComProps is TlsSecureComProps {                     
+          foreach keyExchanges is CryptoServicePrimitive {
+                var newKeyExchange = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_key_exchange, //
+            [ //
+            ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family, it.algorithmFamily, //
+            ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode, it.algorithmMode, //
+            ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family, it.algorithmSecondaryFamily //
+            ])
+            keyExchangeList += newKeyExchange
+         }
+         foreach tlsCipherSuites is TlsCryptoCipherSuite {
+            var tls_cipher_suite_authentication = null
+            var tls_cipher_suite_certificate = null
+            var tls_cipher_suite_encryption = null
+            var tls_cipher_suite_key_exchange = []
+            var cipher_suite_short_label = null
+            var cipher_suite_id = null
+            var priority = null
+            var version = null
+            on authentication is CryptoServicePrimitive {
+                tls_cipher_suite_authentication = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
+               [ //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family, it.algorithmFamily, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode, it.algorithmMode, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family, it.algorithmSecondaryFamily //
+               ])
+            }
+            on certificate is CryptoServiceCertificate referredby ComCertificateToCryptoCertificateMapping as certificateMapping with cryptoServiceCertificate {
+               tls_cipher_suite_certificate = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_certificate, //
+               [ //
+               ZZ_at_service__vlan_tls_secure_com_props_certificate_algorithm_family, it.cryptoServiceCertificate.algorithmFamily, //
+               ZZ_at_service__vlan_tls_secure_com_props_certificate_format, it.cryptoServiceCertificate.format, //
+               ZZ_at_service__vlan_tls_secure_com_props_certificate_maximum_length, it.cryptoServiceCertificate.maximumLength, //
+               ZZ_at_service__vlan_tls_secure_com_props_certificate_mapping_path, certificateMapping.arpath()
+               ])
+            }
+            var tls_cipher_suite_psk_identity = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_psk_identity, //
+               [ //
+               ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server, ZZ_null_value_String, //
+               ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path, ZZ_null_value_String
+               ])            
+             on pskIdentity {
+                    tls_cipher_suite_psk_identity = setValue(tls_cipher_suite_psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server, it.pskIdentity)
+                on preSharedKey is CryptoServiceKey referredby ComKeyToCryptoKeySlotMapping as key with cryptoServiceKey {
+                        tls_cipher_suite_psk_identity = setValue(tls_cipher_suite_psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path, key.arpath())
+                } 
+             }
+            foreach keyExchanges is CryptoServicePrimitive {
+                  var newCipherSuiteKeyExchange = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_key_exchange, //
+               [ //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family, it.algorithmFamily, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode, it.algorithmMode, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family, it.algorithmSecondaryFamily //
+               ])
+               tls_cipher_suite_key_exchange += newCipherSuiteKeyExchange
+             }             
+             on encryption is CryptoServicePrimitive {
+               tls_cipher_suite_encryption = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_encryption, //
+               [ //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family, it.algorithmFamily, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode, it.algorithmMode, //
+               ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family, it.algorithmSecondaryFamily //
+               ])
+            }
+            cipher_suite_short_label = it.cipherSuiteShortLabel
+            cipher_suite_id = getCipherSuiteId(cipherSuiteShortLabel)
+            priority = it.priority
+            version = it.version
+            var tlsCipherSuite = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props_tls_cipher_suite, //
+            [ //
+            ZZ_at_service__vlan_tls_secure_com_props_authentication, tls_cipher_suite_authentication, //
+            ZZ_at_service__vlan_tls_secure_com_props_encryption, tls_cipher_suite_encryption, //
+            ZZ_at_service__vlan_tls_secure_com_props_certificate, tls_cipher_suite_certificate, //
+            ZZ_at_service__vlan_tls_secure_com_props_psk_identity, tls_cipher_suite_psk_identity, //
+            ZZ_at_service__vlan_tls_secure_com_props_key_exchange, tls_cipher_suite_key_exchange,
+            ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_id, cipher_suite_id, //
+            ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_short_label, cipher_suite_short_label,
+            ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_priority, priority, //
+            ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite_version, version
+             ])
+             cipherSuiteList += tlsCipherSuite
+         }
+         }
+          result = newObjectKV(ZZ_cl_service__vlan_tls_secure_com_props, //
+         [ //
+         ZZ_at_service__vlan_tls_secure_com_props_key_exchange, keyExchangeList, //
+         ZZ_at_service__vlan_tls_secure_com_props_tls_cipher_suite, cipherSuiteList
+          ])
+         
+      return result
+   }
+
+   ///
+   /// @brief : Function to map cipherSuiteShortLabel to cipherSuiteId as hex number according IANA spec
+   /// @params : string cipherSuiteShortLabel
+   /// @return : cipherSuiteId uint value
+   ///
+   function getCipherSuiteId(string cipherSuiteShortLabel ) : uint {
+      
+      if("TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256" == cipherSuiteShortLabel){
+         return 0xCCA9
+      }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384" == cipherSuiteShortLabel){
+           return 0xC02C
+        }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256" == cipherSuiteShortLabel){
+            return 0xC02B 
+        }
+        else if("TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384" == cipherSuiteShortLabel){
+           return 0xC030
+        }
+        else if("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" == cipherSuiteShortLabel){
+           return 0xC02F
+        }
+        else if("TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256" == cipherSuiteShortLabel){
+           return 0xC027
+        }
+        else if("TLS_AES_128_GCM_SHA256" == cipherSuiteShortLabel){
+           return 0x1301
+        }
+        else if("TLS_AES_256_GCM_SHA384" == cipherSuiteShortLabel){
+           return 0x1302
+        }
+        else if("TLS_CHACHA20_POLY1305_SHA256" == cipherSuiteShortLabel){
+           return 0x1303
+        }
+        else if("TLS_AES_128_CCM_SHA256" == cipherSuiteShortLabel){
+           return 0x1304
+        }
+        else if("TLS_PSK_WITH_NULL_SHA256" == cipherSuiteShortLabel){
+           return 0x00B0
+        }
+        else if("TLS_PSK_WITH_NULL_SHA384" == cipherSuiteShortLabel){
+           return 0x00B1
+        }
+        else if("TLS_PSK_WITH_AES_128_GCM_SHA256" == cipherSuiteShortLabel){
+           return 0x00A8
+        }
+        else if("TLS_PSK_WITH_AES_256_GCM_SHA384" == cipherSuiteShortLabel){
+           return 0x00A9
+        }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_128_CCM" == cipherSuiteShortLabel){
+           return 0xC0AC
+        }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8" == cipherSuiteShortLabel){
+         return 0xC0AE
+      }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384" == cipherSuiteShortLabel){
+         return 0xC024
+      }
+        else if("TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256" == cipherSuiteShortLabel){
+         return 0xC023
+      }
+        else if("TLS_ECDHE_ECDSA_WITH_NULL_SHA" == cipherSuiteShortLabel){
+         return 0xC006
+      }
+        else if("TLS_AES_128_CCM_8_SHA256" == cipherSuiteShortLabel){
+         return 0x1305
+      }
+      error "cipherSuiteShortLabel as " + cipherSuiteShortLabel + " is not correct"
+   }
+
+   function getSrcPort(SomeipServiceInstanceToMachineMapping mapping) : uint {
+      // empty object with the number of fields of the class
+      var result = newEmptyObject(ZZ_cl_service__vlan__src_port)
+
+      var tcpPort = mapping.tcpPort
+      on tcpPort is ApApplicationEndpoint {
+         on tpConfiguration is TcpTp {
+            on tcpTpPort is TpPort {
+               if exists(portNumber) {
+                  result = setValue(result, ZZ_at_service__vlan__src_port__src_reliable_port, portNumber)
+               }
+            }
+         }
+         if exists(priority) {
+            result = setValue(result, ZZ_at_service__vlan__src_port__src_reliable_port_priority, priority)
+         }
+      }
+      var udpPort = mapping.udpPort
+      on udpPort is ApApplicationEndpoint {
+         on tpConfiguration is UdpTp {
+            on udpTpPort is TpPort {
+               if exists(portNumber) {
+                  result = setValue(result, ZZ_at_service__vlan__src_port__src_unreliable_port, portNumber)
+               }
+            }
+         }
+         if exists(priority) {
+            result = setValue(result, ZZ_at_service__vlan__src_port__src_unreliable_port_priority, priority)
+         }
+      }
+      var condition = isSet(getValue(result, ZZ_at_service__vlan__src_port__src_reliable_port)) //
+      || isSet(getValue(result, ZZ_at_service__vlan__src_port__src_unreliable_port))
+      do assertIt(condition, "No TCP nor UDP port set for SomeipServiceInstanceToMachineMapping " + mapping)
+      return result
+   }
+
+   function getSd(NetworkEndpoint endpoint) : list<any> {
+      var channel = container(endpoint)
+      var service_discoveries = []
+      on channel is EthernetPhysicalChannel {
+         foreach networkEndpoints is NetworkEndpoint referredby SomeipServiceDiscovery with multicastSdIpAddress {
+            var ip_config = getIpv4Address(it.multicastSdIpAddress)
+            var ip_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
+            var net_mask = getValue(ip_config, ZZ_at_service__vlan__ip__network_mask)
+            on someipServiceDiscoveryPort {
+               service_discoveries += newObject(ZZ_cl_service__vlan__service_discovery, [ip_address, it, ZZ_null_value_Long, net_mask])
+            }
+         }
+         var c = size(service_discoveries) != 1
+         if c {
+            error "Only one SomeipServiceDiscovery configuration per VLAN is allowed " + service_discoveries
+            assert c is false
+         }
+         return service_discoveries[0]
+      }
+   }
+
+   function getIpv4Address(NetworkEndpoint endpoint) : list<any> {
+      var address = endpoint.networkEndpointAddress
+      on address is Ipv4Configuration {
+         var its_ip = ipv4Address
+         var its_priority = assignmentPriority ?: ZZ_null_value_Long
+         var its_ttl = ttl ?: ZZ_null_value_Long
+         var its_network_mask = networkMask ?: SERVICE_DISCOVERY_NETWORK_MASK_DEFAULT
+         return newObject(ZZ_cl_service__vlan__ip, //
+         [its_ip, its_priority, its_ttl, its_network_mask])
+      }
+   }
+
+   function log(string msg) : string {
+      if dbg {
+         print msg
+      }
+   }
+
+   function get_so_rcv_buf(AdaptivePlatformServiceInstance instance) : list<any> {
+      var<uint> so_rcv_buf_for_unreliable_port = ZZ_null_value_Long
+      var<uint> so_rcv_buf_for_reliable_port = ZZ_null_value_Long
+
+      var<bool> validInstance = false
+      on instance is ProvidedSomeipServiceInstance {
+         validInstance = true
+      }
+      on instance is RequiredSomeipServiceInstance {
+         validInstance = true
+      }
+      if validInstance {
+         var cfg = [CFG_DSOMEIP_CONFIG]
+         so_rcv_buf_for_unreliable_port = long(getSdValue(instance, cfg + CFG_SO_RCV_BUF_FOR_UNRELIABLE_PORT, so_rcv_buf_for_unreliable_port))
+         so_rcv_buf_for_reliable_port = long(getSdValue(instance, cfg + CFG_SO_RCV_BUF_FOR_RELIABLE_PORT, so_rcv_buf_for_reliable_port))
+      }
+      var so_rcv_buf = newObjectKV(ZZ_cl_service__so_rcv_buf, //
+      [ //
+      ZZ_at_service__so_rcv_buf__for_unreliable_port, so_rcv_buf_for_unreliable_port, //
+      ZZ_at_service__so_rcv_buf__for_reliable_port, so_rcv_buf_for_reliable_port //
+      ])
+      return so_rcv_buf
+   }
+
+   function getIpv4AddressFromMapping(SomeipServiceInstanceToMachineMapping mapping) : list<any> {
+      var connector = mapping.communicationConnector
+      on connector is EthernetCommunicationConnector {
+         on unicastNetworkEndpoint is NetworkEndpoint {
+            return getIpv4Address(it)
+         }
+      }
+   }
+
+   function getProvidedEventgroupIpv4MulticastEndpoint( //
+   list<SomeipServiceInstanceToMachineMapping> allSomeipServiceInstanceToMachineMapping, //
+   RequiredSomeipServiceInstance serviceInstance) : list<any> {
+      var<SomeipProvidedEventGroup> pEventGroup = null
+      var<SomeipServiceInstanceToMachineMapping> pSMM = null
+      foreach re in allSomeipServiceInstanceToMachineMapping {
+         var serviceInstances = re.serviceInstances
+         foreach serviceInstances is ProvidedSomeipServiceInstance {
+            if serviceInterfaceDeployment == serviceInstance.serviceInterfaceDeployment[0] {
+               foreach providedEventGroups {
+                  if(exists(ipv4MulticastIpAddress) && exists(eventMulticastUdpPort)) {
+                     return [it, re]
+                  }
+               }
+            }
+         }
+      }
+      return []
+   }
+
+   function getRequiredStaticSdConfig( //
+   list<any> adminDataStaticConfig, //
+   RequiredSomeipServiceInstance serviceInstance, //
+   SomeipServiceInstanceToMachineMapping someipServiceInstanceToMachineMapping, //
+   list<SomeipServiceInstanceToMachineMapping> allSomeipServiceInstanceToMachineMapping //
+   ) : list<any> { //
+      if ! exists(someipServiceInstanceToMachineMapping) {
+         return adminDataStaticConfig
+      }
+      var resultStaticConfig = adminDataStaticConfig
+      var<string> ipv4Addr = null
+      var ipConfig = getIpv4AddressFromMapping(someipServiceInstanceToMachineMapping)
+      ipv4Addr = getValue(ipConfig, ZZ_at_service__vlan__ip__ipv4_src_address)
+      var staticSdSrcPort = getSrcPort(someipServiceInstanceToMachineMapping)
+      var staticSdSrcIpv4Address = null
+      var staticSdSrcIpv4AddressPriority = null
+      var staticSdSrcIpv4MulticastAddress = null
+      var staticSdSrcMulticastPort = null
+      var staticSdDstIpv4Address = null
+      var srcIpv4MulticastAddr = null
+      var srcMulticastPort = null
+      var lst_pEventGroup_re = getProvidedEventgroupIpv4MulticastEndpoint(allSomeipServiceInstanceToMachineMapping, serviceInstance)
+      var<SomeipProvidedEventGroup> pEventGroup = null
+      var<SomeipServiceInstanceToMachineMapping> pSMM = null
+      if size(lst_pEventGroup_re) == 2 {
+         pEventGroup = lst_pEventGroup_re[0]
+         srcIpv4MulticastAddr = pEventGroup.ipv4MulticastIpAddress
+         srcMulticastPort = pEventGroup.eventMulticastUdpPort
+         pSMM = lst_pEventGroup_re[1]
+      }
+      var<string> dstIpv4Address = null
+
+      // if dstIpv4Address is not set in AdminData, use Provided communication connector's address.
+      if((dstIpv4Address == null) &&(pSMM != null)) {
+         var dstIpConfig = getIpv4Address(pSMM)
+         dstIpv4Address = getValue(dstIpConfig, ZZ_at_service__vlan__ip__ipv4_src_address)
+      }
+
+      var staticSdDstPort = null
+      if exists(pSMM) {
+         staticSdDstPort = getSrcPort(pSMM)
+         var currentPort = getValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_dst_port)
+         if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port)) {
+            var reliableDstPort = getValue(staticSdDstPort, ZZ_at_service__vlan__src_port__src_reliable_port)
+            currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port, reliableDstPort)
+            resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_dst_port, currentPort)
+         }
+         if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port)) {
+            var unreliableDstPort = getValue(staticSdDstPort, ZZ_at_service__vlan__src_port__src_unreliable_port)
+            currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port, unreliableDstPort)
+            resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_dst_port, currentPort)
+         }
+      }
+
+      var currentPort = getValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port)
+      if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port)) {
+         var reliableSrcPort = getValue(staticSdSrcPort, ZZ_at_service__vlan__src_port__src_reliable_port)
+         currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port, reliableSrcPort)
+         resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port, currentPort)
+      }
+      if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port)) {
+         var unreliableSrcPort = getValue(staticSdSrcPort, ZZ_at_service__vlan__src_port__src_unreliable_port)
+         currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port, unreliableSrcPort)
+         resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port, currentPort)
+      }
+
+      if((ipv4Addr != null) ||(srcIpv4MulticastAddr != null) ||(srcMulticastPort != null) ||(dstIpv4Address != null)) {
+         if(ipv4Addr != null) {
+            staticSdSrcIpv4Address = ipv4Addr
+            if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address)) {
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address, staticSdSrcIpv4Address)
+            }
+         }
+         if(srcIpv4MulticastAddr != null) {
+            staticSdSrcIpv4MulticastAddress = srcIpv4MulticastAddr
+            if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address)) {
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_ipv4_multicast_address, staticSdSrcIpv4MulticastAddress)
+            }
+         }
+         if(srcMulticastPort != null) {
+            staticSdSrcMulticastPort = srcMulticastPort
+            if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_multicast_port)) {
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_multicast_port, srcMulticastPort)
+            }
+         }
+         if(dstIpv4Address != null) {
+            staticSdDstIpv4Address = dstIpv4Address
+            if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_dst_ipv4_address)) {
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_dst_ipv4_address, staticSdDstIpv4Address)
+            }
+         }
+         staticSdSrcIpv4AddressPriority = getValue(ipConfig, ZZ_at_service__vlan__ip__ipv4_src_address_priority)
+         if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority)) {
+            resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address_priority, staticSdSrcIpv4AddressPriority)
+         }
+      }
+      return resultStaticConfig
+   }
+
+   function getProvidedStaticSdDestionationListsFromInstances( //
+   list<any> adminDataStaticConfig, //
+   ProvidedSomeipServiceInstance providedInstance, //
+   list<SomeipServiceInstanceToMachineMapping> allMappings //
+   ) : list<any> { //
+      var resultStaticConfig = adminDataStaticConfig
+      var result = getValue(adminDataStaticConfig, ZZ_at_service__static_sd_config__static_sd_dst)
+      foreach re in allMappings {
+         foreach serviceInstance in serviceInstances is RequiredSomeipServiceInstance {
+            if serviceInterfaceDeployment == providedInstance.serviceInterfaceDeployment[0] {
+               var ipConfig = getIpv4AddressFromMapping(re)
+               var ipv4Address = getValue(ipConfig, ZZ_at_service__vlan__ip__ipv4_src_address)
+               var port = getSrcPort(re)
+               var staticPort = newObject(ZZ_cl_service__static_sd_config__static_sd_dst_port, //
+               [ //
+               getValue(port, ZZ_at_service__vlan__src_port__src_unreliable_port), //
+               getValue(port, ZZ_at_service__vlan__src_port__src_reliable_port) //
+               ])
+               var newSdDest = newObject(ZZ_cl_service__static_sd_config__static_sd_dst, //
+               [ //
+               ipv4Address, //
+               staticPort //
+               ])
+               // only add newSdDest if not present
+               var<bool> present = false
+               foreach result {
+                  if it == newSdDest {
+                     present = true
+                  }
+               }
+               if present == false {
+                  result += newSdDest
+               }
+            }
+         }
+      }
+      resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_dst, result)
+      return resultStaticConfig
+   }
+
+
+   function getProvidedStaticSdConfig( //
+   list<any> adminDataStaticConfig, //
+   ProvidedSomeipServiceInstance serviceInstance, //
+   SomeipServiceInstanceToMachineMapping mapping, //
+   list<SomeipServiceInstanceToMachineMapping> allMappings //
+   ) : list<any> { //
+      if ! exists(mapping) {
+         return adminDataStaticConfig
+      }
+      var resultStaticConfig = adminDataStaticConfig
+      var ipConfig = getIpv4AddressFromMapping(mapping)
+      var ipv4Addr = getValue(ipConfig, ZZ_at_service__vlan__ip__ipv4_src_address)
+      var sdSrcPort = getSrcPort(mapping)
+      if((ipv4Addr != null) ||(sdSrcPort != null)) {
+         if(ipv4Addr != null) {
+            if ! isSet(getValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address)) {
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__sd_src_ipv4_address, ipv4Addr)
+            }
+         }
+         if(sdSrcPort != null) {
+            var unreliableSrcPort = getValue(sdSrcPort, ZZ_at_service__vlan__src_port__src_unreliable_port)
+            var reliableSrcPort = getValue(sdSrcPort, ZZ_at_service__vlan__src_port__src_reliable_port)
+            var currentPort = getValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port)
+            if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port)) {
+               currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_unreliable_port, unreliableSrcPort)
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port, currentPort)
+            }
+            if ! isSet(getValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port)) {
+               currentPort = setValue(currentPort, ZZ_at_service__static_sd_config__static_sd_src_port__sd_src_reliable_port, reliableSrcPort)
+               resultStaticConfig = setValue(resultStaticConfig, ZZ_at_service__static_sd_config__static_sd_src_port, currentPort)
+            }
+         }
+      }
+      resultStaticConfig = getProvidedStaticSdDestionationListsFromInstances(resultStaticConfig, serviceInstance, allMappings)
+      return resultStaticConfig
+   }
+
+   function get_static_sd_config(AdminData adminData, //
+   AdaptivePlatformServiceInstance serviceInstance, //
+   SomeipServiceInstanceToMachineMapping mapping, //
+   list<SomeipServiceInstanceToMachineMapping> allMappings, //
+   bool is_provided, //
+   bool is_enabled) : list<any> { //
+      var static_configuration = []
+      var static_sd_enable = is_enabled
+      var static_sd_config = []
+      var static_sd_destination_list = []
+      var static_sd_src_ipv4_address = ""
+      var static_sd_src_ipv4_address_priority = ZZ_null_value_Long
+      var static_sd_src_unreliable_port = ZZ_null_value_Long
+      var static_sd_src_reliable_port = ZZ_null_value_Long
+      var static_sd_src_unreliable_port_priority = ZZ_null_value_Long
+      var static_sd_src_reliable_port_priority = ZZ_null_value_Long
+      var static_sd_src_ipv4_multicast_address = ""
+      var static_sd_src_multicast_port = ZZ_null_value_Long
+      var static_sd_dst_ipv4_address = ""
+      var static_sd_dst_unreliable_port = ZZ_null_value_Long
+      var static_sd_dst_reliable_port = ZZ_null_value_Long
+      var cfg = [CFG_DSOMEIP_CONFIG]
+      on adminData {
+         static_sd_src_ipv4_address = getSdValue(it, cfg + CFG_STATIC_SD_SRC_IPV4_ADDRESS, static_sd_src_ipv4_address)
+         static_sd_src_ipv4_address_priority = getSdValue(it, cfg + CFG_STATIC_SD_SRC_IPV4_ADDRESS_PRIORITY, static_sd_src_ipv4_address_priority)
+         static_sd_src_unreliable_port = getSdValue(it, cfg + CFG_STATIC_SD_SRC_UNRELIABLE_PORT, static_sd_src_unreliable_port)
+         static_sd_src_unreliable_port_priority = getSdValue(it, cfg + CFG_STATIC_SD_SRC_UNRELIABLE_PORT_PRIORITY, static_sd_src_unreliable_port_priority)
+         static_sd_src_reliable_port = getSdValue(it, cfg + CFG_STATIC_SD_SRC_RELIABLE_PORT, static_sd_src_reliable_port)
+         static_sd_src_reliable_port_priority = getSdValue(it, cfg + CFG_STATIC_SD_SRC_RELIABLE_PORT_PRIORITY, static_sd_src_reliable_port_priority)
+         static_sd_src_ipv4_multicast_address = getSdValue(it, cfg + CFG_STATIC_SD_SRC_IPV4_MULTICAST_ADDRESS, static_sd_src_ipv4_multicast_address)
+         static_sd_src_multicast_port = getSdValue(it, cfg + CFG_STATIC_SD_SRC_MULTICAST_PORT, static_sd_src_multicast_port)
+         static_sd_dst_ipv4_address = getSdValue(it, cfg + CFG_STATIC_SD_DST_IPV4_ADDRESS, static_sd_dst_ipv4_address)
+         static_sd_dst_unreliable_port = getSdValue(it, cfg + CFG_STATIC_SD_DST_UNRELIABLE_PORT, static_sd_dst_unreliable_port)
+         static_sd_dst_reliable_port = getSdValue(it, cfg + CFG_STATIC_SD_DST_RELIABLE_PORT, static_sd_dst_reliable_port)
+         foreach sdg in sdgs {
+            if gid == CFG_DSOMEIP_CONFIG {
+               on sdgContentsType {
+                  foreach sdg in sdgs {
+                     if gid == CFG_STATIC_SD_DESTINATION_LISTS {
+                        on sdgContentsType {
+                           foreach sdg in sdgs {
+                              on sdgContentsType {
+                                 foreach sd in sds {
+                                    if gid == CFG_STATIC_SD_DST_IPV4_ADDRESS {
+                                       static_sd_dst_ipv4_address = value
+                                    }
+                                    else if gid == CFG_STATIC_SD_DST_UNRELIABLE_PORT {
+                                       static_sd_dst_unreliable_port = value
+                                    }
+                                    else if gid == CFG_STATIC_SD_DST_RELIABLE_PORT {
+                                       static_sd_dst_reliable_port = value
+                                    }
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+      var static_sd_src_port = newObject(ZZ_cl_service__static_sd_config__static_sd_src_port, //
+      [ //
+      long(static_sd_src_unreliable_port), //
+      long(static_sd_src_unreliable_port_priority), //
+      long(static_sd_src_reliable_port), //   
+      long(static_sd_src_reliable_port_priority) //   
+      ])
+      var static_sd_dst_port = newObject(ZZ_cl_service__static_sd_config__static_sd_dst_port, //
+      [ //
+      long(static_sd_dst_unreliable_port), //
+      long(static_sd_dst_reliable_port) //
+      ])
+      static_sd_destination_list += newObject(ZZ_cl_service__static_sd_config__static_sd_dst, //
+      [ //
+      static_sd_dst_ipv4_address, //
+      static_sd_dst_port //
+      ])
+      if is_provided {
+         static_sd_config = newObject(ZZ_cl_service__static_sd_config, //
+         [ //
+         static_sd_src_ipv4_address, //
+         long(static_sd_src_ipv4_address_priority), //
+         static_sd_src_port, //
+         static_sd_destination_list //
+         ])
+         // Update the config heuristically if not values found in admin data
+         static_sd_config = getProvidedStaticSdConfig(static_sd_config, serviceInstance, mapping, allMappings)
+         static_configuration = newObject(ZZ_cl_service__static_configuration, //
+         [ //
+         static_sd_enable, //
+         static_sd_config //      
+         ])
+      }
+      else {
+         static_sd_config = newObject(ZZ_cl_required_service__static_sd_config, //
+         [ //
+         static_sd_src_ipv4_address, //
+         long(static_sd_src_ipv4_address_priority), //
+         static_sd_src_port, //
+         static_sd_src_ipv4_multicast_address, //
+         long(static_sd_src_multicast_port), //
+         static_sd_dst_ipv4_address, //
+         static_sd_dst_port //
+         ])
+         static_sd_config = getRequiredStaticSdConfig(static_sd_config, serviceInstance, mapping, allMappings)
+         static_configuration = newObject(ZZ_cl_required_service__static_configuration, //
+         [ //
+         static_sd_enable, //
+         static_sd_config //
+         ])
+      }
+      return static_configuration
+   }
+
+   // ADMIN-DATA constants and utils
+   string CFG_DSOMEIP_CONFIG = "DSOMEIP-CONFIG"
+   string CFG_STATIC_SD_ENABLE = "static_sd_enable"
+   string CFG_STATIC_SD_CONFIG = "static_sd_config"
+   string CFG_STATIC_SD_SRC_IPV4_ADDRESS = "static_sd_src_ipv4_address"
+   string CFG_STATIC_SD_SRC_IPV4_ADDRESS_PRIORITY = "static_sd_src_ipv4_address_priority"
+   string CFG_STATIC_SD_SRC_PORT = "static_sd_src_port"
+   string CFG_STATIC_SD_SRC_UNRELIABLE_PORT = "static_sd_src_unreliable_port"
+   string CFG_STATIC_SD_SRC_UNRELIABLE_PORT_PRIORITY = "static_sd_src_unreliable_port_priority"
+   string CFG_STATIC_SD_SRC_RELIABLE_PORT = "static_sd_src_reliable_port"
+   string CFG_STATIC_SD_SRC_RELIABLE_PORT_PRIORITY = "static_sd_src_reliable_port_priority"
+   string CFG_STATIC_SD_DESTINATION_LISTS = "static_sd_destination_lists"
+   string CFG_STATIC_SD_DST_IPV4_ADDRESS = "static_sd_dst_ipv4_address"
+   string CFG_STATIC_SD_DST_PORT = "static_sd_dst_port"
+   string CFG_STATIC_SD_DST_UNRELIABLE_PORT = "static_sd_dst_unreliable_port"
+   string CFG_STATIC_SD_DST_RELIABLE_PORT = "static_sd_dst_reliable_port"
+   string CFG_SO_RCV_BUF = "so_rcv_buf"
+   string CFG_SO_RCV_BUF_FOR_UNRELIABLE_PORT = "so_rcv_buf_for_unreliable_port"
+   string CFG_SO_RCV_BUF_FOR_RELIABLE_PORT = "so_rcv_buf_for_reliable_port"
+   string CFG_STATIC_SD_SRC_IPV4_MULTICAST_ADDRESS = "static_sd_src_ipv4_multicast_address"
+   string CFG_STATIC_SD_SRC_MULTICAST_PORT = "static_sd_src_multicast_port"
+   string CFG_RECEIVED_TP = "received_tp"
+   string CFG_UDP_MAXIMUM_RECEIVE_BUFFER_SIZE = "udp_maximum_receive_buffer_size"
+   string CFG_UDP_CANCEL_OVERLAPPED_DATA = "udp_cancel_overlapped_data"
+   string CFG_WAIT_TIMER_FOR_SEGMENTED_DATA = "wait_timer_for_segmented_data"
+   string CFG_MAX_TX_BUFFER_SIZE_FOR_SOMEIP_MSG = "max_tx_buffer_size_for_someip_msg"
+   string CFG_SD_COLLECTION_TIMEOUT = "sd_collection_timeout"
+   string CFG_NETWORK_MASK = "network_mask"
+   string CFG_THREAD_CONFIG_AA = "EXTEND-CONFIG"
+   string CFG_THREAD_CONFIG_SD = "EXTEND-CONFIG"
+   string CFG_DSOMEIP_POLLING_CONFIG_AA = "socket_polling_aa"
+   string CFG_DSOMEIP_POLLING_CONFIG_SD = "socket_polling_sd"
+   string CFG_SOCKET_POLLING_PERIOD_AA = "socket_polling_period_aa"
+   string CFG_SOCKET_POLLING_TIMEOUT_AA = "socket_polling_timeout_aa"
+   string CFG_SOCKET_POLLING_PERIOD_SD = "socket_polling_period_sd"
+   string CFG_SOCKET_POLLING_TIMEOUT_SD = "socket_polling_timeout_sd"
+   string CFG_DSOMEIP_AA = "DSOMEIP-AA"
+   string CFG_DSOMEIP_SD = "DSOMEIP-SD"
+   string CFG_MAX_THREADS = "MAX-THREAD-COUNT"
+   string CFG_MAX_TIMERS = "MAX-TIMER-COUNT"
+   string CFG_MAX_DISPATCHERS = "MAX-DISPATCHER-COUNT"
+   string CFG_DISPATCH_QUEUE_LIMIT = "DISPATCH-QUEUE-LIMIT"
+
+   list<any> adminDataGIDEnum = [ //
+   [CFG_DSOMEIP_CONFIG, "DSomeIP Config"], //
+   [CFG_STATIC_SD_ENABLE, "Static Sd Enable"], //
+   [CFG_STATIC_SD_CONFIG, "Static Sd Config"], //
+   [CFG_STATIC_SD_SRC_IPV4_ADDRESS, "Static Sd Src Ipv4 Address"], //
+   [CFG_STATIC_SD_SRC_PORT, "Static Sd Src Port"], //
+   [CFG_STATIC_SD_SRC_UNRELIABLE_PORT, "Static Sd Src Unreliable Port"], //
+   [CFG_STATIC_SD_SRC_RELIABLE_PORT, "Static Sd Src Reliable Port"], //
+   [CFG_STATIC_SD_DESTINATION_LISTS, "Static Sd Destination Lists"], //
+   [CFG_STATIC_SD_DST_IPV4_ADDRESS, "Static Sd Dst Ipv4 Address"], //
+   [CFG_STATIC_SD_DST_PORT, "Static Sd Dst Port"], //
+   [CFG_STATIC_SD_DST_UNRELIABLE_PORT, "Static Sd Dst Unreliable Port"], //
+   [CFG_STATIC_SD_DST_RELIABLE_PORT, "Static Sd Dst Reliable Port"], //
+   [CFG_SO_RCV_BUF, "So Rcv Buf"], //
+   [CFG_SO_RCV_BUF_FOR_UNRELIABLE_PORT, "Receive Buffer Size for unreliable port"], //
+   [CFG_SO_RCV_BUF_FOR_RELIABLE_PORT, "Receive Buffer Size for reliable port"], //
+   [CFG_STATIC_SD_SRC_IPV4_MULTICAST_ADDRESS, "Static Sd Src Ipv4 Multicast Address"], //
+   [CFG_STATIC_SD_SRC_MULTICAST_PORT, "Static Sd Src Multicast Port"], //
+   [CFG_RECEIVED_TP, "Received Tp"], //
+   [CFG_UDP_MAXIMUM_RECEIVE_BUFFER_SIZE, "Udp Maximum Receive Buffer Size"], //
+   [CFG_UDP_CANCEL_OVERLAPPED_DATA, "Udp Cancel Overlapped Data"], //
+   [CFG_WAIT_TIMER_FOR_SEGMENTED_DATA, "Wait Timer For Segmented Data"], //
+   [CFG_MAX_TX_BUFFER_SIZE_FOR_SOMEIP_MSG, "Max Tx Buffer Size For Someip Msg"], //
+   [CFG_SD_COLLECTION_TIMEOUT, "Sd Collection Timeout"], //
+   [CFG_NETWORK_MASK, "Network Mask"], //
+   [CFG_THREAD_CONFIG_AA, "Thread Config AA"], //
+   [CFG_THREAD_CONFIG_SD, "Thread Config SD"], //
+   [CFG_DSOMEIP_POLLING_CONFIG_AA, "Socket Polling AA"], //
+   [CFG_DSOMEIP_POLLING_CONFIG_SD, "Socket Polling SD"], //
+   [CFG_SOCKET_POLLING_TIMEOUT_AA, "Socket Polling Timeout AA"], //
+   [CFG_SOCKET_POLLING_PERIOD_AA, "Socket Polling Period AA"], //
+   [CFG_SOCKET_POLLING_TIMEOUT_SD, "Socket Polling Timeout SD"], //
+   [CFG_SOCKET_POLLING_PERIOD_SD, "Socket Polling Period SD"], //
+   [CFG_DSOMEIP_AA, "DSOMEIP-AA"], //
+   [CFG_DSOMEIP_SD, "DSOMEIP-SD"], //
+   [CFG_MAX_THREADS, "Max Threads"], //
+   [CFG_MAX_TIMERS, "Max Timers"], //
+   [CFG_MAX_DISPATCHERS, "Max Dispatchers"], //
+   [CFG_DISPATCH_QUEUE_LIMIT, "Dispatch Queue Limit"] //
+   ]
+
+   function populateThreadConfigs(Machine machine) : any {
+      var threadCfgs = getThreadConfigs(machine)
+      var tmp = null
+      foreach threadCfgs new thread_config {
+         set is_aa = getValue(it, ZZ_at_thread_config__is_aa)
+         tmp = getValue(it, ZZ_at_thread_config__max_thread_count)
+         if isSet(tmp) {
+            set max_threads = tmp
+         }
+         tmp = getValue(it, ZZ_at_thread_config__max_timer_count)
+         if isSet(tmp) {
+            set max_timers = tmp
+         }
+         tmp = getValue(it, ZZ_at_thread_config__max_dispatcher_count)
+         if isSet(tmp) {
+            set max_dispatchers = tmp
+         }
+         tmp = getValue(it, ZZ_at_thread_config__dispatch_queue_limit)
+         if isSet(tmp) {
+            set dispatch_queue_limit = tmp
+         }
+      }
+   }
+
+   function getThreadConfigs(Machine machine) : list<any> {
+      var threadConfigs = []
+      var moduleInstantiations = machine.moduleInstantiations
+      var aa_config = false
+      var sd_config = false
+      var defaultThreadConfig = newObjectKV(ZZ_cl_thread_config, //
+      [ //
+      ZZ_at_thread_config__is_aa, //
+      true, // default is for AA
+      ZZ_at_thread_config__max_thread_count, //
+      long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_THREADS], CFG_MAX_THREADS_DEFAULT)), //
+      ZZ_at_thread_config__max_timer_count, //
+      long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_TIMERS], CFG_MAX_TIMERS_DEFAULT)), //
+      ZZ_at_thread_config__max_dispatcher_count, //
+      long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_DISPATCHERS], CFG_MAX_DISPATCHERS_DEFAULT)), //
+      ZZ_at_thread_config__dispatch_queue_limit, //
+      long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_DISPATCH_QUEUE_LIMIT], CFG_DISPATCH_QUEUE_LIMIT_DEFAULT)) //
+      ])
+      var defaultSdThreadConfig = setValue(defaultThreadConfig, ZZ_at_thread_config__is_aa, false)
+      foreach moduleInstantiations is GenericModuleInstantiation {
+         var sdg = getSdg(it, [CFG_THREAD_CONFIG_AA, CFG_DSOMEIP_AA])
+         if(exists(sdg) && ! aa_config) {
+            var aa_thread_config = defaultThreadConfig
+            aa_thread_config = setValue(aa_thread_config, //
+            ZZ_at_thread_config__max_thread_count, //
+            long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_THREADS], CFG_MAX_THREADS_DEFAULT)))
+            aa_thread_config = setValue(aa_thread_config, //
+            ZZ_at_thread_config__max_timer_count, //
+            long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_TIMERS], CFG_MAX_TIMERS_DEFAULT)))
+            aa_thread_config = setValue(aa_thread_config, //
+            ZZ_at_thread_config__max_dispatcher_count, //
+            long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_MAX_DISPATCHERS], CFG_MAX_DISPATCHERS_DEFAULT)))
+            aa_thread_config = setValue(aa_thread_config, //
+            ZZ_at_thread_config__dispatch_queue_limit, //
+            long(getSdValue(it, [CFG_THREAD_CONFIG_AA, CFG_DISPATCH_QUEUE_LIMIT], CFG_DISPATCH_QUEUE_LIMIT_DEFAULT)))
+            threadConfigs += aa_thread_config
+            aa_config = true
+         }
+         else {
+            sdg = getSdg(it, [CFG_THREAD_CONFIG_SD, CFG_DSOMEIP_SD])
+            if(exists(sdg) && ! sd_config) {
+               var sd_thread_config = defaultSdThreadConfig
+               sd_thread_config = setValue(sd_thread_config, //
+               ZZ_at_thread_config__max_thread_count, //
+               long(getSdValue(it, [CFG_THREAD_CONFIG_SD, CFG_MAX_THREADS], CFG_MAX_THREADS_DEFAULT)))
+               sd_thread_config = setValue(sd_thread_config, //
+               ZZ_at_thread_config__max_timer_count, //
+               long(getSdValue(it, [CFG_THREAD_CONFIG_SD, CFG_MAX_TIMERS], CFG_MAX_TIMERS_DEFAULT)))
+               threadConfigs += sd_thread_config
+               sd_config = true
+            }
+         }
+      }
+      if ! aa_config {
+         threadConfigs += defaultThreadConfig
+      }
+      if ! sd_config {
+         threadConfigs += defaultSdThreadConfig
+      }
+
+      return threadConfigs
+   }
+
+   function populateAdminData(Machine machine) : any {
+      var design = machine.machineDesign
+      on design is MachineDesign {
+         var adminData = it.adminData
+         var monitor_link = 1
+         var multicast_loop = false
+         var method_response_timeout = 1000
+         on adminData is AdminData{
+            on it foreach sdg1 in sdgs {
+               if(sdg1.gid == "DSOMEIP-CONFIG") {
+                     on sdgContentsType foreach sd in sds {
+                        if(sd.gid == "monitor_link_state_period") {
+                           if(isSet(sd.value)) {
+                              monitor_link = sd.value
+                           }
+                        }
+                        else if(sd.gid == "multicast_loop") {
+                           if(isSet(sd.value)) {
+                              multicast_loop = sd.value
+                           }
+                        }
+                        else if(sd.gid == "method_response_timeout") {
+                           if(isSet(sd.value)) {
+                              method_response_timeout = sd.value
+                           }
+                        }
+                     }
+               }
+            }
+         }
+         new monitor_link_state {
+            set monitor_link_state = monitor_link
+         }
+         new multicast_loop {
+            set multicast_loop = multicast_loop
+         }
+         new method_response {
+            set method_response = method_response_timeout
+         }
+      }
+   }
+
+   function populateSocketPolling(Machine machine) : any {
+      var socketPolling = getSocketPolling(machine)
+      var tmp = null
+      foreach socketPolling new socket_polling {
+         set is_aa = getValue(it, ZZ_at_socket_polling__is_aa)
+         tmp = getValue(it, ZZ_at_socket_polling__period)
+         if isSet(tmp) {
+            set period = tmp
+         }
+         tmp = getValue(it, ZZ_at_socket_polling__timeout)
+         if isSet(tmp) {
+            set timeout = tmp
+         }
+      }
+   }
+
+   function getSocketPolling(Machine machine) : list<any> {
+      var socketPollings = []
+      var design = machine.machineDesign
+      on design is MachineDesign {
+         var aa_config = false
+         var sd_config = false
+         var defaultSocketPolling = newObjectKV(ZZ_cl_socket_polling, //
+         [ //
+         ZZ_at_socket_polling__is_aa, //
+         true, // default is for AA
+         ZZ_at_socket_polling__period, //
+         long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_AA, CFG_SOCKET_POLLING_PERIOD_AA], CFG_SOCKET_POLLING_PERIOD_DEFAULT)), //
+         ZZ_at_socket_polling__timeout, //
+         long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_AA, CFG_SOCKET_POLLING_TIMEOUT_AA], CFG_SOCKET_POLLING_TIMEOUT_DEFAULT)) //
+         ])
+         var defaultSdSocketPolling = setValue(defaultSocketPolling, ZZ_at_socket_polling__is_aa, false)
+         
+         var sdg = getSdgPolling(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_AA])
+         if(exists(sdg) && ! aa_config) {
+            var aa_socket_polling = defaultSocketPolling
+            aa_socket_polling = setValue(aa_socket_polling, //
+            ZZ_at_socket_polling__period, //
+            long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_AA, CFG_SOCKET_POLLING_PERIOD_AA], CFG_SOCKET_POLLING_PERIOD_DEFAULT)))
+            aa_socket_polling = setValue(aa_socket_polling, //
+            ZZ_at_socket_polling__timeout, //
+            long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_AA, CFG_SOCKET_POLLING_TIMEOUT_AA], CFG_SOCKET_POLLING_TIMEOUT_DEFAULT)))
+            socketPollings += aa_socket_polling
+            aa_config = true
+         }
+         
+         sdg = getSdgPolling(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_SD])
+         if(exists(sdg) && ! sd_config){
+            var sd_socket_polling = defaultSdSocketPolling
+            sd_socket_polling = setValue(sd_socket_polling, //
+            ZZ_at_socket_polling__period, //
+            long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_SD, CFG_SOCKET_POLLING_PERIOD_SD], CFG_SOCKET_POLLING_PERIOD_DEFAULT)))
+            sd_socket_polling = setValue(sd_socket_polling, //
+            ZZ_at_socket_polling__timeout, //
+            long(getSdValue(it, [CFG_DSOMEIP_CONFIG, CFG_DSOMEIP_POLLING_CONFIG_SD, CFG_SOCKET_POLLING_TIMEOUT_SD], CFG_SOCKET_POLLING_TIMEOUT_DEFAULT)))
+            socketPollings += sd_socket_polling
+            sd_config = true
+         }
+         
+         if ! aa_config {
+            socketPollings += defaultSocketPolling
+         }
+         if ! sd_config {
+            socketPollings += defaultSdSocketPolling
+         }
+      }
+
+      return socketPollings
+   }
+
+   function rest(list<any> lst) : list<any> {
+      if size(lst)<2 {
+         return []
+      }
+      var result = []
+      for i in 1 .. size(lst) - 1 {
+         result += lst[i]
+      }
+      return result
+   }
+
+   function getSdValueRec(Sdg current, list<string> sdPath) : any {
+      var sdgContentsType = current.sdgContentsType
+      on sdgContentsType is SdgContents {
+         if size(sdPath) == 1 {
+            foreach sd in sds {
+               if gid == sdPath[0] {
+                  return value
+               }
+            }
+         }
+         foreach sdg in sdgs {
+            if gid == sdPath[0] {
+               return getSdValueRec(it, rest(sdPath))
+            }
+         }
+         return null
+      }
+   }
+
+   function getSdgRec(Sdg current, list<string> sdgPath) : any {
+      var sdgContentsType = current.sdgContentsType
+      on sdgContentsType is SdgContents {
+         if size(sdgPath) == 1 {
+            return sds
+
+         }
+         foreach sdgs {
+            if gid == sdgPath[0] {
+               return getSdgRec(it, rest(sdgPath))
+            }
+         }
+         return null
+      }
+   }
+
+   function getSdg(Identifiable object, list<string> sdgPath) : any {
+      var adminData = null
+      if type(object) == "AdminData" {
+         adminData = object
+      }
+      else {
+         adminData = object.adminData
+      }
+      on adminData is AdminData {
+         foreach sdgs is Sdg {
+            if gid == sdgPath[0] {
+               return getSdgRec(it, rest(sdgPath))
+            }
+         }
+      }
+   }
+   
+   function getSdsPolling(Sdg current, list<string> sdgPath) : any {
+      var sdgContentsType = current.sdgContentsType
+      on sdgContentsType is SdgContents{
+         foreach sdg in sdgs {
+            if gid == sdgPath[0] {
+               on sdgContentsType {
+                  return sds
+               }
+            }   
+         }
+      }      
+   }
+
+   function getSdgPolling(Identifiable object, list<string> sdgPath) : any {
+      var adminData = null
+      if type(object) == "AdminData" {
+         adminData = object
+      }
+      else {
+         adminData = object.adminData
+      }
+      on adminData is AdminData {
+         foreach sdgs is Sdg {
+            if gid == sdgPath[0] {
+               return getSdsPolling(it, rest(sdgPath))
+            }
+         }
+      }      
+   }
+
+   function getSdValue(Identifiable object, list<string> sdPath, any default) : any {
+      var adminData = null
+      var<AdminData> aux = object
+      on aux is AdminData {
+         adminData = object
+      }
+      if ! exists(adminData) {
+         adminData = object.adminData
+      }
+      on adminData is AdminData {
+         foreach sdgs is Sdg {
+            if gid == sdPath[0] {
+               var ret = getSdValueRec(it, rest(sdPath))
+               if exists(ret) {
+                  return ret
+               }
+            }
+         }
+      }
+      return default
+   }
+
+   ///////////////////////////
+   /// General utilities
+   ///////////////////////////
+   // Map functions
+   function mapGet(list<any> map, any key) : any {
+      return mapGetPair(map, key)[1]
+   }
+
+   function mapGetPair(list<any> map, any key) : list<any> {
+      foreach map {
+         if it[0] == key {
+            return it
+         }
+      }
+      return null
+   }
+
+   function mapPut(list<any> map, any key, any value) : list<any> {
+      var result = []
+      var updated = false
+      foreach elem in map {
+         if elem[0] == key {
+            result += [key, value]
+            updated = true
+         }
+         else {
+            result += elem
+         }
+      }
+      if ! updated {
+         result += [key, value]
+      }
+      return result
+   }
+
+   function mapContainsKey(list<any> map, any key) : bool {
+      return exists(mapGetPair(map, key))
+   }
+   ///////////////////////////
+   /// Object system utilities
+   ///////////////////////////
+   function getClassAttributes(uint className) : list<any> {
+      foreach classes {
+         if it[0] == className {
+            return it[1]
+         }
+      }
+      return null
+   }
+
+   function getAttributeType(any attribute) : string {
+      if type(attribute) == ListType {
+         var atType = attribute[1]
+         assert type(atType) is StringType
+         return atType
+      }
+
+      return null
+   }
+
+   function assertIt(bool cond, string message) : any {
+      if cond != true {
+         if type(message) == "ArrayList" {
+            foreach elt in message {
+               error elt
+            }
+         }
+         else {
+            error message
+         }
+         assert cond is true
+      }
+   }
+
+   function getKVList(list<any> a, list<any> b) : list<any> {
+      do assertIt(size(a) == size(b), ["getKVList", "a: " + a, "b: " + b])
+      var result = []
+      for i in 0 .. size(a) - 1 {
+         result += a[i]
+         result += b[i]
+      }
+      return result
+   }
+
+   function concat(list<any> a, list<any> b) : list<any> {
+      foreach b {
+         a += it
+      }
+      return a
+   }
+
+   function newList(uint n) : list<any> {
+      var result = []
+      if n<1 {
+         return []
+      }
+      for i in 1 .. n {
+         result += ZZ_null_value_Long
+      }
+      return result
+   }
+
+   function newObject(uint className, list<any> values) : list<any> {
+      var attributes = getClassAttributes(className)
+      var attributeValuePairs = getKVList(attributes, values)
+      return newObjectKV(className, attributeValuePairs)
+   }
+
+   function newObjectKV(uint className, list<any> attributeValuePairs) : list<any> {
+      var object = [className]
+      var pairsSize = size(attributeValuePairs)
+      assert pairsSize % 2 is 0
+      var defaultObjectFields = newList(pairsSize / 2)
+      foreach defaultObjectFields {
+         object += it
+      }
+      var clz = getClassAttributes(className)
+      assert 2 * size(clz) is size(attributeValuePairs)
+      return setValues(object, attributeValuePairs)
+   }
+
+   function newEmptyObject(string className) : list<any> {
+      return concat([ZZ_cl_service__vlan__src_port], newList(size(getClassAttributes(className))))
+   }
+   
+   function newEmptyTlsObject(string className) : list<any> {
+      return concat([ZZ_cl_service__vlan_tls_secure_com_props], newList(size(getClassAttributes(className))))
+   }
+
+   function getAttributeIndexInObject(list<any> clz, uint atName) : uint {
+      for i in 0 .. size(clz) - 1 {
+         if clz[i] == atName {
+            return i + 1
+         }
+      }
+      return null
+   }
+
+   // "Mandatory value" version of getValue: if value is not set => throw error.
+   function getValue_(list<any> object, uint attribute) : any {
+      var tmp = getValue(object, attribute)
+      do assertIt(isSet(tmp), "Attribute: " + attribute + "of object: " + object + " is not set.")
+      return tmp
+   }
+
+   function getValue(list<any> object, uint attribute) : any {
+      var clz = getClassAttributes(object[0])
+      var attributeIndex = getAttributeIndexInObject(clz, attribute)
+      do assertIt(exists(attributeIndex), "getValue: attribute: " + attribute + " not found in object of class: " + clz)
+      return object[attributeIndex]
+   }
+
+   function instanceOf(list<any> object, string className) : bool {
+      return object[0] == className && size(object) == size(getClassAttributes(className)) + 1
+   }
+
+   function setValue(list<any> object, any attribute, any value) : list<any> {
+      var c = ! exists(value)
+      if c {
+         error "Cannot set value of object: " + object + " field: " + attribute + " to null as they have to be kept in a list and the language strips null values from lists."
+         assert c is false
+      }
+      return setValues(object, [attribute, value])
+   }
+
+   function setValues(list<any> object, list<any> attributeValues) : list<any> {
+      var className = object[0]
+      var copyObject = [className]
+      var clz = getClassAttributes(className)
+      var indicesValues = getIndicesValues(clz, attributeValues)
+      for k in 1 .. size(object) - 1 {
+         var value = null
+         foreach indicesValues {
+            if k == it[0] {
+               value = it[1]
+            }
+         }
+         if exists(value) {
+            copyObject += value
+         }
+         else {
+            copyObject += object[k]
+         }
+      }
+      return copyObject
+   }
+
+   function getValueType(any value) : string {
+      if type(value) == ListType {
+         if value != [] {
+            if instanceOf(value, value[0]) {
+               return value[0]
+            }
+         }
+      }
+      return type(value)
+   }
+
+   function getIndicesValues(list<any> clz, list<any> attributeValues) : list<any> {
+      var indicesValues = []
+      var j = 0
+      for j in 0 .. size(attributeValues) - 2 {
+         if !(j % 2) {
+            var attribute = attributeValues[j]
+            var atIndex = getAttributeIndexInObject(clz, attribute)
+            var atType = getAttributeType(attribute)
+            var value = attributeValues[j + 1]
+            if exists(atType) {
+               var split = atType.split("<")
+               if size(split) == 2 {
+                  assert type(value) is split[0]
+                  foreach value {
+                     do assertIt(getValueType(it) == split[1], "getIndicesValues: for attribute: " + attribute + ", type of value: " + value + " is: " + getValueType(value) + " but expected was: " + split[1])
+                  }
+               }
+               else {
+                  do assertIt(getValueType(value) == atType, "getIndicesValues: for attribute: " + attribute + ", type of value: " + value + " is: " + getValueType(value) + " but expected was: " + atType)
+               }
+            }
+            indicesValues += [atIndex, value]
+         }
+      }
+      return indicesValues
+   }
+
+   function defineClass(uint classId, list<any> ancestors, list<any> ownFields) : list<any> {
+      var fields = []
+      var shouldNotExist = getClassAttributes(classId)
+      assert exists(shouldNotExist) is false
+      if ancestors == [] {
+         ancestors = [ZZ_cl_object]
+      }
+      foreach ancestors {
+         var ancestorFields = getClassAttributes(it)
+         foreach ancestorFields {
+            fields += it
+         }
+      }
+      foreach ownFields {
+         fields += it
+      }
+      var fields_size = size(fields)
+      if fields_size> 1 {
+         for i in 0 .. fields_size - 2 {
+            var currentField = fields[i]
+            for j in i + 1 .. fields_size - 1 {
+               assert currentField == fields[j] is false
+            }
+         }
+      }
+      var clz = [classId, fields]
+      classes += clz
+      return clz
+   }
+
+   validate Referrable with 
+      "com.bosch.vrte.adaptive.constraints.serviceinterface",
+      "com.bosch.vrte.adaptive.constraints.serviceinstance",
+      "com.bosch.vrte.adaptive.constraints.serviceinterfacedeployment" {
+      do check(it)
+   }
+}

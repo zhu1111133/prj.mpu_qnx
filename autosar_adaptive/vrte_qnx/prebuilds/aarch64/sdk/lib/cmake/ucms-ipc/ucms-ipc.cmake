@@ -19,7 +19,7 @@ set(CMAKE_IMPORT_FILE_VERSION 1)
 set(_cmake_targets_defined "")
 set(_cmake_targets_not_defined "")
 set(_cmake_expected_targets "")
-foreach(_cmake_expected_target IN ITEMS UCMS::ucms-ipc UCMS::stdmock-ucms-gen_flatcfg UCMS::stdmock-ucms-ipc_flatcfg UCMS::stdmock-ucms-ipc_ipc_client UCMS::stdmock-ucms-ipc_ipc_error UCMS::stdmock-ucms-ipc_ipc_server UCMS::stdmock-ucms-ipc-lib-fun_memory UCMS::stdmock-ucms-ipc_message UCMS::stdmock-ucms-ipc_pipc UCMS::stdmock-ucms-ipc_timer)
+foreach(_cmake_expected_target IN ITEMS UCMS::ucms-ipc UCMS::ucms-ipc-processing UCMS::stdmock-ucms-gen_flatcfg UCMS::stdmock-ucms-ipc_flatcfg UCMS::stdmock-ucms-ipc_ipc_client UCMS::stdmock-ucms-ipc_ipc_error UCMS::stdmock-ucms-ipc_ipc_server UCMS::stdmock-ucms-ipc-lib-fun_memory UCMS::stdmock-ucms-ipc_message UCMS::stdmock-ucms-ipc_pipc UCMS::stdmock-ucms-ipc_timer UCMS::stdmock-ucms-ipc_processing-acl UCMS::stdmock-ucms-ipc_processing-flatcfg UCMS::stdmock-ucms-ipc_processing-ipc_error UCMS::stdmock-ucms-ipc_processing-ipc_processing_shmem UCMS::stdmock-ucms-ipc_processing-ipc_processing_socket UCMS::stdmock-ucms-ipc_processing-ipc_processing_message_data UCMS::stdmock-ucms-ipc_processing-processing_types UCMS::stdmock-ucms-ipc_processing-timer)
   list(APPEND _cmake_expected_targets "${_cmake_expected_target}")
   if(TARGET "${_cmake_expected_target}")
     list(APPEND _cmake_targets_defined "${_cmake_expected_target}")
@@ -59,6 +59,13 @@ endif()
 add_library(UCMS::ucms-ipc SHARED IMPORTED)
 
 set_target_properties(UCMS::ucms-ipc PROPERTIES
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-ipc-supp;\$<\$<PLATFORM_ID:Linux>:acl>"
+)
+
+# Create imported target UCMS::ucms-ipc-processing
+add_library(UCMS::ucms-ipc-processing SHARED IMPORTED)
+
+set_target_properties(UCMS::ucms-ipc-processing PROPERTIES
   INTERFACE_LINK_LIBRARIES "UCMS::ucms-ipc-supp;\$<\$<PLATFORM_ID:Linux>:acl>"
 )
 
@@ -106,7 +113,7 @@ add_library(UCMS::stdmock-ucms-ipc-lib-fun_memory INTERFACE IMPORTED)
 
 set_target_properties(UCMS::stdmock-ucms-ipc-lib-fun_memory PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc/lib/fun/memory"
-  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence;/host/.conan/data/core-types/4.1.6/vrte-ci-prj10/stable/package/a9bc545fde6e599c7d352c164773c51f65c9fcee/lib/libcore-types.so.4.1.6"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence;/var/hostcache/.conan/data/core-types/5.1.4/vrte-ci-prj13/stable/package/a9bc545fde6e599c7d352c164773c51f65c9fcee/lib/libcore-types.so.5.1.4"
 )
 
 # Create imported target UCMS::stdmock-ucms-ipc_message
@@ -130,6 +137,69 @@ add_library(UCMS::stdmock-ucms-ipc_timer INTERFACE IMPORTED)
 
 set_target_properties(UCMS::stdmock-ucms-ipc_timer PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc/timer"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-acl
+add_library(UCMS::stdmock-ucms-ipc_processing-acl INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-acl PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/acl"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-flatcfg
+add_library(UCMS::stdmock-ucms-ipc_processing-flatcfg INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-flatcfg PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/flatcfg"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-ipc_error
+add_library(UCMS::stdmock-ucms-ipc_processing-ipc_error INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-ipc_error PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/ipc_error"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-ipc_processing_shmem
+add_library(UCMS::stdmock-ucms-ipc_processing-ipc_processing_shmem INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-ipc_processing_shmem PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/ipc_processing_shmem"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-ipc_processing_socket
+add_library(UCMS::stdmock-ucms-ipc_processing-ipc_processing_socket INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-ipc_processing_socket PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/ipc_processing_socket"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-ipc_processing_message_data
+add_library(UCMS::stdmock-ucms-ipc_processing-ipc_processing_message_data INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-ipc_processing_message_data PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/message_data"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-processing_types
+add_library(UCMS::stdmock-ucms-ipc_processing-processing_types INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-processing_types PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/processing_types"
+  INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
+)
+
+# Create imported target UCMS::stdmock-ucms-ipc_processing-timer
+add_library(UCMS::stdmock-ucms-ipc_processing-timer INTERFACE IMPORTED)
+
+set_target_properties(UCMS::stdmock-ucms-ipc_processing-timer PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/stdmocks/ucm/ipc_processing/timer"
   INTERFACE_LINK_LIBRARIES "UCMS::ucms-mock-sequence"
 )
 

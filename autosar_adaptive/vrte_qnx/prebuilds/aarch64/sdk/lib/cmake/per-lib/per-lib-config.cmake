@@ -36,6 +36,7 @@ find_dependency(core-types)
 # find_dependency(core-types)  # already found above
 # none of the following packages set _VERSION (except for log which sets it to ar-21-11??????)
 find_dependency(flatcfg-lib)
+find_dependency(crypto)
 find_dependency(log-framework-if)
 find_dependency(vrte_crc_lib)
 
@@ -58,13 +59,14 @@ if(NOT TARGET ara::per)
         "$<LINK_ONLY:${flatcfg-lib_LIBRARIES}>"
         "$<LINK_ONLY:${LOG_FRAMEWORK_IF_LIBRARIES}>"
         "$<LINK_ONLY:${VRTE_CRC_LIB_LIBRARIES}>"
+        "$<LINK_ONLY:${CRYPTO_LIBRARIES}>"
     )
 
 endif()
 
 
 # compatibility variables; will be removed in a future major release
-set(PER_LIB_VERSION 6.4.4)
+set(PER_LIB_VERSION 6.6.19)
 set(PER_LIB_CONFIG_DIR "${CMAKE_CURRENT_LIST_DIR}")
 get_target_property(PER_LIB_INCLUDE_DIR ara::per INTERFACE_INCLUDE_DIRECTORIES)
 list(GET PER_LIB_INCLUDE_DIR 0 PER_LIB_INCLUDE_DIR)
@@ -76,6 +78,7 @@ set(PER_LIB_LIBRARIES
     "${flatcfg-lib_LIBRARIES}"
     "${VRTE_CRC_LIB_LIBRARIES}"
     "${LOG_FRAMEWORK_IF_LIBRARIES}"
+    "${CRYPTO_LIBRARIES}"
     "${PER_LIB_LIBRARY}"
 )
 set(PER_LIB_INCLUDE_DIRS
@@ -83,6 +86,7 @@ set(PER_LIB_INCLUDE_DIRS
     "${flatcfg-lib_INCLUDE_DIRS}"
     "${LOG_FRAMEWORK_IF_INCLUDE_DIRS}"
     "${VRTE_CRC_LIB_INCLUDE_DIRS}"
+    "${CRYPTO_INCLUDE_DIRS}"
     "${PER_LIB_INCLUDE_DIR}"
 )
 set(PER_LIB_FOUND True)

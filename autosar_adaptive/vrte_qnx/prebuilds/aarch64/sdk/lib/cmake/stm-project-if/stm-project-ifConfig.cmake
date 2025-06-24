@@ -12,15 +12,13 @@
 #
 # Exported variables are:
 # STM_AAP_STATE_MANAGER_INTERFACES_FOUND                             True when all the arxmls provided by STM are GIT_FOUND
-# STM_AAP_STATE_MANAGER_IF_TRIGGERIN_GENERIC_ARXML                   Definition of TriggerIn_Generic Service Interface
-# STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_COMPONENT_STATE_REQUEST_ARXML  Definition of TriggerOut_ComponentStateRequest Service Interface
-# STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_COMPONENT_STATE_STATUS_ARXML   Definition of TriggerOut_ComponentStateStatus Service Interface
 # STM_AAP_STATE_MANAGER_IF_DATA_TYPES_ARXML                          Definition of common data types defined by STM
 # STM_AAP_STATE_MANAGER_IF_UPDATE_REQUEST_DATA_TYPE_ARXML            Definition of data types used by Update Request Interface
 # STM_AAP_STATE_MANAGER_IF_UPDATE_REQUEST_ARXML                      Definition of Update Request Interface
 # STM_AAP_STATE_MANAGER_IF_INCLUDE_DIR                               Definition of header files location
 # STM_AAP_STATE_MANAGER_IF_SMS_ARXML                                 Definition of SMS Interface
 # STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_SM_ARXML                       Definition of TriggerOut_SM_0 Interface
+# STM_AAP_STATE_MANAGER_IPC_DEPLOYMENT                               Definition of IPC deployment for Update Request
 
 # Initialize the package
 
@@ -40,41 +38,33 @@ endmacro()
 ####################################################################################
 
 # get the path of arxml directory. Set the path and check if it exists.
-set_and_check(STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR  "${PACKAGE_PREFIX_DIR}/share/arxml")
+set_and_check(STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR  "${PACKAGE_PREFIX_DIR}/share/arxml/template")
+set_and_check(STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR  "${PACKAGE_PREFIX_DIR}/share/arxml/base")
 
 # set the variables of arxml files
 
-# TriggerIn_Generic Service Interface
-set_and_check(STM_AAP_STATE_MANAGER_IF_TRIGGERIN_GENERIC_ARXML
-     "${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-triggerin_generic.arxml")
-
-# TriggerOut_ComponentStateRequest Service Interface
-set(STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_COMPONENT_STATE_REQUEST_ARXML
-     "${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-triggerout_componentstaterequest.arxml")
-
-# TriggerOut_ComponentStateStatus Service Interface
-set(STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_COMPONENT_STATE_STATUS_ARXML
-     "${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-triggerout_componentstatestatus.arxml")
-
 # Common data types defined by STM
 set_and_check(STM_AAP_STATE_MANAGER_IF_DATA_TYPES_ARXML
-     "${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-datatypes.arxml")
+     "${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-datatypes.arxml")
 
 # Definition of data types used by Update Request Interface
 set_and_check(STM_AAP_STATE_MANAGER_IF_UPDATE_REQUEST_DATA_TYPE_ARXML
-    "${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-update_request_datatypes.arxml")
+    "${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-update_request_datatypes.arxml")
 
 # Definition of Update Request Interface
 set_and_check(STM_AAP_STATE_MANAGER_IF_UPDATE_REQUEST_ARXML
-"${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-update_request.arxml")
+"${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-update_request.arxml")
 
 # Definition of header files location
 set_and_check(STM_AAP_STATE_MANAGER_IF_INCLUDE_DIR "${PACKAGE_PREFIX_DIR}/include")
 
 # Definition of SMS Interface
 set_and_check(STM_AAP_STATE_MANAGER_IF_SMS_ARXML
-"${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-sms.arxml")
+"${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-sms.arxml")
 
 # Definition of TriggerOut_StateMachine Interface
 set_and_check(STM_AAP_STATE_MANAGER_IF_TRIGGEROUT_STATEMACHINE_ARXML
-"${STM_AAP_STATE_MANAGER_INTERFACES_CONFIG_DIR}/stm-aap-state-manager-triggerout-statemachine.arxml")
+"${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-triggerout-statemachine.arxml")
+
+set_and_check(STM_AAP_STATE_MANAGER_IPC_DEPLOYMENT
+"${STM_AAP_STATE_MANAGER_INTERFACES_BASE_CONFIG_DIR}/stm-aap-state-manager-project-IPC-deployment.arxml")

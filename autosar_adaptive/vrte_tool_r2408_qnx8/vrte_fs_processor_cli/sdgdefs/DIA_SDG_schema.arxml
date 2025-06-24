@@ -173,7 +173,7 @@
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>doIpProtocolVersion</GID>
-                          <MAX>3</MAX>
+                          <MAX>4</MAX>
                           <MIN>2</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
@@ -199,7 +199,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>ethernetName</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>

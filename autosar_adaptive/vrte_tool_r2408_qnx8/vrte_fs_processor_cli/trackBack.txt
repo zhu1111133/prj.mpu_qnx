@@ -1,19 +1,19 @@
 HTTP/1.1 200 
-Date: Wed, 21 Aug 2024 04:11:22 GMT
+Date: Thu, 10 Apr 2025 05:48:13 GMT
 Content-Type: application/x-gzip
-Content-Length: 141498866
+Content-Length: 153368041
 Connection: keep-alive
-X-JFrog-Version: Artifactory/7.93.3 79303900
-X-Artifactory-Id: 4f58f0458cc2433bdc8520ebd0ac4692c73efa27
-X-Artifactory-Node-Id: a0gbc3fwanabl-artifactory-primary-0
-Last-Modified: Wed, 21 Aug 2024 03:39:23 GMT
-ETag: 982ccff674e06b805202507322826710cc755878
-X-Checksum-Sha1: 982ccff674e06b805202507322826710cc755878
-X-Checksum-Sha256: 788c98270198d4e75e0e72016330d1c546db99c37e12add20d7d9daf34fc369a
-X-Checksum-Md5: 62ef6451abd7befd14fd370b39c79c20
+X-JFrog-Version: Artifactory/7.110.4 711004900
+X-Artifactory-Id: 2cef39dc895523d0366c966584339c4605a3e797
+X-Artifactory-Node-Id: a0gbc3fwanabl-artifactory-primary-1
+Last-Modified: Thu, 10 Apr 2025 05:24:17 GMT
+ETag: 7da78bf975b364b5203bf3fc77e62fbf767bc106
+X-Checksum-Sha1: 7da78bf975b364b5203bf3fc77e62fbf767bc106
+X-Checksum-Sha256: 68228674150416ec07291368dc97fd900db965ec5129f170b45d9eb0d00856f0
+X-Checksum-Md5: bb045ea916bf42d4c11ca7c5a5cba2f9
 Accept-Ranges: bytes
-X-Artifactory-Filename: vrte_fs_processor_cli-10.18.5-linux.gtk.x86_64.tar.gz
-Content-Disposition: attachment; filename="vrte_fs_processor_cli-10.18.5-linux.gtk.x86_64.tar.gz"; filename*=UTF-8''vrte_fs_processor_cli-10.18.5-linux.gtk.x86_64.tar.gz
-X-Request-ID: fb4fb4d6aa64281446d3df2a90c920eb
+X-Artifactory-Filename: vrte_fs_processor_cli-10.30.4-linux.gtk.x86_64.tar.gz
+Content-Disposition: attachment; filename="vrte_fs_processor_cli-10.30.4-linux.gtk.x86_64.tar.gz"; filename*=UTF-8''vrte_fs_processor_cli-10.30.4-linux.gtk.x86_64.tar.gz
+X-Request-ID: 68c4790e699f133f006e68e115671b3e
 
-https://platformara.jfrog.io/artifactory/vrte-rbdn-tools-maven-releases-local//R24-08/RC5//com/bosch/vrte/adaptive/products/vrte_fs_processor_cli/10.18.5/vrte_fs_processor_cli-10.18.5-linux.gtk.x86_64.tar.gz
+https://platformara.jfrog.io/artifactory/vrte-rbdn-tools-maven-releases-local//R25-04/RC3//com/bosch/vrte/adaptive/products/vrte_fs_processor_cli/10.30.4/vrte_fs_processor_cli-10.30.4-linux.gtk.x86_64.tar.gz

@@ -1,0 +1,97 @@
+import RB.VRTE.UCM.ActionType
+import RB.VRTE.UCM.ResultType
+import RB.VRTE.UCM.SwNameVersionType
+import RB.VRTE.UCM.GetHistoryVectorType
+import RB.VRTE.UCM.SwNameType
+import RB.VRTE.UCM.StrongRevisionLabelString
+import RB.VRTE.UCM.UCMIdentifierType
+import RB.VRTE.UCM.SwDescType
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint32_t
+
+package RB.VRTE.UCM {
+    enum CM_CampaignStateType of AUTOSAR.StdTypes.uint8_t {
+		kIdle = 0x00
+		kSyncing = 0x01
+		kVehiclePackageTransferring = 0x02
+		kSoftwarePackage_Transferring = 0x03
+		kProcessing = 0x04
+		kActivating = 0x05
+		kVehicleChecking = 0x06
+		kCancelling = 0x07
+	}
+
+	enum TransferStateType of uint8_t {
+		kIdle = 0x00
+		kTransferring = 0x01
+		kUpdating = 0x02
+		kCancelling = 0x03
+	}
+	
+	enum CM_SafetyStatesType of uint8_t {
+		Safe = 0x00
+		NotSafe = 0x01
+		NotSupported = 0x02
+	}
+	
+	struct CampaignHistoryType {
+		campaignResult of CampaignResultType
+		historyVector of HistoryVectorType
+	}
+	
+	struct CampaignResultType {
+		campaignResolution of UCMMasterResolutionType
+		UCMStepError of UCMStepErrorVectorType
+		campaignStartTime of uint64_t
+		campaignResolutionTime of uint64_t
+	}
+	
+	struct HistoryType {
+		transferId of UCMIdentifierType
+		historyVector of GetHistoryVectorType
+	}
+
+	struct SwPackageDescType {
+		SwDesc of SwDescType
+		PackageAction of ActionType
+		Duration of uint32_t
+	}
+	
+	struct UCMStepErrorType {
+		transferId of UCMIdentifierType
+		softwarePackageStep of SoftwarePackageStepType
+		returnedError of uint8_t
+	}
+
+	enum CM_UCMMasterResolutionType of AUTOSAR.StdTypes.uint8_t {
+		kSuccess = 0x00
+		kUCMError = 0x01
+		kInvalidVehiclePackageManifest = 0x02
+		kSubordinateNotAvailableOnTheNetwork = 0x03
+		kVehicleStateManagerCommunicationError = 0x04
+		kVehicleDriverInterfaceCommunicationError = 0x05
+		kCampaignCancelled = 0x06
+		kUnsupportedSafetyCondition = 0x07
+	}
+	
+	enum CM_SoftwarePackageStepType of AUTOSAR.StdTypes.uint8_t {
+		kTransfer = 0x00
+		kProcess = 0x01
+		kActivate = 0x02
+	}
+	
+	typedef UCMMasterResolutionType of UCMMasterResolutionTypeImpl
+	typedef SoftwarePackageStepType of SoftwarePackageStepTypeImpl
+	typedef SafetyConditionType of string
+	typedef SafetyConditionsVectorType of vector<SafetyConditionType>
+	typedef SafetyStatesType of SafetyStatesTypeImpl
+	typedef SafetyStatesVectorType of vector<SafetyStatesType>
+	typedef CampaignStateType of CampaignStateTypeImpl
+	typedef SwNameVersionVectorType of vector<SwNameVersionType>
+	typedef HistoryVectorType of vector<HistoryType>
+	typedef SwPackageDescVectorType of vector<SwPackageDescType>
+	typedef UCMStepErrorVectorType of vector<UCMStepErrorType>
+	typedef CampaignHistoryVectorType of vector<CampaignHistoryType>
+}	

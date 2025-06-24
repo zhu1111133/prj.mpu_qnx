@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -91,10 +91,8 @@ public:
             utils::ErrorHandler::CriticalError(utils::ErrorType::kGeneral,
                                                "Internal error, trying to reset loan which wasn't restituted yet.");
         }
-        // clang-format off
         // coverity[resource_leak] Variable ptr needs to call release function to prevent being released automatically because variable loan needs to store the deleter of variable ptr. The deleter is called later manually.
         static_cast<void>(ptr.release());
-        // clang-format on
         auto loanId = nextLoanId(ptr.getSampleId());
         loan.reset(ptr.get_deleter(), loanId, debitorStates);
 

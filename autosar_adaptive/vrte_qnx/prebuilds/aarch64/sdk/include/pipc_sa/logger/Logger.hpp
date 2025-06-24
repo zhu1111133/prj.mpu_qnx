@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2024-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -69,9 +69,7 @@ class StubLogger
 {
 public:
     /** @brief Sink for streamop calls with variables. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename T>
     constexpr StubLogger& operator<<(const T&)
     {

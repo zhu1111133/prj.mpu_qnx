@@ -790,35 +790,6 @@
                           <MAX>65535</MAX>
                           <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>client_id</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">SOMEIP</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">client_id</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Unique identifier of the client which calls the Client Server Operation(The value range must be in the range 0 to 65535 and Unique value)</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>client_id</GID>
-                          <MAX>65535</MAX>
-                          <MIN>0</MIN>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
                   </SDG-CLASSES>

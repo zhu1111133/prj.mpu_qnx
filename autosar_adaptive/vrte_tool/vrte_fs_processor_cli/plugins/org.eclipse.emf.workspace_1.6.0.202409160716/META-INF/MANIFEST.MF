@@ -1,0 +1,197 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.6.2
+Build-Jdk-Spec: 17
+Bundle-ManifestVersion: 2
+Bundle-Name: %Plugin.name
+Bundle-SymbolicName: org.eclipse.emf.workspace;singleton:=true
+Bundle-Version: 1.6.0.202409160716
+Bundle-Vendor: %Plugin.providerName
+Bundle-Localization: plugin
+Require-Bundle: org.eclipse.core.runtime;bundle-version="[3.2.0,4.0.0)";
+ visibility:=reexport,org.eclipse.core.resources;bundle-version="[3.2.0,
+ 4.0.0)";visibility:=reexport,org.eclipse.core.commands;bundle-version="
+ [3.2.0,4.0.0)";visibility:=reexport,org.eclipse.emf.transaction;bundle-
+ version="[1.2.0,2.0.0)";visibility:=reexport,org.eclipse.core.filesyste
+ m;bundle-version="[1.3.0,2.0.0)"
+Bundle-Activator: org.eclipse.emf.workspace.internal.EMFWorkspacePlugin$
+ Implementation
+Eclipse-LazyStart: true
+Bundle-ActivationPolicy: lazy
+Export-Package: org.eclipse.emf.workspace,org.eclipse.emf.workspace.impl
+ ,org.eclipse.emf.workspace.internal;x-friends:="org.eclipse.emf.workspa
+ ce.tests",org.eclipse.emf.workspace.internal.l10n;x-friends:="org.eclip
+ se.emf.workspace.tests",org.eclipse.emf.workspace.util
+Automatic-Module-Name: org.eclipse.emf.workspace
+Eclipse-SourceReferences: scm:git:https://github.com/eclipse-emfservices
+ /emf-transaction.git;path="bundles/org.eclipse.emf.workspace";commitId=
+ 5707e5f031a80d89743d77f3db5a5f5980b6ae2f
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=17))"
+
+Name: about.properties
+SHA-256-Digest: ofeiXB8SkUwMSSGsR0t/mNAturJKyH9LHbblOkLWkjo=
+
+Name: org/eclipse/emf/workspace/util/DeletedSynchRequest.class
+SHA-256-Digest: tjrABgmB2o1mmMHe4iOaQhHlqeRDQEzH3zAFyBKlZUU=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceValidateEditSupport.class
+SHA-256-Digest: 5aqUHxGicE12O4+HwrLB8+jl5To2f3CQknLfvuM+/l8=
+
+Name: org/eclipse/emf/workspace/impl/WorkspaceCommandStackImpl$1.class
+SHA-256-Digest: XPQqizmB54sgSgU3JHk5IbQaq+AwUv0GXVrtdlBruGI=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer.class
+SHA-256-Digest: LRQ85aVoFOosL9vsRUQKmdRwpqjPcvYjT1+auluL9bU=
+
+Name: org/eclipse/emf/workspace/CompositeEMFOperation$ChildListIterator.
+ class
+SHA-256-Digest: A9U9sVv5FzbJZIlIhEXWFAlvmgqpZGqPTaSdLpbeBbA=
+
+Name: org/eclipse/emf/workspace/AbstractResourceUndoContextPolicy.class
+SHA-256-Digest: yRWWgr0+Wpq8afCIwArfk/uyN+gBeSffK5zaMbIjSvo=
+
+Name: about.ini
+SHA-256-Digest: 5I7aDOYtski9BSZ5YaVncF7zRWHm8Q4bwDriYJaThtw=
+
+Name: plugin.properties
+SHA-256-Digest: KDnLZ8ZP3lsfjJ7JEE0P7vmR7hJXCJS0AmSMhYI2e3s=
+
+Name: org/eclipse/emf/workspace/IResourceUndoContextPolicy$1.class
+SHA-256-Digest: s34XIUtcfneXJeDi3NskZ+4OqCvmNgzDMhPIPdGnMTA=
+
+Name: org/eclipse/emf/workspace/IWorkspaceCommandStack.class
+SHA-256-Digest: jQlbulxZZ+BSeL36LjJbKp6U6h5sSQ41jge0nq5Af1Y=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$WorkspaceList
+ ener$1.class
+SHA-256-Digest: 7/8Co4jznDvDy4l4/03XgrnisyRPJAd7SiMLWRh7cxk=
+
+Name: org/eclipse/emf/workspace/impl/WorkspaceCommandStackImpl$DomainLis
+ tener.class
+SHA-256-Digest: 2T6N3iZjTxHyxTpoKjyzXBAYHhHk2ETzZ+eTGT9LoFM=
+
+Name: org/eclipse/emf/workspace/internal/EMFWorkspaceDebugOptions.class
+SHA-256-Digest: CqJIXpxiZalwYwmCnjlbfllGL5QPrb+UzxAXFM9gpxs=
+
+Name: org/eclipse/emf/workspace/impl/NonEMFTransaction.class
+SHA-256-Digest: aW8N1GkUZruPww0Lc+ETZi/76BPulXchPRzx63wPGrc=
+
+Name: org/eclipse/emf/workspace/internal/EMFWorkspacePlugin$Implementati
+ on.class
+SHA-256-Digest: 7EmU0ZObm53sLXVZ8RSmnzlMVJk2ktM6TnW+vSyIR2c=
+
+Name: org/eclipse/emf/workspace/internal/Tracing.class
+SHA-256-Digest: xmxH+nlFVuVZNuL1jcMaLNR6i+PIRSTrt3f8E3lnzu0=
+
+Name: org/eclipse/emf/workspace/util/SynchRequest$1.class
+SHA-256-Digest: NAxg/zoMQv4tOFpAED/DNm5rEH6U/Tcfs6L6W37naho=
+
+Name: org/eclipse/emf/workspace/util/OperationChangeDescription.class
+SHA-256-Digest: RNfUC5tLAFUgfOgs23PkdFDjiUnbHXauJEasVAvgg2k=
+
+Name: org/eclipse/emf/workspace/util/package.html
+SHA-256-Digest: SGbKD9bwEFZGjnPfkW42Ne6f3Fk9j0OQo/IFm/9S4yc=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$DefaultDelega
+ te.class
+SHA-256-Digest: fzY10fNGWCfzGyjuBj+Ftg40XURKp1erPG+ESlDt5EQ=
+
+Name: org/eclipse/emf/workspace/internal/EMFWorkspacePlugin.class
+SHA-256-Digest: 3WyRh3h2qu8B7oyWkw03Hkjh44U+7f8w8jLAJDnG2Uo=
+
+Name: org/eclipse/emf/workspace/ResourceUndoContext.class
+SHA-256-Digest: kOWWJ2/+jqyhYzfE5axr8QejaIPUrt/kOgo5ZgayxuU=
+
+Name: org/eclipse/emf/workspace/EMFCommandOperation.class
+SHA-256-Digest: oNgQhIyNgqf4DA40/y8IRyPFjO9rO4V0VIQwEx8PN+4=
+
+Name: META-INF/maven/org.eclipse.emf.transaction.plugins/org.eclipse.emf
+ .workspace/pom.properties
+SHA-256-Digest: bGbz57uzdt7xjeXEDM9oyNo4rm8Z3u2WzqvmhzV7wLA=
+
+Name: org/eclipse/emf/workspace/internal/l10n/Messages.properties
+SHA-256-Digest: uvRxOY+ZrcDPNLzdszYAJfplXd8D5UZ+NVnz4vpwUFo=
+
+Name: org/eclipse/emf/workspace/util/ChangedSynchRequest.class
+SHA-256-Digest: diWL7AY3M7AHgUPUm5Y4frZDXaI6Wm/V50xIs5hWcuQ=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$ResourceSynch
+ Job.class
+SHA-256-Digest: uX+byKoM/LL4BHvf39CdH+z8B3doovNrAFDtS0FL5zA=
+
+Name: org/eclipse/emf/workspace/package.html
+SHA-256-Digest: qiYH+Cxpj6AOmxPyJaURqCFc+GeVwO9LjLX3YEjcHrU=
+
+Name: org/eclipse/emf/workspace/CompositeEMFOperation$1.class
+SHA-256-Digest: QLiwVkhceA0/FkfAmc5KYmw9tb8Gt5AWXKnPB8NdsMw=
+
+Name: .options
+SHA-256-Digest: 2sUr6U+bQI4jkWBhOZonq4UQPX1rO+oFb+r591Olcbw=
+
+Name: META-INF/maven/org.eclipse.emf.transaction.plugins/org.eclipse.emf
+ .workspace/pom.xml
+SHA-256-Digest: kIPs2Y3kNaKJYyBoxjGB4ghy/L4VFj9yJuGV+O+Qgb0=
+
+Name: about.mappings
+SHA-256-Digest: j7DOcN4OMtmW0BHw59fHekfoFb29UKk/1w8L6u3NI9I=
+
+Name: org/eclipse/emf/workspace/impl/EMFOperationTransaction.class
+SHA-256-Digest: MleWAKAUH5Bxobj7iavJdDAYWECwLCPOqM5TkYsSRSA=
+
+Name: org/eclipse/emf/workspace/impl/WorkspaceCommandStackImpl$2.class
+SHA-256-Digest: NwFhcHntyv2yFhqqku5MoD9Tw9EdPMv3o9DxItj97lg=
+
+Name: modeling32.png
+SHA-256-Digest: saSrfvJ79Uzl2BFpCbuVBho1UTuf14LrjD+wGJG44Ok=
+
+Name: about.html
+SHA-256-Digest: dpfSRjG7sb9+W1pyeraaqH2B2yKu/iQOpNASkV0hW/U=
+
+Name: org/eclipse/emf/workspace/internal/EMFWorkspaceStatusCodes.class
+SHA-256-Digest: BxNnMJUPq7pz96KIbOYebPlQ+hHb7ABAGWPBGqO366k=
+
+Name: org/eclipse/emf/workspace/util/MovedSynchRequest.class
+SHA-256-Digest: cb/R/wmVvjoOIOAaDQrdRSk7ALPV/+IlA3UB81Ft3RY=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$1MyArchiveURL
+ Connection.class
+SHA-256-Digest: KJ0We0J+R9NkYVLuF0bATBzlsavyVsctMAykxdpFf/8=
+
+Name: org/eclipse/emf/workspace/CompositeEMFOperation$ChildIterator.clas
+ s
+SHA-256-Digest: lFnUjWKZ+2EtUQFtJsB1lP7L66IBE6Ishv2TFMmEuXk=
+
+Name: org/eclipse/emf/workspace/EMFOperationCommand.class
+SHA-256-Digest: gdbTA+K9qzbFLZSu3jW9072xrcWp7UbUiK09GrodOB4=
+
+Name: org/eclipse/emf/workspace/internal/l10n/Messages.class
+SHA-256-Digest: NZ+iVIwGEfyiu8u78Z87CC1TQKP2vhZ7I+CzJXuAztU=
+
+Name: org/eclipse/emf/workspace/impl/package.html
+SHA-256-Digest: WVjL8jx+srvFciSDuttf8ePZuCeTpScGTNzW7APU4Mg=
+
+Name: org/eclipse/emf/workspace/AbstractEMFOperation.class
+SHA-256-Digest: ugxl1b/fCQfmrZhedEd3YTBxNYTvW5RSYulxd0GcHq8=
+
+Name: org/eclipse/emf/workspace/util/SynchRequest.class
+SHA-256-Digest: irEQ3n5Ny/Z7B7EYkeceTCzOwQMyfqwflDTP6Mtt/RQ=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$Delegate.clas
+ s
+SHA-256-Digest: EVItSqr9uHoHrbEgsVqpxASfCnuutNmSa6Zb9UhAdmA=
+
+Name: org/eclipse/emf/workspace/IResourceUndoContextPolicy.class
+SHA-256-Digest: 4aiTPR5rKeMuL0ES9SFx4TyzQiLS24Zm9cVlrj2EMKk=
+
+Name: org/eclipse/emf/workspace/impl/WorkspaceCommandStackImpl.class
+SHA-256-Digest: oIMQtn/4p4JBXGH/0QedXWEUbxyfEsEt6lSUOGVvNYc=
+
+Name: org/eclipse/emf/workspace/util/WorkspaceSynchronizer$WorkspaceList
+ ener.class
+SHA-256-Digest: G/Bje52hU+XwfWRQrvShaAu2TXZ6qoPduL47LAh75bc=
+
+Name: org/eclipse/emf/workspace/WorkspaceEditingDomainFactory.class
+SHA-256-Digest: 4U2BOw9XHH7BXr957x5J5U2vxUuS5emZ20yb0RABl8U=
+
+Name: org/eclipse/emf/workspace/CompositeEMFOperation.class
+SHA-256-Digest: zUr9MdVK0HMRvL5Nx1QusKRNeDRcixbmlhz3Gi5Ru34=
+

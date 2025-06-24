@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>RB</SHORT-NAME>
@@ -1374,13 +1381,6 @@
                       <METHODS>
                         <CLIENT-SERVER-OPERATION>
                           <SHORT-NAME>process</SHORT-NAME>
-                          <ADMIN-DATA>
-                            <SDGS>
-                              <SDG GID="VRTE">
-                                <SD GID="size">2097252</SD>
-                              </SDG>
-                            </SDGS>
-                          </ADMIN-DATA>
                           <ARGUMENTS>
                             <ARGUMENT-DATA-PROTOTYPE>
                               <SHORT-NAME>ara_diag_instance_specifier</SHORT-NAME>
@@ -2081,7 +2081,6 @@
                               <DIRECTION>IN</DIRECTION>
                             </ARGUMENT-DATA-PROTOTYPE>
                           </ARGUMENTS>
-                          <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
                         </CLIENT-SERVER-OPERATION>
                         <CLIENT-SERVER-OPERATION>
                           <SHORT-NAME>refresh</SHORT-NAME>
@@ -2092,7 +2091,6 @@
                               <DIRECTION>IN</DIRECTION>
                             </ARGUMENT-DATA-PROTOTYPE>
                           </ARGUMENTS>
-                          <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
                         </CLIENT-SERVER-OPERATION>
                       </METHODS>
                     </SERVICE-INTERFACE>
@@ -2497,12 +2495,29 @@
                       <EVENTS>
                         <VARIABLE-DATA-PROTOTYPE>
                           <SHORT-NAME>m_monitorAction</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="maxslotsperpublisher">4</SD>
+                                <SD GID="maxslotspersubscriber">4</SD>
+                                <SD GID="size">1</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
                           <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/Diagnostics/CRbDiagMonitor/ERbDiagMonitorAction</TYPE-TREF>
                         </VARIABLE-DATA-PROTOTYPE>
                       </EVENTS>
                       <METHODS>
                         <CLIENT-SERVER-OPERATION>
                           <SHORT-NAME>initMonitor</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="size">1</SD>
+                                <SD GID="maxslots">5</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
                           <ARGUMENTS>
                             <ARGUMENT-DATA-PROTOTYPE>
                               <SHORT-NAME>f_reason</SHORT-NAME>
@@ -2514,6 +2529,14 @@
                         </CLIENT-SERVER-OPERATION>
                         <CLIENT-SERVER-OPERATION>
                           <SHORT-NAME>handleControlDtcStatusChanged</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="size">1</SD>
+                                <SD GID="maxslots">5</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
                           <ARGUMENTS>
                             <ARGUMENT-DATA-PROTOTYPE>
                               <SHORT-NAME>f_dtcControlEnabled</SHORT-NAME>
@@ -2525,6 +2548,14 @@
                         </CLIENT-SERVER-OPERATION>
                         <CLIENT-SERVER-OPERATION>
                           <SHORT-NAME>getMonitorFaultDetectionCounter</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="size">1</SD>
+                                <SD GID="maxslots">1</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
                           <ARGUMENTS>
                             <ARGUMENT-DATA-PROTOTYPE>
                               <SHORT-NAME>f_fdc</SHORT-NAME>

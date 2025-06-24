@@ -1,0 +1,50 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2024 DENSO CORPORATION. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=============================================================================
+
+/**
+ * \file
+ */
+
+#ifndef LIBSOMEIP_SD__VERSION_H_
+#define LIBSOMEIP_SD__VERSION_H_
+
+// clang-format off
+#define COM_SOMEIP_SD_VERSION_MAJOR 12
+#define COM_SOMEIP_SD_VERSION_MINOR 2
+#define COM_SOMEIP_SD_VERSION_PATCH 2
+#define COM_SOMEIP_SD_VERSION_STRING "12.2.2"
+#define COM_SOMEIP_SD_VERSION_CONTROL_ID "6ebd210d23b533dbaabc1f3b651ffbb7f3668d18"
+// clang-format on
+
+#include <ara/core/extension/version_info.h>
+
+namespace apext
+{
+namespace com
+{
+namespace someip_sd
+{
+
+ara::core::extension::VersionInfoView Version() noexcept
+{
+    return ara::core::extension::VersionInfoView(COM_SOMEIP_SD_VERSION_MAJOR,
+                                                 COM_SOMEIP_SD_VERSION_MINOR,
+                                                 COM_SOMEIP_SD_VERSION_PATCH,
+                                                 COM_SOMEIP_SD_VERSION_STRING,
+                                                 COM_SOMEIP_SD_VERSION_CONTROL_ID);
+}
+
+} // namespace someip_sd
+} // namespace com
+} // namespace apext
+
+#endif // LIBSOMEIP_SD__VERSION_H_

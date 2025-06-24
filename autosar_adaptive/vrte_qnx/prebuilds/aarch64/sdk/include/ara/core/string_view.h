@@ -1,7 +1,7 @@
 //==============================================================================================
 // C O P Y R I G H T
 //----------------------------------------------------------------------------------------------
-// (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+// (c) 2021-2025 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as well as the communication of
 // its contents to others without express authorization is prohibited. Offenders will be held
@@ -17,10 +17,12 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <exception>
 #include <iostream>
 #include <iterator>
 #include <limits>
+#include <ostream>
 #include <stdexcept>
 #include <string>
 #include <type_traits>
@@ -54,7 +56,7 @@ class basic_string_view {
    public:
     /// @brief Default constructor. Constructs an empty basic_string_view. After construction, data() is equal to
     /// nullptr, and size() is equal to 0
-    constexpr basic_string_view() noexcept : basic_string_view(nullptr, 0) {
+    constexpr basic_string_view() noexcept : basic_string_view(nullptr, 0U) {
     }
 
     /// @brief Default copy constructor. Constructs an empty basic string_view from another basic string_view. After construction,
@@ -423,13 +425,16 @@ class basic_string_view {
     /// @param s pointer to a character string to search for.
     /// @param pos position at which to start the search.
     /// @param sub_string_length length of substring to search for.
-    /// @return Position of the first character of the found substring, or npos if no such substring is found.
+    /// @return Position of the first character of the found substring, pos if the substring is empty, or npos if no such substring is found.
     size_type rfind(const_pointer s, size_type pos, size_type sub_string_length) const {
-        if (empty() || sub_string_length == 0ULL) {
-            return npos;
-        }
         if (pos > mSize) {
             pos = mSize;
+        }
+        if (sub_string_length == 0ULL) {
+            return pos;
+        }
+        if (empty()) {
+            return npos;
         }
         if (sub_string_length < mSize - pos) {
             pos += sub_string_length;
@@ -481,7 +486,8 @@ class basic_string_view {
         if (pos >= mSize || sub_string_length == 0ULL) {
             return npos;
         }
-        const value_type* returned_pos = std::find_first_of(mPtr + pos, end(), s, s + sub_string_length, traits_type::eq);
+        const value_type* returned_pos =
+            std::find_first_of(mPtr + pos, end(), s, s + sub_string_length, traits_type::eq);
         if (returned_pos == end()) {
             return npos;
         }
@@ -581,14 +587,14 @@ class basic_string_view {
     /// @param s pointer to a string of characters to compare.
     /// @param pos position at which to start the search.
     /// @param sub_string_length length of the string of characters to compare.
-    /// @return Position of the first character not equal to any of the characters in the given string, or npos if no
-    /// such character is found.
+    /// @return Position of the first character not equal to any of the characters in the given string,
+    /// pos if the substring is empty, or npos if no such character is found.
     size_type find_first_not_of(const_pointer s, size_type pos, size_type sub_string_length) const {
         if (mSize == 0ULL || pos >= mSize) {
             return npos;
         }
         if (sub_string_length == 0ULL || s == nullptr) {
-            return 0ULL;
+            return pos;
         }
         const_pointer src_string_end = end();
         for (const_pointer search_pos = mPtr + pos; search_pos < src_string_end; search_pos++) {
@@ -650,7 +656,7 @@ class basic_string_view {
         if (mSize == 0ULL) {
             return npos;
         }
-        if (s == nullptr) {
+        if (sub_string_length == 0ULL || s == nullptr) {
             if (pos >= mSize) {
                 return mSize - 1ULL;
             }
@@ -808,7 +814,48 @@ constexpr bool operator>=(Identity<basic_string_view<CharT, Traits>> lhs,
 /// @traceid{SWS_CORE_02001}
 using StringView = internal::basic_string_view<char>;
 
+namespace internal {
+
+/// @brief implements the Fowler–Noll–Vo hash function for character arrays
+/// https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
+/// https://datatracker.ietf.org/doc/html/draft-eastlake-fnv-17.html
+/// @param arr array of char
+/// @param size size of array 
+/// @return hash value 
+inline std::size_t string_hasher_impl(const char* arr, std::size_t len) {
+    static_assert(sizeof(std::size_t) == 8UL, "FNV constants only defined for 64 bit arch");
+    const std::size_t kFnvOffsetBasis = 0xcbf29ce484222325UL;
+    const std::size_t kFnvPrime = 0x100000001b3UL;
+    const char* b = arr;
+
+    std::size_t tmp = kFnvOffsetBasis;
+    for (std::size_t i{0UL}; i < len; ++i) {
+        tmp ^= static_cast<std::size_t>(*b);
+        tmp *= kFnvPrime;
+        b++;
+    }
+    return tmp;
+}
+}  // namespace internal
+
 }  // namespace core
 }  // namespace ara
+
+/// @brief Specialization of std::hash for ara::core::internal::basic_string_view<CharT>
+/// @note ara::core::StringView corresponds ara::core::internal::basic_string_view<char>
+/// @tparam CharT character type
+template <typename CharT>
+// RULECHECKER_comment(1, 1, check_template_specialization_location, "Template specialization cannot be declared in the same file as the primary template.", true)
+struct std::hash<ara::core::internal::basic_string_view<CharT>> {
+    using result_type = std::size_t;
+
+    /// @brief Function call operator to retrieve the hash value
+    ///
+    /// @param k  the ara::core::StringView to be hashed.
+    /// @returns the hash value
+    result_type operator()(ara::core::internal::basic_string_view<CharT> const& s) const noexcept {
+        return ara::core::internal::string_hasher_impl(s.data(), s.length());
+    }
+};
 
 #endif  // ARA_CORE_STRING_VIEW_H_

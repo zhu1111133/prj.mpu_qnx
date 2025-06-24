@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>XAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>UCM</SHORT-NAME>
+              <ELEMENTS>
+                <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>ucm_master</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">component ucm_master {</L-2>
+                    <L-2 L="FOR-ALL">provide pp_VPM id single for VehiclePackageManagement</L-2>
+                    <L-2 L="FOR-ALL">provide pp_VDA id single for VehicleDriverApplication</L-2>
+                    <L-2 L="FOR-ALL">provide pp_VSM id single for VehicleStateManager</L-2>
+                    <L-2 L="FOR-ALL">require rp_PM1 for PackageManagement</L-2>
+                    <L-2 L="FOR-ALL">require rp_PM2 for PackageManagement</L-2>
+                    <L-2 L="FOR-ALL">require rp_PM3 for PackageManagement</L-2>
+                    <L-2 L="FOR-ALL">}</L-2>
+                  </DESC>
+                  <PORTS>
+                    <P-PORT-PROTOTYPE>
+                      <SHORT-NAME>pp_VPM</SHORT-NAME>
+                      <PORT-PROTOTYPE-PROPS>
+                        <R-PORT-PROTOTYPE-PROPS>
+                          <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                        </R-PORT-PROTOTYPE-PROPS>
+                      </PORT-PROTOTYPE-PROPS>
+                      <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/vpkgmgr/VehiclePackageManagement</PROVIDED-INTERFACE-TREF>
+                    </P-PORT-PROTOTYPE>
+                    <P-PORT-PROTOTYPE>
+                      <SHORT-NAME>pp_VDA</SHORT-NAME>
+                      <PORT-PROTOTYPE-PROPS>
+                        <R-PORT-PROTOTYPE-PROPS>
+                          <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                        </R-PORT-PROTOTYPE-PROPS>
+                      </PORT-PROTOTYPE-PROPS>
+                      <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/vdi/VehicleDriverApplication</PROVIDED-INTERFACE-TREF>
+                    </P-PORT-PROTOTYPE>
+                    <P-PORT-PROTOTYPE>
+                      <SHORT-NAME>pp_VSM</SHORT-NAME>
+                      <PORT-PROTOTYPE-PROPS>
+                        <R-PORT-PROTOTYPE-PROPS>
+                          <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                        </R-PORT-PROTOTYPE-PROPS>
+                      </PORT-PROTOTYPE-PROPS>
+                      <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/VehicleStateManager</PROVIDED-INTERFACE-TREF>
+                    </P-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>rp_PM</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/xAAP/UCMS/PackageManagement</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                  </PORTS>
+                </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

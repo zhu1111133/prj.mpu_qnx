@@ -80,6 +80,61 @@
                           <GID>update_type</GID>
                           <PATTERN>Image|Application|Device</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>delete_prior_to_update</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">delete_prior_to_update</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Update/delete files after update.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>delete_prior_to_update</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>pass_fgs_to_stm</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">pass_fgs_to_stm</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Specify whether configured FGs are passed to STM as argument of PrepareUpdate(), VerifyUpdate() and PrepareRollback() functions. Default: Yes</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>pass_fgs_to_stm</GID>
+                          <PATTERN>Yes|PrepareOnly|VerifyOnly|No</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-AGGREGATION-WITH-VARIATION>
                           <SHORT-NAME>SWCDependencies</SHORT-NAME>
                           <INTRODUCTION>
@@ -199,7 +254,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>swc_name</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -226,7 +281,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>swc_version</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -287,13 +342,13 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Name of the Artefact.</L-1>
+                              <L-1 L="FOR-ALL">The name shall be identical with the artefact name provided as argument to SWP Generator.</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>name</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -314,25 +369,25 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Path where Artefact shall be extracted.</L-1>
+                              <L-1 L="FOR-ALL">For APP update: Path where the artefact shall be extracted. For IMG update: link to the memory slot (By matching the name).</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>root_path</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>compression_type</SHORT-NAME>
-                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <SHORT-NAME>root_path_uid</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">compressionType</L-1>
+                              <L-1 L="FOR-ALL">rootPathUID</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -341,7 +396,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Type (algorithm) of compression.</L-1>
+                              <L-1 L="FOR-ALL">Only required for APP update: UserID of path where Artefact shall be extracted.</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -349,18 +404,19 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>compression_type</GID>
-                          <PATTERN>None|Zip</PATTERN>
+                          <GID>root_path_uid</GID>
+                          <MAX>2147483647</MAX>
+                          <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>archive_type</SHORT-NAME>
-                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <SHORT-NAME>root_path_gid</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">archiveType</L-1>
+                              <L-1 L="FOR-ALL">rootPathGID</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -369,7 +425,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Type of the archive.</L-1>
+                              <L-1 L="FOR-ALL">Only required for APP update: GroupID of path where Artefact shall be extracted.</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -377,8 +433,37 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>archive_type</GID>
-                          <PATTERN>None|Tar</PATTERN>
+                          <GID>root_path_gid</GID>
+                          <MAX>2147483647</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>type</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">type</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Type of the artefact. For IMG update this value is used to select the appropriate device.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>type</GID>
+                          <PATTERN>Archive_TAR|Image|Image_Xdelta|Image_Edelta|Image_Zip</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>compressed_size</SHORT-NAME>
@@ -397,7 +482,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Size of the compressed Artefact.</L-1>
+                              <L-1 L="FOR-ALL">Size of the compressed Artefact. Mandatory when compressed image is provided as artefact and artefact_type is set to Image_Zip</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -587,6 +672,34 @@
                           <VARIATION>false</VARIATION>
                           <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsImages</SUB-SDG-REF>
                         </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>SWClusterPolicies</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate Policies Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>SWClusterPolicies</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsPolicies</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
                       </ATTRIBUTES>
                     </SDG-CLASS>
                     <SDG-CLASS>
@@ -697,7 +810,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>path_initial_update_manifest</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -727,7 +840,7 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>transfer_block_size</GID>
-                          <MAX>126976</MAX>
+                          <MAX>2097152</MAX>
                           <MIN>1024</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
@@ -787,14 +900,14 @@
                           <PATTERN>Event|EventSingleThread</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>fc_stm_enable</SHORT-NAME>
+                          <SHORT-NAME>ipc_device_enable</SHORT-NAME>
                           <CATEGORY>BOOLEAN</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">fc_stm_enable</L-1>
+                              <L-1 L="FOR-ALL">ipc_device_enable</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -803,7 +916,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Enable/disable interaction with STM. Enabled by default.</L-1>
+                              <L-1 L="FOR-ALL">Enable/disable interaction with UCMS child process via IPC. Required for Delta update or decompression. Enabled by default.</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -811,34 +924,7 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>fc_stm_enable</GID>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>fc_exm_enable</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">fc_exm_enable</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Enable/disable interaction with EXM. Enabled by default.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>fc_exm_enable</GID>
+                          <GID>ipc_device_enable</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>fc_crypto_enable</SHORT-NAME>
@@ -1337,7 +1423,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>id</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -1364,7 +1450,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>type</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -1391,19 +1477,19 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>node</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>exclusive_io</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <SHORT-NAME>address</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">exclusive_io</L-1>
+                              <L-1 L="FOR-ALL">address</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1412,96 +1498,18 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Is the access to the device exclusive.</L-1>
+                              <L-1 L="FOR-ALL">Starting address of the device. Unit: Bytes. In hexadecimal format (eg 0xABCDEF). Range: 0..UINT64_MAX</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>exclusive_io</GID>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>sync_io</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">sync_io</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Is it required to SYNC the writes to it.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>sync_io</GID>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>align_io</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">align_io</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">How the I/O should be aligned (read/modify/write for not aligned io).</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>align_io</GID>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>erase</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">erase</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Is erasing prior to writing required.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>erase</GID>
+                          <GID>address</GID>
+                          <MAX>18446744073709551615</MAX>
+                          <MIN>0</MIN>
+                          <PATTERN>^0[xX][a-f0-9]{1,16}$</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>size</SHORT-NAME>
@@ -1520,13 +1528,13 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Size of the device. Unit: Bytes.</L-1>
+                              <L-1 L="FOR-ALL">Size of the device. Unit: Bytes. In decimal format. Range: 0..UINT64_MAX</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>size</GID>
                           <MAX>18446744073709551615</MAX>
@@ -1549,7 +1557,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Size of the I/O block.</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. Size of the I/O block. Default: 128k. Range: 0..INT32_MAX</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1578,7 +1586,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Size of the erase block.</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. Size of the erase block. Default: 128k. Range: 0..INT32_MAX</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1591,14 +1599,14 @@
                           <MIN>0</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>address</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
+                          <SHORT-NAME>exclusive_io</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">address</L-1>
+                              <L-1 L="FOR-ALL">exclusive_io</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1607,7 +1615,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Starting address of the device. In hexadecimal format (eg 0xABCDEF)</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. Is the access to the device exclusive. Default: False</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1615,114 +1623,17 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>address</GID>
-                          <MAX>9223372036854775807</MAX>
-                          <MIN>0</MIN>
-                          <PATTERN>^0x|X[0-7][0-9a-fA-F]{15}$</PATTERN>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-AGGREGATION-WITH-VARIATION>
-                          <SHORT-NAME>MemSlots</SHORT-NAME>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL"/>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Sdg which aggregate MemSlots Sdg contents</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>MemSlots</GID>
-                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsMemSlots</SUB-SDG-REF>
-                        </SDG-AGGREGATION-WITH-VARIATION>
-                      </ATTRIBUTES>
-                    </SDG-CLASS>
-                    <SDG-CLASS>
-                      <SHORT-NAME>SDGExtensionUcmsMemSlots</SHORT-NAME>
-                      <GID>MemSlots</GID>
-                      <ATTRIBUTES>
-                        <SDG-AGGREGATION-WITH-VARIATION>
-                          <SHORT-NAME>MemSlot</SHORT-NAME>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL"/>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Sdg which aggregate MemSlot Sdg contents</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
-                          <GID>MemSlot</GID>
-                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsMemSlot</SUB-SDG-REF>
-                        </SDG-AGGREGATION-WITH-VARIATION>
-                      </ATTRIBUTES>
-                    </SDG-CLASS>
-                    <SDG-CLASS>
-                      <SHORT-NAME>SDGExtensionUcmsMemSlot</SHORT-NAME>
-                      <GID>MemSlot</GID>
-                      <ATTRIBUTES>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>type</SHORT-NAME>
-                          <CATEGORY>ENUMERATOR</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">type</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Type of the memory slot: None, Active, Standby, Factory.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>type</GID>
-                          <PATTERN>None|Active|Standby|Factory</PATTERN>
+                          <GID>exclusive_io</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>id</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
+                          <SHORT-NAME>sync_io</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">id</L-1>
+                              <L-1 L="FOR-ALL">sync_io</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1731,7 +1642,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Unique ID of the slot.</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. Device is opened with O_SYNC option. Default: true</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1739,19 +1650,17 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>id</GID>
-                          <MAX>2147483647</MAX>
-                          <MIN>0</MIN>
+                          <GID>sync_io</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>max_size</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
+                          <SHORT-NAME>align_io</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">max_size</L-1>
+                              <L-1 L="FOR-ALL">align_io</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1760,7 +1669,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Size of the slot. Unit: Bytes.</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. How the I/O should be aligned (read/modify/write for not aligned io). Default: False</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1768,19 +1677,17 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>max_size</GID>
-                          <MAX>18446744073709551615</MAX>
-                          <MIN>0</MIN>
+                          <GID>align_io</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>offset</SHORT-NAME>
-                          <CATEGORY>INTEGER</CATEGORY>
+                          <SHORT-NAME>erase</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">offset</L-1>
+                              <L-1 L="FOR-ALL">erase</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1789,7 +1696,7 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Relative slot address (within the device). In hexadecimal format (eg 0xABCDEF)</L-1>
+                              <L-1 L="FOR-ALL">Optional attribute. Is erasing prior to writing required. Default: False</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -1797,37 +1704,7 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>offset</GID>
-                          <MAX>9223372036854775807</MAX>
-                          <MIN>0</MIN>
-                          <PATTERN>^0x|X[0-7][0-9a-fA-F]{15}$</PATTERN>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>swc_group</SHORT-NAME>
-                          <CATEGORY>STRING</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">swc_group</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Which SwCluster the slot can accommodate.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>swc_group</GID>
+                          <GID>erase</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
@@ -1892,46 +1769,19 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>id</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>mount_ro</SHORT-NAME>
-                          <CATEGORY>BOOLEAN</CATEGORY>
-                          <INTRODUCTION>
-                            <P SI="FC DOMAIN">
-                              <L-1 L="FOR-ALL">UCMS</L-1>
-                            </P>
-                            <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">mount_ro</L-1>
-                            </P>
-                            <P SI="Editor">
-                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
-                            </P>
-                            <P SI="Accessed on">
-                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
-                            </P>
-                            <P SI="Description">
-                              <L-1 L="FOR-ALL">Is the image mounted RO.</L-1>
-                            </P>
-                            <P SI="Status">
-                              <L-1 L="FOR-ALL">Active</L-1>
-                            </P>
-                          </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
-                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>mount_ro</GID>
-                        </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>swc_group</SHORT-NAME>
+                          <SHORT-NAME>associated_artefact</SHORT-NAME>
                           <CATEGORY>STRING</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">UCMS</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">swc_group</L-1>
+                              <L-1 L="FOR-ALL">associated_artefact</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -1940,19 +1790,620 @@
                               <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">SwCluster to which the image belongs (mapping with to devices[]).</L-1>
+                              <L-1 L="FOR-ALL">Name is used to match with the artefact via update_manifest.artefact[].root_path</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>associated_artefact</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>max_size</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">max_size</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Max size of the image. Unit: Bytes. Range: 0..UINT64_MAX</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>max_size</GID>
+                          <MAX>18446744073709551615</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>MemSlots</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate MemSlots Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>MemSlots_ref</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsMemSlots</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsMemSlots</SHORT-NAME>
+                      <GID>MemSlots</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>MemSlot</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate MemSlot Sdg contents</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>MemSlot</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsMemSlot</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsMemSlot</SHORT-NAME>
+                      <GID>MemSlot</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>partition</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">partition</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Indicates to which partition/bank/slot this memslot belongs to. Used for A/B partition layout to achieve power fail safe update.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>swc_group</GID>
+                          <GID>partition</GID>
+                          <PATTERN>A|B</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>offset</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">offset</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Relative offset (within the device) valid for whole memslot. Value can be overiden for each associate device. In hexadecimal format (eg 0xABCDEF). Range: 0..INT64_MAX</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>offset</GID>
+                          <MAX>9223372036854775807</MAX>
+                          <MIN>0</MIN>
+                          <PATTERN>^0[xX][0-7][a-f0-9]{0,15}$</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>AssociatedDevices_ref</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate AssociatedDevices Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>AssociatedDevices_ref</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsAssociatedDevices</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsAssociatedDevices</SHORT-NAME>
+                      <GID>AssociatedDevices</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>AssociatedDevices</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate AssociatedDevices Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>AssociatedDevice</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsAssociatedDevice</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsAssociatedDevice</SHORT-NAME>
+                      <GID>AssociatedDevice</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>device_id</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">device_id</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Identifier of the associated device. Match via Device[].id</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>device_id</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>access_mode</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">access_mode</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Access mode restriction. This atribute can be used to configure different devices for read and write operations.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>access_mode</GID>
+                          <PATTERN>WR_ONLY|RD_ONLY|READ_WRITE</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>SupportedArtefacts_ref</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate SupportedArtefacts Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>SupportedArtefacts_ref</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsSupportedArtefacts</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsSupportedArtefacts</SHORT-NAME>
+                      <GID>SupportedArtefacts</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>SupportedArtefacts</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate SupportedArtefacts Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>SupportedArtefacts</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsSupportedArtefact</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsSupportedArtefact</SHORT-NAME>
+                      <GID>SupportedArtefact</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>type</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">type</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Artefact type which is supported by this device.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>type</GID>
+                          <PATTERN>Image|Image_Xdelta|Image_Edelta|Image_Zip</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
-                  </SDG-CLASSES>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsPolicies</SHORT-NAME>
+                      <GID>SWClusterPolicies</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>Policy</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate UcmsPolicies Sdg contents</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>Policy</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/UCMS/SdgDefs/xAAP_UCMS_SDG/SDGExtensionUcmsPolicy</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionUcmsPolicy</SHORT-NAME>
+                      <GID>Policy</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>name</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">name</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Name of SWC category to define policy</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>name</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>max_count</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">max_count</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Max number of SW Clusters which can be installed for given category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>max_count</GID>
+                          <MAX>100</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>action_type_install</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">action_type_install</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Select to enable the installation action for this category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>action_type_install</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>action_type_update</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">action_type_update</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Select to enable the updating action for this category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>action_type_update</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>action_type_remove</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">action_type_remove</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Select to enable the removing action for this category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>action_type_remove</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>update_type_application</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">update_type_application</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Select to enable the application update for this category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>update_type_application</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>update_type_image</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">UCMS</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">update_type_image</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">UCMS ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Select to enable the image update for this category.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>update_type_image</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                  </SDG-CLASSES>                     
                 </SDG-DEF>
               </ELEMENTS>
             </AR-PACKAGE>

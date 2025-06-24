@@ -86,9 +86,8 @@ public:
     /**
      * @brief Initialize the LoanClientBase.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in base class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_parameter_name_match, "Argument name is omitted in base class because it is not used. This is allowed according to the A0-1-5 example.", false)
     void init(bool standalone) override
     {
         session::ProviderId& providerId = this->getSessionLayer().getProviderId();
@@ -137,11 +136,9 @@ protected:
      */
     ReturnCode sendRequest(SamplePtr& sample, RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest(sample, requestId, utils::NoLock{});
     }
 
@@ -174,11 +171,9 @@ protected:
         }
         else
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_ERROR() << "RPC Client " << this->getSessionLayer().getProviderId().toString()
-                             << ": Tried to send a request while not connected" ;
-            // clang-format on
+                             << ": Tried to send a request while not connected";
             return ReturnCode::kNotConnected;
         }
     }

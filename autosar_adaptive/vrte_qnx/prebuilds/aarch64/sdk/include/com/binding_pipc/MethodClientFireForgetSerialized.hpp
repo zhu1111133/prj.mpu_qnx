@@ -35,13 +35,14 @@ namespace binding_pipc
  *
  * This class shall not be used with void input, but MethodClientFireForget instead.
  *
+ * @tparam supportsTlv TLV enable check
  * @tparam TArgs Variadic template argument for the input args.
  *
  * @todo
  * Pending requests need to be handled internally when the server goes offline,
  * in case of loan-based RPC also for F&F!
  */
-template<typename... TArgs>
+template<bool supportsTlv, typename... TArgs>
 class MethodClientFireForgetSerialized : public ara::com::IProxyMethodFireForget<TArgs...>
 {
     static_assert(sizeof...(TArgs) > 0UL, "FF Method with no input arguments cannot be a serialized FF Method.");
@@ -70,26 +71,22 @@ public:
     // - Parameters 'asc' and 'f_protector' are not meant to be changed, so removing from constructor parameter list
     //   and adding a setter is not a viable option.
     template<typename TContext, typename TMethodCfg>
-    // clang-format off
-    // RULECHECKER_comment(3, 1, check_max_parameters, "Parameters needed at instantiation time. See rationale.", true)
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false); */
-    // clang-format on
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Parameters needed at instantiation time. See rationale.", true)
+    // RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false);
     MethodClientFireForgetSerialized(const TContext& context,
                                      const TMethodCfg& methodConfig,
                                      UniquePtr<serializer::ArgumentSerializerCarrier<sizeof...(TArgs), TArgs...>>&& asc,
                                      UniquePtr<IE2EProtector>&& f_protector)
         : ara::com::IProxyMethodFireForget<TArgs...>(),
-          maxRequestSize_(methodConfig.requestMaxSerializationSize() + binding::SerializedSample::GetHeaderSize()),
+          maxRequestSize_(methodConfig.requestMaxSerializationSize() + binding::SerializedSample::GetTotalReserved()),
           methodClientImpl_(ProviderIdGenerator::Generate(context, methodConfig),
                             pipc::sd::Runtime::GetInstance(),
                             PipcClientConfig{maxRequestSize_, methodConfig.maxSlots()}),
           serializerCarrier_(std::move(asc)),
           protector_(std::move(f_protector)),
-          // clang-format off
           // coverity[cert_exp34_c_violation] The Adaptive Studio will check for valid configuration so conversion of methodConfig.name() to c_str cannot be nullptr in the code.
           // coverity[NULL_RETURNS] The Adaptive Studio will check for valid configuration so conversion of methodConfig.name() to c_str cannot be nullptr in the code.
           readableComponentId_{context, methodConfig.name()->c_str()},
-          // clang-format on
           bufferedSamplePtr_{},
           atLeastOnceConnected_{false}
     {
@@ -122,12 +119,14 @@ public:
             return;
         }
 
-        using SerializationHelper = MethodArgumentSerializationHelper<sizeof...(TArgs), sizeof...(TArgs), TArgs...>;
+        using SerializationHelper
+            = MethodArgumentSerializationHelper<supportsTlv, sizeof...(TArgs), sizeof...(TArgs), TArgs...>;
         // calculate the serialized size of the arguments:
         uint32_t argumentSizes[sizeof...(TArgs)];
 
         size_t e2eHeaderLength{protector_->getE2EHeaderLength()};
-        size_t sampleSize      = e2eHeaderLength
+        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the result is over the max of size_t.
+        size_t sampleSize = e2eHeaderLength + binding::SerializedSample::SOMEIP_HEADER_SIZE
                             + SerializationHelper::calculateSize(argumentSizes, *(serializerCarrier_.get()), args...);
 
         // rational for the rulechecker below: maxRequestSize_ expands to methodConfig.requestMaxSerializationSize() +
@@ -135,12 +134,10 @@ public:
         // methodConfig.requestMaxSerializationSize(). even if the lvalue is capped (not currently possible in a real
         // scenario due to the configuration), the comparison is not affected (it still stands true since it is greater)
         // than the rvalue member.
-        
-        // clang-format off
-        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t. 
-        if (sampleSize + binding::SerializedSample::GetHeaderSize() > maxRequestSize_)
+
+        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
+        if (sampleSize > maxRequestSize_)
         {
-            // clang-format on
             Logger::GetInstance().LogError()
                 << this->readableComponentId_
                 << " Serialized client data doesn't fit into allocated slots: " << sampleSize << " vs. "
@@ -160,8 +157,8 @@ public:
         }
 
         // The full packet will look like this (each part multiple bytes):
-        // ARA :                [ E2E HEADER | SERIALIZED_PAYLOAD ]
-        // PIPC: [ SAMPLE_SIZE  |         SAMPLE                  ]
+        // ARA : [ SOME/IP Msg Header Part 2 | E2E HEADER | SERIALIZED_PAYLOAD ]
+        // PIPC: [ SAMPLE_SIZE  |                  SAMPLE                      ]
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
         The call 'methodClientImpl_.allocate()' returns a 'loan::SamplePtr<Placeholder>' object, which is represented
@@ -169,13 +166,11 @@ public:
         a 'SamplePool' object and its member 'sampleStorage_' via an 'mmap'-call. The local 'samplePtr' variable holds,
         so to speak, a generic pointer to any sample type. For this reason, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true)
         auto& sample = *reinterpret_cast<binding::SerializedSample*>(samplePtr.get());
         // HINT: Size was already checked before
         static_cast<void>(sample.resize(sampleSize));
-        bool serializationOk = SerializationHelper::serializeArguments(sample.data(e2eHeaderLength),
+        bool serializationOk = SerializationHelper::serializeArguments(sample.payload(e2eHeaderLength),
                                                                        0U,
                                                                        argumentSizes,
                                                                        *(serializerCarrier_.get()),
@@ -193,8 +188,8 @@ public:
         e2e::ProtectStatus protectStatus = protector_->protect(e2e::MessageType::kRequest,
                                                                e2e::MessageResult::kOk,
                                                                e2eCounter,
-                                                               sample.data(),
-                                                               sample.size());
+                                                               sample.payload(),
+                                                               sample.payloadSize());
 
         // The method will be sent only if protect function worked ok or if there is no profile configuration
         if ((protectStatus != e2e::ProtectStatus::kOk) && (protectStatus != e2e::ProtectStatus::kProtectDisabled))

@@ -96,7 +96,7 @@ public:
             return;
         }
         memcpy(&str_[0U], str, size_);
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -111,7 +111,7 @@ public:
         }
         str_[0U]    = ch;
         size_       = 1U;
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -127,7 +127,7 @@ public:
         }
         size_ = str.size();
         memcpy(&str_[0], str.data(), size_);
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -162,7 +162,7 @@ public:
         }
         memcpy(&str_[size_], str, size);
         size_ += size;
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -170,17 +170,15 @@ public:
      */
     void operator+=(char ch) & noexcept
     {
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] size_ cannot be larger than 1024, so overflow cannot occur.
         if (size_ + 1U > N)
-        //clang-format on
         {
             ErrorHandler::CriticalError(ErrorType::kGeneral, "Char does not fit in fixed string");
             return;
         }
         str_[size_] = ch;
         size_++;
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -190,10 +188,8 @@ public:
     void operator+=(const FixedString<X>& str) & noexcept
     {
         const size_t size = str.size();
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] size_ + size cannot be larger than 2 * 1024, so overflow cannot occur.
         if (size_ + size > N)
-        // clang-format on
         {
             ErrorHandler::CriticalError(ErrorType::kGeneral, "Fixed String does not fit in fixed string");
             return;
@@ -201,7 +197,7 @@ public:
         memcpy(&str_[size_], str.data(), size);
         size_ += size;
         // coverity[autosar_cpp14_a5_2_5_violation:FALSE] size_ cannot be outside str_ since it has been checked before.
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -236,7 +232,7 @@ public:
             str_[size_] = digit;
             size_++;
         }
-        str_[size_] = 0;
+        str_[size_] = static_cast<char>(0);
     }
 
     /**
@@ -284,6 +280,8 @@ public:
 
         if (Position > size_)
         {
+            // coverity[autosar_cpp14_m0_1_9_violation] The code is reachable by the value of the template.
+            // coverity[autosar_cpp14_m0_1_2_violation] The code is reachable by the value of the template.
             for (size_t fillPosition = size_; fillPosition < Position; ++fillPosition)
             {
                 str_[fillPosition] = fill;
@@ -298,7 +296,7 @@ public:
         }
         if (position > size_)
         {
-            str_[position] = 0;
+            str_[position] = static_cast<char>(0);
             size_          = position;
         }
     }

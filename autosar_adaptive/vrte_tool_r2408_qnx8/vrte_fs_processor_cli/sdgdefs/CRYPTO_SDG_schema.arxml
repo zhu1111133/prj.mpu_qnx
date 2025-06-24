@@ -41,7 +41,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>deploymentDetails</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -68,7 +68,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>deploymentType</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -102,7 +102,7 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>deploymentDetails</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
@@ -129,19 +129,25 @@
                               <L-1 L="FOR-ALL">Active</L-1>
                             </P>
                           </INTRODUCTION>
-                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>deploymentType</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
-                        <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>associatedProvider</SHORT-NAME>
-                          <CATEGORY>STRING</CATEGORY>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4CryptoModuleInstantiation</SHORT-NAME>
+                      <GID>xAAP</GID>
+                      <EXTENDS-META-CLASS>CryptoModuleInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>CRYPTO</SHORT-NAME>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
                               <L-1 L="FOR-ALL">CRYPTO</L-1>
                             </P>
                             <P SI="ECUCFG Name">
-                              <L-1 L="FOR-ALL">associatedProvider</L-1>
+                              <L-1 L="FOR-ALL">n.a.</L-1>
                             </P>
                             <P SI="Editor">
                               <L-1 L="FOR-ALL">xAAP Editor</L-1>
@@ -150,7 +156,7 @@
                               <L-1 L="FOR-ALL">CRYPTO ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">CryptoCertificate are not an attribute of crypto provider given as placeholder</L-1>
+                              <L-1 L="FOR-ALL">Sdg which aggregates child SDGs</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -158,7 +164,271 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>associatedProvider</GID>
+                          <GID>CRYPTO</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/CRYPTO/SdgDefs/xAAP_CRYPTO_SDG/SDGsCryptoModuleInstantiation</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGsCryptoModuleInstantiation</SHORT-NAME>
+                      <GID>CRYPTO</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>CryptoUsersStack</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">CRYPTO</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">n.a.</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">CRYPTO ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregates child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>CryptoUsers-Stack</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/CRYPTO/SdgDefs/xAAP_CRYPTO_SDG/SDGsCryptoUsers</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGsCryptoUsers</SHORT-NAME>
+                      <GID>CryptoUsers-Stack</GID>
+                      <ATTRIBUTES>
+                        <SDG-FOREIGN-REFERENCE>
+                          <SHORT-NAME>SDGExtension4ComUsers</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">CRYPTO</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">cryptoUsersForCOM</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">CRYPTO ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Collection of all COM processes using CRYPTO</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>COM</GID>
+                          <DEST-META-CLASS>Process</DEST-META-CLASS>
+                        </SDG-FOREIGN-REFERENCE>
+                        <SDG-FOREIGN-REFERENCE>
+                          <SHORT-NAME>SDGExtension4DiaUsers</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">CRYPTO</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">cryptoUsersForDIA</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">CRYPTO ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Collection of all DIA processes using CRYPTO</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>DIA</GID>
+                          <DEST-META-CLASS>Process</DEST-META-CLASS>
+                        </SDG-FOREIGN-REFERENCE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>GLOBAL_CONFIG</SHORT-NAME>
+                      <GID>GLOBAL_CONFIG</GID>
+                      <EXTENDS-META-CLASS>CryptoModuleInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>GLOBAL_CONFIG</SHORT-NAME>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>GLOBAL_CONFIG</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/CRYPTO/SdgDefs/xAAP_CRYPTO_SDG/IPC</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>IPC</SHORT-NAME>
+                      <GID>IPC</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>SHM_BUFFER_SIZE</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Shared memory buffer size</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>SHM_BUFFER_SIZE</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>TIMEOUT_VALUE</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Timeout value used for IPC communication, in milliseconds</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>TIMEOUT_VALUE</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>API</SHORT-NAME>
+                      <GID>API</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>GLOBAL_MEM_POOL_SIZE</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Capacity of the memory pool used in Crypto API, in kilobytes</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>GLOBAL_MEM_POOL_SIZE</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>CRYPTO_PROVIDERS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::cryp::CryptoProvider objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>CRYPTO_PROVIDERS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>CRYPTO_CONTEXTS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::cryp::CryptoContext objects that can be created</L-1>
+                            </P>
+                            </INTRODUCTION>
+                          <GID>CRYPTO_CONTEXTS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>CRYPTO_OBJECTS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::cryp::CryptoBject objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>CRYPTO_OBJECTS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>IOINTERFACES_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::cryp::IOInterface objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>IOINTERFACES_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>VOLATILETRUSTEDCONTAINERS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::cryp::VolatileTrustedContainer objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>VOLATILETRUSTEDCONTAINERS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>KEYSTORAGEPROVIDERS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::keys::KeyStorageProvider objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>KEYSTORAGEPROVIDERS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>CRYPTO_X509IMPL_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of x509 objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>CRYPTO_X509IMPL_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>KEYSLOTS_COUNT</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of ara::crypto::keys::KeySlot objects that can be created</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <GID>KEYSLOTS_COUNT</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>GLOBAL_CONFIG2</SHORT-NAME>
+                      <GID>GLOBAL_CONFIG</GID>
+                      <EXTENDS-META-CLASS>CryptoModuleInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>GLOBAL_CONFIG</SHORT-NAME>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>GLOBAL_CONFIG</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/CRYPTO/SdgDefs/xAAP_CRYPTO_SDG/API</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>CONFIG</SHORT-NAME>
+                      <GID>CONFIG</GID>
+                      <EXTENDS-META-CLASS>CryptoProvider</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>IPC_TIMEOUT_VALUE</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Request timeout value</L-1>
+                            </P>
+                           </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>IPC_TIMEOUT_VALUE</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>

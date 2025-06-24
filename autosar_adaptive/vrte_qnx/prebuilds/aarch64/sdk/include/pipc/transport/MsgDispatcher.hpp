@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -65,9 +65,7 @@ public:
     /**
      * @brief Register a callback and return the mapped port no.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename... TCallback>
     Port registerCbk(TCallback... callbacks)
     {
@@ -124,9 +122,7 @@ public:
         (transport::Message<protocol::Placeholder>*) is no problem. This is done here to be able to handle all types of
         messages.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A more generic parameter 'msg' (with type utils::Placeholder*) is interpreted as a generic message 'transport::Message<protocol::Placeholder>*', see additional informations.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A more generic parameter 'msg' (with type utils::Placeholder*) is interpreted as a generic message 'transport::Message<protocol::Placeholder>*', see additional informations.", true)
         auto& transportMsg = *reinterpret_cast<TransportMsg*>(&msg);
         Port tmp           = transportMsg.header().dstPort;
         auto port          = GetPort(tmp);
@@ -200,9 +196,7 @@ private:
      *
      * @return The port that was found and used for the registration; INVALID_PORT otherwise.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename... TCallback>
     Port registerCallbackFreePort(TCallback... callbacks)
     {

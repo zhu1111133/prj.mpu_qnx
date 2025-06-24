@@ -3,10 +3,12 @@
 //----------------------------------------------------------------------------------------------
 /// @copyright (c) 2021-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//===============================================================================================
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=====================================================================================
 
 #ifndef COM_UTILS_ARRAY_REF_HPP
 #define COM_UTILS_ARRAY_REF_HPP
@@ -84,10 +86,8 @@ public:
     {
         if (m_values != nullptr)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here by using the indexing operator, which is compliant.
             return &m_values[m_size];
-            // clang-format on
         }
         return nullptr;
     }
@@ -103,12 +103,11 @@ public:
     {
         if (m_values == nullptr || idx > m_size)
         {
+            // coverity[CHECKER_FOR_THROW_OPERATOR] Throw is the only way to notify the caller of this function of an error.
             throw std::out_of_range("either the array does not exist or index is out of range");
         }
-        // clang-format off
         // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here by using the indexing operator, which is compliant.
         return m_values[idx];
-        // clang-format on 
     }
 
 private:
@@ -184,10 +183,8 @@ public:
         {
             return nullptr;
         }
-        // clang-format off
         // coverity[autosar_cpp14_m5_0_15_violation] the array is not null and the size is not out of bounds, since it keeps the number of the elements of the array.
         return end(&m_values);
-        // clang-format on
     }
 
     /** \brief Returns the size of the array */
@@ -201,6 +198,7 @@ public:
     {
         if (idx > m_size || m_values == nullptr)
         {
+            // coverity[CHECKER_FOR_THROW_OPERATOR] Throw is the only way to notify the caller of this function of an error.
             throw std::out_of_range("either the array does not exist or index is out of range");
         }
         return get(&m_values, idx);
@@ -213,17 +211,13 @@ private:
     // end of the array (but the underlying current representation is based on classic C-style pointers, so also these
     // solutions cannot be currently applied)
 
-    // clang-format off
-    /* RULECHECKER_comment(3, 8, check_pointer_arithmetic_with_non_final, "the array is not null and the size is not out of bounds, since it keeps the number of the elements of the array. the warning would have been completely eliminated if STL vectors or arrays were used for the underlying object representation.", true); */
-    // clang-format on
+    // RULECHECKER_comment(3, 8, check_pointer_arithmetic_with_non_final, "the array is not null and the size is not out of bounds, since it keeps the number of the elements of the array. the warning would have been completely eliminated if STL vectors or arrays were used for the underlying object representation.", true);
     /** \brief End iterator */
     const T* end(const T* const values[]) const
     {
-        // clang-format off
         // coverity[autosar_cpp14_m5_0_15_violation] the array is not null and the size is not out of bounds, since it keeps the number of the elements of the array.
         // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here by using the indexing operator, which is compliant.
         return &(*values)[m_size];
-        // clang-format on
     }
 
     /** \brief Dereference operator */
@@ -233,6 +227,7 @@ private:
         {
             return (*values)[idx];
         }
+        // coverity[CHECKER_FOR_THROW_OPERATOR] Throw is the only way to notify the caller of this function of an error.
         throw std::invalid_argument("The values array is null");
     }
 

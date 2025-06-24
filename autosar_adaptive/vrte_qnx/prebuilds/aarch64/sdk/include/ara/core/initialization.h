@@ -1,7 +1,7 @@
 //==============================================================================================
 // C O P Y R I G H T
 //----------------------------------------------------------------------------------------------
-// (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+// (c) [2021-2025] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as well as the communication of
 // its contents to others without express authorization is prohibited. Offenders will be held
@@ -10,9 +10,9 @@
 //==============================================================================================
 
 /// @file initialization.h
-/// @brief global initialization and shutdown functions that initialize resp. deinitialize data structures
-/// and threads of the AUTOSAR Runtime for Adaptive Applications.
-//==========================================================================================================
+/// @brief Global initialization and shutdown functions that initialize the data structures
+///        and threads of the AUTOSAR Runtime for Adaptive Applications.
+//==============================================================================================
 
 #ifndef ARA_CORE_INITIALIZATION_H_
 #define ARA_CORE_INITIALIZATION_H_
@@ -35,7 +35,7 @@ enum class InitializationStatus : ErrorDomain::CodeType { DONE, DEP_NEEDED };
 
 /// @brief An enumeration with errors that can occur within the Initialization Framework
 ///
-/// These error codes do not belong to an error domain by design
+/// These error codes do not belong to an ErrorDomain by design
 enum class CoreInitErrc : ErrorDomain::SupportDataType {
     kInitializationFuncError = 2000,        ///< error in dynamic library initialization function
     kInitDependencyResolutionError = 2001,  ///< error while resolving dependencies (i.e. circular dependencies)

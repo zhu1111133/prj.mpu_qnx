@@ -71,8 +71,6 @@ public:
     * @uptrace{RS_Diag_04224}
     */
 
-   // RULECHECKER_comment(2, 11, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true)
-   // RULECHECKER_comment(1, 11, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true)
    struct OperationOutput
    {
       /**
@@ -167,8 +165,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_Diag_04224}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<OperationOutput> Start( std::uint16_t                       routineId,
                                                      ara::core::Span<const std::uint8_t> requestData,
                                                      const MetaInfo&                     metaInfo,
@@ -229,8 +225,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_Diag_04224}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<OperationOutput> Stop( std::uint16_t                       routineId,
                                                     ara::core::Span<const std::uint8_t> requestData,
                                                     const MetaInfo&                     metaInfo,
@@ -290,8 +284,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_Diag_04224}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<OperationOutput> RequestResults( std::uint16_t                       routineId,
                                                               ara::core::Span<const std::uint8_t> requestData,
                                                               const MetaInfo&                     metaInfo,

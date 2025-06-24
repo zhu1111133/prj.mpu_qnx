@@ -245,10 +245,7 @@ public:
     /// @error CryptoErrorDomain::kAuthTagNotValid  if the processed data cannot be authenticated
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-	//RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessConfidentialData(ReadOnlyMemRegion in, ara::core::Optional<ReadOnlyMemRegion> expectedTag ) noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_23635}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02302}
@@ -270,10 +267,7 @@ public:
     ///
     /// @threadsafety{Thread-safe}
 
-    // clang-format off
-	//RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
 	virtual ara::core::Result<void> ProcessConfidentialData(ReadWriteMemRegion inOut, ara::core::Optional<ReadOnlyMemRegion> expectedTag ) noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_20316}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02207}
@@ -366,7 +360,8 @@ public:
     /// @threadsafety{Thread-safe}
 
     virtual ara::core::Result<bool> Check(const Signature& expected) const noexcept = 0;
-
+    
+    /// @traceid{SWS_CRYPT_EXT_00026}@tracestatus{draft}
     /// @brief Executes one-shot authenticated en/decryption of the provided message (@c dataIn) and
     /// the optional associated data @associatedData using the last deployed SymmetricKey and the
     /// optional initialization vector @c iv. Then writes the encrypted data into dataOut and the

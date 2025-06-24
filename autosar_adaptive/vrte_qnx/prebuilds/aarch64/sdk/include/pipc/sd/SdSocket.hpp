@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023-2024 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -40,7 +40,7 @@ public:
     }
 
     /** @brief We adhere to the TISocket interface. */
-    explicit operator network::TISocket<SdSocket> &()
+    explicit operator network::TISocket<SdSocket>&()
     {
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
@@ -48,9 +48,8 @@ public:
         the standard SdSocket type is set as template parameter for the generic template interface socket type. Each
         method of the generic type called up is used internally for the method of the original SdSocket object.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The current SdSocket object is represented by a generic template interface socket object. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The current SdSocket object is represented by a generic template interface socket object. See rationale.", true)
         return *reinterpret_cast<network::TISocket<SdSocket>*>(this);
     }
 
@@ -60,9 +59,8 @@ public:
      * @param nodeId The node id of the socket.
      * @return ReturnCode kOk or error code.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     ReturnCode create(network::NodeId nodeId)
     {
         // Longest path: <PIPC_PREFIX_SD_SOCKETS> + "/" + "xyz"
@@ -78,9 +76,8 @@ public:
      * @param nodeId The node id of the socket.
      * @return ReturnCode kOk or error code.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     ReturnCode connect(network::NodeId nodeId)
     {
         // Longest path: <PIPC_PREFIX_SD_SOCKETS> + "/" + "xyz"

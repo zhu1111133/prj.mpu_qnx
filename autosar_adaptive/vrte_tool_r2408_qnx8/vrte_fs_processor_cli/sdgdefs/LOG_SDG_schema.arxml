@@ -35,7 +35,7 @@
                               <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Offline Logstorage overwrite strategies</L-1>
+                              <L-1 L="FOR-ALL">File-Logging overwrite strategy, once maximum filesize/number of files is reached</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -63,7 +63,7 @@
                               <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Maximum size for each file in bytes</L-1>
+                              <L-1 L="FOR-ALL">Maximum size of each log-file in bytes</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -90,7 +90,7 @@
                               <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Maximum number of created files</L-1>
+                              <L-1 L="FOR-ALL">Maximum number of created log-files</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -117,7 +117,7 @@
                               <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Synchronization strategy from DLT LogStorage to storage medium</L-1>
+                              <L-1 L="FOR-ALL">Synchronization strategy, influences when DLT-Daemon writes to log-file</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -126,7 +126,7 @@
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>syncBehavior</GID>
-                          <PATTERN>ON_MSG|ON_DAEMON_EXIT|ON_DEMAND|ON_DEVICE_DISCONNECT|ON_SPECIFIC_SIZE|ON_FILE_SIZE</PATTERN>
+                          <PATTERN>ON_MSG|ON_DAEMON_EXIT|ON_SPECIFIC_SIZE|ON_FILE_SIZE</PATTERN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>specificSize</SHORT-NAME>
@@ -145,7 +145,7 @@
                               <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
                             </P>
                             <P SI="Description">
-                              <L-1 L="FOR-ALL">Store logs in storage devices after specific size in bytes is reached</L-1>
+                              <L-1 L="FOR-ALL">Write logs into the log-file after specific size in bytes is reached</L-1>
                             </P>
                             <P SI="Status">
                               <L-1 L="FOR-ALL">Active</L-1>
@@ -218,6 +218,64 @@
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>disableLogging</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>logMempoolSize</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logMempoolSize</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Log memorypool size in application process</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>logMempoolSize</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>numContexts</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">numContexts</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The number of contexts in application process</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>numContexts</GID>
+                          <MAX>250</MAX>
+                          <MIN>1</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>
                     <SDG-CLASS>
@@ -253,7 +311,7 @@
                           <GID>offlineLogstorageDelimiter</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
-                          <SHORT-NAME>offlineLogStorageTimestamp</SHORT-NAME>
+                          <SHORT-NAME>offlineLogstorageTimestamp</SHORT-NAME>
                           <CATEGORY>INTEGER</CATEGORY>
                           <INTRODUCTION>
                             <P SI="FC DOMAIN">
@@ -277,7 +335,7 @@
                           </INTRODUCTION>
                           <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
-                          <GID>offlineLogStorageTimestamp</GID>
+                          <GID>offlineLogstorageTimestamp</GID>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>offlineLogstorageCacheSize</SHORT-NAME>

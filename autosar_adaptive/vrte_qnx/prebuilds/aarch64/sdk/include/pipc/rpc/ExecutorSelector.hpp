@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -60,9 +60,7 @@ struct ExecutorSelector<void, void>
 template<bool VoidRep, bool VoidReq>
 struct GenericExecutorSelector
 {
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true)
     using Executor = utils::Command<void(utils::Placeholder&, utils::Placeholder&, const utils::Placeholder&)>;
 };
 
@@ -77,10 +75,8 @@ struct GenericExecutorSelector<VoidRep, true>
 template<bool VoidReq>
 struct GenericExecutorSelector<true, VoidReq>
 {
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true) */
-    // clang-format on
-    using Executor = utils::Command<void(utils::Placeholder&, const utils::Placeholder&)>;
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true)
+    using Executor = utils::Command<void(utils::Placeholder&, utils::Placeholder&)>;
 };
 
 /** @brief GenericExecutorSelector specialization for void request & void reply. */

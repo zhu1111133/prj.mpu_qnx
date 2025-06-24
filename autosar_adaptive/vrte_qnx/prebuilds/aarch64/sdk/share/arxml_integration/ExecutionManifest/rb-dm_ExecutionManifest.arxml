@@ -18,13 +18,8 @@
                       <ADMIN-DATA>
                         <SDGS>
                           <SDG GID="VRTE">
-                            <SD GID="uid">2009</SD>
-                            <SD GID="gid">2009</SD>
-                            <SD GID="sgid">500</SD>
-                            <SD GID="sgid">502</SD>
-                            <SD GID="sgid">2002</SD>
-                            <SD GID="sgid">2006</SD>
-                            <SD GID="securityPolicyDetails">allpower_t</SD>
+                            <SD GID="uid">0</SD>
+                            <SD GID="gid">0</SD>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
@@ -80,25 +75,17 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
-                          <VALUE>/opt/vrte/dia-diagnostic-manager/lib:/opt/vrte/usr/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                          <VALUE>/opt/vrte/lib:/opt/vrte/dia-diagnostic-manager/lib:/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/storage/</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>SOCK</KEY>
-                          <VALUE>/sock4</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
                       <TIMEOUT>
-                        <ENTER-TIMEOUT-VALUE>30.0</ENTER-TIMEOUT-VALUE>
+                        <ENTER-TIMEOUT-VALUE>50.0</ENTER-TIMEOUT-VALUE>
                         <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
                       </TIMEOUT>
                     </STARTUP-CONFIG>

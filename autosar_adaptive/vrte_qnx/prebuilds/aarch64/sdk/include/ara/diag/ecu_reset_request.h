@@ -130,8 +130,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04196}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<void> EnableRapidShutdown(
       bool                enable,
       const MetaInfo&     metaInfo,
@@ -155,9 +153,6 @@ public:
     *
     * @traceid{SWS_DM_01013}@tracestatus{draft}
     */
-   // RULECHECKER_comment(6, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(5, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<void> RequestReset(
       ResetRequestType                  resetType,
       ara::core::Optional<std::uint8_t> id,
@@ -173,7 +168,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04196}
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    virtual void ExecuteReset(
       const MetaInfo& metaInfo
       ) = 0;

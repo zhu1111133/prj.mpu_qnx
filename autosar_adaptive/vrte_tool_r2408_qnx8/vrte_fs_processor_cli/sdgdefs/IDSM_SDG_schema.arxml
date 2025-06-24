@@ -78,6 +78,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>MinBuffer</GID>
+                          <MAX>65535</MAX>
+                          <MIN>1</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>MaxBuffer</SHORT-NAME>
@@ -105,6 +107,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>MaxBuffer</GID>
+                          <MAX>65535</MAX>
+                          <MIN>2</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>SendPort</SHORT-NAME>
@@ -132,6 +136,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>SendPort</GID>
+                          <MAX>65535</MAX>
+                          <MIN>1</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                         <SDG-PRIMITIVE-ATTRIBUTE>
                           <SHORT-NAME>TMin</SHORT-NAME>
@@ -159,6 +165,8 @@
                           <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
                           <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
                           <GID>TMin</GID>
+                          <MAX>65535</MAX>
+                          <MIN>1</MIN>
                         </SDG-PRIMITIVE-ATTRIBUTE>
                       </ATTRIBUTES>
                     </SDG-CLASS>

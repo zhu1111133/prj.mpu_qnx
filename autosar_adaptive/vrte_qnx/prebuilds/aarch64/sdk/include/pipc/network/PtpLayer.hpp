@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -34,9 +34,8 @@ class PtpLayer : public protocol::DefaultLayer
 {
 public:
     /** @brief Equal operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline bool operator==(PtpLayer other) const
     {
         return socket_ == other.socket_;
@@ -49,7 +48,7 @@ public:
     }
 
     /** @brief Send a message. */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     template<typename T>
     ReturnCode send(const T& msg)
     {
@@ -61,7 +60,8 @@ public:
                              << ", ReturnCode " << ToString(ret);
             return ReturnCode::kNetworkError;
         }
-        return ReturnCode::kOk;
+
+        return ret;
     }
 
     /** @brief Initialize the socket. */
@@ -73,10 +73,9 @@ public:
     /**
      * @brief Receive a message.
      */
-    // clang-format off
+
     // RULECHECKER_comment(3, 2, check_max_parameters, "Function receive of class LoanClientUntyped exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     template<size_t NLayer, typename TMsg, typename T0, typename T1, typename T2, typename T3, typename... TArgs>
     inline ReturnCode receive(PtpEndpoint<T0, T1, T2, T3>& endpoint, TMsg& msg, Socket& socket, TArgs&&... args)
     {

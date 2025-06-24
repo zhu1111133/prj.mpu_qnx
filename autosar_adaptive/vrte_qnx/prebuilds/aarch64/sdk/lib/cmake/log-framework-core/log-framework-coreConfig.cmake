@@ -1,8 +1,9 @@
-# template date 2021/09/27 19:50
-#
 # Connecting Applications to log-framework-core CMake config
 #
-# Exported variables are:
+# Targets:
+# xaap::log-core                              Core functionality of the logging framework (AUTOSAR independent)
+#
+# DEPRECATED Variables:
 # LOG_FRAMEWORK_CORE_FOUND                    True, since ara-log config was found
 # LOG_FRAMEWORK_CORE_INCLUDE_DIRS             Include directories of ara-log and its dependencies
 # LOG_FRAMEWORK_CORE_LIBRARY_DIRS             Library directories of ara-log and its dependencies
@@ -10,20 +11,53 @@
 #
 # ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
 # !                                                                                               !
-# ! DO NOT SET LOG_FRAMEWORK_CORE_EXPORTS OR LOG_FRAMEWORK_CORE_LINKER_EXPORTS                          !
+# ! DO NOT SET LOG_FRAMEWORK_CORE_EXPORTS OR LOG_FRAMEWORK_CORE_LINKER_EXPORTS                    !
 # ! BECAUSE THEY MAY BE PASSED TO THE WHOLE PROJECT                                               !
 # !                                                                                               !
 # ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
 
+
+####### Expanded from @PACKAGE_INIT@ by configure_package_config_file() #######
+####### Any changes to this file will be overwritten by the next CMake run ####
+####### The input file was log-framework-coreConfig.cmake.in                            ########
+
+get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+
+macro(set_and_check _var _file)
+  set(${_var} "${_file}")
+  if(NOT EXISTS "${_file}")
+    message(FATAL_ERROR "File or directory ${_file} referenced by variable ${_var} does not exist !")
+  endif()
+endmacro()
+
+macro(check_required_components _NAME)
+  foreach(comp ${${_NAME}_FIND_COMPONENTS})
+    if(NOT ${_NAME}_${comp}_FOUND)
+      if(${_NAME}_FIND_REQUIRED_${comp})
+        set(${_NAME}_FOUND FALSE)
+      endif()
+    endif()
+  endforeach()
+endmacro()
+
+####################################################################################
+
+include(CMakeFindDependencyMacro)
+find_dependency(core-types)
+find_dependency(exm-executionclient-lib) # Link dependency xaap::exec-thclt
+find_dependency(flatcfg-lib) # Link dependency vrte::flatcfg
+
+# log-framework-core targets
+include("${CMAKE_CURRENT_LIST_DIR}/log-framework-coreTargets.cmake")
+
+check_required_components(log-framework-core)
+
+# DEPRECATED Variables
 # set version of the offered libs
-set(log-framework-core_VERSION ar-21-11)
+set(log-framework-core_VERSION )
 
-find_package(core-types REQUIRED)
-find_package(exm-executionclient-lib REQUIRED)
-
-# libraries need to come with absolute directories
-# (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
-#  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
+set(log-framework-core_LIBRARIES xaap::log-core)
+get_target_property(log-framework-core_INCLUDE_DIRS xaap::log-core INTERFACE_INCLUDE_DIRECTORIES)
 
 # build the current directory path
 get_filename_component(log-framework-core_CONFIG_DIR           "${CMAKE_CURRENT_LIST_FILE}" PATH)
@@ -31,28 +65,6 @@ get_filename_component(log-framework-core_CONFIG_DIR           "${CMAKE_CURRENT_
 get_filename_component(log-framework-core_INCLUDE_DIR          "${log-framework-core_CONFIG_DIR}/../../../include" ABSOLUTE)
 # build lib directory path
 get_filename_component(log-framework-core_LIBRARY_DIRS         "${log-framework-core_CONFIG_DIR}/../../" ABSOLUTE)
-
-# find the libara-logging.so library, usage of find_library to ensure the library is really existing in the file system
-# (get_filename_component only generates a path without testing for existance)
-# the name of the library has to be given without lib and file extension (e.g. libara_exec.so is becoming ara_exec)
-
-find_library(log-framework-core_LIBRARY NAMES rb-aralog-core PATHS ${log-framework-core_LIBRARY_DIRS})
-
-# build list of all libraries
-set(log-framework-core_LIBRARIES
-    ${core-types_LIBRARIES}
-    ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
-    ${log-framework-core_LIBRARY}
-    )
-
-find_package(flatcfg-lib REQUIRED)
-list(APPEND log-framework-core_LIBRARIES ${flatcfg-lib_LIBRARIES})
-
-# build path of all include directories
-set(log-framework-core_INCLUDE_DIRS
-    #    ${log-framework-core_INCLUDE_DIR}
-    ${core-types_INCLUDE_DIRS}
-    )
 
 # handle the QUIETLY and REQUIRED arguments and set log-framework-core_FOUND to TRUE
 # if all listed variables are TRUE
@@ -68,5 +80,5 @@ set(LOG_FRAMEWORK_CORE_LIBRARY_DIRS ${log-framework-core_LIBRARY_DIRS})
 set(LOG_FRAMEWORK_CORE_LIBRARIES ${log-framework-core_LIBRARIES})
 set(LOG_FRAMEWORK_CORE_VERSION ${log-framework-core_VERSION})
 
-# set the LOG_FRAMEWORK_CORE_INCLUDE_DIR LOG_FRAMEWORK_CORE_LIBRARY variables as advanced
-mark_as_advanced(LOG_FRAMEWORK_CORE_INCLUDE_DIR LOG_FRAMEWORK_CORE_LIBRARY)
+# set the LOG_FRAMEWORK_CORE_INCLUDE_DIR variables as advanced
+mark_as_advanced(LOG_FRAMEWORK_CORE_INCLUDE_DIR)

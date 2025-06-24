@@ -94,10 +94,8 @@ public:
     template<typename T = TRequest, typename = typename std::enable_if<!std::is_void<T>::value>::type>
     ReturnCode sendRequest(const T& request, RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         return sendRequest(request, requestId, utils::NoLock{});
     }
 
@@ -145,10 +143,8 @@ public:
     template<typename T = TRequest, typename = typename std::enable_if<std::is_void<T>::value>::type>
     ReturnCode sendRequest(RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         return sendRequest(requestId, utils::NoLock{});
     }
 
@@ -190,17 +186,13 @@ private:
     /** @brief Function for receiving a reply. */
     inline void receiveReply(Socket& socket, const ReplyDatagram& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         // Assert for the correct identity of the server
         if (EXPECT_UNLIKELY(this->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity.";
             return;
         }
         // Assert we really are connected and expect replies
@@ -208,10 +200,8 @@ private:
         // as datagrams bypass the protocol stack
         if (EXPECT_UNLIKELY(!this->isConnected()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Unexpected reply msg received." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Unexpected reply msg received.";
             return;
         }
         replyReceivedCbk_(msg.payload().data, msg.payload().requestId);

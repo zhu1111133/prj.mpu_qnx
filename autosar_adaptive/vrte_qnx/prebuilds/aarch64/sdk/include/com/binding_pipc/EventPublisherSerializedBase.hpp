@@ -55,21 +55,17 @@ public:
 
     /** \brief Constructor for all deployments. */
     template<typename EventCfgT>
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
     EventPublisherSerializedBase(const config::DeploymentContext& context, const EventCfgT& eventCfg)
         : ara::com::ISkeletonEvent<SampleType>(),
-          maxSampleSize_(eventCfg.maxSerializationSize() + binding::SerializedSample::GetHeaderSize()),
+          maxSampleSize_(eventCfg.maxSerializationSize() + binding::SerializedSample::GetTotalReserved()),
           publisher_(ProviderIdGenerator::Generate(context, eventCfg),
                      pipc::sd::Runtime::GetInstance(),
                      PipcPublisherConfig{maxSampleSize_, eventCfg.maxPublisherSlots()}),
           objectStorage_{},
-          // clang-format off
           // coverity[cert_exp34_c_violation] The Adaptive Studio will check for valid configuration so conversion of eventCfg.name() to c_str cannot be nullptr in the code.
           // coverity[NULL_RETURNS] The Adaptive Studio will check for valid configuration so conversion of eventCfg.name() to c_str cannot be nullptr in the code.
           readableComponentId_{context, eventCfg.name()->c_str()}
-          // clang-format on
     {
     }
 

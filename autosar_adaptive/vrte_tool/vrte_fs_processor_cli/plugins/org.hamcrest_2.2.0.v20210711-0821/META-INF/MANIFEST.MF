@@ -1,0 +1,373 @@
+Manifest-Version: 1.0
+Created-By: Eclipse Bundle Recipe Maven Plug-in
+Built-By: default
+Build-Jdk: 11.0.9
+Automatic-Module-Name: org.hamcrest
+Bundle-ManifestVersion: 2
+Bundle-Name: %bundleName
+Bundle-SymbolicName: org.hamcrest
+Bundle-Vendor: %bundleVendor
+Bundle-Version: 2.2.0.v20210711-0821
+Export-Package: org.hamcrest.internal;x-internal:=true;version="2.2.0";u
+ ses:="org.hamcrest",org.hamcrest;version="2.2.0";uses:="javax.xml.names
+ pace,org.hamcrest.collection,org.hamcrest.core,org.hamcrest.internal,or
+ g.w3c.dom",org.hamcrest.beans;version="2.2.0";uses:="org.hamcrest",org.
+ hamcrest.collection;version="2.2.0";uses:="org.hamcrest",org.hamcrest.c
+ omparator;version="2.2.0";uses:="org.hamcrest",org.hamcrest.core;versio
+ n="2.2.0";uses:="org.hamcrest",org.hamcrest.io;version="2.2.0";uses:="o
+ rg.hamcrest",org.hamcrest.number;version="2.2.0";uses:="org.hamcrest",o
+ rg.hamcrest.object;version="2.2.0";uses:="org.hamcrest",org.hamcrest.te
+ xt;version="2.2.0";uses:="org.hamcrest",org.hamcrest.xml;version="2.2.0
+ ";uses:="javax.xml.namespace,org.hamcrest,org.w3c.dom"
+Implementation-Title: hamcrest
+Implementation-Vendor: hamcrest.org
+Implementation-Version: 2.2
+Import-Package: javax.xml.namespace;resolution:=optional,javax.xml.xpath
+ ;resolution:=optional,org.w3c.dom;resolution:=optional
+Originally-Created-By: 1.8.0_232-ea (Private Build)
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+
+Name: org/hamcrest/collection/IsArrayContainingInAnyOrder.class
+SHA-256-Digest: 9esn/ebjp2t+8cNiRuWCzGgo6pq5QLlFpyCzzi1ZH6w=
+
+Name: org/hamcrest/core/StringContains.class
+SHA-256-Digest: flW2cdsYvvEgL0/qkdRcXgW9TmNsnaGyBzTCjjvUFnY=
+
+Name: org/hamcrest/object/HasToString.class
+SHA-256-Digest: 1L1Wnc0CABzr2y/NcQHINg5fWwIdeY3kpsAz5nQqjGU=
+
+Name: org/hamcrest/collection/IsIterableContainingInAnyOrder$Matching.cl
+ ass
+SHA-256-Digest: K4E0bJpFoVYHpKzCEHy3Tb+lTXdj8v7ZUif8EFutkkQ=
+
+Name: org/hamcrest/core/IsCollectionContaining.class
+SHA-256-Digest: SohJRcf3acESYcIHhzmDX+AIkJxLmjF4M1GoQS//gYk=
+
+Name: org/hamcrest/io/FileMatchers.class
+SHA-256-Digest: A68oldX7ISaS6cIB1zM1GcGazlrBpMSXNGwtZO/8Fg8=
+
+Name: org/hamcrest/io/FileMatchers$3.class
+SHA-256-Digest: gDkDQ7QDn3lrTNW7GP5XI4TIBeDPXBkJW1UWwGuuhvs=
+
+Name: org/hamcrest/core/CombinableMatcher$CombinableEitherMatcher.class
+SHA-256-Digest: vslDMM1VjCN+VJvRuXY3ghDsjFZeDG+i7KnkT9l8W60=
+
+Name: org/hamcrest/collection/IsArrayContainingInOrder.class
+SHA-256-Digest: 35qqJW9AmJkECNJL5QpHkOAum0aaB0pURCUUWeKKzSs=
+
+Name: org/hamcrest/core/CombinableMatcher$CombinableBothMatcher.class
+SHA-256-Digest: z5wz/zOfCFOZs9KChiRhT6tJW1xFBFP9Ij9dMFXLzlQ=
+
+Name: org/hamcrest/internal/SelfDescribingValueIterator.class
+SHA-256-Digest: XKnBcso5h6gn8Gye1EgGqpVFJsQBdk9qWwwjedmRIkc=
+
+Name: org/hamcrest/core/StringStartsWith.class
+SHA-256-Digest: 2QjT5JIO+6Oz/gMshm3j7PtWGiZDIrAiz8b5HKYOdjs=
+
+Name: org/hamcrest/text/IsEqualCompressingWhiteSpace.class
+SHA-256-Digest: t4LRL7/BdBYsF1R/GGswlVmu+j9W/1FMCDyFjHiS7tI=
+
+Name: org/hamcrest/comparator/ComparatorMatcherBuilder$ComparatorMatcher
+ .class
+SHA-256-Digest: vrj6TlBKPQ7arPrl+/WCEa0EERDrHh8nb4ulAOJbTdk=
+
+Name: org/hamcrest/core/SubstringMatcher.class
+SHA-256-Digest: 45hTD2KRwc0U9SBtp84E9OfI3KVQIRNiq5g9mYl58N8=
+
+Name: org/hamcrest/io/FileMatchers$8.class
+SHA-256-Digest: NjaZb/6oXOxxEdFJLC+hnSpHHVz8oQBXoYHVeYfjo2Y=
+
+Name: org/hamcrest/comparator/ComparatorMatcherBuilder$1.class
+SHA-256-Digest: jhpBKCXrjFq0Kyf4CUDbv9YPIYKErWDAA8x0Ag1kAEQ=
+
+Name: org/hamcrest/text/IsEmptyString.class
+SHA-256-Digest: NB20ja6CX05lAJDzK9VQD4rVXQRZtl28cjeZVztR5fg=
+
+Name: org/hamcrest/core/IsEqual.class
+SHA-256-Digest: 3GPIt6eFAZFahH52QZg5Idj5ogeX3Awz7jaLK7sexzM=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: ZiA+b2DhZ2YbajRsuJT2d2p5GvDQkzn4c9IpPA6LnNc=
+
+Name: org/hamcrest/Description$NullDescription.class
+SHA-256-Digest: P7QZGTs73qCkRNCNkA3uGjDzkjbfLYGVCWpOhRJ9prM=
+
+Name: org/hamcrest/Description.class
+SHA-256-Digest: JuPzaQ7vZgTHZPRXUx6D1X04pFAVB8gUaES/G5eW/KE=
+
+Name: org/hamcrest/Condition$Step.class
+SHA-256-Digest: /sV2Bcqx7R2noxkTITQR+CwWE59EAQo7Q0arT2z+5sI=
+
+Name: org/hamcrest/object/IsCompatibleType.class
+SHA-256-Digest: QGGKU4rgFZwyV/E48jb5Rjrw3xGW7Lmpp00Wr0+h3O4=
+
+Name: org/hamcrest/core/IsSame.class
+SHA-256-Digest: 4y3Zz0wEvPTEd9iV+0Kmk2FsrdRPZwJvBIB57v6RNcU=
+
+Name: org/hamcrest/text/StringContainsInOrder.class
+SHA-256-Digest: wxEIWTEdpFun/TtWoVqaUFUU4SiX3dPrYKz+5UA1IhQ=
+
+Name: org/hamcrest/Condition$1.class
+SHA-256-Digest: KImTrGaYIyZiWt7cFWChy4BET3pvxkB374gFpZ1RvFc=
+
+Name: org/hamcrest/BaseDescription.class
+SHA-256-Digest: 6aJE4c5QPHW/D4pyDzRFe80h/QQ3aSUBcVr6xp7Ckm0=
+
+Name: org/hamcrest/core/DescribedAs.class
+SHA-256-Digest: tcpURT/U1qnGSjx0BdjegSwY2OvvQdnucdJX1JgJolk=
+
+Name: org/hamcrest/collection/IsEmptyIterable.class
+SHA-256-Digest: Y7qEnGJM99Rb74gwTz9p4kYx5kKPFkSXpbnAOHRULek=
+
+Name: org/hamcrest/BaseMatcher.class
+SHA-256-Digest: keDto+1hpr8XmMuvd5FoRvXx3/dYDP5h1A4ie0/QibQ=
+
+Name: org/hamcrest/collection/IsMapContaining.class
+SHA-256-Digest: UjGfhOcKMRROuCMEp2kAadKoDhT/Z83B7cWLbXdoRws=
+
+Name: org/hamcrest/core/IsNot.class
+SHA-256-Digest: +uuPHe9RNz6DN4MpfP9HanR06F0Yf2bNreqGiemHV+w=
+
+Name: org/hamcrest/io/FileMatchers$9.class
+SHA-256-Digest: qpmOVpLlsfCDUm0g2UG/4jiCdYuDd+tVAj8Wo/DDB+4=
+
+Name: org/hamcrest/internal/SelfDescribingValue.class
+SHA-256-Digest: qIxm040Jgl407wJfat8Fg1A2zNtsAXpo/fpLVf9zapg=
+
+Name: org/hamcrest/Condition.class
+SHA-256-Digest: h2gYUjpTTiMdsqbf395csLmaaC/yPLBBCpLJl+pi1Ks=
+
+Name: org/hamcrest/core/CombinableMatcher.class
+SHA-256-Digest: Ki1ta8mhqdPpwblutCfVzzesPXplx63YPofEDfIpypg=
+
+Name: org/hamcrest/io/FileMatchers$4.class
+SHA-256-Digest: T0qHacvdOjJcHtSDEMMZ7bS7G9IWOs5UptAC7egF/MI=
+
+Name: org/hamcrest/internal/ReflectiveTypeFinder.class
+SHA-256-Digest: Ir7X9IQ5UkXWuHhZOJVGzMnTUW4Mgd6NUFXhAqEQVpk=
+
+Name: org/hamcrest/core/StringEndsWith.class
+SHA-256-Digest: w10oxUFf332eFW39xlivRziKQxOs6CpbMsQah6dyekk=
+
+Name: about_files/BSD_LICENSE_3.html
+SHA-256-Digest: GpuEZLGFiCx8nuk08PXPGG4leb9AompJyct3oQfW18k=
+
+Name: org/hamcrest/collection/IsIterableContainingInAnyOrder.class
+SHA-256-Digest: ejRQJPnGG5HxhfHjf0VydczZQDpBTgerqlt7s9tax8Q=
+
+Name: org/hamcrest/internal/ArrayIterator.class
+SHA-256-Digest: YqCCjNvYKiY4U7EJdTVvRJ4JU8HRvC9E8Ma6fNWtax8=
+
+Name: org/hamcrest/core/Is.class
+SHA-256-Digest: 9DGSNpxUC8cbzmxEWYEjVKBFaNVtQrzj3+qwdl+PODc=
+
+Name: org/hamcrest/collection/HasItemInArray.class
+SHA-256-Digest: X/uzropkFPBpRDPWKn+ftcCyGRulrbpyk3+g/bOGnjs=
+
+Name: org/hamcrest/DiagnosingMatcher.class
+SHA-256-Digest: AW4aKkTSsd+wglgICcXNc1nxkBn4HxO/1YXDIdbB8BQ=
+
+Name: org/hamcrest/io/FileMatchers$10.class
+SHA-256-Digest: olLIqGkZ4vZgJ7k03BsqIluYHz+eyIsabypLZK0Csgo=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.hamcrest/pom.properti
+ es
+SHA-256-Digest: m2jjn9Y6kMz1MXmb53qR0UFywLa17Uxf12Iops/RFbs=
+
+Name: org/hamcrest/core/IsIterableContaining.class
+SHA-256-Digest: LnsvdkYdj3wuSrx+HIV+r4wd3vVW0rGanw7R2s+Cj6A=
+
+Name: org/hamcrest/text/IsEqualIgnoringCase.class
+SHA-256-Digest: p2x+5KA3Obrp6pVlbO6U7O7Qu3lcRl0+yamQnAh8cDk=
+
+Name: org/hamcrest/TypeSafeMatcher.class
+SHA-256-Digest: EfH8nES8CEc2OQ8ZX5HX5x6yo3wvpsVe6DxbjmdjG4I=
+
+Name: org/hamcrest/core/IsInstanceOf.class
+SHA-256-Digest: qCpUfV94/+7wrVJsmnn4ix6KcRii/G/wtWqWmmGEJSg=
+
+Name: org/hamcrest/collection/ArrayMatching.class
+SHA-256-Digest: fiZDT3DCmPz8wxn4fredvc76kC52qfEjoumaDnnJOFI=
+
+Name: org/hamcrest/beans/HasPropertyWithValue.class
+SHA-256-Digest: zlHYeeApWgu+QKtgFaoL4YRx/WxfeOWx17Akd52iJxg=
+
+Name: org/hamcrest/MatcherAssert.class
+SHA-256-Digest: +t/NEXs7H59BUlRAp92/gmVugjP9+PqZHd2KSgzcebs=
+
+Name: org/hamcrest/object/HasEqualValues$FieldMatcher.class
+SHA-256-Digest: 9DiVnWWp7twf30med+Yw03oB0fIfmFzHDI7H1VwFUgY=
+
+Name: org/hamcrest/SelfDescribing.class
+SHA-256-Digest: GTmbiQtxeni0CQYR4Uzujg9UD1l0r+X1GA5zi08S1Io=
+
+Name: org/hamcrest/io/FileMatchers$7.class
+SHA-256-Digest: nl1vp10rLuhs9svIyOHto1eAS2DHVEiaQa+94/SgApc=
+
+Name: org/hamcrest/beans/HasProperty.class
+SHA-256-Digest: kR6Uv2TSqM4UH06oYq1ixOgj3aPEkRzaTEStyrGqa6w=
+
+Name: org/hamcrest/collection/ArrayAsIterableMatcher.class
+SHA-256-Digest: cMw1X0+tJZaBgvqXfma9fKXPJyj7Xksc0ZybXdp6SbA=
+
+Name: org/hamcrest/number/IsNaN.class
+SHA-256-Digest: 4kqoqPex/xYPKSkFuD5+P7iKbEmH0MSV0JMVA97EV4I=
+
+Name: org/hamcrest/core/IsAnything.class
+SHA-256-Digest: BW7jIfnJ2WoaGEwobObMIR2yUFzcRJrtDetO3hqjsBo=
+
+Name: org/hamcrest/core/AnyOf.class
+SHA-256-Digest: F/xke8a7pLbtzkUJ/AZilaJ73txF6oV3tAVPLx6cOzU=
+
+Name: org/hamcrest/object/IsEventFrom.class
+SHA-256-Digest: ZsudsLnIZ2P99Tk0cCzD5v27GtI7/Ubr2HVixMjRaVQ=
+
+Name: org/hamcrest/Condition$NotMatched.class
+SHA-256-Digest: DyYQBRNFkTnjuLha+nX95MDGiQS9PzDaUhJS1j2LEHI=
+
+Name: org/hamcrest/beans/SamePropertyValuesAs.class
+SHA-256-Digest: dCZmpM2ize1ZJVYkZeGQ4DfGXDac5NrD8OA/8qz+MhM=
+
+Name: org/hamcrest/beans/PropertyUtil.class
+SHA-256-Digest: BNK6xZTL6Q3+ufQJWUjdJDSihs6keSg8lnj9ZmfI2pQ=
+
+Name: org/hamcrest/Condition$Matched.class
+SHA-256-Digest: 6iKnrREOTx3GXrN1K+iCFXh7sm/Fe74nGcFQ4OBXOJA=
+
+Name: org/hamcrest/beans/HasPropertyWithValue$2.class
+SHA-256-Digest: w0dx6lazHqPCu6/1shKWyaIpNvH6JFbEy4lZTuVbVo0=
+
+Name: org/hamcrest/core/AllOf.class
+SHA-256-Digest: 1VnUPbKPfUe3JNRERyaf4GeA4b+w6tYs3/YAKzJ46AM=
+
+Name: org/hamcrest/collection/IsIterableContainingInRelativeOrder.class
+SHA-256-Digest: GuKwQkq/mtfpvV/vo38wP5TIxt/Q0ulLLBrsFsx9YkQ=
+
+Name: org/hamcrest/io/FileMatchers$2.class
+SHA-256-Digest: N8TQdfv7FOQ5e6T8S6/qfLVrXzsjPjBuL9GesoUGPWU=
+
+Name: org/hamcrest/CustomMatcher.class
+SHA-256-Digest: tl1ZEzEndRK0X0eWhaheZ1xBEfXJHz9tzOzHHEoXqO4=
+
+Name: org/hamcrest/collection/IsMapWithSize.class
+SHA-256-Digest: 4hz9E9apWjsrvd/k2SgihnJIlOq/IvKgTrNSIcAKgE4=
+
+Name: org/hamcrest/object/HasEqualValues.class
+SHA-256-Digest: LGYwBD38NEPzELn+TxzvE5X1RBqW4QmZo9ixBRW5JZw=
+
+Name: org/hamcrest/comparator/ComparatorMatcherBuilder.class
+SHA-256-Digest: /w7PQoqxkeMul6e089asveDITTWGl1w4nyKxHUrzr1E=
+
+Name: org/hamcrest/number/OrderingComparison.class
+SHA-256-Digest: KfFkSKRFNOcQw9lAxl4ubmqLr144krk3+++oBoEXcvA=
+
+Name: org/hamcrest/collection/IsEmptyCollection.class
+SHA-256-Digest: TaiZQxL3dWtkY2pHha2dUENXiQFUuh7fPm55L2PAhTg=
+
+Name: org/hamcrest/text/CharSequenceLength.class
+SHA-256-Digest: 3BloaZYtw+Sfr/jxMt2td0u1ntG3whmGeg63iRniKVs=
+
+Name: org/hamcrest/core/StringRegularExpression.class
+SHA-256-Digest: KjvB+aWcicGr2oO+LxaNOPqi1w7FRLz+TI2UoQexO2I=
+
+Name: org/hamcrest/core/Every.class
+SHA-256-Digest: WC2MkRpSC0dTa7pwuq2Zibse/DDnD1hbMgp8jRBMBug=
+
+Name: org/hamcrest/core/IsNull.class
+SHA-256-Digest: ToYPOWoK1cDukwEN1maKYgFEue67FOcVIyBCuup21Zc=
+
+Name: org/hamcrest/TypeSafeDiagnosingMatcher.class
+SHA-256-Digest: ljwinoqJmBhE2AqMSGl5ktzSaPNfkAfN6txg8FRsl+w=
+
+Name: org/hamcrest/collection/IsIterableWithSize.class
+SHA-256-Digest: zIcqY4emFgJhwmtLb5TJYjUqyuaI/xfwYJ8WLa5yiHU=
+
+Name: org/hamcrest/io/FileMatchers$5.class
+SHA-256-Digest: K916PehBINVZoXaft1cOZkJfZg/t6T2Afp1H4eKq9CM=
+
+Name: org/hamcrest/collection/IsArrayWithSize.class
+SHA-256-Digest: pAt4rfIBDT7SlhFdqzhqnrXS4wsT+z7gLgUoNe+qqSo=
+
+Name: org/hamcrest/collection/IsIterableContainingInOrder.class
+SHA-256-Digest: roU3x8cbqThFRd2Q5OHD9mPcscFvDugQ/wo9oY3MNx8=
+
+Name: org/hamcrest/number/IsCloseTo.class
+SHA-256-Digest: YzAXS31FGTdNN42DO1BQ7YwxdX/w+YdHOw0p6Cf1ZqA=
+
+Name: org/hamcrest/collection/IsIterableContainingInOrder$MatchSeries.cl
+ ass
+SHA-256-Digest: JbRMDFBylGzcuLeWuNyz56OIjfhGPPS2Pv9gRN56yNE=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.hamcrest/pom.xml
+SHA-256-Digest: ejkz/EWs2g3YidNq2tlQdygyiHymSd9ZIMs5sBrnin0=
+
+Name: org/hamcrest/core/ShortcutCombination.class
+SHA-256-Digest: F4AWFZF6pcEgyssPex3AwsUMzw2YevtkNiyamh48HHE=
+
+Name: org/hamcrest/FeatureMatcher.class
+SHA-256-Digest: NlzCYPnKI56aCU27vmuTBikmKcRa9XRgw95v6vdh5W4=
+
+Name: org/hamcrest/CustomTypeSafeMatcher.class
+SHA-256-Digest: GREKdPm8EUFwTYsfArDLUXZ8aE/hmAJnT0HjHJc7B/Y=
+
+Name: org/hamcrest/collection/IsIterableContainingInRelativeOrder$MatchS
+ eriesInRelativeOrder.class
+SHA-256-Digest: UXl0UTbk5ZzbYAIqYbG5+Pxbwp/7fm7Mu2KyFvd7jFY=
+
+Name: org/hamcrest/text/MatchesPattern.class
+SHA-256-Digest: GLKAYONIHiTpFzIkBnTTW+0+Dl1kcr4p1TYINs0tbFY=
+
+Name: org/hamcrest/io/FileMatchers$1.class
+SHA-256-Digest: xCovB6CNSGfAaX6c4dLvTkrAxaSVqPFmpcs/CVt26fI=
+
+Name: org/hamcrest/collection/IsCollectionWithSize.class
+SHA-256-Digest: FXjZ9z9DEaNXNOevR4SpmRbUh719HWz5/E2ZWukSrr8=
+
+Name: org/hamcrest/beans/SamePropertyValuesAs$PropertyMatcher.class
+SHA-256-Digest: fIRurw7S8J7DacKxoB0oTx4HC4rlKiN6EAxpBqIg5Qs=
+
+Name: org/hamcrest/number/BigDecimalCloseTo.class
+SHA-256-Digest: jjnjTOZ0CLDFxAV9z+ZFEtPj+vRyQcFskV+jVxa8+vc=
+
+Name: org/hamcrest/collection/IsArray.class
+SHA-256-Digest: ZP1WR3Yj3A5KszRHM6Bmxc587d1apsM7QDNEmFWjscc=
+
+Name: org/hamcrest/xml/HasXPath.class
+SHA-256-Digest: ih4/K3dwiYZT1R9P5DeuXTDJYUWygVT3AqrgZ9v7z58=
+
+Name: org/hamcrest/CoreMatchers.class
+SHA-256-Digest: uYedXZ+FuzsNrVj3craxohVnUwQL18oINwPuvMppwuI=
+
+Name: about.html
+SHA-256-Digest: lEFJn0o/xptuZj5JggXIAl/9ijzQtfKgsQk2CMI9lHw=
+
+Name: org/hamcrest/io/FileMatchers$6.class
+SHA-256-Digest: AX2FzmCXd957RiuqVaIuR8knDs18oEp1YKurfrHJQbw=
+
+Name: org/hamcrest/Matchers.class
+SHA-256-Digest: L7/Rfj7EjTLIR5r1LAgr6WwlHGjGJYR1mGLJX5wwtrw=
+
+Name: org/hamcrest/collection/IsIn.class
+SHA-256-Digest: SiCGprv97ScKxtumWVu2jtHZ8wDllWHaZXNxxUGVml4=
+
+Name: org/hamcrest/Matcher.class
+SHA-256-Digest: blP+9WTBUkqvPluNG7WGwNFnE6cezMgmoK2htkX2QVc=
+
+Name: org/hamcrest/text/IsBlankString.class
+SHA-256-Digest: ZI3bWtTeLtOQrZkViaeB74qM/ARjNl3VK9iNNb7NDcw=
+
+Name: org/hamcrest/internal/NullSafety.class
+SHA-256-Digest: bufvQUAek6RY/MPjxRK/tdrjBsc7McvpkzUJ8nIGY4s=
+
+Name: org/hamcrest/StringDescription.class
+SHA-256-Digest: qN2myGTONu4gQIrsDg96W8lKM5xktM+aQRjF6WBX3Ek=
+
+Name: org/hamcrest/xml/HasXPath$1.class
+SHA-256-Digest: t38L8bcbNsMheg+Zb9147wtlv9q+eJKwlOOWuUUtUAU=
+
+Name: org/hamcrest/io/FileMatchers$FileStatus.class
+SHA-256-Digest: APBw5idMtgXrD0eogqaCoVdJq34a6o//r+m1/KQSiZY=
+
+Name: org/hamcrest/beans/HasPropertyWithValue$1.class
+SHA-256-Digest: nCPj2UO76ccUVotw3N/B0wGILUPlzDu5DhDWLjJ0qHE=
+

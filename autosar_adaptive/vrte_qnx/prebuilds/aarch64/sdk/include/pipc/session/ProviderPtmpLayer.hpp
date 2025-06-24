@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -145,9 +145,8 @@ public:
     }
 
     /** @brief Receive a message. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 14, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 14, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     template<size_t NLayer,
              typename TMsg,
              size_t NEndpoints,

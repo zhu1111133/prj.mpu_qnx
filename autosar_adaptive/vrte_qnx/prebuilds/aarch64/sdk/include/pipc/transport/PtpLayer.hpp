@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -53,18 +53,15 @@ public:
     };
 
     /** @brief Equal operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline bool operator==(PtpLayer other) const
     {
         return (dstPort_ == other.dstPort_) && (srcPort_ == other.srcPort_);
     }
 
     /** @brief Put this layer's header into place. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void prepare(Header& header) const
     {
         // PIPC_LOG_DEBUG() << "Transport (ctrl): Inserting header (dst|src " << getDstPort() << "|" << getSrcPort() << ")"
@@ -74,9 +71,8 @@ public:
     }
 
     /** @brief Put a datagram header into place. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void prepare(DataHeader& header) const
     {
         // PIPC_LOG_DEBUG() << "Transport (data): Inserting header (dst " << getDstPort() << ")" ;
@@ -115,9 +111,8 @@ public:
     {
         srcPort_ = MakePort(port);
     }
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     template<size_t NLayer, typename... TLayers>
     inline ReturnCode receive(PtpEndpoint<TLayers...>& endpoint, Message<PayloadRx, NLayer, TLayers...>& pdu)
     {

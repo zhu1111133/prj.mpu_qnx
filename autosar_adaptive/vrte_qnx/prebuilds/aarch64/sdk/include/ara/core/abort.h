@@ -46,6 +46,9 @@ AbortHandler SetAbortHandler(AbortHandler handler) noexcept;
 /// This function will never return to its caller. The stack is not unwound: destructors of variables
 /// with automatic storage duration are not called.
 ///
+/// @warning Destructors of variables with automatic, thread local and static storage durations are not invoked. 
+///          Functions registered with std::atexit() and std::at_quick_exit(since C++11) are also not invoked. 
+///
 /// @param text a custom text to include in the log message being output description
 ///
 /// @traceid{SWS_CORE_00052}

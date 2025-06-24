@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2021-2022 by DENSO CORPORATION. All rights reserved.
+// Copyright (c) 2021-2025 by DENSO CORPORATION. All rights reserved.
 //
 // This file is property of DENSO CORPORATION. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -19,6 +19,7 @@
 #include "handler_types.h"
 #include "message.h"
 #include "primitive_types.h"
+#include "scattered_message.h"
 
 #include <ara/core/map.h>
 #include <memory>
@@ -66,10 +67,9 @@ public:
     virtual void stop() = 0;
     /**
      * \brief Pure virtual method, override before using
-     * \param[in] message pointer of type someip::message
+     * \param[in] message pointer of type someip::scattered_message
      */
-    /* RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "since this is a copy of the pointer, not the value", true) */
-    virtual void send_message(std::shared_ptr<message> message) = 0;
+    virtual void send_message(std::shared_ptr<scattered_message> message) = 0;
 
     /**
      * \brief Pure virtual method, override before using, sends an Offer Service
@@ -111,7 +111,6 @@ public:
      * \brief Pure virtual method, override before using, checks the available instances
      * \param instances The instances to be checked for availability
      */
-    /* RULECHECKER_comment(3, 1, check_expensive_to_copy_in_parameter, "since this is a copy of the pointer, not the value", true) */
     virtual void get_available_instances(
         std::shared_ptr<ara::core::Map<std::tuple<service_id_t, instance_id_t, major_version_t, minor_version_t>, bool>>
             instances)
@@ -207,13 +206,16 @@ public:
      * \param[in] major_version the major version of the message
      * \param[in] minor_version the minor version of the message
      * \param[in] message_handler message handler
+     * \param[in] alloc allocator function
      */
     virtual void register_message_handler(service_id_t service_id,
                                           instance_id_t instance_id,
                                           major_version_t major,
                                           method_id_t method_id,
-                                          const message_handler_t& message_handler)
+                                          const scattered_message_handler_t& message_handler,
+                                          allocator_func_t alloc)
         = 0;
+
     /**
      * \brief Pure virtual method, override before using, should handle message registration
      * \param[in] service_id the service id of the message

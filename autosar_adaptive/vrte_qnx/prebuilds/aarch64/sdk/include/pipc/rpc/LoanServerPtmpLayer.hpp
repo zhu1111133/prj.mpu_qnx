@@ -77,20 +77,16 @@ public:
             bool success = debitor.openSampleStorage();
             if (!success)
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                PIPC_LOG_ERROR() << "LoanServerPtmpLayer: Failed to open sample storage " << path ;
-                // clang-format on
+                PIPC_LOG_ERROR() << "LoanServerPtmpLayer: Failed to open sample storage " << path;
                 // TODO: Deny the connection request if the sample storage cannot be opened?
             }
         }
         // Disconnect notification
         else if (change == StateChange::kInvalid)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_DEBUG() << "Received disconnect notification from RPC Client " ;
-            // clang-format on
+            PIPC_LOG_DEBUG() << "Received disconnect notification from RPC Client ";
             cmdOnDisconnect_(endpoint.idx(client));
         }
     }

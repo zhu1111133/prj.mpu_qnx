@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ARRoot</SHORT-NAME>
+      <ELEMENTS>
+        <SECURITY-EVENT-REPORT-INTERFACE>
+          <SHORT-NAME>IdsmSecReportInterface</SHORT-NAME>
+          <NAMESPACES>
+            <SYMBOL-PROPS>
+              <SHORT-NAME>com_xaap</SHORT-NAME>
+              <SYMBOL>com_xaap</SYMBOL>
+            </SYMBOL-PROPS>
+          </NAMESPACES>
+        </SECURITY-EVENT-REPORT-INTERFACE>
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>InternalEventComposition</SHORT-NAME>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>InternalEventSwComponentPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/ARRoot/IdsmAppComponent</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>IdsmAppComponent</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>InternalEventRport46</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/IdsmSecReportInterface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>InternalEventRport47</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/IdsmSecReportInterface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>InternalEventRport48</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/IdsmSecReportInterface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>InternalEventRport49</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/IdsmSecReportInterface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

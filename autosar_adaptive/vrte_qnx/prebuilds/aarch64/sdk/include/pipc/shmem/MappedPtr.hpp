@@ -113,10 +113,8 @@ public:
     /** @brief Get operator. */
     inline T* get() const noexcept
     {
-        // clang-format off
         // A reinterpretation cast is used with the address obtained from the function (mapping_.get()) as the argument.
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The reinterpret_cast on 'T*' is possible without problems as the address range is the same. See callers of get() for the rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The reinterpret_cast on 'T*' is possible without problems as the address range is the same. See callers of get() for the rationale.", true)
         return reinterpret_cast<T*>(mapping_.get());
     }
 

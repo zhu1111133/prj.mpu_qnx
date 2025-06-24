@@ -206,7 +206,7 @@ function(CMAKE_DETERMINE_COMPILER_ID lang flagvar src)
       -V
       OUTPUT_VARIABLE output ERROR_VARIABLE output
       RESULT_VARIABLE result
-      TIMEOUT 100
+      TIMEOUT 10
       )
     if (output MATCHES "targets available")
       set(CMAKE_${lang}_COMPILER_ID QCC)
