@@ -98,6 +98,8 @@
 
 	waitfor /dev/service_ctl 10
 	[+session] ksh &
+
+	start_sshd
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
 	pfctl -e

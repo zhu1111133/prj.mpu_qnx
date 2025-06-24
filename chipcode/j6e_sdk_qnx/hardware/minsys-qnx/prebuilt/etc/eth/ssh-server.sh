@@ -9,3 +9,8 @@ fi
 ## Start SSH daemon
     echo "Starting SSH daemon ..."
     /system/usr/sbin/sshd
+
+## Start IP config
+    echo "Starting IP config ..."
+    ifconfig dwceqos0 192.168.2.2 netmask 255.255.255.0 up
+    ifconfig dwceqos1 192.168.2.3 netmask 255.255.255.0 up
