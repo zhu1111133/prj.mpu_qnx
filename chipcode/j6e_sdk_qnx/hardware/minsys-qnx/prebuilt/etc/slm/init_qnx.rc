@@ -1,42 +1,5 @@
 # init.rc
 
-service secpolpush /bin/secpolpush
-
-service slog /bin/slogger2
-    waitfor /dev/shmem/slogger2
-    type slogger2_t
-
-service pipe /sbin/pipe
-    waitfor /dev/pipe
-    type pipe_t
-
-service boardinfo /sbin/boardinfo
-    waitfor /sys/class/boardinfo
-    type boardinfo_t
-
-service ufs /sbin/devb-ufs ufs hc=hobot-j6x,ioport=0x39410000,irq=203,wb=on blk naming=0#@
-    waitfor /dev/hd0
-    depend service boardinfo
-    type devb_ufs_t
-
-service mount /etc/init.d/mountall.sh mount
-    waitfor /userdata
-    depend ufs
-    oneshot
-
-service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394a0000^2,185
-    type devc_ser8250_dw_t
-
-service uart2 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394b0000^2,186
-    waitfor /dev/ser2
-    type devc_ser8250_dw_t
-
-service uart3 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394c0000^2,187
-    type devc_ser8250_dw_t
-
-service uart4 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x394d0000^2,188
-    type devc_ser8250_dw_t
-
 service mqueue /sbin/mqueue
     waitfor /dev/mqueue
     type mqueue_t
