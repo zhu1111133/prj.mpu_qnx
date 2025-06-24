@@ -31,7 +31,11 @@ static constexpr int ARA_PHM_VERSION_PATCH = 0;
 // coverity[autosar_cpp14_m3_4_1_violation] Header structure is defined centrally in ADR_BINARY_VERSIONING
 static constexpr char ARA_PHM_VERSION_STRING[] = "ara-phm_version14.4.0";
 // coverity[autosar_cpp14_m3_4_1_violation] Header structure is defined centrally in ADR_BINARY_VERSIONING
+<<<<<<< HEAD
 static constexpr char ARA_PHM_VERSION_CONTROL_ID[] = "930433c5217e59c1fac9c477947441cba4427b17";
+=======
+static constexpr char ARA_PHM_VERSION_CONTROL_ID[] = "b5d382e3b61113e363a3742d3cb596cacd3388d0";
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 
 /// @brief Access version information of ara-phm
 /// @return VersionInfoView

@@ -1,0 +1,1119 @@
+Signature-Version: 1.0
+Created-By: 11.0.11 (AdoptOpenJDK)
+SHA-256-Digest-Manifest: bePQz3sJ3BOXwA3eAfxd2P2sREEpdmohu/J1fPSduiQ=
+SHA-256-Digest-Manifest-Main-Attributes: U53m0bnSc812r31+hHO+UmqQKCkPqCG
+ zJnMgabb9bVk=
+
+Name: org/w3c/dom/css/CSSValueList.class
+SHA-256-Digest: KswiiQDgqQfo6WTBMyvojteh/F9GAlJsOciM+xcMgd4=
+
+Name: org/w3c/dom/ProcessingInstruction.class
+SHA-256-Digest: XoxwgWCJRdpVrIgdt8fMHQdw3Dllr5jomuaO6WGWX4M=
+
+Name: org/w3c/dom/html/HTMLBodyElement.class
+SHA-256-Digest: snloyMsDMWEaxYmqW0+J485U2r0M7H2kzqBTMfTmqp4=
+
+Name: javax/xml/transform/SecuritySupport$3.class
+SHA-256-Digest: RlT+9u85NewXTvrfai6tVCBqlrVWRjW+tVj62C8TxN0=
+
+Name: javax/xml/validation/SecuritySupport$6.class
+SHA-256-Digest: whqYKu8pB3gkAWlEHuhRi5z2B7LADH5Sfx85r1Cv+pY=
+
+Name: org/w3c/dom/Entity.class
+SHA-256-Digest: A8HozI2/ZSd2I0YAAlADnbstgce+s8cmfs8lQM1Xuz0=
+
+Name: org/w3c/dom/ls/LSParserFilter.class
+SHA-256-Digest: NxMcAU58QQr0HhVSSEhlccNKaCSq7/+pFPYZqrJdIAI=
+
+Name: org/w3c/dom/html/HTMLMetaElement.class
+SHA-256-Digest: kQN/GoTsqcZus7yGU/Ehgigynigrm+phArfSG9AQfKM=
+
+Name: javax/xml/stream/events/ProcessingInstruction.class
+SHA-256-Digest: 6mKehEZmC20bcMqCwphMBq3AJwOMlHEZd0PCFvhcHFg=
+
+Name: javax/xml/transform/stax/StAXResult.class
+SHA-256-Digest: 8RajmXC4ZD+gNZbBP24zW0RV0y25HL7GKW4Ct0yQzrI=
+
+Name: javax/xml/transform/dom/DOMResult.class
+SHA-256-Digest: ryfMQQhGbwktrGuGsYY9lFeEtcrVTR2+vQH8ZTBE+FU=
+
+Name: javax/xml/transform/OutputKeys.class
+SHA-256-Digest: QD1mv2IiWxr3oeqfVPgJRT59DpHnTPc6Y99gg6rwbGs=
+
+Name: javax/xml/stream/XMLInputFactory.class
+SHA-256-Digest: vOOm0fR/VOoL7S1NvBLPX1xvGA5km3lMhMHzF4W4QRc=
+
+Name: org/xml/sax/helpers/SecuritySupport$1.class
+SHA-256-Digest: kkc5tcSOJfj7mio2rYRtlBX0JCiiv3GvIKTwRxkmgvk=
+
+Name: org/w3c/dom/bootstrap/DOMImplementationRegistry.class
+SHA-256-Digest: Q2ZqJAEr/EiGJh8qLke2IMKrOLoqvS6z463b5xtOpMA=
+
+Name: license/README.sax.txt
+SHA-256-Digest: dnIBS7eRj1DREyfIcDIkfgVNOAFLLPUlb2SiHQemSLM=
+
+Name: org/w3c/dom/bootstrap/DOMImplementationRegistry$1.class
+SHA-256-Digest: sy8bEbsxW0Hj5cl+24JXSeLv1IV5URwyQD0dzYm1PoM=
+
+Name: javax/xml/stream/XMLStreamException.class
+SHA-256-Digest: 4yIX3yecYec9HhfGMPnVb7k6OZ4IoeQqYM3xLG2Ciwc=
+
+Name: javax/xml/validation/SchemaFactoryFinder$1.class
+SHA-256-Digest: IFfpgrT6Nct2vt0Ls/mbcg7xzWwFi2BcJx8Zf9BMmvs=
+
+Name: org/w3c/dom/css/ElementCSSInlineStyle.class
+SHA-256-Digest: jUn9fom+XvUeJ4PISBPs1kaP295bnSQKc7yVYoWjsdw=
+
+Name: javax/xml/transform/FactoryFinder.class
+SHA-256-Digest: AX1va1wp02dwjZxguTjNORtKzIh5k4ztv/5FrduNbyk=
+
+Name: org/w3c/dom/stylesheets/MediaList.class
+SHA-256-Digest: h6mgSVQRVnaBkoI+Kmb3njIncqmSRsX1uu1YNzlm5i0=
+
+Name: org/xml/sax/helpers/ParserAdapter.class
+SHA-256-Digest: tjEwdP3SpA+sAe+9W478FTzX+wlqll8xJl6rRa4Br/o=
+
+Name: org/w3c/dom/ranges/DocumentRange.class
+SHA-256-Digest: jmXV5yeTSq+EvMnsGyEtMOxptg43/5ced6ustKDz8jQ=
+
+Name: javax/xml/stream/SecuritySupport$4.class
+SHA-256-Digest: RJP4q15qlPDNhKTWIonv6W2Hpv+1ctux4FHrAgmGkEM=
+
+Name: about_files/THE_APACHE_SOFTWARE_LICENSE__VERSION_2.0.txt
+SHA-256-Digest: 70sq4AoiKPmbnFMVhYi1e9oPczCS6WKy+maEqwyunWY=
+
+Name: org/w3c/dom/html/HTMLFormElement.class
+SHA-256-Digest: acDZ97qk4ZQcoG2l45VRsqUQifoUxRCjn6F07npjm9c=
+
+Name: org/w3c/dom/ElementTraversal.class
+SHA-256-Digest: Ztkpaq4Btq4HzLTjnsTZ18si3znt4z0rAdqSmt7kLSg=
+
+Name: javax/xml/stream/events/EndDocument.class
+SHA-256-Digest: DnoQLhYYM8pcpg04fL50aTXqpQyze/hD6HttH//7IzM=
+
+Name: org/xml/sax/helpers/XMLReaderAdapter.class
+SHA-256-Digest: ej+Rci/071KbwBD+W52MDeEXJGymq/zMrhmIjKp9OAs=
+
+Name: org/xml/sax/SAXNotRecognizedException.class
+SHA-256-Digest: M19eJGs72YkVei38zejyyJhOsPsyTEG1rLcZUPfnSXI=
+
+Name: javax/xml/parsers/FactoryFinder$ConfigurationError.class
+SHA-256-Digest: zbRAouxZjX1DVoZ3tNKZFiAWrqn9cNxNIOIkDpJRhOs=
+
+Name: org/w3c/dom/html/HTMLUListElement.class
+SHA-256-Digest: lfbLDqt0PKsYi9MX1pyxqy82oa8Ezh2tDhku6ekDfMA=
+
+Name: org/xml/sax/helpers/AttributesImpl.class
+SHA-256-Digest: w3M7qoT/REhJS2jEOJHAaBAQYlVHuGUmyCuhKn73cuw=
+
+Name: org/w3c/dom/html/HTMLModElement.class
+SHA-256-Digest: v32e65UIqU9Gg3PbQomPWvZATmLCNAHumNClPPgDdGA=
+
+Name: javax/xml/parsers/SecuritySupport.class
+SHA-256-Digest: Do+F9oK13POqfWj1SH7PT5/zg7AVUwtVnGtYIi+kNZo=
+
+Name: javax/xml/xpath/XPath.class
+SHA-256-Digest: K1BsXvSuqdirozpRFvIabwMfWzix1ZJTKWPkav70kRw=
+
+Name: org/xml/sax/SAXParseException.class
+SHA-256-Digest: H3k3Rle5mljMLSfV97ZqdudH48MuuPaSl3L6bkqulcM=
+
+Name: javax/xml/transform/TransformerFactory.class
+SHA-256-Digest: +9mPTLbmWlHQM2rOjCeeE/jHLnzuBwSJdAHoXwYI9/s=
+
+Name: javax/xml/transform/sax/TransformerHandler.class
+SHA-256-Digest: DpyJ1O4ZKqMhD7T75ZhA6ED7mTC2eEDf4WijXagqY/Q=
+
+Name: javax/xml/stream/events/EndElement.class
+SHA-256-Digest: nXcv7GdWbCAWH4cj6qN+kZ8R5TMYX64WZ72zmQ/JVaY=
+
+Name: javax/xml/parsers/FilePathToURI.class
+SHA-256-Digest: qDqAZQPfx3jVZ1Ld8kiy7dFDLbTxktW9uIMC2oXpYRU=
+
+Name: javax/xml/transform/sax/TemplatesHandler.class
+SHA-256-Digest: arcEFCFJ4u8/5WnOPzDbJI9BboVQ89UjoN2uuuSrV+E=
+
+Name: org/xml/sax/helpers/SecuritySupport.class
+SHA-256-Digest: OLr1DImVV3eaFfnx+oDxTKnYmNVFf798SVm+gpAQzik=
+
+Name: license/LICENSE.sax.txt
+SHA-256-Digest: 8qFVwPIjU7ycJjK/i/EWINT1JAbr3OcGqisUqyeK7KY=
+
+Name: org/apache/xmlcommons/Version
+SHA-256-Digest: 06H4CmnCwDSLGtX37MI4S7xZO7zuIEVE+UIC6bd/ZgA=
+
+Name: javax/xml/transform/stream/FilePathToURI.class
+SHA-256-Digest: 0MeNwcYr4BP541Yir5YgrH5XBZAgaRe2i+8awSHlEKQ=
+
+Name: org/w3c/dom/html/HTMLImageElement.class
+SHA-256-Digest: G10VUkFH1suJ9AC7iIaRQhf72gEnJnAGYehzTnYaa1w=
+
+Name: javax/xml/stream/FactoryFinder.class
+SHA-256-Digest: x/XhUlxo2kaJawprGQbVCuhUamPTZAce0gc03W2bVrg=
+
+Name: javax/xml/parsers/DocumentBuilderFactory.class
+SHA-256-Digest: bxI5q9teIj6MElOt+Hpuv/xyHczmUMqUIB6/EAR+e5A=
+
+Name: org/xml/sax/HandlerBase.class
+SHA-256-Digest: JTsLrQez6f2zzzPmp0J7z8GFyiGMyH7nDQ539xzaD6U=
+
+Name: javax/xml/stream/SecuritySupport$3.class
+SHA-256-Digest: uCNdYdXTsXh8NyJoe7cLpR+K15cga7JC6L+wIZ6iMd8=
+
+Name: javax/xml/stream/StreamFilter.class
+SHA-256-Digest: rS7VOx6jXh1HAQ9bb39CmxyEAlDDfSFsnF91bPaB9+g=
+
+Name: org/w3c/dom/TypeInfo.class
+SHA-256-Digest: aRMpAUIwnxvCOzdsslD8HuJmlA8Acv12y7OQK77o818=
+
+Name: org/xml/sax/helpers/XMLReaderFactory.class
+SHA-256-Digest: qI6DrN01XSu8sVhCfJcuSULeeUV0nxASe6u/TiZ5Djg=
+
+Name: javax/xml/transform/
+SHA-256-Digest: P2UxV9pdrKg1EphCZ7kZSveRGVjhvOvRST0GRZOzmaE=
+
+Name: javax/xml/stream/XMLEventWriter.class
+SHA-256-Digest: FlGgW1q91d5IQgKCXAYRQsO8HHmtVtqme8S1szhTXlc=
+
+Name: org/w3c/dom/traversal/NodeFilter.class
+SHA-256-Digest: nwEdZEdPIYUVJdvkdZnyTpyl8CC4kY7BNsW9BVmw/AM=
+
+Name: org/w3c/dom/bootstrap/DOMImplementationRegistry$2.class
+SHA-256-Digest: 17Kwe9mmvcziWEeNOdQHDwrGOnL61i2LGdPTnVc5u6E=
+
+Name: org/w3c/dom/css/CSS2Properties.class
+SHA-256-Digest: 2R0CU9N0gSZBPYJvNgfB58lpfTimwDxDcj+/hiypJ5s=
+
+Name: org/xml/sax/helpers/NewInstance.class
+SHA-256-Digest: ZqZT2+FMML8TVywZH/KmlSh05oBfXT76MZEFqxPbIZY=
+
+Name: javax/xml/parsers/SecuritySupport$1.class
+SHA-256-Digest: M1RUgxJLvAQ/Zql8XPcw8fiz0hNNf7nR8XGRIZA4ITg=
+
+Name: org/w3c/dom/html/HTMLInputElement.class
+SHA-256-Digest: tuBp73FNtfqxW7VYbisr1qSXces74Tmt6cODjNXyeYQ=
+
+Name: org/w3c/dom/html/HTMLPreElement.class
+SHA-256-Digest: fd5OuFYDi2lRCKYcbGQT9cyEtTRdSsgaErHshtfhR2U=
+
+Name: org/w3c/dom/css/CSSStyleDeclaration.class
+SHA-256-Digest: tPS7EBxIsnjpmdM6WElG1zhcZKr6PBvE2Q1AqWTyxu0=
+
+Name: javax/xml/datatype/SecuritySupport$4.class
+SHA-256-Digest: WCEDBLJkVdTeIUhkFly2UMWu6FYYc8/dlR+nSklBFtY=
+
+Name: org/w3c/dom/Attr.class
+SHA-256-Digest: 1ONRVF+6tUaXPgLGTezCGX5mloUV+Puo+TeRvwBZ/gw=
+
+Name: javax/xml/transform/SecuritySupport$2.class
+SHA-256-Digest: zfXk6Xeo7sRd2XT+C1RwlBj9l4JqIUsqZ4fOAMingFI=
+
+Name: javax/xml/stream/XMLEventFactory.class
+SHA-256-Digest: wXK/ck8zAlnJUppxIl01FzaSXpA5N/csxuuE8eHKYLw=
+
+Name: org/w3c/dom/NameList.class
+SHA-256-Digest: U+1LuJFWRl3tgSm9j4kizJK3AYxykS6YigeCKpUWxt8=
+
+Name: javax/xml/validation/SchemaFactoryFinder$SingleIterator.class
+SHA-256-Digest: xy7W6TeBCF5Y1LTgo5561bP/kc2W2FSFluznuC4m3gs=
+
+Name: org/w3c/dom/ls/DOMImplementationLS.class
+SHA-256-Digest: pL19MljZ0usYLuLFGPO5dvQuvzw/N2mCUxhfl2+5zJQ=
+
+Name: javax/xml/datatype/SecuritySupport$5.class
+SHA-256-Digest: nMb7fs72FKfSnONmcBXgDdJ38/BupKgrFwqrnD/aB0A=
+
+Name: javax/xml/parsers/SAXParser.class
+SHA-256-Digest: OS5gEw+BkCaC1yOCaQRROM+d0YkdZxVajdibo0M1YVg=
+
+Name: org/w3c/dom/DOMErrorHandler.class
+SHA-256-Digest: Y0v8aRMWD0972jWejMELraRYb1Nl8VspyNO5Jx1Da+k=
+
+Name: javax/xml/xpath/XPathConstants.class
+SHA-256-Digest: zEaPg/U/IGqDwufyDA+x0a2/V0wblRJ77ZlOoLzICbI=
+
+Name: javax/xml/validation/TypeInfoProvider.class
+SHA-256-Digest: +VrDDoJd3UPXNqFVpTGuqCLo0tBwDtKkkIeqist+pFg=
+
+Name: org/w3c/dom/DOMStringList.class
+SHA-256-Digest: /duVvwczBOV4WAk+6mW0qA37NlzRNj1qqD1g3e/CGf8=
+
+Name: org/w3c/dom/xpath/XPathNSResolver.class
+SHA-256-Digest: 3jeSdP1xzEXQPDtLAMNcatZgH5OXIVGPjD5N6l8FbvA=
+
+Name: org/xml/sax/helpers/LocatorImpl.class
+SHA-256-Digest: ONf6Wij29FsgNfuJ8FmLl4clyqVzZ45M6ZvEIhfR42g=
+
+Name: javax/xml/datatype/FactoryFinder$ConfigurationError.class
+SHA-256-Digest: wFmQIO6w7iSYtpyIUqTvQfZwboc+bGRvgdjjqMw2AT4=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.xml/pom.xml
+SHA-256-Digest: /JiipYUqgk7HdgEwuz3gVcvPblcbXiR6UDaUyQWjICw=
+
+Name: org/w3c/dom/html/HTMLIsIndexElement.class
+SHA-256-Digest: YWA3kjv/Koz+NFaPEoaANvyvTGGwaRXJSGa+I0wL9bU=
+
+Name: org/w3c/dom/ls/LSLoadEvent.class
+SHA-256-Digest: YGTs1GoXAAR4SafoVVOW+YKiA6XhhK0dqoaaEQjsyFk=
+
+Name: javax/xml/datatype/DatatypeConfigurationException.class
+SHA-256-Digest: 4nL9Dht2ydqJYD6dSK6EAZRJe5Fqh9wM7mhTz0r4ySs=
+
+Name: org/w3c/dom/html/HTMLIFrameElement.class
+SHA-256-Digest: L6nSk/KyRYkRu3Soj/0PFyZGm+Kfz4de3eLY7FO+MSE=
+
+Name: org/w3c/dom/css/CSSRuleList.class
+SHA-256-Digest: Zjv581QbOZxLVmos1w8XmJyUOzxDQ24h8FxDP7b5Ve4=
+
+Name: org/w3c/dom/css/Counter.class
+SHA-256-Digest: SIPl0q7nCoUSzTmsB/o8SJitPC0Xtt1dfoMvN+jBhRw=
+
+Name: license/README.dom.txt
+SHA-256-Digest: dEwqOhjqp0JuWh7lE75+g58AC4N6bsIKyd1s5XH9yRo=
+
+Name: org/w3c/dom/events/UIEvent.class
+SHA-256-Digest: lzjrAT78T8N2ccFzad2HRlAKPg/fPw3F3ICeyCIz56w=
+
+Name: javax/xml/transform/dom/DOMSource.class
+SHA-256-Digest: 1JxpycGpr+kEJ+MiKddQc6LyCIWwUuC1mDt0ZQsh+mQ=
+
+Name: javax/xml/datatype/DatatypeFactory.class
+SHA-256-Digest: +bZvQ0AkwM3MfoJSC8AIYf9x0o3IfsdgsoDDfgdyi6Y=
+
+Name: org/xml/sax/SAXNotSupportedException.class
+SHA-256-Digest: 1sNu2nWh3SOiAh8JWPsPEEWIIv5vJ0GOtNH+7Y/qJMQ=
+
+Name: javax/xml/transform/Result.class
+SHA-256-Digest: AleQhsyf+m5/gEhLhcfx8lQT7pX/nqaieklY4L4kN2Y=
+
+Name: org/w3c/dom/ls/LSResourceResolver.class
+SHA-256-Digest: pw9APNqCsVMXxw0Ce64XwQgDKQJoKwJElTWcPMY6smA=
+
+Name: org/w3c/dom/css/CSSPrimitiveValue.class
+SHA-256-Digest: J8cZs5vt5Sqc43R8Z2eilsXhZtLkOu6WMOoxDfGuyJU=
+
+Name: org/w3c/dom/html/HTMLTableRowElement.class
+SHA-256-Digest: ouxVea2Ef4AhLqc+Vi00mI5MxRaAcavokEnhfR2uLhY=
+
+Name: javax/xml/xpath/XPathFactoryConfigurationException.class
+SHA-256-Digest: KERGDSolu1ttbPXG76g9Ds7VmILJLGva7JrbCAbzDTo=
+
+Name: org/w3c/dom/html/HTMLOptGroupElement.class
+SHA-256-Digest: agjfT954F5AKS+ya7pN9A34be6Zwew/tvkKs7q8m7Ys=
+
+Name: org/w3c/dom/html/HTMLDListElement.class
+SHA-256-Digest: xvXzjbrACtGT3qDqLNkn27i0eA9bdKVrBljb2vxVTkQ=
+
+Name: org/w3c/dom/html/HTMLOListElement.class
+SHA-256-Digest: dXZ/HDcCNAckL1KCWodvjuCdY5qAe5Rb+FV6GgGA5qQ=
+
+Name: javax/xml/transform/stax/StAXSource.class
+SHA-256-Digest: 7kVllxbdyV+LhOv3Y7uVaTWUhHndmUxihWv3xX16HlU=
+
+Name: org/w3c/dom/html/HTMLDivElement.class
+SHA-256-Digest: wupSg1z0PXJ9UQoLFAk5GgWOcV4PiQAJp8V8HRwAaAM=
+
+Name: javax/xml/stream/SecuritySupport.class
+SHA-256-Digest: ZwKBummhMWQSykCFQgLwEAlJjgBvT9ad8e9UzQTwJuA=
+
+Name: about_files/THE_SAX_LICENSE.html
+SHA-256-Digest: B93Bj0v3twc0DIEnyJicvSmblhkYdsWkum8qasuJR/o=
+
+Name: org/w3c/dom/events/DocumentEvent.class
+SHA-256-Digest: g42We8HaqFEinSIUD9oJZ9///vGFUJADYalj/C57aIo=
+
+Name: org/w3c/dom/html/HTMLHRElement.class
+SHA-256-Digest: 4ddRSgCY7+DXoukFfaMd07LDzbg4i0LWT4PjgVhf58A=
+
+Name: org/w3c/dom/ls/LSException.class
+SHA-256-Digest: 3oLL+2nhmhWQGcR5mqAID3TTvlNIbuWKczR+RtT6WIo=
+
+Name: javax/xml/stream/SecuritySupport$5.class
+SHA-256-Digest: upRCu+0qUdVC8qxarIIKkdudRONusm5m5H78H/8ImIY=
+
+Name: org/w3c/dom/html/HTMLDocument.class
+SHA-256-Digest: wZPS705U3j2uB3OI8vw5T3XpnPq25kwVeJSpQnc8wzM=
+
+Name: javax/xml/xpath/XPathException.class
+SHA-256-Digest: J8nsRDomwhNfrYVw8zVDcqIRMbpvhm7nD98XFaf4YXY=
+
+Name: javax/xml/stream/events/Characters.class
+SHA-256-Digest: o37DwLp+RJLSNDfFtgtBUiWBKZHgIKmmsV4xeXdUutY=
+
+Name: org/w3c/dom/events/EventTarget.class
+SHA-256-Digest: gA+zUpLCZOjE01WRlmmakwVwJXelGRdU/3JbajYMG0o=
+
+Name: org/w3c/dom/css/CSSUnknownRule.class
+SHA-256-Digest: nrCUm1zKWh20L05VOiCasVVg5ujciejbiCJrs/2FEVQ=
+
+Name: javax/xml/datatype/SecuritySupport$3.class
+SHA-256-Digest: u5prrI8cMl0UQ2AQ4BWmMJXuyGRIfAnXYGMQPZtOGVw=
+
+Name: org/w3c/dom/events/MouseEvent.class
+SHA-256-Digest: NwDJ+54mMytuoaKKubsm0JrhoaMxepBEGLnOdOOroLM=
+
+Name: org/w3c/dom/html/HTMLBaseFontElement.class
+SHA-256-Digest: 6237e40t07zOSsTgV3Y+vRY49wGwyOoaG0M98Wb82WI=
+
+Name: org/w3c/dom/html/HTMLTableCaptionElement.class
+SHA-256-Digest: N1qV53lYynwiUhkX2F++clNOXFk+3Ac/UZAejq/hThA=
+
+Name: org/w3c/dom/html/HTMLBaseElement.class
+SHA-256-Digest: HX1W4YMuG0gnJU2uq1X0ev8rj9F39EAoCzP1JDnQUHw=
+
+Name: org/xml/sax/Locator.class
+SHA-256-Digest: RzlJ3u1OIlac2nWTyZKwTbH54vrr+k3QBmTjRJ4YN/4=
+
+Name: org/w3c/dom/stylesheets/StyleSheet.class
+SHA-256-Digest: NoqEOgiT+VniUMIshjUPyOR8XMSPSOj6ytTklLW+05o=
+
+Name: javax/xml/stream/events/EntityReference.class
+SHA-256-Digest: eHPFCOLotAR/ms+EOGQtQR/0EXV469nYlYwyKAZd260=
+
+Name: javax/xml/validation/SecuritySupport$5.class
+SHA-256-Digest: W7DTLEQojrv6H5YL3WJxi4u+4MePrdoW+T3LkbgXvEk=
+
+Name: javax/xml/xpath/SecuritySupport$6.class
+SHA-256-Digest: gZ1K2CnoXbyRw+x2ZR9w1Dlpz+RTnOVQ4u/U5Ltd2Co=
+
+Name: javax/xml/transform/TransformerFactoryConfigurationError.class
+SHA-256-Digest: Epsa4y5yDvnWHVLDgQ/zA1CqChMkfaxuywy5uvCRl/I=
+
+Name: javax/xml/validation/SecuritySupport.class
+SHA-256-Digest: 02fCQ560EkxESKyKGOt/zvjI0FhNDD7D/tSTRxDRlzE=
+
+Name: javax/xml/transform/sax/SAXTransformerFactory.class
+SHA-256-Digest: ihrusC9hC1HAWnfy6h8YMRQbh/FoX1ahVmGXKWO631I=
+
+Name: org/w3c/dom/css/CSSStyleSheet.class
+SHA-256-Digest: OnzlYpF7sSRRhyoRJKI80P0F9nSPLsUxjCeMIdP1c/g=
+
+Name: org/w3c/dom/html/HTMLFrameElement.class
+SHA-256-Digest: v5QET7xFiQ1dlAF68uXWSU48znofWm3MRHfw4jVK6C4=
+
+Name: org/w3c/dom/stylesheets/DocumentStyle.class
+SHA-256-Digest: FeGCslBlcTcLzhCWitMnFsxV7BRH4yzjDZu8E+f8yRc=
+
+Name: javax/xml/namespace/QName$1.class
+SHA-256-Digest: V1TF44MN7muk5NLyiWezn31U79+yLF+u7Yu1GHH2ZaM=
+
+Name: org/w3c/dom/html/HTMLFontElement.class
+SHA-256-Digest: IZrURfbWJYlTeK/D/x6ZQHRc8QFC7Jr5CxbBO8Hyo4s=
+
+Name: javax/xml/transform/SecuritySupport.class
+SHA-256-Digest: cOIXz6ZeoqSEYiBJtpcoX1q9s0UECVuTnN6+11hlY5o=
+
+Name: javax/xml/stream/XMLResolver.class
+SHA-256-Digest: tugnDfjU8nZT67LR7+xdU1xmdC9jlfN7bEetiqvofF0=
+
+Name: org/w3c/dom/css/DOMImplementationCSS.class
+SHA-256-Digest: AupDFoSqD4YfBR3L9PQDykp7SKOXlinOAm0VkyBiCH8=
+
+Name: org/w3c/dom/ranges/Range.class
+SHA-256-Digest: l82De85xc/sEnpdJ0ZLCXSC4nQQgn074Dpa7tlm36Ow=
+
+Name: javax/xml/xpath/SecuritySupport$3.class
+SHA-256-Digest: h+fCvqMV/CK9zMic+uQ7hDh/SrJA+KQasxUt29L6fyI=
+
+Name: org/w3c/dom/DOMError.class
+SHA-256-Digest: VQ9zl/CcY1vrNPb1dSY4tod98MVrf6Kk63ybFK/OVJ0=
+
+Name: org/xml/sax/helpers/SecuritySupport$2.class
+SHA-256-Digest: CRbE2ilqvCN0hub7JFOTHVUCLiecVJ+Ur5hZ4EZYprg=
+
+Name: javax/xml/xpath/XPathExpressionException.class
+SHA-256-Digest: eoiaREJvrA8Cb2AivvxIevg9E0mZWuAP/y3a56ijpho=
+
+Name: org/w3c/dom/DOMImplementation.class
+SHA-256-Digest: Jzl+a2teinwdV27JN99i2CaWSguNO2Ce0kqLj0PJBOk=
+
+Name: org/w3c/dom/ls/LSInput.class
+SHA-256-Digest: o1KJoHaALN9sP7Cto2FxqnMsbrQglVr1sOSH3caNR10=
+
+Name: org/w3c/dom/html/HTMLFieldSetElement.class
+SHA-256-Digest: /k8N3/OjiQgUWopYYp/KaGmMCBi9GTLFC+4LBF9JKVU=
+
+Name: javax/xml/transform/SourceLocator.class
+SHA-256-Digest: ZjBoydUIjFqpBVPEzmszgBa2bQkNavQ0R00eV1BLssU=
+
+Name: org/xml/sax/helpers/SecuritySupport$3.class
+SHA-256-Digest: 6LYsBvF9uqB94jlCzYM7C1zbvJc+OKvNVRmHk7KKvZ4=
+
+Name: javax/xml/stream/EventFilter.class
+SHA-256-Digest: O8sbsEv7q2iKE8f/+TRW4GpD4dmgAPNDolgWcZoEnAo=
+
+Name: org/w3c/dom/Element.class
+SHA-256-Digest: 0VKgROelqUshi89bRS2wEjWYtiiUW/6AsSBkVUz0Pes=
+
+Name: org/xml/sax/ext/Locator2.class
+SHA-256-Digest: BKG5D1KoVo1nVn5XndVpj0grF9adVI8DMvqPiglQ6CQ=
+
+Name: javax/xml/datatype/SecuritySupport.class
+SHA-256-Digest: 9Vr20COFDzgirYvzk4w5igybj2fnXJ1eItix0qUiF6Y=
+
+Name: org/w3c/dom/html/HTMLTableColElement.class
+SHA-256-Digest: x86KoB1zShHhllvrAmto1Ju9WqZuz4Q8qypdMv5/CkY=
+
+Name: javax/xml/stream/events/EntityDeclaration.class
+SHA-256-Digest: ++UUhXGO8Fz6CREQG9o18i10PAv7EGeJsmXX3SKIs5Q=
+
+Name: javax/xml/validation/SecuritySupport$8.class
+SHA-256-Digest: XSJsqyVH7g5MHuJ5pY1jf2Gp/McAgZMyxfWBgR7QzlU=
+
+Name: org/w3c/dom/css/ViewCSS.class
+SHA-256-Digest: 88sPyhILmzhE4HqQUosW/2BMJDAqFtTpN5VKfUO0bq0=
+
+Name: javax/xml/transform/SecuritySupport$4.class
+SHA-256-Digest: tPaWa4xpR0kQP0/beVEsYYSV50GBCaB/TM2mfb5bvR8=
+
+Name: javax/xml/validation/SchemaFactory.class
+SHA-256-Digest: Oz1AEJsSvHPA4KXv2hpaDPardKyapHr5yPQ0TF0HCKc=
+
+Name: org/w3c/dom/html/HTMLTableElement.class
+SHA-256-Digest: ZcXlb4Y3huw2qkvtA/Woe4/r91NGLDjGKlYJnKZhpz8=
+
+Name: javax/xml/parsers/SecuritySupport$4.class
+SHA-256-Digest: y2Ca5TGiPQIA7epdfstVkA/oWreQr8Z43VM3OtCyYb0=
+
+Name: org/w3c/dom/DOMException.class
+SHA-256-Digest: wvKSzvrneoAek+GZFcchIOTE+rxbA31C7KnruvK/oaA=
+
+Name: javax/xml/xpath/
+SHA-256-Digest: gFnel9PEmwLCz3zU2f6EqxrHbotuDWD+pfv4gpOnktI=
+
+Name: javax/xml/validation/ValidatorHandler.class
+SHA-256-Digest: wQwyoD8CVcJN7hsO5n6megZgCd+8S2+EmQaTrgdVwNA=
+
+Name: org/xml/sax/ext/Attributes2.class
+SHA-256-Digest: jbm4huQAfZhBkYO7IDKgeH20pRM4X0W2G3sizVCuEZs=
+
+Name: javax/xml/xpath/SecuritySupport$4.class
+SHA-256-Digest: wF8mBZ3o5QqLIPX6nyMGvD2kCJRpMfDZbdPp7oCJd6I=
+
+Name: javax/xml/datatype/XMLGregorianCalendar.class
+SHA-256-Digest: 8N58k9PA+n5dzzgeQJuUwEykAeAgEDPgnMSvmOXks0s=
+
+Name: javax/xml/stream/events/Namespace.class
+SHA-256-Digest: 88EAe6TEk8OfL+aLZ9Nd0oBrwj77sdYU+jvc6cJhqqc=
+
+Name: org/w3c/dom/DocumentFragment.class
+SHA-256-Digest: YzAsxWzHNRsVacf/wB5NYfNBPXeexirBGfoC+/7jEKM=
+
+Name: javax/xml/stream/util/XMLEventConsumer.class
+SHA-256-Digest: KMFUSXt8OIpNwARbkJesipkVHmKQOXW3FFCOpRR+Rnc=
+
+Name: org/w3c/dom/html/HTMLAppletElement.class
+SHA-256-Digest: C9CeEZzKCk1EUXEhFbG8CM6FLWAVOBvo+PZkCAV9GTk=
+
+Name: org/w3c/dom/html/HTMLAreaElement.class
+SHA-256-Digest: oXt3zgToxb7Dwt+pPripoknLJke0uEa263JuIG4hn3Q=
+
+Name: org/w3c/dom/CharacterData.class
+SHA-256-Digest: USe66tfdLcvG/0AnQVYn6+i6U6CipFTMNsdvBotmUvE=
+
+Name: javax/xml/validation/
+SHA-256-Digest: ou6PL9Dx+ALmbF/GRKgfk+ygVzsmBEUNFXbPY8/tHxo=
+
+Name: javax/xml/datatype/SecuritySupport$1.class
+SHA-256-Digest: 260zLEqNDYijk201FFjhpmVHSUGTtg6Yx5NeluvDw1M=
+
+Name: org/xml/sax/ext/Locator2Impl.class
+SHA-256-Digest: vz8NFYkNnpVgwJbT4DJXCE5Tzo66a/3DBO2+jkCp1E4=
+
+Name: javax/xml/stream/util/EventReaderDelegate.class
+SHA-256-Digest: 69BEHA/TCcRJImkQ+XiuWOmmzrdQFAMXYhG3T9vAots=
+
+Name: javax/xml/transform/URIResolver.class
+SHA-256-Digest: GkIeslW96fYUCbkj9T57wUTqFw0m5eO+EHXuWRMcBX4=
+
+Name: org/w3c/dom/xpath/XPathEvaluator.class
+SHA-256-Digest: /7muNZnP6hrUtw+C+fXHclKq3he/mkYiGYG1qYIZji8=
+
+Name: org/xml/sax/helpers/SecuritySupport$4.class
+SHA-256-Digest: kVmdju7816gvDIuSWKJUXaTqVQFij/1On1HNHbHwtjs=
+
+Name: org/w3c/dom/html/HTMLMenuElement.class
+SHA-256-Digest: +7/1TjU1gupMkOMDpglBMbsV2sZaEy1TGcifo8I/yiM=
+
+Name: javax/xml/validation/SecuritySupport$7.class
+SHA-256-Digest: Q83mTUlh4G38tm13ZChniQFUacR1E8IwwIJtvyVU0c8=
+
+Name: org/w3c/dom/html/HTMLLabelElement.class
+SHA-256-Digest: GCKy9ImVyyFJjaEc5FTgO5pkThyH8hUaFmyzx+lubqA=
+
+Name: org/w3c/dom/Notation.class
+SHA-256-Digest: ndP++ePBJFzMUX2hNPNMO9FY7aQ6svjd559dvs7fk9I=
+
+Name: about_files/THE_W3C_LICENSE.txt
+SHA-256-Digest: fOB0GpeewfsOIcMt5MUv//e1dh4BWNQk7OlSeqYvEw0=
+
+Name: org/w3c/dom/html/HTMLParagraphElement.class
+SHA-256-Digest: 8MNk12EQ2lMoTKIhQMWieVIHtXhJ0M/hy2CAHjFHSU4=
+
+Name: javax/xml/parsers/SecuritySupport$5.class
+SHA-256-Digest: tlYYeHJDI11PXnuJ1W9M8XYaTz5YtQW8zc6T774p8iI=
+
+Name: javax/xml/xpath/SecuritySupport$5.class
+SHA-256-Digest: zmJOahu7FrsbhnARydj7os0PW4G2XiGY/D/zRD/4xoQ=
+
+Name: org/w3c/dom/html/HTMLObjectElement.class
+SHA-256-Digest: iJh+rbtjV/6Xudyy6Pk9762Mbuq4t6EnldZEvSBgyFY=
+
+Name: org/w3c/dom/
+SHA-256-Digest: 82974x/cRFgBhodibOX+rcvtBjZvb0OMiNlyvRhcV74=
+
+Name: javax/xml/stream/XMLOutputFactory.class
+SHA-256-Digest: sJt0ahlzaYWvtHfSeqz+aau8ynMWuih3jlBjSS+JfIw=
+
+Name: javax/xml/transform/SecuritySupport$5.class
+SHA-256-Digest: mVy8IT8nVf1aWzw4eOroKaLcchwfEmAcZiXRTDgAnHU=
+
+Name: org/xml/sax/helpers/NamespaceSupport$Context.class
+SHA-256-Digest: Ksju8gsqiCNCewDPZC3dpfRDU7jFrFa5jLmuP9Mk5eI=
+
+Name: org/w3c/dom/html/HTMLLinkElement.class
+SHA-256-Digest: +BQULqRy1z15V1APWgiMAxuKqsNOmTLofFidLeQghGk=
+
+Name: org/xml/sax/InputSource.class
+SHA-256-Digest: x80jTHzcp3h9Odycvdmf1MqpF8Qb/Dx66yubr+knZMs=
+
+Name: org/xml/sax/ext/LexicalHandler.class
+SHA-256-Digest: VZCJN9xQObVr0c6nF/vvrpOdAtgMhv0sRtYNLwzSDN8=
+
+Name: org/w3c/dom/NamedNodeMap.class
+SHA-256-Digest: mQY7ydjBuyia7KvUybI1WLePRdpBfnHZUkik8AYaYPY=
+
+Name: javax/xml/transform/Source.class
+SHA-256-Digest: P6L41NXoFEs+np4GYtWGCXvJhSxP7S/d13QxutZn60M=
+
+Name: javax/xml/parsers/SecuritySupport$3.class
+SHA-256-Digest: bcK5cN4eRqzjtnkFszN/FVZlgkI3hqhsLjU8X8GyY6s=
+
+Name: javax/xml/validation/SchemaFactoryLoader.class
+SHA-256-Digest: 0UX7BtaiKQlke6wYK/ekKU5xosYR8fkVH0Y/lggbzoo=
+
+Name: org/w3c/dom/xpath/XPathExpression.class
+SHA-256-Digest: c6TaoCSQ7p5mTwmwf/XZjl+wmlDfzRE62hdlnAW+LM0=
+
+Name: javax/xml/xpath/SecuritySupport$2.class
+SHA-256-Digest: m0MOvtyUgTEPNfBgRiQmxNpgylosWeCqkCdsxzUwsQc=
+
+Name: javax/xml/datatype/SecuritySupport$2.class
+SHA-256-Digest: cK8iJkaPyOd9t6+HcCruTUtlWk3fi9gf4sTAPreQiqo=
+
+Name: org/xml/sax/ErrorHandler.class
+SHA-256-Digest: KRVtsuyrRINNmBqyR8eRPyH6NmLzt7kEFpTlIWFSO1A=
+
+Name: org/w3c/dom/html/HTMLHeadElement.class
+SHA-256-Digest: aXLdXFuk6PQV64RMOFDvnTLyFq0MsTpQMUxGuqZFnck=
+
+Name: org/w3c/dom/html/HTMLFrameSetElement.class
+SHA-256-Digest: jI2aLIW7gFX2FnMZofAOr7Y5SmkjSk+O0dsvYlcN7dY=
+
+Name: org/w3c/dom/views/DocumentView.class
+SHA-256-Digest: aeJas/Z5b1fuONqI8BzGMIzPkpaprjoMrQs2nsvsDZ4=
+
+Name: javax/xml/transform/TransformerException.class
+SHA-256-Digest: NB5UZtDYXCz0VAQj7x2UBj17QCWGbS1OUNXX/Y47SAs=
+
+Name: javax/xml/XMLConstants.class
+SHA-256-Digest: Frfhn5NV952Z/OubX1oE7ai81OIcXcN/yNHyIAvDIR0=
+
+Name: org/w3c/dom/html/HTMLButtonElement.class
+SHA-256-Digest: gFgNfruQ8zNfbN/AROYWXHZR871JR1Kv1GNhZZ4DDC0=
+
+Name: org/w3c/dom/xpath/XPathException.class
+SHA-256-Digest: YqiwJK6na4FSdjJN8rEv1GxIQiL66YVWN93Cb0o5Klg=
+
+Name: org/w3c/dom/DOMImplementationSource.class
+SHA-256-Digest: DJmtT+MPeTbsrvjpjTUoxARBvK/jxPimI5n+AorkM04=
+
+Name: javax/xml/transform/TransformerConfigurationException.class
+SHA-256-Digest: rZ6QXEm3QiNhs3xSK527WQsdR0OOYkt1J2xp3zHftqg=
+
+Name: javax/xml/validation/SecuritySupport$3.class
+SHA-256-Digest: 9YEsMBR+jvePo22l5cs0onl/o+sUm/fNE8oPcEzi1Fc=
+
+Name: javax/xml/xpath/XPathFunctionResolver.class
+SHA-256-Digest: Pent+VN6szrS/AXE2ot9tuF91suhn49C7wTUWATmO6k=
+
+Name: javax/xml/stream/FactoryFinder$ConfigurationError.class
+SHA-256-Digest: ZKn5UdX4x09K+zuK352D/2Kg6mSNoz/x4g6y/7oRrvg=
+
+Name: javax/xml/stream/util/XMLEventAllocator.class
+SHA-256-Digest: yy4+QxcVmofQ9fbZAPM4Adj8lOnRTEFhVS1H/VoCQ4M=
+
+Name: org/w3c/dom/bootstrap/DOMImplementationRegistry$4.class
+SHA-256-Digest: KgkBEHl0qAz/pHc8nDxtqN+BYDr7k5vdPDO/gB6l2jE=
+
+Name: org/w3c/dom/html/HTMLTableCellElement.class
+SHA-256-Digest: nuXllBPIhvfvnHAEGqzjTwgk2TN9raf+PejGLwJa7Xo=
+
+Name: license/LICENSE.dom-documentation.txt
+SHA-256-Digest: 8IJXLmY+coeTZtilDP5iRBIc78EwAkONZkciQTwri18=
+
+Name: org/w3c/dom/html/HTMLLegendElement.class
+SHA-256-Digest: zUVrbMlLF8/2/K/EFzZJ6Fos3ybH6IY38k7mOBbV4Iw=
+
+Name: javax/xml/transform/FactoryFinder$ConfigurationError.class
+SHA-256-Digest: 2pNbTnPazVRXa5CxRb6EP8HozmXikN6w7KABoAFIZlQ=
+
+Name: javax/xml/stream/events/XMLEvent.class
+SHA-256-Digest: CmZ+7rTBn40EzGFJp0ta4NHXv65tAmll4alEOC1oePM=
+
+Name: org/w3c/dom/events/MutationEvent.class
+SHA-256-Digest: BDyor6ai1bzq/gLS2chsw+SIptSYkxmohMHdQES7zEc=
+
+Name: javax/xml/namespace/QName.class
+SHA-256-Digest: wcYBaeVqGbizBQ+hRRWd8d6Sa8q5Bj3rn//XMsD9iLM=
+
+Name: org/w3c/dom/css/Rect.class
+SHA-256-Digest: dzIGb1SWgw7DXS7oLQvyX43lDOQ0UmeV6rTNDm/6uuQ=
+
+Name: org/w3c/dom/events/Event.class
+SHA-256-Digest: 0ewwEPkqL03IXRqVbwLpnBgC6Q3Ez0JZj6iszFiKJpM=
+
+Name: org/w3c/dom/html/HTMLCollection.class
+SHA-256-Digest: tjFtPXeFz/wuoxC7HCmSK2quSeL8G+vlnns1rhvDenI=
+
+Name: javax/xml/xpath/XPathExpression.class
+SHA-256-Digest: /9m97rGUvJS0VMFBTnDdYqmZAi9KTmE1mbbNsW3aPsY=
+
+Name: org/w3c/dom/NodeList.class
+SHA-256-Digest: TO0djZfBL5g9pdySnr7F7OnnpJMVhIjdXKrFMNpJwiE=
+
+Name: org/w3c/dom/stylesheets/LinkStyle.class
+SHA-256-Digest: 46HVFd9sw+FVIjgU2N0rNAfD6YvTwGW1buJGQZIQzeQ=
+
+Name: org/w3c/dom/DOMImplementationList.class
+SHA-256-Digest: sbRBVDLKTTf/LUQ8uXCsxpxh7U6qysC8TiBIqBeu2aI=
+
+Name: javax/xml/datatype/FactoryFinder.class
+SHA-256-Digest: 6nOlSlqk5NT93u/7LM4THoHUMv+Ir4VU5vwzihWkHH8=
+
+Name: org/w3c/dom/html/HTMLBRElement.class
+SHA-256-Digest: i4KaDmCjtmvhah8JdRMQBjO7e+QYe2tG/enQvyf3xic=
+
+Name: javax/xml/stream/SecuritySupport$1.class
+SHA-256-Digest: UMF2E1nUmYNLV38rkx0b+F9mkpnAQvMGMfBUqs09ATY=
+
+Name: org/w3c/dom/css/CSSRule.class
+SHA-256-Digest: 7bKyraA4SXLnglla4d1mEgkbUAZwJ6KwEjxAI2ywkS0=
+
+Name: javax/xml/stream/FactoryConfigurationError.class
+SHA-256-Digest: Vfk2puBZwlX71tQQQu0SNd1zIzGGmoRycLcR4yA2REw=
+
+Name: javax/xml/xpath/XPathFunction.class
+SHA-256-Digest: H3G3+QjHGOqQj5Bd5MVJws3UPsrpNdVLUbnW5FlXfFY=
+
+Name: javax/xml/transform/stream/StreamSource.class
+SHA-256-Digest: eRQjdsPy7F+ZcnyFcjG/Ftb9VcvEtuMobLiIDVcL9YM=
+
+Name: javax/xml/stream/events/Comment.class
+SHA-256-Digest: T3HaniQlJA8J5QUp/bcsUZAANhsXi62H3jVz7Fn+x48=
+
+Name: org/xml/sax/helpers/ParserAdapter$AttributeListAdapter.class
+SHA-256-Digest: i3ofmeaUwSvEDMvJG65+s7/spZxDcVMHeG8dunUPct8=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: 05bUUxMs38H0y0597MKl8V8uwuvaN1si171BnrsDOuI=
+
+Name: javax/xml/stream/events/Attribute.class
+SHA-256-Digest: 3pDSvBov/jOYeak533OaLfUds1Bqpz7d6Cty7AvMqw0=
+
+Name: org/w3c/dom/ls/LSParser.class
+SHA-256-Digest: l+PNCNtNBNCt7RmFzj6ozagjRRjKTTY+YDbu/1y5f34=
+
+Name: org/w3c/dom/html/HTMLLIElement.class
+SHA-256-Digest: /dVmjzwfGPH6L+3gMIGAjUenpokK2tglxoUa56fj5zM=
+
+Name: javax/xml/stream/XMLEventReader.class
+SHA-256-Digest: JvUMY9iaWcahvuc2JIkZTsBGE1iZ0nGqiZOJsp7IvDU=
+
+Name: javax/xml/transform/SecuritySupport$1.class
+SHA-256-Digest: jEqpf4pBAhH3y1orKNFRNSGbI3wOGQjfJTs78caytxA=
+
+Name: javax/xml/xpath/XPathFactory.class
+SHA-256-Digest: 4lijdibZcjwkOh/vhOaWm5LInCovoTorffMO8KAEYNg=
+
+Name: javax/xml/validation/SecuritySupport$4.class
+SHA-256-Digest: +YCTAziatoA1k0DoeqYowCCaRYbeFndiInReSz8skyg=
+
+Name: javax/xml/xpath/SecuritySupport$7.class
+SHA-256-Digest: Uq9G+SKO2XwBk0SuM93c6gZ5dCiP+uTrP0My7uMQZL8=
+
+Name: javax/xml/stream/events/StartDocument.class
+SHA-256-Digest: VvFrFmQgBJJAXOxigX4WF6DPkWOSSdNjIshaWBtnGSg=
+
+Name: javax/xml/stream/XMLStreamConstants.class
+SHA-256-Digest: 6BPcJKyCVeg7pD1epllR/1vByd0WP3PWoSCX2ruwbz4=
+
+Name: org/xml/sax/AttributeList.class
+SHA-256-Digest: pEdNt0Y3rS31XFGlHC8icC4d/5LfzCLzU0Z9Y1eln4Q=
+
+Name: org/w3c/dom/Text.class
+SHA-256-Digest: bQuRxDD28wMBxoW6w5ThP9ryXrr4ri9uRTTreaVGNg0=
+
+Name: javax/xml/datatype/DatatypeConstants$Field.class
+SHA-256-Digest: m+JjwG2IKxURLk8Tm1iHWdSp3477yfwc+mBF89topz4=
+
+Name: org/xml/sax/helpers/NamespaceSupport.class
+SHA-256-Digest: VAN1LF1yPbSovM7wslMli2uunmcBQI98tJPbid9OCPs=
+
+Name: javax/xml/xpath/SecuritySupport.class
+SHA-256-Digest: 5NEYHgOTZx9eNfn7SNXvsYzZn+o0DhghVshubbz3Gbo=
+
+Name: javax/xml/parsers/FactoryConfigurationError.class
+SHA-256-Digest: wkUqE/Spu0Vch6NLEgGslazqt+l1hXmfB1C1Fo2a8Kk=
+
+Name: license/NOTICE
+SHA-256-Digest: 0BytQQ24xi4hqHK0lw1/3CGwy+lGdpsJsu24OVscAts=
+
+Name: javax/xml/transform/dom/DOMLocator.class
+SHA-256-Digest: LWIWrMSMCs9NELdUGnGrjCp/vSuxQxPVlIcVJ0+t6gM=
+
+Name: javax/xml/xpath/XPathFactoryFinder.class
+SHA-256-Digest: sAj8di3Pfknv2OnH4o7AmT+SpXk7NVNPhlqZodojzRg=
+
+Name: org/apache/xmlcommons/Version.class
+SHA-256-Digest: +4rgMb3vfFDDF7Hc2xhz7SMeEdoDeOH0NHM3Z0+aBJg=
+
+Name: org/xml/sax/XMLReader.class
+SHA-256-Digest: cD3nsCEGmM45mJ+ypqGcHJUDPOPJCEbLNZRJLbNrwmc=
+
+Name: org/w3c/dom/DOMLocator.class
+SHA-256-Digest: SDeY1rc5DbUfvy/Q1XiZkb6i6cg4CYjN3BKw/yIuiBk=
+
+Name: org/w3c/dom/html/HTMLElement.class
+SHA-256-Digest: mCuNBtE0dGJjcW7iLRHpSOM+hGXlcz1/BR6gHZr7dFo=
+
+Name: org/w3c/dom/Comment.class
+SHA-256-Digest: bMG+LOJCxwl0K14WmIOhyQNPUkX3P0IMk4pNgtTmGz0=
+
+Name: org/xml/sax/ext/DefaultHandler2.class
+SHA-256-Digest: jnXzmMRV+LlgnPPHgqJ7V5mTjq0N3zxs7DKB75FZE6Q=
+
+Name: org/xml/sax/Attributes.class
+SHA-256-Digest: h6KGXFVIcFPoB4yZ1LvJP6feJ7M01NGgjYkhcJmrnjc=
+
+Name: org/xml/sax/SAXException.class
+SHA-256-Digest: tZ4+mf3KcSclvb83I5FvG6cUVIxt9wln9hd/vBNHxZw=
+
+Name: javax/xml/parsers/DocumentBuilder.class
+SHA-256-Digest: Z0W0M0yAFz8aPHUx8zYGo58bFq9SoHCDWKaT20yQF7c=
+
+Name: javax/xml/xpath/XPathFactoryFinder$SingleIterator.class
+SHA-256-Digest: NT/6D6JxgO5ocY8CJ74A0fgVRtQD2ys9vmgwzap58Kg=
+
+Name: org/w3c/dom/bootstrap/DOMImplementationRegistry$3.class
+SHA-256-Digest: vVUmz0jCVQ1KhbG2/th/9RRaC/NWUefOPfcHx7GwUBQ=
+
+Name: javax/xml/xpath/SecuritySupport$1.class
+SHA-256-Digest: pTXqTR4LFkPOUvpW18tx+yo9LUs4EuR1/tkDrbMOBdI=
+
+Name: javax/xml/parsers/ParserConfigurationException.class
+SHA-256-Digest: CUiEpFwTVlK/jpUkFKc25qY2ZHy5+94Rss9/jaiVKLk=
+
+Name: org/w3c/dom/EntityReference.class
+SHA-256-Digest: x7QRv/0cVUj8txMWfBtT+Y4DVdlvFTFvgRiQ14lQmCI=
+
+Name: javax/xml/datatype/
+SHA-256-Digest: GvZ2FWTm5X9zi3GoU7vwkX1K8uqz8v2T+4Ce3eSPrzw=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.xml/pom.properties
+SHA-256-Digest: kaNSDL3yUako2WUlxFCGLy1P+6Hy6tmt7dUhHS9D8Ps=
+
+Name: org/w3c/dom/html/HTMLAnchorElement.class
+SHA-256-Digest: F0ELVAT7Q+vCHJcDyxa4TfYuJF8BGdWKb0U7PlDdbm4=
+
+Name: org/w3c/dom/ls/LSSerializer.class
+SHA-256-Digest: K548tVeDgDY+9R7FBIKO7rQHj7IZ/ODAocKP6qGw5+U=
+
+Name: javax/xml/parsers/SecuritySupport$2.class
+SHA-256-Digest: f0YQMiGWHaekd0GqoYKxL5ZLMP7aT2v+RMbQry8Rgf0=
+
+Name: javax/xml/validation/SchemaFactoryFinder.class
+SHA-256-Digest: oMnbcMt4b32BL1zA2R8JH2RIs/e6DQu64dU4+OYZVRM=
+
+Name: javax/xml/parsers/
+SHA-256-Digest: JGUF9jyCEypbHPjP595/h43mAQog1XmSmYBbUwqvg3s=
+
+Name: javax/xml/stream/SecuritySupport$2.class
+SHA-256-Digest: Qmdzwt9hq9vNId7ucgB/UUjiJYIlcYWo3S6K+vy+SoE=
+
+Name: org/w3c/dom/html/HTMLMapElement.class
+SHA-256-Digest: vPZ85+zIFUKxFtIlNV0gp2PBCExwZN+InnCvtvtOa2A=
+
+Name: org/w3c/dom/ranges/RangeException.class
+SHA-256-Digest: NX1S/7m5Zjn0YVuR8xOnMJMrDNG0DLXpKPGtIrBlQhk=
+
+Name: org/w3c/dom/html/HTMLHeadingElement.class
+SHA-256-Digest: TeMv2I3a2mYWqlnKMeZWm1AQzAuyHACW5nTIuLbBzDQ=
+
+Name: javax/xml/transform/ErrorListener.class
+SHA-256-Digest: WYNShByM985P9WjpGkMhdwbxoJC5/Llbl1ynqNFOcjw=
+
+Name: org/w3c/dom/css/CSSStyleRule.class
+SHA-256-Digest: zOByclmMxTQhqxgq2DQz1pt3lTcPLdBb5GDoZc9+SqE=
+
+Name: javax/xml/parsers/SAXParserFactory.class
+SHA-256-Digest: jP3FF/noXLktJ+OqjPm30wk4Nxz+hpATc22GqIQ/FEQ=
+
+Name: javax/xml/xpath/SecuritySupport$8.class
+SHA-256-Digest: +Tw40JXMxNBJrjHyq6Nn+Y3mASmAJVgvAwwewOkmN6M=
+
+Name: org/w3c/dom/traversal/DocumentTraversal.class
+SHA-256-Digest: sgVR1wbVSFSxe+GlU4gteFBZdBEyWpVtpTxiZ4Kv7DE=
+
+Name: javax/xml/transform/sax/SAXSource.class
+SHA-256-Digest: hS1/5teKKXu78Poau45iIMxQ+9ejTpf/wBjgmmE4QaE=
+
+Name: org/w3c/dom/DOMConfiguration.class
+SHA-256-Digest: 3XKHgLQHJBVUaiDmNc9fsCrglaWaRZvk/J0gMydL580=
+
+Name: org/w3c/dom/UserDataHandler.class
+SHA-256-Digest: 4FzBrgQ5vwaQco6ouvu6VyZUUpb/2siloCCjCkw9NZE=
+
+Name: org/w3c/dom/html/HTMLOptionElement.class
+SHA-256-Digest: mofjgx7Sr5EZy/rYRUdcmntGGyQdRr/UmEvEfz8m9H4=
+
+Name: org/w3c/dom/ls/LSOutput.class
+SHA-256-Digest: 7V88tQWHiOCY8oeZ3o0JhHsfF8AT1aHPeQtQ81W97I0=
+
+Name: javax/xml/namespace/NamespaceContext.class
+SHA-256-Digest: EPwJDL4NDGW1YP9AXR4hAlc2eXUTx2/6JDmqKm1+3Y4=
+
+Name: org/w3c/dom/traversal/NodeIterator.class
+SHA-256-Digest: tRlFPpNA1XAFXmniqOq88yIX+inpt55Fo7M2H3W9y0Y=
+
+Name: javax/xml/xpath/XPathVariableResolver.class
+SHA-256-Digest: GC2udsjUqGPTJ0kQ1sQiY8SeKHBRsz39t5/SVkLk9LY=
+
+Name: org/w3c/dom/css/CSSFontFaceRule.class
+SHA-256-Digest: MsbxAhDnK9Bzq7E8npu/qoIS8SjzsQSszcZNrXEtkRg=
+
+Name: org/w3c/dom/css/DocumentCSS.class
+SHA-256-Digest: nr8HauFkk26V2vYJClajX2XqAMoxDGzxan93w8lfV3Q=
+
+Name: org/w3c/dom/Node.class
+SHA-256-Digest: pXKl+QIjR9XYt7kC+FoN8bl2b9BgJK/OvEqLHThfG4M=
+
+Name: javax/xml/namespace/
+SHA-256-Digest: 58EHjLY6PgTfhC8pbEMSz51rN3Vjk5kHoCkpNpx3ypM=
+
+Name: org/w3c/dom/html/HTMLParamElement.class
+SHA-256-Digest: LFwOMCfk1pxSapzKBZGgzyD5IyHkf5r6xApGu2gZr/E=
+
+Name: org/w3c/dom/css/RGBColor.class
+SHA-256-Digest: SvktyZuUBAHXsxLtXqIgSpmByHxlyVcYGxX6CY2GVhw=
+
+Name: org/xml/sax/ext/Attributes2Impl.class
+SHA-256-Digest: Z34CPZ71F0ElubdyWyEPjnWGX2RWyeGBnPNJlmWBW7g=
+
+Name: javax/xml/stream/Location.class
+SHA-256-Digest: OU81u0bW4A17OGu6jFAR0fE3+zgzpbH+vGbeUN9QkeU=
+
+Name: org/w3c/dom/html/HTMLScriptElement.class
+SHA-256-Digest: 7e+nvmeteHmg8SbZ52M6Zk2F4XQgCVxpWPrPU8ZClK4=
+
+Name: org/xml/sax/DTDHandler.class
+SHA-256-Digest: JxCjHwN1X2rULvSPW+ZXnhwPi2qH4mCiNaljXF3fWwc=
+
+Name: license/LICENSE.dom-software.txt
+SHA-256-Digest: NOKvEansbdJMB5zvIaPWN/2855d9LslUxyutASLM9Rw=
+
+Name: org/xml/sax/EntityResolver.class
+SHA-256-Digest: ViOT/DqXs0rWIN5KzzKYzmGIb2jY9dfcRA1RfzSkbA8=
+
+Name: javax/xml/stream/events/DTD.class
+SHA-256-Digest: KZoBlFlC4PhuoSdzqDuQTFjhZtOEieJuBvcl4NXAe5s=
+
+Name: org/xml/sax/DocumentHandler.class
+SHA-256-Digest: LczcfOV4Ls5+tOAFkFl6S25gV3jeo9eTcxduLY328FU=
+
+Name: org/w3c/dom/events/EventException.class
+SHA-256-Digest: H2qG9oo9z3wfrfaYkXAVilb3xtVdmR71bBnEjBDwEXk=
+
+Name: org/w3c/dom/html/HTMLTableSectionElement.class
+SHA-256-Digest: F/6YVgnt1DlhVNY/Gt1my379OTbiW0uce2yUK+iBeAA=
+
+Name: org/w3c/dom/traversal/TreeWalker.class
+SHA-256-Digest: OiOKtL7H4+AfCVhEyOV5BjmMhIn5dBo1gaFr3ljBvII=
+
+Name: org/xml/sax/helpers/DefaultHandler.class
+SHA-256-Digest: 1f051+32YIhG8EDnhkBrAdkSJ2p1Lq9fI02FQvBuvdA=
+
+Name: javax/xml/transform/Templates.class
+SHA-256-Digest: wDtw8vJNfA5uvcJBaCYXHXrWjOVXWI9IK3ax25wQEAM=
+
+Name: javax/xml/xpath/XPathFunctionException.class
+SHA-256-Digest: uFxR2alqFDcsTjNazlQ119xLjho5ilwYoDNJs4f5fXk=
+
+Name: org/w3c/dom/css/CSSMediaRule.class
+SHA-256-Digest: 4uVbz/qKcl73Ffe1HKyN48oyFdNaZ7H+DdhQJGFKWb0=
+
+Name: org/w3c/dom/stylesheets/StyleSheetList.class
+SHA-256-Digest: pfQfEAm6ui0FwVZli7UEV6dQa5z3cvQDig1ode5oQVs=
+
+Name: javax/xml/parsers/FactoryFinder.class
+SHA-256-Digest: PRY3wHV/I94DAlQvF/zuHVuXfwI2VTqT8rj1embyiCw=
+
+Name: org/w3c/dom/ls/
+SHA-256-Digest: F6SbIFYgk0GuliVQn1ngG0xbxEfirhvbLCoodX5aaO8=
+
+Name: javax/xml/stream/events/NotationDeclaration.class
+SHA-256-Digest: LC+QH6lzqLHKqfWA5Rh6vu4rsCLlil+QwXWztO/gdBM=
+
+Name: javax/xml/stream/events/StartElement.class
+SHA-256-Digest: KkfRsBnZuB5oymH09ojQ1ZfAqqFiG+N+Y6KIOkdf/Ss=
+
+Name: javax/xml/stream/XMLStreamReader.class
+SHA-256-Digest: /QSlwCS5TA77xVDLpuH8OzzL31a8FtGhud/tY5vRX0Q=
+
+Name: javax/xml/xpath/XPathFactoryFinder$1.class
+SHA-256-Digest: 5CWyuo9Rvy/rF5XApV8ems1yIop6L7AwXS1eDm+xofY=
+
+Name: org/w3c/dom/html/HTMLTextAreaElement.class
+SHA-256-Digest: k3aCfqEmBcRd60potCyCdEWHlR5cRkLMoANyZ4SlH08=
+
+Name: javax/xml/datatype/Duration.class
+SHA-256-Digest: kxRD8L6peDsR+BRqMuN1vUgeKQ8YVKdC2drFcRsTD68=
+
+Name: org/w3c/dom/events/EventListener.class
+SHA-256-Digest: ap3ZOg2OH8AfRbqhneCHGxo1xARE3Ybzc3fWUs3oGDE=
+
+Name: org/w3c/dom/ls/LSProgressEvent.class
+SHA-256-Digest: qYQ6MPco4Mh+7qs3NzKS5cLgzeqGgNEnapRDTeuBFiY=
+
+Name: org/w3c/dom/css/CSSImportRule.class
+SHA-256-Digest: BuUywzea6j0Qn3H19M+4IzHaffKxKYIWYgvXyl7Hxto=
+
+Name: org/w3c/dom/css/CSSCharsetRule.class
+SHA-256-Digest: q13T0hFx6J+JMVEpAmLlDvl/E3kZ/ka1BZUQeaV8qns=
+
+Name: org/w3c/dom/Document.class
+SHA-256-Digest: 2J2OJUuT6TythaMf/H6htUw1hvP9Y/asT8AxJ8Zclqg=
+
+Name: javax/xml/validation/SecuritySupport$2.class
+SHA-256-Digest: naa5SZCNPyi1B9SrwaSGJo+nF1hJzEa4c29mzRSSecI=
+
+Name: org/w3c/dom/html/HTMLHtmlElement.class
+SHA-256-Digest: 4u+X30fu4bCk5C+dT++xJUgQD2DB7S6gGQQQL9iFw5k=
+
+Name: javax/xml/transform/stream/StreamResult.class
+SHA-256-Digest: OTX2Z/lYQdiNG5rAjzXBuRiVpU7uu8YWVencZE8H3nw=
+
+Name: org/w3c/dom/ls/LSSerializerFilter.class
+SHA-256-Digest: oeUevjw8SuGi5w+zeeXlhoNDMtG/wrIc/Bf/fNrWsGY=
+
+Name: org/w3c/dom/DocumentType.class
+SHA-256-Digest: sCeo7Vc+B34ayf7n3eM7n9FPxcOsVxnFmlsv+mMceis=
+
+Name: org/xml/sax/ext/DeclHandler.class
+SHA-256-Digest: VU3fTg6ZJmaSUxsLxnVDJasqtwElGvf9YsrZZtzHt8A=
+
+Name: org/w3c/dom/html/HTMLQuoteElement.class
+SHA-256-Digest: KV8CgaD+T9MmzSfA7cfN7yYFgxmXGMDMIL87WzInc40=
+
+Name: org/w3c/dom/css/CSSValue.class
+SHA-256-Digest: jLobjckzgBymvFcoIJodQ7Z6U26ngiEC/kS9k7h6nfg=
+
+Name: org/w3c/dom/CDATASection.class
+SHA-256-Digest: ZvyB0Q3+kTqbdz25ZLBXNG5E0SscWfPvqQfKrJfHP3E=
+
+Name: javax/xml/validation/SchemaFactoryFinder$2.class
+SHA-256-Digest: gqfXvnb22L1vUq2Lfb+eexKA5S+WDz6+UAIw02dS6CU=
+
+Name: javax/xml/xpath/XPathFactoryFinder$2.class
+SHA-256-Digest: 2dL7fxRo7hxgXsLJEsXA7IHj5Q/WKjuUHJBKONUDWeI=
+
+Name: javax/xml/stream/util/StreamReaderDelegate.class
+SHA-256-Digest: yNtfj1Z5nDlgIUMNO6JruP3zx7B/8311972fNvpOJMQ=
+
+Name: org/xml/sax/helpers/XMLReaderAdapter$AttributesAdapter.class
+SHA-256-Digest: EyZZHea+q7+aCJ7uSwH3xrvjqEha3TRvsVOV7kcQU9M=
+
+Name: org/xml/sax/Parser.class
+SHA-256-Digest: uaQv02HHiyHGDt0cPYgMADJGPwtWhbO/nckb4CMlkUY=
+
+Name: javax/xml/transform/Transformer.class
+SHA-256-Digest: LOo/9HVCHrLzWVjMh4+d2HWPNqJZoE71KoU7pHPevP4=
+
+Name: javax/xml/validation/SecuritySupport$1.class
+SHA-256-Digest: QdqDazsN38SsIOgk6MrrNqiTUG+8aqIIhu/YWA0hCK0=
+
+Name: org/xml/sax/ext/EntityResolver2.class
+SHA-256-Digest: fi5uay7jITdfXDqrX4Ay+FXRQvm95XOt3Xmgd5Spw7k=
+
+Name: org/w3c/dom/xpath/XPathNamespace.class
+SHA-256-Digest: y0/27EDP0yIXyJ88MxlOZQy/eXOBpXMBGQEErSHt9pY=
+
+Name: org/w3c/dom/xpath/XPathResult.class
+SHA-256-Digest: bERO8eWPtORGFjEoxXgctQJ7NHc3lFVnkAVlYfSJhtM=
+
+Name: org/w3c/dom/html/HTMLTitleElement.class
+SHA-256-Digest: PXUzLt/iLCojz6spFW3q9fpnomGfiz61f0UtGa3V/7w=
+
+Name: javax/xml/stream/XMLStreamWriter.class
+SHA-256-Digest: jQ+oxEQeQSuSYmQdLTbYQiStg54ndH4uS8DskSUbdQs=
+
+Name: javax/xml/validation/Validator.class
+SHA-256-Digest: Ip7TJQVBymukJ2cgLyywAogel96YLw/aXBoR89vICyU=
+
+Name: about.html
+SHA-256-Digest: RDSiuf/Cor5/tqeDscqVw5CjWM0Q9jh8Lcdc/jFdBOE=
+
+Name: org/xml/sax/XMLFilter.class
+SHA-256-Digest: Xbi+FMhOwCE+qjrGpFjFG7QWtdx0eaLrM64+7lUSxmA=
+
+Name: javax/xml/transform/sax/SAXResult.class
+SHA-256-Digest: kjZggdzFVr1Ck5rwCcjLy0zD9ijNoHuzJwGXpfyTKBk=
+
+Name: org/xml/sax/helpers/XMLFilterImpl.class
+SHA-256-Digest: K6H3sQ/ysJsu7llHMjpYEY/K1IE0KuH4BpLj1/nn1ME=
+
+Name: org/xml/sax/helpers/AttributeListImpl.class
+SHA-256-Digest: Lpw5Eo33qZu8GgESL9odUge+GIB7dJ0duiT3/UqEiwM=
+
+Name: javax/xml/stream/
+SHA-256-Digest: +2jjrFM8/TrdwS5Wih9ysHePOqCifjor+6KfdqIzyoI=
+
+Name: org/xml/sax/
+SHA-256-Digest: Lkw+T9WBxQfMv+tLfyUAy9ZZDwwRqiedCeTNn6gZ5ss=
+
+Name: org/w3c/dom/html/HTMLSelectElement.class
+SHA-256-Digest: 5S5FsfYXEFJH45wO2xqgwWO0HnnRTSUOFu63OBcigDU=
+
+Name: javax/xml/stream/XMLReporter.class
+SHA-256-Digest: O9yRgoNgcRWgMvkUydre0ao8tLFYrvWWxlXrCC8HhF8=
+
+Name: org/w3c/dom/html/HTMLStyleElement.class
+SHA-256-Digest: Vs3ysGi+X+3UlLkAkZON7xNm8MbYJsmnywo98HXT+48=
+
+Name: license/LICENSE
+SHA-256-Digest: a3zIc+EfityAsdg6VI07u8MR3JmElVzXTyDl89IjMUU=
+
+Name: org/w3c/dom/css/CSSPageRule.class
+SHA-256-Digest: bSPo6iWPEu7i1GWgt4DtUirSXDVHsmDvrnXIho6ywIg=
+
+Name: javax/xml/datatype/DatatypeConstants$1.class
+SHA-256-Digest: Ki3atG5uXW7Ajq2IHSg1BFnu074DIuwipuPxlXXF438=
+
+Name: org/xml/sax/helpers/ParserFactory.class
+SHA-256-Digest: II1cQicrUPsBY2VXcRqO55qx2DGjd178ACdmUtCTgc4=
+
+Name: javax/xml/validation/Schema.class
+SHA-256-Digest: YvDDsaL2EjfzpbFHGeudF1aq7WFmXqWKDCmArShDqVw=
+
+Name: org/w3c/dom/html/HTMLDirectoryElement.class
+SHA-256-Digest: 7q/MaPTwlidL+/CIvbuuNUKjSP67rOy44L4k1mRAgiI=
+
+Name: javax/xml/datatype/DatatypeConstants.class
+SHA-256-Digest: YiK/NO8qbUje2EhwnHBpJtq++QC5UpZ0ZgSCXneQSOw=
+
+Name: org/xml/sax/ContentHandler.class
+SHA-256-Digest: en0fJojtwAzLij1KlDFegzktq30KYEBRt0ekwL1aqHI=
+
+Name: org/w3c/dom/views/AbstractView.class
+SHA-256-Digest: /xhBuuStRJuSPjl6AS2feX7geawcGuTUA/menPTYclY=
+

@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+<<<<<<<< HEAD:autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/share/arxml/per/persistency_ucmm_application_design.arxml
+=======
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
   <AR-PACKAGES>
@@ -36,3 +40,46 @@
     </AR-PACKAGE>
   </AR-PACKAGES>
 </AUTOSAR>
+<<<<<<< HEAD
+========
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+              <SHORT-NAME>ucmm_database</SHORT-NAME>
+              <MINIMUM-SUSTAINED-SIZE>10</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY>NONE</REDUNDANCY>
+              <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+              <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+              </DATA-TYPE-FOR-SERIALIZATION-REFS>
+            </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RootSwComponentType_ucmm</SHORT-NAME>
+      <ELEMENTS>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>SWC_UCMM
+          <SHORT-NAME>SWC_UCMM</SHORT-NAME>
+          <PORTS>
+            <PR-PORT-PROTOTYPE>
+              <SHORT-NAME>ucmm_db_port</SHORT-NAME>
+              <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/ucmm_database</PROVIDED-REQUIRED-INTERFACE-TREF>
+            </PR-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+>>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04):autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/share/arxml_integration/Persistency/persistency_ucmm_application_design.arxml
+=======
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)

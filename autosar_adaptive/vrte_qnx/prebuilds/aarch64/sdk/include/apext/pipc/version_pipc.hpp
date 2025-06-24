@@ -32,7 +32,11 @@ static constexpr int PIPC_VERSION_PATCH = 0;
 static constexpr char PIPC_VERSION_STRING[]
     = "pipc_version12.12.0";
 // coverity[autosar_cpp14_m3_4_1_violation] Header structure is defined centrally in ADR_BINARY_VERSIONING
+<<<<<<< HEAD
 static constexpr char PIPC_VERSION_CONTROL_ID[] = "42d9a289fe5f909277b7974587c7e27cbdb68726";
+=======
+static constexpr char PIPC_VERSION_CONTROL_ID[] = "088ea99612fe97fc06e8a63e89cae19a806b75f0";
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
  
 /// @brief Access version information of ara-com
 /// @return VersionInfoView

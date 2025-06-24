@@ -62,7 +62,11 @@ constexpr static const char* buildtype_string() noexcept
 
 constexpr static const char* commitid_string() noexcept
 {
+<<<<<<< HEAD
     return "e99ea65d85609894cc1163ab176a396561ce44db";
+=======
+    return "698c8839cb4ccf9c17ab44475d326b2a2f13e407";
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 }
 
 constexpr static const char* version_info_string() noexcept

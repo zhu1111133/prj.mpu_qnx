@@ -18,7 +18,11 @@
 #define LIBRB_ARA_TSYNC_VERSION_MINOR 2
 #define LIBRB_ARA_TSYNC_VERSION_PATCH 4
 #define LIBRB_ARA_TSYNC_VERSION_STRING "6.2.4"
+<<<<<<< HEAD
 #define LIBRB_ARA_TSYNC_VERSION_CONTROL_ID "fbd4a090ab2405523ce9a1d25820929b71b01c93"
+=======
+#define LIBRB_ARA_TSYNC_VERSION_CONTROL_ID "d94761c8381e947cfb5bcea1df1d1de13ab61e0d"
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 
 namespace apext {
 namespace tsync {

@@ -8,7 +8,11 @@
 #define ARA_CRYPTO_VERSION_MINOR 6
 #define ARA_CRYPTO_VERSION_PATCH 5
 #define ARA_CRYPTO_VERSION_STRING "9.6.5"
+<<<<<<< HEAD
 #define ARA_CRYPTO_VERSION_CONTROL_ID "343d0ca3cb7849168745df738a333113e0ce9764"
+=======
+#define ARA_CRYPTO_VERSION_CONTROL_ID "0a45ed194da843c1efb069fc564683463c991390"
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 // clang-format on
 
 #include "ara/core/extension/version_info.h"

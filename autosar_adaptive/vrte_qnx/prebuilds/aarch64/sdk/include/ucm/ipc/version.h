@@ -37,7 +37,11 @@ namespace ipc {
 #define UCMS_IPC_VERSION_MINOR 15
 #define UCMS_IPC_VERSION_PATCH 0
 #define UCMS_IPC_VERSION_STRING "ara-ucms-ipc_version4.15.0"
+<<<<<<< HEAD
 #define UCMS_IPC_VERSION_CONTROL_ID "5d82fcf397f68c11bfac63ae20b87c60009586ee"
+=======
+#define UCMS_IPC_VERSION_CONTROL_ID "6d32ed31cb8a0b08a2b65d509adcbfb58323049b"
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 // clang-format on
 
 constexpr static const char* project_name() noexcept

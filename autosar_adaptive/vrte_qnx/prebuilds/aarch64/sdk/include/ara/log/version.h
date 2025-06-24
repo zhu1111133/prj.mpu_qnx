@@ -18,7 +18,11 @@
 #define LIBRB_ARA_LOG_VERSION_MINOR 6
 #define LIBRB_ARA_LOG_VERSION_PATCH 0
 #define LIBRB_ARA_LOG_VERSION_STRING "5.6.0"
+<<<<<<< HEAD
 #define LIBRB_ARA_LOG_VERSION_CONTROL_ID "8d2f305351d92a1150e591964d27d292a93f2be0"
+=======
+#define LIBRB_ARA_LOG_VERSION_CONTROL_ID "46448bfbf60de7baf18c7c33cad0d240d0b9fcbe"
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 
 namespace apext {
 namespace log {

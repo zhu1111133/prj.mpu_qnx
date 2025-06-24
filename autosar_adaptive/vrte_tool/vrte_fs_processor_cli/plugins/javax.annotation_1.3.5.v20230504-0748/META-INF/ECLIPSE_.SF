@@ -1,0 +1,76 @@
+Signature-Version: 1.0
+Created-By: 11.0.18 (Eclipse Adoptium)
+SHA-256-Digest-Manifest: V2VMgJlZ9jITvj6E7gA4g8AW5zDhlVrg+rgLIr/ukz8=
+SHA-256-Digest-Manifest-Main-Attributes: EDpVAmRX/j4VYNKC9Uu8+wDwIO/Q+79
+ YRBI94D5/Pd8=
+
+Name: javax/annotation/ManagedBean.class
+SHA-256-Digest: tdS1U6eBIbAbiKQmTi72nIlIPG+9Ej7oFp9x+JXSaKw=
+
+Name: javax/annotation/PreDestroy.class
+SHA-256-Digest: O7Qkf2wQ4vAEwBClfNB6KlV/JTWeig5XOEzR2DeJ6kY=
+
+Name: about.html
+SHA-256-Digest: D3AqcJT9SDQtqt8PW0ki03Cye0pFaUIyX0PdsWPVuD4=
+
+Name: javax/annotation/Resource$AuthenticationType.class
+SHA-256-Digest: zvzPn5Y3zhdl6lllXCmVC4ZxClHDPld9Vbjvd3YUoPw=
+
+Name: javax/annotation/Generated.class
+SHA-256-Digest: NvDA8axKf3/Gg4mG7VnnF8NP5CF+YFg79zWHRZhu6Qs=
+
+Name: javax/annotation/security/DeclareRoles.class
+SHA-256-Digest: nua7+jtPOP5CsyU7YRC6nB0rd9P1wjzRuUptL+0bjm0=
+
+Name: META-INF/LICENSE.md
+SHA-256-Digest: ceEu6lyxoMAPvkD2+HGnT690pkftrXZ4j2ZDgl6TxAQ=
+
+Name: META-INF/NOTICE.md
+SHA-256-Digest: Xgwyr/rW2uU1Q2KiMVOGR/+ArdJN+entHMOWQhsJmwc=
+
+Name: about_files/EPL_2.0.html
+SHA-256-Digest: iDtlbBhozndyU+y7EJDl6ki08yd1sYaTI96pqrtIGAc=
+
+Name: javax/annotation/Priority.class
+SHA-256-Digest: Jxrazvl9wEFgba1XUK2rZwFzlWB75ZSA8nBkHUUpYJ4=
+
+Name: javax/annotation/Resource.class
+SHA-256-Digest: qjIGj5WkNNz5x2KkxidiJzjNfmwuwepCPbottIU67Zk=
+
+Name: javax/annotation/security/DenyAll.class
+SHA-256-Digest: opyYsjuuxpbGANOhsIbxYzf1/7fD64EzyoQr1f1J94Y=
+
+Name: about_files/GPL2_W__CPE.html
+SHA-256-Digest: 9dtFoDRCx8P2Ev1ZWyG6b02WZAm+EYhxBa5+59XaWCw=
+
+Name: javax/annotation/security/RunAs.class
+SHA-256-Digest: SyUmInpUp+0Wi4t873N7vA5PSgROxyRYBNMJTC9i+s0=
+
+Name: javax/annotation/sql/DataSourceDefinitions.class
+SHA-256-Digest: H1TvoR/gy/Pn5+NwMI7gVuRPKrUiqgo2zCo7g1UJGWw=
+
+Name: javax/annotation/security/PermitAll.class
+SHA-256-Digest: 5spswBqliF+t5J7hOuY28LRKhXZN48potdF59RjyfzI=
+
+Name: javax/annotation/security/RolesAllowed.class
+SHA-256-Digest: /3SM8M3F5A7Lmio7jKRFNkIO3AbIyHoETVH9+nwV3AU=
+
+Name: javax/annotation/Resources.class
+SHA-256-Digest: P+WePQvYvMhIx+/i4bri5IRKmDEJg1MJylKrGdqUfuM=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.annotation/pom.xml
+SHA-256-Digest: IA8AV2ZyDkgtSPE3a+pzz/CBP9a5VrMH6LzkyZkqowo=
+
+Name: javax/annotation/PostConstruct.class
+SHA-256-Digest: in45i/VsryfQrgiIeawQL6KeUHLfAmj+6qDIYIhW9S0=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: VCcI83kfHoro+W/0n/o3JxiCJ9tuD9+TqSgtnmzEi8I=
+
+Name: javax/annotation/sql/DataSourceDefinition.class
+SHA-256-Digest: xesySruC4Voa1P3rvYY3hIKir2Ah+GFvXP6tVyFZRKY=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.annotation/pom.prop
+ erties
+SHA-256-Digest: uVHX+5heS9yGLrbw6GcfB2VF4rGIiHnC9Ex3UhXmMuI=
+

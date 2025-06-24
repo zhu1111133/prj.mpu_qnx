@@ -1,0 +1,170 @@
+<<<<<<<< HEAD:autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/share/arxml/crypto_dlt/ucm_vpkgmanager_application_design.arxml
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="3e697da3-f8e1-4b2b-a9fe-728dd3a5cbd0">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>PRIV_KSI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-PROVIDER-INTERFACE>
+              <SHORT-NAME>CPI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <SERVICE-KIND>CRYPTO-SERVICE-MANAGER</SERVICE-KIND>
+            </CRYPTO-PROVIDER-INTERFACE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>PD_UCMM</SHORT-NAME>
+              <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/ucm_vpkgmanager</EXECUTABLE-REF>
+            </PROCESS-DESIGN>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>SWC_UCMM</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMVerifierPublicKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMVerifierPrivateKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/PRIV_KSI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMCryptoProvider</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+========
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="3e697da3-f8e1-4b2b-a9fe-728dd3a5cbd0">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>PRIV_KSI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-PROVIDER-INTERFACE>
+              <SHORT-NAME>CPI_UCMM</SHORT-NAME>
+              <IS-SERVICE>true</IS-SERVICE>
+              <SERVICE-KIND>CRYPTO-SERVICE-MANAGER</SERVICE-KIND>
+            </CRYPTO-PROVIDER-INTERFACE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>PD_UCMM</SHORT-NAME>
+              <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/ucm_vpkgmanager</EXECUTABLE-REF>
+            </PROCESS-DESIGN>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>SWC_UCMM</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMVerifierPublicKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMVerifierPrivateKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/PRIV_KSI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_UCMMCryptoProvider</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_UCMM</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_VPM</SHORT-NAME>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/vpkgmgr/VehiclePackageManagement</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_VDA</SHORT-NAME>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/vdi/VehicleDriverApplication</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_VSM</SHORT-NAME>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/VehicleStateManager</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_PM</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/UCM/PackageManagement</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+             <!-- Example Config for Clients, in case there is one binary -->
+            <!-- <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>test_app</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_VPM</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/vpkgmgr/VehiclePackageManagement</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_VDA</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/vdi/VehicleDriverApplication</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_VSM</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/ara_ucm/pkgmgr/VehicleStateManager</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE> -->
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+>>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04):autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/share/arxml/ucm_vpkgmanager_application_design.arxml

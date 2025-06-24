@@ -29,7 +29,11 @@
 #define UCMS_SAFE_TAR_VERSION_MINOR 11
 #define UCMS_SAFE_TAR_VERSION_PATCH 0
 #define UCMS_SAFE_TAR_VERSION_STRING "ara-ucms-safe-tar_version5.11.0"
+<<<<<<< HEAD
 #define UCMS_SAFE_TAR_VERSION_CONTROL_ID "b69f392058a6ed4444aef4a287eda5569a8a43a5"
+=======
+#define UCMS_SAFE_TAR_VERSION_CONTROL_ID "04f75325828d0a96baaa3004363f93c54408c109"
+>>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
 // clang-format on
 
 namespace apext {
