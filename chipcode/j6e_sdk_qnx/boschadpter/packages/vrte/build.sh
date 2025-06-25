@@ -22,7 +22,7 @@ function install_package()
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/bin                                                  ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin         ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/lib ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
@@ -36,19 +36,19 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
 
     # copy ecu-cfg files
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/otaclient/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/pkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/flashadapter/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/otaclient/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/pkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/flashadapter/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
     # replace /opt/vrte/etc/startup.sh
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
 }

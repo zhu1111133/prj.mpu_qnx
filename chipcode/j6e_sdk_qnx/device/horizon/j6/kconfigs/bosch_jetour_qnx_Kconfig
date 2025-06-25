@@ -6,7 +6,7 @@ config HB_COMP_VRTES
     bool "Build package vrtes"
     default y
 
-#source "boschadpter/packages/vrte/Kconfig"
+source "boschadpter/packages/vrte/Kconfig"
 
 #source "boschadpter/packages/diag/Kconfig"
 
