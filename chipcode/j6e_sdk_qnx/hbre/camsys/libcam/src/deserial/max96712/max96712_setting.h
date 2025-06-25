@@ -168,6 +168,7 @@ uint32_t max96712_base_setting[] = {
 	// solve unlock issue by excessive jitter on the GMSL link over a narrow temperature range
 	0x06C2, 0x10,
 
+	0x0933, 0x10,   // Un-double 8-bit data on controller 0
 	0x0973, 0x10,   // Un-double 8-bit data on controller 1
 	// 0x0100, 0x23, 	// Disable sequence miss and packet detect on pipe 0
 	// 0x0112, 0x23, 	// Disable sequence miss and packet detect on pipe 1
@@ -480,6 +481,25 @@ uint32_t max96712_yuv_pipe_to_mipi_config[4][20] = {
 		0x09D2, 0xC1,
 		0x09D3, 0x12,
 		0x09D4, 0x92,
+	},
+};
+
+uint32_t max96712_emb_pipe_config[4][4] = {
+	{
+		0x0100,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x0106,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0112,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x0118,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0124,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x012a,  0x0a,	// Disable heartbeat on pipe
+	},
+	{
+		0x0136,  0x23,	// Disable sequence miss and packet detect on pipe
+		0x013c,  0x0a,	// Disable heartbeat on pipe
 	},
 };
 

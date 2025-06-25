@@ -652,7 +652,7 @@ int32_t hobot_mipi_tx_dphy_probe_os(struct platform_device *pdev)
 {
 	int32_t ret = 0;
 	struct hobot_mipi_tx_wrap_phy_s *tx_dphy;
-	struct device *dev = NULL;
+	struct device *dev = &pdev->dev;
 
 	tx_dphy = &g_dphy;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -672,6 +672,7 @@ int32_t hobot_mipi_tx_dphy_probe_os(struct platform_device *pdev)
 		ret = -EFAULT;
 		return ret;
 	}
+	dev_set_drvdata(dev, tx_dphy);
 
 	return ret;
 }
@@ -719,7 +720,7 @@ static int32_t hobot_mipi_tx_dphy_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev)
+int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01

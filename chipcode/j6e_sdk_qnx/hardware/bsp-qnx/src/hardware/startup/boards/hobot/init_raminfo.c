@@ -24,109 +24,109 @@
 /*
  * Update syspage RAM section
  */
+#include <string.h>
+#include <sys/libfdt_private.h>
 #include "startup.h"
 #include "board.h"
 #include "hobot_j6e.h"
 
+#define ARRAY_SIZE(x)                   (sizeof(x) / sizeof((x)[0]))
+
+static struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE];
 struct mem_region ram_rgns[MAX_RAM_REGIONS];
-struct mem_region carveout_rgns[MAX_CARVEOUT_REGIONS];
 
-//判断在只使用低4G内存情况下，留给ion的内存区间
-int carveout_memory_check_valid(int region_id)
+static void board_fdt_get_reserved(int node, const char *name, struct mem_region *p_mem_rsv)
 {
-	struct mem_region *p_ion = &carveout_rgns[region_id];
-	uint64_t start = p_ion->paddr;
-	uint64_t end = p_ion->paddr + p_ion->size - 1;
-	uint64_t rsv_start = 0;
-	uint64_t rsv_end = 0;
-	uint32_t i = 0;
+	static int heap_id = 0;
+	const char *status = NULL;
+	char *str = NULL;
+	uint32_t name_len = 0;
 
-	if (p_ion->size == 0) {
+	fdt_get_str(fdt, node, "status", &status);
+	if ((status != NULL) && (strcmp(status, "disabled") == 0)) {
+		// kprintf("status of %s is disabled\n", p_mem_region_rsv->name);
+		return;
+	}
+
+	if (fdt_get_reg64_cells(fdt, node, 0, 1, &p_mem_rsv[heap_id].paddr, 
+						&p_mem_rsv[heap_id].size, 2, 2) >= 0) {
+		str = strchr(name, (int)'@');
+		if (str != NULL) {
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			name_len = (uint32_t)(str - name);
+		} else {
+			name_len = MEM_REGION_NAME_SIZE - 1;
+		}
+
+		strncpy(p_mem_rsv[heap_id].name, name, name_len);
+		heap_id++;
+	}
+}
+
+static int board_fdt_reserved_prepare(void)
+{
+	int32_t fdt_offset = 0;
+	int32_t child = 0;
+	const char *child_name = NULL;
+	struct mem_region *p_mem_rsv = &mem_rsvd[0];
+
+	memset(p_mem_rsv, 0, sizeof(struct mem_region) * HOBOT_RESERVE_RAM_SIZE);
+
+	fdt_offset = fdt_node_offset_by_nodename(fdt, -1, "reserved-memory");
+	if (fdt_offset < 0) {
+		kprintf("Can't find %s in fdt\n", "reserved-memory");
 		return 0;
 	}
 
-	for (i = 0; i < HOBOT_RESERVE_RAM_SIZE; i++) {
-		if (mem_rsvd[i].size == 0) {
+	fdt_for_each_subnode((child), (fdt), (fdt_offset)) {
+		child_name = fdt_get_name(fdt, child, NULL);
+		if (child_name == NULL) {
 			continue;
 		}
-		rsv_start = mem_rsvd[i].paddr;
-		rsv_end = mem_rsvd[i].paddr + mem_rsvd[i].size - 1;
-		if ((start >= rsv_start && start <= rsv_end) || (end >= rsv_start && end <= rsv_end)) {
-			kprintf("[ERROR]: ion belongs [0x%l, 0x%l], conflicts with mem [0x%l, 0x%l]\n", start, end, rsv_start, rsv_end);
-			return 1;
-		}
-	}
 
-	for (i = 0; i < sizeof(carveout_rgns) / sizeof(struct mem_region); i++) {
-		if ((carveout_rgns[i].size == 0) || (i == region_id)) {
-			continue;
-		}
-		rsv_start = carveout_rgns[i].paddr;
-		rsv_end = carveout_rgns[i].paddr + carveout_rgns[i].size - 1;
-		if ((start >= rsv_start && start <= rsv_end) || (end >= rsv_start && end <= rsv_end)) {
-			kprintf("[ERROR]: ion belongs [0x%l, 0x%l], conflicts with other ion [0x%l, 0x%l]\n", start, end, rsv_start, rsv_end);
-			return 1;
-		}
+		board_fdt_get_reserved(child, child_name, p_mem_rsv);
 	}
 
 	return 0;
 }
 
-void alloc_carveout_memory(unsigned mem, paddr_t addr, size_t size, char *name) {
-	alloc_ram(addr, size, 1);
-	//hwi_add_device(HWI_ITEM_BUS_UNKNOWN, HWI_ITEM_DEVCLASS_DMA, "misc", 0);
-	//hwi_add_location(addr, size, 0, hwi_find_as(addr, 0));
-	//as_add_containing(addr, addr + size - 1, AS_ATTR_RAM, name, "memory");
-	as_add(addr, addr + size - 1, AS_ATTR_RAM, name, mem);
-}
-
 void init_raminfo(void)
 {
-    int i = 0;
-    unsigned mem;
-
-//     add_ram(HOBOT_SDRAM_BASE, HOBOT_STARTUP_SDRAM_SIZE);
+	int i = 0;
 
 #ifdef  HOBOT_RESERVE_RAM
-	for (i = 0; i < sizeof(ram_rgns) / sizeof(*ram_rgns); i++) {
-		if (ram_rgns[i].size == 0)
+	for (i = 0; i < (int)(sizeof(ram_rgns) / sizeof(*ram_rgns)); i++) {
+		if (ram_rgns[i].size == 0U)
 			break;
+
 		kprintf("Add mem region addr:0x%L, size:0x%L\n", ram_rgns[i].paddr, ram_rgns[i].size);
-		//if (i == 0) {
-			add_ram(ram_rgns[i].paddr, ram_rgns[i].size);
-		//} else {
-		//	as_add_containing(ram_rgns[i].paddr, ram_rgns[i].paddr + ram_rgns[i].size - 1, AS_ATTR_RAM, ram_rgns[i].name, "ram");
-			//as_add(ram_rgns[i].paddr, ram_rgns[i].size, AS_ATTR_RAM, "above4G", as_find(AS_NULL_OFF, "memory", NULL));
-		//}
+
+		add_ram(ram_rgns[i].paddr, ram_rgns[i].size);
 	}
 
 	/*Add sram region*/
-	as_add_containing(SRAM_START_ADDR, SRAM_START_ADDR + SRAM_SIZE - 1, AS_ATTR_RAM, "sram", "memory");
+	as_add_containing(SRAM_START_ADDR, SRAM_START_ADDR + SRAM_SIZE - 1U, AS_ATTR_RAM, "sram", "memory");
 
-    struct mem_region *rsv = NULL;
-    for (int i = 0; i < HOBOT_RESERVE_RAM_SIZE ; i++) {
-        rsv = &mem_rsvd[i];
-        if (rsv->size == 0) break;
+	/*Add vdsp tcm region*/
+	as_add_containing(VDSP_TCM_ADDR, VDSP_TCM_ADDR + VDSP_TCM_SIZE - 1U, AS_ATTR_RAM, "vdsp_tcm", "memory");
 
-        kprintf("Reserve mem:%d, paddr:0x%x, size:0x%x, name:%s\n", i, rsv->paddr, rsv->size, rsv->name);
-        alloc_ram(rsv->paddr, rsv->size, 4096);
-        as_add_containing(rsv->paddr, rsv->paddr + rsv->size - 1, AS_ATTR_DEV, rsv->name, "ram");
-    }
+	/* Get reserved memory from fdt */
+	board_fdt_reserved_prepare();
 
-	/* FIXME: how to set fdt memory to readonly? */
-	alloc_ram(fdt_paddr, fdt_size, 4096);
-	as_add_containing(fdt_paddr, fdt_paddr + fdt_size - 1, AS_ATTR_DEV, "fdt", "ram");
+	/* reserved memory */
+	struct mem_region *rsv = NULL;
+	for (i = 0; i < (int)ARRAY_SIZE(mem_rsvd) ; i++) {
+		rsv = &mem_rsvd[i];
+		if (rsv->size == 0U) break;
 
-	mem = as_find(AS_NULL_OFF, "memory", NULL);
-	for (i = 0; i < MAX_CARVEOUT_REGIONS; i++) {
-		if (carveout_rgns[i].size == 0) {
-			continue;
-		}
-		kprintf("ION reserve mem:%s, paddr:0x%l, size:0x%l\n", carveout_rgns[i].name, carveout_rgns[i].paddr, carveout_rgns[i].size);
-		if (carveout_memory_check_valid(i)) {
-			return;
-		}
-		alloc_carveout_memory(mem, carveout_rgns[i].paddr, carveout_rgns[i].size, carveout_rgns[i].name);
+		kprintf("Reserve mem:%d, paddr:0x%x, size:0x%x, name:%s\n", i, rsv->paddr, rsv->size, rsv->name);
+		alloc_ram(rsv->paddr, rsv->size, 4096);
+		as_add_containing(rsv->paddr, rsv->paddr + rsv->size - 1U, AS_ATTR_DEV, rsv->name, "ram");
 	}
+
+	/* fdt memory */
+	alloc_ram(fdt_paddr, fdt_size, 4096);
+	as_add_containing(fdt_paddr, fdt_paddr + fdt_size - 1U, AS_ATTR_DEV, "fdt", "ram");
+
 #endif
 }

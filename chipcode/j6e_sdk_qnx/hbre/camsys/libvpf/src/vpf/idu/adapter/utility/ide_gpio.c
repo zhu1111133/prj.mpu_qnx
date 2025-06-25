@@ -55,13 +55,13 @@ int32_t ide_gpio_set_dir(uint32_t gpio, uint32_t out_flag)
 {
 	int32_t ret;
 
-	if (out_flag == 0) {
+	if (out_flag == 0U) {
 		ret = gpio_direction_input(gpio);
 		if (ret) {
 			vpf_err("gpio %d set input driection failed\n", gpio);
 		}
 	} else {
-		ret = gpio_direction_output(gpio, GPIO_LOW);
+		ret = gpio_direction_output(gpio, (int32_t)GPIO_LOW);
 		if (ret) {
 			vpf_err("gpio %d set output driection failed\n", gpio);
 		}
@@ -77,7 +77,7 @@ int32_t ide_gpio_set_value(uint32_t gpio, uint32_t value)
 {
 	int32_t ret;
 
-	ret = gpio_set_value(gpio, value);
+	ret = gpio_set_value(gpio, (int32_t)value);
 	if (ret) {
 		vpf_err("gpio %d set output %d failed\n", gpio, value);
 	}
@@ -99,7 +99,7 @@ int32_t ide_gpio_get_value(uint32_t gpio, uint32_t *value)
 		return -HB_DISP_FAILED;
 	}
 
-	*value = ret;
+	*value = (uint32_t)ret;
 
 	return HB_DISP_SUCCESS;
 }

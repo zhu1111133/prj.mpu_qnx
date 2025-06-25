@@ -81,8 +81,3 @@ Args: pinconf_t structure.
 #define CP210X_DISABLE_WEAKPULLUP     0x00000080
 
 #endif
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devc/public/hw/cp2103.h $ $Rev: 983072 $")
-#endif

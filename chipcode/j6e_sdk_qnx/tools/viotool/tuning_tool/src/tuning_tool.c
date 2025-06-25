@@ -650,7 +650,7 @@ static void *isp_get_data_thread(void *arg)
 
 static int32_t isp_raw_fb_func(tool_param_t *param)
 {
-	int32_t ret;
+	int32_t ret = 0;
 	int32_t i;
 	int32_t proctime;
 	struct timeval time_start = { 0 };

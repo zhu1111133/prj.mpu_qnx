@@ -33,6 +33,8 @@
 #define CPUSYS_WDT_RESET2  (BIT(2))
 #define CPUSYS_WDT_RESET3  (BIT(3))
 
+/*coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]##violation reason SYSSW_V_8.4_02 */
+/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]##violation reason SYSSW_V_8.7_04 */
 j6x_reset_dev cpusys_region_devs[] = {
 DECLARE_J6X_RSDEV(mp4_wdt_pause0, RST_IDX_IP_CPU0_WWDT_PAUSE0,
 			CPUSYS_MP4_BASEADDR, CPUSYS_SIZE,

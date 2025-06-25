@@ -14,8 +14,6 @@
 // #include <swab.h>
 
 #define __always_inline inline
-typedef uint32_t __u32;
-typedef __u32 __be32;
 
 #if 0
 #define __constant_htonl(x) ((__force __be32)___constant_swab32((x)))

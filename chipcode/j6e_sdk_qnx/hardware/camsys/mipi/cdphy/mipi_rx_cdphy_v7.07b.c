@@ -24,9 +24,9 @@ const struct reg_def_s mipi_rx_cdphy_regs[MIPI_RX_REG_CNT] = MIPI_RX_CDPHY_REGS_
 
 #define mipi_rx_cdphy_get_field_val(v, f) \
 	mipi_get_field_val((v), (mipi_rx_cdphy_fields[(f)].offset), (mipi_rx_cdphy_fields[(f)].length))
-osal_mutex_t mipi_rx_cdphy_lock;
 
-//static DEFINE_MUTEX(mipi_rx_cdphy_lock); /*mutex for update phy parameter*/
+static osal_mutex_t mipi_rx_cdphy_lock; /*mutex for update phy parameter*/
+
 static struct cdphy_param_t __maybe_unused rx_cdphy_dphy_500mbps_param_de[] = {
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_10, 0x0030},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_ANACTRL_RW_COMMON_ANACTRL_2, 0x1444},
@@ -1910,6 +1910,8 @@ static struct cdphy_param_t working_param[MAX_WORK_PARAM_SIZE];
  * @param reg The enum of reg name
  * @return Reg value
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static uint32_t mipi_rx_cdphy_read_reg(uint8_t id, void *regbase, uint32_t reg)
 {
@@ -1964,7 +1966,9 @@ static void mipi_rx_cdphy_write_reg(uint8_t id, void *regbase,
  * @param field The enum of field name
  * @return Field value
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static uint32_t mipi_rx_cdphy_read_field(uint8_t id, void *regbase, uint32_t field)
 {
 	uint32_t val = 0;
@@ -2115,6 +2119,11 @@ int8_t mipi_rx_cdphy_partial_good_config(uint8_t id)
 	return rx_id;
 }
 
+void mipi_rx_cdphy_lock_init()
+{
+	osal_mutex_init(&mipi_rx_cdphy_lock);
+}
+
 /*for compatible with old interface cannot add constant on parameters*/
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -2132,7 +2141,6 @@ int32_t mipi_rx_cdphy_cphy_initialize(uint8_t id, uint8_t rx_id, void *regbase, 
 	uint32_t i = 0;
 	uint32_t bitrate = (uint32_t)mipiclk / lane;
 
-	osal_mutex_init(&mipi_rx_cdphy_lock);
 	mipi_rx_cdphy_inf(rx_id, "%s v7.07b, lanerate:%d", __func__, bitrate);
 	if (id >= (uint8_t)MAX_MIPI_RX)
 		return -EINVAL;

@@ -12,8 +12,10 @@
 #include <mm/core_memprot.h>
 #include <platform_config.h>
 #include <stdint.h>
+#ifndef CFG_USE_MINI_HSM
 #include <hsm_km_drv.h>
 #include <hsm_crypto_drv.h>
+#endif
 
 static struct gic_data gic3_data __nex_bss;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -96,6 +98,7 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 
+#ifndef CFG_USE_MINI_HSM
 	res = hsm_check_ipc_ready();
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
@@ -106,6 +109,10 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
 	else {
 		res = hsm_km_get_unique_key(hwkey);
 	}
+#else
+	memset(hwkey, 0, sizeof(struct tee_hw_unique_key));
+	res = TEE_SUCCESS;
+#endif
 
 	return res;
 }

@@ -122,8 +122,10 @@ typedef enum {
 
 extern int posix_spawnattr_getxflags(const posix_spawnattr_t *_Restrict __attrp, _Uint32t *_Restrict __flags_p);
 extern int posix_spawnattr_setxflags(posix_spawnattr_t *__attrp, _Uint32t __flags);
-extern int posix_spawnattr_getrunmask(const posix_spawnattr_t *_Restrict __attrp, _Uint32t *_Restrict __runmask_p);
-extern int posix_spawnattr_setrunmask(posix_spawnattr_t *__attrp, _Uint32t __runmask);
+extern int posix_spawnattr_getrunmask(const posix_spawnattr_t *_Restrict __attrp, _Uint32t *_Restrict __runmask_p) __attribute__ ((deprecated));
+extern int posix_spawnattr_setrunmask(posix_spawnattr_t *__attrp, _Uint32t __runmask) __attribute__ ((deprecated));
+extern int pthread_spawnattr_getrunmask_np(const posix_spawnattr_t *_Restrict __attrp, _Uint64t *_Restrict __runmask_p);
+extern int pthread_spawnattr_setrunmask_np(posix_spawnattr_t *__attrp, _Uint64t __runmask);
 extern int posix_spawnattr_getsigignore(const posix_spawnattr_t *_Restrict __attrp, sigset_t *_Restrict __sigset_p);
 extern int posix_spawnattr_setsigignore(posix_spawnattr_t *_Restrict __attrp, const sigset_t *_Restrict __sigset_p);
 extern int posix_spawnattr_getstackmax(const posix_spawnattr_t *_Restrict __attrp, _Uint32t *_Restrict size_p);

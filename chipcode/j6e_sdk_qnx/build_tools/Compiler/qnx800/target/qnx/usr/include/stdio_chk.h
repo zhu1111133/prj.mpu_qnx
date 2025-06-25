@@ -135,12 +135,18 @@ extern __FORTIFY_FUNCTION char *fgets(char * const __s, const int __n, FILE * co
 #ifdef __bvap
 extern __FORTIFY_FUNCTION int fprintf(FILE * const __fp, const char * const __format, ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instance of -Wformat-nonliteral in the call below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* Leverage the compiler's built-in __fprintf_chk function which resolves to a call to the __fprintf_chk function when the
      * second argument is nonzero (i.e. the _FORTIFY_SOURCE feature test macro has been defined with a value greater than 1) and the
      * __format argument isn't a trivially simple format string. Otherwise, it resolves to a call to the regular (unfortified)
      * fprintf function or a compatible but more performant alternative. __fprintf_chk causes __fortify_fail_fmt_n to be invoked if
      * the second argument (__flag) is nonzero and the __format argument contains the n conversion specifier (e.g. "%n"). */
     return __builtin___fprintf_chk(__fp, __NTO_FORTIFY_LEVEL - 1, __format, __bvap);
+#pragma GCC diagnostic pop
 }
 #endif /* #ifdef __bvap */
 
@@ -175,12 +181,18 @@ extern __FORTIFY_FUNCTION size_t fread(void * const __ptr, const size_t __size, 
 #ifdef __bvap
 extern __FORTIFY_FUNCTION int printf(const char * const __format, ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instance of -Wformat-nonliteral in the call below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* Leverage the compiler's built-in __printf_chk function which resolves to a call to the __printf_chk function when the first
      * argument is nonzero (i.e. the _FORTIFY_SOURCE feature test macro has been defined with a value greater than 1) and the
      * __format argument isn't a trivially simple format string. Otherwise, it resolves to a call to the regular (unfortified)
      * printf function or a compatible but more performant alternative. __printf_chk causes __fortify_fail_fmt_n to be invoked if
      * the first argument (__flag) is nonzero and the __format argument contains the n conversion specifier (e.g. "%n"). */
     return __builtin___printf_chk(__NTO_FORTIFY_LEVEL - 1, __format, __bvap);
+#pragma GCC diagnostic pop
 }
 
 extern __FORTIFY_FUNCTION int snprintf(char * const __s, const size_t __size, const char * const __format, ...)
@@ -192,6 +204,11 @@ extern __FORTIFY_FUNCTION int snprintf(char * const __s, const size_t __size, co
     if ( ( __bos_default(__s) != __BOS_UNKNOWN ) && __bconst(__size) && ( __size > __bos_default(__s) ) ) {
         __fortify_fail_overflow_dst_diag_snprintf();
     }
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instance of -Wformat-nonliteral in the call below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* Leverage the compiler's built-in __snprintf_chk function which resolves to a call to the __snprintf_chk function when:
      *     - the third argument is a nonzero value (i.e. the _FORTIFY_SOURCE feature test macro has been defined with a value
      *       greater than 1) and the __format argument isn't a trivially simple format string, and/or
@@ -202,10 +219,16 @@ extern __FORTIFY_FUNCTION int snprintf(char * const __s, const size_t __size, co
      * __format argument contains the n conversion specifier (e.g. "%n"), or calls __fortify_fail_overflow_dst if the __size
      * argument is greater than the size of the destination object (__s) determined at compile time. */
     return __builtin___snprintf_chk(__s, __size, __NTO_FORTIFY_LEVEL - 1, __bos_default(__s), __format, __bvap);
+#pragma GCC diagnostic pop
 }
 
 extern __FORTIFY_FUNCTION int sprintf(char * const __s, const char * const __format, ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instance of -Wformat-nonliteral in the call below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* Leverage the compiler's built-in __sprintf_chk function which resolves to a call to the __sprintf_chk function when:
      *     - the second argument is a nonzero value (i.e. the _FORTIFY_SOURCE feature test macro has been defined with a value
      *       greater than 1) and the __format argument isn't a trivially simple format string, and/or
@@ -217,6 +240,7 @@ extern __FORTIFY_FUNCTION int sprintf(char * const __s, const char * const __for
      * formatted string including the terminating NUL character is greater than the size of the destination object (__s) determined
      * at compile time. */
     return __builtin___sprintf_chk(__s, __NTO_FORTIFY_LEVEL - 1, __bos_default(__s), __format, __bvap);
+#pragma GCC diagnostic pop
 }
 #endif /* #ifdef __bvap */
 
@@ -296,6 +320,11 @@ extern __FORTIFY_FUNCTION char *gets(char * const __s)
 #ifdef __bvap
 extern __FORTIFY_FUNCTION int asprintf(char ** const __strp, const char * const __fmt, ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instances of -Wformat-nonliteral in the calls below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* If __NTO_FORTIFY_LEVEL is greater than 1, call __asprintf_chk instead of the regular (unfortified) asprintf function.
      * __asprintf_chk causes __fortify_fail_fmt_n to be invoked if the second argument (__flag) is nonzero and the __fmt argument is
      * a format string containing the n conversion specifier (e.g. "%n"). */
@@ -304,6 +333,7 @@ extern __FORTIFY_FUNCTION int asprintf(char ** const __strp, const char * const 
     } else {
         return __asprintf_alias(__strp, __fmt, __bvap);
     }
+#pragma GCC diagnostic pop
 }
 #endif /* #ifdef __bvap */
 
@@ -324,6 +354,11 @@ extern __FORTIFY_FUNCTION int vasprintf(char ** const __strp, const char * const
 #ifdef __bvap
 extern __FORTIFY_FUNCTION int dprintf(const int __fildes, const char * const _Restrict __format, ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instances of -Wformat-nonliteral in the calls below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* If __NTO_FORTIFY_LEVEL is greater than 1, call __dprintf_chk instead of the regular (unfortified) dprintf function.
      * __dprintf_chk causes __fortify_fail_fmt_n to be invoked if the second argument (__flag) is nonzero and the __format argument
      * is a format string containing the n conversion specifier (e.g. "%n"). */
@@ -332,6 +367,7 @@ extern __FORTIFY_FUNCTION int dprintf(const int __fildes, const char * const _Re
     } else {
         return __dprintf_alias(__fildes, __format, __bvap);
     }
+#pragma GCC diagnostic pop
 }
 #endif /* #ifdef __bvap */
 

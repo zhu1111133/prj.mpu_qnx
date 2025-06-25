@@ -1,0 +1,484 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devutils/0.0.3.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1909",
+      "digestSHA512": "1tBp0CvOYvSD6zSXLMGWXBLoo6j4hwP9DU0zupzdwS3DGtxwSlbEnOp3MBeZCNFxEZzIjxLaNhY3UkmEeh7tQQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devutils/0.0.3.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1824",
+      "digestSHA512": "ez+8ViBzsgTlPld4bGkJcVTZSB7Ak1C03JsUPIOmTfuK5NRhvsyhMPFiGuxPLSx81NzN6xK/otCDFztLKeHoMQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/ping.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "326944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "F1V6AwsSL4BzWX4q5ZAq9ZeunqQ6u4dhHGnhtBi0dq2TP9fcSItSd95+q4kzzc4Kzi1sNmriMDtiSuVFkcjZyw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/ping",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "116232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QP3ck+YD7hhZEXEIufZXDnbIEPgVNXJUyIB0vLWGpGaq6y8pUbsZLOKkLqoJfCGT+gV0OtvqVKMNn+xcMH8NMg==",
+      "buildID": "271268d8b688da65f632d108e48a424a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/ping.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "323024",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "D99ZZVfa83MU7beV4Ky9E7KfKL6efS+9f2Tg3ecX+mnExbYbswKubT8T0aKfLpsZRsZizue2s8pqzt3xw9+ntw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/ping",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "114384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VJumHxDKf2eET1CNPy1QGQTw5IohpLARpOW+D80Q+cI8Vq1Lkmzz5L/P0FRaOQOKjFNoGZm4eAa5ngJKZn7TSg==",
+      "buildID": "488a227d8556560682cfdd23ef2dece4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/setkey.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "358416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KdTAW0YRk12Gy0FDJjZoQUTc+zeCHFCPotQvNVj6EmEFcMRIqYeRobGbavOWtBGCXDxU2iG/bA0MPguOIwU4sA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/setkey",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "124696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "keN8qHP5J/pFNpoK9lVvMw7mCtCPm/l/F2xkpBd/SWzymG9xQuLYLoAUxeSGT0tDodS/nEajYem3XerHf7ZCqQ==",
+      "buildID": "4613a2f95719caf4ecf66207f14d8226",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/setkey.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "359864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "M19IcFi+elwrEn2f2RrG3Io74HADKhng5iBnXIHWvq1Or13AlErNR3DKzd5KDUJAULeHYXUYhqzlhHl99ZnOQA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/setkey",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "127008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kjHMmgX6AGA9nrszEVjRmZKero+YZXRP7AfIyN7c6CUc8KaKd8aVhHnqFIFHh6gkALb4dPE5kUCbuPlcTbOWWA==",
+      "buildID": "4eb950c34a30dc54099533cb458a0c09",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/netstat.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "643968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8GLgwdEnb8twQiFbLYPJJW0tzfx10G3suQ5nZxuygFgUkeeUA95Ohvm+266dIiNZ/CPN20he1YLikX0Q5Y3S7w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/netstat",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "245232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eyQDPeZRvPKmIfTGoZZ3eupwPoJaIUka6ABzH+KEHHU+Jx8TpAMeRWs7H/vSnWN841ai6GDHKvdXuK9ZVsX0mw==",
+      "buildID": "cf2b70d31d68ff2f738fae5ebb4b084c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/netstat.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "652104",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mt1Ac+0nZiBscgc6Gq5hlOLFOxaSIA+rwVN8wpXxpcHoM1ILvQbwdwErrp8i6kNpQvH5RmpY93AMoAilm9kdiQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/netstat",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "244808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fcj2kPNdmv8pFpQI3K8n1e/h9+oftk1RTiRGawdnUJduURyABUDDXRlwYH4DyYbXZCdQOpoE2uUgMenQ14a6hQ==",
+      "buildID": "0a035b5336fb52b347971fcb84b861d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/sockstat.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "117152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UqyJY0YR2ZseZCxui+3NF4yX0XE0JmdkSNUEMepPk7XQLrDVt38i2k2V7CB9a2XFEyX45sgohy3OOekQsxz+HA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/sockstat",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "35984",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kqsUVXiA/XdgFtVYN8M614t5auYnActmj5wNHREN5hsPovKZf5DFv/pPitCmYTApjeAK55pywRcXzGIJkcly2g==",
+      "buildID": "abc7d94cb75ed884987c9f39f49b7f6c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/sockstat.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "112352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Qce4InIwz8hJrsPDcp3xI65HSN4OrKlQvw0cpMNZlPw8gj2iJForpnbYIWFgclvlzODwi8OY0ADZexPjBFH64g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/sockstat",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "33128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "j30ewYKh64+rHNHH4ugseR7sdTrP0zcFC7uizWrOzPSGM/JBcUDU/cu5NxOJcETm96XV6pyeA0nmuvVuKW+APw==",
+      "buildID": "a53f5da862fa6aed00c41c8ab2748095",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/vmstat.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "154504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8p4DsFeJAf0FpW/G4NQqN6pLzTGQkU0J0HE6FLTZkqtc9QbacDn5E5t8a9JGj/wEfiuyaqs7jNPLpUKuR12/PQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/vmstat",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "45328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dAEQgXwy/YaNemxHHFArlaAwr/8r7adUOT7qQCapIPHfIui3zKeTKk6lENLcRCeAjrfkO2ydghmeX3IX5GVoYA==",
+      "buildID": "60efa7dc56536ee5b9b4d2005b38cc1c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/vmstat.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "152576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "y9fhGsAg6ie6PemAwTilam9RedWhXFa4wt90ANGIuzoTuWiPpAtcol5FxSs2xiMAxCLmIrQaNzHm7M2QJ4AsCA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/vmstat",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "42696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fh7yTkiI3aaiW1IqQgAnY41ZYHwcmgx4nT52Ds02JvkCWRkoQ9MdzZ7rw2pCOh7tv0cZiTqwKPaU5O7ERIfsuw==",
+      "buildID": "29bb341d5c9b435ad83431659d02e591",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/devctl.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "65608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TOHMxQ4kKQIDvXv2JKaW0KtaH/QmdzWkTbs68T3i+YoEsy2WLP3LYbk7RA38SscCd60I0oJ3xI5rucvXZM5/nw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/devctl",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "25184",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "l03IfWXBq2j+hKlMUCfe4aQ+3GLtvtii0ejmU5xR+gZI+NirP0cli58gLDXjQORD3na9ittzR8MHwWaaa60e1A==",
+      "buildID": "4968f2960415bfc9b12c38b61ed50744",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/devctl.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "66088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7rtN6l7MZSgjqZh1TG0I5vOTwS8Bf033lCX338W/y9Hqlu1MeYTbApjLHJJb1lf//iKJvYr6ZEDWSeBLQh5A3w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/devctl",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "26464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "f2uew/lJPbB4yb9EMRHXP6wLv+t+6U0livlvXCwQHKOSTmCWCk2e8HhXsKFF1BtpNorQLUJth9DaFcO/l9/HAw==",
+      "buildID": "8697fee8b54a7ef2685fbdd1315fec23",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/devinfo.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "62872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EXCWbx2q6ynHRvehgR8DklycuMQxP8wOcbFoUm3FNzERt0Ugh8/C9SqXE2+30Q1jrc36JKEYQiAgcb7IADQy5g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/devinfo",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dIYNBBhkx5kRiixSdFUdeLJWVqtpxcleVz5n2ATlY/mMzs7pPinhoqwjnJgJGtV2UN3iWFqSb+/oVRQxc8F8+w==",
+      "buildID": "f1ed7ccae8f3fc506ae17a7d66abbdbe",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/devinfo.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "63280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UCh0K2wrdU8RYNxwpRxUkIbgXXsI4DkcSPXbt7s4xs7XRqI3iGtMTJDG3eSfnQMwuwPqU1Lf2OaK5yXlLGzu8g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/devinfo",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "20736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "A1Z1Ix1DurAC1VajtWpbSPClOmm2ph37TrtXsKBG/A7XMB3usLRI5WvS72C2ly/J1Y0mF6ah2btg8UNKOJsTow==",
+      "buildID": "d78800a3161dff8e978d2db77689d5d6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ifmcstat.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "62272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "s8/mIFZbbmdwmobP9I+i42aOXBnGigezfDypFzqB4WCsPuxTRS1GIwMi59YC9TDKwjT43606G2A7mfpl4HcZTw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ifmcstat",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FtBQgt5JnCeX0eNtp29ParwY07qC/7n7/pa+CzNZnK5V8f2dpwpJ0vFdCh4Su3Eycx82CRTASMzW+q/XFLRlfw==",
+      "buildID": "0f1d20f8f427ec0a1195e057a4c565d8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ifmcstat.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "62264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xwDzwCGkHukh5jrTUM/so3wHzEo5S3zeY31Xfrq2vhbBy4ZgmseassInQB11htp7BhPfBpSVg7fH2QYWbCemfA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ifmcstat",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "21152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "b1s5RjlvqaFJ3A/0AD48uHVQ8OgXKxQ1wWozr99UA9wGB85aOCOc+JZDYBDMMQknfcImQsqyDnatm6ICWslv7g==",
+      "buildID": "0d7829966bd16f37756eb09d4682dac8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/jls.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "62016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+MqctqieMDj/GJ3QF1y+dRV1qCqGgEPQ9+qdNPXVE5HyROEjX1+UAoFNsFpvC+Z2AC2imId4LYKLUGjaZI81Og=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/jls",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "24984",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/xEtEGZZN70X1x7s4XPIwcXTdU5/PLsIXMRPCitb3XFaOOobqJLRwXEc5k/XB/hePaK7BNLN01M1KU6P7Yd8uQ==",
+      "buildID": "b05f9cde37bf402460c8033d300ac97b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/jls.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "62360",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BJ0GxjgVzYfdzS/hEYg7dojcAMyS/1FlN7t+BTHOCzl901ETnLrhbC9l6FKzLnLwnHgAGOsGjC8Oi4qpfMHI1A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/jls",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "26096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sjpj7SUfUeFq+udglOpenKudOdyFj2AsziCIZUigBOKBPlpgLXlsfLBTe45cdj2XlgzOH3ayuQbhQLqFmUy4FA==",
+      "buildID": "4895035ea923bd03fc8ee6ab3281e3ad",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ndp.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "107888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6++xFreqHlcJQjrQPlntIvw69lWLBqu9A1s/7gJB1C8Hq/qcWtkej3/6QAF2imFhryR9wXOGgfI0HzZ+73wQYw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ndp",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "39904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sVmDBAMG63C6XOoaDI4f1ldVOxxBDMrKQZm7LczcfxMhprYpoTysIEJFSnrmRLnqiepAOiWjAY9btiSwo2DF9A==",
+      "buildID": "e31664ec7ea61582e8f85980023237d1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ndp.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "108624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bfVmRKLfuRl4VPfjNcXkfNii3VIRtpQoBbH4oPm5arBZIHUd68Z+t4z7vVX7su9NesoqJZMq57aTWM1/ZLhrcw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ndp",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "41152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aRlFk3CiKypG+T6ux+n4cemYkFHe9T5JMG5CzM1l9Yw+HW7bRns01KOuj7DA2FyDtqeChqsvFtuuR6QwOJ9oNA==",
+      "buildID": "ee7f405c469e1554b64525d0aa6ead43",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/traceroute.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "214760",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dr4ZwBVJrkmokNVlzQDA+zOxVZvgUrdN5/VAdwtgHgUU6qeEnfiShUgb51jcD/rKpi1yjbbRO4QyYeYyA2nllQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/traceroute",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "79008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SDh1rk9yJEcK6IkOT16AvkSFZmldEe95lxIhQXsI38BqjXn9pQall+gJw90uJqkkaRutkvSwe0FeQAOakDGWXQ==",
+      "buildID": "3b80f343ef38a2806e11b166fcd31588",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/traceroute.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "218400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Joj3gsSM8RAxDwz9Z4VxxbtGDLI4pxnbKAzVNEfnKOWiXoEzEp5AOkJq8k9mq+ir8nzru5QZ8qIZJLZEgAmupg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/traceroute",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "81008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zfr73FyN3RejbTn4caykDJQ/vOEoA9yjEPQnEy6p9o7dkJpjlDyVx4XyHYIUh/E+blokPZ0H+hyA0vIKasnDaw==",
+      "buildID": "fbdb1ae4d250640a21dc6028fabe798d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/traceroute6.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "181968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eGrJhuRRFTB56l70BgaoxuROXsJB5nVtTIREVVANggqs4cRv+MCdrRtyKcjqd7BHPaDzoMhnM0Ea0aL1pmgDHw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/traceroute6",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "61984",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FKbrrzsfHzWAtQ1Sj2g+f/9+mGe2Vuhc7paH3LCsTVuObSikNAciLzNayyIxtERfJHVoEPdP+rCNGOKOpSJI6w==",
+      "buildID": "e0e51acb575c0ffec8143ba80a4e65ba",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/traceroute6.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "179216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yZNElZi8niPgMhbV1PGEX94GEB4uK63hJxNVUVjXEHBPIj8VDV0ur9u8eFRt5eLTS1USazvr2j4Ey8E11z4yYQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/traceroute6",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "59680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vbr4TKe/m1Wg7w3HuFhprRUlwy/tWVbzktWDQSPYgFLrx//LtuU7q08rXS+jTYVBOPwaa77tzTeUi37hChGkQQ==",
+      "buildID": "0af6ea6b74e17bc6ec1ac81433f56fd9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devutils/0.0.3.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

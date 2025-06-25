@@ -34,22 +34,14 @@ BPU 使用率测试工具
 工具位置以及所包含文件
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-本工具位于 :doc:`Build 环境建立 <../j6_sysdev/build/j6_sysdev_build>` 中J6X全量代码编译产物的 ``./out/release-gcc_12.2-64/target/product/tools/power_consumption_benchmark_tool.7z``。
+本工具位于 :ref:`Build 环境建立 <Build 环境建立>` 中J6X全量代码编译产物的 ``./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.tar.gz``。
 
 以上软件包，解压至板端/map/benchmark_tool目录下，其中BPU工具存放在/map/benchmark_tool/bpu目录，具体目录结构如下：
 
 .. code:: shell
 
-        root@hobot:/map/benchmark_tool/bpu# ls -al
-        total 64232
-        drwxr-xr-x  3 root root     4096 Sep  5  2024 .
-        drwx------ 10 root root     4096 Jan 27  2024 ..
-        -rwxr-xr-x  1 root root  1660560 Aug  9  2024 bpu_os_test
-        -rwxr-xr-x  1 root root   212992 Aug  9  2024 input_1.bin
-        -rwxr-xr-x  1 root root   106496 Aug  9  2024 input_2.bin
-        drwxr-xr-x  2 root root     4096 Aug  9  2024 lib
-        -rwxr-xr-x  1 root root     3022 Sep  5  2024 run.sh
-        -rwxr-xr-x  1 root root 63766544 Aug  9  2024 yolov3.hbm
+    root@hobot:/map/benchmark_tool/bpu# ls
+    bpu_os_test  input_1.bin  input_2.bin  lib  run.sh  yolov3.hbm
 
 
 用法：
@@ -66,33 +58,38 @@ BPU 使用率测试工具
     root@hobot:/map/benchmark_tool/bpu# sh run.sh -r 90
 
 
-注：-r 数值为预设的BPU占用率，范围是5-100，超过此范围会报输入错误。可以通过hrut_somstatus命令查看实际的BPU占用率。（实际使用过程中，出现与设置阈值+-5%的抖动为正常现象）
+注：-r 数值为预设的BPU占用率，范围是5-100，超过此范围会报输入错误。（hrut_somstatus中可以查看占用率，实际使用过程中，出现与设置阈值+-5%的抖动为正常现象）
 
 .. code:: shell
 
-        root@hobot:/map/benchmark/bpu# sh run.sh -r 100
+        root@hobot:/map/benchmark/bpu# sh run.sh -r 100 &
         #启动新的ssh终端查看对应group的占用值
         root@hobot:~# hrut_somstatus
         =====================1=====================
         temperature-->
-                pvt_cmn_pvtc1_t1 : 36.893 (C)
-                pvt_cmn_pvtc1_t2 : 36.342 (C)
-                pvt_mcu_pvtc1_t1 : 39.283 (C)
-                pvt_mcu_pvtc1_t2 : 39.099 (C)
-                pvt_bpu_pvtc1_t1 : 39.834 (C)
+                pvt_cmn_t1 : 51.065 (C)
+                pvt_cmn_t2 : 51.616 (C)
+                pvt_mcu_t1 : 48.675 (C)
+                pvt_mcu_t2 : 48.491 (C)
+                pvt_bpu_t1 : 50.697 (C)
         voltage-->
-                FAKE     : 100.0 (mV)
-                VDDQ_DDR2 : 492.0 (mV)
-                VDD_MCU  : 742.0 (mV)
+                FAKE : 100 (mV)
+                VDDQ_DDR2 : 487 (mV)
+                VDD_MCU : 742 (mV)
 
                 ......
 
-                MCU_PVTC1_V15 : 0.0 (mV)
-                MCU_PVTC1_V16 : 0.0 (mV)
+                MCU_PVTC1_V14 : 0 (mV)
+                MCU_PVTC1_V15 : 0 (mV)
+                MCU_PVTC1_V16 : 0 (mV)
         cpu frequency-->
-                        min   cur     max
-                policy0: 1500000000     2000000000      2000000000
-                policy4: 1500000000     2000000000      2000000000
+                                cur     max
+                Processor1:     2000Mhz 2000MHz
+                Processor2:     2000Mhz 2000MHz
+                Processor3:     2000Mhz 2000MHz
+                Processor4:     2000Mhz 2000MHz
+                Processor5:     2000Mhz 2000MHz
+                Processor6:     2000Mhz 2000MHz
         bpu status information---->
                         ratio
                 bpu0:   99
@@ -105,9 +102,9 @@ BPU 使用率测试工具
 
 本工具可同时跑CPU、BPU、VDSP、Codec和GPU的负载加压用例，并实时记录负载信息，用于功耗测试。
 
-本工具位于 :doc:`Build 环境建立 <../j6_sysdev/build/j6_sysdev_build>` 中J6X全量代码编译产物的 ``./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.7z``。
+本工具位于 :ref:`Build 环境建立 <Build 环境建立>` 中J6X全量代码编译产物的 ``./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.tar.gz``。
 
-qnx上没有7z工具，需要将以上软件包手动解压到本地服务器/PC，再传输到板端。解压后的目录结构如下：
+以上软件包需手动解压到板端。解压后的目录结构如下：
 
 .. code:: bash
 
@@ -127,13 +124,18 @@ qnx上没有7z工具，需要将以上软件包手动解压到本地服务器/PC
 运行
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-编译服务器参考 :doc:`Build 环境建立 <../j6_sysdev/build/j6_sysdev_build>` 编译完J6X全量代码后，将软件包本地解压后，通过scp命令传至板端的/map，假设板端网络已通，且ip为board_ip：
+编译服务器参考 :ref:`Build 环境建立 <Build 环境建立>`  编译完J6X全量代码后，将软件包通过scp命令传至板端的/map，假设板端网络已通，且ip为board_ip：
 
 .. code:: bash
 
-    user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$ 7z x power_consumption_benchmark_tool.7z -o./benchmark_tool
-    user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$ scp -r benchmark_tool/ root@board_ip:/map
+    user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$ scp power_consumption_benchmark_tool.tar.gz root@board_ip:/map
 
+板端解压至/map/benchmark_tool目录下：
+
+.. code:: bash
+
+    root@hobot:/map# mkdir benchmark_tool
+    root@hobot:/map# tar -zxvf power_consumption_benchmark_tool.tar.gz -C /map/benchmark_tool/
 
 执行如下命令，默认同时跑CPU、BPU、VDSP、Codec和GPU的负载加压用例：
 
@@ -143,7 +145,7 @@ qnx上没有7z工具，需要将以上软件包手动解压到本地服务器/PC
 
 .. attention::
 
-    qnx上同时跑多个负载加压用例时，注意负载不可太满，会让串口响应不及时。
+    qnx上同时跑CPU、BPU、VDSP、Codec和GPU多个负载加压用例时，注意负载不可太满，最好不超过70，否则会让串口响应不及时。
 
 BPU配置
 ^^^^^^^^^^^^^^^
@@ -199,11 +201,11 @@ CPU配置
 运行说明
 """"""""""""""""""""
 
-CPU加压程序默认启动后会一直跑，除非终止程序，运行命令如下：
+.. CPU加压程序默认启动后会一直跑，除非终止程序，运行命令如下：
 
-.. code:: bash
+.. .. code:: bash
 
-    root@hobot:/map/benchmark_tool/cpu# bash run.sh
+..     root@hobot:/map/benchmark_tool/cpu# bash run.sh
 
 
 并行跑多个用例时，默认跑满所有CPU核的60%负载。
@@ -217,14 +219,14 @@ CPU加压程序默认启动后会一直跑，除非终止程序，运行命令�
     bash run.sh <core_num> <load> <time>
 
 1. 第一个参数core_num设置跑的cpu核数，范围是[1，6]；
-2. 第二个参数load设置各个核的负载，范围是[50，100]；
+2. 第二个参数load设置各个核的负载，范围是（50，100]；
 3. 第三个参数设置运行时长，单位为秒，大于0。
 
-示例：同时跑3个核，各个核的负载为50%，运行5秒。
+示例：同时跑3个核，各个核的负载为60%，运行5秒。
 
 .. code:: bash
 
-    root@hobot:/map/benchmark_tool/cpu# bash run.sh 3 50 5
+    root@hobot:/map/benchmark_tool/cpu# bash run.sh 3 60 5
 
 负载查看
 """"""""""""""""
@@ -413,7 +415,6 @@ GPU加压程序启动后，会一直运行，运行命令如下：
 .. attention::
 
     1. 同一时刻，不可运行多个相同的监控程序，否则会导致监控信息不准确！
-    2. 请注意：bash监控程序一旦在后台运行，由于无法通过ps命令查找其pid，会无法kill掉，需要重启单板。
 
 .. code:: bash
 
@@ -523,17 +524,17 @@ GPU加压程序启动后，会一直运行，运行命令如下：
 
     root@hobot:/map/benchmark_tool# bash monitor/monitor_cpu.sh -e
 
-.. 终止所有监控程序：
+终止所有监控程序：
 
-.. .. code:: bash
+.. code:: bash
 
-..     root@hobot:/map/benchmark_tool# bash monitor/monitor.sh -E all
+    root@hobot:/map/benchmark_tool# bash monitor/monitor.sh -E all
 
-.. 终止单个监控程序，以vdsp为例：
+终止单个监控程序，以vdsp为例：
 
-.. .. code:: bash
+.. code:: bash
 
-..     root@hobot:/map/benchmark_tool# bash monitor/monitor.sh -E vdsp
+    root@hobot:/map/benchmark_tool# bash monitor/monitor.sh -E vdsp
 
 
 .. |image18| image:: ./media/image19.png

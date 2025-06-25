@@ -51,7 +51,9 @@ int32_t ide_i2c_read16(int32_t bus, int32_t reg_width, int32_t sensor_addr, uint
 int32_t ide_i2c_read8(int32_t bus, int32_t reg_width, int32_t sensor_addr, uint32_t reg_addr);
 int32_t ide_i2c_write16(int32_t bus, int32_t reg_width, int32_t sensor_addr, uint32_t reg_addr, uint16_t value);
 int32_t ide_i2c_write8(int32_t bus, int32_t reg_width, int32_t sensor_addr, uint32_t reg_addr, uint8_t value);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t ide_i2c_write_block(int32_t bus, int32_t reg_width, int32_t device_addr,  uint32_t reg_addr, char *buffer, uint32_t size);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t ide_i2c_read_block(int32_t bus, int32_t reg_width, int32_t device_addr,  uint32_t reg_addr, char *buffer, uint32_t size);
 int32_t ide_write_array(int32_t bus, uint32_t i2c_addr, int32_t reg_width, int32_t setting_size, uint32_t *cam_setting);
 

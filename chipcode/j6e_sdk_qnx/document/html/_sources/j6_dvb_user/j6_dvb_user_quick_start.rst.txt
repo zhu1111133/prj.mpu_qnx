@@ -1,7 +1,7 @@
 快速部署指南
 ===============
 
-快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考剩余章节。
+快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考以下章节。
 
 PC环境搭建
 -------------
@@ -32,12 +32,14 @@ Windows tftp服务器
 Linux tftp服务器
 ^^^^^^^^^^^^^^^^^^^
 
+安装tftp程序，并创建目录。
+
 .. code:: shell
 
 	sudo apt-get install tftpd-hpa
 	sudo mkdir /tftpboot
 
-# 编辑tftpd-hpa设置
+编辑tftpd-hpa设置。
 
 .. code:: shell
 
@@ -205,11 +207,11 @@ MCU域：
 
 - 支持16路ADC接口
 
-- 支持1路XSPI接口连接nor/hyper/flash
+- 支持1路xSPI接口连接NOR Flash
 
 
-matrix6X实物图
-^^^^^^^^^^^^^^^^^
+Matrix 6 E/M实物图
+^^^^^^^^^^^^^^^^^^^^^
 
 底板图如下：
 
@@ -255,6 +257,8 @@ SW2与启动模式相关，具体配置如下：
 软件环境
 ~~~~~~~~~~~
 
+以下3小节分别介绍了软件目录结构、Acore和Vdsp编译环境的搭建，具体编译方法请参考 :doc:`Build与生成镜像 <../j6_sysdev/build/index>` 。
+
 软件目录结构
 ^^^^^^^^^^^^^^^^^^^
 
@@ -271,27 +275,24 @@ external                   第三方执行程序源代码目录
 hbbin                      非开源二进制文件
 hbre                       存放应用态工程
 hardware	               驱动目录
-prebuilts                  第三方工具和库
+prebuilt                   第三方工具和库
 uboot                      Spl和uboot源代码目录
 test                       sample程序
 tools                      地平线自研工具目录
 vdsp_fw                    vdsp_fw模块源码
 ========================== =======================================
 
-编译环境搭建
-^^^^^^^^^^^^^^^
-
-如下3小结分别介绍了Acore和Vdsp编译环境的搭建，具体编译方法请参考 :doc:`Build与生成镜像 <../j6_sysdev/build/index>` 。
-
 .. MCU镜像编译环境搭建
-.. """"""""""""""""""""""""""
+.. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. MCU相关环境及开发等内容较多，请直接参考 :doc:`MCU系统开发指南 <../j6_mcu_guide/mcu_os_dev_guide/index>`。
 
 Acore镜像编译环境搭建
-""""""""""""""""""""""""""
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-进入代码根目录，执行如下命令，选择j6e_debug_defconfig的编译环境：
+开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。
+
+进入代码根目录，执行make lunch命令，选择合适的选项，下面以debug版本为例：
 
 .. code:: text
 
@@ -349,7 +350,7 @@ docker编译
 
 
 VDSP镜像编译环境搭建
-"""""""""""""""""""""""""
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 VDSP需要在安装了Candense VDSP License/xplorer/VDSP
 配置核的PC上进行编译，具体编译命令如下：

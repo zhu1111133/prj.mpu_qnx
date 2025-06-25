@@ -36,11 +36,9 @@ function gen_xmodem_tools
     cp ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw                ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw            ${evm_xmodem_dir}/cmd_load_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${evm_xmodem_dir}/hsmfw_se_ohp_hr.pkg
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se_ohp.pkg          ${evm_xmodem_dir}/hsmfw_se_ohp.pkg
+    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${evm_xmodem_dir}/hsmfw_se_ohp.pkg
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw            ${evm_xmodem_dir}/cmd_exit_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${evm_xmodem_dir}/hsmrca_ohp_hr.pkg
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca_ohp.pkg            ${evm_xmodem_dir}/hsmrca_ohp.pkg
+    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${evm_xmodem_dir}/hsmrca_ohp.pkg
 
     # cp hsmfw bin to product image dir for secure dfu boot
     mkdir -p ${PRODUCT_IMAGE_DIR}
@@ -49,11 +47,9 @@ function gen_xmodem_tools
     cp ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw                ${PRODUCT_IMAGE_DIR}
     cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${PRODUCT_IMAGE_DIR}
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_load_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${PRODUCT_IMAGE_DIR}/hsmfw_se_ohp_hr.pkg
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se_ohp.pkg          ${PRODUCT_IMAGE_DIR}/hsmfw_se_ohp.pkg
+    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${PRODUCT_IMAGE_DIR}/hsmfw_se_ohp.pkg
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_exit_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${PRODUCT_IMAGE_DIR}/hsmrca_ohp_hr.pkg
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca_ohp.pkg            ${PRODUCT_IMAGE_DIR}/hsmrca_ohp.pkg
+    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${PRODUCT_IMAGE_DIR}/hsmrca_ohp.pkg
 }
 
 function all

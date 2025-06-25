@@ -3,6 +3,8 @@
  *            Copyright (C) 2023 -2023, Horizon Robotics Co., Ltd.
  *                   All rights reserved.
  ***/
+#ifndef __SMCCC_CALL_H__
+#define __SMCCC_CALL_H__
 
 #include <stdio.h>
 #include <errno.h>
@@ -48,7 +50,7 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 static inline int qnx_privilege_enable(void)
 {
 	int ret = 0;
-
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
 	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
 	if(ret != EOK) {
 		printf("res not ok, errno %d\n", errno);
@@ -57,3 +59,5 @@ static inline int qnx_privilege_enable(void)
 
 	return ret;
 }
+
+#endif

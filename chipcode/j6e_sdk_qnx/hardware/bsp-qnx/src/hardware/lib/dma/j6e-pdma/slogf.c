@@ -33,8 +33,8 @@ int dwc_dma_slog2_init(void)
 	static int init = 0;
 	if (!init) {
 		slog2_buffer_set_config_t buffer_config;
-		const char * const buffer_set_name = "dwc_dma_lib";
-		const char * const buffer_name = "dwc_dma_lib_buffer";
+		const char * const buffer_set_name = "pdma_lib";
+		const char * const buffer_name = "pdma_lib_buffer";
 		buffer_config.buffer_set_name = (char *)buffer_set_name;
 		buffer_config.num_buffers = 1;
 		buffer_config.verbosity_level = SLOG2_INFO;

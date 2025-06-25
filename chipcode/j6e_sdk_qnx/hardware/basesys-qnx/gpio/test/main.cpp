@@ -7,6 +7,7 @@
 using namespace testing;
 #define GPIO_IO_NUM 480
 #define GPIO_IO_EXT_NUM 425
+#define GPIO_INVALID_NUM 600
 
 int dir, value;
 int dir1, value1;
@@ -103,7 +104,18 @@ TEST_F(GPIOTest, gpio_ioext_direction_test)
     ASSERT_EQ(0, gpio_free(GPIO_IO_EXT_NUM));
 }
 
+TEST_F(GPIOTest, gpio_invalid_test)
+{
+	ASSERT_EQ(-5, gpio_request(GPIO_INVALID_NUM));
+    ASSERT_EQ(-5, gpio_direction_input(GPIO_INVALID_NUM));
+    ASSERT_EQ(-5, gpio_get_direction(GPIO_INVALID_NUM));
+    ASSERT_EQ(-5, gpio_direction_output(GPIO_INVALID_NUM, GPIO_LOW));
+    ASSERT_EQ(-5, gpio_get_direction(GPIO_INVALID_NUM));
+    ASSERT_EQ(-5, gpio_direction_output(GPIO_INVALID_NUM, GPIO_HIGH));
+    ASSERT_EQ(-5, gpio_get_direction(GPIO_INVALID_NUM));
+    ASSERT_EQ(-5, gpio_free(GPIO_INVALID_NUM));
 
+}
 
 int main(int argc, char** argv){
 		std::cout << "Running main() from gtest_main.cc\n";

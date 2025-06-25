@@ -30,13 +30,14 @@
 #include "hw/i2c.h"
 #endif
 
-
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct os_dev {
 	struct i2c_client *client;
 	struct i2c_board_info board_info;
 	dev_t              devno;
 	int32_t            minor_id;
 	struct miscdevice  miscdev;
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } os_dev_t;
 
 /**

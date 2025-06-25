@@ -10,8 +10,6 @@ Boot Sequence
 
 如上图所示，J6X在冷启动时，经过BootROM，进而一步步启动各个镜像。
 
-当休眠唤醒Secondary Core启动时，不需要经过BootROM，支持从内部Sram已有的代码中直接启动。
-
 支持的启动模式
 -----------------
 

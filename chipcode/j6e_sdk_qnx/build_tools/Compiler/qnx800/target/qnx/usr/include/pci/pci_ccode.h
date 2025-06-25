@@ -377,5 +377,5 @@
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/pci/mainline/lib/public/pci/pci_ccode.h $ $Rev: 971269 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/pci/mainline/lib/public/pci/pci_ccode.h $ $Rev: 999484 $")
 #endif

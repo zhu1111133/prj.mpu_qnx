@@ -26,7 +26,7 @@ windows PC第一次使用fastboot，请安装驱动。驱动在SDK目录下img_p
 
 用户以压缩包的形式下载到工程文件，需要在对应平台内解压。
 
-解压J6x工具集对应文件后，打开文件：
+解压J6X工具集对应文件后，打开文件：
 
 1. windows平台：双击navigation.exe文件打开，导航栏左侧选择烧录工具。
 2. linux平台gui：需要在终端中sudo ./navigation \-\-no-sandbox运行软件，导航栏左侧选择烧录工具。
@@ -56,11 +56,11 @@ windows PC第一次使用fastboot，请安装驱动。驱动在SDK目录下img_p
 
 **下载模式：**
 
-J6x可支持：ota、uboot、uart、usb。
+J6X可支持：ota、uboot、uart、usb。
 
 **下载方式：**
 
-注意这里下载方式可以理解为传输方式。J6x可支持“fastboot(usb)”、“fastboot(udp)”、“sftp”。
+注意这里下载方式可以理解为传输方式。J6X可支持“fastboot(usb)”、“fastboot(udp)”、“sftp”。
 
 选择“usb”下载模式后，选择下载方式，只支持”fastboot(usb)”。
 
@@ -190,43 +190,6 @@ usb烧写步骤
 
 .. image:: ./media/usb_6.png
 
-uart烧写步骤
-~~~~~~~~~~~~~~~~~~~~~~
-
-烧写前请将板子拨码置uart启动模式后复位重启。
-
-1. 选择产品
-
-.. image:: ./media/uart_1.png
-
-2. 选择下载模式uart
-
-.. image:: ./media/uart_2.png
-
-3. 下载方式只支持fastboot(udp)
-
-.. image:: ./media/uart_3.png
-
-4. 选择烧写的介质
-
-.. image:: ./media/uart_4.png
-
-5. 选择整体镜像文件夹。选择文件夹请包含img_packages 和 xmodem_tools。
-
-.. image:: ./media/uart_5.png
-
-6. 选择acore、mcu、hsm串口以及波特率
-
-.. image:: ./media/uart_6.png
-
-7. 配置板端IP相关内容
-
-.. image:: ./media/uart_7.png
-
-6. 在升级成功后会提示如下：
-
-.. image:: ./media/usb_6.png
-
 
 uboot烧写步骤
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -289,14 +252,6 @@ ota下载模式要保证板端和PC网络是通的，并且板端可以ssh登录
 nosecure选择all_in_one_full.zip。
 
 secure选择all_in_one_full_signed.zip。
-
-在secure模式使用ota升级前请在kernel下执行下列命令：
-
-.. code:: shell
-
-   #切换flash鉴权模式
-   rmmod hobot_vspi_debug
-   modprobe hobot_vspi
 
 .. image:: ./media/ota_3.png
 

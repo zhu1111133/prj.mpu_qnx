@@ -117,7 +117,7 @@ slog2info使用
                            In the case slogger2 runs with the -G flag, setting the
                            verbosity this way is subject to the same restrictions as
                            calling slog2_set_verbosity().
-                           See slogger2's -G option for details.
+                           See slogger2`s -G option for details.
 
          -f                  Format the timestamp as: epoch_seconds.milliseconds
 

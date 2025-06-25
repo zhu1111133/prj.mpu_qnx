@@ -8,7 +8,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sample/S83_Sample/S83E04_Module/vio_scenario_sample/bin
-LIBS += cjson alog vio vpf hbmem gdcbin vpfhl hbplayer
+LIBS += cjson alog vio vpf hbmem gdcbin hbplayer
 
 #CFLAGS += -w -O0
 #CXXFLAGS += -w -O0

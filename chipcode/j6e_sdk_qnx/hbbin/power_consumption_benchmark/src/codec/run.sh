@@ -7,8 +7,8 @@ OUTPUT_DIR=$SCRIPT_DIR/output/
 mkdir -p $INPUT_DIR $OUTPUT_DIR
 PATH=$PATH:$SCRIPT_DIR
 
-vpu_framerate=90
-jpu_framerate=90
+vpu_framerate=100
+jpu_framerate=150
 
 jpu_test_time=1000000
 vpu_test_time=1000000

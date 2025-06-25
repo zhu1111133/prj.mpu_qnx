@@ -27,34 +27,38 @@ typedef enum {
 } hbUCPSysMemFlushFlag;
 
 /**
- * Allocate system memory
- * @param[out] mem
- * @param[in] size
- * @param[in] deviceId
+ * @brief Allocate system memory
+ * 
+ * @param[out] mem Memory pointer.
+ * @param[in] size Size of the requested memory.
+ * @param[in] deviceId Reserved parameter.
  * @return 0 if success, return defined error code otherwise
 */
 int32_t hbUCPMalloc(hbUCPSysMem *mem, uint64_t size, int32_t deviceId);
 
 /**
- * Allocate cacheable system memory
- * @param[out] mem
- * @param[in] size
- * @param[in] deviceId
+ * @brief Allocate cacheable system memory
+ * 
+ * @param[out] mem Memory pointer.
+ * @param[in] size Size of the requested memory.
+ * @param[in] deviceId Reserved parameter.
  * @return 0 if success, return defined error code otherwise
 */
 int32_t hbUCPMallocCached(hbUCPSysMem *mem, uint64_t size, int32_t deviceId);
 
 /**
- * Refreshes the cached memory.
- * @param[in] mem
- * @param[in] flag
+ * @brief Refreshes the cached memory.
+ * 
+ * @param[in] mem Memory pointer.
+ * @param[in] flag Refresh marker.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbUCPMemFlush(hbUCPSysMem const *mem, int32_t flag);
 
 /**
- * Free mem
- * @param[in] mem
+ * @brief Free mem
+ * 
+ * @param[in] mem Memory pointer.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbUCPFree(hbUCPSysMem *mem);

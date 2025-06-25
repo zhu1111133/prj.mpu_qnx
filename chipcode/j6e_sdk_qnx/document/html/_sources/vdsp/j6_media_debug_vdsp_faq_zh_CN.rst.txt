@@ -74,7 +74,7 @@ int64_t/uint64_t/float类型的变量打印出错？
 
 xtensa/xtutil.h头文件会将printf、vsnprintf等函数替换为xt_printf，xt_vsnprintf，用户需要将xtutil.h头文件注销掉，使用原生的printf、vsnprintf进行操作，否则可能会导致int64_t/uint64_t变量无法被正确打印出来。
 
-注意，标准C库的printf等函数，无法在中断handler中使用，否则会卡死；
+注意，标准C库的printf等函数，无法在中断handler中使用，否则会卡死。
 
 
 

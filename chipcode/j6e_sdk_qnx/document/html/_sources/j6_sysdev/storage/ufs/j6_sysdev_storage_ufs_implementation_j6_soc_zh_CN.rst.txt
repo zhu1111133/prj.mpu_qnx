@@ -1,0 +1,12 @@
+J6X SOC实现
+=============
+
+J6X SOC上集成了1个UFS控制器，与外部UFS设备交互，实现数据高速读写、安全存储等功能。
+
+UFS控制器特性
+---------------
+UFS host支持UFS2.0、UFS2.1、UFS3.0特性。
+
+UFS host支持UniPro 1.61和M-PHY 3.1特性。
+
+UFS host支持UniPro 1.8和M-PHY 4.1特性。

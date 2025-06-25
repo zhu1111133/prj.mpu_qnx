@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot remoteproc drivers
+#
+
+comment "testinitrc Drivers"
+
+menu "testinitrc"
+
+config HB_PKG_TESTINITRC
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    bool "Build hb_systemd Driver"
+    default y
+
+config HB_PKG_TESTINITRC_PATH
+    depends on HB_PKG_TESTINITRC
+    string "Path to hb_systemd Drivers"
+    default "hardware/basesys-qnx/testinitrc"
+
+endmenu

@@ -3,10 +3,10 @@
     # the actual paths would be things like /ifs/bin/sh
     procmgr_symlink __IFS_PATH__/ksh /bin/ksh
     procmgr_symlink __IFS_PATH__/ksh /bin/sh
-    procmgr_symlink /system/xbin/cp /bin/cp
-    procmgr_symlink /system/xbin/rm /bin/rm
+    procmgr_symlink /system/bin/cp /bin/cp
+    procmgr_symlink /system/bin/rm /bin/rm
     procmgr_symlink /data/var/tmp /tmp
-    procmgr_symlink /system/xbin/ssh /usr/bin/ssh
+    procmgr_symlink /system/bin/ssh /usr/bin/ssh
     procmgr_symlink __IFS_PATH__/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
 
     # **FIXME**

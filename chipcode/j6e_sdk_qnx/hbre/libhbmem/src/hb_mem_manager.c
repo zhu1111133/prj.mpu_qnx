@@ -199,6 +199,7 @@ mem_manager_ctx_t * mem_manager_get_ctx(void)
 	return ctx;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int hb_mem_get_ion_fd(void)
 {
 	return mem_manager_get_ctx()->mem_alloc_fd;
@@ -211,7 +212,7 @@ int hb_mem_get_ion_fd(void)
  *
  * @param[out] major: major version number
  * @param[out] minor: minor version number
- * @param[out] patch: patch version number
+ * @param[out] patch_version: patch version number
  *
  * @retval "0": succeed
  * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
@@ -225,25 +226,25 @@ int hb_mem_get_ion_fd(void)
  * @callergraph
  * @design
  */
-int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
+int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version)
 {
 	int32_t ret = 0;
 
-	if ((major == NULL) || (minor == NULL) || (patch == NULL)) {
+	if ((major == NULL) || (minor == NULL) || (patch_version == NULL)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid NULL ptr.\n", TAG, __FUNCTION__, __LINE__);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
 
 	*major = USER_API_VERSION_MAJOR;
 	*minor = USER_API_VERSION_MINOR;
-	*patch = USER_API_VERSION_PATCH;
+	*patch_version = USER_API_VERSION_PATCH;
 
 	return ret;
 }
 
-void hb_mem_setlimit(void)
+#if 0
+static void hb_mem_setlimit(void)
 {
-#if 1
 	struct rlimit64 rlp64;
 
 	rlp64.rlim_cur = 20000;
@@ -253,8 +254,8 @@ void hb_mem_setlimit(void)
 	getrlimit64(RLIMIT_NOFILE, &rlp64);
 	MEMLOG(TRACE, "%s <%s:%d> rlimit64: set number of files that can be open at once to %ld:%ld.\n",
 			TAG, __FUNCTION__, __LINE__, rlp64.rlim_cur, rlp64.rlim_max);
-#endif
 }
+#endif
 
 /**
  * @NO{S21E04C02I}
@@ -337,7 +338,6 @@ int32_t hb_mem_module_open(void)
 		mem_manager_dec_ref(ctx);
 		return ret;
 	}
-	hb_mem_setlimit();
 	return 0;
 }
 

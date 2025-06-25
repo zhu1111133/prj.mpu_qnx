@@ -25,46 +25,12 @@
  * init_board.c
  *  Board specific configuration
  */
+#include <string.h>
 #include "startup.h"
 #include "board.h"
 #include "aarch64/hobot_j6e.h"
 
 #define ARRAY_SIZE(x)                   (sizeof(x) / sizeof((x)[0]))
-
-#ifdef  HOBOT_RESERVE_RAM
-
-struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE] = {
-	{.paddr = 0xA0000000, .size = 0x00100000, .name = "configure_region"},
-	{.paddr = 0xA0100000, .size = 0x01000000, .name = "atf_region"},
-	{.paddr = 0xA1100000, .size = 0x00F00000, .name = "spl"},
-	{.paddr = 0xA2000000, .size = 0x08000000, .name = "optee_region"},
-	{.paddr = 0xAB000000, .size = 0x00100000, .name = "acore_cfg"},
-	{.paddr = 0xAB200000, .size = 0x00200000, .name = "uboot"},
-	{.paddr = 0xB0000000, .size = 0x04000000, .name = "dsp0_ddr_reserved"},
-	{.paddr = 0xB4000000, .size = 0x02000000, .name = "dsp0_ddr_ipc"},
-	{.paddr = 0xB6000000, .size = 0x02000000, .name = "etas_rtrace_buffer"},
-	{.paddr = 0x830000000, .size = 0xC8000000, .name = "etas_dma_buffer"},
-	 {.paddr = 0xAA000000, .size = 0x00100000, .name = "ddr_stl_region"},
-    {.paddr = 0xCF000000, .size = 0x00500000, .name = "vspiflash_reserved"},
-    {.paddr = 0xD0000000, .size = 0x04000000, .name = "vpu_ddr_reserved"},
-#ifdef ENABLE_QNX_SMMU
-	{.paddr = 0xC0000000, .size = 0x02600000, .name = "pcie0"},
-#if 0
-	{.paddr = 0xC4000000, .size = 0x02600000, .name = "pcie1"},
-#endif
-#endif
-	{.paddr = 0xAB100000, .size = 0x00100000, .name = "hsm_log"},
-	{.paddr = 0x9A000000, .size = 0x06000000, .name = "bpu_region"},
-	{.paddr = 0xA5E00000, .size = 0x04000000, .name = "optee_shm"},
-#if 0
-	{.paddr = 0x82000000, .size = 0x00200000, .name = "dtb"},
-	{.paddr = 0x400000000, .size = 0x80000000, .name = "ion_reserved"},
-	{.paddr = 0x800000000, .size = 0x80000000, .name = "ion_carveout"},
-	{.paddr = 0xC80000000, .size = 0x20000000, .name = "ion_cma"}
-#endif
-    {.paddr = 0, .size = 0, .name = NULL}
-};
-#endif
 
 static inline void set_pinctrl_func_reg(const uint32_t val, const uintptr_t addr)
 {
@@ -78,6 +44,8 @@ static inline void set_pinctrl_ctrl_reg(const uint32_t st, const uint32_t pu, co
     out32(addr, val);
 }
 
+//coverity[HIS_STMT:SUPPRESS],## violation reason SYSSW_V_STMT_02
+//coverity[HIS_VOCF:SUPPRESS],## violation reason SYSSW_V_VOCF_04
 static void mmc_pinmux_init(void)
 {
     struct pinreg const sdemmc_pins[] = {
@@ -113,6 +81,7 @@ static void mmc_pinmux_init(void)
     }
 }
 
+//coverity[HIS_VOCF:SUPPRESS] ## violation reason SYSSW_V_VOCF_04
 static void spi_pinmux_init(void)
 {
     struct pinreg const spi_pins[] = {
@@ -135,43 +104,76 @@ static void spi_pinmux_init(void)
     }
 }
 
+//coverity[HIS_VOCF:SUPPRESS]## violation reason SYSSW_V_VOCF_04
+static void uart_pinmux_init(void)
+{
+    struct pinreg const uart_pins[] = {
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_2, .pmux_addr = UART0_TXD_FUNC, .pconf_addr = UART0_TXD_CTRL},
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_2, .pmux_addr = UART0_RXD_FUNC, .pconf_addr = UART0_RXD_CTRL},
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_1, .pmux_addr = UART0_RTSN_FUNC, .pconf_addr = UART0_RTSN_CTRL},
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_2, .pmux_addr = UART0_CTSN_FUNC, .pconf_addr = UART0_CTSN_CTRL},
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_2, .pmux_addr = UART1_TXD_FUNC, .pconf_addr = UART1_TXD_CTRL},
+        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_2, .pmux_addr = UART1_RXD_FUNC, .pconf_addr = UART1_RXD_CTRL},
+    };
+
+    for (uint32_t i = 0; i < ARRAY_SIZE(uart_pins); i++) {
+        set_pinctrl_func_reg(uart_pins[i].func, uart_pins[i].pmux_addr);
+        set_pinctrl_ctrl_reg(uart_pins[i].st, uart_pins[i].pu, uart_pins[i].pd,
+            uart_pins[i].ie, uart_pins[i].ds, uart_pins[i].pconf_addr);
+    }
+}
+
+static int hb_ddr_bank_get(struct mem_region *ram_region)
+{
+	uint32_t i = 0;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
+
+	if (ram_region == NULL) {
+		return -1;
+	}
+
+	for (i = 0; i < MAX_RAM_REGIONS; i++) {
+		if (boot_flags_p->ddr_bank[i].size == 0UL)
+			break;
+
+		ram_region[i].paddr = boot_flags_p->ddr_bank[i].start;
+		ram_region[i].size  = boot_flags_p->ddr_bank[i].size;
+		strcpy(ram_region[i].name, "ram_bank");
+	}
+
+	return 0;
+}
+
+//coverity[HIS_VOCF:SUPPRESS]## violation reason SYSSW_V_VOCF_04
 void init_board_early()
 {
-	ram_rgns[0].paddr = HBT_SDRAM0_BASE;
-	ram_rgns[0].size = HBT_SDRAM0_SIZE;
-	ram_rgns[0].name = "ram0";
+	if (hb_ddr_bank_get(ram_rgns) != 0) {
+		ram_rgns[0].paddr = HBT_SDRAM0_BASE;
+		ram_rgns[0].size = HBT_SDRAM0_SIZE;
+		strncpy(ram_rgns[0].name, "ram0", MEM_REGION_NAME_SIZE);
 
 #ifdef USE_above4G
-	ram_rgns[1].paddr = HBT_SDRAM1_BASE;
-	ram_rgns[1].size = HBT_SDRAM1_SIZE;
-	ram_rgns[1].name = "above4G";
+		ram_rgns[1].paddr = HBT_SDRAM1_BASE;
+		ram_rgns[1].size = HBT_SDRAM1_SIZE;
+		strncpy(ram_rgns[1].name, "above4G", MEM_REGION_NAME_SIZE);
 
-	ram_rgns[2].paddr = HBT_SDRAM2_BASE;
-	ram_rgns[2].size = HBT_SDRAM2_SIZE;
-	ram_rgns[2].name = "above4G";
+		ram_rgns[2].paddr = HBT_SDRAM2_BASE;
+		ram_rgns[2].size = HBT_SDRAM2_SIZE;
+		strncpy(ram_rgns[2].name,"above4G", MEM_REGION_NAME_SIZE);
 
-	ram_rgns[3].paddr = HBT_SDRAM3_BASE;
-	ram_rgns[3].size = HBT_SDRAM3_SIZE;
-	ram_rgns[3].name = "above4G";
+		ram_rgns[3].paddr = HBT_SDRAM3_BASE;
+		ram_rgns[3].size = HBT_SDRAM3_SIZE;
+		strncpy(ram_rgns[3].name, "above4G", MEM_REGION_NAME_SIZE);
 #endif
+	}
+
 	hobot_machine_string = "hobot_j6e_evm";
-
-	carveout_rgns[0].paddr = J6E_CARVEOUT_ADDR;
-	carveout_rgns[0].size = J6E_CARVEOUT_SIZE;
-	carveout_rgns[0].name = "carveout";
-
-	carveout_rgns[1].paddr = J6E_RESERVED_ADDR;
-	carveout_rgns[1].size = J6E_RESERVED_SIZE;
-	carveout_rgns[1].name = "cma_reserved";
-
-	carveout_rgns[2].paddr = J6E_CMA_ADDR;
-	carveout_rgns[2].size = J6E_CMA_SIZE;
-	carveout_rgns[2].name = "cma";
 }
 
 void init_board(void)
 {
     mmc_pinmux_init();
     spi_pinmux_init();
-
+    uart_pinmux_init();
 }

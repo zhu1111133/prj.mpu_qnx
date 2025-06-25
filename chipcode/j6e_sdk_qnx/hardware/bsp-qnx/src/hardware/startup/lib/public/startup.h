@@ -402,6 +402,7 @@ struct tm *_gmtime(const time_t *timer,struct tm *tmbuf);
 
 void kprintf(const char *fmt,... );
 void ksprintf(char *buff, const char *fmt,... );
+void ksnprintf(char *buff, const size_t num, const char *fmt,... );
 void crash(const char *fmt,... ) __attribute__((__noreturn__));
 void set_print_char(void (*)(int));
 void (*get_print_char(void))(int);

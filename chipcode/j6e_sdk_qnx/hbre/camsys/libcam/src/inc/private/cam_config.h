@@ -25,10 +25,15 @@
  */
 #define CAM_CONFIG_DESERIAL_MAX		(6)
 /**
+ * @def CAM_CONFIG_TX_MAX
+ * camera config: tx device max
+ */
+#define CAM_CONFIG_TX_MAX		(2)
+/**
  * @def CAM_CONFIG_TXSER_MAX
  * camera config: txser handle max
  */
-#define CAM_CONFIG_TXSER_MAX		(2)
+#define CAM_CONFIG_TXSER_MAX	((CAM_CONFIG_DESERIAL_MAX * 2) + CAM_CONFIG_TX_MAX)
 /**
  * @def CAM_CONFIG_HANDLE_NUM_MAX
  * camera config: the max number of all handle

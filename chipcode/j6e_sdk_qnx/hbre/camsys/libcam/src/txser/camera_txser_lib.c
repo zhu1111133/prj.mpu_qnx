@@ -33,9 +33,48 @@
 /**
  * @NO{S10E02C06}
  * @ASIL{B}
+ * @brief get txser extra_mode max config by lib module
+ *
+ * @param[in] module: the moudle struct of txser lib
+ *
+ * @return >=0:Success-the max of extra_mode, <0:Failure-not limit
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
+static int32_t camera_txser_extra_mode_max(const camera_module_t *module)
+{
+	int32_t i = 0;
+	txser_emode_type_t *emode;
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	if (!CAMERA_MODULE_CHECK_VALID(module))
+		return -HBN_STATUS_CAM_NOT_PERM;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	emode = (txser_emode_type_t *)TXSER_MODULE_GET_EMODE(module);
+	if (emode == NULL)
+		return -HBN_STATUS_CAM_NOT_SUPPORT;
+	while (emode[i].name != NULL) {
+		i++;
+	}
+
+	return i;
+}
+
+/**
+ * @NO{S10E02C06}
+ * @ASIL{B}
  * @brief check the txser ko_version valid by lib module
  *
- * @param[in] module: the module struct of txser lib
+ * @param[in] module_ptr: the module struct of txser lib
  *
  * @return 0:Success, <0:Failure
  *
@@ -47,31 +86,31 @@
  * @callergraph
  * @design
  */
-static int32_t camera_txser_ko_version_check(const camera_module_t *module)
+static int32_t camera_txser_ko_version_check(const camera_module_t *module_ptr)
 {
 	int32_t ret = 0;
 	const char *so_ver;
 	camera_ko_version_t *ko_ver;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module);
+	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module_ptr);
 	if (ko_ver == NULL)
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-	so_ver = CAMERA_MODULE_GET_VERSION(module);
+	so_ver = CAMERA_MODULE_GET_VERSION(module_ptr);
 	if (so_ver == NULL)
 		so_ver = "unknown";
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	if (camera_env_get_bool(CAMENV_DRIVER_NOVERSION, FALSE) == FALSE) {
 		/* ko(of lib) version is valid? */
 		if ((ko_ver->major == 0U) && (ko_ver->minor == 0U)) {
-			cam_dbg("txser %s v%s ko_ver skip check\n", module->name, so_ver);
+			cam_dbg("txser %s v%s ko_ver skip check\n", module_ptr->name, so_ver);
 			return RET_OK;
 		}
 		/* ko(of lib) version show only here */
-		cam_dbg("txser %s v%s ko v%u.%u\n", module->name, so_ver,
+		cam_dbg("txser %s v%s ko v%u.%u\n", module_ptr->name, so_ver,
 			ko_ver->major, ko_ver->minor);
 	}
 
@@ -164,6 +203,7 @@ int32_t camera_txser_config_check(camera_module_lib_t *lib, txser_config_t *txs_
 {
 	int32_t ret = RET_OK;
 	int32_t cfg_error = 0, ver_error = 0;
+	int32_t extra_mode_max;
 
 	if ((lib == NULL) || (txs_config == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
@@ -176,6 +216,11 @@ int32_t camera_txser_config_check(camera_module_lib_t *lib, txser_config_t *txs_
 	cfg_error += camera_txser_config_addr_check(lib->so_name, "addr", txs_config->addr);
 	cfg_error += camera_txser_config_range_check(lib->so_name, "reset_delay", txs_config->reset_delay,
 				CAM_TXSER_CHECK_RESET_DELAY_MIN, CAM_TXSER_CHECK_RESET_DELAY_MAX);
+	extra_mode_max = camera_txser_extra_mode_max(lib->module);
+	if (extra_mode_max >= 0) {
+		cfg_error += camera_txser_config_range_check(lib->so_name, "extra_mode", (int32_t)txs_config->extra_mode,
+				0, extra_mode_max);
+	}
 	ver_error += camera_txser_ko_version_check(lib->module);
 
 	if ((cfg_error + ver_error) != 0) {
@@ -230,7 +275,6 @@ int32_t camera_txser_ops_bind(txser_handle_st *htxs, txser_info_t *txs_if)
  *
  * @param[in] htxs: the txser handle struct
  * @param[out] txs_if: the desrial_info struct
- * @param[out] poc_if: the poc_info struct if need
  *
  * @return 0:Success, <0:Failure
  *
@@ -251,6 +295,7 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	camera_vin_attr_t *vin;
 	vcon_attr_t *vcon;
 	int32_t i;
+	uint32_t diag_gpio_disable, vg_errb, vg_lock;
 
 	if ((htxs == NULL) || (txs_if == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
@@ -260,7 +305,9 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	vcon = &vin->vcon_attr;
 	cam_dbg("txser %s 0x%02x config parse\n", cfg->name, cfg->addr);
 
-	txs_if->index = (uint32_t)VIN_ATTR_TO_TXSER_INDEX(vin);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	txs_if->index = (uint32_t)VIN_ATTR_TO_TXSER_INDEX(vin, cfg->bus_select);
 	txs_if->bus_type = I2C_BUS;
 	if ((cfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_MAIN) != 0U)) {
 		txs_if->bus_num = (uint32_t)vcon->bus_main;
@@ -273,26 +320,45 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	}
 	txs_if->txser_addr = cfg->addr;
 	txs_if->lane_mode = cfg->lane_mode;
+	txs_if->extra_mode = cfg->extra_mode;
 	if (cfg->link_map == 0U) {
 		cfg->link_map = CAM_TXSER_LINK_MAP_DEFAULT;
-		cam_dbg("txser %s link_map as default 0x%x\n", cfg->name, cfg->link_map);
+		cam_dbg("txser%d %s link_map as default 0x%x\n", txs_if->index, cfg->name, cfg->link_map);
 	}
 	txs_if->gpio_enable = (int32_t)cfg->gpio_enable;
 	txs_if->gpio_levels = (int32_t)cfg->gpio_level;
 	if (txs_if->gpio_enable == 0) {
 		if ((camera_gpio_power_auto_check(1) != 0) &&
-			(((uint32_t)vcon->attr_valid & VCON_ATTR_V_GPIO_SER) != 0U)) {
-			if (vcon->gpios[VGPIO_SER_PWREN] > 0)
-				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-				txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_SER_PWREN - (uint32_t)VGPIO_SER_BASE));
-			if (vcon->gpios[VGPIO_SER_PWREN2] > 0)
-				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-				txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_SER_PWREN2 - (uint32_t)VGPIO_SER_BASE));
+			((((uint32_t)vcon->attr_valid & VCON_ATTR_V_GPIO_SER) != 0U) ||
+			 ((cfg->bus_select > 1U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_GPIO_OTH) != 0U)))) {
+			if (cfg->bus_select > 1U) {
+				/* use gpio_oth for the second txser if need */
+				if (vcon->gpios[VGPIO_OTH_0] > 0)
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+					txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_OTH_0 - (uint32_t)VGPIO_OTH_BASE));
+				if (vcon->gpios[VGPIO_OTH_1] > 0)
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+					txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_OTH_1 - (uint32_t)VGPIO_OTH_BASE));
+			} else {
+				/* use gpio_ser for the default txser */
+				if (vcon->gpios[VGPIO_SER_PWREN] > 0)
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+					txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_SER_PWREN - (uint32_t)VGPIO_SER_BASE));
+				if (vcon->gpios[VGPIO_SER_PWREN2] > 0)
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+					txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_SER_PWREN2 - (uint32_t)VGPIO_SER_BASE));
+				if (vcon->gpios[VGPIO_SER_PWDN] > 0)
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+					txs_if->gpio_enable |= (0x1U << ((uint32_t)VGPIO_SER_PWDN - (uint32_t)VGPIO_SER_BASE));
+			}
 			if (txs_if->gpio_enable != 0)
-				cam_info("txser %s auto power set gpio_enable = %u\n",
-					cfg->name, txs_if->gpio_enable);
+				cam_info("txser%d %s auto power set gpio_enable = %u\n",
+					txs_if->index, cfg->name, txs_if->gpio_enable);
 		}
 	}
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
@@ -325,10 +391,40 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	txs_if->bus_timeout = cfg->bus_timeout;
 	if (cfg->reset_delay == 0U) {
 		cfg->reset_delay = CAM_TXSER_RESET_DELAY_DEFAULT;
-		cam_dbg("txser %s reset_delay as default %d\n", cfg->name, cfg->reset_delay);
+		cam_dbg("txser%d %s reset_delay as default %d\n", txs_if->index, cfg->name, cfg->reset_delay);
 	}
 	txs_if->reset_delay = cfg->reset_delay;
 	txs_if->txser_attr = cfg->flags;
+	/* default disable diag gpio: ser? */
+	diag_gpio_disable = camera_env_get_ulong(CAMENV_DIAG_GPIO_DISABLE, 0U);
+
+	vg_errb = (uint32_t)((cfg->bus_select > 1U) ? VGPIO_OTH_3 : VGPIO_SER_ERRB);
+	vg_lock = (uint32_t)((cfg->bus_select > 1U) ? VGPIO_OTH_2 : VGPIO_SER_LOCK);
+	/*parse errb/lock gpio*/
+	if (txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] == 0)
+		txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] = -1;
+	else if ((txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] == -1) && (vcon->gpios[vg_errb] > 0))
+		txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] = vcon->gpios[vg_errb];
+	else
+		cam_dbg("txser%d %s errb gpio = %d\n", txs_if->index, txs_if->txser_name, txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX]);
+	if ((txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] >= 0) &&
+		((diag_gpio_disable & (BIT(CAM_TXS) | BIT(0))) != 0U)) {
+		cam_info("txser%d %s errb gpio %d disable\n", txs_if->index, txs_if->txser_name, txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX]);
+		txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] = -2;
+	}
+
+	if (txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] == 0)
+		txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] = -1;
+	else if ((txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] == -1) && (vcon->gpios[vg_lock] > 0))
+		txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] = vcon->gpios[vg_lock];
+	else
+		cam_dbg("txser%d %s lock gpio = %d\n", txs_if->index, txs_if->txser_name, txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX]);
+	if ((txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] >= 0) &&
+		((diag_gpio_disable & (BIT(CAM_TXS) | BIT(0))) != 0U)) {
+		cam_info("txser%d %s lock gpio %d disable\n", txs_if->index, txs_if->txser_name, txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX]);
+		txs_if->txser_gpio[TXS_LOCK_GPIOARR_INDEX] = -2;
+	}
+
 	// TODO: others cfg
 	// cfg->txser_param;
 
@@ -366,7 +462,10 @@ int32_t camera_txser_csi_attr_parse(txser_handle_st *htxs, txser_info_t *txs_if,
 	if ((htxs == NULL) || (txs_if == NULL) || (mipi_to == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	cfg = &htxs->txs_config;
-	tindex = VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	tindex = (int32_t)VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr, cfg->bus_select);
 	tname = cfg->name;
 
 	ret = camera_vpf_mipi_config_parse_tx(mipi_to, bypass_to, cfg->mipi_cfg, mipi_from_rx);
@@ -465,22 +564,27 @@ static int32_t camera_txser_power_legacy(txser_info_t *txs_if, int32_t work)
 static int32_t camera_txser_power(txser_info_t *txs_if, int32_t on)
 {
 	txser_handle_st *htxs = NULL;
-	int32_t ret, pwren = 0, pwren_level = 0, pwren2 = 0, pwren2_level = 0, v;
+	int32_t ret, pwren = 0, pwren_level = 0, pwren2 = 0, pwren2_level = 0, v, is_sec;
 
 	ret = camera_run_txs_get((int32_t)txs_if->index, NULL, &htxs, NULL);
 	if ((ret < 0) || (htxs == NULL))
 		return ret;
 	camera_debug_call_txsi(txs_if->index);
 
-	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels, VGPIO_SER_PWREN, &pwren, &pwren_level);
+	is_sec = ((int32_t)htxs->txs_config.bus_select > 1) ? 1 : 0;
+	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels,
+			((is_sec != 0) ? VGPIO_OTH_0: VGPIO_SER_PWREN), &pwren, &pwren_level);
 	if (ret < 0) {
 		cam_err("power get PWREN gpio error %d\n", ret);
 		return ret;
 	}
-	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels, VGPIO_SER_PWREN2, &pwren2, &pwren2_level);
-	if (ret < 0) {
-		cam_err("power get PWREN2 gpio error %d\n", ret);
-		return ret;
+	if (is_sec == 0) {
+		ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels,
+			VGPIO_SER_PWREN2, &pwren2, &pwren2_level);
+		if (ret < 0) {
+			cam_err("power get PWREN2 gpio error %d\n", ret);
+			return ret;
+		}
 	}
 	if ((pwren == 0) && (pwren2 == 0))
 		return RET_OK;
@@ -538,14 +642,16 @@ static int32_t camera_txser_power(txser_info_t *txs_if, int32_t on)
 static int32_t camera_txser_reset(txser_info_t *txs_if)
 {
 	txser_handle_st *htxs = NULL;
-	int32_t ret, pwdn = 0, level = 0;
+	int32_t ret, pwdn = 0, level = 0, is_sec;
 
 	ret = camera_run_txs_get((int32_t)txs_if->index, NULL, &htxs, NULL);
 	if ((ret < 0) || (htxs == NULL))
 		return ret;
 	camera_debug_call_txsi(txs_if->index);
 
-	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels, VGPIO_SER_PWDN, &pwdn, &level);
+	is_sec = ((int32_t)htxs->txs_config.bus_select > 1) ? 1 : 0;
+	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels,
+		((is_sec != 0) ? VGPIO_OTH_1: VGPIO_SER_PWDN), &pwdn, &level);
 	if (ret < 0) {
 		cam_err("reset get PWDN gpio error %d\n", ret);
 		return ret;

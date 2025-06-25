@@ -34,8 +34,10 @@
 #endif
 
 #include "ddr_perf_monitor.h"
-
+#ifdef DDR_MONITOR_USE_REMOVE
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct class *ddr_perf_mon_class = NULL;
+#endif
 
 /**
  * @NO{S03E05C01I}
@@ -81,6 +83,8 @@ static int ddr_perf_monitor_open(struct inode *inode, struct file *file)
 		// 	ddr_mon_dev->index, ddr_mon_dev->pid, current->pid);
 	} else {
 		ddr_mon_dev->opened_cnt = 1;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		writel(0xFFFF, ddr_mon_dev->base + REG_PERF_MONITOR_ENABLE);
 		// ddr_mon_dev->pid = current->pid;
 	}
 	mutex_unlock(&ddr_mon_dev->mutex);
@@ -123,6 +127,8 @@ static int ddr_perf_monitor_release(struct inode *inode, struct file *file)
 	mutex_lock(&ddr_mon_dev->mutex);
 	ddr_mon_dev->opened_cnt = 0;
 	ddr_mon_dev->pid = 0;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	writel(0x0, ddr_mon_dev->base + REG_PERF_MONITOR_ENABLE);
 	mutex_unlock(&ddr_mon_dev->mutex);
 	return 0;
 }
@@ -154,6 +160,7 @@ static int ddr_perf_monitor_release(struct inode *inode, struct file *file)
  * @design
  */
 // coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t ddr_perf_monitor_read(struct file *file, char __user *buffer,
 				     size_t count, loff_t *ppos)
 {
@@ -221,6 +228,7 @@ static ssize_t ddr_perf_monitor_read(struct file *file, char __user *buffer,
 
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 	if (copy_to_user(buffer, buf, len)) {
 		pr_err("failed to copy data to user.\n");
 		return -EFAULT;
@@ -305,7 +313,7 @@ static int ddr_perf_monitor_start(struct ddr_perf_monitor *ddr_mon_dev)
 	memset(ddr_mon_dev->all_record, 0, sizeof(struct ddr_perf_mon_data) * MAX_SAMPLE_CNT);
 	ddr_mon_dev->write_index = 0;
 	atomic_set(&ddr_mon_dev->rec_cnt, 0);
-	ddr_mon_dev->ktime_start = ktime_get();
+	ddr_mon_dev->ktime_start = (ktime_t)ktime_get();
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg_enable = readl(ddr_mon_dev->base + REG_PERF_MONITOR_ENABLE);
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -403,14 +411,12 @@ static void set_port_cfg_regs(struct ddr_perf_monitor *ddr_mon_dev,
 	up = info->read_up_bound;
 	reg = low | (up << 8);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	pr_err_once("rid cfg %u", reg);
 	writel(reg, port_base + MASTER_RID_CFG_OFFSET);
 	/* write write range reg */
 	low = info->write_low_bound;
 	up = info->write_up_bound;
 	reg = low | (up << 8);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	pr_err_once("wid cfg %u", reg);
 	writel(reg, port_base + MASTER_WID_CFG_OFFSET);
 }
 
@@ -495,7 +501,7 @@ static int ddr_perf_monitor_get_port_info(struct ddr_perf_monitor *ddr_mon_dev,
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	info->port_start = test_bit(info->idx + 1, &val);
+	info->port_start = test_bit(info->idx + 1U, &val);
 	/* read rid_cfg into port info */
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	val_u32 = readl(port_base + MASTER_RID_CFG_OFFSET);
@@ -549,7 +555,6 @@ ddr_perf_monitor_set_sample_config(struct ddr_perf_monitor *ddr_mon_dev,
 	memcpy(&ddr_mon_dev->sample, sample,
 	       sizeof(struct ddr_perf_mon_sample));
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	pr_err_once("pclks %u", pclks);
 	writel(pclks, base + REG_PERF_MONITOR_PERIOD);
 	spin_unlock(&ddr_mon_dev->lock);
 
@@ -775,7 +780,6 @@ static long ioctl_case_part1(struct file *file, unsigned int cmd,
 		break;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	case IOCTL_DDR_MONITOR_SAMPLE_SET:
-		pr_info("SAMPLE_SET called\n");
 		// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (copy_from_user((void *)&sample, (void __user *)arg,
 				   sizeof(struct ddr_perf_mon_sample))) {
@@ -817,7 +821,6 @@ static long ioctl_case_part2(struct file *file, unsigned int cmd,
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	case IOCTL_DDR_MONITOR_PORT_SET:
-		pr_info("PORT_SET called\n");
 		// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (copy_from_user((void *)&info, (void __user *)arg,
 				   sizeof(struct ddr_perf_mon_port_info))) {
@@ -1139,9 +1142,17 @@ static irqreturn_t ddr_perf_monitor_isr(int irq, void *data)
 	struct ddr_perf_port_data *pdata;
 	ktime_t time;
 	uint32_t index;
+	uint32_t irq_status;
 
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	writel(0x1, ddr_mon_dev->base + REG_PERF_MONITOR_SRCPND);
+	for (;;){
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		irq_status = readl(ddr_mon_dev->base + REG_PERF_MONITOR_SRCPND);
+		if (irq_status != 0U)
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			writel(0x1, ddr_mon_dev->base + REG_PERF_MONITOR_SRCPND);
+		else
+			break;
+	}
 	spin_lock(&ddr_mon_dev->lock);
 
 	index = ddr_mon_dev->write_index;
@@ -1149,8 +1160,8 @@ static irqreturn_t ddr_perf_monitor_isr(int irq, void *data)
 	one_record = (struct ddr_perf_mon_data *)(ddr_mon_dev->all_record) + index;
 	pdata = one_record->pdata;
 
-	time = ktime_sub(ktime_get(), ddr_mon_dev->ktime_start);
-	one_record->elapsed_time = (uint64_t)ktime_to_us(time);
+	time = ktime_sub((ktime_t)ktime_get(), ddr_mon_dev->ktime_start);
+	one_record->elapsed_time = ktime_to_us((uint64_t)time);
 
 	read_ports_into_pdata(pdata, ddr_mon_dev);
 	read_ex_ports_one_record(one_record, ddr_mon_dev);
@@ -1280,6 +1291,7 @@ exit:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int ddr_perf_monitor_probe(struct platform_device *pdev)
 {
 	int ret;
@@ -1293,14 +1305,17 @@ static int ddr_perf_monitor_probe(struct platform_device *pdev)
 		dev_err(dev, "Out of memory\n");
 		return -ENOMEM;
 	}
+	// coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ddr_mon_dev->record_buffer = devm_kzalloc(ddr_mon_dev->pdev, sizeof(struct ddr_perf_mon_data) * MAX_SAMPLE_CNT, GFP_KERNEL);
+	// coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ddr_mon_dev->all_record = devm_kzalloc(ddr_mon_dev->pdev, sizeof(struct ddr_perf_mon_data) * MAX_SAMPLE_CNT, GFP_KERNEL);
-	pr_err("size of record_buffer %ld\n", sizeof(struct ddr_perf_mon_data) * MAX_SAMPLE_CNT);
-	pr_err("size of all_record %ld\n", sizeof(struct ddr_perf_mon_data) * MAX_SAMPLE_CNT);
 
 	ret = ddr_perf_mon_parse_dts(pdev, ddr_mon_dev);
 	if (ret < 0) {
 		dev_err(dev, "Failed to parse DTS\n");
+		devm_kfree(ddr_mon_dev->record_buffer);
+		devm_kfree(ddr_mon_dev->all_record);
+		devm_kfree(ddr_mon_dev);
 		return ret;
 	}
 
@@ -1392,6 +1407,7 @@ exit:
 	return ret;
 }
 
+#ifdef DDR_MONITOR_USE_REMOVE
 /**
  * @NO{S03E05C01}
  * @ASIL{B}
@@ -1459,6 +1475,7 @@ static int ddr_perf_monitor_remove(struct platform_device *pdev)
 
 	return 0;
 }
+#endif
 
 #ifdef _lnx__
 
@@ -1484,11 +1501,10 @@ module_platform_driver(ddr_perf_monitor_driver);
 
 int32_t main(int32_t argc, char **argv)
 {
-	int32_t ret = 0;
 	struct platform_device *pdev = NULL;
 	pdev = qnx_drv_register_device(NULL, "hobot,j6-ddrmonitor", ddr_perf_monitor_probe);
 
-	if (pdev) {
+	if (pdev != NULL) {
 		pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		pr_err("Can not find ddr_mon device\n");
@@ -1498,9 +1514,6 @@ int32_t main(int32_t argc, char **argv)
 	while (1) {
 		osal_msleep(1000);
 	}
-	(void)ddr_perf_monitor_remove(pdev);
-
-	return ret;
 }
 #endif
 

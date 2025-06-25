@@ -120,13 +120,13 @@ __inline_isnanl(__const long double __x)
     return (__x != __x);
 }
 
-#if defined(__FLT_EVAL_METHOD__) && (__FLT_EVAL_METHOD__-0) == 0
+#if defined(__FLT_EVAL_METHOD__) && ((__FLT_EVAL_METHOD__-0) & 0xF) == 0
 typedef double double_t;
 typedef float float_t;
-#elif (__FLT_EVAL_METHOD__-0) == 1
+#elif ((__FLT_EVAL_METHOD__-0) & 0xF) == 1
 typedef double double_t;
 typedef double float_t;
-#elif (__FLT_EVAL_METHOD__-0) == 2
+#elif ((__FLT_EVAL_METHOD__-0) & 0xF) == 2
 typedef long double double_t;
 typedef long double float_t;
 /* ISO C99 5.2.4.2.2 says that value -1 characterizes indeterminable

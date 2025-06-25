@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -341,6 +341,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -444,11 +451,12 @@
 </section>
 <section id="ssh">
 <h2 id="ssh"><span class="section-number">4.2. </span>ssh控制台使用<a class="headerlink" href="#ssh" title="Link to this heading">¶</a></h2>
-<p>板上系统默认开启ssh服务，需要配置网络，用ssh工具登录。</p>
-<p>如果需要配置网络可以参考下面的操作：</p>
+<p>板上系统需要开启ssh服务和配置网络，用ssh工具登录。</p>
+<p>开启ssh服务和配置网络可以参考下面的操作：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>inet<span class="w"> </span>XX.XX.XX.XX<span class="w"> </span>netmask<span class="w"> </span>xxx.xxx.xxx.xxx<span class="w">   </span><span class="c1"># 设置IP和掩码</span>
 ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>ether<span class="w"> </span>xx.xx.xx.xx.xx.xx<span class="w">                    </span><span class="c1"># 设置mac地址</span>
 route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>xx.xx.xx.xx<span class="w">                                </span><span class="c1"># 设置网关</span>
+start_sshd<span class="w">                                                   </span><span class="c1"># 启动sshd服务</span>
 </pre></div>
 </div>
 <p>板上查看ip地址：</p>

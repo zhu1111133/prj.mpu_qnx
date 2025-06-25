@@ -48,7 +48,12 @@ uint64_t vio_test_gettime_us(void) {
   struct timespec tp;
   uint64_t timeTmp;
 
-  (void)clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
+#ifdef __QNX__
+  (void)clock_gettime(CLOCK_MONOTONIC, &tp);
+#else
+	(void)clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
+#endif
+
   timeTmp =
       (((uint64_t)tp.tv_sec * (uint64_t)VIO_TEST_TIME_CALCULATE_UNIT_1000000) +
        ((uint64_t)tp.tv_nsec / (uint64_t)VIO_TEST_TIME_CALCULATE_UNIT_1000));

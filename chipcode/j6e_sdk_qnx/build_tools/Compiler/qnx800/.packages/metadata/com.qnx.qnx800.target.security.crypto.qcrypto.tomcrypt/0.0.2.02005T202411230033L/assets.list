@@ -1,0 +1,6 @@
+AssetDescriptor.json
+target/qnx/x86_64/lib/dll/qcrypto-tomcrypt.so.sym
+target/qnx/x86_64/lib/dll/qcrypto-tomcrypt.so
+target/qnx/aarch64le/lib/dll/qcrypto-tomcrypt.so.sym
+target/qnx/aarch64le/lib/dll/qcrypto-tomcrypt.so
+META-INF/buildinfo

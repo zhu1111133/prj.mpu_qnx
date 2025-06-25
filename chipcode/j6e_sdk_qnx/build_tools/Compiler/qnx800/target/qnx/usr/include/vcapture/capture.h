@@ -1719,5 +1719,5 @@ __END_DECLS
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/graphics/branches/release-4.0.1/lib/capture/public/vcapture/capture.h $ $Rev: 939870 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/graphics/branches/release-4.0.2/lib/capture/public/vcapture/capture.h $ $Rev: 939870 $")
 #endif

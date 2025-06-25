@@ -283,14 +283,16 @@ static int64_t get_seed(int32_t *seed)
 		}
 	}
 	close(fd);
+#ifdef __linux__
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err_exit;
+#endif
 err_freeEngine:
 #ifdef __linux__
 	free_hsm_engine(s_HsmEngine);
 	s_HsmEngine = NULL;
-#endif
 err_exit:
+#endif
 	return retVal;
 }
 
@@ -319,6 +321,7 @@ err_exit:
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_key_init(const char *main_prefix, const char *backup_prefix)
 {
 #ifdef __linux__
@@ -497,6 +500,7 @@ static int64_t before_add_check(const char *description, const void *payload, si
  */
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_key_add(const char *type,
 	const char *description,
 	const void *payload,
@@ -776,6 +780,7 @@ err_exit:
  * @design
  */
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_skey_read(key_serial_t id, char *buffer, size_t buflen)
 {
 	hb_key_desc key_info = {0};
@@ -913,6 +918,7 @@ err_exit:
  * @design
  */
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_key_search(key_serial_t ringid, const char *type, const char *description, key_serial_t destringid)
 {
 	hb_key_desc key_info = {0};
@@ -951,6 +957,7 @@ err_exit:
  * @design
  */
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_key_invalidate(key_serial_t id)
 {
 	hb_key_desc key_info = {0};
@@ -1046,6 +1053,7 @@ err_exit:
  */
 static void hb_st_get_rand(char *buffer, size_t buflen)
 {
+#ifdef __linux__
 	int32_t data;
 	int32_t len;
 
@@ -1054,6 +1062,22 @@ static void hb_st_get_rand(char *buffer, size_t buflen)
 	if (len < 0) {
 		ALOGE("%s %d: bad lenth\n", __func__, __LINE__);
 	}
+#endif
+
+#ifdef __QNX__
+    static uint64_t count = 0;
+    pid_t pid = getpid();
+	int32_t len;
+    len = snprintf(buffer, buflen, "%d-%ld-%d", pid, count, rand());
+	if (len < 0) {
+		ALOGE("%s %d: bad lenth\n", __func__, __LINE__);
+	}
+    count++;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (count > UINT64_MAX - 1) {
+        count = 0;
+    }
+#endif
 }
 
 /**
@@ -1189,8 +1213,9 @@ static int64_t hb_st_data_verify(unsigned char *buffer, size_t buflen, hb_key_me
 
 	return HBST_OK;
 }
-
-static int hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
+//coverity[HIS_PARAM:SUPPRESS], ## violation reason SYSSW_V_HIS_PARAM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static TEEC_Result hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
 								unsigned char *src, size_t src_len,
 								const unsigned char *key, uint32_t keylen,
 								const unsigned char *iv, int iv_len,
@@ -1213,10 +1238,11 @@ static int hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
 	config.key = key;
 	config.keylen = keylen;
 	config.iv = iv;
-	config.ivlen = iv_len;
+	config.ivlen = (uint32_t)iv_len;
 
     // Step 1: Initialize the hashing context
     result = hb_skcipher_init(&context, &config);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (result != TEEC_SUCCESS) {
         ALOGE("Failed to initialize skcipher context: 0x%x\n", result);
         return result;
@@ -1228,8 +1254,10 @@ static int hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
 	leftlen = *out_len;
 
 	// Step 2: Update the context with the message
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (update_size > 0) {
 	    result = hb_skcipher_update(&context, src, update_size, out, &leftlen);
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	    if (result != TEEC_SUCCESS) {
 	        ALOGE("Failed to update hashing context: 0x%x\n", result);
 			hb_skcipher_destroy(&context);
@@ -1238,25 +1266,31 @@ static int hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
 	}
 
 	totallen += leftlen;
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	out += leftlen;
 	sleftlen = *out_len - leftlen;
 	leftlen = sleftlen;
 
     // Step 3: Finalize the hashing process and get the hash output
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (final_size > 0) {
         final_size = 16;
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
         result = hb_skcipher_update(&context, src + update_size, final_size, out, &sleftlen);
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         if (result != TEEC_SUCCESS) {
             ALOGE("Failed to finalize hashing context: 0x%x\n", result);
             hb_skcipher_destroy(&context);
             return result;
         }
 	    totallen += sleftlen;
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	    out += sleftlen;
         leftlen = leftlen - sleftlen;
 	}
 
     result = hb_skcipher_final(&context, NULL, 0, out, &leftlen);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (result != TEEC_SUCCESS) {
         ALOGE("Failed to finalize hashing context: 0x%x\n", result);
 		hb_skcipher_destroy(&context);
@@ -1270,7 +1304,7 @@ static int hb_skcipher_hsm_crypto(uint32_t algo, uint32_t mode,
     return TEEC_SUCCESS;
 }
 
-static int hb_hash_hsm_crypto(uint32_t algo, uint8_t *msg, size_t len,
+static TEEC_Result hb_hash_hsm_crypto(uint32_t algo, uint8_t *msg, size_t len,
         uint8_t *digest, size_t *digest_len, uint32_t block_size)
 {
     TEEC_Result result;
@@ -1287,17 +1321,20 @@ static int hb_hash_hsm_crypto(uint32_t algo, uint8_t *msg, size_t len,
 
     // Step 1: Initialize the hashing context
     result = hb_md_init(&context, &md_config);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (result != TEEC_SUCCESS) {
         ALOGE("Failed to initialize hashing context: 0x%x\n", result);
         return result;
     }
 
-	final_size = len % block_size;
-	update_size = len - final_size;
+	final_size = (uint32_t)(len % block_size);
+	update_size = (uint32_t)(len - final_size);
 
 	// Step 2: Update the context with the message
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (update_size > 0) {
 	    result = hb_md_update(&context, msg, update_size);
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	    if (result != TEEC_SUCCESS) {
 	        ALOGE("Failed to update hashing context: 0x%x\n", result);
 			hb_md_destroy(&context);
@@ -1306,11 +1343,14 @@ static int hb_hash_hsm_crypto(uint32_t algo, uint8_t *msg, size_t len,
 	}
 
     // Step 3: Finalize the hashing process and get the hash output
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (final_size > 0) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
     	result = hb_md_final(&context, msg + update_size, final_size, digest, digest_len);
 	} else {
     	result = hb_md_final(&context, NULL, 0, digest, digest_len);
 	}
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (result != TEEC_SUCCESS) {
         ALOGE("Failed to finalize hashing context: 0x%x\n", result);
 		hb_md_destroy(&context);
@@ -1347,7 +1387,7 @@ static int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb
 #ifdef __QNX__
 	hb_key_meta_data *temp_data;
 	key_serial_t keyid;
-	int64_t ret;
+	uint32_t ret;
 	int64_t retVal = HBST_OK;
 	size_t before_decrypt_len = buflen;
     unsigned char digest[512] = {0};
@@ -1360,16 +1400,18 @@ static int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb
     temp_data = (hb_key_meta_data *)buffer;
 	if (buflen == 0u) {
 		retVal = HBST_ERR_NULLOBJ;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
 	if (file_data->cipher >= SUPPORT_CIPHER_NUM || file_data->hash >= SUPPORT_HASH_NUM) {
 		ALOGE("bad cipher and hash\n");
 		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
-    iv_len = sizeof(iv);
+    iv_len = (int)sizeof(iv);
     switch(file_data->cipher) {
 		case 0:
 		case 1:
@@ -1385,17 +1427,20 @@ static int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb
 			algo = 4;
 	}
 
-    ret = hb_skcipher_hsm_crypto(algo, EN_MODE_DECRYPT, buffer, buflen, (unsigned char *)&keyid, sizeof(keyid),
-            iv, iv_len, buffer, (size_t *)&buflen);
-	if (0 != ret) {
-		ALOGE("%s:%d skcipher decrypt failed! ret = %ld\n", __func__, __LINE__, ret);
+    ret = hb_skcipher_hsm_crypto(algo, EN_MODE_DECRYPT, buffer, buflen, (unsigned char *)&keyid,
+            (uint32_t)sizeof(keyid), iv, iv_len, buffer, (size_t *)&buflen);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (TEEC_SUCCESS != ret) {
+		ALOGE("%s:%d skcipher decrypt failed! ret = %d\n", __func__, __LINE__, ret);
 		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
 	if (sizeof(hb_key_meta_data) + temp_data->keydata_len > before_decrypt_len) {
         ALOGE("%s:%d cipher failed!\n", __func__, __LINE__);
         retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         goto err_exit;
 	}
 
@@ -1414,9 +1459,11 @@ static int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb
 
     ret = hb_hash_hsm_crypto(algo, buffer, sizeof(hb_key_meta_data) + temp_data->keydata_len,
             digest, (size_t *)&temp_data->digest_len, block_size);
-	if (0 != ret) {
-		ALOGE("%s:%d hash failed! ret = %ld\n", __func__, __LINE__, ret);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (TEEC_SUCCESS != ret) {
+		ALOGE("%s:%d hash failed! ret = %d\n", __func__, __LINE__, ret);
 		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
@@ -1424,6 +1471,7 @@ static int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb
 	if (memcmp(&digest, &temp_data->payload[temp_data->keydata_len], temp_data->digest_len) != 0) {
 		ALOGE("%s:%d data verify failed!\n", __func__, __LINE__);
 		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
@@ -1936,6 +1984,7 @@ static int64_t hb_st_mainback_store(char *filename_m, char *filename_b, hb_key_m
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_key_store(const char *key_name, hb_key_meta_data *key_data)
 {
 	char filename_m[FILE_NAME_USABLE_MAX_LEN];
@@ -2348,6 +2397,7 @@ static int64_t hb_st_mainback_import(const char *filename_m, const char *filenam
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_keydesc_import(const char *key_name, hb_key_meta_data *key_data, const char *description)
 {
 	int32_t keyid = 0;
@@ -2511,6 +2561,7 @@ static int64_t hb_st_delete_data(const char *data_name, hb_key_meta_data *key_da
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_data_delete(const char *data_name, hb_key_meta_data *key_data)
 {
 	char filename_m[FILE_NAME_USABLE_MAX_LEN] = {0};
@@ -2659,7 +2710,7 @@ static int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **b
     hb_key_meta_data *filehead;
 	size_t data_len;
 	key_serial_t keyid;
-	int64_t ret;
+	uint32_t ret;
 	int64_t retVal = HBST_OK;
 	unsigned int digest_len = 0;
 
@@ -2674,12 +2725,13 @@ static int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **b
 	if (file_data->cipher >= SUPPORT_CIPHER_NUM || file_data->hash >= SUPPORT_HASH_NUM) {
 		ALOGE("bad cipher and hash\n");
 		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
     keyid = (key_serial_t)file_data->keyid;
 	data_len = file_data->keydata_len;
-    iv_len = sizeof(iv);
+    iv_len = (int)sizeof(iv);
 
 	switch(file_data->hash) {
 		case 1:
@@ -2696,10 +2748,20 @@ static int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **b
 		    ALOGE("%s:%d hash sha1 is not support!\n", __func__, __LINE__);
 	}
 
-    encrypt_len = (int32_t)sizeof(hb_key_meta_data) + (int32_t)data_len + (int32_t)digest_len + 16;
+    if (file_data->digest_len < digest_len) {
+        file_data->digest_len = digest_len;
+    }
+
+    //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+    encrypt_len = (size_t)((int32_t)sizeof(hb_key_meta_data) + (int32_t)data_len + (int32_t)digest_len + 16);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
     encry_buf = (unsigned char *)malloc((size_t)encrypt_len);;
 	if (NULL == encry_buf) {
 		retVal = HBST_ERR_MALLOC;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
     memset(encry_buf, 0, encrypt_len);
@@ -2708,10 +2770,13 @@ static int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **b
 
     ret = hb_hash_hsm_crypto(algo, encry_buf, sizeof(hb_key_meta_data) + data_len,
             &filehead->payload[data_len], (size_t *)&file_data->digest_len, block_size);
-	if (0 != ret) {
-		ALOGE("%s:%d hash failed! ret = %ld\n", __func__, __LINE__, ret);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (TEEC_SUCCESS != ret) {
+		ALOGE("%s:%d hash failed! ret = %d\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		free(encry_buf);
 		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
@@ -2730,14 +2795,18 @@ static int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **b
 			algo = 4;
 	}
 
+    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
     ret = hb_skcipher_hsm_crypto(algo, EN_MODE_ENCRYPT, encry_buf,
-            (int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len,
-            (unsigned char *)&keyid, sizeof(keyid),
+            (size_t)((int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len),
+            (unsigned char *)&keyid, (uint32_t)sizeof(keyid),
             iv, iv_len, encry_buf, (size_t *)&encrypt_len);
-	if (0 != ret) {
-		ALOGE("%s:%d skcipher encrypt failed! ret = %ld\n", __func__, __LINE__, ret);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (TEEC_SUCCESS != ret) {
+		ALOGE("%s:%d skcipher encrypt failed! ret = %d\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		free(encry_buf);
 		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
 
@@ -2872,6 +2941,7 @@ ret 返回值返回数据长度
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_file_store(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf)
 {
 	size_t store_len;
@@ -2952,6 +3022,7 @@ ret 返回值返回数据长度
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int64_t hb_st_file_load(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf)
 {
 	unsigned char *load_buf = NULL;

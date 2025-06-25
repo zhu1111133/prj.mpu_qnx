@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2024 Horizon Robotics, Inc.
+ *            Copyright 2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 #include <algorithm>
@@ -20,45 +20,310 @@ namespace gpus
 namespace glesc
 {
 
-DummySwapChain::DummySwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, uint64_t per_image_size)
+SwapChain::SwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory)
 	: m_gpu_sample_(gpu_sample)
-	, m_should_stop_(false)
-	, m_displaying_image_index_(-1)
-	, m_displayed_image_index_(-1)
+	, m_image_info_(image_info)
+	, m_egl_image_factory(egl_image_factory)
 	, m_image_num_(image_num)
-	, m_per_image_size_(per_image_size)
-{}
-
-DummySwapChain::Status DummySwapChain::init()
+	, m_egl_config_(EGL_NO_CONFIG_KHR)
 {
 	int32_t ret = 0;
 	int64_t hb_alloc_flags = HB_MEM_USAGE_CPU_READ_OFTEN |
 				 HB_MEM_USAGE_CPU_WRITE_OFTEN |
-				 HB_MEM_USAGE_CACHED;
+				 HB_MEM_USAGE_CACHED |
+				 HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
 		SAMPLE_LOG_ERROR("hb_mem_module_open failed, ret: %d", ret);
 
-		return Status::INITIALIZATION_FAILED;
+		return;
 	}
 
-	m_hb_cbufs = new(std::nothrow) hb_mem_common_buf_t[m_image_num_]();
-	if (m_hb_cbufs == nullptr) {
+	m_hb_gbufs = new(std::nothrow) hb_mem_graphic_buf_t[m_image_num_]();
+	if (m_hb_gbufs == nullptr) {
 		SAMPLE_LOG_ERROR("Alloc hb_mem_common_buf_t failed");
 
-		return Status::INITIALIZATION_FAILED;
+		return;
 	}
 
 	for (int32_t buf_index = 0; buf_index < m_image_num_; ++buf_index) {
-		ret = hb_mem_alloc_com_buf(m_per_image_size_, hb_alloc_flags, &m_hb_cbufs[buf_index]);
+		ret = hb_mem_alloc_graph_buf(m_image_info_.width,
+					     m_image_info_.height,
+					     m_image_info_.hbmem_format(),
+					     hb_alloc_flags, 0, 0, &m_hb_gbufs[buf_index]);
 		if (ret != 0) {
-			SAMPLE_LOG_ERROR("hb_mem_alloc_com_buf failed, ret: %d, size: %d", ret, m_per_image_size_);
+			SAMPLE_LOG_ERROR("hb_mem_alloc_graph_buf failed, ret: %d,"
+					 "width: %d, "
+					 "height: %d, "
+					 "hbmem_format: %d",
+					 ret, m_image_info_.width,
+					 m_image_info_.height,
+					 m_image_info_.hbmem_format());
 
-			return Status::INITIALIZATION_FAILED;
+			return;
+		}
+	}
+}
+
+SwapChain::~SwapChain()
+{}
+
+SwapChain::Status SwapChain::preSwap()
+{
+	return Status::SUCCESS;
+}
+
+EGLConfig SwapChain::getEGLConfig()
+{
+	EGLint *config_ptr;
+	EGLint num_configs;
+	EGLBoolean res;
+
+	switch (m_image_info_.screen_format) {
+	case SCREEN_FORMAT_NV12 :
+		config_ptr = reinterpret_cast<EGLint *>(window_config_attribs[static_cast<int32_t>(gpuc::WinSysOutType::WIN_OUT_NV12)]);
+		break;
+	case SCREEN_FORMAT_RGBA8888 :
+		config_ptr = reinterpret_cast<EGLint *>(window_config_attribs[static_cast<int32_t>(gpuc::WinSysOutType::WIN_OUT_RGBA8888)]);
+		break;
+	default:
+		config_ptr = nullptr;
+	}
+
+	res = eglChooseConfig(m_egl_image_factory.m_egl_display, config_ptr, &m_egl_config_, 1, &num_configs);
+	if (res != EGL_TRUE || num_configs < 1) {
+		SAMPLE_LOG_ERROR("eglChooseConfig failed, res: %d, num_configs: %d.", res, num_configs);
+		eglCheckError();
+		return static_cast<EGLint *>(EGL_NO_CONFIG_KHR);
+	}
+
+	return m_egl_config_;
+}
+
+void SwapChain::dump(int32_t buf_index)
+{
+	std::stringstream ss;
+	int32_t num_str_length = 5;
+	std::string file_suffix;
+
+	if (std::to_string(m_gpu_sample_.m_total_frames).length() > num_str_length) {
+		num_str_length = std::to_string(m_gpu_sample_.m_total_frames).length();
+	}
+
+	ss << std::setw(num_str_length) << std::setfill('0') << m_gpu_sample_.m_total_frames;
+
+	switch (m_image_info_.screen_format) {
+	case SCREEN_FORMAT_NV12:
+		file_suffix = "_nv12.yuv";
+		break;
+	case SCREEN_FORMAT_RGBA8888:
+		file_suffix = "_rgba8888.rgba";
+		break;
+	default:
+		SAMPLE_LOG_ERROR("Invalid dump_image screen format: %d", m_image_info_.screen_format);
+		break;
+	}
+
+	std::filesystem::path dump_out_image_path(std::string("gpu_sample_dumped_out_image_") + ss.str() + file_suffix);
+
+	gpuc::DumpType dump_type = static_cast<gpuc::DumpType>(std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--dump_image").value()));
+
+	switch (dump_type) {
+	case gpuc::DumpType::DUMP_NO_DUMP:
+		break;
+	case gpuc::DumpType::DUMP_TO_FILE:
+		gpuc::FileSystem::get()->saveFile(dump_out_image_path,
+						  m_image_info_.size(false),
+						  m_hb_gbufs[buf_index].virt_addr[0]);
+		break;
+	case gpuc::DumpType::DUMP_TO_IDU:
+		if (m_idu_out_ptr_.get() == nullptr) {
+			m_idu_out_ptr_.reset(new gpuc::IDUout(gpuc::IDUout::IDUIndex::INDEX0,
+							      gpuc::IDUout::IDULayerIndex::INVALIDE_INDEX,
+							      "/app/sample/S83_Sample/S83E04_Module/gpu_sample/res/cfg/idu_config.json"));
+			m_idu_out_ptr_->init(gpuc::IDUout::IDUIndex::INDEX0,
+					     m_idu_out_ptr_->hbmemFormat2IDULayer(m_image_info_.hbmem_format()));
 		}
 
+		m_idu_out_ptr_->run(m_hb_gbufs[buf_index].virt_addr[0]);
+		break;
+	default:
+		SAMPLE_LOG_ERROR("Invalid dump_image value: %d", dump_type);
+		break;
+	}
+
+	return;
+}
+
+WinSwapChain::WinSwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory)
+	: SwapChain(gpu_sample, image_num, image_info, egl_image_factory)
+	, m_interval_(0)
+	, m_screen_win_(NULL)
+	, m_egl_surface_(EGL_NO_SURFACE)
+{
+	m_image_buf_.reset(new EGLIMAGEFactory::ImageCreateInfo[m_image_num_]());
+}
+
+SwapChain::Status WinSwapChain::init()
+{
+	for (int32_t image_index = 0; image_index < m_image_num_; ++image_index) {
+		m_image_buf_[image_index].image_info = m_image_info_;
+		m_image_buf_[image_index].virt_addr = m_hb_gbufs[image_index].virt_addr[0];
+
+		if (m_egl_image_factory.createScreenBuf(&m_image_buf_[image_index]) != EGLIMAGEFactory::Status::SUCCESS) {
+			SAMPLE_LOG_ERROR("EGL image create failed.");
+			return Status::INITIALIZATION_FAILED;
+		}
+		m_screen_buf_map_[m_image_buf_[image_index].screen_buf] = image_index;
+	}
+
+	if (setScreenWin() != SwapChain::Status::SUCCESS) {
+		SAMPLE_LOG_ERROR("setScreenWin failed.");
+	}
+
+	m_egl_surface_ = eglCreateWindowSurface(m_egl_image_factory.m_egl_display, getEGLConfig(), (EGLNativeWindowType)m_screen_win_, NULL);
+	if (m_egl_surface_ == EGL_NO_SURFACE) {
+		eglCheckError();
+		SAMPLE_LOG_ERROR("eglCreateWindowSurface failed.");
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	eglMakeCurrent(m_egl_image_factory.m_egl_display, m_egl_surface_, m_egl_surface_, m_egl_image_factory.m_egl_ctx);
+	eglSwapInterval(m_egl_image_factory.m_egl_display, m_interval_);
+	glViewport(0, 0, m_image_info_.width, m_image_info_.height);
+
+	return Status::SUCCESS;
+}
+
+SwapChain::Status WinSwapChain::setScreenWin()
+{
+	int32_t ret;
+
+	ret = screen_create_window(&m_screen_win_, m_egl_image_factory.m_screen_ctx);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_create_window failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	int32_t zorder = 0;
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_ZORDER, &zorder);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_FORMAT, &m_image_info_.screen_format);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	int32_t usage = SCREEN_USAGE_OPENGL_ES3 | SCREEN_USAGE_OPENGL_ES2;
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_USAGE, &usage);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	int32_t screen_win_size[2] = {m_image_info_.width, m_image_info_.height};
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_SIZE, screen_win_size);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	int32_t transp = SCREEN_TRANSPARENCY_NONE;
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_TRANSPARENCY, &transp);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	ret = screen_set_window_property_iv(m_screen_win_, SCREEN_PROPERTY_SWAP_INTERVAL, &m_interval_);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	const char *idstr = "gles-sample";
+	screen_set_window_property_cv(m_screen_win_, SCREEN_PROPERTY_ID_STRING, strlen(idstr), idstr);
+
+	screen_buffer_t screen_buf[m_image_num_];
+	for (int32_t buf_index = 0; buf_index < m_image_num_; ++buf_index) {
+		screen_buf[buf_index] = m_image_buf_[buf_index].screen_buf;
+	}
+
+	ret = screen_attach_window_buffers(m_screen_win_, m_image_num_, screen_buf);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_set_window_property_iv failed, ret: %d, errno: %d.", ret, errno);
+		return Status::INITIALIZATION_FAILED;
+	}
+
+	return Status::SUCCESS;
+}
+
+void WinSwapChain::deInit()
+{
+	for (int32_t image_index = 0; image_index < m_image_num_; ++image_index) {
+		m_egl_image_factory.releaseScreenBuf(&m_image_buf_[image_index]);
+	}
+
+	eglDestroySurface(m_egl_image_factory.m_egl_display, m_egl_surface_);
+}
+
+void WinSwapChain::swap()
+{
+	screen_buffer_t screen_buf;
+	int32_t ret;
+
+	eglSwapBuffers(m_egl_image_factory.m_egl_display, m_egl_surface_);
+
+	ret = screen_get_window_property_pv(m_screen_win_, SCREEN_PROPERTY_FRONT_BUFFER, (void **)&screen_buf);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_get_window_property_pv failed, ret: %d, errno: %d.", ret, errno);
+		return;
+	}
+
+	// There is no direct way to lock this memory.
+	// We have tried the screen_dequeue_window_render_buffer to dequeue the front buffer out of the renderable buffer queue,
+	// and the function call simply failed.
+	// The WinSwapChain only provides one error demonstration,
+	// which indicates that it is not useful to use eglSwapBuffers in Windows Surface when egl is not connected to idu.
+	// In addition, the screen buffer handle obtained from screen_get_window_property_pv does not match the handle when
+	// the screen buffer was created, resulting in no one-to-one correspondence.
+
+	ret = screen_dequeue_window_render_buffer(&screen_buf, m_screen_win_, SCREEN_WAIT_IDLE);
+	if (ret) {
+		SAMPLE_LOG_ERROR("screen_get_window_property_pv failed, ret: %d, errno: %d.", ret, errno);
+		return;
+	}
+}
+
+DummySwapChain::DummySwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory)
+	: SwapChain(gpu_sample, image_num, image_info, egl_image_factory)
+	, m_should_stop_(false)
+	, m_displaying_image_index_(-1)
+	, m_displayed_image_index_(-1)
+{
+	m_fbos.reset(new FBO[m_image_num_]());
+}
+
+DummySwapChain::~DummySwapChain()
+{
+	m_should_stop_ = true;
+}
+
+DummySwapChain::Status DummySwapChain::init()
+{
+	for (int32_t buf_index = 0; buf_index < m_image_num_; ++buf_index) {
 		m_buf_queue_.push(buf_index);
+	}
+
+	if (createFBO() != Status::SUCCESS) {
+		SAMPLE_LOG_ERROR("createFBO failed.");
+
+		return Status::INITIALIZATION_FAILED;
 	}
 
 	m_swapchain_thread_ = std::thread(&DummySwapChain::dummySwapChainFunc, this);
@@ -70,6 +335,11 @@ void DummySwapChain::deInit()
 {
 	int32_t ret = 0;
 
+	for (uint32_t image_index = 0; image_index < m_image_num_; ++image_index) {
+		glDeleteFramebuffers(1, &m_fbos[image_index].gl_fbo);
+		m_egl_image_factory.release(&m_fbos[image_index].image_create_info);
+	}
+
 	if (m_swapchain_thread_.joinable()) {
 		m_lock_.lock();
 		m_should_stop_ = true;
@@ -78,8 +348,12 @@ void DummySwapChain::deInit()
 		m_swapchain_thread_.join();
 	}
 
+	if (m_idu_out_ptr_.get() != nullptr) {
+		m_idu_out_ptr_->deInit();
+	}
+
 	for (int32_t buf_index = 0; buf_index < m_image_num_; ++buf_index) {
-		hb_mem_free_buf(m_hb_cbufs[buf_index].fd);
+		hb_mem_free_buf(m_hb_gbufs[buf_index].fd[0]);
 	}
 
 	ret = hb_mem_module_close();
@@ -88,49 +362,78 @@ void DummySwapChain::deInit()
 	}
 }
 
-int32_t DummySwapChain::acquire()
+SwapChain::Status DummySwapChain::preSwap()
 {
-	int32_t front;
-
 	std::unique_lock<std::mutex> lock{m_lock_};
 	m_cond_.wait(lock, [this] { return !m_buf_queue_.empty(); });
-	front = m_buf_queue_.front();
+	m_front_image_index_ = m_buf_queue_.front();
 	m_buf_queue_.pop();
-	return front;
+
+	if (m_front_image_index_ < 0 || m_front_image_index_ >= m_image_num_) {
+		SAMPLE_LOG_ERROR("m_front_image_index_ is out of range, m_front_image_index_: %d", m_front_image_index_);
+
+		return Status::RUN_FAILED;
+	}
+
+	return Status::SUCCESS;
 }
 
-void DummySwapChain::present(int32_t image_index)
+void DummySwapChain::swap()
 {
-	if (image_index < 0 || image_index >= m_image_num_) {
-		SAMPLE_LOG_ERROR("image_index is out of range, image_index: %d", image_index);
+	if (m_front_image_index_ < 0 || m_front_image_index_ >= m_image_num_) {
+		SAMPLE_LOG_ERROR("m_front_image_index_ is out of range, m_front_image_index_: %d", m_front_image_index_);
 
 		return;
 	}
 
+	glFinish();
+
 	std::unique_lock<std::mutex> lock{m_lock_};
-	m_ready_to_display_.push(image_index);
+	m_ready_to_display_.push(m_front_image_index_);
 	m_cond_.notify_all();
 }
 
-void DummySwapChain::dump(int32_t buf_index)
+EGLConfig DummySwapChain::getEGLConfig()
 {
-	int32_t dump_type = std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--dump_image").value());
-	std::filesystem::path dump_out_image_path(std::string("gpu_sample_dumped_out_image_") + std::to_string(m_gpu_sample_.m_total_frames) + ".raw");
+	return EGL_NO_CONFIG_KHR;
+}
 
-	switch (dump_type) {
-	case 0:
-		break;
-	case 1:
-		m_gpu_sample_.m_filesystem.saveFile(dump_out_image_path,
-						    m_hb_cbufs[buf_index].size,
-						    m_hb_cbufs[buf_index].virt_addr);
-		break;
-	default:
-		SAMPLE_LOG_ERROR("Invalid dump_image value: %d", dump_type);
-		break;
+GLuint DummySwapChain::getCurGLFrameTex()
+{
+	if (m_front_image_index_ < 0 || m_front_image_index_ > m_image_num_) {
+		SAMPLE_LOG_ERROR("m_front_image_index_: %d is not in a propriate range. m_image_num_: %d.", m_front_image_index_, m_image_num_);
+		return 0;
 	}
 
-	return;
+	return m_fbos[m_front_image_index_].gl_fbo;
+}
+
+DummySwapChain::Status DummySwapChain::createFBO()
+{
+	int32_t ret;
+
+	for (int32_t image_index = 0; image_index < m_image_num_; ++image_index)
+	{
+		m_fbos[image_index].image_create_info.image_info = m_image_info_;
+		m_fbos[image_index].image_create_info.virt_addr = m_hb_gbufs[image_index].virt_addr[0];
+
+		if (m_egl_image_factory.create(&m_fbos[image_index].image_create_info) != EGLIMAGEFactory::Status::SUCCESS) {
+			SAMPLE_LOG_ERROR("EGL image create failed.");
+			return Status::INITIALIZATION_FAILED;
+		}
+
+		glGenFramebuffers(1, &m_fbos[image_index].gl_fbo);
+		glBindFramebuffer(GL_FRAMEBUFFER, m_fbos[image_index].gl_fbo);
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_EXTERNAL_OES, m_fbos[image_index].image_create_info.gl_tex, 0);
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			SAMPLE_LOG_ERROR("FBO create failed.");
+			return Status::INITIALIZATION_FAILED;
+		}
+	}
+
+	glViewport(0, 0, m_image_info_.width, m_image_info_.height);
+
+	return Status::SUCCESS;
 }
 
 void DummySwapChain::dummySwapChainFunc()
@@ -159,32 +462,16 @@ void DummySwapChain::dummySwapChainFunc()
 	}
 }
 
-uint64_t EGLScreenWinsys::ImageInfo::size()
-{
-	switch (fourcc) {
-	case DRM_FORMAT_NV12 :
-		return width * height * 3 / 2;
-	case DRM_FORMAT_RGBA8888 :
-		return width * height * 4;
-	default:
-		SAMPLE_LOG_ERROR("Unsupported fourcc: " FOURCC_PARAMS, FOURCC_ARGS(fourcc));
-		return 0;
-	}
-
-	return 0;
-};
-
 EGLScreenWinsys::EGLScreenWinsys(gpuc::GPUSample &gpu_sample)
 	: glEGLImageTargetTexture2DOES(nullptr)
 	, m_swapchain(nullptr)
+	, m_egl_image_factory()
 	, m_gpu_sample_(gpu_sample)
 	, m_egl_display(EGL_NO_DISPLAY)
 	, m_egl_context(EGL_NO_CONTEXT)
 	, m_egl_extension_str_()
 	, m_dummy_swapchain_image_num_(3)
-{
-	m_fbos.reset(new FBO[m_dummy_swapchain_image_num_]());
-}
+{}
 
 EGLScreenWinsys::Status EGLScreenWinsys::init()
 {
@@ -195,6 +482,9 @@ EGLScreenWinsys::Status EGLScreenWinsys::init()
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
 
+	m_swapchain.reset(new DummySwapChain(m_gpu_sample_, m_dummy_swapchain_image_num_, m_image_info, m_egl_image_factory));
+	// m_swapchain.reset(new WinSwapChain(m_gpu_sample_, m_dummy_swapchain_image_num_, m_image_info, m_egl_image_factory));
+
 	if (initEGL() != Status::SUCCESS) {
 
 		SAMPLE_LOG_ERROR("Initialize EGL failed.");
@@ -202,16 +492,8 @@ EGLScreenWinsys::Status EGLScreenWinsys::init()
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
 
-	m_swapchain.reset(new DummySwapChain(m_gpu_sample_, m_dummy_swapchain_image_num_, m_image_info.size()));
-
-	if (m_swapchain->init() != DummySwapChain::Status::SUCCESS) {
+	if (m_swapchain->init() != SwapChain::Status::SUCCESS) {
 		SAMPLE_LOG_ERROR("Initialize DummySwapChain failed.");
-
-		return Status::EGL_INITIALIZATION_FAILED;
-	}
-
-	if (createFBO() != Status::SUCCESS) {
-		SAMPLE_LOG_ERROR("createFBO failed.");
 
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
@@ -223,27 +505,13 @@ void EGLScreenWinsys::deInit()
 {
 	int32_t ret = 0;
 
-	if (eglMakeCurrent(m_egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, m_egl_context) != EGL_TRUE) {
-		eglCheckError();
-	}
-
-	for (uint32_t image_index = 0; image_index < m_dummy_swapchain_image_num_; ++image_index) {
-		glDeleteFramebuffers(1, &m_fbos[image_index].gl_fbo);
-		glDeleteTextures(1, &m_fbos[image_index].m_gl_tex_);
-		eglDestroyImage(m_egl_display, m_fbos[image_index].m_egl_image_);
-		eglCheckError();
-		screen_destroy_buffer(m_fbos[image_index].screen_pixmap_buf);
-		screen_destroy_pixmap_buffer(m_fbos[image_index].screen_pixmap);
-
-	}
-
-	m_swapchain->deInit();
-
 	if (m_egl_display != EGL_NO_DISPLAY) {
 		if (EGL_TRUE != eglMakeCurrent(m_egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT))
 			SAMPLE_LOG_ERROR("eglMakeCurrent failed.");
 		eglCheckError();
 	}
+
+	m_swapchain->deInit();
 
 	if (m_egl_display != EGL_NO_DISPLAY && m_egl_context != EGL_NO_CONTEXT) {
 		if (EGL_TRUE != eglDestroyContext(m_egl_display, m_egl_context))
@@ -257,8 +525,8 @@ void EGLScreenWinsys::deInit()
 		eglCheckError();
 	}
 
-	if (m_screen_ctx_) {
-		screen_destroy_context(m_screen_ctx_);
+	if (m_screen_ctx) {
+		screen_destroy_context(m_screen_ctx);
 	}
 
 	eglReleaseThread();
@@ -268,19 +536,19 @@ void EGLScreenWinsys::deInit()
 EGLScreenWinsys::Status EGLScreenWinsys::initImageInfo()
 {
 
-	m_image_info.fourcc = std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--winsys_out_type").value());
+	m_image_info.screen_format = std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--winsys_out_type").value());
 	m_image_info.width = std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--win_width").value());
 	m_image_info.height = std::get<std::int32_t>(m_gpu_sample_.m_options.getOptionValue("--win_height").value());
 
-	switch (m_image_info.fourcc) {
-	case 0:
-		m_image_info.fourcc = DRM_FORMAT_NV12;
+	switch (static_cast<gpuc::WinSysOutType>(m_image_info.screen_format)) {
+	case gpuc::WinSysOutType::WIN_OUT_NV12:
+		m_image_info.screen_format = SCREEN_FORMAT_NV12;
 		break;
-	case 1:
-		m_image_info.fourcc = DRM_FORMAT_RGBA8888;
+	case gpuc::WinSysOutType::WIN_OUT_RGBA8888:
+		m_image_info.screen_format = SCREEN_FORMAT_RGBA8888;
 		break;
 	default:
-		SAMPLE_LOG_ERROR("Got an invalid --winsys_out_type: %d", m_image_info.fourcc);
+		SAMPLE_LOG_ERROR("Got an invalid --winsys_out_type: %d", m_image_info.screen_format);
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
 
@@ -306,13 +574,15 @@ EGLScreenWinsys::Status EGLScreenWinsys::initEGL()
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
 
+	m_egl_image_factory.m_egl_display = m_egl_display;
+
 	if (eglInitialize(m_egl_display, nullptr, nullptr) != EGL_TRUE) {
 		eglCheckError();
 
 		return Status::EGL_INITIALIZATION_FAILED;
 	}
 
-	ret = screen_create_context(&m_screen_ctx_, (SCREEN_APPLICATION_CONTEXT | SCREEN_BUFFER_PROVIDER_CONTEXT));
+	ret = screen_create_context(&m_screen_ctx, (SCREEN_APPLICATION_CONTEXT | SCREEN_BUFFER_PROVIDER_CONTEXT));
 	if (ret) {
 		SAMPLE_LOG_ERROR("screen_create_context failed, ret: %d.", ret);
 
@@ -335,7 +605,7 @@ EGLScreenWinsys::Status EGLScreenWinsys::initEGL()
 
 	eglBindAPI(EGL_OPENGL_ES_API);
 
-	m_egl_context = eglCreateContext(m_egl_display, EGL_NO_CONFIG_KHR, EGL_NO_CONTEXT, context_attribs);
+	m_egl_context = eglCreateContext(m_egl_display, m_swapchain->getEGLConfig(), EGL_NO_CONTEXT, context_attribs);
 	if (m_egl_context == EGL_NO_CONTEXT) {
 		eglCheckError();
 
@@ -376,117 +646,9 @@ EGLScreenWinsys::Status EGLScreenWinsys::initEGL()
 		}
 	}
 
-	return Status::SUCCESS;
-}
-
-EGLScreenWinsys::Status EGLScreenWinsys::createFBO()
-{
-	GLuint gl_tex_bind_type = m_image_info.fourcc == DRM_FORMAT_NV12 ? GL_TEXTURE_EXTERNAL_OES : GL_TEXTURE_2D;
-	int32_t ret;
-	int32_t screen_format = m_image_info.fourcc == DRM_FORMAT_NV12 ? SCREEN_FORMAT_NV12 : SCREEN_FORMAT_RGBA8888;
-
-	for (int32_t image_index = 0; image_index < m_dummy_swapchain_image_num_; ++image_index)
-	{
-		const int size[2] = {m_image_info.width, m_image_info.height};
-		const int stride = m_image_info.width * (m_image_info.fourcc == DRM_FORMAT_NV12 ? 1 : 4);
-
-		ret = screen_create_buffer(&m_fbos[image_index].screen_pixmap_buf);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_create_buffer failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-		ret = screen_set_buffer_property_iv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_FORMAT, reinterpret_cast<const int32_t*>(&screen_format));
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-		ret = screen_set_buffer_property_iv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_BUFFER_SIZE, size);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-		ret = screen_set_buffer_property_iv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_SIZE, reinterpret_cast<const int32_t*>(&m_swapchain->m_hb_cbufs[image_index].size));
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-		ret = screen_set_buffer_property_iv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_STRIDE, &stride);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-		if (m_image_info.fourcc == DRM_FORMAT_NV12) {
-			const int plane_offset[3] = {0, m_image_info.width * m_image_info.height, -1};
-			ret = screen_set_buffer_property_iv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_PLANAR_OFFSETS, plane_offset);
-			if (ret != 0) {
-				SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-				return Status::EGL_INITIALIZATION_FAILED;
-			}
-		}
-
-		ret = screen_set_buffer_property_pv(m_fbos[image_index].screen_pixmap_buf, SCREEN_PROPERTY_POINTER, (void **)&m_swapchain->m_hb_cbufs[image_index].virt_addr);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_pv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		ret = screen_create_pixmap(&m_fbos[image_index].screen_pixmap, m_screen_ctx_);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		ret = screen_set_pixmap_property_iv(m_fbos[image_index].screen_pixmap, SCREEN_PROPERTY_FORMAT, &screen_format);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		ret = screen_set_pixmap_property_iv(m_fbos[image_index].screen_pixmap, SCREEN_PROPERTY_BUFFER_SIZE, size);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		const int pixmap_usage = SCREEN_USAGE_NATIVE | SCREEN_USAGE_READ | SCREEN_USAGE_WRITE | SCREEN_USAGE_OPENGL_ES3 | SCREEN_USAGE_OPENGL_ES2;
-		ret = screen_set_pixmap_property_iv(m_fbos[image_index].screen_pixmap, SCREEN_PROPERTY_USAGE, &pixmap_usage);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		ret = screen_attach_pixmap_buffer(m_fbos[image_index].screen_pixmap, m_fbos[image_index].screen_pixmap_buf);
-		if (ret != 0) {
-			SAMPLE_LOG_ERROR("screen_attach_pixmap_buffer failed, ret: %d, errno: %d.", ret, errno);
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		m_fbos[image_index].m_egl_image_ = eglCreateImage(m_egl_display, EGL_NO_CONTEXT, EGL_NATIVE_PIXMAP_KHR, (EGLNativePixmapType)m_fbos[image_index].screen_pixmap, NULL);
-		eglCheckError();
-		if (m_fbos[image_index].m_egl_image_ == EGL_NO_IMAGE) {
-			SAMPLE_LOG_ERROR("eglCreateImage failed.");
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-
-		glGenTextures(1, &m_fbos[image_index].m_gl_tex_);
-		glBindTexture(gl_tex_bind_type, m_fbos[image_index].m_gl_tex_);
-		glTexParameteri(gl_tex_bind_type, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-		glTexParameteri(gl_tex_bind_type, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-		glTexParameteri(gl_tex_bind_type, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-		glTexParameteri(gl_tex_bind_type, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-
-		glEGLImageTargetTexture2DOES(gl_tex_bind_type, m_fbos[image_index].m_egl_image_);
-
-		glGenFramebuffers(1, &m_fbos[image_index].gl_fbo);
-		glBindFramebuffer(GL_FRAMEBUFFER, m_fbos[image_index].gl_fbo);
-		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, gl_tex_bind_type, m_fbos[image_index].m_gl_tex_, 0);
-		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			SAMPLE_LOG_ERROR("FBO creation failed.");
-			return Status::EGL_INITIALIZATION_FAILED;
-		}
-	}
-
-	glViewport(0, 0, m_image_info.width, m_image_info.height);
+	m_egl_image_factory.m_screen_ctx = m_screen_ctx;
+	m_egl_image_factory.m_egl_ctx = m_egl_context;
+	m_egl_image_factory.glEGLImageTargetTexture2DOES = glEGLImageTargetTexture2DOES;
 
 	return Status::SUCCESS;
 }

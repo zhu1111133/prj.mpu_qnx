@@ -171,6 +171,9 @@ static void update_task_group_run_time(struct bpu_task *task, uint64_t task_time
 	struct bpu_task_group *tgroup;
 
 	osal_spin_lock(&g_bpu->group_spin_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tgroup, &g_bpu->group_list, list) {
 		if (tgroup->id == task->g_id) {
 			tgroup->p_run_time += task_time;
@@ -207,6 +210,9 @@ static void update_user_run_time(struct bpu_core *core,
 
 
 	/* to trigger group check */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	osal_list_for_each_entry(buser, &g_bpu->user_list, list) {
 		buser->update = 1;
 #if __linux__
@@ -302,6 +308,9 @@ static int32_t bpu_core_stat_reset(struct bpu_core *core)
 	core->p_run_time /= P_RESET_COEF;
 
 	/* reset the core user p_run_time */
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	osal_list_for_each_entry(tmp_user, &core->user_list, list) {
 		user_lock = &tmp_user->spin_lock;
 		osal_spin_lock_irqsave(user_lock, &user_flags);
@@ -343,6 +352,9 @@ static void reset_task_group_run_time(struct bpu *bpu_dev)
 	osal_spin_lock(&bpu_dev->group_spin_lock);
 
 	/* reset the bpu group p_run_time */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tgroup, &bpu_dev->group_list, list) {
 		osal_spin_lock(&tgroup->spin_lock);
 		tgroup->p_run_time /= P_RESET_COEF;
@@ -370,6 +382,9 @@ static void reset_user_run_time(struct bpu *bpu_dev)
 
 	osal_spin_lock(&bpu_dev->user_spin_lock);
 	/* reset the bpu user p_run_time */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(buser, &bpu_dev->user_list, list) {
 		osal_spin_lock(&buser->spin_lock);
 		buser->p_run_time /= P_RESET_COEF;
@@ -403,6 +418,9 @@ int32_t bpu_stat_reset(struct bpu *bpu_dev)
 	/* reset the global slowest time in reset period */
 	bpu_dev->slow_task_time = 0u;
 	/* reset the bpu core */
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	osal_list_for_each_entry(core, &bpu_dev->core_list, list) {
 		ret = bpu_core_stat_reset(core);
 		if (ret != 0) {
@@ -488,7 +506,9 @@ uint32_t bpu_task_group_ratio(struct bpu_task_group *group)
 
 	osal_spin_lock_irqsave(&group->spin_lock, &flags);
 	tmp_point = bpu_get_time_point();
-
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		if (bpu_core_is_online(tmp_core)) {
 			pass_time += time_interval((uint64_t)tmp_core->p_start_point, tmp_point);
@@ -536,7 +556,9 @@ uint32_t bpu_user_ratio(struct bpu_user *buser)
 
 	osal_spin_lock_irqsave(&buser->spin_lock, &flags);
 	tmp_point = bpu_get_time_point();
-
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		if (bpu_core_is_online(tmp_core)) {
 			pass_time += time_interval((uint64_t)tmp_core->p_start_point, tmp_point);
@@ -576,7 +598,9 @@ uint32_t bpu_ratio(struct bpu *bpu_dev)
 	struct bpu_core *tmp_core;
 	uint32_t ratio = 0u;
 	uint32_t core_num = 0u;
-
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	osal_list_for_each_entry(tmp_core, &bpu_dev->core_list, list) {
 		if (bpu_core_is_online(tmp_core)) {
 			ratio += bpu_core_ratio(tmp_core);
@@ -751,6 +775,9 @@ int32_t bpu_check_task_run_time(struct bpu_core *core,
 	/* if not not specified core, check from all registered bpu cores*/
 	if (core == NULL) {
 		osal_spin_lock(&g_bpu->spin_lock);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 			ret = bpu_check_task_run_time_from_core(tmp_core, task_run_time, tmp_check_point);
 			if (ret > 0) {

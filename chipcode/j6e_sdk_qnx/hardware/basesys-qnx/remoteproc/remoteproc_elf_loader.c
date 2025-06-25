@@ -289,12 +289,9 @@ int rproc_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 
 #if defined(CONFIG_HOBOT_REMOTEPROC) || defined(CONFIG_HOBOT_REMOTEPROC_MODULE)
 		if (2 == rproc->fix_map_mode) {
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 			rproc_elf_load_segments_special_handle(rproc, &memsz, &filesz);
 		}
 #endif
-
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 		/* grab the kernel address for this device address */
 		ptr = rproc_da_to_va(rproc, da, memsz, &is_iomem);
@@ -314,7 +311,6 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 			else
 				memcpy(ptr, elf_data + offset, filesz);
 		}
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 		/*
 		 * Zero out remaining memory for this segment.
@@ -330,8 +326,6 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 				memset(ptr + filesz, 0, memsz - filesz);
 		}
 	}
-
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	return ret;
 }
@@ -433,13 +427,9 @@ int rproc_elf_load_rsc_table(struct rproc *rproc, const struct firmware *fw)
 	u8 class = fw_elf_get_class(fw);
 	u64 sh_offset;
 
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
-
 	shdr = find_table(dev, fw);
 	if (!shdr)
 		return -EINVAL;
-
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	sh_offset = elf_shdr_get_sh_offset(class, shdr);
 	table = (struct resource_table *)(elf_data + sh_offset);
@@ -452,8 +442,6 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 		table = &hobot_rproc_empty_rsc_table;
 	}
 #endif
-
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	/*
 	 * Create a copy of the resource table. When a virtio device starts
@@ -521,8 +509,6 @@ int rproc_elf_get_chksum(struct rproc *rproc, const struct firmware *fw,
 	struct elf32_hdr *ehdr;
 	struct elf32_phdr *phdr;
 	const u8 *elf_data = fw->data;
-
-	dev_dbg(dev, "%s, %d\n",__func__, __LINE__);
 
 	memset(chksum, 0, output_size);
 	/* If no algo is specified, default it to "sha256" */

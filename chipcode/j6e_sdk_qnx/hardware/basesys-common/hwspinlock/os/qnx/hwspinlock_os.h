@@ -37,13 +37,15 @@ typedef osal_spinlock_t os_swlock_t;
 
 static inline uint32_t os_read_register(uint8_t *addr)
 {
-	uint32_t val = *((volatile uint32_t *)(addr));
+	//uint32_t val = *((volatile uint32_t *)(addr));
+	uint32_t val = ioread32(addr);
 	return val;
 }
 
 static inline void os_write_register(uint8_t *addr, uint32_t val)
 {
-	*((volatile uint32_t *)(addr)) = (val);
+	//*((volatile uint32_t *)(addr)) = (val);
+	iowrite32(val, addr);
 }
 
 static inline void os_udelay(uint32_t timeout)

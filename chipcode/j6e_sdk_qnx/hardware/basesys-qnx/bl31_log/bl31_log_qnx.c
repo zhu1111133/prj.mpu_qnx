@@ -24,6 +24,7 @@
 #include "bl31_log.h"
 #include "bl31_version.h"
 #include "bl31_log_utils_qnx.h"
+#include <osal_log_ctx.h>
 
 #include "sysfs.h"
 
@@ -42,13 +43,16 @@ struct bl31_smc_get_log_config_result {
 
 static struct hobot_log_handle *g_log_handle = NULL;
 static unsigned long g_log_buf_len = 0;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static unsigned long g_log_mmap_base = 0;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static unsigned long g_log_mmap_size = 0;
 static osal_atomic_t hobot_log_dev_available = ATOMIC_INIT(1);
 
 static struct proc_dir_entry *g_bl31_debug_proc_dir = NULL;
 static struct proc_dir_entry *g_bl31_debug_proc_sync_time = NULL;
 static struct proc_dir_entry *g_bl31_debug_proc_log = NULL;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct proc_dir_entry *g_bl31_debug_proc_version = NULL;
 static struct hb_bl31_verion_t *bv = NULL;
 
@@ -57,13 +61,22 @@ static int debug = 0;
 /* ms */
 static unsigned int debug_step = 100;
 /* bl31 log debug flags(default=0) */
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 osal_module_param(debug, int, 0644);
 /* bl31 log step (default = 100 ms) */
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 osal_module_param(debug_step, int, 0644);
+//coverity[HIS_metric_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 osal_module_param_define(bl31_log, MODULE_PARAM(debug), MODULE_PARAM(debug_step));
 
 #define arm_smccc_smc(...) __arm_smccc_smc(__VA_ARGS__, NULL)
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void bl31_log_write_rp(uint64_t rp)
 {
     struct arm_smccc_res res;
@@ -220,6 +233,7 @@ static size_t calc_log_len(size_t rp, size_t wp)
     return log_len;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t bl31_log_copy_to_user(char *buf, size_t data_ops, size_t log_len)
 {
     ssize_t ret = 0;
@@ -272,6 +286,7 @@ err:
     return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t bl31_log_read(struct file *filp, char __user *buf, size_t size, loff_t *off)
 {
     ssize_t ret = 0;
@@ -343,7 +358,7 @@ static struct file_operations bl31_dev_fops = {
     .release        = bl31_log_release,
 };
 
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct miscdevice misc_bl31_dev = {
     .minor			= MISC_DYNAMIC_MINOR,
     .name			= BL31_LOG_DEV,
@@ -407,6 +422,7 @@ static int log_sync_time_open(struct inode *bl31_log_inode, struct file *bl31_lo
     return single_open(bl31_log_file, log_sync_time_show, NULL);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t log_sync_time_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_ops)
 {
     char data[12];
@@ -458,6 +474,7 @@ static const struct proc_ops log_sync_time_fops = {
     .proc_release = single_release,
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void bl31_log_memcpy(struct seq_file* m, size_t log_len, size_t rp)
 {
     size_t count = 0;
@@ -545,26 +562,34 @@ static const struct proc_ops bl31_version_fops = {
         .proc_release = single_release,
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int bl31_version_init(void)
 {
     struct arm_smccc_res res;
     phys_addr_t phys_addr;
+    int ret;
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     bv = kzalloc(sizeof(bv[0]), (uint32_t) GFP_KERNEL);
+    if (bv == NULL) {
+        pr_err("Alloc bl31 version mem failed!\n");
+        return -EBUSY;
+    }
 
-    int ret;
     ret = bl31_log_priv_enable();
     if (ret) {
         pr_err("bl31 log enter prv failed!\n");
+        kfree(bv);
         return -EINVAL;
     }
 
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     phys_addr = virt_to_phys((uint64_t) bv);
     arm_smccc_smc(HB_SIP_VERSION_CONTROL, HB_SIP_CMD_VERSION_GET, phys_addr,
                 0x0, 0x0, 0x0, 0x0, 0x0, &res);
     if (res.a0) {
         pr_err("%s: bl31 version get failed, res %ld\n", __func__, res.a0);
+        kfree(bv);
         return (int) res.a0;
     }
 
@@ -573,6 +598,7 @@ static int bl31_version_init(void)
                                             &bl31_version_fops);
     if(NULL == g_bl31_debug_proc_version) {
             pr_err("create bl31 verison file failed !\n");
+            kfree(bv);
             return -EINVAL;
     }
 
@@ -646,6 +672,7 @@ static void log_debug_exit(void)
     }
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int bl31_debug_init(void)
 {
     int ret = 0;
@@ -684,6 +711,7 @@ exit:
 //     proc_remove(g_bl31_debug_proc_dir);
 // }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int bl31_log_init(void)
 {
     union {
@@ -707,7 +735,10 @@ static int bl31_log_init(void)
 
     pr_info("bl31 log start: %lx, size: %lx\n", g_log_mmap_base, g_log_mmap_size);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     va = mmap_device_memory(0, g_log_mmap_size, PROT_READ | PROT_WRITE | PROT_NOCACHE, 0, g_log_mmap_base);
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
     if (va == MAP_FAILED) {
         pr_err("hobot log memory ioremap failed !\n");
         ret = -EINVAL;
@@ -715,6 +746,7 @@ static int bl31_log_init(void)
         goto exit;
     }
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     g_log_handle = (struct hobot_log_handle *)va;
 
     pr_info("rp: %x, wp: %x, len: %lx\n", g_log_handle->rp,
@@ -778,5 +810,6 @@ int main(int argc, char **argv)
         osal_msleep(1000);
     }
 
+    //coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
     return 0;
 }

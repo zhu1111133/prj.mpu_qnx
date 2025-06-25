@@ -93,12 +93,12 @@ EOF
 
 #if defined(OPT_TCG_cmdline)
 lib/libtcti_tpm_dev.so.1=lib/libtcti_tpm_dev.so.1
-xbin/tabrmshare=sbin/tabrmshare
+bin/tabrmshare=sbin/tabrmshare
 EOF
 
         find "$QNX_TARGET/$OPT_ARCH" -name "ibmtss_*" -type f |
                 while read -r SOURCE_FILE; do
-                    TARGET_FILE="xbin/ibmtss_${SOURCE_FILE##*/ibmtss_}"
+                    TARGET_FILE="bin/ibmtss_${SOURCE_FILE##*/ibmtss_}"
                     echo "[uid=0 gid=0 perms=755] $TARGET_FILE=${SOURCE_FILE##*${QNX_TARGET}/${OPT_ARCH}/}" >> output/option_files/system_files.opt_tcg
                 done
 

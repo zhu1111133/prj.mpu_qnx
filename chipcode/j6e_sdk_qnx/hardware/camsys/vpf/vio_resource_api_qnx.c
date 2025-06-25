@@ -54,6 +54,7 @@ s32 vio_hw_resource_put_os(struct vio_hw_resource *vresource)
     return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_reset_control_os(u32 module_id, u32 hw_id, const char *name)
 {
 	s32 i, ret = 0;
@@ -95,7 +96,6 @@ s32 vio_reset_control_os(u32 module_id, u32 hw_id, const char *name)
 
 u64 vio_hw_get_clk_gate_os(u32 module_id, u32 hw_id, const char *name)
 {
-	s32 i = 0;
 	u64 frequency = 0;
 	struct vio_hw_resource *vresource;
 	struct hobot_vpf_dev *vpf_dev;

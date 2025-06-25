@@ -91,9 +91,7 @@
     "24", "1.eccp256.priv：表示第1把eccp256类型私钥", "build系统", "BdDir/ia_p256_private.pem", "build：签名autosar/spl", "替换目标密钥文件", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem"
     "25", "2.rsa4096.priv：表示第2把rsa4096类型的私钥，且公钥存放于build系统中不同位置", "build系统", "BdDir/spl_rsa_common_img_priv.pem", "build：签名uboot/optee等", "替换目标密钥文件", "uboot/common/spl/hb_sec_boot.c ：avb_root_pub"
     "26", "2.eccp256.priv：表示第2把eccp256类型私钥", "build系统", "BdDir/ota_p256_private.pem", "build：签名Ota软件包", "替换目标密钥文件", "BdDir/ota_p256_public.pem"
-    "27", "2.x509.cert：表示第2把x509类型证书", "build系统", "BdDir/module_signature.x509", "OS ko模块验签", "替换目标密钥文件", "NA"
-    "28", "2.x509.priv：表示第2把x509类型证书私钥", "build系统", "BdDir/module_signature.pem", "OS ko模块签名", "替换目标密钥文件", "NA"
-    "29", "2.eccp256.pub：表示第2把eccp256类型公钥", "flash key", "BdDir/ota_p256_public.pem", "Ota：验签Ota软件包", "替换目标密钥文件", "BdDir/ota_p256_private.pem"
+    "27", "2.eccp256.pub：表示第2把eccp256类型公钥", "flash key", "BdDir/ota_p256_public.pem", "Ota：验签Ota软件包", "替换目标密钥文件", "BdDir/ota_p256_private.pem"
 
 
 综上，考虑到不需要替换的密钥以及同一把（或同一对）密钥存放于两个位置的情况，客户实际需要替换的密钥为14把，其中3个Aes128、4个Aes256、2对ecc-p256、2对rsa4096、2对rsa2048、2个x509证书。

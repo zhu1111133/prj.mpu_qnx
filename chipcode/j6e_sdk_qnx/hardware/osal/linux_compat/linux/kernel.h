@@ -74,7 +74,7 @@
 	 BUILD_BUG_ON_ZERO((perms) & 2) +					\
 	 (perms))
 #endif
-#endif
+
 
 /**
  * ARRAY_SIZE - get the number of elements in array @arr
@@ -88,3 +88,5 @@
 #define round_up(x, y) ((((x)-1) | __round_mask(x, y))+1)
 #define round_down(x, y) ((x) & ~__round_mask(x, y))
 #endif
+
+#endif /*_LINUX_KERNEL_H*/

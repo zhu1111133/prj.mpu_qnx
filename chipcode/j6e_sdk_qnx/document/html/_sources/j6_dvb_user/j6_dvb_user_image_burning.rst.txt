@@ -99,9 +99,9 @@ non-secure
 
 下载准备：
 
-1) 检查拨码确认板子处于non-secure烧录模式，下载并解压发布包，启动所需的bin文件在xmodem_tools/out/j6e/evm中
+1) 检查拨码确认板子处于non-secure烧录模式，下载并解压发布包，启动所需的bin文件在xmodem_tools/out/j6e/evm中。
 
-2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式
+2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式。
 
         .. code:: text
 
@@ -113,20 +113,20 @@ non-secure
 
 下载脚本：
 
-1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（Linux下注意USB的权限问题）
+1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（Linux下注意USB的权限问题）。
 
-2) Windows: usb_serial_download.bat，使用方式：usb_serial_download.bat mcu_bin，mcu_bin为实际要烧写的mcu的镜像名称
+2) Windows: usb_serial_download.bat，使用方式：usb_serial_download.bat mcu_bin，mcu_bin为实际要烧写的mcu的镜像名称。
 
-3) Linux: usb_serial_download.sh，使用方式：sudo usb_serial_download.sh
+3) Linux: usb_serial_download.sh，使用方式：sudo usb_serial_download.sh。
 
 secure
 ^^^^^^^^^^^^^^
 
 下载准备：
 
-1) 检查拨码确认板子处于secure烧录模式，下载并解压发布包，启动所需的img文件在img_packages目录下，HSM相关文件在xmodem_tools中
+1) 检查拨码确认板子处于secure烧录模式，下载并解压发布包，启动所需的img文件在img_packages目录下，HSM相关文件在xmodem_tools中。
 
-2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式
+2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式。
 
         .. code:: text
 
@@ -138,30 +138,13 @@ secure
 
 下载脚本：
 
-1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（注：需要把所有镜像放在与脚本相同的目录下, 镜像在img_packages目录）
+1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（注：需要把所有镜像放在与脚本相同的目录下, 镜像在img_packages目录）。
 
-2) Windows: usb_serial_download_secure.bat，使用方式：usb_serial_download_secure.bat mcu_img
+2) Windows: usb_serial_download_secure.bat，使用方式：usb_serial_download_secure.bat mcu_img。
 
-3) Linux: usb_serial_download_secure.sh，使用方式：sudo usb_serial_download_secure.sh
+3) Linux: usb_serial_download_secure.sh，使用方式：sudo usb_serial_download_secure.sh。
 
-UART
--------
-
-在单板无法正常启动时，可以使用uart启动到uboot下，再使用fastboot烧录所需镜像。
-
-烧录准备：
-
-1) 调整板上DIP开关至UART启动模式，波特率921600，具体可参看 :doc:`快速部署指南 <j6_dvb_user_quick_start>` 。
-
-2) 下载并解压发布包。
-
-3) 连接HSM、MCU、Acore串口。
-
-观察板端各串口的打印，通过xmodem方式传输镜像。具体传输的文件可以参考，上文dfu相关镜像。
-
-若设备支持通过ftdi复位，可以使用脚本 ftdi_io_reset.py <uart node> 去复位设备。
-
-Fastboot(udp)
+Fastboot(UDP)
 --------------
 
 进入方式
@@ -366,21 +349,21 @@ PC端命令
 5) 若网络不通，请关闭防火墙再尝试。
 
 .. |image12| image:: ./media/image13.png
-   
-..    
+
+..
 .. |image13| image:: ./media/image14.png
-   
-..    
+
+..
 .. |image14| image:: ./media/image15.png
-   
-..    
+
+..
 .. |image15| image:: ./media/image16.png
-   
-..    
+
+..
 .. |image16| image:: ./media/image17.png
-   
-..    
+
+..
 .. |image17| image:: ./media/image18.png
-   
-..    
+
+..
 

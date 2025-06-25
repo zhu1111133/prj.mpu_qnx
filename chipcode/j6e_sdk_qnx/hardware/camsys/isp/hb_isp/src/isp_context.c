@@ -715,6 +715,7 @@ isp_context_node_t *isp_get_context_timeout(uint32_t hw_id, uint32_t slot_id, in
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	ret = osal_wait_event_interruptible_timeout(p_isp_ctx->isp_context_buf.context_wait,
 					       context_get_busy_node_count(p_isp_ctx) != 0u,
 					       (uint32_t)timeout);

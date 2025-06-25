@@ -44,6 +44,11 @@ extern __FORTIFY_FUNCTION void syslog(
         char const * const __fmt,
         ...)
 {
+/* The format attribute is specified in the prototype for this function, so the
+ * compiler will have already applied -Wformat checks. Silence the irrelevant
+ * instances of -Wformat-nonliteral in the calls below. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-nonliteral"
     /* If __NTO_FORTIFY_LEVEL is greater than 1, call __syslog_chk instead of
      * the regular (unfortified) syslog function. __syslog_chk causes
      * __fortify_fail_fmt_n to be invoked if the second argument (__flag) is
@@ -51,10 +56,11 @@ extern __FORTIFY_FUNCTION void syslog(
      * string would result in data being written to an address specified by an
      * optional argument. */
     if ( __NTO_FORTIFY_LEVEL > 1 ) {
-        return __syslog_chk(__pri, __NTO_FORTIFY_LEVEL - 1, __fmt, __bvap);
+        __syslog_chk(__pri, __NTO_FORTIFY_LEVEL - 1, __fmt, __bvap);
     } else {
-        return __syslog_alias(__pri, __fmt, __bvap);
+        __syslog_alias(__pri, __fmt, __bvap);
     }
+#pragma GCC diagnostic pop
 }
 #endif /* #ifdef __bvap */
 
@@ -70,9 +76,9 @@ extern __FORTIFY_FUNCTION void vsyslog(
      * string would result in data being written to an address specified by an
      * optional argument. */
     if ( __NTO_FORTIFY_LEVEL > 1 ) {
-        return __vsyslog_chk(__pri, __NTO_FORTIFY_LEVEL - 1, __fmt, __ap);
+        __vsyslog_chk(__pri, __NTO_FORTIFY_LEVEL - 1, __fmt, __ap);
     } else {
-        return __vsyslog_alias(__pri, __fmt, __ap);
+        __vsyslog_alias(__pri, __fmt, __ap);
     }
 }
 

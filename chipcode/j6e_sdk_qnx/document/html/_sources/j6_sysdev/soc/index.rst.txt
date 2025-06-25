@@ -10,4 +10,4 @@ SoC
    ./gpio/index.rst
 
 
-
+   ./watchdog/index.rst

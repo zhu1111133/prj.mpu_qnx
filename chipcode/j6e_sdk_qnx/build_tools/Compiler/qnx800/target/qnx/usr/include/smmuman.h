@@ -39,7 +39,7 @@ enum smmu_msgs {
 	_SMMU_ADD_DEVICE,
 	_SMMU_ADD_MAPPING,
 	_SMMU_REPORT_RESERVED,
-	_SMMU_SAFETY,
+	_SMMU_SAFETY, /* Deprecated */
 };
 
 struct smmu_msg_object_create {
@@ -76,26 +76,6 @@ struct smmu_msg_report_reserved {
 	union smmu_devid	devid;
 };
 
-
-
-#if defined(VARIANT_safety)
-	#if !defined(WANT_SAFETY)
-		#define WANT_SAFETY
-	#endif
-#endif
-
-enum {
-	/** Not the safety version of the smmu support file */
-	SMMU_SAFETY_NO = 0x55555555,
-	/** Is the safety version of the smmu support file */
-	SMMU_SAFETY_YES = 0xaaaaaaaa,
-	/** Selected version of safety for the smmu support file */
-#if defined(WANT_SAFETY)
-	SMMU_SAFETY_SELECTED 	= SMMU_SAFETY_YES
-#else
-	SMMU_SAFETY_SELECTED 	= SMMU_SAFETY_NO
-#endif
-};
 
 /********************************************
  *
@@ -159,8 +139,6 @@ struct smmu_factory {
 	int						(*connect)(struct smmu_support_unit *ssup, struct smmu_support_connect *sscp, const union smmu_devid *devid, struct smmu_support_map *smp);
 	/** disconnect the devid in a particular unit from a mapping structure */
 	void					(*disconnect)(struct smmu_support_unit *ssup, struct smmu_support_connect *sscp, const union smmu_devid *devid, struct smmu_support_map *smp, int noaccess);
-	/** is this the safety version of the support routines or not */
-	unsigned				safety;
 };
 
 struct smmu_unit	*smmu_unit_add(const struct smmu_factory *factory, const char *name, const void *parm);
@@ -199,7 +177,6 @@ enum smmu_parse_num_flags {
 const char *smmu_parse_num(const char *str, enum smmu_parse_num_flags spnflags, _Uint64t *nump);
 
 void *smmu_load_support(const char *prefix, const char *name);
-unsigned smmu_make_non_safety(void);
 
 union smmu_setvar_value {
 	_Uint64t	num;

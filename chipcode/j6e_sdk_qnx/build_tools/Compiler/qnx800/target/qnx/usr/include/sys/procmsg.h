@@ -86,7 +86,7 @@ enum {
 	_PROC_POSIX_SPAWNP,
 	_PROC_VALUE,
 	_PROC_TIMER_TOLERANCE,
-	_PROC_SANDBOX,
+	_PROC_UNUSED2, // Available
 	_PROC_MAC,
 	_PROC_SERVMON,
 	_PROC_GETPID64,
@@ -149,16 +149,10 @@ enum {
 };
 
 enum {
-	_PROC_SANDBOX_CREATE,
-	_PROC_SANDBOX_ATTACH,
-	_PROC_SANDBOX_DETACH,
-	_PROC_SANDBOX_DELETE
-};
-
-enum {
 	_PROC_MAC_POLICY,
 	_PROC_MAC_POLICY_ID,
 	_PROC_MAC_SET_TYPE_ID,
+	_PROC_MAC_POLICY_MULTI,
 };
 
 #define _FORK_ASPACE	0x00000001u	/* Don't share address space */
@@ -166,7 +160,6 @@ enum {
 #define _FORK_NOZOMBIE	0x00000004u	/* Don't allow waiting */
 #define _FORK_COW		0x00000008u	/* Use copy-on-write */
 #define _FORK_NEWAPP	0x00000010u	/* Child is a new app */
-#define _FORK_CONSTRAINED 0x00000020u /* Creation subject to resource constraints */
 
 #include _NTO_HDR_(_pack64.h)
 
@@ -662,60 +655,13 @@ typedef union {
 	struct _proc_timer_tolerance_reply	o;
 } proc_timer_tolerance_t;
 
-struct _proc_sandbox_create {
-	_Uint16t	type;
-	_Uint16t	subtype;
-	_Uint32t	datalen;
-	_Uint32t	version;
-	_Uint32t	spare[2];
-	_Uint8t		data[0];
-};
-
-struct _proc_sandbox_create_reply {
-	_Uint32t	sbid;
-};
-
-typedef union {
-	struct _proc_sandbox_create			i;
-	struct _proc_sandbox_create_reply	o;
-} proc_sandbox_create_t;
-
-struct _proc_sandbox_attach {
-	_Uint16t	type;
-	_Uint16t	subtype;
-	_Uint32t	sbid;
-	_Uint32t	pid;
-};
-
-typedef union {
-	struct _proc_sandbox_attach			i;
-} proc_sandbox_attach_t;
-
-struct _proc_sandbox_delete {
-	_Uint16t	type;
-	_Uint16t	subtype;
-	_Uint32t	sbid;
-};
-
-struct _proc_sandbox_detach {
-	_Uint16t	type;
-	_Uint16t	subtype;
-	_Uint32t	pid;
-};
-
-typedef union {
-	struct _proc_sandbox_detach			i;
-} proc_sandbox_detach_t;
-
-typedef union {
-	struct _proc_sandbox_delete			i;
-} proc_sandbox_delete_t;
-
 struct _proc_mac_policy {
 	_Uint16t	type;
 	_Uint16t	subtype;
 	_Uint32t	datalen;
 	_Uint8t		data[];
+	// For  _PROC_MAC_POLICY_MULTI messages, the datalen/data may be repeated
+	// to push multiple blobs. The length field is always 32-bit aligned.
 };
 
 typedef union {

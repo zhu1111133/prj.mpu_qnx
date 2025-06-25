@@ -27,7 +27,7 @@ typedef struct os_dev {
 
 struct hb_scmi_server {
 	os_dev_t dev;
-	struct scmi_drv *scmi_drv;
+	struct scmi_drv *scmi_driver;
 };
 
 struct hb_scmi_attr{

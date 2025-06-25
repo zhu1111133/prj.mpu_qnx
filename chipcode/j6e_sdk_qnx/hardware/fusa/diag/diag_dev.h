@@ -65,9 +65,20 @@ struct diag_hal_case {
 #define SELFTEST_SIZE 4
 #define SELFTEST_MIN_MS 20
 #define SELFTEST_MAX_MS 100
-#define IOCS_GET_FCHM_INFO                      _IOWR(FUSA_DEV_MAGIC, 0x21, sizeof(struct diag_fchm_info))
+#define IOCS_GET_FCHM_INFO                      _IOWR(FUSA_DEV_MAGIC, 0x21, int)
+#define IOCS_SET_PERIODIC_INFO                  _IOWR(FUSA_DEV_MAGIC, 0x22, int)
 #define IOCS_USER_EVENT_INFO                    _IOWR(FUSA_DEV_MAGIC, 0x35, int)
 #define ENV_PAYLOAD_SIZE 16
+
+#ifdef __QNX__
+#define IOCS_GET_STL_RESTRAT_STATUS             _IOWR(FUSA_DEV_MAGIC, 0x23, int)
+
+
+struct get_stl_restart_status {
+    uint16_t module_id;
+    uint32_t status;
+};
+#endif
 
 struct stl_service_info {
     int32_t pidd;

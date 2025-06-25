@@ -38,7 +38,9 @@
 #define COVERT_AXI_OUTPUT_MODE_IR8 10
 #define COVERT_AXI_OUTPUT_MODE_YUV420_RAW12 11
 #define COVERT_AXI_OUTPUT_MODE_YUV422_RAW12 12
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define COVERT_AXI_OUTPUT_MODE_YUV420_RAW16 13
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define COVERT_AXI_OUTPUT_MODE_YUV422_RAW16 14
 
 #define ISP_GET_FRAME_TIME_OUT 3000

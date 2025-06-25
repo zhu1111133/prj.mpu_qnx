@@ -28,10 +28,19 @@ sample代码位置在工程目录/test/samples/platform_samples/source/S83_Sampl
 .. code:: shell
 
         .
+        ├── aarch64
+        │   ├── le
+        │   │   └── Makefile
+        │   └── Makefile
         ├── codec_sample.sh
+        ├── codec_sample.use
+        ├── common.mk
+        ├── extra.mk
         ├── Kconfig
         ├── Makefile
         ├── Makefile.in
+        ├── Makefile.lnx
+        ├── Makefile.qnx
         └── src
             ├── Makefile
             ├── sample.c

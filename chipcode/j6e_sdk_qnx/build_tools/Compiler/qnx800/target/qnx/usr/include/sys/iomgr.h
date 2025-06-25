@@ -133,7 +133,8 @@ enum _mgr_types {
 /*
  * Passed to iofdinfo()
  */
-#define _FDINFO_FLAG_LOCALPATH	0x00000001	/* Used to return smaller path for displaying */
+#define _FDINFO_FLAG_LOCALPATH	0x00000001U	/* Used to return smaller path for displaying */
+#define _FDINFO_FLAG_NOPATH		0x00000002U	/* Don't require path or path size */
 
 /*
  * Returned in "flags" below
@@ -154,7 +155,8 @@ struct _fdinfo {
 	_Uint16t					rlocks;			/* Number of read locks */
 	_Uint16t					wlocks;			/* Number of write locks */
 	_Uint64t					filehandle;		/* File identity unique to the namespace of the host */
-	_Uint32t					zero[4];
+	_Uint32t					inodegen;		/* inode generation; to be able to detect inode reuse */
+	_Uint32t					zero[3];
 };
 
 __BEGIN_DECLS

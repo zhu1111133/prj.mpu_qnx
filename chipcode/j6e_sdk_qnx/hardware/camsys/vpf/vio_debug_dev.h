@@ -17,7 +17,8 @@
 
 s32 vio_debug_create(struct device *dev);
 void vio_debug_destroy(struct device *dev);
+#if defined(__linux__)
 s32 vpf_create_debug_file(struct hobot_vpf_dev *vpf_dev);
 void vpf_destroy_debug_file(struct hobot_vpf_dev *vpf_dev);
-
+#endif
 #endif

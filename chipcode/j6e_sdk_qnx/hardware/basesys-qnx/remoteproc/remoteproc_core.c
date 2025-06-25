@@ -24,6 +24,7 @@
 #include <remoteproc/remoteproc.h>
 #include <remoteproc/firmware.h>
 #include <remoteproc/elf.h>
+//#include <aarch64/mmu.h> // ARM_SHMCTL_SO
 
 #define PLATFORM_DEVID_NONE	(-1)
 #define PLATFORM_DEVID_AUTO	(-2)
@@ -82,6 +83,102 @@ extern void dma_free_coherent(struct device *dev, size_t size, void *cpu_addr, d
 extern int dma_declare_coherent_memory(
 	struct device *dev, phys_addr_t phys_addr, dma_addr_t device_addr, size_t size);
 extern void platform_device_unregister(struct platform_device *pdev);
+
+static int vdsp_tcm_shm_fd = -1;
+static void* vdsp_tcm_va = 0;
+static uint64_t vdsp_tcm_paddr = 0x8000000;
+static uint64_t vdsp_tcm_size;
+static const char *vdsp_tcm_shm_name = "vdsp_tcm_shm";
+
+static void* vdsp_tcm_map()
+{
+	int rc = EOK;
+	const char *mem_name = "/memory/below4G/vdsp_tcm";
+
+	rc = procmgr_ability(0, PROCMGR_AID_MEM_SPECIAL | PROCMGR_AID_MEM_PHYS | PROCMGR_AOP_ALLOW | PROCMGR_ADN_ROOT, PROCMGR_AID_EOL);
+	if (rc != EOK) {
+		osal_pr_err("procmgr_ability failed, errno:%d(%s)", errno, strerror(errno));
+		goto err_procmgr_ability;
+	}
+
+	int typed_mem_fd = posix_typed_mem_open(mem_name, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
+	if (typed_mem_fd < 0) {
+		osal_pr_err("posix_typed_mem_open:%s failed, errno:%d(%s)", mem_name, errno, strerror(errno));
+		goto err_mem_open;
+	}
+
+	struct posix_typed_mem_info info = {};
+	(void)posix_typed_mem_get_info(typed_mem_fd, &info);
+	(void)shm_unlink(vdsp_tcm_shm_name);
+	vdsp_tcm_shm_fd = shm_open(vdsp_tcm_shm_name, O_RDWR|O_CREAT|O_TRUNC, 0666);
+	if (vdsp_tcm_shm_fd < 0) {
+		osal_pr_err("shm_open:%s failed, errno:%d(%s)", vdsp_tcm_shm_name, errno, strerror(errno));
+		goto err_shm_open;
+	}
+	vdsp_tcm_size = info.posix_tmi_length;
+
+	rc = shm_ctl_special(vdsp_tcm_shm_fd, SHMCTL_ANON | SHMCTL_PHYS | SHMCTL_TYMEM, typed_mem_fd, vdsp_tcm_size, 0/* ARM_SHMCTL_SO */);
+	if (rc != 0) {
+		osal_pr_err("shm_ctl_special:%s failed, errno:%d(%s)", mem_name, errno, strerror(errno));
+		goto err_shm_ctl;
+	}
+
+	vdsp_tcm_va = mmap(NULL, vdsp_tcm_size, PROT_READ | PROT_WRITE, MAP_SHARED, vdsp_tcm_shm_fd, 0);
+	if ((void *)MAP_FAILED == vdsp_tcm_va) {
+		osal_pr_err("map:%s failed, errno:%d(%s)", mem_name, errno, strerror(errno));
+		goto err_map;
+	}
+
+	osal_pr_info("vdsp_tcm_map: va:0x%x\n", vdsp_tcm_va);
+	close(typed_mem_fd);
+
+	return vdsp_tcm_va;
+
+err_map:
+err_shm_ctl:
+	close(vdsp_tcm_shm_fd);
+	(void)shm_unlink(vdsp_tcm_shm_name);
+err_shm_open:
+	close(typed_mem_fd);
+err_mem_open:
+err_procmgr_ability:
+	osal_pr_info("vdsp_tcm_map failed\n");
+
+	return NULL;
+}
+
+static void vdsp_tcm_unmap()
+{
+	osal_pr_info("vdsp_tcm_unmap: va:0x%x\n", vdsp_tcm_va);
+	munmap(vdsp_tcm_va, vdsp_tcm_size);
+	vdsp_tcm_size = 0;
+	vdsp_tcm_va = 0;
+	if (vdsp_tcm_shm_fd > -1) {
+		close(vdsp_tcm_shm_fd);
+	}
+	(void)shm_unlink(vdsp_tcm_shm_name);
+}
+
+static void *iomap_np(uint64_t paddr, size_t size)
+{
+	osal_pr_info("iomap_np paddr:0x%x size:0x%x\n", paddr, size);
+	if (paddr == vdsp_tcm_paddr) { // only for vdsp tcm phy address
+		return vdsp_tcm_map();
+	} else {
+		return osal_iomap(paddr, size);
+	}
+}
+
+static void iounmap_np(void *vaddr)
+{
+	osal_pr_info("iounmap_np va:0x%x\n", vaddr);
+	if (vaddr == vdsp_tcm_va) {
+		vdsp_tcm_unmap();
+	} else {
+		osal_iounmap(vaddr);
+	}
+}
+
 #endif
 
 #define HIGH_BITS_MASK 0xFFFFFFFF00000000ULL
@@ -864,7 +961,7 @@ static int rproc_handle_devmem(struct rproc *rproc, void *ptr,
 	} else {
 		// mapping->va = osal_iomap(rsc->pa, rsc->len);
 		if (2 == rproc->fix_map_mode) {
-			mapping->va = osal_iomap(rsc->pa, rsc->len);
+			mapping->va = iomap_np(rsc->pa, rsc->len);
 		} else {
 			mapping->va = osal_iomap(rsc->pa, rsc->len);
 		}
@@ -1609,7 +1706,7 @@ void rproc_resource_cleanup(struct rproc *rproc)
 		size_t unmapped;
 #if defined(CONFIG_HOBOT_REMOTEPROC) || defined(CONFIG_HOBOT_REMOTEPROC_MODULE)
 		if (rproc->fix_map_mode) {
-			osal_iounmap(entry->va);
+			iounmap_np(entry->va);
 		} else {
 			unmapped = iommu_unmap(rproc->domain, entry->da, entry->len);
 			if (unmapped != entry->len) {

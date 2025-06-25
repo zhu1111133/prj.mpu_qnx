@@ -15,6 +15,7 @@
  */
 #ifndef J6_DMA_H
 #define J6_DMA_H
+#include <stdint.h>
 
 #define DWC_DMA1_BASE                   (0x35500000ul)
 #define DWC_DMA2_BASE                   (0x2a2e1000ul)
@@ -152,8 +153,8 @@ typedef struct {
 #define CH_INT_STATUS_EN               (0x27ffffe6ul)
 #define CH_INT_SIGNAL_MASK             (0xfffffffful)
 #define CH_INT_SIGNAL_EN               (0x7ffffe6ul) 
-#define SRC_WIDTH_MASK                 (0x7ul << SRC_TR_WIDTH_SHIFT)
-#define DST_WIDTH_MASK                 (0x7ul << DST_TR_WIDTH_SHIFT)
+#define SRC_WIDTH_MASK                 (0x4ul << SRC_TR_WIDTH_SHIFT)
+#define DST_WIDTH_MASK                 (0x4ul << DST_TR_WIDTH_SHIFT)
 #define MASK_ALL_BITS                  (0xfffffffffffffffful)
 #define SRC_OSR_SHIFT                  (32 + 23)
 #define DST_OSR_SHIFT                  (32 + 27)
@@ -189,7 +190,7 @@ typedef struct {
 #define AW_LEN_EN_SHIFT                (47)
 #define AR_LEN_SHIFT                   (39)
 #define AW_LEN_SHIFT                   (48)
-#define AR_AW_LEN_VAL                  (3ul)
+#define AR_AW_LEN_VAL                  (16ul)
 #define TRANSFER_SIZE_MASK             ((1ul << 22) - 1)
 #define INVALID_CHAN_NUM               (XDMA_CHANNEL_NUM + 1)
 #define PER_BURST_BYTES                (16u)
@@ -198,5 +199,8 @@ typedef struct {
 #define AXI_MASTER2                    ((1ul << 0)|( 1ul<< 2))
 #define MAX_BLOCK_SIZE                 (0x3FFFFFU+1U)
 #define FIX_WIDTH_TO_BYTES             (16U)
+#define AWR_CACHE_VALUE                 (0xFu)
+#define AW_CACHE_SHIFT                  (26U)
+#define AR_CACHE_SHIFT                  (22U)
 
 #endif

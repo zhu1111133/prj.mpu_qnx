@@ -13,6 +13,8 @@ if [[ -n "$secureboot_value" && "$secureboot_value" != "0" ]]; then
 fi
 
 /system/sbin/tee-supplicant${type}  -d "/dev/teepriv0" &
+pid=$!
+echo "$pid" > /tmp/initrc.pid
 
 exit 0
 

@@ -259,7 +259,7 @@ static void *reg_polling_thread(void *reg_head)
 	int32_t clear_flag = 0;
 	char tname[MON_TH_NAME_LEN];
 
-	vin_info("enter bus %d thread_id %lx\n", mon_reg->index, mon_reg->thread_id);
+	vin_info("enter bus %d thread_id %lx\n", mon_reg->index, (uint64_t)mon_reg->thread_id);
 	mon_reg->thread_running = 1;
 	while (mon_reg->mgr->diag_run) {
 		pthread_mutex_lock(&dlist_nodes->list_lock);
@@ -375,7 +375,7 @@ static void *reg_polling_thread(void *reg_head)
 	hb_vin_i2c_deinit((uint32_t)mon_reg->index);
 
 reg_exit:
-	vin_info("leave bus %d thread_id %lx\n", mon_reg->index, mon_reg->thread_id);
+	vin_info("leave bus %d thread_id %lx\n", mon_reg->index, (uint64_t)mon_reg->thread_id);
 	pthread_exit(NULL);
 }
 

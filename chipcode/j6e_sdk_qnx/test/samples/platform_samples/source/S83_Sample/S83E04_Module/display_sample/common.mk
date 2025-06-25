@@ -7,7 +7,7 @@ include $(QCONFIG)
 include $(MKFILES_ROOT)/qtargets.mk
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
-INSTALLDIR=bin
+INSTALLDIR=sample/S83_Sample/S83E04_Module/display_sample/bin
 
 LIBS += cjson vpf hbmem alog cam vio idu
 CCFLAGS = -g -DCONFIG_HOBOT_CHIP_J6X
@@ -18,20 +18,15 @@ CXXFLAGS = -g -DCONFIG_HOBOT_CHIP_J6X
    USE_INSTALL_ROOT=1
 ##############################################################
 
+
 CFG_DIR = $(PROJECT_ROOT)/cfg
 RES_DIR = $(PROJECT_ROOT)/res
 DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/display_sample
-SYS_DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/tools/display_sample
-SYS_BIN_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/bin
 
 POST_INSTALL = \
     @echo "Copying display test files to $(DEST_DIR)"; \
     mkdir -p $(DEST_DIR); \
-    mkdir -p $(SYS_DEST_DIR); \
-    mkdir -p $(SYS_BIN_DIR); \
     mkdir -p $(DEST_DIR)/script; \
     cp -r $(CFG_DIR) $(DEST_DIR); \
     cp -r $(RES_DIR) $(DEST_DIR); \
-    cp -a $(PROJECT_ROOT)/display_sample.sh $(DEST_DIR)/script; \
-    cp -a $(PROJECT_ROOT)/display_sample.sh $(SYS_BIN_DIR); \
-    cp -rf $(CFG_DIR)/*96717*_withgpio* $(SYS_DEST_DIR);
+    cp $(PROJECT_ROOT)/display_sample.sh $(DEST_DIR)/script

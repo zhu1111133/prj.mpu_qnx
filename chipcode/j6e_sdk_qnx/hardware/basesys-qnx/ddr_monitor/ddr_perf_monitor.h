@@ -39,6 +39,7 @@
 #include "osal.h"
 #include "qnx_cdev.h"
 #include <of_fdt.h>
+#include "osal_log_ctx.h"
 
 // memory
 #define GFP_KERNEL OSAL_KMALLOC_KERNEL
@@ -46,9 +47,13 @@
 #define kfree osal_kfree
 
 // log
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_dbg(fmt, ...) osal_pr_dbg(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...) osal_pr_info(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...) osal_pr_warn(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...) osal_pr_err(fmt, ##__VA_ARGS__)
 
 // mutex
@@ -66,8 +71,8 @@ static inline int mutex_lock_interruptible(osal_mutex_t *lock)
 // spinlock
 #define spinlock_t osal_spinlock_t
 #define spin_lock_init osal_spin_init
-#define spin_lock_irqsave(a, b) osal_spin_lock_irqsave(a, &b)
-#define spin_unlock_irqrestore(a, b) osal_spin_unlock_irqrestore(a, &b)
+#define spin_lock_irqsave(a, b) osal_spin_lock_irqsave((a), &(b))
+#define spin_unlock_irqrestore(a, b) osal_spin_unlock_irqrestore((a), &(b))
 #define spin_lock osal_spin_lock
 #define spin_unlock osal_spin_unlock
 
@@ -76,8 +81,10 @@ static inline int mutex_lock_interruptible(osal_mutex_t *lock)
 #define init_completion osal_complete_init
 #define wait_for_completion_interruptible osal_complete_wait_interruptible
 #define wait_for_completion_timeout osal_complete_wait_interruptible_timeout
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define wait_for_completion_interruptible_timeout osal_complete_wait_interruptible_timeout
 #define wait_queue_head_t osal_waitqueue_t
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #define wait_event_interruptible osal_wait_event_interruptible
 #define wake_up_interruptible osal_wake_up
 #define init_waitqueue_head osal_waitqueue_init
@@ -95,13 +102,15 @@ static inline int mutex_lock_interruptible(osal_mutex_t *lock)
 
 // mem alloc
 #define devm_kzalloc(d, s, f) osal_kzalloc(s, f)
+#define devm_kfree(ptr) osal_kfree(ptr)
 // #define copy_to_user memcpy
 
 // time
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 #define osal_time_t uint64_t
 #define ktime_get osal_time_get_ns
 #define ktime_sub(a,b) ((a) - (b))
-#define ktime_to_us(a) ((a)/1000)
+#define ktime_to_us(a) ((a)/1000U)
 
 // pr_error
 #define pr_err_ratelimited pr_err
@@ -113,6 +122,7 @@ static inline int mutex_lock_interruptible(osal_mutex_t *lock)
 #define clear_bit osal_clear_bit
 
 // cdev
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 #define cdev qnx_cdev
 
 #define PRINT_HERE() pr_err("")

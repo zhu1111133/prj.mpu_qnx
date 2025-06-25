@@ -38,11 +38,13 @@
 #define RELEASE_MODE_STR "release"
 
 #define CUSTOMER_BANK_NUM	(47U)
+#define HORIZON_LOCK_BANK_NUM	(4U) //2 bank reserved
+#define HCK_BANK_NUM	(4U)
 #define HUK_BANK_NUM	(4U)
 #define HRK_BANK_NUM	(8U)
 #define FLAGRegin_BANK	(1U)
 #define SHA256_BANK	(8u)
-#define TOTAL_BANKS	(CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + SHA256_BANK)
+#define TOTAL_BANKS	(CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + HCK_BANK_NUM + HORIZON_LOCK_BANK_NUM + SHA256_BANK)
 
 #define KEYIMAGE_PATH		"/userdata/block/platform/by-name/keyimage"
 #define KEYIMAGE_BAK_PATH	"/userdata/block/platform/by-name/keyimage_bak"
@@ -62,7 +64,6 @@
 #define SIGN_LEN_BYTE		(1024 * 2)
 
 static uint32_t EfuseMapBuf[TOTAL_BANKS] = {0};
-
 
 typedef enum{
 	CMD_PROV_EFUSEMAP = 0,

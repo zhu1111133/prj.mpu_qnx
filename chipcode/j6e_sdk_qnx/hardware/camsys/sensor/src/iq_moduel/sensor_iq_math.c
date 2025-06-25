@@ -1,6 +1,7 @@
 #include "sensor_iq_math.h"
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 uint32_t __attribute__((weak)) calc_modulation_u32(uint32_t x, const modulation_entry_32_t *p_table, uint32_t table_len)
 {
 	uint32_t data = 0;

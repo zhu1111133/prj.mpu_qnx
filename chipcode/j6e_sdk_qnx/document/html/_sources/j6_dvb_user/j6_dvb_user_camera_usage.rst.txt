@@ -104,8 +104,8 @@ OVX3C Fov100模组：
 
         /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh matrix 1V_OVX8B_RX0
 
-2路8M（OVX8B）+1路2M（OVX3C）接入通路验证
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2路8M（OVX8B）+ 1路2M（OVX3C）接入通路验证
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 该通路验证用于验证2路OVX8B加1路OVX3C接入RX0，RAW数据从CIM下DDR，所用CASE：
 
@@ -120,7 +120,7 @@ OVX3C Fov100模组：
         /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh matrix 3V_2xOVX8B_1xOVX3C_RX0
 
 4路2M（OVX3C）接入通路验证
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 该通路验证用于验证4路OVX3C接入RX1，RAW数据从CIM下DDR，所用CASE：
 

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -363,6 +363,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -418,11 +425,6 @@
 <ul class="simple">
 <li><p><strong>hbre/camsys/libcam/src/sensor/&lt;sensor&gt;</strong> – sensor驱动库主体，其内有需要的.c/.h源码，生成lib&lt;sensor&gt;.so。</p></li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>默认上述sensor库目录下每个&lt;sensor&gt;子目录都会对应都生成一个lib&lt;sensor&gt;.so库，前代继承的驱动库(以.c/.h文件形式)可以按上述目录结构新建立子目录，放置即可自动编译，同时支持编译的过滤控制，通过notuse列表过滤：</p>
-<p><strong>hbre/camsys/libcam/src/sensor/notuse</strong> – 每行&lt;sensor&gt;对应一个不编译的库文件夹。</p>
-</div>
 <p>以下为目前J6平台支持的模组列表，此处仅列出建议使用的std库且已调好效果的模组:</p>
 <p id="sensor-std-support-list">基于上述统一Sensor库的实现要求，增加新的sensorstd库以支持原有模组，以下为当前支持列表：</p>
 <table>
@@ -584,7 +586,7 @@
 <td></td>
 <td><p>2: SUNNY_M24F30D12_S1R8T7E5</p></td>
 <td><p><img alt="image69" src="../../_images/image70.png"/></p>
-<p><img alt="image70" src="../../_images/image711.png"/></p>
+<p><img alt="image70" src="../../_images/image71.png"/></p>
 </td>
 <td><ul class="simple">
 <li></li>
@@ -888,7 +890,7 @@
 <p>在组合接入时还需注意带宽限制与部分时序的要求，需要满足相应要求才可正常使用，目前对于同一解串接入多颗模组时，已验证的部分典型组合有如下：</p>
 <ul class="simple">
 <li><p>3V混合(CPHY): 2xovx8bstd + 1xovx3cstd, 2xar0820std + 1xar0233std;</p></li>
-<li><p>4V混合(CPHY): 3xovx8bstd + 1xovx3cstd, 2xovx8bstd + 2xovx3cstd; 3xar0820std + 1xar0233std;</p></li>
+<li><p>4V混合(CPHY): 3xovx8bstd + 1xovx3cstd, 2xovx8bstd + 2xovx3cstd, 3xar0820std + 1xar0233std;</p></li>
 <li><p>4V同类(CDPHY): 4xovx3cstd, 4xisx031std;</p></li>
 </ul>
 <p>对于多路高分辨率模组接入同一解串场景，其带宽与数据时序会对接入有重要影响，对于有些混合的组合可能不能直接使用，还需要进行调试与开发适配。</p>
@@ -905,7 +907,7 @@
 <ul class="simple">
 <li><p>dummy</p></li>
 </ul>
-<p>以上为基本sensor驱动库支持，主要为对配置`extra_mode`与`config_index`标准化定义之后的std驱动库。</p>
+<p>以上为基本sensor驱动库支持，主要为对配置”extra_mode”与”config_index”标准化定义之后的std驱动库。</p>
 </div>
 </section>
 

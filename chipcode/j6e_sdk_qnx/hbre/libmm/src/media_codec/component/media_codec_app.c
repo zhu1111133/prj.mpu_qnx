@@ -420,7 +420,7 @@ MCTaskQueryError MCAPPGetTaskLocked(media_codec_context_t * context,
 void *MCAPPLoadSymbol(void *handle, const char *symbol_name)
 {
 	void *symbol_ptr = NULL;
-	char *error = NULL;
+	char *media_codec_error = NULL;
 
 	if ((handle == NULL) || (symbol_name == NULL)) {
 		VLOG(ERR, "%s <%s:%d> Invalid symbol handle(%p) or symbol name(%p)!\n",
@@ -428,10 +428,10 @@ void *MCAPPLoadSymbol(void *handle, const char *symbol_name)
 		return NULL;
 	}
 	symbol_ptr = dlsym(handle, symbol_name);
-	error = dlerror();
-	if (error != NULL) {
-		VLOG(ERR, "%s <%s:%d> Fail to dlsym %s(error %s)!\n",
-			FILE_TAG, __FUNCTION__, __LINE__, symbol_name, error);
+	media_codec_error = dlerror();
+	if (media_codec_error != NULL) {
+		VLOG(ERR, "%s <%s:%d> Fail to dlsym %s(media_codec_error %s)!\n",
+			FILE_TAG, __FUNCTION__, __LINE__, symbol_name, media_codec_error);
 		return NULL;
 	}
 

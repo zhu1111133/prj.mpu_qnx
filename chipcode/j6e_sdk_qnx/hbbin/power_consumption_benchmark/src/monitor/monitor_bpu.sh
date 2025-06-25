@@ -13,6 +13,9 @@ function get_bpu_load () {
     truncate -s 0 $OUTPUT_FILE
 
     while true; do
+        if ! ps | grep bpu_os_test | grep -v grep > /dev/null; then
+            break
+        fi
         echo -n "$(date): " >> $OUTPUT_FILE
         echo -n "bpu load: " >> $OUTPUT_FILE
         cat $LOG_FILE >> $OUTPUT_FILE
@@ -21,7 +24,7 @@ function get_bpu_load () {
 }
 
 function kill_benchmark () {
-    ps | grep bpu_os_test | grep -v grep | awk '{print $1}' |sort -u | while read pid; do
+    pidin | grep bpu_os_test | grep -v grep | awk '{print $1}' |sort -u | while read pid; do
         kill -9 $pid
     done
 }

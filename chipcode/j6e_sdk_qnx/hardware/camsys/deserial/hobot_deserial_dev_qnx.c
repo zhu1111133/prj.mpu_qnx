@@ -179,12 +179,16 @@ static ssize_t deserial_param_store(struct device *dev,
 
 	/* sysfs attr for deserial devices' status */
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(info, S_IRUGO, deserial_status_info_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(cfg, S_IRUGO, deserial_status_cfg_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(regs, S_IRUGO, deserial_status_regs_show, NULL);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(user, S_IRUGO, deserial_status_user_show, NULL);
 
 	static struct attribute *status_attr[] = {
@@ -202,8 +206,10 @@ static ssize_t deserial_param_store(struct device *dev,
 
 	/* sysfs for deserial devices' param */
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(op_timeout_ms, (S_IWUSR | S_IRUGO), deserial_param_show, deserial_param_store);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(op_retry_max, (S_IWUSR | S_IRUGO), deserial_param_show, deserial_param_store);
 
 	static struct attribute *param_attr[] = {
@@ -218,6 +224,7 @@ static ssize_t deserial_param_store(struct device *dev,
 	};
 
 	/* sysfs attr groups */
+	//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_01
 	const struct attribute_group *deserial_attr_groups[] = {
 		&param_attr_group,
 		&status_attr_group,
@@ -241,12 +248,19 @@ static ssize_t deserial_param_store(struct device *dev,
  * @callergraph
  * @design
  */
-void *hobot_deserial_thread(void *arg)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_01
+int hobot_deserial_init(void)
 {
 	int32_t ret;
 	ret = hobot_deserial_module_init();
 	if (ret < 0) {
 		des_err(NULL, "%s failed\n", __func__);
 	}
-	return ((void*) 0);
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+void hobot_deserial_exit(void)
+{
+	hobot_deserial_module_exit();
 }

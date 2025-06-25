@@ -16,6 +16,9 @@ CCFLAGS = -g
    USE_INSTALL_ROOT=1
 ##############################################################
 
+POST_INSTALL = \
+        chmod 644 $(INSTALL_ROOT_nto)/aarch64le/$(INSTALLDIR)/libof.so
+
 
 
 include $(MKFILES_ROOT)/qtargets.mk

@@ -22,7 +22,7 @@ extern "C" {
 		AVFormatContext *pFormatCtx;
 		AVOutputFormat *fmt;
 		AVStream *audio_st;
-		AVCodec *pCodec;
+		const AVCodec *pCodec;
 		AVFrame *frame;
 		AVPacket *avpkt;
 		SwrContext *swr_ctx;
@@ -34,7 +34,7 @@ extern "C" {
 	} ff_audio_adpcm_encode_t;
 
 	typedef struct ff_audio_adpcm_decode_t {
-		AVCodec *pCodec;
+		const AVCodec *pCodec;
 		AVCodecContext *codecCtx;
 		AVFrame *frame;
 		AVPacket avpkt;

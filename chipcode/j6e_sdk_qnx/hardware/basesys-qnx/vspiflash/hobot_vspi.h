@@ -17,6 +17,7 @@
 #define SZ_2M 0x00200000
 #define SZ_2K 0x00000800
 
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 extern int32_t hb_pl320_probe(struct platform_device *pdev);
 
 // memory
@@ -25,9 +26,13 @@ extern int32_t hb_pl320_probe(struct platform_device *pdev);
 #define kfree osal_kfree
 
 // log
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_dbg(fmt, ...) osal_pr_dbg(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...) osal_pr_info(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...) osal_pr_warn(fmt, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...) osal_pr_err(fmt, ##__VA_ARGS__)
 
 // mutex
@@ -46,6 +51,7 @@ static inline int mutex_lock_interruptible(osal_mutex_t *lock)
 #define init_completion osal_complete_init
 #define wait_for_completion_interruptible osal_complete_wait_interruptible
 #define wait_for_completion_timeout osal_complete_wait_interruptible_timeout
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define wait_for_completion_interruptible_timeout osal_complete_wait_interruptible_timeout
 
 // sleep
@@ -80,6 +86,7 @@ struct mtd_partition {
 	char *name; /* identifier string */
 	uint64_t size; /* partition size */
 	uint64_t offset; /* offset within the master MTD space */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;
 };
 

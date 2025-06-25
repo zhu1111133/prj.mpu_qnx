@@ -160,12 +160,3 @@
 #endif		/* __ARM_PL011_INC__ */
 
 /* __SRCVERSION("pl011.h $Rev: 870901 $"); */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-#ifdef __ASM__
-__SRCVERSION "$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devc/public/arm/pl011.h $ $Rev: 870901 $"
-#else
-__SRCVERSION( "$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devc/public/arm/pl011.h $ $Rev: 870901 $" )
-#endif
-#endif

@@ -1,0 +1,16 @@
+menu "smmu_pmcg"
+
+config HB_PKG_SMMU_PMCG
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBREGMAP
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBGLOBALTIME
+    bool "Build smmu pmcg driver"
+    default y
+
+config HB_PKG_SMMU_PMCG_PATH
+    depends on HB_PKG_SMMU_PMCG
+    string "Path to smmu_pmcg driver"
+    default "hardware/basesys-qnx/smmu_pmcg"
+
+endmenu

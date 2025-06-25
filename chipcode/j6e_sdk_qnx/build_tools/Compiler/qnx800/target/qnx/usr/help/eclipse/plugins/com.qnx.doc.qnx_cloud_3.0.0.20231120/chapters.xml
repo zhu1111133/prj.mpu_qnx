@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<?NLS TYPE="org.eclipse.help.toc"?>
-<toc label="Getting Started with QNX Amazon Machine Image" topic="topic/about_ami.html"><topic label="Connecting to an Existing QNX AMI Instance" href="topic/connect_to_existing_qnx_ami.html"/><topic label="Launching a New QNX Amazon Machine Image Instance" href="topic/launch_new_qnx_ami_instance.html"/><topic label="Customizing the QNX Amazon Machine Image" href="topic/customize_qnx_amis.html"/><topic label="Managing Your Amazon Resources" href="topic/manage_your_resources.html"/></toc>

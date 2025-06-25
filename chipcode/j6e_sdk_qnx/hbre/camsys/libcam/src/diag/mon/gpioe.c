@@ -21,10 +21,6 @@
 #include <signal.h>
 #include <errno.h>
 
-#ifdef __QNX__
-#include "libgpio.h"
-#endif
-
 #include "legacy/camera_legacy.h"
 #include "diag/mon/gpio.h"
 
@@ -84,11 +80,25 @@ static int32_t egpio_init(struct cam_diag_mon *mon_egpio, struct epoll_event ev)
 #endif
 
 #ifdef __QNX__
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void gpio_irq_callback(void *data)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct  gpio_diag_info *gpio = (struct gpio_diag_info *)data;
 	*gpio->irq_state = 1;
 	osal_wake_up(gpio->waitqueue);
+}
+
+static int32_t mon_open_gpio_file_handle(diag_node_info_t *dnode, struct cam_diag_mon *mon_egpio)
+{
+	dnode->diag_info.t.gpio.gpio_fd = -1;
+	dnode->diag_info.t.gpio.waitqueue = &mon_egpio->diag_wq;
+	dnode->diag_info.t.gpio.irq_state = &mon_egpio->gpio_irq;
+	return mon_open_gpio_file((int32_t)dnode->diag_info.t.gpio.gpio_index,
+			(int32_t)dnode->diag_info.t.gpio.gpio_type);
 }
 
 static int32_t egpio_init(struct cam_diag_mon *mon_egpio, struct epoll_event ev)
@@ -106,24 +116,26 @@ static int32_t egpio_init(struct cam_diag_mon *mon_egpio, struct epoll_event ev)
 		dnode = (diag_node_info_t *)node;
 		if (dnode->diag_info.t.gpio.gpio_fd > 0)
 			continue;
-		dnode->diag_info.t.gpio.gpio_fd = -1;
-		dnode->diag_info.t.gpio.waitqueue = &mon_egpio->diag_wq;
-		dnode->diag_info.t.gpio.irq_state = &mon_egpio->gpio_irq;
-		gpio_fd = mon_open_gpio_file((int32_t)dnode->diag_info.t.gpio.gpio_index,
-				(int32_t)dnode->diag_info.t.gpio.gpio_type);
+
+		gpio_fd = mon_open_gpio_file_handle(dnode, mon_egpio);
 		if (gpio_fd < 0) {
 			pthread_mutex_unlock(&dlist_nodes->list_lock);
 			vin_err("open gpio fail\n");
 			return -1;
 		}
 
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_05
 		ret = gpio_irq_register(dnode->diag_info.t.gpio.gpio_index, IRQF_TRIGGER_BOTHEDGE,
 				gpio_irq_callback, (void *)&dnode->diag_info.t.gpio);
-		if(ret != 0) {
+		if (ret < 0) {
 			vin_err("pthread_create failed\n");
 			egpio_deinit(mon_egpio);
+			pthread_mutex_unlock(&dlist_nodes->list_lock);
 			return ret;
 		}
+		vin_dbg("gpio %d register irq index %d\n", dnode->diag_info.t.gpio.gpio_index, ret);
+		dnode->diag_info.t.gpio.irq_index = (uint8_t)ret;
 		dnode->diag_info.t.gpio.gpio_fd = gpio_fd;
 		if (node_next == NULL) {
 			break;
@@ -146,8 +158,16 @@ static int32_t egpio_deinit(struct cam_diag_mon *mon_egpio)
 		dnode = (diag_node_info_t *)node;
 		gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
 		if (gpio_fd > 0) {
+#if defined __QNX__
+			vin_dbg("gpio %d irq %d unregister\n", dnode->diag_info.t.gpio.gpio_index,
+							dnode->diag_info.t.gpio.irq_index);
+			gpio_irq_unregister(dnode->diag_info.t.gpio.gpio_index,
+					dnode->diag_info.t.gpio.irq_index);
+			/*In mutil process,QNX don't know when to unexport gpio, todo...*/
+#elif defined __linux__
 			mon_close_gpio_file(dnode->diag_info.t.gpio.gpio_index,
 					dnode->diag_info.t.gpio.gpio_fd);
+#endif
 		}
 		dnode->diag_info.t.gpio.gpio_fd = -1;
 		if (node_next == NULL) {
@@ -173,7 +193,7 @@ void gpio_value_record(struct diag_mon_list *dlist_nodes, diag_node_info_t **dno
 	//coverity[misra_c_2012_rule_5_3_violation:SUPPRESS], ## violation reason SYSSW_V_5.3.01
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8.01
 	uint32_t index = 0;
-	int32_t gpio_value = 0;
+	int32_t gpio_data_record = 0;
 #ifdef  __linux__
 	char buffer[2] = {0};
 #endif
@@ -201,10 +221,10 @@ void gpio_value_record(struct diag_mon_list *dlist_nodes, diag_node_info_t **dno
 														dnode_s->diag_info.t.gpio.gpio_fd, ret, errno);
 				} else {
 					//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7.01
-					gpio_value = atoi(buffer);
+					gpio_data_record = atoi(buffer);
 					vin_dbg("gpio_fd %d: gpio_index %d gpio_value %d \n", dnode_s->diag_info.t.gpio.gpio_fd,
-																dnode_s->diag_info.t.gpio.gpio_index, gpio_value);
-					if (gpio_value) {
+																dnode_s->diag_info.t.gpio.gpio_index, gpio_data_record);
+					if (gpio_data_record) {
 						(*gpio_val) = (*gpio_val) | (1UL << index);
 					} else {
 						(*gpio_val) = (*gpio_val) & ~(1UL << index);
@@ -212,12 +232,12 @@ void gpio_value_record(struct diag_mon_list *dlist_nodes, diag_node_info_t **dno
 				}
 			}
 #elif defined __QNX__
-			ret = vin_gpio_get_value(dnode_s->diag_info.t.gpio.gpio_index, (uint32_t *)&gpio_value);
+			ret = vin_gpio_get_value(dnode_s->diag_info.t.gpio.gpio_index, (uint32_t *)&gpio_data_record);
 			if (ret < 0) {
 				vin_warn("read gpio%d %d ret %d %d\n", dnode_s->diag_info.t.gpio.gpio_index,
 													dnode_s->diag_info.t.gpio.gpio_fd, ret, errno);
 			} else {
-				if (gpio_value) {
+				if (gpio_data_record) {
 					(*gpio_val) = (*gpio_val) | (1UL << index);
 				} else {
 					(*gpio_val) = (*gpio_val) & ~(1UL << index);
@@ -270,8 +290,8 @@ static void *gpioe_epoll_thread(void *egpio_head)
 	struct list_node *node, *node_next;
 	bool first_loop = true;
 
-#ifdef __linux__
 	mon_egpio->diag_fd = -1;
+#ifdef __linux__
 	epfd_m = epoll_create(1);
 	if (epfd_m < 0) {
 		vin_err("create epoll failed \n");
@@ -321,7 +341,9 @@ static void *gpioe_epoll_thread(void *egpio_head)
 					node_num, GPIO_EPOLL_TIMEOUT);
 #elif defined __QNX__
 		cam_diag_get_snr_status(&init, &start);
-		nfds = osal_wait_event_interruptible_timeout(mon_egpio->diag_wq,
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		//coverity[misra_c_2012_rule_5_3_violation:SUPPRESS], ## violation reason SYSSW_V_5.3_01
+		nfds = (int32_t)osal_wait_event_interruptible_timeout(mon_egpio->diag_wq,
 				mon_egpio->gpio_irq, GPIO_EPOLL_TIMEOUT);
 #endif
 		clock_gettime(CLOCK_MONOTONIC_RAW, &begin);
@@ -448,7 +470,7 @@ int32_t diag_gpioe_init(cam_diag_mon_s *gpioe)
 	if (ret != 0) {
 		vin_err("pthread_create mon_egpioe failed\n");
 	}
-	vin_info("sub_thid 0x%lx, thread_id 0x%lx\n", gpioe->sub_thid, gpioe->thread_id);
+	vin_info("sub_thid 0x%lx, thread_id 0x%lx\n", (uint64_t)gpioe->sub_thid, (uint64_t)gpioe->thread_id);
 	vin_info("done\n");
 	return ret;
 }
@@ -456,7 +478,10 @@ int32_t diag_gpioe_init(cam_diag_mon_s *gpioe)
 void diag_gpioe_deinit(cam_diag_mon_s *gpioe)
 {
 	int32_t s;
-	vin_info("sub_thid 0x%lx, thread_id 0x%lx\n", gpioe->sub_thid, gpioe->thread_id);
+	vin_info("sub_thid 0x%lx, thread_id 0x%lx\n", (uint64_t)gpioe->sub_thid, (uint64_t)gpioe->thread_id);
+#ifdef __QNX__
+	egpio_deinit(gpioe);
+#endif
 	// terminate_epoll
 	if (gpioe->diag_fd > 0) {
 		close(gpioe->diag_fd);

@@ -13,6 +13,8 @@ EXTRA_INCVPATH += $(BSP_ROOT)/hbre/libhbmem/src/mem_allocator
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/inc
 
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/sysfs
+
 #for test
 #$(PRODUCT_ROOT) == /home/qnx8test/workspace/wyk/j6e_qnx800_prj/bsp/src/hbre
 #$(CPU_ROOT) == /home/qnx8test/workspace/wyk/j6e_qnx800_prj/bsp/src/hbre/ion_client/aarch64

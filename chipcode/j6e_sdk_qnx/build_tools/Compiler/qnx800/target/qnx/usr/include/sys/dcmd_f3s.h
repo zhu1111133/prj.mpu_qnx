@@ -63,8 +63,8 @@ typedef enum f3s_devctl_e
   F3S_PARTINFO,   /* partition info message */
   F3S_UNITINFO,   /* unit info message */
   F3S_MOUNT,      /* mount message */
+  F3S_RESERVED1,  /* was F3S_EXIT */
   F3S_UMOUNT,     /* umount message */
-  F3S_EXIT,       /* exit message */
   F3S_BREAK,      /* break message */
   F3S_DEFRAG,     /* defrag message */
   UNUSED1,
@@ -251,7 +251,6 @@ typedef struct f3s_geoinfo_s
 #define DCMD_F3S_UNITINFO  __DIOTF(_DCMD_F3S, F3S_UNITINFO, f3s_unitinfo_t)
 #define DCMD_F3S_MOUNT     __DIOT(_DCMD_F3S, F3S_MOUNT, f3s_name_t)
 #define DCMD_F3S_UMOUNT    __DION(_DCMD_F3S, F3S_UMOUNT)
-#define DCMD_F3S_EXIT      __DION(_DCMD_F3S, F3S_EXIT)
 #define DCMD_F3S_BREAK     __DIOT(_DCMD_F3S, F3S_BREAK, f3s_break_t)
 #define DCMD_F3S_DEFRAG    __DIOT(_DCMD_F3S, F3S_DEFRAG, f3s_defrag_t)
 #define DCMD_F3S_LOCK      __DIOT(_DCMD_F3S, F3S_LOCK, f3s_unitlock_t)

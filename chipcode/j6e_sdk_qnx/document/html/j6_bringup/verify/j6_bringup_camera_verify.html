@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -344,6 +344,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -405,6 +412,7 @@
 <section id="id1">
 <h2 id="id1"><span class="section-number">3.6.1. </span>硬件环境搭建<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>对于Matrix 6E/M硬件平台，连接端子定义如下：</p>
+<p>（具体配置信息根据板子型号确定）</p>
 <img alt="../../_images/matrix.png" src="../../_images/matrix.png"/>
 <p>基于此硬件平台运行11V作为示例，模组连接信息如下：</p>
 <table>
@@ -480,7 +488,7 @@
 <span class="o">[</span>camera_sample<span class="o">]</span>:camera_sample<span class="w"> </span>start
 <span class="o">[</span>camera_sample<span class="o">]</span>:hb_vio_init<span class="o">(</span>./1V_OVX8B_RX0/vpm_config.json<span class="o">)</span><span class="w"> </span>...
 <span class="o">[</span>camera_sample<span class="o">]</span>:hb_cam_init<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>./1V_OVX8B_RX0/hb_j6dev.json<span class="o">)</span><span class="w"> </span>...
-<span class="o">[</span>camera_sample<span class="o">]</span>:<span class="w">  </span>auto<span class="w"> </span>get<span class="w"> </span><span class="m">1</span><span class="w"> </span>pipe<span class="w"> </span>mask<span class="w"> </span>0x1
+<span class="o">[</span>camera_sample<span class="o">]</span>:<span class="w">  </span>auto<span class="w"> </span>get<span class="w"> </span><span class="m">1</span><span class="w"> </span>pipe<span class="w"> </span>mask<span class="w"> </span>0x1<span class="w"> </span>good<span class="w"> </span>0xffffffff
 <span class="o">[</span>camera_sample<span class="o">]</span>:hb_vio_start_pipeline<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>...
 <span class="o">[</span>camera_sample<span class="o">]</span>:thread<span class="w"> </span>cam0:CIM_RAW<span class="w"> </span>work
 <span class="o">[</span>camera_sample<span class="o">]</span>:camera<span class="w"> </span>flow0:t24-CIM_RAW<span class="w"> </span>frame<span class="w"> </span><span class="m">25</span>:<span class="w"> </span>fps<span class="w"> </span><span class="m">25</span>.00

@@ -22,10 +22,15 @@
 #include <osal_log_ctx.h>
 #endif
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int core_initcall_virtio_init(void);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int postcore_initcall_rpmsg_init(void);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int postcore_initcall_rpmsg_ns_init(void);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int subsys_initcall_remoteproc_init(void);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int subsys_initcall_rpmsg_init(void);
 
 typedef void (*sighandler_t)(int);
@@ -39,7 +44,7 @@ static int32_t hobot_remoteproc_sysfs_state_show(struct sysfs *sys, const char* 
 	pdata = get_vdsp_pdata(g_dsp_id);
 
 	return snprintf(buf, 4096, "%s\n",
-			(pdata->hbrproc->state == (uint32_t)RPROC_OFFLINE) ? "offline" : "online");
+			(pdata->hbrproc->state == (uint32_t)RPROC_OFFLINE) ? "offline" : "running");
 }
 /*coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02*/
 static int32_t hobot_remoteproc_sysfs_state_store(struct sysfs *sys, const char *name, char *buf, uint32_t len)
@@ -152,6 +157,17 @@ static int32_t hobot_remoteproc_sysfs_heartbeat_interval_show(struct sysfs *sys,
 	return snprintf(buf, 4096, "%d", g_heartbeat_interval);
 }
 
+static int32_t hobot_remoteproc_sysfs_bootargs_store(struct sysfs *sys, const char *name, char *buf, uint32_t len)
+{
+	(void)snprintf(vdsp_bootargs, sizeof(vdsp_bootargs), "%s", buf);
+	return 0;
+}
+
+static int32_t hobot_remoteproc_sysfs_bootargs_show(struct sysfs *sys, const char* name, char* buf, uint32_t)
+{
+	return snprintf(buf, 4096, "%s", vdsp_bootargs);
+}
+
 static int hobot_remoteproc_init_qnx_sysfs(
 	struct sysfs *_sysfs, const char *sysfs_dir, const struct sysfs_node *_sysfs_node)
 {
@@ -160,7 +176,8 @@ static int hobot_remoteproc_init_qnx_sysfs(
 	memset(_sysfs, 0, sizeof(*_sysfs));
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	(void)snprintf(_sysfs->path, sizeof(_sysfs->path), sysfs_dir);
-	_sysfs->nbytes = 4096;
+	// should equal to log shm size otherwise may be heap overflow while log show
+	_sysfs->nbytes = 8192;
 	_sysfs->exit = 0;
 	_sysfs->root = _sysfs_node;
 	_sysfs->priv = NULL;
@@ -201,6 +218,8 @@ static int hobot_remoteproc_init_qnx_sysfs_all()
 	SYSFS_DIR_ADD_FILE(heartbeat_lost_cnt_limit, hobot_remoteproc_sysfs_heartbeat_lost_cnt_show, NULL),
 	// "/sys/module/hobot_remoteproc/parameters/heartbeat_interval"
 	SYSFS_DIR_ADD_FILE(heartbeat_interval, hobot_remoteproc_sysfs_heartbeat_interval_show, NULL),
+	// "/sys/module/hobot_remoteproc/parameters/bootargs"
+	SYSFS_DIR_ADD_FILE(bootargs, hobot_remoteproc_sysfs_bootargs_show, hobot_remoteproc_sysfs_bootargs_store),
 	SYSFS_DIR_END();
 
 	static struct sysfs sysfs_fw_parameters;
@@ -262,6 +281,21 @@ int hobot_remoteproc_resmgr_main()
 static void signal_handler(int32_t sig)
 {
 	rproc_dbg("rproc get signal %d\n", sig);
+
+	for (int32_t dsp_id = 0; dsp_id <= g_dsp_id; dsp_id++) {
+		uint32_t status = (uint32_t)RPROC_OFFLINE;
+		struct hobot_rproc_vdsp_pdata* pdata = get_vdsp_pdata(dsp_id);
+
+		mutex_lock(&pdata->mutex_boot);
+
+		(void)hobot_remoteproc_get_vdsp_status(dsp_id, &status);
+		if ((uint32_t)RPROC_RUNNING == status) {
+			(void)hobot_remoteproc_shutdown_vdsp_nolock(dsp_id);
+		}
+
+		mutex_unlock(&pdata->mutex_boot);
+	}
+
 	//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 	exit(0);
 }
@@ -291,6 +325,8 @@ static int32_t signal_init()
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 int main(int argc, char **argv)
 {
 	int32_t ret;

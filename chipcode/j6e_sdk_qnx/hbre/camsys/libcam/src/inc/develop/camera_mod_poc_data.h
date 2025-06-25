@@ -36,6 +36,7 @@ extern "C" {
 typedef struct poc_info_s {
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t index;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t bus_type;
 	uint32_t bus_num;
 	uint32_t poc_addr;

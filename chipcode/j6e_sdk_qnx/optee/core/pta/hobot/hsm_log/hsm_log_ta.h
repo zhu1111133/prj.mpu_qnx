@@ -20,6 +20,4 @@
 
 #define TA_HSMLOG_READ				0x1
 
-void hsm_log_suspend(void);
-void hsm_log_resume(void);
 #endif

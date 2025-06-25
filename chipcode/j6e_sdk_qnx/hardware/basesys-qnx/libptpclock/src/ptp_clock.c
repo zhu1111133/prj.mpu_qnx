@@ -19,9 +19,11 @@
 #undef HZ
 #include "osal.h"
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hobot_eth_get_phc_time(osal_time_t *ts)
 {
-    uint32_t id;
+    uint32_t id = 0;
     static int ptp_socket = -1;
     char iface_name[IF_NAMESIZE];
 
@@ -47,10 +49,10 @@ int32_t hobot_eth_get_phc_time(osal_time_t *ts)
             return -1;
         } else {
             ts->tv_sec = t.sec;
-            ts->tv_nsec = t.nsec;
+            ts->tv_nsec = (uint64_t)t.nsec;
         }
     } else {
-        printf("Failed to create a socket\n");
+        printf("Failed to create a socket errno=%d\n", errno);
         return -1;
     }
 

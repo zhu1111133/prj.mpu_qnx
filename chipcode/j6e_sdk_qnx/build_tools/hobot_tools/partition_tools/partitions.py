@@ -8,14 +8,17 @@ import progressbar
 import signal
 import shutil
 import fnmatch
+import json
+import copy
+import traceback
 
 from gen_gpt import creat_gpt_img
 from GPTParse import parse_conf
-from pack_flash_img import HBImg
 from core_utils import is_newer
+from parse_env import env_setup
+from paral_build import paral
 
 MAX_BUFFER_100M = 100 * 1024 * 1024
-
 
 def usage():
     print("Usage: partitions.py -m <part_name>")
@@ -23,18 +26,20 @@ def usage():
     print("(e.g.) make disk.img, run \"partitions.py -m disk\"")
 
 
-def run_shell(cmdline):
-    logging.info(f"CMD: \"{cmdline}\"")
+def run_shell(mod, cmdline, ignored_warning=False):
+    mod.info(f"CMD: \"{cmdline}\"")
+    if ignored_warning:
+        log_err_fd = mod.log_fd
+    else:
+        log_err_fd = mod.log_err_fd
     done_proc = subprocess.run(
-        cmdline, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        cmdline, shell=True, stdout=mod.log_fd, stderr=log_err_fd)
     if done_proc.returncode != 0:
-        logging.error(f"{cmdline} run failed")
-        logging.info("\n" + done_proc.stdout.decode('utf-8'))
+        mod.error(f"{cmdline} run failed")
         raise ValueError(
             f"\"{cmdline}\" run failed, returncode \
                 {done_proc.returncode}".replace('\t', '    ')
             .replace('  ', ''))
-    logging.info("\n" + done_proc.stdout.decode('utf-8'))
     return done_proc
 
 
@@ -54,121 +59,12 @@ def fill_img(f, fill_len):
     f.write(b'\x00')
     f.truncate()
 
-
-class BBProgress(progressbar.ProgressBar):
-    def __init__(self, msg, maxval, widgets=None, extrapos=-1,
-                 resize_handler=None):
-        self.msg = msg
-        self.extrapos = extrapos
-        self.maxval = maxval
-        if not widgets:
-            widgets = [progressbar.Percentage(), ' ',
-                       progressbar.Bar('#'), ' ', progressbar.Timer()]
-            self.extrapos = 4
-
-        if resize_handler:
-            self._resize_default = resize_handler
-        else:
-            self._resize_default = signal.getsignal(signal.SIGWINCH)
-        progressbar.ProgressBar.__init__(
-            self, maxval=maxval, widgets=[self.msg + ": "] + widgets,
-            fd=sys.stdout)
-
-    def _handle_resize(self, signum=None, frame=None):
-        progressbar.ProgressBar._handle_resize(self, signum, frame)
-        if self._resize_default:
-            self._resize_default(signum, frame)
-
-    def updateFooter(self, pa_name, value):
-        self.setmessage(f"Current pack {pa_name} ({value} of {self.maxval})")
-        progressbar.ProgressBar.update(self, value)
-
-    def finish(self, success=True, done_task=0):
-        if not success:
-            self.setmessage(
-                f"image pack failed ({done_task} of {self.maxval})")
-        else:
-            self.setmessage(
-                f"all image pack done ({self.maxval} of {self.maxval})")
-        progressbar.ProgressBar.finish(self)
-        if self._resize_default:
-            signal.signal(signal.SIGWINCH, self._resize_default)
-
-    def setmessage(self, msg):
-        self.msg = msg
-        self.widgets[0] = msg
-
-    def setextra(self, extra):
-        if self.extrapos > -1:
-            if extra:
-                extrastr = str(extra)
-                if extrastr[0] != ' ':
-                    extrastr = ' ' + extrastr
-            else:
-                extrastr = ''
-            self.widgets[self.extrapos] = extrastr
-
-    def _need_update(self):
-        # We always want the bar to print when update() is called
-        return True
-
-
-class env_setup:
-    """
-    @description: export envrionment var
-    ---------
-    @param: None
-    -------
-    @Returns: None
-    -------
-    """
-
-    def __init__(self) -> None:
-
-        self.target_deploy = os.getenv('TARGET_DEPLOY_DIR')
-        self.gpt_path = self.target_deploy + "/gpt"
-        self.gpt_config = os.getenv('GPT_CONFIG')
-        self.gpt_recovery_config = os.getenv('GPT_RECOVERY_CONFIG')
-        self.src_ota_tools = os.getenv('SRC_OTA_TOOLS_DIR')
-        self.make_ext4fs = os.getenv('MKEXT4FS_BINARY')
-        self.image_out_dir = os.getenv('PRODUCT_IMAGE_DIR')
-        self.deploy_otapack_dir = os.getenv('DEPLOY_OTAPACK_DIR')
-        self.host_anti_ver = os.getenv('HOST_ANTIROLLBACK_VER')
-        self.part_ia_mode = os.getenv('PART_CRYPT_IA_MODE')
-        self.part_ia_key = os.getenv('PART_CRYPT_IA_KEY')
-        self.part_sign_key = os.getenv('PART_SIGN_KEY')
-        self.part_keyimage_sm4_key = os.getenv('PART_KEYIMAGE_HEADER_SM4_KEY')
-        self.part_keyimage_r_sm4_key = os.getenv(
-                'PART_KEYIMAGE_R_HEADER_SM4_KEY')
-        self.part_sbl_sm4_key = os.getenv('PART_SBL_HEADER_SM4_KEY')
-        self.part_keyimage_aes_key = os.getenv('PART_KEYIMAGE_HEADER_AES_KEY')
-        self.part_keyimage_r_aes_key = os.getenv(
-                'PART_KEYIMAGE_R_HEADER_AES_KEY')
-        self.part_keyimage_ohp_aes_key = os.getenv(
-                'PART_KEYIMAGE_OHP_HEADER_AES_KEY')
-        self.enc_mode = os.getenv('PART_MISC_ENC_MODE')
-        self.part_sbl_aes_key = os.getenv('PART_SBL_HEADER_AES_KEY')
-        self.part_sbl_r_aes_key = os.getenv('PART_SBL_R_HEADER_AES_KEY')
-        self.part_sbl_r_sm4_key = os.getenv('PART_SBL_R_HEADER_SM4_KEY')
-        self.nor_erase_size = int(os.getenv('NOR_ERASE_SIZE'))
-        self.nor_img_split_size = int(os.getenv('NOR_IMG_SPLIT_SIZE'))
-        self.nor_img_sign_size = int(os.getenv('NOR_IMG_SIGN_SIZE'))
-        self.nor_img_header_support = os.getenv('NOR_IMG_HEADER_SUPPORT')
-        self.gpt_config = os.getenv('GPT_CONFIG')
-        self.out_gpt_config = os.getenv(
-            'PRODUCT_IMAGE_DIR') + "/" + os.path.basename(self.gpt_config)
-        self.gpt_recovery_config = os.getenv('GPT_RECOVERY_CONFIG')
-        self.out_gpt_recovery_config = (os.getenv(
-            'PRODUCT_IMAGE_DIR') + "/" +
-            os.path.basename(self.gpt_recovery_config))
-        self.is_kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS')
-
 g_env = env_setup()
 
 
-def is_update_image(part_name, components, out_img):
+def is_update_image(mod, components, out_img):
     if not components:
-        logging.warning("part image {} is empty".format(part_name))
+        mod.warning("part image {} is empty".format(mod["name"]))
         return False
 
     update_flag = False
@@ -195,992 +91,662 @@ def is_update_image(part_name, components, out_img):
     return update_flag
 
 
-def create_link(part_name, part_conf, global_conf, out_img):
-    # AB and BAK part link
-    if part_conf.get('part_type', None):
-        if (part_conf['part_type'] == "AB" and
-                global_conf['AB_part_a'] in part_name):
-            out_img_b = g_env.image_out_dir + "/" + \
-                part_name.replace(
-                    global_conf['AB_part_a'],
-                    global_conf['AB_part_b']) + ".img"
-            if os.path.islink(out_img_b):
-                os.remove(out_img_b)
-            os.symlink(out_img.split('/')[-1], out_img_b)
-            logging.info(f"{out_img_b} make success")
-        elif (part_conf['part_type'] == "BAK" and
-              part_name.endswith(global_conf['BAK_part_bak'] + str(0))):
-            for i in range(1, global_conf['backup_part_num']):
-                out_img_bak = g_env.image_out_dir + "/" + \
-                    part_name[:-5] + global_conf['BAK_part_bak'] + \
-                    str(i) + ".img"
-                if os.path.islink(out_img_bak):
-                    os.remove(out_img_bak)
-                os.symlink(out_img.split('/')[-1], out_img_bak)
-                logging.info(f"{out_img_bak} make success")
+class pack_img(paral):
+    def __init__(self, modname, conf=None):
+        super().__init__(modname, conf)
+        self.g_conf = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
+        self.g_r_conf = parse_conf(g_env["gpt_recovery_config"],
+                                   g_env["out_gpt_recovery_config"])
+        return
 
-
-def gen_img_from_raw_list(part_name, part_conf):
-    """
-    @description: make raw images from raw_img_list
-    ---------
-    @param:
-        part_name: part name
-        part_conf: part attribute
-    -------
-    @Returns: None
-    -------
-    """
-    for raw_img in part_conf['raw_img_list']:
-        parts = raw_img.split(':')
-        raw_img_suffix = "_" + parts[2] if len(parts) > 2 else ""
-        out_img = g_env.image_out_dir + "/" + part_conf['base_name'] \
-            + raw_img_suffix + ".img"
-        if not os.path.exists(g_env.image_out_dir):
-            os.makedirs(g_env.image_out_dir)
-
-        if os.path.isfile(out_img) and part_conf['medium'] == "nor":
-            os.remove(out_img)
-
-        if not is_update_image(part_name, part_conf['raw_img_list'], out_img):
-            logging.info(f"part image {part_name} not update")
+    def run_cmd(self, mod, cmd_list, img=""):
+        if not cmd_list or len(cmd_list) == 0:
             return
 
-        with open(out_img, "wb") as f_out:
-            offset = 0
-            raw_img_path = os.path.expandvars(raw_img.split(':')[0])
-            if not os.path.isfile(raw_img_path):
-                logging.warning("not have " + raw_img_path)
-                sys.exit(-1)
-            raw_img_size = os.path.getsize(raw_img_path)
-            if raw_img_size > part_conf['size']:
-                logging.error("{} size {} is larger then part size {}\
-                              ".format(raw_img_path, raw_img_size,
-                                       part_conf['size']))
-                sys.exit(-1)
-
-            with open(raw_img_path, "rb") as f_in:
-                f_out.seek(offset)
-                f_out.write(f_in.read())
-        logging.debug(out_img, " make success")
-
-
-def gen_img_from_components(part_name, part_conf, components_type, suffix=''):
-    """
-    @description: make raw images
-    ---------
-    @param:
-        part_name: part name
-        part_conf: part attribute
-        components_type: components type
-    -------
-    @Returns: None
-    -------
-    """
-    out_img = g_env.image_out_dir + "/" + part_conf['base_name'] \
-        + suffix + ".img"
-    if not os.path.exists(g_env.image_out_dir):
-        os.makedirs(g_env.image_out_dir)
-
-    if os.path.isfile(out_img) and part_conf['medium'] == "nor":
-        os.remove(out_img)
-
-    if not is_update_image(part_name, part_conf[components_type], out_img):
-        logging.info(f"part image {part_name} not update")
-        return
-
-    with open(out_img, "wb") as f_out:
-        # part_size = part_conf['size']
-        # fill_img(f_out, part_size)
-        offset = 0
-        for sub_img in part_conf[components_type]:
-            sub_img_path = os.path.expandvars(sub_img.split(':')[0])
-            sub_img_size = int(sub_img.split(':')[1])
-            if not os.path.isfile(sub_img_path):
-                logging.warning("no" + sub_img_path)
-                continue
-            with open(sub_img_path, "rb") as f_in:
-                f_out.seek(offset)
-                f_out.write(f_in.read())
-            offset += sub_img_size
-    out_img_size = os.path.getsize(out_img)
-    if out_img_size > part_conf['size']:
-        logging.error("{} size {} is larger then part size {} \
-                      ".format(out_img, out_img_size,
-                               part_conf['size']))
-        sys.exit(-1)
-
-    logging.debug(out_img, " make success")
-
-
-def gen_img_raw(part_name, part_conf, global_conf):
-    """
-    @description: make raw image(part type is none)
-    ---------
-    @param:
-        part_name: part name
-        part_conf: part attribute
-    -------
-    @Returns: None
-    -------
-    """
-    if part_conf['raw_img_list']:
-        gen_img_from_raw_list(part_name, part_conf)  
-
-    if part_conf['components']:
-        gen_img_from_components(part_name, part_conf, "components")
-
-    if part_conf['components_nose']:
-        gen_img_from_components(part_name, part_conf, "components_nose",
-                                "_nose")
-
-    return
-
-
-def gen_img_fs(part_name, part_conf, global_conf):
-    """
-    @description: make image (part type is not none) eg. ext4/vfat
-    ---------
-    @param:
-        part_name: part name
-        part_conf: part attribute
-    -------
-    @Returns: None
-    -------
-    """
-    if part_conf['is_rootfs']:
-        return
-
-    out_img = g_env.image_out_dir + "/" + part_conf['base_name'] + ".img"
-    if not os.path.exists(g_env.image_out_dir):
-        os.makedirs(g_env.image_out_dir)
-
-    if not is_update_image(part_name, part_conf['components'], out_img):
-        logging.info(f"part image {part_name} not update")
-        return
-
-    if len(part_conf['components']) != 1:
-        logging.error("components error in part {}".format(part_name))
-        return
-
-    # handle ext4 part type
-    file_dir = os.path.expandvars(part_conf['components'][0].split(':')[0])
-    if part_conf['fs_type'] == "ext4":
-        img_size = part_conf['size'] // 1024 // 1024
-        if part_conf['base_name'] == "boot" or \
-                part_conf['base_name'] == "boot_r":
-            cmd = [f"mkfs.ext4 -O ^has_journal -b 4096 -t ext4 {out_img} \
-                   -d {file_dir} {img_size}m"]
-        else:
-            cmd = [f"mkfs.ext4 -b 4096 -t ext4 {out_img} \
-                   -d {file_dir} {img_size}m"]
-        run_shell(cmd)
-        cmd = [f"resize2fs -M {out_img}"]
-        run_shell(cmd)
-    elif part_conf['fs_type'] == "fat16":
-        cmd = [f"mkfs.vfat -F 16 {out_img} -C \
-{(part_conf['size'] // 1024 - 128)}"]
-        run_shell(cmd)
-        cmd = [f"mcopy -s -v -i {out_img} {file_dir}* ::"]
-        run_shell(cmd)
-    else:
-        logging.error("current part type {} not support".format(
-            part_conf['fs_type']))
-        return
-
-    # create_link(part_name, part_conf, global_conf, out_img)
-    logging.debug(out_img, " make success")
-
-
-def add_header_to_flash_img(part_conf, out_img, secure=False):
-    flash_tool = HBImg()
-    part_header_key = None
-    encrypt_type = 'SM4-GCM'
-    if part_conf['base_name'] != "HSM_FW" and \
-       part_conf['base_name'] != "HSM_RCA" and \
-       part_conf['base_name'] != "misc":
-
-        load_addr = int(part_conf['load_addr'], 16) \
-            if part_conf['load_addr'] else 0
-        entry_addr = int(part_conf['entry_addr'], 16) \
-            if part_conf['entry_addr'] else 0
-
-        if part_conf.get('encrypt_type', None):
-            encrypt_type = part_conf['encrypt_type']
-
-        if (secure is True):
-            if part_conf['base_name'] == "SBL":
-                if encrypt_type == "aes256":
-                    part_header_key = g_env.part_sbl_aes_key
-                else:
-                    part_header_key = g_env.part_sbl_sm4_key
-            if part_conf['base_name'] == "SBL_r":
-                if encrypt_type == "aes256":
-                    part_header_key = g_env.part_sbl_r_aes_key
-                else:
-                    part_header_key = g_env.part_sbl_r_sm4_key
-            if part_conf['base_name'] == "keyimage":
-                if encrypt_type == "aes128":
-                    part_header_key = g_env.part_keyimage_aes_key
-                else:
-                    part_header_key = g_env.part_keyimage_sm4_key
-
-            if part_conf['base_name'] == "keyimage_ohp":
-                if encrypt_type == "aes128":
-                    part_header_key = g_env.part_keyimage_ohp_aes_key
-                else:
-                    return
-
-            if part_conf['base_name'] == "keyimage_r":
-                if encrypt_type == "aes128":
-                    part_header_key = g_env.part_keyimage_r_aes_key
-                else:
-                    part_header_key = g_env.part_keyimage_r_sm4_key
-
-        flash_tool.align_img(out_img, 16)
-        flash_tool.add_header(out_img, part_conf['size'],
-                              part_conf['magic'],
-                              int(g_env.host_anti_ver),
-                              load_addr, entry_addr,
-                              part_header_key,
-                              int(g_env.part_ia_mode),
-                              g_env.part_ia_key,
-                              encrypt_type,
-                              g_env.is_kms_enabled)
-
-
-def add_header_and_align(part_conf):
-    flash_tool = HBImg()
-
-    if (part_conf['components']):
-        out_img = g_env.image_out_dir + "/" + part_conf['base_name'] + ".img"
-        if os.path.exists(out_img):
-            if g_env.enc_mode == "fips":
-                if part_conf['base_name'] == "keyimage":
-                    ohp_key_img = g_env.image_out_dir + "/" + \
-                            part_conf['base_name'] + "_ohp.img"
-                    shutil.copyfile(out_img, ohp_key_img)
-            if g_env.nor_img_header_support == "true":
-                add_header_to_flash_img(part_conf, out_img, True)
-            flash_tool.align_img(out_img, g_env.nor_erase_size)
-        else:
-            logging.warning(f"{out_img} is not exist")
-
-        if g_env.enc_mode == "fips":
-            if part_conf['base_name'] == "keyimage":
-                part_conf['base_name'] = "keyimage_ohp"
-                if g_env.nor_img_header_support == "true":
-                    add_header_to_flash_img(part_conf, ohp_key_img, True)
-                flash_tool.align_img(ohp_key_img, g_env.nor_erase_size)
-                part_conf['base_name'] = "keyimage"
-
-    if (part_conf['raw_img_list']):
-        for raw_img in part_conf['raw_img_list']:
-            parts = raw_img.split(':')
-            raw_img_suffix = "_" + parts[2] if len(parts) > 2 else ""
-            out_img = g_env.image_out_dir + "/" + part_conf['base_name'] \
-                + raw_img_suffix + ".img"
-            if os.path.exists(out_img):
-                if g_env.nor_img_header_support == "true":
-                    add_header_to_flash_img(part_conf, out_img, True)
-                flash_tool.align_img(out_img, g_env.nor_erase_size)
+        for command in cmd_list:
+            # config point to config file
+            cmd = command.replace("{part_conf}", mod["config"])
+            if isinstance(img, list):
+                for out_img in img:
+                    cmd1 = cmd.replace("{out_img}", out_img)
+                    run_shell(mod, cmd1)
             else:
-                logging.warning(f"{out_img} is not exist")
+                cmd = cmd.replace("{out_img}", img)
+                run_shell(mod, cmd)
 
-    if (part_conf["nose_support"]):
-        out_img = g_env.image_out_dir + "/" \
-                + part_conf['base_name'] + "_nose.img"
-        if os.path.exists(out_img):
-            if g_env.nor_img_header_support == "true":
-                add_header_to_flash_img(part_conf, out_img)
-            flash_tool.align_img(out_img, g_env.nor_erase_size)
+    # img pack entry
+    def action(self, mod, operate) -> int:
+        if mod["type"] in ["gpt"]:
+            self.make_gpt(mod)
+        elif mod["type"] in ["disk"]:
+            self.make_disk_img(mod)
+        elif mod["type"] in ["img"]:
+            self.make_img(mod)
+
+        self.run_cmd(mod, mod["post_cmd"], mod["out"])
+
+        return 0
+
+    def load_part_conf(self, mod):
+        with open(mod["config"], "r") as f:
+            part_conf = json.load(f)
+        return part_conf
+
+    def make_gpt(self, mod):
+        mod.info("start make gpt -> {}".format(mod["name"]))
+        gpt_conf = self.load_part_conf(mod)
+
+        creat_gpt_img(gpt_conf, mod["out"][0], mod["out"][1],
+                      g_env["blk_sz"][mod["medium"]])
+        mod.info("make gpt -> {} success".format(mod["name"]))
+
+    def make_img(self, mod):
+        mod.info("start make img -> {}".format(mod["name"]))
+
+        part_conf = self.load_part_conf(mod)
+        if mod["out"] in ["empty"] or part_conf["make_by_other"]:
+            mod.info("{} have not img or make by other".format(mod["name"]))
+            return
+        self.run_cmd(mod, part_conf['pre_cmd'])
+
+        if part_conf["fs_type"] in ["none", "None", None]:
+            self.gen_img_raw(mod, part_conf)
+        elif part_conf["fs_type"] in ["ext4", "fat16"]:
+            self.gen_img_fs(mod, part_conf)
         else:
-            logging.warning(f"{out_img} is not exist")
+            raise BaseException("unsupport file system type{}"
+                                .format(part_conf["fs_type"]))
 
+        self.run_cmd(mod, part_conf['post_cmd'], mod["out"])
 
-class Prepare_img():
-    """
-    @description: make image class, it can make mbr.bin/gpt_main.img/
-        single partition image and disk image.
-    ---------
-    @param: partition table path
-    -------
-    @Returns: None
-    -------
-    """
+        out_img_size = os.path.getsize(mod["out"])
+        if out_img_size > part_conf['size']:
+            mod.error("{} size {} is larger then part size {} \
+                          ".format(mod["out"], out_img_size,
+                                   part_conf['size']))
+            sys.exit(-1)
 
-    def __init__(self, config_path, recovery_config_path) -> None:
-        self.gpt_main_img = (g_env.image_out_dir + "/" + "gpt_main.img")
-        self.gpt_main_ufs_img = (g_env.image_out_dir + "/" +
-                                 "gpt_main_ufs.img")
-        self.gpt_recovery_emmc = (g_env.image_out_dir + "/" +
-                                  "gpt_recovery_emmc.img")
-        self.gpt_recovery_emmc_backup = (g_env.image_out_dir + "/" +
-                                         "gpt_recovery_emmc_backup.img")
-        self.gpt_recovery_ufs = (g_env.image_out_dir + "/" +
-                                 "gpt_recovery_ufs.img")
-        self.gpt_recovery_ufs_backup = (g_env.image_out_dir + "/" +
-                                        "gpt_recovery_ufs_backup.img")
-        self.gpt_backup_img = (g_env.image_out_dir + "/" + "gpt_backup.img")
-        self.gpt_backup_ufs_img = (g_env.image_out_dir + "/" +
-                                   "gpt_backup_ufs.img")
-        self.fpt_img = (g_env.image_out_dir + "/" + "fpt.img")
-        self.fpt_nose_img = (g_env.image_out_dir + "/" + "fpt_nose.img")
-        self.emmc_img = (g_env.image_out_dir + "/" + "emmc_disk.img")
-        self.emmc_recovery_img = (g_env.image_out_dir + "/" +
-                                  "emmc_recovery.img")
-        self.ufs_img = (g_env.image_out_dir + "/" + "ufs_disk.img")
-        self.ufs_recovery_img = (g_env.image_out_dir + "/" +
-                                 "ufs_recovery.img")
-        self.nor_img = (g_env.image_out_dir + "/" + "flash_disk.img")
-        self.nor_nose_img = (g_env.image_out_dir + "/" +
-                             "flash_disk_nose.img")
-        self.nor_recovery_img = (g_env.image_out_dir + "/" +
-                                 "flash_recovery.img")
+        mod.info("make img -> {} success".format(mod["name"]))
 
-        self.recovery_img_path = (g_env.image_out_dir + "/recovery_img")
-        self.ota_signed_img_path = (g_env.image_out_dir + "/ota_signed_img")
-        self.ota_tools_out_path = (g_env.image_out_dir + "/ota_tools")
-        self.ota_process_dir = (g_env.deploy_otapack_dir + "/tools")
-        self.disk_path = (g_env.image_out_dir + "/disk")
-        self.recovery_en = os.getenv('PART_RECOVERY_ENABLE')
+    def make_disk_img(self, mod):
+        mod.info("start make disk img -> {}".format(mod["name"]))
 
-        self.conf_d = parse_conf(config_path, g_env.out_gpt_config)
-        self.recovery_conf_d = parse_conf(recovery_config_path,
-                                          g_env.out_gpt_recovery_config)
-        if not os.path.exists(g_env.image_out_dir):
-            os.makedirs(g_env.image_out_dir)
+        os.makedirs(os.path.dirname(mod["out"]), exist_ok=True)
+        disk_img = mod["out"]
 
-        self.sets = {}
+        if os.path.isfile(disk_img):
+            os.remove(disk_img)
 
-        self.bar = None
-        self.done_task = 0
-        self.total_task = 0
+        # for mcu raw_img_list
+        if "base" in mod.keys():
+            if not os.path.isfile(mod["base"]):
+                mod.error(f"{mod['base']} not exist")
+                sys.exit(-1)
 
-    def init_bar(self, total_task):
-        self.total_task = total_task
-        self.bar = BBProgress(msg="pack image tasks (0 of %s)" %
-                              self.total_task, maxval=self.total_task)
-        self.bar.start()
+            mod.info("base img {}".format(mod["base"]))
+            shutil.copyfile(mod["base"], disk_img)
+            disk_f = open(disk_img, 'rb+')
+            for mod_name in mod["base_diff"]:
+                dmod = self.conf[mod_name]
+                mod.info("diff img {} {}".format(mod_name, dmod["out"]))
+                d_part = self.load_part_conf(dmod)
+                disk_f.seek(d_part["start"])
+                file_size = os.path.getsize(dmod["out"])
+                padding_data = b'\x00' * (d_part['size'] - file_size)
+                with open(dmod["out"], 'rb') as f:
+                    date_to_write = f.read() + padding_data
+                    # back diff img like mcu_a and mcu_b
+                    if not d_part["bak_diff"] and \
+                            d_part["part_type"] in ["BAK", "AB"]:
+                        date_to_write += date_to_write
+                    disk_f.write(date_to_write)
+            disk_f.close()
+            mod.info("make disk img -> {} success".format(mod["name"]))
+            return
 
-    def partition_post_cmd(self):
-        all_files = os.listdir(g_env.image_out_dir)
-        patterns = ['flash_disk_nose.img',
-                    'flash_disk.img',
-                    'MCU.img']
-        for file in all_files:
-            if any(fnmatch.fnmatch(file, pattern) for pattern in patterns):
-                source_file = os.path.join(g_env.image_out_dir, file)
-                os.remove(source_file)
+        boot_img = mod["boot"]
+        disk_conf = self.load_part_conf(mod)
 
-        if not os.path.exists(self.recovery_img_path):
-            os.mkdir(self.recovery_img_path)
-        all_files = os.listdir(g_env.image_out_dir)
-        patterns = ['*_r.img', '*recovery*', '*_r_*']
-        for file in all_files:
-            if any(fnmatch.fnmatch(file, pattern) for pattern in patterns):
-                source_file = os.path.join(g_env.image_out_dir, file)
-                if os.path.exists(os.path.join(self.recovery_img_path, file)):
-                    os.remove(os.path.join(self.recovery_img_path, file))
-                shutil.move(source_file, self.recovery_img_path)
+        disk_f = open(disk_img, 'wb')
+        with open(boot_img, 'rb') as f:
+            disk_f.write(f.read())
+        # for normal img
+        part_no = 1
+        for part_name, part_conf in disk_conf.items():
+            if part_no != part_conf["part_num"]:
+                mod.error("{}: part number {}: {} error"
+                          .format(part_name, part_no, part_conf["part_num"]))
+                sys.exit(1)
+            if part_name in self.conf.keys():
+                sub_mod_name = part_name
+            elif part_name.endswith("_b"):
+                sub_mod_name = part_name[:-len("_b")] + "_a"
+            elif part_name.endswith("_bak"):
+                sub_mod_name = part_name[:-len("_bak")]
 
-        if not os.path.exists(self.disk_path):
-            os.mkdir(self.disk_path)
-        all_files = os.listdir(g_env.image_out_dir)
-        patterns = ['*disk*']
-        for file in all_files:
-            if any(fnmatch.fnmatch(file, pattern) for pattern in patterns):
-                source_file = os.path.join(g_env.image_out_dir, file)
-                if os.path.exists(os.path.join(self.disk_path, file)):
-                    os.remove(os.path.join(self.disk_path, file))
-                shutil.move(source_file, self.disk_path)
+            if sub_mod_name not in self.conf.keys():
+                mod.error("mod {} not build".format(sub_mod_name))
+                sys.exit(1)
 
-        if not os.path.exists(self.ota_signed_img_path):
-            os.mkdir(self.ota_signed_img_path)
-        all_files = os.listdir(g_env.image_out_dir)
-        patterns = ['*signed*']
-        for file in all_files:
-            if any(fnmatch.fnmatch(file, pattern) for pattern in patterns):
-                source_file = os.path.join(g_env.image_out_dir, file)
-                if os.path.exists(os.path.join(self.ota_signed_img_path,
-                                               file)):
-                    os.remove(os.path.join(self.ota_signed_img_path, file))
-                shutil.move(source_file, self.ota_signed_img_path)
+            sub_mod = self.conf[sub_mod_name]
+            sub_img = sub_mod["out"]
+            mod.info("sub {} img {}".format(sub_mod_name, sub_img))
+            disk_f.seek(part_conf["start"])
+            if sub_mod["out"] in ["empty"]:
+                fill_img(disk_f, part_conf['size'])
+                part_no += 1
+                continue
+            if not os.path.isfile(sub_img):
+                mod.error("img {} not exist !".format(sub_img))
+                sys.exit(1)
+            with open(sub_img, 'rb') as f:
+                while True:
+                    buf = f.read(MAX_BUFFER_100M)
+                    if not buf:
+                        break
+                    disk_f.write(buf)
+            part_no += 1
 
-        ota_file_list = [
-            os.path.join(g_env.image_out_dir,
-                         os.path.basename(g_env.gpt_config)),
-            os.path.join(g_env.src_ota_tools, 'mk_otapackage.py'),
-            os.path.join(g_env.src_ota_tools, 'ota_pack_tool.sh'),
-            os.path.join(g_env.src_ota_tools, 'keys/private_key.pem'),
-            os.path.join(g_env.src_ota_tools, 'ota_diff_tool/hdiffz'),
-            os.path.join(g_env.src_ota_tools, 'ota_diff_tool/hpatchz'),
-            os.path.join(self.ota_process_dir, 'ota_process'),
-        ]
+        mod.info("make disk img -> {} success".format(mod["name"]))
 
-        if os.path.isdir(self.ota_tools_out_path):
-            shutil.rmtree(self.ota_tools_out_path)
-        os.mkdir(self.ota_tools_out_path)
-        for file in ota_file_list:
-            if os.path.exists(file):
-                shutil.copy2(file, self.ota_tools_out_path)
-
-    def prepare_gpt(self, gpt_conf, gpt_recovery_conf):
+    def gen_img_raw(self, mod, part_conf):
         """
-        @description: make gpt_main.img and gpt_backup.img. In function
-            creat_gpt_img, mbr.bin is filled to gpt_main.img
-        ---------
-        @param: None
-        -------
-        @Returns: gpt_main.img data
-        -------
-        """
-        self.bar.updateFooter("gpt", self.done_task)
-        self.done_task += 2
-
-        if gpt_conf.get('emmc', None):
-            creat_gpt_img(gpt_conf['emmc'], self.gpt_main_img,
-                          self.gpt_backup_img, 512)
-            creat_gpt_img(gpt_conf['emmc'], self.gpt_main_ufs_img,
-                          self.gpt_backup_ufs_img, 4096)
-            if self.recovery_en == "y":
-                creat_gpt_img(gpt_recovery_conf['emmc'],
-                              self.gpt_recovery_emmc,
-                              self.gpt_recovery_emmc_backup, 512)
-                creat_gpt_img(gpt_recovery_conf['emmc'],
-                              self.gpt_recovery_ufs,
-                              self.gpt_recovery_ufs_backup, 4096)
-
-        # tmp code
-        cmac_key = None
-        partition_mode = 0
-        flash_tool = HBImg()
-
-        if gpt_conf.get('nor', None):
-            flash_tool.make_fpt(gpt_conf, gpt_recovery_conf, cmac_key,
-                                "components", partition_mode, self.fpt_img)
-            flash_tool.align_img(self.fpt_img, g_env.nor_erase_size)
-            part_conf = gpt_conf['nor']['fpt']
-
-            if gpt_conf['nor']['fpt']['nose_support']:
-                flash_tool.make_fpt(gpt_conf, gpt_recovery_conf, cmac_key,
-                                    "components_nose", partition_mode,
-                                    self.fpt_nose_img)
-                flash_tool.align_img(self.fpt_nose_img, g_env.nor_erase_size)
-            if part_conf.get('post_cmd', None):
-                post_cmd_array = part_conf.get('post_cmd', None)
-                for command in post_cmd_array:
-                    if run_shell(command).returncode != 0:
-                        sys.exit(-1)
-
-    def gen_img(self, part_name, part_conf, global_conf, is_all=False):
-        """
-        @description: make single partition image. It first checks whether
-            the dependent image is completed. If not, it waits until the
-            completion. if fs_conf is a script, first run this script to
-            make initial image
+        @description: make raw images
         ---------
         @param:
             part_name: part name
             part_conf: part attribute
+            components_type: components type
         -------
         @Returns: None
         -------
         """
-        self.bar.updateFooter(part_conf['base_name'], self.done_task)
-        self.done_task += 1
-
-        if part_conf.get('part_type', None):
-            if (part_conf['part_type'] == "AB" and
-                    global_conf['AB_part_b'] in part_name):
-                return
-            elif part_conf['part_type'] == "BAK" and \
-                    not part_name.endswith(global_conf['BAK_part_bak']):
-                return
-            elif part_conf['fs_type'] == "misc":
-                return
-
-        logging.info(f"start make {part_name}")
-
-        if part_conf.get('pre_cmd', None):
-            pre_cmd_array = part_conf.get('pre_cmd', None)
-            for command in pre_cmd_array:
-                run_shell(command)
-
-        if (not part_conf["fs_type"] or
-                part_conf["fs_type"] in ("none", "None")):
-            gen_img_raw(part_name, part_conf, global_conf)
-        elif part_conf['fs_type'] in ("ext4", "fat16"):
-            gen_img_fs(part_name, part_conf, global_conf)
-        else:
-            logging.error(
-                "build not support file system type {}".
-                format(part_conf['fs_type']))
-
-        if part_conf['medium'] == "nor":
-            add_header_and_align(part_conf)
-
-        if part_conf.get('post_cmd', None):
-            post_cmd_array = part_conf.get('post_cmd', None)
-            for command in post_cmd_array:
-                run_shell(command)
-
-        logging.info(f"{part_name} make success!")
-
-    def toposort(self, parts):
-        in_degrees = dict((u, 0) for u in parts)
-        num = len(in_degrees)
-        for u in parts:
-            for v in parts[u]['depends']:
-                in_degrees[v] += 1
-        Q = [u for u in in_degrees if in_degrees[u] == 0]
-        while Q:
-            u = Q.pop()
-            self.sets[u] = (parts[u])
-            for v in parts[u]['depends']:
-                in_degrees[v] -= 1
-                if in_degrees[v] == 0:
-                    Q.append(v)
-        if len(self.sets) == num:
-            return True
-        else:
-            return False
-
-    def prepare_img(self, gpt_conf, part_name="all"):
-        """
-        @description: Open a thread pool and create images in parallel
-        ---------
-        @param: None
-        -------
-        @Returns: None
-        -------
-        """
-        if self.recovery_en != "y" and gpt_conf == self.recovery_conf_d:
+        if not part_conf["components"] or not len(part_conf["components"]):
             return
-        if (part_name == "nor"):
-            parts = dict(gpt_conf['nor'])
-        elif (part_name == "emmc"):
-            parts = dict(gpt_conf['emmc'])
-        elif (part_name == "all"):
-            parts = dict(gpt_conf['nor'], **gpt_conf['emmc'])
+        out_img = mod["out"]
+        part_name = mod["name"]
 
-        if not self.toposort(parts):
-            logging.error("dependcy loop found")
+        if os.path.isfile(out_img) and part_conf['medium'] == "nor":
+            os.remove(out_img)
+        if not is_update_image(mod, part_conf["components"], out_img):
+            mod.info(f"part image {part_name} not update")
             return
-        part_list = list(self.sets.keys())[::-1]
-        for part in part_list:
-            try:
-                self.gen_img(part, self.sets[part], gpt_conf['global'],
-                             True)
+    
+        with open(out_img, "wb") as f_out:
+            offset = 0
+            for sub_img in part_conf["components"]:
+                sub_img_path = os.path.expandvars(sub_img.split(':')[0])
+                sub_img_size = int(sub_img.split(':')[1])
+                if not os.path.isfile(sub_img_path):
+                    mod.error("{} not exist".format(sub_img_path))
+                    sys.exit(-1)
+                with open(sub_img_path, "rb") as f_in:
+                    f_out.seek(offset)
+                    f_out.write(f_in.read())
+                offset += sub_img_size
 
-                if part == "uboot_a":
-                    self.done_task -= 1
-                    self.gen_img("acore_cfg_a", self.sets["acore_cfg_a"],
-                                 gpt_conf['global'],
-                                 True)
-                if part == "uboot_r":
-                    self.done_task -= 1
-                    self.gen_img("acore_cfg_r", self.sets["acore_cfg_r"],
-                                 gpt_conf['global'],
-                                 True)
-            except BaseException as e:
-                logging.error(e)
-                sys.exit(-1)
-        self.sets = {}
-
-    def NumberOf1(self, n):
-        count = 0
-        while n & 0xffffffff != 0:
-            count += 1
-            n = n & (n-1)
-        return count
-
-    def alignment(self, medium):
+    def gen_img_fs(self, mod, part_conf):
         """
-        @description: disk image 4k alignment, fill 0 or 1 at the
-end of the image
-        ---------
-        @param: None
-        -------
-        @Returns: None
-        -------
-        """
-        if medium == "emmc":
-            disk_img = self.emmc_img
-        elif medium == "ufs":
-            disk_img = self.ufs_img
-        elif medium == "nor":
-            disk_img = self.nor_img
-        elif medium == "nor_nose":
-            disk_img = self.nor_nose_img
-        else:
-            logging.error("medium {} error", medium)
-            sys.exit(-1)
-        if not os.path.isfile(disk_img):
-            return
-
-        disk_size = os.path.getsize(disk_img)
-        if self.NumberOf1(disk_size) == 1:
-            return
-        tmp_disk_size = disk_size
-        count = 0
-        while tmp_disk_size > 1:
-            count += 1
-            tmp_disk_size >>= 1
-
-        bytes_count = 2 ** (count + 1) - disk_size
-        if bytes_count != 0:
-            with open(disk_img, 'ab') as ff:
-                fill_img(ff, bytes_count)
-
-    def gen_falsh_disk_mul(self, medium, disk_img, part_conf, suffix=""):
-        """
-        @description: make raw images from raw_img_list
+        @description: make image (part type is not none) eg. ext4/vfat
         ---------
         @param:
-            disk_img: disk name
+            mod : module
             part_conf: part attribute
         -------
         @Returns: None
         -------
         """
-        for raw_img in part_conf['raw_img_list']:
-            parts = raw_img.split(':')
-            raw_img_suffix = "_" + parts[2] if len(parts) > 2 else ""
-
-            flash_disk_img = g_env.image_out_dir + "/" + "flash_disk" \
-                + raw_img_suffix + suffix + ".img"
-            flash_recovery_disk_img = g_env.image_out_dir + "/" \
-                + "flash_disk_recovery" \
-                + raw_img_suffix + ".img"
-            flash_recovery_default_disk_img = g_env.image_out_dir + "/" \
-                + "flash_recovery" + ".img"
-            if medium == "nor_recovery":
-                flash_disk_img = flash_recovery_disk_img
-
-            part_img = g_env.image_out_dir + "/" + part_conf['base_name'] \
-                + raw_img_suffix + ".img"
-
-            if not os.path.exists(g_env.image_out_dir):
-                os.makedirs(g_env.image_out_dir)
-
-            # if os.path.isfile(flash_disk_img):
-            #     os.remove(flash_disk_img)
-
-            if raw_img_suffix.endswith('_b'):
-                part_a_img = part_img.replace("_b.img", "_a.img")
-                if not os.path.exists(part_a_img):
-                    logging.error("ab img need a img ")
-                    sys.exit(-1)
-                continue
-            part_b_img = None
-            if raw_img_suffix.endswith('_a'):
-                part_b_img = part_img.replace("_a.img", "_b.img")
-                if not os.path.exists(part_b_img):
-                    logging.error("ab img need b img ")
-                    sys.exit(-1)
-                file_b_size = os.path.getsize(part_b_img)
-                if file_b_size > part_conf['size']:
-                    logging.error("{} size {} is larger then part size {}\
-                                  ".format(part_b_img, file_b_size,
-                                           part_conf['size']))
-                    sys.exit(-1)
-                padding_b_data = b'\x00' * (part_conf['size'] - file_b_size)
-
-            if not os.path.isfile(flash_disk_img):
-                logging.info(f"{flash_disk_img} does not exist, creat a new one. part_img {part_img}")
-                shutil.copyfile(disk_img, flash_disk_img)
-            else:
-                logging.info(f"{flash_disk_img} already exist, overwrite with target img {part_img}")
-            if not medium == "nor_recovery" and \
-                not os.path.isfile(flash_recovery_disk_img) and \
-                self.recovery_en == "y":
-                logging.info(f"{flash_recovery_disk_img} does not exist, use default. part_img {part_img}")
-                shutil.copyfile(flash_recovery_default_disk_img, flash_recovery_disk_img)
-
-            file_size = os.path.getsize(part_img)
-            if file_size > part_conf['size']:
-                logging.error("{} size {} is larger then part size {}\
-                              ".format(part_img, file_size,
-                                       part_conf['size']))
-                sys.exit(-1)
-            padding_data = b'\x00' * (part_conf['size'] - file_size)
-            with open(flash_disk_img, "rb+") as f_out:
-                if medium == "nor":
-                    with open(part_img, "rb") as f_in:
-                        date_to_write = f_in.read() + padding_data
-                        if part_b_img :
-                            with open(part_b_img, "rb") as f_b_in:
-                                date_to_write += f_b_in.read() + \
-                                                 padding_b_data
-                        else:
-                            date_to_write += date_to_write
-
-                        if self.recovery_en == "y":
-                            conf_d = self.conf_d['nor']
-                            with open(flash_recovery_disk_img, "rb+") as f_r:
-                                f_out.seek(conf_d['recovery']['start'])
-                                f_out.write(f_r.read())
-
-                        f_out.seek(part_conf['start'])
-                        f_out.write(date_to_write)
-                elif medium == "nor_recovery":
-                    with open(part_img, "rb") as f_in:
-                        date_to_write = f_in.read() + padding_data
-                        f_out.seek(part_conf['start'])
-                        f_out.write(date_to_write)
-                else:
-                    with open(part_img, "rb") as f_in:
-                        date_to_write = f_in.read() + padding_data
-                        date_to_write += date_to_write
-                        f_out.seek(part_conf['start'])
-                        f_out.write(date_to_write)
-            f_in.close()
-            f_out.close()
-            logging.info(f"{flash_disk_img} make success")
-
-    def make_disk_img(self, disk_conf, medium):
-        """
-        @description: make disk image
-        ---------
-        @param: None
-        -------
-        @Returns: None
-        -------
-        """
-        if self.recovery_en != "y" and medium.endswith('recovery'):
+        if part_conf['is_rootfs']:
             return
-        self.bar.updateFooter(medium, self.done_task)
-        if medium == "emmc":
-            disk_img = self.emmc_img
-            f = open(self.emmc_img, 'wb')
-            with open(self.gpt_main_img, 'rb') as ff:
-                f.write(ff.read())
-        elif medium == "ufs":
-            disk_img = self.ufs_img
-            f = open(self.ufs_img, 'wb')
-            with open(self.gpt_main_ufs_img, 'rb') as ff:
-                f.write(ff.read())
-        elif medium == "nor":
-            disk_img = self.nor_img
-            f = open(self.nor_img, 'wb')
-            with open(self.fpt_img, 'rb') as ff:
-                f.write(ff.read())
-        elif medium == "nor_recovery":
-            disk_img = self.nor_recovery_img
-            f = open(self.nor_recovery_img, 'wb')
-        elif medium == "emmc_recovery":
-            disk_img = self.emmc_recovery_img
-            f = open(self.emmc_recovery_img, 'wb')
-            with open(self.gpt_recovery_emmc, 'rb') as ff:
-                f.write(ff.read())
-        elif medium == "ufs_recovery":
-            disk_img = self.ufs_recovery_img
-            f = open(self.ufs_recovery_img, 'wb')
-            with open(self.gpt_recovery_ufs, 'rb') as ff:
-                f.write(ff.read())
-        else:
-            logging.error("medium {} error", medium)
-            sys.exit(-1)
-        part_no = 1
-        mcu_part_conf = []
-        for part_name, part_conf in disk_conf.items():
-            # if part_conf['raw_img_list'] and not mcu_part_conf:
-            #     mcu_part_conf = part_conf
-            if all((part_conf['raw_img_list'],
-                (not (part_conf['part_type'] == "AB" and "_b" in part_name)),
-                (not (part_conf['part_type'] == "BAK" and "_bak" in part_name)))):
-                mcu_part_conf.extend([part_conf])
-            if part_no != part_conf['part_num']:
-                logging.error("{}: part number error".format(part_name))
-                sys.exit(1)
-            sub_img = g_env.image_out_dir + "/" + part_conf['base_name'] + \
-                ".img"
-            # if part_name == "recovery":
-            #     logging.info("The partitions until recovery has been filled")
-            #     break
-            f.seek(part_conf['start'])
-            if os.path.isfile(sub_img):
-                sub_img_size = os.path.getsize(sub_img)
-                if sub_img_size > part_conf['size']:
-                    logging.error("{} size {} is larger then part size {}\
-                                  ".format(sub_img, sub_img_size,
-                                           part_conf['size']))
-                    sys.exit(-1)
-                logging.info(f"{part_name}.img is filled to \
-                            {os.path.basename(disk_img)}".replace("    ", ""))
-                with open(sub_img, 'rb') as ff:
-                    while True:
-                        buf = ff.read(MAX_BUFFER_100M)
-                        if buf:
-                            f.write(buf)
-                        else:
-                            break
-                if part_name == "map":
-                    logging.info("The partitions until app has been filled")
-                    break
+
+        out_img = mod["out"]
+        part_name = mod["name"]
+
+        if not is_update_image(mod, part_conf['components'], out_img):
+            mod.info(f"part image {part_name} not update")
+            return
+
+        if len(part_conf['components']) != 1:
+            mod.error("components error in part {}".format(part_name))
+            return
+
+        # handle ext4 part type
+        file_dir = os.path.expandvars(part_conf['components'][0].split(':')[0])
+        if part_conf['fs_type'] == "ext4":
+            img_size = part_conf['size'] // 1024 // 1024
+            if part_conf['base_name'] == "boot" or \
+                    part_conf['base_name'] == "boot_r":
+                cmd = [f"mkfs.ext4 -O ^has_journal -b 4096 -t ext4 {out_img} \
+                       -d {file_dir} {img_size}m"]
             else:
-                logging.info(f"{part_name} is empty, filled with 0")
-                fill_img(f, part_conf['size'])
-            part_no += 1
-
-        f.close()
-
-        if mcu_part_conf:
-            for mcu_conf in mcu_part_conf:
-                self.gen_falsh_disk_mul(medium, disk_img, mcu_conf)
-
-        # self.alignment(medium)
-        logging.info(f"{disk_img} make success")
-
-        # make flash_disk_nose.img
-        if os.path.isfile(self.fpt_nose_img) and medium == "nor":
-            f_nose = open(self.nor_nose_img, 'wb')
-            with open(self.fpt_nose_img, 'rb') as ff:
-                f_nose.write(ff.read())
-
-            disk_nose_img = self.nor_nose_img
-            part_no = 1
-            mcu_nonsec_part_conf = []
-            for part_name, part_conf in disk_conf.items():
-                if part_conf['raw_img_list'] and not mcu_nonsec_part_conf:
-                    mcu_nonsec_part_conf = part_conf
-                if part_no != part_conf['part_num']:
-                    logging.error("{}: part number error".format(part_name))
-                    sys.exit(1)
-
-                sub_name = part_conf['base_name'] + "_nose.img" \
-                    if part_conf['nose_support'] \
-                    else part_conf['base_name'] + ".img"
-                sub_img = g_env.image_out_dir + "/" + sub_name
-
-                f_nose.seek(part_conf['start'])
-                if os.path.isfile(sub_img):
-                    sub_img_size = os.path.getsize(sub_img)
-                    if sub_img_size > part_conf['size']:
-                        logging.error("{} size {} is larger then part size \
-                                      {}".format(sub_img, sub_img_size,
-                                      part_conf['size']))
-                        sys.exit(-1)
-                    logging.info(f"{sub_name} is filled to \
-                        {os.path.basename(disk_nose_img)}".replace("    ", ""))
-                    with open(sub_img, 'rb') as ff:
-                        while True:
-                            buf = ff.read(MAX_BUFFER_100M)
-                            if buf:
-                                f_nose.write(buf)
-                            else:
-                                break
-                else:
-                    logging.info(f"{part_name} is empty, filled with 0")
-                    fill_img(f_nose, part_conf['size'])
-                part_no += 1
-            f_nose.close()
-
-            if mcu_nonsec_part_conf:
-                self.gen_falsh_disk_mul(medium,
-                                        disk_nose_img,
-                                        mcu_nonsec_part_conf,
-                                        "_nonsec")
-            # self.alignment(medium + "_nose")
-            logging.info(f"{disk_nose_img} make success")
-
-        self.done_task += 1
-
-    def make_img(self, part):
-        """
-        @description: Make an image according to the input parameters
-        ---------
-        @param: None
-        -------
-        @Returns: None
-        -------
-        """
-        if part == "disk":
-            total_task = 2 + \
-                len(list(self.conf_d['nor'].keys())) + \
-                len(list(self.conf_d['emmc'].keys())) + 3
-            if self.recovery_en == "y":
-                total_task += len(list(self.recovery_conf_d['nor'].keys())) +\
-                           len(list(self.recovery_conf_d['emmc'].keys())) + 3
-
-            self.init_bar(total_task)
-            self.prepare_gpt(self.conf_d, self.recovery_conf_d)
-            self.prepare_img(self.conf_d)
-            self.prepare_img(self.recovery_conf_d, "nor")
-            self.prepare_img(self.recovery_conf_d, "emmc")
-            self.make_disk_img(self.recovery_conf_d['nor'], "nor_recovery")
-            self.make_disk_img(self.recovery_conf_d['emmc'], "emmc_recovery")
-            self.make_disk_img(self.recovery_conf_d['emmc'], "ufs_recovery")
-            self.make_disk_img(self.conf_d['nor'], "nor")
-            self.make_disk_img(self.conf_d['emmc'], "emmc")
-            self.make_disk_img(self.conf_d['emmc'], "ufs")
-        elif part == "all":
-            total_task = 2 + len(list(self.conf_d['nor'].keys())) + \
-                         len(list(self.conf_d['emmc'].keys())) + 1
-            if self.recovery_en == "y":
-                total_task += len(list(self.recovery_conf_d['nor'].keys())) + 1
-            self.init_bar(total_task)
-            self.prepare_gpt(self.conf_d, self.recovery_conf_d)
-            self.prepare_img(self.conf_d)
-            self.prepare_img(self.recovery_conf_d, "nor")
-            self.make_disk_img(self.recovery_conf_d['nor'], "nor_recovery")
-            self.make_disk_img(self.conf_d['nor'], "nor")
-        elif part == "flash_disk":
-            total_task = 2 + len(list(self.conf_d['nor'].keys())) + 1
-            if self.recovery_en == "y":
-                total_task += len(list(self.recovery_conf_d['nor'].keys())) + 1
-            self.init_bar(total_task)
-            self.prepare_gpt(self.conf_d, self.recovery_conf_d)
-            self.prepare_img(self.conf_d, "nor")
-            self.prepare_img(self.recovery_conf_d, "nor")
-            self.make_disk_img(self.recovery_conf_d['nor'], "nor_recovery")
-            self.make_disk_img(self.conf_d['nor'], "nor")
-        elif part == "recovery":
-            if self.recovery_en != "y":
-                return
-            total_task = 2 + len(list(self.conf_d['nor'].keys())) + \
-                         len(list(self.recovery_conf_d['nor'].keys())) + \
-                         len(list(self.recovery_conf_d['emmc'].keys())) + 3
-            self.init_bar(total_task)
-            self.prepare_gpt(self.conf_d, self.recovery_conf_d)
-            self.prepare_img(self.conf_d, "nor")
-
-            self.prepare_img(self.recovery_conf_d, "nor")
-            self.prepare_img(self.recovery_conf_d, "emmc")
-            self.make_disk_img(self.recovery_conf_d['nor'], "nor_recovery")
-            self.make_disk_img(self.recovery_conf_d['emmc'], "emmc_recovery")
-            self.make_disk_img(self.recovery_conf_d['emmc'], "ufs_recovery")
-        elif part == "emmc_disk":
-            self.init_bar(1)
-            self.make_disk_img(self.conf_d['emmc'], "emmc")
-        elif part == "ufs_disk":
-            self.init_bar(1)
-            self.make_disk_img(self.conf_d['emmc'], "ufs")
-        elif part == "gpt":
-            self.init_bar(2)
-            self.prepare_gpt(self.conf_d, self.recovery_conf_d)
-        elif part in self.conf_d['nor']:
-            total_task = 1
-            self.init_bar(total_task)
-            self.gen_img(part, self.conf_d['nor'][part], self.conf_d['global'])
-        elif part in self.conf_d['emmc']:
-            self.init_bar(1)
-            self.gen_img(part, self.conf_d['emmc']
-                         [part], self.conf_d['global'])
+                cmd = [f"mkfs.ext4 -b 4096 -t ext4 {out_img} \
+                       -d {file_dir} {img_size}m"]
+            run_shell(mod, cmd, True)
+            cmd = [f"resize2fs -M {out_img}"]
+            run_shell(mod, cmd, True)
+        elif part_conf['fs_type'] == "fat16":
+            cmd = [f"mkfs.vfat -F 16 {out_img} -C \
+                {(part_conf['size'] // 1024 - 128)}"]
+            run_shell(mod, cmd, True)
+            cmd = [f"mcopy -s -v -i {out_img} {file_dir}* ::"]
+            run_shell(mod, cmd, True)
         else:
-            logging.error("parameter error, please re-enter")
+            mod.error("current part type {} not support".format(
+                part_conf['fs_type']))
+            return
 
-        if self.done_task != self.total_task:
-            raise Exception(f"package image failed;{self.done_task}:\
-{self.total_task}")
-        self.partition_post_cmd()
-        self.bar.finish(True)
+
+class package:
+    def __init__(self, module="all", ignored_dep=None):
+        with open(g_env["img_cmd_config"], "r") as f:
+            self.cmd_conf = json.load(f)
+
+        os.makedirs(g_env["image_out_dir"], exist_ok=True)
+        os.makedirs(g_env["img_middle_dir"], exist_ok=True)
+        os.makedirs(g_env["img_disk_out_dir"], exist_ok=True)
+        os.makedirs(g_env["recovery_img_path"], exist_ok=True)
+
+        self.g_conf = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
+        self.g_r_conf = parse_conf(g_env["gpt_recovery_config"],
+                                   g_env["out_gpt_recovery_config"])
+        self.parse_cmd()
+        # for debug
+        out_file = g_env["img_middle_dir"] + "/img_cmd.json"
+        with open(out_file, "w") as f:
+            json.dump(self.cmd_conf, f, indent=4)
+
+        mod = module
+        if mod in self.cmd_conf.keys():
+            cmd_pkg = self.cmd_conf[mod]["base"]
+            mod = "all"  # build all module in this cmd packages
+        else:
+            # for single part img build
+            cmd_pkg = self.cmd_conf["part_module"]["base"]
+        self.cur_cmd = self.cmd_conf[cmd_pkg]
+
+        # all img module
+        self.mod_set = {}
+        # for store disk img depend list when parse img module
+        self.img_part_set = {"nor": {"normal": [], "recovery": []},
+                             "emmc": {"normal": [], "recovery": []}}
+        self.prepare_config()
+
+        # for build one img, and assume all its depends and files has build ok
+        # if not, this will build bad img
+        if mod not in self.cmd_conf.keys() and ignored_dep:
+            self.mod_set[mod]["depends"] = []
+            if self.mod_set[mod]["config"].get('pre_cmd', None):
+                self.mod_set[mod]["config"]["pre_cmd"] = []
+
+        # dump ota info for ota pack
+        self.dump_ota_info(module)
+        # dump part conf file for debug
+        self.dump_config_file()
+        # init img paral class object
+        self.pal = pack_img(mod, self.mod_set)
+
+    def post_cmd(self, module="all"):
+        if module not in ["all", "disk"]:
+            return
+
+        for file in self.cmd_conf["post"]["rm_img_list"]:
+            fl = os.path.expandvars(file)
+            if os.path.isfile(fl):
+                os.remove(fl)
+
+        for file in self.cmd_conf["post"]["ota_files"]:
+            shutil.copy2(os.path.expandvars(file), g_env["ota_tools_out_path"])
+
+    def dump_ota_info(self, module="all"):
+        if module not in ["all", "disk"]:
+            return
+
+        # copy ota file
+        if os.path.isdir(g_env["ota_tools_out_path"]):
+            shutil.rmtree(g_env["ota_tools_out_path"])
+
+        os.makedirs(g_env["ota_tools_out_path"], exist_ok=True)
+
+        ota_info = {}
+        ota_info["global"] = self.g_conf["global"]
+        ota_info["nor"] = {}
+        ota_info["emmc"] = {}
+        for key, mod in self.mod_set.items():
+            if mod["type"] not in ["img"] or \
+               mod["config"]["part_type"] in ["PERMANENT"] or\
+               not mod["config"]["ota_is_update"] or\
+               mod["out"] in self.cmd_conf["post"]["rm_img_list"]:
+                continue
+            tmp = {}
+            tmp["base_name"] = mod["config"]["base_name"]
+            tmp["out"] = mod["out"]
+            tmp["medium"] = mod["medium"]
+            tmp["nose_support"] = mod["config"]["nose_support"]
+            tmp["secure"] = mod["secure"]
+            tmp["part_type"] = mod["config"]["part_type"]
+            tmp["multi_img"] = mod["config"]["multi_img"]
+            tmp["multi_key"] = mod["config"]["multi_key"]
+            tmp["have_anti_ver"] = mod["config"]['have_anti_ver']
+            tmp["size"] = mod["config"]["size"]
+            tmp["ota_update_mode"] = mod["config"]['ota_update_mode']
+            ota_info[g_env["medium_map"][mod["medium"]]][key] = tmp
+
+        out_file = g_env["ota_tools_out_path"] + "/ota_info.json"
+        with open(out_file, "w") as f:
+            json.dump(ota_info, f, indent=4)
+
+        ota_gpt = g_env["ota_tools_out_path"] + "/gpt.conf"
+        del ota_info["global"]
+        with open(ota_gpt, 'w') as f:
+            for i, m in enumerate(ota_info.keys()):
+                for part_name, part_conf in self.g_conf[m].items():
+                    f.write(f"{part_name}:{part_conf['start']}:\
+{part_conf['end']}:{i}\n")
+
+    def dump_config_file(self):
+        for key, mod in self.mod_set.items():
+            config_file = g_env["img_middle_dir"] + mod["name"] + ".json"
+            with open(config_file, "w") as f:
+                json.dump(mod["config"], f, indent=4)
+            # just save file path, used to make mod_set.json easy to look,
+            # or it will be too big
+            mod["config"] = config_file
+
+        out_file = g_env["img_middle_dir"] + "/mod_set.json"
+        with open(out_file, "w") as f:
+            json.dump(self.mod_set, f, indent=4)
+
+    def parse_img_mod(self, part, m_conf):
+        part_set = []
+        for ikey, img in m_conf.items():
+            if not img["bak_diff"] and ikey.endswith(("_b", "_bak")):
+                continue
+            tmp = {}
+            logging.info("start parse part {}".format(ikey))
+            tmp["name"] = ikey
+            tmp["depends"] = img["depends"]
+            tmp["medium"] = img["medium"]
+            tmp["path"] = "img"
+            tmp["secure"] = True
+            tmp["type"] = "img"
+            tmp["out"] = "empty"
+            tmp["post_cmd"] = part["post_cmd"]
+            tmp["config"] = copy.deepcopy(img)
+            tmp["config"]["multi_img"] = False
+            tmp["config"]["multi_key"] = False
+            tmp["config"]["secure"] = True
+            self.mod_set[tmp["name"]] = tmp 
+            part_set.append(tmp["name"])
+
+            if ikey.endswith(("_b", "_bak")):
+                base_name = ikey
+            else:
+                base_name = img["base_name"]
+
+            if img["make_by_other"]:
+                tmp["out"] = part["out"] + base_name + ".img"
+                continue
+            for key, attr in img.items():
+                # make img by img module action()
+                if key in ["components", "pre_cmd",
+                           "post_cmd"] and attr and len(attr):
+                    tmp["out"] = part["out"] + base_name + ".img"
+                    break
+            if tmp["out"] in ["empty"]:
+                continue
+            comp = "components"
+            if ikey.endswith(("_b", "_bak")):  # for bak diff part
+                tmp["config"]["components"] = img["components_bak"]
+                comp += "_bak"
+            if img["nose_support"]:
+                tmp1 = copy.deepcopy(tmp)
+                # unified components for pack
+                tmp1["config"]["components"] = img[comp + "_nose"]
+                tmp1["name"] = base_name + "_nose"
+                tmp1["secure"] = False
+                tmp1["config"]["secure"] = False
+                tmp1["out"] = part["out"] + tmp1["name"] + ".img"
+                self.mod_set[tmp1["name"]] = tmp1
+                part_set.append(tmp1["name"])
+            if img["keys"] and len(img["keys"]) > 1:
+                tmp["config"]["multi_key"] = True
+                for key in img["keys"][1:]:
+                    tmp1 = copy.deepcopy(tmp)
+                    tmp1["name"] = base_name + "_" + key
+                    tmp1["config"]["keys"] = [key]
+                    tmp1["out"] = part["out"] + tmp1["name"] + ".img"
+                    self.mod_set[tmp1["name"]] = tmp1
+                    part_set.append(tmp1["name"])
+                tmp["config"]["keys"] = img["keys"][:1]  # unified key
+
+            if img["raw_img_list"]:
+                tmp["config"]["raw_img_list"] = []
+                tmp["config"]["multi_img"] = True
+                for raw_img in img["raw_img_list"]:
+                    tmp1 = copy.deepcopy(tmp)
+                    raw = raw_img.split(':')
+                    suffix = raw[2]
+                    contents = ':'.join(raw[:2])
+                    if suffix.endswith("_b"):
+                        part_sfx = {"BAK": "_bak",
+                                    "AB": "_b"}[img["part_type"]]
+                        bconfig = m_conf[img["base_name"] + part_sfx]
+                        tmp1["config"]["start"] = bconfig["start"]
+                        tmp1["config"]["end"] = bconfig["end"]
+                    if suffix.endswith(("_a", "_b")):
+                        tmp1["config"]["bak_diff"] = "true"
+                    tmp1["config"]["components"] = [contents]
+                    tmp1["name"] += "_" + suffix
+                    tmp1["out"] = part["out"] + base_name +\
+                        "_" + suffix + ".img"
+                    part_set.append(tmp1["name"])
+                    self.mod_set[tmp1["name"]] = tmp1
+        return part_set
+
+    def parse_mod(self, clas, conf):
+        for mkey, medium in conf.items():  # nor emmc or ufs
+            if mkey in ["type"]:
+                continue
+            for pkey, part in medium.items():  # normal or recovery
+                if pkey in ["type"]:
+                    continue
+                if part["status"] != "y":
+                    continue
+                if pkey in ["normal"]:
+                    m_conf = self.g_conf[g_env["medium_map"][mkey]]
+                else:
+                    m_conf = self.g_r_conf[g_env["medium_map"][mkey]]
+                if clas in ["img"]:
+                    self.img_part_set[g_env["medium_map"][mkey]][pkey] = \
+                            self.parse_img_mod(part, m_conf)
+                    continue
+                mod_name = clas + "_" + mkey + "_" + pkey
+                tmp = {}
+                tmp["name"] = mod_name
+                # nor disk depends on  img, same as emmc
+                tmp["depends"] = self.img_part_set[
+                                 g_env["medium_map"][mkey]][pkey]
+                tmp["medium"] = mkey
+                tmp["post_cmd"] = part["post_cmd"]
+                tmp["path"] = "img"
+                tmp["secure"] = True
+                tmp["type"] = clas
+                if "boot" in part.keys():
+                    tmp["boot"] = part["boot"]
+                tmp["out"] = part["out"]
+                tmp["config"] = m_conf
+                self.mod_set[mod_name] = tmp
+
+    # only for mcu raw_img_list
+    def parse_mul_disk(self, base_mod, suffix=""):
+        raw_img_list = None
+        diff_key = None
+        for key, img in base_mod["config"].items():
+            if img["raw_img_list"] and not raw_img_list:
+                raw_img_list = img["raw_img_list"]
+                diff_key = key
+                break
+
+        if not diff_key:
+            return
+        suffix += ".img"
+        for raw_img in raw_img_list:
+            raw = raw_img.split(':')
+            suffix1 = raw[2]
+            if suffix1.endswith("_b"):
+                a_mod = diff_key + "_" + suffix1[:-len("_b")] + "_a"
+                if a_mod not in self.mod_set.keys():
+                    raise BaseException("ab diff img not have a img mod")
+                continue
+            mod = copy.deepcopy(base_mod)
+            mod["name"] += "_" + suffix1
+            mod["base"] = base_mod["out"]
+            mod["base_diff"] = [diff_key + "_" + suffix1]
+            if suffix1.endswith("_a"):
+                b_mod = diff_key + "_" + suffix1[:-len("_a")] + "_b"
+                if b_mod not in self.mod_set.keys():
+                    raise BaseException("ab diff img not have b img mod")
+
+                mod["base_diff"].append(b_mod)
+            mod["out"] = mod["out"][:-len(suffix)] + "_" + suffix1 + suffix
+            mod["depends"] = [base_mod["name"]]
+            self.mod_set[mod["name"]] = mod
+
+    def parse_disk(self):
+        for name in list(self.mod_set.keys()):
+            mod = self.mod_set[name]
+            if mod["type"] != "disk":
+                continue
+
+            boot_mod = mod["boot"]
+            if mod["medium"] in ["emmc", "ufs"]:
+                boot_mod += name[len("disk"):]
+                mod["boot"] = self.mod_set[boot_mod]["boot"]
+                mod["depends"].append(boot_mod)
+            elif mod["medium"] in ["nor"]:
+                mod["boot"] = self.mod_set[boot_mod]["out"]
+                self.parse_mul_disk(mod, "")
+                # parse for nose flash disk mod
+                boot_mod += "_nose"
+                if boot_mod in self.mod_set.keys():
+                    mod1 = copy.deepcopy(mod)
+                    mod1["out"] = mod1["out"][:-len(".img")] + "_nonsec.img"
+                    mod1["base"] = mod["out"]
+                    mod1["depends"] = [mod["name"]]
+                    mod1["base_diff"] = []
+                    for key, img in mod["config"].items():
+                        if img["nose_support"]:
+                            nose_key = key + "_nose"
+                            if nose_key in list(self.mod_set.keys()):
+                                mod1["base_diff"].append(nose_key)
+
+                    mod1["name"] += "_nose"
+                    mod1["secure"] = False
+                    mod1["boot"] = mod1["boot"][:-len(".img")] + "_nose.img"
+                    self.mod_set[mod1["name"]] = mod1
+                    self.parse_mul_disk(mod1, "_nonsec")
+        return 
+
+    def prepare_config(self):
+        for key, attr in self.cur_cmd.items():
+            if key in ["type", "base"]:
+                continue
+            if key in ["gpt", "img", "disk"]:
+                self.parse_mod(key, attr)
+            elif key in ["ota"]:
+                logging.info("ota config")
+
+        self.parse_disk()
+
+    def parse_cmd(self):
+        self.parse_link("", self.cmd_conf)
+        self.parse_env(self.cmd_conf)
+
+    def parse_link_path(self, parent, link, val=None):
+        path = link.split(".")
+        if path[0] == "":
+            top_link = self.cmd_conf
+            path = path[1:]
+        else:
+            top_link = parent
+        ta = top_link
+        for spath in path[:-1]:
+            ta = ta[spath]
+
+        if val is not None:
+            ta[path[-1]] = val
+        return ta[path[-1]]
+
+    def parse_link(self, cur_key, parent):
+        if cur_key == "":
+            conf = parent
+        else:
+            conf = parent[cur_key]
+
+        if not isinstance(conf, dict):
+            return
+
+        for key, attr in conf.items():
+            if isinstance(attr, dict):
+                self.parse_link(key, conf)
+    
+        if "type" not in list(conf.keys()):
+            return
+        if conf["type"] == "link":
+            ta = self.parse_link_path(parent, conf["link"])
+            parent[cur_key] = copy.deepcopy(ta)
+            if "link_diff" not in list(conf.keys()):
+                return
+
+            for key, attr in conf["link_diff"].items():
+                self.parse_link_path(parent, key, attr)
+
+    def _parse_attr_env(self, attr):
+        out_attr = None
+        if isinstance(attr, list):
+            bin_list = []
+            for bin1 in attr:
+                bin_list.append(os.path.expandvars(bin1))
+            out_attr = bin_list
+        else:
+            out_attr = os.path.expandvars(attr)
+
+        return out_attr
+
+    def parse_env(self, conf):
+        if not isinstance(conf, dict):
+            return
+
+        for key, attr in conf.items():
+            if key in ["type", "base"]:
+                continue
+            if isinstance(attr, list):
+                l_tmp = []
+                for l1 in attr:
+                    l_tmp.append(os.path.expandvars(l1))
+                conf[key] = l_tmp
+                continue
+            if attr["type"] == "image":
+                attr["status"] = self._parse_attr_env(attr["status"])
+                attr["out"] = self._parse_attr_env(attr["out"])
+                if "boot" in attr.keys():
+                    attr["boot"] = self._parse_attr_env(attr["boot"])
+                continue
+
+            if isinstance(attr, dict):
+                self.parse_env(attr)
+
+    def __call__(self, module="all", operate="build"):
+        self.pal(operate)
+        # do post
+        self.post_cmd(module)
 
 
 def main(argv):
+    module = "all"
+    ignored_depends = None
     try:
-        opts, args = getopt.getopt(argv[1:], "hs:m:", ["help"])
+        opts, args = getopt.getopt(argv[1:], "him:", ["help"])
     except getopt.GetoptError:
         usage()
         sys.exit(2)
@@ -1190,27 +756,30 @@ def main(argv):
             usage()
             sys.exit()
         elif opt == "-m":
-            try:
-                prepare_img = Prepare_img(g_env.gpt_config,
-                                          g_env.gpt_recovery_config)
-                prepare_img.make_img(arg)
-            except (BaseException, Exception) as e:
-                logging.error(e)
-                logging.error(e.__traceback__.tb_frame.f_globals["__file__"])
-                logging.error(e.__traceback__.tb_lineno)
-                prepare_img.bar.finish(False)
-                if os.path.isfile(os.getenv('OUTPUT_LOG_DIR') +
-                                  "/package.log"):
-                    with open(os.getenv('OUTPUT_LOG_DIR') + "/package.log",
-                              'r') as f:
-                        print(f.read())
-                sys.exit(-1)
+            module = arg
+        elif opt == "-i":
+            ignored_depends = "y"
         else:
             usage()
             sys.exit()
+    try:
+        pkg = package(module, ignored_depends)
+        pkg(module)
+    except (BaseException, Exception) as e:
+        logging.error(e)
+        logging.error(e.__traceback__.tb_frame.f_globals["__file__"])
+        logging.error(e.__traceback__.tb_lineno)
+        traceback.print_exc()
+        if os.path.isfile(os.getenv('OUTPUT_LOG_DIR') +
+                          "/package.log"):
+            with open(os.getenv('OUTPUT_LOG_DIR') + "/package.log",
+                      'r') as f:
+                print(f.read())
+        sys.exit(-1)
 
 
 if __name__ == '__main__':
+    os.makedirs(os.getenv('OUTPUT_LOG_DIR'), exist_ok=True)
     logging.basicConfig(level=logging.INFO,
                         filename=os.getenv('OUTPUT_LOG_DIR') + "/package.log",
                         filemode="w",

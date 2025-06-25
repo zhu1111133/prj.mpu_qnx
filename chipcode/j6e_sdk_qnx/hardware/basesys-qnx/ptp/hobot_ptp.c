@@ -1,9 +1,13 @@
+#include "osal_log_ctx.h"
 #include "hobot_ptp.h"
 
-
-#define ACCURACY_CONFIG	2ULL
+#define MAX_INDEX 2
+#define ACCURACY_CONFIG	8ULL
 #define ADDEND_MAX_VAL	0x100000000ULL
 
+static struct hobot_priv *g_priv[MAX_INDEX];
+
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void ptp_clock_event(struct ptp_clock *ptp, struct ptp_clock_event *event);
 
 static struct hsis_xpcs_resource g_hsis_res;
@@ -58,13 +62,13 @@ static u32 config_sub_second_increment(const struct hobot_priv *priv, u32 ptp_cl
  *
  * Returns the timespec representation of the nsec parameter.
  */
-struct timespec ns_to_timespec(s64 nsec)
+static struct timespec ns_to_timespec(s64 nsec)
 {
     struct timespec ts = { 0, 0 };
     s32 rem;
 
     if (likely(nsec > 0)) {
-        ts.tv_sec = div_u64_rem(nsec, NSEC_PER_SEC, (u32 *)&rem);
+        ts.tv_sec = (time_t)div_u64_rem((u64)nsec, NSEC_PER_SEC, (u32 *)&rem);
         ts.tv_nsec = rem;
     } else if (nsec < 0) {
         /*
@@ -72,9 +76,11 @@ struct timespec ns_to_timespec(s64 nsec)
          * second, and tv_nsec counts the nanoseconds since
          * then, so tv_nsec is always a positive number.
          */
-        ts.tv_sec = -div_u64_rem(-nsec - 1, NSEC_PER_SEC, (u32 *)&rem) - 1;
-        ts.tv_nsec = NSEC_PER_SEC - rem - 1;
-    }
+        ts.tv_sec = -(time_t)div_u64_rem((u64)(-nsec) - 1UL, NSEC_PER_SEC, (u32 *)&rem) - 1;
+        ts.tv_nsec = (long)NSEC_PER_SEC - (long)rem - 1;
+    } else {
+		osal_pr_info("Do nothing\n");
+	}
 
     return ts;
 }
@@ -183,7 +189,7 @@ static s32 ptp_init_systime(const struct hobot_priv *priv, u32 sec, u32 nsec)
  */
 static void config_hw_tstamping(const struct hobot_priv *priv, u32 data)
 {
-	iowritel(data, priv->ptp_ioaddr, PTP_TCR);
+	//iowritel(data, priv->ptp_ioaddr, PTP_TCR);
 }
 
 /**
@@ -248,7 +254,8 @@ static s32 hobot_ptp_set_time(struct ptp_clock_info *ptp, const struct timespec 
  * @callergraph
  * @design
  */
-u64 ptp_get_systime(const struct hobot_priv *priv)
+
+static u64 ptp_get_systime(const struct hobot_priv *priv)
 {
 	u8 idx = 0u;
 	u64 ns;
@@ -464,13 +471,13 @@ static s32 ptp_flex_pps_config(const struct hobot_priv *priv, s32 index, struct 
                 osal_pr_err("%s:%d, input para error\n", __func__, __LINE__);
                 return -EINVAL;
         }
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
         val &= ~PPSx_MASK(index);
         if (!enable) {
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
                 val |= PPSCMDx(index, PPSCMD_CANCEL);
                 iowritel(val, ptp_ioaddr, MAC_PPS_CONTROL);
                 return 0;
@@ -690,6 +697,7 @@ err_return:
  * @design
  */
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static s32 hobot_ptp_enable(struct ptp_clock_info *ptp, struct ptp_clock_request *rq, s32 on)
 {
 	struct hobot_priv *priv;
@@ -848,7 +856,7 @@ s32 ptp_register(struct hobot_priv *priv)
 	u32 hw_cap = ioreadl(priv->ioaddr, GMAC_HW_FEATURE2);
 	pps_out_num = (hw_cap & GMAC_HW_FEAT_PPSOUTNUM) >> BIT_INDEX_24;
 
-	for (i = 0; i < pps_out_num; i++) {
+	for (i = 0; i < (s32)pps_out_num; i++) {
 		if (i >= PPS_MAX)
 			break;
 
@@ -894,7 +902,7 @@ s32 ptp_register(struct hobot_priv *priv)
  * @callergraph
  * @design
  */
-s32 hw_timestamp_init(struct hobot_priv *priv, struct timespec *init_time)
+static s32 hw_timestamp_init(struct hobot_priv *priv, struct timespec *init_time)
 {
 	u32 value;
 	struct timespec now;
@@ -932,12 +940,12 @@ s32 hw_timestamp_init(struct hobot_priv *priv, struct timespec *init_time)
 	return 0;
 }
 
-irqreturn_t hobot_ptp_irq_handler(int32_t irq, void *data)
+static irqreturn_t hobot_ptp_irq_handler(int32_t irq, void *data)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     struct hobot_priv *priv = (struct hobot_priv *)data;
     void __iomem *ioaddr = priv->ioaddr;
     u32 intr_status = ioreadl(ioaddr, GMAC_INT_STATUS);
-    s32 ret = 0;
     u32 nanosecond = 0, second = 0;
     u32 ts_irq_state;
     u32 value;
@@ -960,10 +968,11 @@ irqreturn_t hobot_ptp_irq_handler(int32_t irq, void *data)
         ptp_clock_event(priv->ptp_clock, &event);
     }
 
-    return ret;
+    return IRQ_NONE;
 }
 
-int32_t hobot_ptp_probe(struct platform_device *pdev)
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
+static int32_t hobot_ptp_probe(struct platform_device *pdev)
 {
 	s32 ret;
 	struct hobot_priv *priv;
@@ -971,6 +980,7 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct device_node *np = pdev->dev.of_node;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	priv = (struct hobot_priv *)osal_malloc(sizeof(struct hobot_priv));
     if (NULL == priv) {
 		osal_pr_err("Can't malloc priv mem.\n");
@@ -980,6 +990,7 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 
     priv->hsis_res = &g_hsis_res;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	plat = (struct plat_config_data *)osal_malloc(sizeof(struct plat_config_data));
     if (NULL == plat) {
 		osal_pr_err("Can't malloc plat mem.\n");
@@ -989,6 +1000,10 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 	memset((void *)plat, 0, sizeof(struct plat_config_data));
 	priv->plat = plat;
 	plat->module_index = of_alias_get_id(np, "ethernet");
+	if (plat->module_index < MAX_INDEX) {
+		//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
+		g_priv[plat->module_index] = priv;
+	}
 
 #if 0
 	plat->clk_ptp_ref = devm_clk_get(&pdev->dev, "eth_ptp_clk");
@@ -996,6 +1011,7 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 #endif
 	plat->clk_ptp_rate = 400000000; /* 400M */
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
     if (NULL == res) {
         osal_pr_err("Can't get io mem resource.\n");
@@ -1003,7 +1019,9 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 		osal_free(priv);
         return -ENODEV;
     }
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	priv->ioaddr = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	priv->ptp_ioaddr = priv->ioaddr + PTP_GMAC_OFFSET;
 
 	hw_timestamp_init(priv, NULL);
@@ -1014,6 +1032,7 @@ int32_t hobot_ptp_probe(struct platform_device *pdev)
 		osal_pr_err("Failed to register ptp irq.\n");
 		osal_free(plat);
 		osal_free(priv);
+		return ret;
 	}
 
 	ret = ptp_register(priv);
@@ -1071,22 +1090,48 @@ static s32 hobot_xpcs_probe(struct platform_device *pdev)
 
     return 0;
 }
+
+static void hobot_ptp_remove(int signum)
+{
+    int i;
+
+    for (i = 0; i < MAX_INDEX; i++) {
+        struct hobot_priv *priv = g_priv[i];
+        //qnx_drv_stop_irqthread(priv->irq);
+        qnx_drv_unregister(&priv->ptp_clock->clock.cdev);
+    }
+
+    // coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+    // coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    signal(signum, SIG_DFL);
+    raise(signum);
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 int main(int argc, char **argv)
 {
+    struct sigaction sa;
     struct platform_device *pdev = NULL;
 
     pdev = qnx_drv_register_device(NULL, "hobot,j6-hsis", hobot_xpcs_probe);
-    if (pdev) {
+    if (pdev != NULL) {
         osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
     } else {
         osal_pr_err("Can not find hsis device\n");
     }
 
     pdev = qnx_drv_register_device(NULL, "hobot,hobot_gmac", hobot_ptp_probe);
-    if (pdev) {
+    if (pdev != NULL) {
         osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
     } else {
         osal_pr_err("Can not find ptp device\n");
+        return -1;
+    }
+
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_handler = hobot_ptp_remove;
+    if(sigaction(SIGTERM, &sa, NULL) < 0) {
+        osal_pr_err("sigaction SIGTERM failed");
         return -1;
     }
 
@@ -1094,5 +1139,6 @@ int main(int argc, char **argv)
         osal_msleep(1000);
     }
 
+    //coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
     return 0;
 }

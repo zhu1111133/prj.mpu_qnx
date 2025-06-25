@@ -847,7 +847,11 @@ typedef enum {
     EventId_ClearErr,           /*54 Don't change this enum!!!*/
     EventId_BpuErr,             /*55 Don't change this enum!!!*/
     EventId_PeriodCheckFail,    /*56 Don't change this enum!!!*/
-    EventId_Max       =  57,    /*57 Don't change this enum!!!*/
+    EventId_IrqMismatch,        /*57 Don't change this enum!!!*/
+    EventId_IrqLantency,        /*58 Don't change this enum!!!*/
+    EventId_IrqHighFrequency,   /*59 Don't change this enum!!!*/
+    EventId_MaskRegErr,         /*60 Don't change this enum!!!*/
+    EventId_Max       =  61,    /*61 Don't change this enum!!!*/
 }Hobot_EventId;
 
 #endif /*ifndef DIAG_ID_H_*/

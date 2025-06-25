@@ -8,6 +8,7 @@ lib/dll/cam-disk.so
 lib/dll/fs-qnx6.so
 lib/dll/fs-dos.so
 lib/__LIBSLOG2__
+[type=link] libslog2.so=__LIBSLOG2__
 usr/lib/__LIBCRYPTO__
 lib/__LIBSOCKET__
 [type=link] libsocket.so=__LIBSOCKET__

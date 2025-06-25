@@ -133,6 +133,9 @@ int32_t system_chardev_register(void)
 	system_memset(p_chardev, 0, sizeof(*p_chardev));
 	p_chardev->name = SYSTEM_CHARDEV_NAME;
 	g_system_chardev.chardev_name = SYSTEM_CHARDEV_NAME;
+#ifdef __QNX__
+	p_chardev->cdev.pool_attr.hi_water = 2U;
+#endif
 
 	p_chardev->minor = MISC_DYNAMIC_MINOR;
 	p_chardev->fops = &isp_fops;

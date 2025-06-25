@@ -11,6 +11,8 @@
 // #include <linux/kref.h>
 // #include <linux/mutex.h>
 // #include <linux/radix-tree.h>
+#ifndef __CORE_H
+#define __CORE_H
 #include <pinconf.h>
 #include <machine.h>
 #include "osal.h"
@@ -178,6 +180,7 @@ struct pin_desc {
  * @maps: array of mapping table entries
  * @num_maps: the number of entries in @maps
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 struct pinctrl_maps {
 	struct list_head node;
 	const struct pinctrl_map *maps;
@@ -231,9 +234,11 @@ int pinctrl_get_group_selector(struct pinctrl_dev *pctldev,
 static inline struct pin_desc *pin_desc_get(struct pinctrl_dev *pctldev,
 					    unsigned int pin)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	return radix_tree_lookup(&pctldev->pin_desc_tree, pin);
 }
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #define for_each_maps(_maps_node_, _i_, _map_) \
 	osal_list_for_each_entry(_maps_node_, &pinctrl_maps, node) \
 		for (_i_ = 0, _map_ = &_maps_node_->maps[_i_]; \
@@ -253,6 +258,7 @@ extern void pinconf_free_setting(const struct pinctrl_setting *setting);
 extern struct pinctrl_gpio_range *
 pinctrl_find_gpio_range_from_pin_nolock(struct pinctrl_dev *pctldev,
 					unsigned int pin);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int pinmux_map_to_setting(const struct pinctrl_map *map,
 			  struct pinctrl_setting *setting);
 extern int pinconf_set_config(struct pinctrl_dev *pctldev, unsigned pin,
@@ -267,6 +273,9 @@ extern void pinconf_init_device_debugfs(struct dentry *devroot,
 extern void pinconf_show_setting(struct seq_file *s,
 			  const struct pinctrl_setting *setting);
 extern osal_mutex_t pinctrl_maps_mutex;
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 extern osal_list_head_t pinctrl_maps;
 
 int __init pinctrl_init(void);
+
+#endif

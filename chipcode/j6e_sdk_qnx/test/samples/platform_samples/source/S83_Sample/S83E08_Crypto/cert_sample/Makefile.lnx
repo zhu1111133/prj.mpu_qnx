@@ -1,0 +1,19 @@
+include Makefile.in
+.PHONY: all src install clean
+
+all: src install
+
+src:
+	$(Q)$(MAKE) build -C src 
+
+clean:
+	$(Q)$(MAKE) clean -C src
+ifneq (${MODULE_OUT_DIR},)
+	$(Q)rm -rf ${MODULE_OUT_DIR}/*
+endif
+	$(Q)rm -rf ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E08_Crypto/cert_sample/cert
+
+install:
+	$(Q)$(MAKE) install -C src
+	$(Q)install -d ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E08_Crypto/cert_sample/cert/
+	cp cert/* ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E08_Crypto/cert_sample/cert/

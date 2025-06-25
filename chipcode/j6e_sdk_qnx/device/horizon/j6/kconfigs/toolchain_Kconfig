@@ -6,10 +6,6 @@ config HR_CCACHE_SUPPORT
     string "HR_CCACHE_SUPPORT"
     default "true"
 
-config JLEVEL
-    int "JLEVEL"
-    default 16
-
 config ARCH
     string "ARCH"
     default "arm${HR_TARGET_BIT}"

@@ -16,7 +16,7 @@
 
 #define MODULE_NAME "J6 CAM_SUBSYS"
 #define SYSFS_PATH "/sys/devices/platform/soc/cam_subsys"
-struct platform_device *g_pdev;
+static struct platform_device *g_pdevs;
 static s32 j6_camsys_suspend(struct device *dev)
 {
 	s32 ret = 0;
@@ -61,6 +61,7 @@ static const struct dev_pm_ops j6_camsys_pm_ops = {
 };
 #endif
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static ssize_t camsys_reg_dump(struct device *dev, struct device_attribute *attr, char* buf)
 {
 	struct j6_camsys_dev *camsys;
@@ -78,6 +79,8 @@ static ssize_t camsys_reg_dump(struct device *dev, struct device_attribute *attr
 
 	return 0;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static DEVICE_ATTR(regdump, 0444, camsys_reg_dump, NULL);/*PRQA S 4501,0636*/
 /**
  * Purpose: debug sys attributes
@@ -118,6 +121,7 @@ static u32 camsys_match_node(struct device_node *np)
 	return i;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 j6_camsys_probe(struct platform_device *pdev)
 {
 	s32 ret = 0;
@@ -138,8 +142,11 @@ static s32 j6_camsys_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_available_child_of_node(pdev->dev.of_node, np) {
 		index = camsys_match_node(np);
-		if (index >= HW_REG_NUM)
+		if (index >= HW_REG_NUM) {
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+			free(camsys);
 			return -EFAULT;
+		}
 
 		camsys->map[index] = syscon_tee_node_to_regmap(np);
 		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
@@ -148,6 +155,8 @@ static s32 j6_camsys_probe(struct platform_device *pdev)
 			dev_err(&pdev->dev, "failed to get regmap[%d] %s status %ld\n",
 					index, np->name, PTR_ERR((void *)camsys->map[index]));
 			ret = -ENOMEM;
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+			free(camsys);
 			return ret;
 		}
 	}
@@ -155,6 +164,8 @@ static s32 j6_camsys_probe(struct platform_device *pdev)
 	ret = sysfs_create_group(&dev->kobj, &camsys_attr_group);
 	if (ret < 0) {
 		vio_err("%s: create debugfs failed (%d)\n", __func__, ret);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(camsys);
 		return ret;
 	}
 
@@ -193,10 +204,11 @@ static s32 j6_camsys_remove(struct platform_device *pdev)
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int j6_camsys_init(void)
 {
-	g_pdev = qnx_drv_register_device_sysfs(NULL, "hobot,j6-cam-subsys", j6_camsys_probe, SYSFS_PATH);
-	if (g_pdev == NULL) {
+	g_pdevs = qnx_drv_register_device_sysfs(NULL, "hobot,j6-cam-subsys", j6_camsys_probe, SYSFS_PATH);
+	if (g_pdevs == NULL) {
 		vio_err("%s failed\n", __func__);
 		return -ENODEV;
 	}
@@ -204,11 +216,12 @@ int j6_camsys_init(void)
 	return 0;
 }
 
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 void j6_camsys_exit(void)
 {
 	int ret;
-	ret = j6_camsys_remove(g_pdev);
+	ret = j6_camsys_remove(g_pdevs);
 	if (ret < 0)
 		vio_err("%s failed\n", __func__);
 	return;

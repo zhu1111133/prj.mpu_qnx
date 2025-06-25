@@ -18,9 +18,6 @@
 
 #include "camera_mod_common.h"
 #include "camera_sys.h"
-#include "hb_camsys_osal.h"
-#include "hobot_sensor_uapi.h"
-
 
 #include "cam_config.h"
 
@@ -49,8 +46,6 @@ typedef enum CONFIG_INDEX_B {
 	B_MIRROR,
 	B_FLIP,
 	B_PWL_24BIT,
-	//bosch
-	B_CAMERA_FUSA_EN,
 	B_CONFIG_INDEX_MAX,
 } camera_sensor_config_index_t;
 
@@ -74,7 +69,6 @@ typedef enum CONFIG_INDEX_B {
 	"mirror", \
 	"flip", \
 	"pwl_24bit", \
-	"camera_fusa_enable", \
 }
 
 /**
@@ -92,6 +86,7 @@ typedef enum serial_types {
 	MAX9295A = 0,
 	MAX96717 = 1,
 	MAX96717F = 2,
+	MAX96793 = 3,
 	SER_TYPE_BUTT     // add new serial type before SER_TYPE_BUTT
 } camera_serial_types_t;
 
@@ -252,7 +247,7 @@ typedef struct sensor_emode_type_s {
  * @def SENSOR_EYADD
  * add emode struct of YUV camera module without calib info
  */
-#define SENSOR_ESADD(m, v, d)			SENSOR_EMADD(m, v, NULL, NULL, d)
+#define SENSOR_EYADD(m, v, d)			SENSOR_EMADD(m, v, NULL, NULL, d)
 /**
  * @def SENSOR_EMEND
  * end of emode struct array
@@ -325,6 +320,7 @@ typedef enum cam_state_s {
  */
 typedef struct hal_control_info_s {
 	uint32_t port;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t bus_type;
 	uint32_t bus_num;
 	uint32_t sensor_addr;
@@ -353,6 +349,7 @@ typedef struct hal_control_info_s {
  */
 typedef struct sensor_info_s {
 	uint32_t port;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t bus_type;
 	uint32_t bus_num;
 	uint32_t isp_addr;
@@ -422,11 +419,6 @@ typedef struct sensor_info_s {
 	int32_t ctrl_thread_created;
 	camera_pthread_t op_thread_id;
 	int32_t op_thread_created;
-#ifdef __QNX__
-	camera_pthread_t op_poll_thread_id;
-	sensor_event_info_t event;
-	cam_waitqueue_t evu_wq;
-#endif
 } sensor_info_t;
 
 /**

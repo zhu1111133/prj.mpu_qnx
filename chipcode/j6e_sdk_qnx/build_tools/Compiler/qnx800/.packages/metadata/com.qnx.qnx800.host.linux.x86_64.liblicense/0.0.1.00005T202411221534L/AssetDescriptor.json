@@ -1,0 +1,43 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.liblicense/0.0.1.00005T202411221534L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1038",
+      "digestSHA512": "ZU17d44es1iLJuJ7V5J116YKJY/Vi4rSaJmIgx+c+lMTeTTDxKtDXtNdqUSQnxo9/lBqW+vHhc4+fO3joLkVOA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.liblicense/0.0.1.00005T202411221534L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "122",
+      "digestSHA512": "ExBkFQwVMVx0M5YOTSVxzHf0MWv69gHATTPMDrf7kxXzIv1opAi8oIyoeSY1LJgtHZF+fFjd1XfmcY6JYjUipQ=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/liblicense.so.1",
+      "runtime": "false",
+      "size": "2333776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "66WQgvGYwTORLYy7Aoxfk1AI3GuE37FD2Q5NKtryLTYIiZoCs6K0pMuFkJGDuAVUg/8R9tYW0xoyDSGcdOHxIA==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.liblicense/0.0.1.00005T202411221534L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "599",
+      "digestSHA512": "Zi9TfjKqYYQXQa+ej/7rTFWxe38L5lgw4oegYbuPCY70Gi/WBvSvnC8oRBFPfv3HeAgjwsfbB+9teOibgVml8A=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/liblicense.so",
+      "runtime": "false",
+      "size": "2332792",
+      "linkto": "liblicense.so.1",
+      "digestSHA512": "JjZBsLTew5SBIPF7cLwLSLBtX6bXgau8mb4UZ6b0jbvXUOVxbHMNIKN74m1KiNxdFLe8W4CXVoPEbLHBHNH0NA=="
+    }
+  ]
+}

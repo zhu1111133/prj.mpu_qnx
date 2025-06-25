@@ -105,7 +105,7 @@ struct smmu_status {
 #define SMMUMAN_SAFETY_YES		0xffff
 
 int			smmu_init(unsigned __flags);
-int			smmu_safety(void);
+int			smmu_safety(void) __attribute__((deprecated));
 void		smmu_fini(void);
 int			smmu_xfer_notify(const struct sigevent *__evp);
 int 		smmu_xfer_status(struct smmu_status *__ssp);

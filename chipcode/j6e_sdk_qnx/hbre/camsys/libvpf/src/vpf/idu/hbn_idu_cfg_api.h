@@ -23,5 +23,8 @@ int32_t hbn_disp_board_init(board_info_t *board_info);
 int32_t hbn_disp_board_start(board_info_t *board_info);
 int32_t hbn_disp_board_stop(board_info_t *board_info);
 int32_t hbn_disp_board_deinit(board_info_t *board_info);
+int32_t hbn_disp_txser_parse_cfg(disp_cfg_t *disp_cfg, const cJSON *board_node);
+int32_t hbn_disp_txser_init(disp_cfg_t *disp_cfg);
+int32_t hbn_disp_txser_deinit(disp_cfg_t *disp_cfg);
 
 #endif //__HBN_IDU_CFG_INTERFACE_H__

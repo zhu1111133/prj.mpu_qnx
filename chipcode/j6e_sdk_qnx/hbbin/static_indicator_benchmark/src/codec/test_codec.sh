@@ -1,5 +1,8 @@
 #!/bin/bash
 out_put_file=$1
+
+set -x
+
 codec_bench_func() {
     echo "-----------------------codec bench begin-----------------------" >> $out_put_file
     echo 1 > /sys/module/hobot_jpu/parameters/jpu_pf_bw_debug

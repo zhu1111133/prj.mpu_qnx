@@ -156,7 +156,9 @@ extern uint8_t backtrace_stack[MAX_CORE_COUNT][SDEI_BACKTRACE_STACK_SIZE];
 extern cpu_context_t optee_ctx[MAX_CORE_COUNT];
 
 void sdei_backtrace(size_t core_pos);
+/* coverity[misra_c_2012_rule_8_6_violation], ## violation reason SYSSW_V_8.6_01 */
 void sdei_backtrace_entry(void);
+/* coverity[misra_c_2012_rule_8_6_violation], ## violation reason SYSSW_V_8.6_01 */
 void no_return_smc(unsigned long func_id, unsigned long a1,
 			 unsigned long a2, unsigned long a3);
 

@@ -16,6 +16,10 @@
 
 #include <stdint.h>
 
+#ifdef __QNX__
+#include "libgpio.h"
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif

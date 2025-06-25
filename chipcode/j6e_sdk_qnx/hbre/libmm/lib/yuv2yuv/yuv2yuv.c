@@ -253,6 +253,7 @@ void hb_yuv2yuv_nv12toyuy2_neon(const uint8_t *ySrc,
                 uint8x16_t uv_tmp = vld1q_u8(uvc+i*unit); /*PRQA S ALL*/
                 //coverity[misra_c_2012_rule_17_3_violation:SUPPRESS], ## violation reason SYSSW_V_17.3_01
                 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+                //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
                 uint8x16x2_t yuv_tmp = vzipq_u8(y_tmp, uv_tmp); /*PRQA S ALL*/
                 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
                 //coverity[misra_c_2012_rule_17_3_violation:SUPPRESS], ## violation reason SYSSW_V_17.3_01

@@ -349,14 +349,12 @@ static struct tee_shm *alloc_shm(int fd, size_t size)
 	data.size = size;
     data.pid = getpid();
 	data.shm_free = 0;
-    /* TEE_PRINT("pid  = %d", getpid()); */
 	shm->shm_hd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
 	if (shm->shm_hd < 0) {
 		free(shm);
 		return NULL;
 	}
 
-    /* TEE_PRINT(); */
     shm->fd = shm_open_handle(data.shm_hd, O_RDWR);
     if (shm->fd < 0) {
         EMSG("<%s, %d>shm_open_handle error\n", __FUNCTION__, __LINE__);
@@ -576,17 +574,11 @@ static bool read_request(int fd, union tee_rpc_invoke *request)
 	/* data.buf_ptr = (uintptr_t)request; */
 	data.buf_len = sizeof(*request);
     memcpy(&data.recv, request, sizeof(*request));
-    /* TEE_PRINT("=============read_request========== buf_len:%d data.recv:%d", data.buf_len, sizeof(data.recv)); */
 	if (ioctl(fd, TEE_IOC_SUPPL_RECV, &data)) {
 		EMSG("TEE_IOC_SUPPL_RECV: %s", strerror(errno));
 		return false;
 	}
     memcpy(request, &data.recv, sizeof(*request));
-    /* TEE_PRINT("func = %d, num_params = %d", request->recv.func, request->recv.num_params);
-     * for (int n = 0; n < request->recv.num_params; n++) {
-     *     TEE_PRINT("attr=0x%lx, a=%d, b=%d, c=%d", request->recv.params[n].attr,
-     *             request->recv.params[n].a, request->recv.params[n].b, request->recv.params[n].c);
-     * } */
 	return true;
 }
 
@@ -601,8 +593,6 @@ static bool write_response(int fd, union tee_rpc_invoke *request)
 		       sizeof(struct tee_ioctl_param) *
 				(__u64)request->send.num_params;
     memcpy(&data.send, &request->send, data.buf_len);
-    /* TEE_PRINT("====write_request==== buf_len:%d &data.send:%d request:%d",
-     *         data.buf_len, sizeof(data.send), sizeof(*request)); */
     if (ioctl(fd, TEE_IOC_SUPPL_SEND, &data)) {
 		EMSG("TEE_IOC_SUPPL_SEND: %s", strerror(errno));
 		return false;
@@ -629,7 +619,6 @@ static bool find_params(union tee_rpc_invoke *request, uint32_t *func,
 	*num_params = request->recv.num_params - n;
 	*params = p + n;
 	*num_meta = n;
-    /* TEE_PRINT("func = %d, num_params = %d", *func, *num_params); */
 
 	/* Make sure that no meta parameters follows a non-meta parameter */
 	for (; n < request->recv.num_params; n++) {
@@ -702,39 +691,30 @@ static bool process_one_request(struct thread_arg *arg)
 
 	switch (func) {
 	case OPTEE_MSG_RPC_CMD_LOAD_TA:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_LOAD_TA"); */
 		ret = load_ta(num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_FS:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_FS"); */
 		ret = tee_supp_fs_process(num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_RPMB:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_RPMB"); */
 		ret = process_rpmb(num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_SHM_ALLOC:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_SHM_ALLOC"); */
 		ret = process_alloc(arg, num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_SHM_FREE:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_SHM_FREE"); */
 		ret = process_free(num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_GPROF:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_GPROF"); */
 		ret = prof_process(num_params, params, "gmon-");
 		break;
 	case OPTEE_MSG_RPC_CMD_SOCKET:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_SOCKET"); */
 		ret = tee_socket_process(num_params, params);
 		break;
 	case OPTEE_MSG_RPC_CMD_FTRACE:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_FTRACE"); */
 		ret = prof_process(num_params, params, "ftrace-");
 		break;
 	case OPTEE_MSG_RPC_CMD_PLUGIN:
-        /* TEE_PRINT("OPTEE_MSG_RPC_CMD_PLUGIN"); */
 		ret = plugin_process(num_params, params);
 		break;
 	default:

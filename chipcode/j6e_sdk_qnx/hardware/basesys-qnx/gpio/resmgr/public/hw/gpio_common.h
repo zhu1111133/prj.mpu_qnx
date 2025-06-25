@@ -17,12 +17,18 @@
 
 #undef LOG_TAG
 #define LOG_TAG "gpio_j6"
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define GPIO_ALOGE(fmt, ...)  osal_pr_err("<%s : %d> "fmt, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define GPIO_ALOGD(fmt, ...)  osal_pr_debug("<%s : %d> "fmt, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define GPIO_ALOGI(fmt, ...)  osal_pr_info("<%s : %d> "fmt, __FUNCTION__, __LINE__, ##__VA_ARGS__)
 
 #define SELF_CHECK_RECEIVE 0xabcd
 #define SELF_CHECK_REPLY 0xdcba
+
+#define MAX_NAME_LEN 64
+#define MAX_RETRIES 10
 
 typedef struct {
 	uint32_t  gpio;// gpio number
@@ -77,12 +83,15 @@ typedef struct {
 	__DIOTF(_DCMD_MISC, DCMD_CMD_CODE + 12, gpio_packet_t)
 #define DCMD_GPIO_ATTACH               \
 	__DIOTF(_DCMD_MISC, DCMD_CMD_CODE + 13, gpio_packet_t)
+#define DCMD_GPIO_DEATTACH               \
+	__DIOTF(_DCMD_MISC, DCMD_CMD_CODE + 14, gpio_packet_t)
 /*
  * Only the gpio belonging to the BANKA can be configured as interrupt.
  */
 static inline bool check_intr_gpio_validity(uint32_t gpio)
 {
-	if (((gpio >= GPIO_MIN) && (gpio <= GPIO_MAX))) {
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if (((gpio >= (unsigned int)GPIO_MIN) && (gpio <= (unsigned int)GPIO_MAX))) {
 		return true;
 	} else {
 		return false;
@@ -94,18 +103,24 @@ static inline bool check_intr_gpio_mode_validity(int32_t mode)
 	bool ret = false;
 
 	switch (mode) {
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		case IRQF_TRIGGER_RISING:
 			ret = true;
 			break;
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		case IRQF_TRIGGER_FALLING:
 			ret = true;
 			break;
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		case IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING:
 			ret = true;
 			break;
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		case IRQF_TRIGGER_HIGH:
 			ret = true;
 			break;
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		case IRQF_TRIGGER_LOW:
 			ret = true;
 			break;
@@ -117,7 +132,7 @@ static inline bool check_intr_gpio_mode_validity(int32_t mode)
 
 static inline bool check_intr_gpio_enable_flag_validity(int32_t enable_flag)
 {
-	if ((enable_flag != INTR_DISABLE) && (enable_flag != INTR_ENABLE)) {
+	if ((enable_flag != (int)INTR_DISABLE) && (enable_flag != (int)INTR_ENABLE)) {
 		return false;
 	}
 	return true;

@@ -10,4 +10,10 @@
 
 int32_t hb_jpu_hw_reset(void);
 
+#ifdef __QNX__
+int32_t hb_jpu_register_client(int32_t tgid);
+int32_t hb_jpu_unregister_client(int32_t tgid);
+int32_t hb_jpu_set_all_client_exit(void);
+#endif
+
 #endif /*HOBOT_JPU_CTL_H*/

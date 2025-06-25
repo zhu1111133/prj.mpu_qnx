@@ -116,7 +116,7 @@ CPU BIST
 
 性能消耗：35us/100ms
 
-如何关闭Sbist：echo 1 > /sys/cpu-sbist/disabled
+如何关闭Sbist：echo 1 > /sys/class/cpusbist/disabled
 
 +----------------------------+
 | A78\_SBist\_CORE0\_CPU     |

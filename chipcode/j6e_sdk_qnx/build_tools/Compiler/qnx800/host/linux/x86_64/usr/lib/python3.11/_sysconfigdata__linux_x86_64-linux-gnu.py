@@ -16,8 +16,8 @@ build_time_vars = {'ABIFLAGS': '',
  'BINLIBDEST': '/usr/lib/python3.11',
  'BLDLIBRARY': '-L. -lpython3.11',
  'BLDSHARED': 'gcc -pthread -shared '
-              '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-              '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+              '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+              '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'BOOTSTRAP_HEADERS': '\\',
  'BUILDEXE': '',
  'BUILDPYTHON': 'python',
@@ -36,26 +36,26 @@ build_time_vars = {'ABIFLAGS': '',
                             '-Wno-missing-field-initializers '
                             '-Werror=implicit-function-declaration '
                             '-fvisibility=hidden',
- 'CONFIGURE_CPPFLAGS': '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
- 'CONFIGURE_LDFLAGS': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'CONFIGURE_CPPFLAGS': '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
+ 'CONFIGURE_LDFLAGS': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'CONFIGURE_LDFLAGS_NODIST': '',
  'CONFIGURE_LDFLAGS_NOLTO': '',
- 'CONFIG_ARGS': "'--with-openssl=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local' "
+ 'CONFIG_ARGS': "'--with-openssl=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local' "
                 "'--prefix=/usr' '--enable-shared' "
-                "'LDFLAGS=-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib' "
-                "'CPPFLAGS=-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include'",
+                "'LDFLAGS=-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib' "
+                "'CPPFLAGS=-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include'",
  'CONFINCLUDEDIR': '/usr/include',
  'CONFINCLUDEPY': '/usr/include/python3.11',
  'COREPYTHONPATH': '',
- 'COVERAGE_INFO': '/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/coverage.info',
+ 'COVERAGE_INFO': '/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/coverage.info',
  'COVERAGE_LCOV_OPTIONS': '--rc lcov_branch_coverage=1',
- 'COVERAGE_REPORT': '/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/lcov-report',
+ 'COVERAGE_REPORT': '/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/lcov-report',
  'COVERAGE_REPORT_OPTIONS': '--rc lcov_branch_coverage=1 --branch-coverage '
                             '--title "CPython 3.11 LCOV report [commit $(shell '
                             ')]"',
  'CPPFLAGS': '-IObjects -IInclude -IPython -I. -I../../dist/Include '
-             '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-             '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
+             '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+             '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
  'CXX': 'g++ -pthread',
  'DECIMAL_CFLAGS': '-I../../dist/Modules/_decimal/libmpdec -DCONFIG_64=1 '
                    '-DANSI=1 -DHAVE_UINT128_T=1',
@@ -603,14 +603,14 @@ build_time_vars = {'ABIFLAGS': '',
  'IO_H': 'Modules/_io/_iomodule.h',
  'IO_OBJS': '\\',
  'LDCXXSHARED': 'g++ -pthread -shared',
- 'LDFLAGS': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-            '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'LDFLAGS': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+            '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'LDFLAGS_NODIST': '',
  'LDLIBRARY': 'libpython3.11.so',
  'LDLIBRARYDIR': '',
  'LDSHARED': 'gcc -pthread -shared '
-             '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-             '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+             '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+             '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'LDVERSION': '3.11',
  'LIBC': '',
  'LIBDEST': '/usr/lib/python3.11',
@@ -622,8 +622,8 @@ build_time_vars = {'ABIFLAGS': '',
                     '-Werror=implicit-function-declaration '
                     '-fvisibility=hidden  -I../../dist/Include/internal '
                     '-IObjects -IInclude -IPython -I. -I../../dist/Include '
-                    '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                    '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                    '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                    '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
                     '-fPIC -fPIC',
  'LIBEXPAT_HEADERS': '\\',
  'LIBEXPAT_OBJS': '\\',
@@ -637,8 +637,8 @@ build_time_vars = {'ABIFLAGS': '',
                     '-Werror=implicit-function-declaration '
                     '-fvisibility=hidden  -I../../dist/Include/internal '
                     '-IObjects -IInclude -IPython -I. -I../../dist/Include '
-                    '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                    '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                    '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                    '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
                     '-fPIC -fPIC',
  'LIBMPDEC_HEADERS': '\\',
  'LIBMPDEC_OBJS': '\\',
@@ -879,8 +879,8 @@ build_time_vars = {'ABIFLAGS': '',
  'MVWDELCH_IS_EXPRESSION': 1,
  'NO_AS_NEEDED': '-Wl,--no-as-needed',
  'OBJECT_OBJS': '\\',
- 'OPENSSL_INCLUDES': '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
- 'OPENSSL_LDFLAGS': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'OPENSSL_INCLUDES': '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
+ 'OPENSSL_LDFLAGS': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'OPENSSL_LIBS': '-lssl -lcrypto',
  'OPENSSL_RPATH': '',
  'OPT': '-DNDEBUG -g -fwrapv -O3 -Wall',
@@ -926,8 +926,8 @@ build_time_vars = {'ABIFLAGS': '',
                              '-fvisibility=hidden  '
                              '-I../../dist/Include/internal -IObjects '
                              '-IInclude -IPython -I. -I../../dist/Include '
-                             '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                             '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                             '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                             '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
                              '-fPIC -DPy_BUILD_CORE_BUILTIN',
  'PY_CFLAGS': '-Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall',
  'PY_CFLAGS_NODIST': '-std=c11 -Wextra -Wno-unused-parameter '
@@ -941,21 +941,21 @@ build_time_vars = {'ABIFLAGS': '',
                    '-Werror=implicit-function-declaration -fvisibility=hidden  '
                    '-I../../dist/Include/internal -IObjects -IInclude -IPython '
                    '-I. -I../../dist/Include '
-                   '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                   '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                   '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                   '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
                    '-fPIC -DPy_BUILD_CORE',
- 'PY_CORE_LDFLAGS': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-                    '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'PY_CORE_LDFLAGS': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+                    '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'PY_CPPFLAGS': '-IObjects -IInclude -IPython -I. -I../../dist/Include '
-                '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
+                '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include',
  'PY_ENABLE_SHARED': 1,
  'PY_FORMAT_SIZE_T': '"z"',
- 'PY_LDFLAGS': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-               '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'PY_LDFLAGS': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+               '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'PY_LDFLAGS_NODIST': '',
- 'PY_LDFLAGS_NOLTO': '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
-                     '-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
+ 'PY_LDFLAGS_NOLTO': '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib '
+                     '-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib',
  'PY_SQLITE_ENABLE_LOAD_EXTENSION': 0,
  'PY_SQLITE_HAVE_SERIALIZE': 0,
  'PY_SSL_DEFAULT_CIPHERS': 1,
@@ -966,8 +966,8 @@ build_time_vars = {'ABIFLAGS': '',
                         '-Werror=implicit-function-declaration '
                         '-fvisibility=hidden  -I../../dist/Include/internal '
                         '-IObjects -IInclude -IPython -I. -I../../dist/Include '
-                        '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
-                        '-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                        '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
+                        '-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include '
                         '-fPIC',
  'PY_SUPPORT_TIER': 1,
  'Py_DEBUG': 0,
@@ -979,7 +979,7 @@ build_time_vars = {'ABIFLAGS': '',
  'READELF': 'readelf',
  'RESSRCDIR': 'Mac/Resources/framework',
  'RETSIGTYPE': 'void',
- 'RUNSHARED': 'LD_LIBRARY_PATH=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib:',
+ 'RUNSHARED': 'LD_LIBRARY_PATH=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib:',
  'SCRIPTDIR': '/usr/lib',
  'SETPGRP_HAVE_ARG': 0,
  'SHELL': '/bin/sh',
@@ -1023,10 +1023,10 @@ build_time_vars = {'ABIFLAGS': '',
  'SYS_SELECT_WITH_SYS_TIME': 1,
  'TESTOPTS': '',
  'TESTPATH': '',
- 'TESTPYTHON': 'LD_LIBRARY_PATH=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib: '
+ 'TESTPYTHON': 'LD_LIBRARY_PATH=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib: '
                './python -E',
  'TESTPYTHONOPTS': '',
- 'TESTRUNNER': 'LD_LIBRARY_PATH=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib: '
+ 'TESTRUNNER': 'LD_LIBRARY_PATH=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib: '
                './python -E ../../dist/Tools/scripts/run_tests.py',
  'TESTSUBDIRS': 'ctypes/test \\',
  'TESTTIMEOUT': 1200,
@@ -1058,8 +1058,8 @@ build_time_vars = {'ABIFLAGS': '',
  'WITH_VALGRIND': 0,
  'X87_DOUBLE_ROUNDING': 0,
  'XMLLIBSUBDIRS': 'xml xml/dom xml/etree xml/parsers xml/sax',
- 'abs_builddir': '/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux',
- 'abs_srcdir': '/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/../../dist',
+ 'abs_builddir': '/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux',
+ 'abs_srcdir': '/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/../../dist',
  'datarootdir': '/usr/share',
  'exec_prefix': '/usr',
  'prefix': '/usr',

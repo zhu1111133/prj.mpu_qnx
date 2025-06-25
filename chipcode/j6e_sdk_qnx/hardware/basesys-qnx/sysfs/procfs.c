@@ -4,31 +4,36 @@
 
 #define PROCFS_ROOT_DIR "/proc"
 
+//coverity[HIS_VOCF:SUPPRESS],  ## violation reason SYSSW_V_HIS_VOCFY_06
 static int32_t osal_procfs_show(struct sysfs *sys, const char *name, char *buf, uint32_t len)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct proc_dir_entry *root = (struct proc_dir_entry *)sys->priv;
 	struct proc_dir_entry *tmp, *entry;
 	int32_t ret = 0;
 	loff_t ppos = 0;
 
-	if (sys->self && strcmp(sys->self->name, root->name) == 0) {
+	if ((sys->self != NULL) && strcmp(sys->self->name, root->name) == 0) {
 		entry = root;
 		entry->inode.i_private = entry->data;
 		entry->proc_ops->proc_open(&entry->inode, &entry->file);
-		ret = entry->proc_ops->proc_read(&entry->file, buf, len, &ppos);
-		if (entry->proc_ops->proc_release)
+		ret = (int32_t)entry->proc_ops->proc_read(&entry->file, buf, len, &ppos);
+		if (entry->proc_ops->proc_release != NULL )
 			entry->proc_ops->proc_release(&entry->inode, &entry->file);
 
 		return ret;
 	}
 
 	osal_spin_lock(&root->d_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	osal_list_for_each_entry_safe(entry, tmp, &root->child, list) {
 		if(strcmp(entry->name, name) == 0) {
 			entry->inode.i_private = entry->data;
 			entry->proc_ops->proc_open(&entry->inode, &entry->file);
-			ret = entry->proc_ops->proc_read(&entry->file, buf, len, &ppos);
-			if (entry->proc_ops->proc_release)
+			ret = (int32_t)entry->proc_ops->proc_read(&entry->file, buf, len, &ppos);
+			if (entry->proc_ops->proc_release != NULL)
 				entry->proc_ops->proc_release(&entry->inode, &entry->file);
 			break;
 		}
@@ -37,31 +42,35 @@ static int32_t osal_procfs_show(struct sysfs *sys, const char *name, char *buf, 
 
 	return ret;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
 static int32_t osal_procfs_store(struct sysfs *sys, const char *name, char *buf, uint32_t len)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct proc_dir_entry *root = (struct proc_dir_entry *)sys->priv;
 	struct proc_dir_entry *tmp, *entry;
 	loff_t ppos = 0;
 
-	if (sys->self && strcmp(sys->self->name, root->name) == 0) {
+	if ((sys->self != NULL) && strcmp(sys->self->name, root->name) == 0) {
 		entry = root;
 		entry->inode.i_private = entry->data;
 		entry->proc_ops->proc_open(&entry->inode, &entry->file);
 		entry->proc_ops->proc_write(&entry->file, buf, len, &ppos);
-		if (entry->proc_ops->proc_release)
+		if (entry->proc_ops->proc_release != NULL)
 			entry->proc_ops->proc_release(&entry->inode, &entry->file);
 
 		return 0;
 	}
 
 	osal_spin_lock(&root->d_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	osal_list_for_each_entry_safe(entry, tmp, &root->child, list) {
 		if(strcmp(entry->name, name) == 0) {
 			entry->inode.i_private = entry->data;
 			entry->proc_ops->proc_open(&entry->inode, &entry->file);
 			entry->proc_ops->proc_write(&entry->file, buf, len, &ppos);
-			if (entry->proc_ops->proc_release)
+			if (entry->proc_ops->proc_release !=NULL)
 				entry->proc_ops->proc_release(&entry->inode, &entry->file);
 			break;
 		}
@@ -70,16 +79,17 @@ static int32_t osal_procfs_store(struct sysfs *sys, const char *name, char *buf,
 
 	return 0;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 		struct proc_dir_entry *parent,
-		const struct proc_ops *proc_ops, void *data)
+		const struct proc_ops *proc_ops_flag, void *data)
 {
 	struct sysfs *sys_fs = NULL;
 	struct sysfs_node *sys_node = NULL;
 	struct proc_dir_entry *entry = NULL;
 	int32_t ret = 0;
-
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	entry = osal_malloc(sizeof(*entry));
 	if (entry == NULL) {
 		osal_pr_err("malloc error!\n");
@@ -88,7 +98,7 @@ struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 
 	memset(entry, 0, sizeof(*entry));
 	snprintf(entry->name, PROC_NAME_MAX, "%s", name);
-	entry->proc_ops = proc_ops;
+	entry->proc_ops = proc_ops_flag;
 	entry->data = data;
 
 	sys_node = &entry->sys_node;
@@ -100,8 +110,8 @@ struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 	if (parent == NULL) {
 		osal_spin_init(&entry->d_lock);
 		osal_list_head_init(&entry->child);
-
-		sys_fs = osal_malloc(sizeof(*sys_fs));
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+        sys_fs = osal_malloc(sizeof(*sys_fs));
 		if (sys_fs == NULL) {
 			osal_pr_err("malloc error!\n");
 			osal_free(entry);
@@ -145,13 +155,16 @@ struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 	return entry;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 struct proc_dir_entry *proc_create(const char *name, umode_t mode,
 				   struct proc_dir_entry *parent,
-				   const struct proc_ops *proc_ops)
+				   const struct proc_ops *proc_ops_flag)
 {
-	return proc_create_data(name, mode, parent, proc_ops, NULL);
+	return proc_create_data(name, mode, parent, proc_ops_flag, NULL);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct proc_dir_entry *proc_mkdir(const char *name,
 		struct proc_dir_entry *parent)
 {
@@ -159,11 +172,12 @@ struct proc_dir_entry *proc_mkdir(const char *name,
 	struct proc_dir_entry *entry = NULL;
 	int32_t ret = 0;
 
-	if (parent) {
+	if (parent != NULL) {
 		osal_pr_err("Only support mkdir on /proc dir\n");
 		return NULL;
 	}
-
+    
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	entry = osal_malloc(sizeof(*entry));
 	if (entry == NULL) {
 		osal_pr_err("malloc error!\n");
@@ -177,6 +191,7 @@ struct proc_dir_entry *proc_mkdir(const char *name,
 	osal_spin_init(&entry->d_lock);
 	osal_list_head_init(&entry->child);
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	sys_fs = osal_malloc(sizeof(*sys_fs));
 	if (sys_fs == NULL) {
 		osal_pr_err("malloc error!\n");
@@ -205,6 +220,7 @@ struct proc_dir_entry *proc_mkdir(const char *name,
 	return entry;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 void proc_remove(struct proc_dir_entry *de)
 {
 	struct proc_dir_entry *d_child, *temp;
@@ -216,8 +232,11 @@ void proc_remove(struct proc_dir_entry *de)
 	sys_fs = de->sys_fs;
 
 	osal_spin_lock(&de->d_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	osal_list_for_each_entry_safe(d_child, temp, &de->child, list) {
-		os_sysfs_delete_file(sys_fs, d_child->name);
+		os_sysfs_delete_file(sys_fs, &d_child->sys_node);
 		osal_list_del(&d_child->list);
 		osal_free(d_child);
 	}
@@ -229,21 +248,24 @@ void proc_remove(struct proc_dir_entry *de)
 	osal_free(de);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 void remove_proc_entry(const char *name, struct proc_dir_entry *parent)
 {
 	struct proc_dir_entry *de = NULL, *temp;
 
-	if ((!parent) || (!parent->sys_fs)) {
+	if ((parent == NULL) || (parent->sys_fs) == NULL) {
 		// Fixme: if parent is null, is to remove sysfs self node
 		return;
 	}
 
-	os_sysfs_delete_file(parent->sys_fs, (char *)name);
-
 	osal_spin_lock(&parent->d_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	osal_list_for_each_entry_safe(de, temp, &parent->child, list) {
 		if(strcmp(de->name, name) == 0) {
-			os_sysfs_delete_file(parent->sys_fs, (char *)name);
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+			os_sysfs_delete_file(parent->sys_fs, &de->sys_node);
 			osal_list_del(&de->list);
 			osal_free(de);
 			break;

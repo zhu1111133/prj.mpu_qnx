@@ -796,6 +796,7 @@ static int32_t isp_get_ae_statistics(uint32_t hw_id, uint32_t slot_id, isp_ae_ti
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		ret = osal_wait_event_interruptible_timeout(p_isp_ctx->isp_ae_stat.stat_wait,
 						       (p_isp_ctx->isp_ae_stat.u32BusyNum > 0u),
 						       ae_time_statistics->time_out);
@@ -912,6 +913,7 @@ static int32_t isp_get_awb_statistics(uint32_t hw_id, uint32_t slot_id, isp_awb_
 		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		ret = osal_wait_event_interruptible_timeout(p_isp_ctx->isp_awb_stat.stat_wait,
 						       p_isp_ctx->isp_awb_stat.u32BusyNum > 0u,
 						       (uint32_t)awb_time_statistics->time_out);
@@ -1028,6 +1030,7 @@ static int32_t isp_get_ae5bin_statistics(uint32_t hw_id, uint32_t slot_id,
 		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		ret = osal_wait_event_interruptible_timeout(p_isp_ctx->isp_ae5bin_stat.stat_wait,
 						       (p_isp_ctx->isp_ae5bin_stat.u32BusyNum > 0u),
 						       (uint32_t)time_out);

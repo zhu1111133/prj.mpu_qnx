@@ -349,19 +349,10 @@ void bpu_core_release_fw_mem(struct bpu_core *core);
 void bpu_core_wait_user_tasks(struct bpu_core *core, struct bpu_user *buser);
 void bpu_core_discard_user(struct bpu_user *buser);
 struct bpu_user *bpu_core_create_user(struct bpu_core *core);
-int32_t bpu_core_cancel_task(struct bpu_core *core, struct bpu_task *task);
 int32_t bpu_core_check_to_open(struct bpu_core *core);
-int32_t bpu_core_ioctl_set_clk(struct bpu_core *core, uint64_t *clock);
-int32_t bpu_core_ioctl_set_freq(struct bpu_core *core, int16_t level);
-int32_t bpu_core_ioctl_set_power(struct bpu_core *core, int16_t level);
-int32_t bpu_core_hw_io_read_task(struct bpu_core *core, uint32_t *hw_id, uint32_t *err);
-void bpu_core_push_done_id(struct bpu_core *core, uint64_t id);
-void bpu_core_data_init(struct bpu_core *core);
 bool bpu_ion_iommu_attached(struct bpu_core *core);
-int32_t bpu_ion_iommu_reset_mapping(struct bpu_core *core);
 int32_t bpu_ion_iommu_map_ion_phys(struct bpu_core *core, uint64_t phy_addr, size_t size, dma_addr_t *hb_iova);
 void bpu_ion_iommu_unmap_ion_phys(struct bpu_core *core, dma_addr_t hb_iova, size_t size);
-int32_t bpu_core_irq_handler_impl(int32_t irq, void *dev_id);
 int32_t bpu_core_ioctl_impl(struct bpu_user *buser, uint32_t cmd, uint64_t arg);
 int32_t bpu_core_irq_handler_impl(int32_t irq, void *dev_id);
 int16_t bpu_core_ioctl_get_freq_level(struct bpu_core *core);
@@ -376,7 +367,6 @@ struct smmu_client * bpu_get_smmu_handle(void);
 #define STATE_SHIFT		(32u)
 #define BYTE_MASK		(0xFFFFu)
 #define LOG_MEM_SIZE	(0x100000)
-#define TRACE_MEM_SIZE	(0x100000)
 
 
 #endif //__BPU_CORE_H__

@@ -47,6 +47,7 @@
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sensor_name, uint32_t sensor_addr)
 {
 	int32_t ret = 0;
@@ -90,13 +91,15 @@ int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sen
 	mdev->dummy_sensor = 0;
 	mdev->bus_num = (int32_t)bus_num;
 	mdev->addr = (int32_t)sensor_addr;
-	strncpy(dev->board_info.type, sensor_name, sizeof(dev->board_info.type) - 1);
-	dev->board_info.type[sizeof(dev->board_info.type) - 1] = '\0';
+	strncpy(dev->board_info.type, sensor_name, sizeof(dev->board_info.type) - 1UL);
+	dev->board_info.type[sizeof(dev->board_info.type) - 1UL] = '\0';
 	dev->board_info.addr = (uint16_t)sensor_addr;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	client = (struct i2c_client *)osal_calloc(1, sizeof(struct i2c_client));
 	if (client == NULL) {
 		sen_err(dev, "i2c client malloc fail\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto i2c_open_err_unlock;
 	}
 
@@ -106,6 +109,7 @@ int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sen
 	if (client->adapter < 0) {
 		sen_err(dev, "open %s failed %d\n", str, client->adapter);
 		ret = -ENODEV;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto i2c_open_err_unlock;
 	}
 	dev->client = client;
@@ -115,6 +119,9 @@ int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sen
 	return ret;
 
 i2c_open_err_unlock:
+	if (client != NULL) {
+		osal_free(client);
+	}
 	osal_mutex_unlock(&mdev->bus_mutex);
 
 	return ret;
@@ -248,6 +255,7 @@ static int32_t camera_i2c_is_debug(struct sensor_device_s *sen, uint32_t addr)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_i2c_read(struct sensor_device_s *sen, uint32_t reg_addr,
 		uint32_t bit_width, char *buf, uint32_t count)
 {
@@ -285,11 +293,6 @@ int32_t camera_i2c_read(struct sensor_device_s *sen, uint32_t reg_addr,
 	if (count > CAMERA_I2C_BYTE_MAX)
 		count = CAMERA_I2C_BYTE_MAX;
 
-	if (bit_width != 8 && bit_width != 16 && bit_width != 32) {
-		sen_err(dev, "%s i2c%d@0x%02x R 0x%04x[%d]: bit_width %d error\n",
-			sensor_name, bus, sensor_addr, reg_addr, count, bit_width);
-		return -EINVAL;
-	}
 	switch (bit_width) {
 	case 8:
 		send_addr[0] = (uint8_t)reg_addr;
@@ -305,18 +308,20 @@ int32_t camera_i2c_read(struct sensor_device_s *sen, uint32_t reg_addr,
 		send_addr[3] = (uint8_t)(reg_addr & 0xffu);
 	break;
 	default:
-	break;
+		sen_err(dev, "%s i2c%d@0x%02x R 0x%04x[%d]: bit_width %d error\n",
+			sensor_name, bus, sensor_addr, reg_addr, count, bit_width);
+		return -EINVAL;
 	}
 
 	osal_mutex_lock(&mdev->bus_mutex);
 	hdr.slave.addr  = sensor_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
-	hdr.send_len    = bit_width/8;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
+	hdr.send_len    = bit_width/8U;
 	hdr.recv_len    = count;
 	hdr.stop        = 1;
 
 	SETIOV(&siov[0], &hdr, sizeof(hdr));
-	SETIOV(&siov[1], &send_addr, bit_width/8);
+	SETIOV(&siov[1], &send_addr, (uint64_t)hdr.send_len);
 	
 	SETIOV(&riov[0], &hdr, sizeof(hdr));
 	SETIOV(&riov[1], buf, count);
@@ -326,6 +331,8 @@ int32_t camera_i2c_read(struct sensor_device_s *sen, uint32_t reg_addr,
 			sensor_name, bus, sensor_addr, reg_addr, count,
 			buf[0], (count > 1u) ? buf[1] : (char)0, (count > 2u) ? " ..." : "");
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = devctlv(fd, DCMD_I2C_SENDRECV, 2, 2, siov, riov, NULL); 
 	if (ret != 0) {
 		sen_err(dev, "%s i2c%d@0x%02x R 0x%04x[%d]: 0x%02x 0x%02x%s error %d\n",
@@ -360,6 +367,7 @@ int32_t camera_i2c_read(struct sensor_device_s *sen, uint32_t reg_addr,
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_i2c_write(struct sensor_device_s *sen, uint32_t reg_addr, uint32_t bit_width,
 		uint8_t *buf, uint32_t count)
 {
@@ -395,12 +403,6 @@ int32_t camera_i2c_write(struct sensor_device_s *sen, uint32_t reg_addr, uint32_
 	if (count > CAMERA_I2C_BYTE_MAX)
 		count = CAMERA_I2C_BYTE_MAX;
 
-	if (bit_width != 8 && bit_width != 16 && bit_width != 32) {
-		sen_err(dev, "%s i2c%d@0x%02x W 0x%04x[%d]: 0x%02x 0x%02x%s bit_width %d error\n",
-			sensor_name, bus, sensor_addr, reg_addr, count,
-			buf[0], (count > 1u) ? buf[1] : (uint8_t)0, (count > 2u) ? " ..." : "", bit_width);
-		return -EINVAL;
-	}
 	switch (bit_width) {
 	case 8:
 		send_addr[0] = (uint8_t)reg_addr;
@@ -416,16 +418,21 @@ int32_t camera_i2c_write(struct sensor_device_s *sen, uint32_t reg_addr, uint32_
 		send_addr[3] = (uint8_t)(reg_addr & 0xffu);
 	break;
 	default:
-	break;
+		sen_err(dev, "%s i2c%d@0x%02x W 0x%04x[%d]: 0x%02x 0x%02x%s bit_width %d error\n",
+			sensor_name, bus, sensor_addr, reg_addr, count,
+			buf[0], (count > 1u) ? buf[1] : (uint8_t)0, (count > 2u) ? " ..." : "", bit_width);
+		return -EINVAL;
 	}
+
 	osal_mutex_lock(&mdev->bus_mutex);
 	hdr.slave.addr  = sensor_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
-	hdr.len         = bit_width/8 + count;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
+	hdr.len         = bit_width/8U + count;
 	hdr.stop        = 1;
 
+	uint32_t hdr_len = bit_width / 8U;
 	SETIOV(&siov[0], &hdr, sizeof(hdr));
-	SETIOV(&siov[1], &send_addr, bit_width/8);
+	SETIOV(&siov[1], &send_addr, (uint64_t)hdr_len);
 	SETIOV(&siov[2], buf, count);
 
 	if (camera_i2c_is_debug(sen, reg_addr))

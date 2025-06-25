@@ -340,7 +340,7 @@ static void __optee_disable_shm_cache(struct optee_r *optee, bool is_mapped)
                           (u32)(res.result.shm_lower32));
             tee_shm_free(shm);
         } else {
-            osal_pr_info("__optee_disable_shm_cache waiting...");
+            osal_pr_info("[%s:%d]optee_disable_shm_cache waiting...", __func__, __LINE__);
             optee_cq_wait_for_completion(&optee->call_queue, &w);
         }
     }
@@ -585,7 +585,8 @@ static int optee_shm_register(struct tee_context *ctx, struct tee_shm *shm,
 	  /* (tee_shm_get_page_offset(shm) & (OPTEE_MSG_NONCONTIG_PAGE_SIZE - 1)); */
 	rc = mem_offset64(shm->kaddr, NOFD, 1, (off64_t *)&shm->paddr, NULL);
 	if (rc != 0) {
-		osal_pr_err("Fail to do mem_offset64(%s).\n", strerror(rc));
+		osal_pr_err("[%s:%d] Fail to do mem_offset64(%s).\n",
+                __func__, __LINE__, strerror(rc));
 		return -EFAULT;
 	}
     msg_arg->params->u.tmem.buf_ptr = shm->paddr;
@@ -714,10 +715,11 @@ static void optee_msg_get_os_revision(optee_invoke_fn *invoke_fn)
           &res.smccc);
 
     if (res.result.build_id) {
-        osal_pr_info("revision %lu.%lu (%08lx)\n", res.result.major,
-                res.result.minor, res.result.build_id);
+        osal_pr_info("[%s:%d] revision %lu.%lu (%08lx)\n", __func__, __LINE__,
+                res.result.major, res.result.minor, res.result.build_id);
     } else {
-        osal_pr_info("revision %lu.%lu\n", res.result.major, res.result.minor);
+        osal_pr_info("[%s:%d] revision %lu.%lu\n",
+                __func__, __LINE__, res.result.major, res.result.minor);
     }
 }
 
@@ -807,18 +809,19 @@ static int optee_pool_op_alloc_helper(struct tee_shm_pool *pool, struct tee_shm 
 	map_flags |= MAP_SHARED | MAP_NOINHERIT;
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
 	shm->kaddr = mmap(NULL, size, prot_flags, map_flags, (int)(pool->fd), 0);
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
 	if (shm->kaddr == MAP_FAILED) {
-		osal_pr_err("Fail to do mmap(%s).\n", strerror(ret));
+		osal_pr_err("[%s:%d] Fail to do mmap(%s).\n",
+                __func__, __LINE__, strerror(ret));
 		return -EFAULT;
 	}
 	ret = mem_offset64(shm->kaddr, NOFD, 1, (off64_t *)&shm->paddr, NULL);
 	if (ret != 0) {
 		munmap(shm->kaddr, size);
-		osal_pr_err("Fail to do mem_offset64(%s).\n", strerror(ret));
+		osal_pr_err("[%s:%d] Fail to do mem_offset64(%s).\n",
+                __func__, __LINE__, strerror(ret));
 		return -EFAULT;
 	}
 
@@ -833,7 +836,8 @@ static int optee_pool_op_alloc_helper(struct tee_shm_pool *pool, struct tee_shm 
 		ret = shm_register(shm->ctx, shm, 0, 0,
 				  (unsigned long)shm->kaddr);
 		if (ret)
-		    osal_pr_err("Fail to do shm_register(%s).\n", strerror(ret));
+		    osal_pr_err("[%s:%d] Fail to do shm_register(%s).\n",
+                    __func__, __LINE__, strerror(ret));
 	}
 
 	return 0;
@@ -844,7 +848,7 @@ static void optee_pool_op_free_helper(struct tee_shm_pool *pool, struct tee_shm 
 						     struct tee_shm *shm))
 {
 	if (munmap(shm->kaddr, shm->size) != 0) {
-		osal_pr_err("Fail to do munmap.\n");
+		osal_pr_err("[%s:%d]  Fail to do munmap.\n", __func__, __LINE__);
 	}
 
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
@@ -915,6 +919,7 @@ static struct tee_shm_pool *optee_shm_pool_alloc_pages(void)
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     if (!pool)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
         return ERR_PTR(-ENOMEM);
 
     snprintf(pool->name, sizeof(pool->name), "%s", "/memory/optee_shm");
@@ -946,15 +951,17 @@ optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
 	invoke_fn(OPTEE_SMC_GET_SHM_CONFIG, 0, 0, 0, 0, 0, 0, 0, &res.smccc);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res.result.status != OPTEE_SMC_RETURN_OK) {
-		osal_pr_err("static shm service not available\n");
+		osal_pr_err("[%s:%d] shm service not available\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOENT);
 	}
 
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res.result.settings != OPTEE_SMC_SHM_CACHED) {
-		osal_pr_err("only normal cached shared memory supported\n");
+		osal_pr_err("[%s:%d] only normal cached shared memory supported\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -971,8 +978,10 @@ optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
     va = mmap_device_memory(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, 0, paddr);
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
     if (va == MAP_FAILED) {
-        osal_pr_err( "mmap_device_memory for physical address %lx failed", paddr);
+        osal_pr_err("[%s:%d] mmap_device_memory for physical address %lx failed",
+                __func__, __LINE__, paddr);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
     }
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
@@ -1008,15 +1017,17 @@ qnx_optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
 	invoke_fn(OPTEE_SMC_GET_SHM_CONFIG, 0, 0, 0, 0, 0, 0, 0, &res.smccc);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res.result.status != OPTEE_SMC_RETURN_OK) {
-		osal_pr_err("static shm service not available\n");
+		osal_pr_err("[%s:%d] shm service not available\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOENT);
 	}
 
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res.result.settings != OPTEE_SMC_SHM_CACHED) {
-		osal_pr_err("only normal cached shared memory supported\n");
+		osal_pr_err("[%s:%d] only normal cached shared memory supported\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -1031,16 +1042,16 @@ qnx_optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
     fd = posix_typed_mem_open("/memory/below4G/ram/optee_region/optee_shm", O_RDWR,
 				POSIX_TYPED_MEM_ALLOCATE);
     if (fd < 0) {
-        osal_pr_err("create optee_shm failed\n");
+        osal_pr_err("[%s:%d] create optee_shm failed\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
         return ERR_PTR(-EINVAL);
     }
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     vaddr =  (unsigned long)mmap(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED , fd, 0);
 	rc = qnx_tee_shm_pool_alloc_res_mem(fd, vaddr, paddr, size,
 					OPTEE_MIN_STATIC_POOL_ALIGN);
@@ -1184,7 +1195,8 @@ static void handle_rpc_func_cmd_shm_alloc(struct tee_context *ctx,
          *      (OPTEE_MSG_NONCONTIG_PAGE_SIZE - 1)); */
         rc = mem_offset64(shm->kaddr, NOFD, 1, (off64_t *)&shm->paddr, NULL);
         if (rc != 0) {
-            osal_pr_err("Fail to do mem_offset64(%s).\n", strerror(rc));
+            osal_pr_err("[%s:%d] Fail to do mem_offset64(%s).\n",
+                    __func__, __LINE__, strerror(rc));
             return;
         }
         arg->params[0].u.tmem.buf_ptr = shm->paddr;
@@ -1297,19 +1309,20 @@ static void optee_handle_rpc(struct tee_context *ctx,
             //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			arg = (struct optee_msg_arg *)tee_shm_get_va(shm, 0);
 			if (IS_ERR(arg)) {
-				osal_pr_err("%s: tee_shm_get_va %p failed\n",
-				       __func__, shm);
+				osal_pr_err("[%s:%d] %s: tee_shm_get_va %p failed\n",
+				       __func__, __LINE__, __func__, shm);
 				break;
 			}
 		}
 
+        //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 		handle_rpc_func_cmd(ctx, optee, arg, call_ctx);
 		break;
 	default:
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		osal_pr_warn("Unknown RPC func 0x%x\n",
-			(u32)OPTEE_SMC_RETURN_GET_RPC_FUNC(param->a0));
+		osal_pr_warn("[%s:%d] Unknown RPC func 0x%x\n",
+            __func__, __LINE__, (u32)OPTEE_SMC_RETURN_GET_RPC_FUNC(param->a0));
 		break;
 	}
 
@@ -1412,6 +1425,7 @@ static int optee_smc_do_call_with_arg(struct tee_context *ctx,
 			param.a1 = (u32)(res.a1);
 			param.a2 = (u32)(res.a2);
 			param.a3 = (u32)(res.a3);
+            //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 			optee_handle_rpc(ctx, rpc_arg, &param, &call_ctx);
 		} else {
 			rc = (int)(res.a0);
@@ -1433,11 +1447,12 @@ static optee_invoke_fn *get_invoke_func(struct device *dev)
 {
     const char *method;
 
-	osal_pr_info("probing for conduit method.\n");
+	osal_pr_info("[%s:%d] probing for conduit method.\n", __func__, __LINE__);
 
 	if (of_property_read_string(dev->of_node, "method", &method)) {
-		osal_pr_warn("missing \"method\" property\n");
+		osal_pr_warn("[%s:%d] missing \"method\" property\n", __func__, __LINE__);
         //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return (optee_invoke_fn *)ERR_PTR(-ENXIO);
 	}
 
@@ -1449,8 +1464,9 @@ static optee_invoke_fn *get_invoke_func(struct device *dev)
 		return optee_smccc_smc;
     else
         // do nothing
-	osal_pr_warn("invalid \"method\" property: %s\n", method);
+	osal_pr_warn("[%s:%d] invalid \"method\" property: %s\n", __func__, __LINE__, method);
     //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	return (optee_invoke_fn *)ERR_PTR(-EINVAL);
 
 }
@@ -1489,6 +1505,7 @@ struct tee_device *tee_device_alloc(const struct tee_desc *teedesc,
         //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	    !teedesc->ops->release || !pool)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1517,6 +1534,7 @@ struct tee_device *tee_device_alloc(const struct tee_desc *teedesc,
 	spin_unlock(&driver_lock);
 
 	if (teedev->id >= max_id) {
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		ret = ERR_PTR(-ENOMEM);
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
@@ -1563,7 +1581,8 @@ err:
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	osal_pr_err("could not register %s driver\n",
+	osal_pr_err("[%s:%d] could not register %s driver\n",
+           __func__, __LINE__,
 	       teedesc->flags & TEE_DESC_PRIVILEGED ? "privileged" : "client");
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
@@ -1768,6 +1787,7 @@ int optee_probe(struct platform_device *pdev)
 {
 	optee_invoke_fn *invoke_fn = NULL;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	struct tee_shm_pool *pool = ERR_PTR(-EINVAL);
 	struct optee_r *optee = NULL;
 	void *memremaped_shm = NULL;
@@ -1785,21 +1805,21 @@ int optee_probe(struct platform_device *pdev)
 	    return (int)PTR_ERR((optee_invoke_fn *)invoke_fn);
 
 	if (!optee_msg_api_uid_is_optee_api(invoke_fn)) {
-		osal_pr_warn("api uid mismatch\n");
+		osal_pr_warn("[%s:%d] api uid mismatch\n", __func__, __LINE__);
 		return -EINVAL;
 	}
 
     optee_msg_get_os_revision(invoke_fn);
 
 	if (!optee_msg_api_revision_is_compatible(invoke_fn)) {
-		osal_pr_warn("api revision mismatch\n");
+		osal_pr_warn("[%s:%d] api revision mismatch\n", __func__, __LINE__);
 		return -EINVAL;
 	}
 
 	if (!optee_msg_exchange_capabilities(invoke_fn, &sec_caps,
                 &max_notif_value,
                 &rpc_param_count)) {
-		osal_pr_warn("capabilities mismatch\n");
+		osal_pr_warn("[%s:%d] capabilities mismatch\n", __func__, __LINE__);
 		return -EINVAL;
 	}
 
@@ -1826,7 +1846,7 @@ int optee_probe(struct platform_device *pdev)
         else
             arg_cache_flags = (u32)OPTEE_SHM_ARG_ALLOC_PRIV;
 		pool = optee_shm_pool_alloc_pages();
-	    osal_pr_info("alloc dynamic shared memory\n");
+	    osal_pr_info("[%s:%d] alloc dynamic shared memory\n", __func__, __LINE__);
 	}
 
     /*
@@ -1852,7 +1872,7 @@ int optee_probe(struct platform_device *pdev)
 	}
 
 	if (IS_ERR(pool)) {
-		osal_pr_err("config shm failed!\n");
+		osal_pr_err("[%s:%d] config shm failed!\n", __func__, __LINE__);
 		return (int)PTR_ERR(pool);
 	}
 
@@ -1862,8 +1882,9 @@ int optee_probe(struct platform_device *pdev)
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!optee) {
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.07_01
 		optee = ERR_PTR(-ENOMEM);
-		osal_pr_err("optee calloc failed!");
+		osal_pr_err("[%s:%d] optee calloc failed!", __func__, __LINE__);
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_free_pool;
 	}
@@ -1918,7 +1939,7 @@ int optee_probe(struct platform_device *pdev)
          */
         rc = platform_get_irq(pdev, 0);
 		if (rc < 0) {
-			osal_pr_err("platform_get_irq: ret %d\n", rc);
+			osal_pr_err("[%s:%d] platform_get_irq: ret %d\n", __func__, __LINE__, rc);
             //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_notif_uninit;
 		}
@@ -1932,7 +1953,7 @@ int optee_probe(struct platform_device *pdev)
         }
 
         enable_async_notif(optee->smc.invoke_fn);
-        osal_pr_info("Asynchronous notifications enabled\n");
+        osal_pr_info("[%s:%d] Asynchronous notifications enabled\n", __func__, __LINE__);
     }
 
     /*
@@ -1953,14 +1974,14 @@ int optee_probe(struct platform_device *pdev)
         optee_enable_shm_cache(optee);
 
     if (optee->smc.sec_caps & OPTEE_SMC_SEC_CAP_DYNAMIC_SHM)
-        osal_pr_info("dynamic shared memory is enabled");
+        osal_pr_info("[%s:%d] dynamic shared memory is enabled", __func__, __LINE__);
 
     /* rc = optee_enumerate_devices(PTA_CMD_GET_DEVICES);
      * if (rc)
      *     goto err_disable_shm_cache; */
 
 	optee_g = optee;
-	osal_pr_info("initialized driver\n");
+	osal_pr_info("[%s:%d] initialized driver\n", __func__, __LINE__);
 	return 0;
 err_notif_uninit:
     optee_notif_uninit(optee);

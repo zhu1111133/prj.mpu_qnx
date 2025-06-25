@@ -151,6 +151,7 @@ static TEEC_Result gmac_one_shot(struct hb_crypto_st *context,
 		*mac_len = gmac_len;
 	}
 
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 error:
 	if (msg_len != pad_size && pad_message != NULL) {
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02

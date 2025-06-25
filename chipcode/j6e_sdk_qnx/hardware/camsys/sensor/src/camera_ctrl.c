@@ -26,6 +26,7 @@
 #include "hobot_sensor_ops.h"
 
 static camera_ctrlmod_s *camera_ctrl;
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static sensor_ctrl_info_t sensor_info[CAMERA_TOTAL_NUMBER];
 static sensor_ctrl_info_t sensor_info_b[CAMERA_TOTAL_NUMBER];
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -91,6 +92,8 @@ void set_sensor_aexp_info(uint32_t chn, void *ptr)
  * @callergraph
  * @design
  */
+// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int sensor_ctrl_completion_wait(struct sensor_device_s *sen)
 {
 	struct os_dev *dev = NULL;
@@ -110,7 +113,10 @@ static int sensor_ctrl_completion_wait(struct sensor_device_s *sen)
 	ctrl_timeout_ms = pa->ctrl_timeout_ms;
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_04
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	td = osal_wait_event_interruptible_timeout(sensor_update[chn],
 		osal_test_bit((int32_t)CTRL_FS_FLAG, &update_flag[chn]), ctrl_timeout_ms);/*PRQA S 2996,4434,4460*/
 	if (td == 0) {
@@ -239,6 +245,7 @@ void sensor_ctrl_wakeup_flag(uint32_t chn)
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int camera_ctrl_fop_open(struct inode *pinode, struct file *pfile)
 {
 	if (camera_ctrl == NULL) {
@@ -275,6 +282,7 @@ static int camera_ctrl_fop_open(struct inode *pinode, struct file *pfile)
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int camera_ctrl_fop_release(struct inode *pinode, struct file *pfile)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -313,6 +321,7 @@ static int camera_ctrl_fop_release(struct inode *pinode, struct file *pfile)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static long camera_ctrl_fop_ioctl(struct file *pfile, unsigned int cmd,
 			unsigned long arg)
 {
@@ -413,6 +422,7 @@ static long camera_ctrl_fop_ioctl(struct file *pfile, unsigned int cmd,
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int camera_ctrl_init(void)
 {
 	int ret = 0;

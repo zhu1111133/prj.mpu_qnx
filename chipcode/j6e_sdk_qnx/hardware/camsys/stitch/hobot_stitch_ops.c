@@ -46,6 +46,7 @@ static u64 g_start_time = 0;
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 osal_timer_fn_ret_t watchdog_timer_callback(void *data)
 {
 	u32 frame_cnt = 0;
@@ -54,6 +55,7 @@ osal_timer_fn_ret_t watchdog_timer_callback(void *data)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason  SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason  SYSSW_V_11.6_02
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
 	struct hobot_stitch_dev *sth = (struct hobot_stitch_dev *)data;
 
@@ -143,6 +145,7 @@ s32 sth_open(struct vio_video_ctx *vctx, u32 rst_en)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 sth_close(struct vio_video_ctx *vctx, u32 rst_en)
 {
 	s32 ret = 0;
@@ -211,6 +214,7 @@ static void sth_config_regs(struct stitch_subnode* subnode)
 
 	vio_e_barrier_irqs(sth, flag);
 	g_start_time = osal_time_get_ns();
+	sth->frame_cnt = sth_get_framedone_cnt(sth->base_reg);
 	sth_hw_triger_start(sth->base_reg);
 	osal_timer_start(&sth->watchdog_timer, (u64)subnode->watchdog_timeout_us);
 	vio_x_barrier_irqr(sth, flag);
@@ -366,6 +370,7 @@ s32 sth_generate_cfg_word(struct stitch_subnode *subnode)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void dump_cfg_bin(u32 ctx_id, u32 roi_num, void * vaddr)
 {
 	u32 i, j;
@@ -473,8 +478,8 @@ static void sth_frame_work(struct vio_node *vnode)
 	subnode = subdev->subnode;
 	synced_n.frame_state = 0;
 
-	ret = osal_fifo_out_peek(&subnode->synced_fifo, &synced_n,
-		sizeof(struct sth_synced_node));
+	ret = (s32)osal_fifo_out_peek(&subnode->synced_fifo, &synced_n,
+		(u32)sizeof(struct sth_synced_node));
 	if (ret == 0) {
 		synced_n.frame_state = 0;
 		sth_err("[C%d] can not get kfifo node\n", vnode->ctx_id);
@@ -548,6 +553,7 @@ static void sth_frame_work(struct vio_node *vnode)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void sth_handle_interrupt(struct hobot_stitch_dev *sth, u32 status)
 {
 	u32 frame_cnt = 0;
@@ -556,7 +562,8 @@ void sth_handle_interrupt(struct hobot_stitch_dev *sth, u32 status)
 		if (sth_judge_done(sth->base_reg, &frame_cnt) != 0 ||
 			(sth->frame_cnt >= frame_cnt &&
 			!(sth->frame_cnt == STH_HW_DEBUG_FRAME_CNT_MASK_LOW && frame_cnt == 0u))) {
-			sth_warn("[C%d] this frame have handled, frame_cnt = %d\n", sth->cur_ctx_id, frame_cnt);
+			sth_warn("[C%d] this frame have handled, sth->frame_cnt= %d, frame_cnt = %d\n",
+					sth->cur_ctx_id, sth->frame_cnt, frame_cnt);
 			return;
 		}
 		sth_dbg("[C%d] done interrupt cost(%d)us\n", sth->cur_ctx_id,
@@ -629,6 +636,7 @@ static void output_frame_hw_drop(struct vio_framemgr *framemgr)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void sth_process_done(struct stitch_subnode* subnode, u32 drop_flag)
 {
 	u32  i, size = 0;
@@ -756,6 +764,7 @@ static inline s32 map_lut_buf(struct device *dev, struct vio_frame *lut_buf, s32
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 sth_iommu_map_lut(struct device *dev, struct stitch_subnode *subnode)
 {
 	s32 ret = 0;
@@ -843,6 +852,7 @@ static void sth_iommu_ummap_lut(struct device *dev, struct stitch_subnode *subno
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 sth_set_init_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -1073,6 +1083,7 @@ static inline void init_vbuf_group_info(struct vbuf_group_info *v_group_info, u6
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 sth_cfg_buffer_alloc(struct hobot_stitch_dev *sth, struct sth_cfg_buf* cfg_buf)
 {
 	u32 i;
@@ -1126,6 +1137,7 @@ s32 sth_cfg_buffer_alloc(struct hobot_stitch_dev *sth, struct sth_cfg_buf* cfg_b
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 sth_backup_frame_alloc(struct hobot_stitch_dev *sth, struct vio_buffer *bkframe)
 {
 	s32 ret = 0;
@@ -1258,6 +1270,7 @@ static void sth_vdev_drop_frame(struct vio_subdev *vdev, struct vio_frame *frame
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 sth_push_work(struct stitch_subnode *subnode) {
 	u8 i;
 	u32 size = 0;
@@ -1461,6 +1474,7 @@ void sth_judge_triger_worker(struct vio_subdev *vdev, struct vio_frame *frame)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 sth_check_ichn_bind_param(struct vio_subdev *vdev, struct vio_chn_attr *attr)
 {
 	s32 ret = 0;

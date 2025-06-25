@@ -4,9 +4,11 @@ Hbmem API
 Hbmem接口说明
 ----------------
 
-Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池等功能，便于用户操作系统物理内存。
+Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统物理内存。
 
 内存分配功能为用户提供接口从内置的Heap上分配连续物理内存；内存共享功能支持用户使用内存handle在不同的线程或进程间共享内存空间，且自动管理内存引用计数，保证使用中的内存不被意外释放；内存队列管理功能提供输入输出队列管理，内存分配端将内存送入输入队列供内存消费端使用，内存消费端将不再使用的内存送入输出队列由分配端释放；内存池功能支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。
+
+共享内存权限控制支持用户可以利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。
 
 该模块生成的链接库是libhbmem.so，需要的头文件是：hb_mem_mgr.h、hbmem.h和hb_mem_err.h。
 
@@ -4276,6 +4278,178 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 参考 :ref:`hb_mem_inc_user_consume_cnt <hb_mem_inc_user_consume_cnt>`
 
+
+hb_mem_set_buf_rw_permission
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags);
+
+【参数描述】
+
+- [IN] fd: buffer相关文件描述符
+
+- [IN] owner_flags: 同一个owner的其他进程针对该buffer的读写权限
+
+- [IN] group_flags: 同一个group的其他进程针对该buffer的读写权限
+
+- [IN] other_flags: 不同group的其他进程针对该buffer的读写权限
+
+..
+
+【返回值】
+
+- 0：成功
+
+- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
+
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+
+- HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
+
+..
+
+【功能描述】
+
+通过fd设定同一个owner的其他进程针对该buffer的读写权限，同一个group的其他进程针对该buffer的读写权限，不同group的其他进程针对该buffer的读写权限，
+只有该buffer的owner进程有权限设置该buffer的权限。
+
+
+.. _hb_mem_set_buf_rw_permission:
+
+【示例代码】
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        int32_t ret = 0;
+        uint64_t size = 4 * 1024 * 1024;
+        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_CACHED;
+        hb_mem_common_buf_t com_buf = {0, };
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
+        if (ret != 0) {
+            printf("hb_mem_alloc_com_buf failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+        printf("alloc com buf, share_id: %d\n", com_buf.share_id);
+
+        flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+        ret = hb_mem_set_buf_rw_permission(com_buf.fd, flags, flags, flags);
+        if (ret != 0) {
+            printf("hb_mem_set_buf_rw_permission failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+        printf("free com buf\n");
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+
+        return 0;
+    }
+
+hb_mem_set_buf_gid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
+
+【参数描述】
+
+- [IN] fd: buffer相关文件描述符
+
+- [IN] hb_gid: 当前进程预期切换的group id
+
+..
+
+【返回值】
+
+- 0：成功
+
+- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
+
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+
+- HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
+
+..
+
+【功能描述】
+
+通过fd修改对应buffer owner的group id。
+
+
+.. _hb_mem_set_buf_gid:
+
+【示例代码】
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        int32_t ret = 0;
+        uint64_t size = 4 * 1024 * 1024;
+        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_CACHED;
+        hb_mem_common_buf_t com_buf = {0, };
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
+        if (ret != 0) {
+            printf("hb_mem_alloc_com_buf failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+        printf("alloc com buf, share_id: %d\n", com_buf.share_id);
+
+        ret = hb_mem_set_buf_gid(com_buf.fd, 0);
+        if (ret != 0) {
+            printf("hb_mem_set_buf_gid failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf failed\n");
+            (void)hb_mem_module_close();
+            return ret;
+        }
+        printf("free com buf\n");
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+
+        return 0;
+    }
+
+
 Hbmem返回值
 --------------
 
@@ -4305,6 +4479,7 @@ Hbmem返回值
 0xFF000014 HB_MEM_ERR_CHECK_VER_FAIL          版本检查失败
 0xFF000015 HB_MEM_ERR_REGISTER_FAIL           register graphic buffer group失败
 0xFF000016 HB_MEM_ERR_INVALID_GROUPID         无效的group ID
+0xFF000017 HB_MEM_ERR_PERMISSION_ERR          没有相应操作权限
 ========== ================================== ==================================
 
 .. _hbmem_alloc_att:
@@ -4413,6 +4588,10 @@ Hbmem内存分配属性
 | HB_MEM_USAGE_MEM_SHARE_POOL          | 用于表明该buffer用于memory share pool，，用户分配buffer时无                    |
 |                                      |                                                                                |
 |                                      | 需指定该参数，即使指定该参数，内部默认忽略；                                   |
++--------------------------------------+--------------------------------------------------------------------------------+
+| HB_MEM_USAGE_STRICT_RW_PERMISSION    | 当该flag设置时，在import buffer时，如果输入权限大于该buffer                    |
+|                                      |                                                                                |
+|                                      | 在当前进程的权限则会返回错误；如果不设置，则只会有相应的WARNING打印            |
 +--------------------------------------+--------------------------------------------------------------------------------+
 | HB_MEM_USAGE_TRIVIAL_MASK            | 用于获取杂项相关属性的掩码，该掩码下的属性，除了HB_MEM_USAGE_MAP_INITIALIZED和 |
 |                                      |                                                                                |

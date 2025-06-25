@@ -13,7 +13,11 @@ ifeq ($(CFG_ENCRYPT_TA),y)
 # Note that a user of this TA encryption feature needs to provide
 # encryption key and its handling corresponding to their security
 # requirements.
+ifeq ($(CFG_USE_MINI_HSM),y)
+TA_ENC_KEY ?= 'b64d239b1f3c7d3b06506229cd8ff7c8af2bb4db2168621ac62c84948468c4f4'
+else
 TA_ENC_KEY ?= '1b481a093c12bd74d1dfc99d62026706f8e5d4c2bf59273e000ad4823ed207bd'
+endif
 endif
 
 all: $(link-out-dir$(sm))/$(user-ta-uuid).dmp \

@@ -30,8 +30,10 @@ extern "C" {
 #define CAM_DESERIAL_CHECK_ADDR_EXCEPT		(0xFF)
 #define CAM_DESERIAL_CHECK_ADDR_MIN		(0x00)
 #define CAM_DESERIAL_CHECK_ADDR_MAX		(0x7F)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CAM_DESERIAL_CHECK_RESET_DELAY_MIN	(0)
 #define CAM_DESERIAL_CHECK_RESET_DELAY_MAX	(10000)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CAM_DESERIAL_CHECK_LANE_SPEED_MIN	(0)
 #define CAM_DESERIAL_CHECK_LANE_SPEED_MAX	(2500)
 #define CAM_DESERIAL_CHECK_THREAD_RETRY		(50U)
@@ -65,7 +67,6 @@ extern int32_t camera_deserial_stream_off(deserial_info_t *des_if, int32_t link)
 extern int32_t camera_deserial_get_csi_attr(deserial_info_t *des_if, csi_attr_t *csi_attr);
 extern int32_t camera_deserial_get_version(deserial_info_t *des_if, char *name, char *version);
 extern int32_t camera_deserial_dump(deserial_info_t *des_if, int32_t link_mask);
-extern int32_t camera_deserial_debug_add(deserial_info_t *des_if, uint8_t dev_addr);
 
 #ifdef __cplusplus
 }

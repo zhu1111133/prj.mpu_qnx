@@ -1263,13 +1263,13 @@ static int32_t camera_vpf_mipi_inter_by_config(mipi_attr_t *mipi_inter, vcon_int
 		/* only for tx or tx_with_rx: enable tx */
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		if ((for_tx != 0) || (camera_env_get_bool(CAMENV_MIPI_TX_WITH_RX, FALSE) == TRUE)) {
-			mipi_inter->tx_enable = (mipi_config->bypass->tx_index / (int32_t)CAM_CONFIG_TXSER_MAX) + 1;
-			mipi_inter->tx_index = mipi_config->bypass->tx_index % (int32_t)CAM_CONFIG_TXSER_MAX;
+			mipi_inter->tx_enable = (mipi_config->bypass->tx_index / (int32_t)CAM_CONFIG_TX_MAX) + 1;
+			mipi_inter->tx_index = mipi_config->bypass->tx_index % (int32_t)CAM_CONFIG_TX_MAX;
 			memcpy(&mipi_inter->tx_attr, &mipi_config->bypass->tx_attr, sizeof(mipi_dev_cfg_t));
 		}
 		if (vcon_inter != NULL) {
 			vcon_inter->tx_attach = 1;
-			vcon_inter->tx_index = mipi_config->bypass->tx_index % (int32_t)CAM_CONFIG_TXSER_MAX;
+			vcon_inter->tx_index = mipi_config->bypass->tx_index % (int32_t)CAM_CONFIG_TX_MAX;
 		}
 	}
 

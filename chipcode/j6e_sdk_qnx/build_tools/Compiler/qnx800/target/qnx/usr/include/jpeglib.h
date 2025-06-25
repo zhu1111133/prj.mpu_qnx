@@ -1184,5 +1184,5 @@ struct jpeg_color_quantizer { long dummy; };
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/trunk/lib/jpeg/public/jpeglib.h $ $Rev: 978613 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/release/lib/jpeg/public/jpeglib.h $ $Rev: 978613 $")
 #endif

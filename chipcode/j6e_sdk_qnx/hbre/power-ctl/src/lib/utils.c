@@ -29,7 +29,8 @@
 
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
-ssize_t read_with_timeout(int fd, void *buf, size_t nbyte, int timeout)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+extern ssize_t read_with_timeout(int fd, void *buf, size_t nbyte, int timeout)
 {
 	struct epoll_event fevent, event;
 	int epoll_fd;
@@ -40,11 +41,13 @@ ssize_t read_with_timeout(int fd, void *buf, size_t nbyte, int timeout)
 	if (epoll_fd == -1) {
 		return -1;
 	}
+#ifdef __linux__
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
 	fevent.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLRDHUP;
 #else
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	fevent.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLHUP;
 #endif
 	fevent.data.fd = fd;

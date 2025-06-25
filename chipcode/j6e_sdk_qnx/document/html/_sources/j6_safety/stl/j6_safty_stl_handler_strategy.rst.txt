@@ -114,7 +114,7 @@ ModuleMain_MappedMaskfaultNcfCustomHandle函数的payload信息会携带MappedMo
 J6X透传诊断消息Callback示例介绍
 ----------------------------------------
 
-Acore用户程序可使用Acore提供的诊断接口上报诊断事件，MCU应用程序也可使用SafetyLib提供的接口上报诊断事件，但上报的诊断事件ModuleId范围必须为: 0x0FFF - 0xFFFF，否则将返回异常。
+Acore用户程序可使用Acore提供的诊断接口上报诊断事件，MCU应用程序也可使用SafetyLib提供的接口上报诊断事件，但上报的诊断事件ModuleId范围必须为: 0x1FFF - 0xFFFF，否则将返回异常。
 
 这些上报的诊断消息会统一映射到ModuleMain_MappedCustomerNcfCustomHandle函数，用户可根据需要实现诊断消息处理。诊断消息提供最大16个字节的payload空间供用户使用，函数如下:
 

@@ -135,20 +135,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,			    // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[HIRIGE_GM24F100D12_S2R0T8E7] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[HIRIGE_GM24F60D12_S2R0T8E7] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 	[BRANDY_GM24F103D12_S2R8T0E6] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
@@ -162,13 +148,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0x57,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[LCE_GM24F60D12_S2R8T0E6] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
 };
 
@@ -192,14 +171,10 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 				&emode_data[HIKVISION_M24F100D12_S2R8T0E6]),
 	SENSOR_EMADD(HIKVISION_M24F60D12_S2R8T0E6, "0.0.1", "lib_CH-OX3GB-O060+038-L.so", "0.23.7.28",
 				&emode_data[HIKVISION_M24F60D12_S2R8T0E6]),
-	SENSOR_EMADD(HIRIGE_GM24F100D12_S2R0T8E7, "0.0.1", "lib_OX3C_H100_JetourD01.so", "2.24.9.30", &emode_data[HIRIGE_GM24F100D12_S2R0T8E7]),
-	SENSOR_EMADD(HIRIGE_GM24F60D12_S2R0T8E7, "0.0.1", "lib_OX3C_H60_JetourD01.so", "2.24.9.30", &emode_data[HIRIGE_GM24F60D12_S2R0T8E7]),
 	SENSOR_EMADD(BRANDY_GM24F103D12_S2R8T0E6, "0.0.1", "lib_CL-OX3GB-L103+067-L.so", "0.23.3.17",
 				&emode_data[BRANDY_GM24F103D12_S2R8T0E6]),
 	SENSOR_EMADD(BRANDY_GM24F60D12_S2R8T0E6, "0.0.1", "lib_CL-OX3GB-L060+039-L.so", "0.23.3.17",
 				&emode_data[BRANDY_GM24F60D12_S2R8T0E6]),
-	SENSOR_EMADD(LCE_GM24F60D12_S2R8T0E6, "0.0.1", "lib_COX3CGB_pwl12_OF_Fov99.so", "0.22.12.15",
-				&emode_data[LCE_GM24F60D12_S2R8T0E6]),
 	SENSOR_EMEND()
 };
 
@@ -731,18 +706,15 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	turning_data->sensor_data.analog_gain_max = 1024*8192;
 	turning_data->sensor_data.digital_gain_max = 1024*8192;
 	if (sensor_info->extra_mode == (uint32_t)SUNNY_GM24F60D12_S2R5T8E3 ||
-		sensor_info->extra_mode == (uint32_t)HIRIGE_GM24F60D12_S2R0T8E7 ||
 		sensor_info->extra_mode == (uint32_t)GALAXY_GM24F100D12_S2R5T8E3 ||
 		sensor_info->extra_mode == (uint32_t)LCE_GM24F103D12_S2T0E6 ||
 		sensor_info->extra_mode == (uint32_t)LCE_GM24F60D12_S2T0E6 ||
-		sensor_info->extra_mode == (uint32_t)LCE_GM24F60D12_S2R8T0E6 ||
 		sensor_info->extra_mode == (uint32_t)HIKVISION_M24F60D12_S2R8T0E6 ||
 		sensor_info->extra_mode == (uint32_t)BRANDY_GM24F103D12_S2R8T0E6 ||
 		sensor_info->extra_mode == (uint32_t)BRANDY_GM24F60D12_S2R8T0E6) {
 		turning_data->sensor_data.exposure_time_min = DCG_LINE_MIN_GALAXY;
 	} else if (sensor_info->extra_mode == (uint32_t)OFILM_GM24F106D12_S2R3T0E6 ||
 		sensor_info->extra_mode == (uint32_t)SUNNY_GM24F100D12_S2R5T8E3 ||
-		sensor_info->extra_mode == (uint32_t)HIRIGE_GM24F100D12_S2R0T8E7 ||
 		sensor_info->extra_mode == (uint32_t)HIKVISION_M24F100D12_S2R8T0E6) {
 		turning_data->sensor_data.exposure_time_min = DCG_LINE_MIN_NIO;
 	} else {
@@ -1195,8 +1167,8 @@ static int32_t sensor_x3c_pwl_init(sensor_info_t *sensor_info)
 	int32_t setting_size, tmp = 0;
 
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND || 1) {
-		vin_info("port:%02d now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND) {
+		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx3c_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			      SENSOR_REG_WIDTH,
@@ -1530,16 +1502,8 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 			extra_mode[sensor_info->port] = SUNNY_GM24F60D12_S2R5T8E3;
 			vin_info("The pre awb ratio is OX3GB-O060+038\n");
 			break;
-		case HIRIGE_GM24F60D12_S2R0T8E7:
-			extra_mode[sensor_info->port] = HIRIGE_GM24F60D12_S2R0T8E7;
-			vin_info("The pre awb ratio is OX3GB-O060+038\n");
-			break;
 		case SUNNY_GM24F100D12_S2R5T8E3:
 			extra_mode[sensor_info->port] = SUNNY_GM24F100D12_S2R5T8E3;
-			vin_info("The pre awb ratio is default\n");
-			break;
-		case HIRIGE_GM24F100D12_S2R0T8E7:
-			extra_mode[sensor_info->port] = HIRIGE_GM24F100D12_S2R0T8E7;
 			vin_info("The pre awb ratio is default\n");
 			break;
 		case SENSING_GM27F216D12_S0R0T8E5:
@@ -1548,10 +1512,6 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 			break;
 		case LCE_GM24F103D12_S2T0E6:
 			extra_mode[sensor_info->port] = LCE_GM24F103D12_S2T0E6;
-			vin_info("The pre awb ratio is default\n");
-			break;
-		case LCE_GM24F60D12_S2R8T0E6:
-			extra_mode[sensor_info->port] = LCE_GM24F60D12_S2R8T0E6;
 			vin_info("The pre awb ratio is default\n");
 			break;
 		case SENSING_GM24F106D12_S0R0T8E5:
@@ -1820,9 +1780,7 @@ static int32_t get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
 
 	if (si->extra_mode == SENSING_GM27F216D12_S0R0T8E5) {
 		strncpy(sp->version, VERSION_SENSING, sizeof(sp->version));
-	} else if ((si->extra_mode == SUNNY_GM24F100D12_S2R5T8E3) ||
-				(si->extra_mode == LCE_GM24F60D12_S2R8T0E6) ||
-					(si->extra_mode == HIRIGE_GM24F100D12_S2R0T8E7)) {
+	} else if (si->extra_mode == SUNNY_GM24F100D12_S2R5T8E3) {
 		strncpy(sp->version, VERSION_OF_OVX3C, sizeof(sp->version));
 	}
 
@@ -1873,7 +1831,6 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 	if (extra_mode[port] == (int32_t)LCE_GM24F103D12_S2T0E6 ||
 		extra_mode[port] == (int32_t)OFILM_GM24F106D12_S2R3T0E6 ||
 		extra_mode[port] == (int32_t)SUNNY_GM24F100D12_S2R5T8E3 ||
-		extra_mode[port] == (int32_t)HIRIGE_GM24F100D12_S2R0T8E7 ||
 		extra_mode[port] == (int32_t)HIKVISION_M24F100D12_S2R8T0E6 ||
 		extra_mode[port] == (int32_t)BRANDY_GM24F103D12_S2R8T0E6) {
 		awb_alight[0] =
@@ -1888,8 +1845,6 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 		awb_d65[1] = LCE100_D65_SPD_RGAIN / LCE100_D65_LPD_RGAIN;
 	} else if (extra_mode[port] == (int32_t)LCE_GM24F60D12_S2T0E6 ||
 		extra_mode[port] == (int32_t)SUNNY_GM24F60D12_S2R5T8E3 ||
-		extra_mode[port] == (int32_t)LCE_GM24F60D12_S2R8T0E6 ||
-		extra_mode[port] == (int32_t)HIRIGE_GM24F60D12_S2R0T8E7 ||
 		extra_mode[port] == (int32_t)HIKVISION_M24F60D12_S2R8T0E6 ||
 		extra_mode[port] == (int32_t)BRANDY_GM24F60D12_S2R8T0E6) {
 		awb_alight[0] =
@@ -2257,14 +2212,12 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 		lcg_vs_ratio = OVX3C_LCG_VS_RATIO_SN60;
 	}
 	if (extra_mode[port] == (int32_t)SUNNY_GM24F60D12_S2R5T8E3 ||
-		extra_mode[port] == (int32_t)HIRIGE_GM24F60D12_S2R0T8E7 ||
 		extra_mode[port] == (int32_t)HIKVISION_M24F60D12_S2R8T0E6) {
 		hcg_lcg_ratio = OVX3C_HCG_LCG_RATIO_HK60;
 		lcg_spd_ratio = OVX3C_LCG_SPD_RATIO_HK60;
 		lcg_vs_ratio = OVX3C_LCG_VS_RATIO_HK60;
 	}
 	if (extra_mode[port] == (int32_t)LCE_GM24F103D12_S2T0E6 ||
-		extra_mode[port] == (int32_t)LCE_GM24F60D12_S2R8T0E6 ||
 		extra_mode[port] == (int32_t)OFILM_GM24F106D12_S2R3T0E6 ||
 		extra_mode[port] == (int32_t)SUNNY_GM24F100D12_S2R5T8E3 ||
 		extra_mode[port] == (int32_t)HIKVISION_M24F100D12_S2R8T0E6 ||

@@ -18,6 +18,7 @@
 #include <sync.h>
 #include <linux/refcount.h>
 #if !defined _LINUX_RPMSG_H
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct kref {
 	refcount_t refcount;
 };
@@ -29,11 +30,13 @@ struct kref {
  * kref_init - initialize object.
  * @kref: object in question.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline void kref_init(struct kref *kref)
 {
 	refcount_set(&kref->refcount, 1);
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline unsigned int kref_read(struct kref *kref)
 {
 	return refcount_read(&kref->refcount);
@@ -43,6 +46,7 @@ static inline unsigned int kref_read(struct kref *kref)
  * kref_get - increment refcount for object.
  * @kref: object.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline void kref_get(struct kref *kref)
 {
 	refcount_inc(&kref->refcount);
@@ -65,6 +69,7 @@ static inline void kref_get(struct kref *kref)
  * memory.  Only use the return value if you want to see if the kref is now
  * gone, not present.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline int kref_put(struct kref *kref, void (*release)(struct kref *kref))
 {
 	if (refcount_dec_and_test(&kref->refcount)) {

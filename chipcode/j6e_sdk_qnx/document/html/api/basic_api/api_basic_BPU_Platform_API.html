@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -395,6 +395,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -475,14 +482,14 @@
 <h2 id="bpuapi"><span class="section-number">1.2.1. </span>BPU控制API数据描述<a class="headerlink" href="#bpuapi" title="Link to this heading">¶</a></h2>
 <section id="bpu-core">
 <h3 id="bpu-core"><span class="section-number">1.2.1.1. </span>BPU Core类型定义<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">cnn_core_type</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">CORE_TYPE_UNKNOWN</span><span class="p">,</span>
 <span class="w">    </span><span class="n">CORE_TYPE_4PE</span><span class="p">,</span>
 <span class="w">    </span><span class="n">CORE_TYPE_1PE</span><span class="p">,</span>
 <span class="w">    </span><span class="n">CORE_TYPE_2PE</span><span class="p">,</span>
 <span class="w">    </span><span class="n">CORE_TYPE_ANY</span><span class="p">,</span>
 <span class="w">    </span><span class="n">CORE_TYPE_INVALID</span><span class="p">,</span>
-<span class="p">};</span>
+<span class="p">}</span><span class="w"> </span><span class="n">hb_bpu_core_type_t</span><span class="p">;</span>
 </pre></div>
 </div>
 <table>
@@ -656,6 +663,7 @@
 <p>#define BPU_BUSY -9 //忙错误</p>
 <p>#define BPU_CANCEL -10 //取消</p>
 <p>#define BPU_UNKNOW -11 //未知错误</p>
+<p>#define BPU_IOCTL -12 //ioctl 错误</p>
 </section>
 </section>
 

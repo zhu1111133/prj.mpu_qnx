@@ -17,9 +17,9 @@
 #include <tee_api_defines.h>
 #include <tee_api_types.h>
 #include <tee/tee_cryp_utl.h>
-
+#ifndef CFG_USE_MINI_HSM
 #include <drvcrypt.h>
-
+#endif
 #define COFACTOR 4
 
 static c448_error_t oneshot_hash(uint8_t *out, size_t outlen,

@@ -13,9 +13,9 @@
 #include <sys/slogcodes.h>
 
 /* see memchunk_global_usr_init() */
-#define MEMCHUNK_PRE_ALLOC   ( 1 << 0)
-#define MEMCHUNK_FIXED       ( 2 << 0)
-#define MEMCHUNK_FIXED_WEAK  ( 3 << 0)
+#define MEMCHUNK_PRE_ALLOC   ( 1 << 0 )
+#define MEMCHUNK_FIXED       ( 1 << 1 )
+#define MEMCHUNK_FIXED_WEAK  ( 1 << 2 )
 
 typedef union MemchunkEntry {
     union MemchunkEntry        *link;
@@ -131,7 +131,7 @@ extern int memchunk_use( void );
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL$ $Rev$")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/pci/mainline/lib/public/pci/memchunk.h $ $Rev: 999484 $")
 #endif
 
 #endif

@@ -37,6 +37,7 @@
 
 #define CONFIG_INDEX_INIT ( \
 		EMBEDDED_MODE | \
+		EMBEDDED_DATA | \
 		TEST_PATTERN | \
 		FLIP | \
 		MIRROR \
@@ -95,9 +96,11 @@ static int32_t sensor_config_index_mirror_setting(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_embed_setting(sensor_info_t *sensor_info);
+static int32_t sensor_config_index_embed_data_setting(sensor_info_t *sensor_info);
 
 static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	[B_EMBEDDED_MODE] = sensor_config_index_embed_setting,
+	[B_EMBEDDED_DATA] = sensor_config_index_embed_data_setting,
 	[B_TEST_PATTERN] = sensor_config_index_test_pattern,
 	[B_FLIP] = sensor_config_index_filp_setting,
 	[B_MIRROR] = sensor_config_index_mirror_setting,
@@ -347,32 +350,106 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 static int32_t sensor_config_index_embed_setting(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK;
-	int32_t setting_size = 0;
-	uint32_t *pdata = NULL;
+	int32_t emb_row, emb_en_set, emb_row_set;
 	uint32_t bus = sensor_info->bus_num;
 	uint32_t sensor_addr = sensor_info->sensor_addr;
-	int32_t serial_type = -1;
+	uint32_t emb_regs_set[sizeof(ar0820_enalbe_embedded)/sizeof(uint32_t)];
+	int32_t setting_size = sizeof(ar0820_enalbe_embedded)/sizeof(uint32_t)/2;
+	uint32_t *pdata = emb_regs_set;
 
-	serial_type = vin_sensor_emode_parse(sensor_info, 'S');
-	if (serial_type < 0) {
-		vin_err("serial_type emode parse fail!!!\n");
-		ret = serial_type;
+	if (SENSOR_CONFIG_ISEN(sensor_info, EMBEDDED_DATA)) {
 		return ret;
 	}
-	if (serial_type != MAX9295A) {
-		vin_err("Only MAX9295A support emb!!!\n");
+
+	/* embedded mode 0: front emb */
+	ret = sensor_param_parse(sensor_info, "sensor_debug/emb_row", ISINT, &emb_row);
+	if ((ret < 0) || (emb_row == 2))  {
+		emb_row = 2;
+		emb_row_set = 0x0000;
+	} else if (emb_row == 4) {
+		emb_row_set = 0x0004;
+	} else if (emb_row == 8) {
+		emb_row_set = 0x0008;
+	} else if (emb_row == 16) {
+		emb_row_set = 0x000c;
+	} else {
+		vin_err("ar0820 embed data front %d row: not support\n", emb_row);
 		return -1;
 	}
-	vin_info("ar0820 embeddata enable\n");
-	pdata = ar0820_enalbe_embedded;
-	setting_size = sizeof(ar0820_enalbe_embedded)/sizeof(uint32_t)/2;
-	vin_info("emb settint!\n");
+	emb_en_set = 0x0100;
+
+	vin_info("ar0820 embed data front %d row: set 0x%x 0x%x\n",
+		emb_row, emb_en_set, emb_row_set);
+	memcpy(emb_regs_set, ar0820_enalbe_embedded, sizeof(emb_regs_set));
+	emb_regs_set[1] = emb_en_set;
+	emb_regs_set[3] = emb_row_set;
 	ret = vin_write_array(bus, sensor_addr, REG16_VAL16, setting_size, pdata);
 	if (ret < 0)
-		vin_err("write register error\n");
-	vin_info("ar0820 embeddata enable done\n");
+		vin_err("write ar0820_enalbe_embedded register error\n");
 	return ret;
 }
+
+static int32_t sensor_config_index_embed_data_setting(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	int32_t emb_data = 0, emb_row, emb_en_set, emb_row_set;
+	uint32_t bus = sensor_info->bus_num;
+	uint32_t sensor_addr = sensor_info->sensor_addr;
+	uint32_t emb_regs_set[sizeof(ar0820_enalbe_embedded)/sizeof(uint32_t)];
+	int32_t setting_size = sizeof(ar0820_enalbe_embedded)/sizeof(uint32_t)/2;
+	uint32_t *pdata = emb_regs_set;
+	const char *emb_desp = "";
+
+	if (!SENSOR_CONFIG_ISEN(sensor_info, EMBEDDED_MODE)) {
+		vin_warn("ar0820 embed data not enable: ignore\n");
+		return ret;
+	}
+
+	/* embedded mode 1: front + back emb */
+	ret = sensor_param_parse(sensor_info, "sensor_debug/emb_row", ISINT, &emb_row);
+	if ((ret < 0) || (emb_row == 4))  {
+		emb_row = 4;
+		emb_row_set = 0x0000;
+		emb_desp = "2+2";
+	} else if (emb_row == 6) {
+		emb_row_set = 0x0001;
+		emb_desp = "2+4";
+	} else if (emb_row == 7) {
+		emb_row = 6;
+		emb_row_set = 0x0004;
+		emb_desp = "4+2";
+	} else if (emb_row == 8) {
+		emb_row_set = 0x0005;
+		emb_desp = "4+4";
+	} else if (emb_row == 10) {
+		emb_row_set = 0x0008;
+		emb_desp = "8+2";
+	} else if (emb_row == 12) {
+		emb_row_set = 0x0009;
+		emb_desp = "8+4";
+	} else if (emb_row == 18) {
+		emb_row_set = 0x000c;
+		emb_desp = "16+2";
+	} else if (emb_row == 20) {
+		emb_row_set = 0x000d;
+		emb_desp = "16+4";
+	} else {
+		vin_err("ar0820 embed data front+back %d row: not support\n", emb_row);
+		return -1;
+	}
+	emb_en_set = 0x0180;
+
+	vin_info("ar0820 embed data front+back %d row %s: set 0x%x 0x%x\n",
+		emb_row, emb_desp, emb_en_set, emb_row_set);
+	memcpy(emb_regs_set, ar0820_enalbe_embedded, sizeof(emb_regs_set));
+	emb_regs_set[1] = emb_en_set;
+	emb_regs_set[3] = emb_row_set;
+	ret = vin_write_array(bus, sensor_addr, REG16_VAL16, setting_size, pdata);
+	if (ret < 0)
+		vin_err("write ar0820_enalbe_embedded register error\n");
+	return ret;
+}
+
 static struct timespec diff_timespec(const struct timespec *time1,
 		const struct timespec *time0)
 {

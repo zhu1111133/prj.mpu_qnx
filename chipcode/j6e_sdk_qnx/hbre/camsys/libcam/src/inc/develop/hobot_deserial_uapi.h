@@ -102,21 +102,6 @@ typedef enum deserial_op_type_e {
 	DES_OP_TYPE_MAX,
 } deserial_op_type_t;
 
-#ifdef __QNX__
-enum deseial_op_state_e {
-	DES_OP_STATE_DEFAULT = 0,
-	DES_OP_STATE_WAIT,
-	DES_OP_STATE_DOING_NOWAIT,
-	DES_OP_STATE_DOING,
-	DES_OP_STATE_ONGING,
-	DES_OP_STATE_DONE,
-	DES_OP_STATE_ERROR,
-	DES_OP_STATE_FINISH,
-	DES_OP_STATE_CANCEL,
-	DES_OP_STATE_NOP_WAKE,
-	DES_OP_STATE_MAX,
-};
-#endif
 /**
  * @struct deserial_op_info_s
  * deserial device operation info struct
@@ -125,10 +110,6 @@ enum deseial_op_state_e {
 typedef struct deserial_op_info_s {
 	int32_t type;
 	int32_t data;
-#ifdef __QNX__
-	uint32_t op_state;
-	void *op_info;
-#endif
 	int32_t reserved[2];
 } deserial_op_info_t;
 
@@ -149,7 +130,6 @@ typedef struct deserial_op_info_s {
 #define DESERIAL_STATE_CHECK    _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 12U, uint32_t)
 #define DESERIAL_STATE_CONFIRM  _IOW((uint32_t)DESERIAL_IOC_MAGIC, 13U, uint32_t)
 #define DESERIAL_STATE_CLEAR    _IOW((uint32_t)DESERIAL_IOC_MAGIC, 14U, uint32_t)
-#define DESERIAL_STREAM_ONGOING _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 15U, uint32_t)
 
 /**
  * @def DESERIAL_IONAMES
@@ -171,7 +151,6 @@ typedef struct deserial_op_info_s {
 	"DESERIAL_STATE_CHECK", \
 	"DESERIAL_STATE_CONFIRM", \
 	"DESERIAL_STATE_CLEAR", \
-	"DESERIAL_STREAM_ONGOING", \
 }
 #endif /* HOBOT_MCU_CAMSYS */
 

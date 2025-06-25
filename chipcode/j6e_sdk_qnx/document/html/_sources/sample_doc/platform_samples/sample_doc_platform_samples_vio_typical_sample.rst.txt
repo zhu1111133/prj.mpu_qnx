@@ -36,29 +36,6 @@ vio typical sample
 
 sample代码位置在SDK工程目录 ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample``。
 
-目录结构如下：
-
-.. code-block:: bash
-
-    vio_typical_sample/
-        ├── Kconfig
-        ├── Makefile
-        ├── Makefile.in
-        ├── cfg                              # JSON files
-        ├── lib                              # dynamic libraries
-        |   ├── libhbucp.so
-        |   └── ...
-        ├── res
-        |   └── fcos.hbm                     # model hbm file
-        └── src
-            ├── include
-            ├── utils                        # utility codes
-            |   ├── bpu_dnn.cpp
-            |   ├── codec_common.cpp
-            |   └── ...
-            ├── vio_complex_sample.c       # core code
-            ├── run_vio_typical_sample.sh  # sample execution script
-            └── Makefile
 
 
 根目录包含 ``Kconfig`` 和外部接口的 ``Makefile``， ``Kconfig`` 用于控制本sample是否加入整体编译；
@@ -971,9 +948,6 @@ sample编译依赖的库：
 
 	LIBS += -lbpu -ldnn -lopencv_world -lhlog -lhbucp
 
-.. note::
-
-    当前本sample中使用的dnn版本： **ucp_j6-v3.0.6_daily040101815**
 
 使能MM&Codec编译依赖的库：
 
@@ -995,7 +969,7 @@ sample编译依赖的库：
     # 编译本sample:
     bdm libvio-typical-sample
     # 输出文件:
-    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample
 
 
 运行
@@ -1065,7 +1039,7 @@ Matrix 6E/M
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/run_vio_typical_sample.sh
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/run_vio_typical_sample.sh
 
 或使用完整指令：
 
@@ -1122,7 +1096,7 @@ Matrix 6E/M
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/run_vio_typical_sample.sh
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/run_vio_typical_sample.sh
 
 需要注意的是，连hobot player的时候，目前只能看到7V的图。如果想看后面4V，可以先启动后面4V的脚本，再启动7V的脚本。
 

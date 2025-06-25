@@ -26,7 +26,7 @@
 //
 // Get the current time from the RTC chip.
 //
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]## violation reason SYSSW_V_8.7_04 
 unsigned long rtc_time(void)
 {
     return rtc_time_none();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2022, BlackBerry Limited.
+ * Copyright 2022, 2024, BlackBerry Limited.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -42,7 +42,7 @@ static void dump_hex(_Uint8t *data, _Uint8t len)
     kprintf("\n");
 }
 
-const void *get_guid_str(EFI_GUID *guid)
+static const void *get_guid_str(EFI_GUID *guid)
 {
     static char guid_str[120];
 

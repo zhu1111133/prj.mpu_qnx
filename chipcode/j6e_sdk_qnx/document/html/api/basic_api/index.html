@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -342,6 +342,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -604,9 +611,11 @@
 <li class="toctree-l3"><a class="reference internal" href="api_basic_hbmem.html#hb-mem-dec-user-consume-cnt">1.5.3.77. hb_mem_dec_user_consume_cnt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api_basic_hbmem.html#hb-mem-inc-user-consume-cnt-with-vaddr">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api_basic_hbmem.html#hb-mem-dec-user-consume-cnt-with-vaddr">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_basic_hbmem.html#hb-mem-set-buf-rw-permission">1.5.3.80. hb_mem_set_buf_rw_permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_basic_hbmem.html#hb-mem-set-buf-gid">1.5.3.81. hb_mem_set_buf_gid</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_hbmem.html#id19">1.5.4. Hbmem返回值</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_hbmem.html#id21">1.5.4. Hbmem返回值</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api_basic_hbmem.html#hbmem-alloc-att">1.5.5. Hbmem内存分配属性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api_basic_hbmem.html#hbmem-graphic-buffer-format">1.5.6. Hbmem graphic buffer format</a></li>
 </ul>
@@ -614,21 +623,21 @@
 <li class="toctree-l1"><a class="reference internal" href="api_basic_ota.html">1.6. J6X OTA API介绍</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#id1">1.6.1. 动态库接口错误码列表</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-list">1.6.2. Interface List</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otainitlib">1.6.3. Interface: otaInitLib</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otadeinitlib">1.6.4. Interface: otaDeinitLib</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetlibversion">1.6.5. Interface: otaGetLibVersion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otarequeststart">1.6.6. Interface: otaRequestStart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetresult">1.6.7. Interface: otaGetResult</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetprogress">1.6.8. Interface: otaGetProgress</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetupdatingimagename">1.6.9. Interface: otaGetUpdatingImageName</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetsysversion">1.6.10. Interface: otaGetSysVersion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetpartition">1.6.11. Interface: otaGetPartition</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otasetpartition">1.6.12. Interface: otaSetPartition</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetownerflag">1.6.13. Interface: otaGetOwnerFlag</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otamarkotasuccessful">1.6.14. Interface: otaMarkOTASuccessful</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otacheckupdate">1.6.15. Interface: otaCheckUpdate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otaclearflags">1.6.16. Interface: otaClearFlags</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otapartitionsync">1.6.17. Interface: otaPartitionSync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otainitlib">1.6.3. Interface： otaInitLib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otadeinitlib">1.6.4. Interface： otaDeinitLib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetlibversion">1.6.5. Interface： otaGetLibVersion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otarequeststart">1.6.6. Interface： otaRequestStart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetresult">1.6.7. Interface： otaGetResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetprogress">1.6.8. Interface： otaGetProgress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetupdatingimagename">1.6.9. Interface： otaGetUpdatingImageName</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetsysversion">1.6.10. Interface： otaGetSysVersion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetpartition">1.6.11. Interface： otaGetPartition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otasetpartition">1.6.12. Interface： otaSetPartition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otagetownerflag">1.6.13. Interface： otaGetOwnerFlag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otamarkotasuccessful">1.6.14. Interface： otaMarkOTASuccessful</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otacheckupdate">1.6.15. Interface： otaCheckUpdate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otaclearflags">1.6.16. Interface： otaClearFlags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_basic_ota.html#interface-otapartitionsync">1.6.17. Interface： otaPartitionSync</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api_basic_boardinfo.html">1.7. Boardinfo API 介绍</a><ul>

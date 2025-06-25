@@ -330,7 +330,7 @@ Int32 jdi_release()
 #ifdef JPU_USE_MUTEX_IN_KERNEL_SPACE
 		uint32_t size = (uint32_t)JDI_INSTANCE_POOL_SIZE;
 #else
-		uint32_t size = JDI_INSTANCE_POOL_TOTAL_SIZE;
+		uint32_t size = (uint32_t)JDI_INSTANCE_POOL_TOTAL_SIZE;
 #endif
 		if (munmap((void *)jdi->pjip, size) < 0) {
 			JLOG(ERR, "%s <%s:%d> Fail to munmap([error=%s]).\n", FILE_TAG,
@@ -388,7 +388,7 @@ hb_jpu_drv_instance_pool_t *jdi_get_instance_pool()
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-		jdb.virt_addr = (uint64_t)mmap(0, jdb.size, PROT_READ | PROT_WRITE, MAP_SHARED, jdb.fd, 0);
+		jdb.virt_addr = (uint64_t)mmap(0, jdb.size, (int)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE), MAP_SHARED, jdb.fd, 0);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (jdb.virt_addr == (uint64_t)MAP_FAILED) {
 			close(jdb.fd);
@@ -985,7 +985,8 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 	map.size = vb->size;
 	if (jdi_map_ion_phys(inst_idx, &map) == 0) {
 #else
-	map.fd = vb->fd;
+	/* Notes: using shareid to support API */
+	map.fd = vb->share_id;
 	if (jdi_map_ion_fd(inst_idx, &map) == 0) {
 #endif
 		vb->iova = map.iova;
@@ -1096,7 +1097,8 @@ void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
 	map.iova = vb->iova;
 	if (jdi_unmap_ion_phys(&map) == 0) {
 #else
-	map.fd = vb->fd;
+	/* Notes: using shareid to support API */
+	map.fd = vb->share_id;
 	map.iova = vb->iova;
 	if (jdi_unmap_ion_fd(&map) == 0) {
 #endif

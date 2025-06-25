@@ -40,7 +40,7 @@ typedef __signed__ char __s8;
 typedef unsigned char __u8;
 
 typedef __signed__ short __s16;
-typedef unsigned short __u16;
+/* typedef unsigned short __u16; */
 
 typedef __signed__ int __s32;
 /* typedef unsigned int __u32; */
@@ -62,7 +62,9 @@ typedef __signed__ int __s32;
 #define false 0
 #endif
 
-#define BITS_PER_BYTE		8
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
+/* #undef BITS_PER_BYTE */
+/* #define BITS_PER_BYTE		8 */
 /* #define __KERNEL_DIV_ROUND_UP(n, d) (((n) + (d) - 1) / (d)) */
 /* #define DIV_ROUND_UP __KERNEL_DIV_ROUND_UP */
 #define BITS_PER_TYPE(type) (sizeof(type) * BITS_PER_BYTE)

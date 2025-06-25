@@ -4,9 +4,11 @@
  *             Copyright 2024 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
+#include "osal_log_ctx.h"
 #include "rtc-j6.h"
 
 extern int32_t j6_rtc_probe(struct platform_device *pdev);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char **argv)
 {
 	struct platform_device *pdev = NULL;

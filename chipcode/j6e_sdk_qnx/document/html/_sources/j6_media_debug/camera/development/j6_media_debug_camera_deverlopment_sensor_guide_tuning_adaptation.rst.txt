@@ -21,7 +21,7 @@ tuning适配
   
   - 填充并下发tuning参数，主要结构为: sensor_turning_data_t
   
-  - 定义详见: hbre/camsys/libcam/src/inc/develop/camera_mod_sensor_data.h
+  - 定义详见: hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h
 
 - 主要需填充的点有:
 
@@ -163,7 +163,7 @@ tools/viotool/tuning_tool/scripts/tuning_menu.sh
 
    /app/utils/tuning_tool/scripts/run_tuning.sh
 
-   Hostname: hobot
+   Hostname: localhost
    Folder: matrix
    >> please select item by 1-7:
     @ 1 - AR0233_RGGB

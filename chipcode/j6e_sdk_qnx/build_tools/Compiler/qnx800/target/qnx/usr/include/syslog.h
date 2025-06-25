@@ -192,7 +192,7 @@ void	closelog (void);
 void	openlog (const char *, int, int);
 int		setlogmask (int);
 void	syslog (int, const char *, ...) __attribute__((__format__(__printf__, 2, 3)));
-void	vsyslog (int, const char *, __NTO_va_list);
+void	vsyslog (int, const char *, __NTO_va_list) __attribute__((__format__(__printf__, 2, 0)));
 
 __END_DECLS
 

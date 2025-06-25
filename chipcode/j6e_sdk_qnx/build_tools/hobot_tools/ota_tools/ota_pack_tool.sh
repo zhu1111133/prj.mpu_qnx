@@ -1,6 +1,18 @@
 #!/bin/bash
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+export OTA_OUT_BUILD='y'
+export PATH=${SCRIPT_DIR}:$PATH
+export OTA_TOOLS_DIR=${SCRIPT_DIR}
+export HR_TOP_DIR=${SCRIPT_DIR}
+export DEPLOY_OTAPACK_DIR=${SCRIPT_DIR}/out/ota_deploy
+export PRODUCT_OTA_DIR=${SCRIPT_DIR}/out/ota_packages
+export OTA_CONFIG_FILE=${SCRIPT_DIR}/part_ota_cmd.json
+export OUTPUT_LOG_DIR=${SCRIPT_DIR}/out/log
+export ENV_CONFIG_FILE=${SCRIPT_DIR}/part_env.json
+export PRODUCT_IMAGE_DIR=
+
+mkdir -p ${OUTPUT_LOG_DIR}
 
 function print_help() {
     echo "Usage: $0 [OPTIONS]..."
@@ -11,7 +23,7 @@ function print_help() {
     echo "       Generate OTA package by source dir or img_packages."
     echo "       <pack_type>: middleware, app, sys, full ... etc."
     echo "       <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir."
-    echo "       (e.g.)run \"$0 -c app -d /root/app/app.img\"."
+    echo "       (e.g.)run \"$0 -c app -d /root/app/\"."
     echo "       (e.g.)run \"$0 -c sys -d /root/img_packages/\""
     echo "  -i, -inc <pack_type> -old <old_pkg> -new <new_pkg>"
     echo "       Create an incremental OTA package."
@@ -31,20 +43,14 @@ function unpack()
     fi
     echo "unpack \"$ota_file\" to \"${SCRIPT_DIR}/out/ota_unpack\""
     ${SCRIPT_DIR}/mk_otapackage.py unpack \
-        --ota_pkg $ota_file \
-        --out_dir "${SCRIPT_DIR}/out/ota_unpack"
+        --ota_pkg $ota_file
 }
 
 function repack()
 {
     echo "repack from \"${SCRIPT_DIR}/out/ota_unpack\""
     ${SCRIPT_DIR}/mk_otapackage.py repack \
-        --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-        --ota_process ${SCRIPT_DIR}/out/ota_unpack/ota_process \
-        --image_dir "${SCRIPT_DIR}/out/ota_unpack" \
-        --prepare_dir "${SCRIPT_DIR}/out/ota_deploy" \
-        --sign_key ${SCRIPT_DIR}/private_key.pem \
-        --out_dir "${SCRIPT_DIR}/out/ota_repack"
+        --image_dir "${SCRIPT_DIR}/out/ota_unpack"
 }
 
 function mk_ota_pack()
@@ -56,91 +62,54 @@ function mk_ota_pack()
         "sys")
             echo "create all_in_one.zip"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
         "full")
             echo "create all_in_one_full.zip and all_in_one_full_signed.zip"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
 
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
         "app")
             echo "create app.zip "
-            extension="${source_dir##*.}"
-            if [ ! X"img" == X$extension ]; then
-                echo "should use -d path_to_app.img"
-                return 1;
-            fi
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --app_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
         "middleware")
             echo "create middleware.zip "
-            extension="${source_dir##*.}"
-            if [ ! X"img" == X$extension ]; then
-                echo "should use -d path_to_middleware.img"
-                return 1;
-            fi
             ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --middleware_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
         "clone")
 			echo "create clone.zip "
-			mk_otapackage.py pkg_signed_clone \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py clone_pkg_signed \
+				--image_dir "${PRODUCT_IMAGE_DIR}/"
 			;;
         "mcu")
             echo "create mcu_all_in_one.zip"
             ${SCRIPT_DIR}/mk_otapackage.py mcu_pkg \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
         "mcu_signed")
             echo "create mcu_all_in_one.zip"
             ${SCRIPT_DIR}/mk_otapackage.py mcu_pkg_signed \
-                --ota_process "${SCRIPT_DIR}/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir ${source_dir} \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --image_dir ${source_dir}
             ;;
+        "non_pcv")
+            echo "create all_in_one_full_non_pcv.zip and mcu_non_pcv.zip"
+            ${SCRIPT_DIR}/mk_otapackage.py non_pcv \
+                --image_dir ${source_dir}
+            ;;
+        "non_pcv_signed")
+            echo "create mcu_all_in_one.zip"
+            echo "create all_in_one_full_non_pcv.zip and mcu_non_pcv.zip"
+            ${SCRIPT_DIR}/mk_otapackage.py non_pcv_signed \
+                --image_dir ${source_dir}
+            ;;
+
+
         *)
             echo "Error: Invalid package type specified: $pack_type"
             return 1
@@ -161,6 +130,8 @@ function mk_inc_pack()
         local tgt_pkg_name="all_in_one_signed.zip"
     elif [ $pack_type = "full" ]; then
         local tgt_pkg_name="all_in_one_full_signed.zip"
+    elif [ $pack_type = "non_pcv" ]; then
+        local tgt_pkg_name="all_in_one_full_signed_non_pcv.zip"
     else
         local tgt_pkg_name="${pack_type}.zip"
     fi
@@ -179,67 +150,33 @@ function mk_inc_pack()
     case "$pack_type" in
         "sys")
             echo "create all_in_one_signed_inc.zip"
-            ${SCRIPT_DIR}/mk_otapackage.py unpack \
-                --ota_pkg "$new_pkg" \
-                --out_dir "${SCRIPT_DIR}/out/deploy/all_in_one_signed_new"
-
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed_inc \
-                --ota_process "${SCRIPT_DIR}/out/deploy/all_in_one_signed_new/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir "${SCRIPT_DIR}/out/deploy/all_in_one_signed_new" \
                 --old_pkg "$old_pkg" \
-                --diffpatch_dir "${SCRIPT_DIR}" \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --ota_pkg "$new_pkg"
             ;;
         "full")
             echo "create all_in_one_full_signed_inc.zip"
-            ${SCRIPT_DIR}/mk_otapackage.py unpack \
-                --ota_pkg "$new_pkg" \
-                --out_dir "${SCRIPT_DIR}/out/deploy/all_in_one_full_signed_new"
-
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed_inc \
-                --ota_process "${SCRIPT_DIR}/out/deploy/all_in_one_full_signed_new/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --image_dir "${SCRIPT_DIR}/out/deploy/all_in_one_full_signed_new" \
                 --old_pkg "$old_pkg" \
-                --diffpatch_dir "${SCRIPT_DIR}" \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --ota_pkg "$new_pkg"
             ;;
         "app")
             echo "create app_inc.zip"
-            ${SCRIPT_DIR}/mk_otapackage.py unpack \
-                --ota_pkg "$new_pkg" \
-                --out_dir "${SCRIPT_DIR}/out/deploy/app_new"
-
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg_inc \
-                --ota_process "${SCRIPT_DIR}/out/deploy/app_new/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --app_dir "${SCRIPT_DIR}/out/deploy/app_new/app.img" \
                 --old_pkg "$old_pkg" \
-                --diffpatch_dir "${SCRIPT_DIR}" \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --ota_pkg "$new_pkg"
             ;;
         "middleware")
             echo "create middleware_inc.zip"
-            ${SCRIPT_DIR}/mk_otapackage.py unpack \
-                --ota_pkg "$new_pkg" \
-                --out_dir "${SCRIPT_DIR}/out/deploy/middleware_new"
-
             ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg_inc \
-                --ota_process "${SCRIPT_DIR}/out/deploy/middleware_new/ota_process" \
-                --partition_file "${SCRIPT_DIR}/${GPT_CONFIG##*/}" \
-                --middleware_dir "${SCRIPT_DIR}/out/deploy/middleware_new/middleware.img" \
                 --old_pkg "$old_pkg" \
-                --diffpatch_dir "${SCRIPT_DIR}" \
-                --prepare_dir "${SCRIPT_DIR}/out/deploy/" \
-                --sign_key "${SCRIPT_DIR}/private_key.pem" \
-                --out_dir "${SCRIPT_DIR}/out/ota_packages"
+                --ota_pkg "$new_pkg"
+            ;;
+        "non_pcv")
+            echo "create all_in_one_full_signed_non_pcv_inc.zip"
+            ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed_non_pcv_inc \
+                --old_pkg "$old_pkg" \
+                --ota_pkg "$new_pkg"
             ;;
         *)
             echo "Error: Invalid package type specified: $pack_type"

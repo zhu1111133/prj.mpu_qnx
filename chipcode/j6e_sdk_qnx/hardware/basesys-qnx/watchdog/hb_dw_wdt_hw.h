@@ -35,15 +35,19 @@
 #endif
 
 #ifndef pr_err
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...)	(void)osal_pr_err("[E|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_warn
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...)	(void)osal_pr_warn("[W|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_dbg
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_dbg(fmt, ...)	(void)osal_pr_debug("[D|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_info
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...)	(void)osal_pr_info("[I|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 
@@ -166,20 +170,7 @@ struct hb_wdt_hw {
 	uint16_t moduleid;
 	/**< Module Id of wathchdog hardware, used for stl. */
 #endif
-	/**< The flag describing if watchdog is kept alive. */
-	bool		is_alive;
-	/**< Time describing keepalive function calling. */
-	uint64_t	alive_timeMs;
-	/**< Counts describing keepalive function calling. */
-	uint64_t	alive_count;
 };
-
-static inline uint64_t TIME_GET(void)
-{
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (uint64_t)(ts.tv_sec * 1000 + (ts.tv_nsec + 999999) / 1000000);
-}
 
 /**
  * @NO{S17E05C01U}
@@ -591,32 +582,9 @@ static inline uint32_t hb_wdt_hw_get_timeleft_ms(struct hb_wdt_hw *hw)
  */
 static inline void hb_wdt_hw_restart(struct hb_wdt_hw *hw)
 {
-	uint64_t last_timeMs, now_timeMs, periodMs;
-
-	last_timeMs = hw->alive_timeMs;
-	now_timeMs = TIME_GET();
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	writel(WDOG_COUNTER_RESTART_KICK_VALUE,
 	       hw->regs + WDOG_COUNTER_RESTART_REG_OFFSET);
-
-	periodMs = now_timeMs - last_timeMs;
-	hw->alive_timeMs = now_timeMs;
-	hw->alive_count ++;
-
-	if (!hw->is_alive)
-	{
-		hw->is_alive = true;
-		printf("%s: first keep alive %ld ms, count %ld\n", __func__, now_timeMs, hw->alive_count);
-	}
-	else
-	{
-		if (periodMs > hw->timeout)
-		{
-			printf("%s: period %ld ms over threshold, count %ld\n", __func__, periodMs, hw->alive_count);
-		}
-		// else
-		// 	printf("%s: period %ld ms, count %ld\n", __func__, periodMs, hw->alive_count);
-	}
 }
 
 #endif

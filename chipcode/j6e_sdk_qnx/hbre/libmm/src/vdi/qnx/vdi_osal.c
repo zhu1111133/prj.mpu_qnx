@@ -139,7 +139,7 @@ void LogMsg(Int32 level, const char *format, ...)
 	pthread_mutex_lock(&s_log_mutex);
 #endif
 
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
+	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
 		(double)osal_gettime_us()/1000000.0, getpid(), gettid());
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01

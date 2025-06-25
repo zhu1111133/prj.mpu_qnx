@@ -166,20 +166,20 @@ extern __FORTIFY_FUNCTION void searchenv(
          * than PATH_MAX. PATH_MAX is already known to be an integer
          * constant. */
         if ( __bos_default(__buf) < (size_t)_STDLIB_CHK_H_PATH_MAX ) {
-            return __searchenv_chk_diag(
+            __searchenv_chk_diag(
                     __name,
                     __env_var,
                     __buf,
                     __bos_default(__buf));
         } else {
-            return __searchenv_chk(
+            __searchenv_chk(
                     __name,
                     __env_var,
                     __buf,
                     __bos_default(__buf));
         }
     } else {
-        return __searchenv_alias(__name, __env_var, __buf);
+        __searchenv_alias(__name, __env_var, __buf);
     }
 }
 #endif /* #if defined(__EXT_PCDOS) */

@@ -23,6 +23,7 @@
 #ifndef _PPS_H_
 #define _PPS_H_
 
+#include <ioctl.h>
 #include "osal.h"
 
 #define PPS_VERSION		"5.3.6"
@@ -62,7 +63,7 @@ struct pps_ktime_compat {
 	s32 nsec;
 	u32 flags;
 } __attribute__((packed, aligned(4)));
-#define PPS_TIME_INVALID	(1<<0)	/* used to specify timeout==NULL */
+#define PPS_TIME_INVALID	(1U<<0U)	/* used to specify timeout==NULL */
 
 struct pps_kinfo {
 	u32 assert_sequence;		/* seq. num. of assert event */
@@ -92,14 +93,14 @@ struct pps_kparams {
  */
 
 /* Device/implementation parameters */
-#define PPS_CAPTUREASSERT	0x01	/* capture assert events */
-#define PPS_CAPTURECLEAR	0x02	/* capture clear events */
-#define PPS_CAPTUREBOTH		0x03	/* capture assert and clear events */
+#define PPS_CAPTUREASSERT	0x01U	/* capture assert events */
+#define PPS_CAPTURECLEAR	0x02U	/* capture clear events */
+#define PPS_CAPTUREBOTH		0x03U	/* capture assert and clear events */
 
-#define PPS_OFFSETASSERT	0x10	/* apply compensation for assert event */
-#define PPS_OFFSETCLEAR		0x20	/* apply compensation for clear event */
+#define PPS_OFFSETASSERT	0x10U	/* apply compensation for assert event */
+#define PPS_OFFSETCLEAR		0x20U	/* apply compensation for clear event */
 
-#define PPS_CANWAIT		0x100	/* can we wait for an event? */
+#define PPS_CANWAIT		0x100U	/* can we wait for an event? */
 #define PPS_CANPOLL		0x200	/* bit reserved for future use */
 
 /* Kernel actions */
@@ -107,8 +108,8 @@ struct pps_kparams {
 #define PPS_ECHOCLEAR		0x80	/* feed back clear event to output */
 
 /* Timestamp formats */
-#define PPS_TSFMT_TSPEC		0x1000	/* select timespec format */
-#define PPS_TSFMT_NTPFP		0x2000	/* select NTP format */
+#define PPS_TSFMT_TSPEC		0x1000U	/* select timespec format */
+#define PPS_TSFMT_NTPFP		0x2000U	/* select NTP format */
 
 /*
  * 3.4.4 New functions: disciplining the kernel timebase
@@ -139,8 +140,6 @@ struct pps_bind_args {
 	int edge;	/* selected event type */
 	int consumer;	/* selected kernel consumer */
 };
-
-#include <ioctl.h>
 
 #define PPS_GETPARAMS		_IOR('p', 0xa1, struct pps_kparams)
 #define PPS_SETPARAMS		_IOW('p', 0xa2, struct pps_kparams)

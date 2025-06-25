@@ -28,7 +28,7 @@
 [uid=0 gid=0 dperms=755 type=dir] /
 [uid=0 gid=0 dperms=755 type=dir] /lib
 [uid=0 gid=0 dperms=755 type=dir] /lib/dll
-[uid=0 gid=0 dperms=755 type=dir] /xbin
+[uid=0 gid=0 dperms=755 type=dir] /bin
 [uid=0 gid=0 dperms=755 type=dir] /etc
 
 __DEFAULT_PERMISSIONS__
@@ -42,7 +42,7 @@ etc/profile = {
 
 [uid=0 gid=0 dperms=755 perms=555]
 
-[perms=0555] xbin/start_net.sh=output/build/start_net.sh
+[perms=0555] bin/start_net.sh=output/build/start_net.sh
 
 #############################################
 ### Libraries
@@ -73,181 +73,181 @@ lib/__LIBIPERF__=usr/lib/__LIBIPERF__
 #############################################
 ### Utilities
 #############################################
-xbin/shutdown=sbin/shutdown
-xbin/sync=bin/sync
-xbin/hogs=usr/bin/hogs
-xbin/sqlite3=usr/bin/sqlite3
-xbin/pdebug=usr/bin/pdebug
-xbin/ifconfig=sbin/ifconfig
-xbin/netstat=usr/bin/netstat
-xbin/pci-tool=usr/sbin/pci-tool
-xbin/tracelogger=usr/sbin/tracelogger
-xbin/if_up=usr/sbin/if_up
-xbin/df=bin/df
-xbin/fdisk=sbin/fdisk
-xbin/hostname=bin/hostname
-xbin/use=usr/bin/use
-xbin/mkdosfs=sbin/mkdosfs
-xbin/openssl=usr/bin/openssl
-xbin/umount=bin/umount
-xbin/chkqnx6fs=sbin/chkqnx6fs
-xbin/gawk=usr/bin/gawk
-[type=link] xbin/awk=gawk
-xbin/getfacl=bin/getfacl
-xbin/ntpdate=usr/sbin/ntpdate
-xbin/arp=usr/sbin/arp
-xbin/curl=usr/bin/curl
-xbin/fullpath=usr/bin/fullpath
-xbin/ifmcstat=usr/sbin/ifmcstat
-xbin/ifwatchd=usr/sbin/ifwatchd
-xbin/iperf2=usr/bin/iperf2
-xbin/iperf3=usr/bin/iperf3
-xbin/ndp=usr/sbin/ndp
-xbin/ntp-keygen=usr/sbin/ntp-keygen
-xbin/ntpq=usr/bin/ntpq
-xbin/pfctl=sbin/pfctl
-xbin/route=sbin/route
-xbin/secpolmonitor=bin/secpolmonitor
-xbin/showmount=usr/bin/showmount
-xbin/sntp=bin/sntp
-xbin/sockstat=usr/bin/sockstat
-xbin/stty=bin/stty
-xbin/tcpdump=usr/sbin/tcpdump
-xbin/top=usr/bin/top
-xbin/usb=sbin/usb
-xbin/sysctl=sbin/sysctl
-xbin/slog2info=bin/slog2info
-xbin/vi=bin/vi
-xbin/ldd=usr/bin/ldd
-xbin/less=usr/bin/less
-xbin/slay=bin/slay
-xbin/bsdtar=bin/bsdtar
+bin/shutdown=sbin/shutdown
+bin/sync=bin/sync
+bin/hogs=usr/bin/hogs
+bin/sqlite3=usr/bin/sqlite3
+bin/pdebug=usr/bin/pdebug
+bin/ifconfig=sbin/ifconfig
+bin/netstat=usr/bin/netstat
+bin/pci-tool=usr/sbin/pci-tool
+bin/tracelogger=usr/sbin/tracelogger
+bin/if_up=usr/sbin/if_up
+bin/df=bin/df
+bin/fdisk=sbin/fdisk
+bin/hostname=bin/hostname
+bin/use=usr/bin/use
+bin/mkdosfs=sbin/mkdosfs
+bin/openssl=usr/bin/openssl
+bin/umount=bin/umount
+bin/chkqnx6fs=sbin/chkqnx6fs
+bin/gawk=usr/bin/gawk
+[type=link] bin/awk=gawk
+bin/getfacl=bin/getfacl
+bin/ntpdate=usr/sbin/ntpdate
+bin/arp=usr/sbin/arp
+bin/curl=usr/bin/curl
+bin/fullpath=usr/bin/fullpath
+bin/ifmcstat=usr/sbin/ifmcstat
+bin/ifwatchd=usr/sbin/ifwatchd
+bin/iperf2=usr/bin/iperf2
+bin/iperf3=usr/bin/iperf3
+bin/ndp=usr/sbin/ndp
+bin/ntp-keygen=usr/sbin/ntp-keygen
+bin/ntpq=usr/bin/ntpq
+bin/pfctl=sbin/pfctl
+bin/route=sbin/route
+bin/secpolmonitor=bin/secpolmonitor
+bin/showmount=usr/bin/showmount
+bin/sntp=bin/sntp
+bin/sockstat=usr/bin/sockstat
+bin/stty=bin/stty
+bin/tcpdump=usr/sbin/tcpdump
+bin/top=usr/bin/top
+bin/usb=sbin/usb
+bin/sysctl=sbin/sysctl
+bin/slog2info=bin/slog2info
+bin/vi=bin/vi
+bin/ldd=usr/bin/ldd
+bin/less=usr/bin/less
+bin/slay=bin/slay
+bin/bsdtar=bin/bsdtar
 
 #############################################
 ### Toybox
 #############################################
-xbin/toybox=usr/bin/toybox
-[type=hlink] xbin/ascii=toybox
-[type=hlink] xbin/base64=toybox
-[type=hlink] xbin/basename=toybox
-[type=hlink] xbin/bc=toybox
-[type=hlink] xbin/bunzip2=toybox
-[type=hlink] xbin/bzcat=toybox
-[type=hlink] xbin/cal=toybox
-[type=hlink] xbin/chgrp=toybox
-[type=hlink] xbin/chown=toybox
-[type=hlink] xbin/cksum=toybox
-[type=hlink] xbin/clear=toybox
-[type=hlink] xbin/cmp=toybox
-[type=hlink] xbin/comm=toybox
-[type=hlink] xbin/cp=toybox
-[type=hlink] xbin/cpio=toybox
-[type=hlink] xbin/crc32=toybox
-[type=hlink] xbin/cut=toybox
-[type=hlink] xbin/date=toybox
-[type=hlink] xbin/diff=toybox
-[type=hlink] xbin/dirname=toybox
-[type=hlink] xbin/dos2unix=toybox
-[type=hlink] xbin/du=toybox
-[type=hlink] xbin/egrep=toybox
-[type=hlink] xbin/env=toybox
-[type=hlink] xbin/expand=toybox
-[type=hlink] xbin/expr=toybox
-[type=hlink] xbin/false=toybox
-[type=hlink] xbin/fgrep=toybox
-[type=hlink] xbin/file=toybox
-[type=hlink] xbin/find=toybox
-[type=hlink] xbin/fmt=toybox
-[type=hlink] xbin/groups=toybox
-[type=hlink] xbin/gunzip=toybox
-[type=hlink] xbin/gzip=toybox
-[type=hlink] xbin/hd=toybox
-[type=hlink] xbin/head=toybox
-[type=hlink] xbin/hexdump=toybox
-[type=hlink] xbin/id=toybox
-[type=hlink] xbin/install=toybox
-[type=hlink] xbin/link=toybox
-[type=hlink] xbin/logname=toybox
-[type=hlink] xbin/md5sum=toybox
-[type=hlink] xbin/mkdir=toybox
-[type=hlink] xbin/mkfifo=toybox
-[type=hlink] xbin/mktemp=toybox
-[type=hlink] xbin/more=toybox
-[type=hlink] xbin/mv=toybox
-[type=hlink] xbin/nl=toybox
-[type=hlink] xbin/nohup=toybox
-[type=hlink] xbin/od=toybox
-[type=hlink] xbin/paste=toybox
-[type=hlink] xbin/patch=toybox
-[type=hlink] xbin/printenv=toybox
-[type=hlink] xbin/printf=toybox
-[type=hlink] xbin/pwd=toybox
-[type=hlink] xbin/readlink=toybox
-[type=hlink] xbin/realpath=toybox
-[type=hlink] xbin/rmdir=toybox
-[type=hlink] xbin/sed=toybox
-[type=hlink] xbin/seq=toybox
-[type=hlink] xbin/sha1sum=toybox
-[type=hlink] xbin/sleep=toybox
-[type=hlink] xbin/sort=toybox
-[type=hlink] xbin/split=toybox
-[type=hlink] xbin/stat=toybox
-[type=hlink] xbin/strings=toybox
-[type=hlink] xbin/tail=toybox
-[type=hlink] xbin/tar=toybox
-[type=hlink] xbin/tee=toybox
-[type=hlink] xbin/test=toybox
-[type=hlink] xbin/time=toybox
-[type=hlink] xbin/timeout=toybox
-[type=hlink] xbin/touch=toybox
-[type=hlink] xbin/tr=toybox
-[type=hlink] xbin/true=toybox
-[type=hlink] xbin/truncate=toybox
-[type=hlink] xbin/tty=toybox
-[type=hlink] xbin/uname=toybox
-[type=hlink] xbin/uniq=toybox
-[type=hlink] xbin/unix2dos=toybox
-[type=hlink] xbin/unlink=toybox
-[type=hlink] xbin/uudecode=toybox
-[type=hlink] xbin/uuencode=toybox
-[type=hlink] xbin/uuidgen=toybox
-[type=hlink] xbin/wc=toybox
-[type=hlink] xbin/which=toybox
-[type=hlink] xbin/whoami=toybox
-[type=hlink] xbin/xargs=toybox
-[type=hlink] xbin/xxd=toybox
-[type=hlink] xbin/yes=toybox
-[type=hlink] xbin/zcat=toybox
+bin/toybox=usr/bin/toybox
+[type=hlink] bin/ascii=toybox
+[type=hlink] bin/base64=toybox
+[type=hlink] bin/basename=toybox
+[type=hlink] bin/bc=toybox
+[type=hlink] bin/bunzip2=toybox
+[type=hlink] bin/bzcat=toybox
+[type=hlink] bin/cal=toybox
+[type=hlink] bin/chgrp=toybox
+[type=hlink] bin/chown=toybox
+[type=hlink] bin/cksum=toybox
+[type=hlink] bin/clear=toybox
+[type=hlink] bin/cmp=toybox
+[type=hlink] bin/comm=toybox
+[type=hlink] bin/cp=toybox
+[type=hlink] bin/cpio=toybox
+[type=hlink] bin/crc32=toybox
+[type=hlink] bin/cut=toybox
+[type=hlink] bin/date=toybox
+[type=hlink] bin/diff=toybox
+[type=hlink] bin/dirname=toybox
+[type=hlink] bin/dos2unix=toybox
+[type=hlink] bin/du=toybox
+[type=hlink] bin/egrep=toybox
+[type=hlink] bin/env=toybox
+[type=hlink] bin/expand=toybox
+[type=hlink] bin/expr=toybox
+[type=hlink] bin/false=toybox
+[type=hlink] bin/fgrep=toybox
+[type=hlink] bin/file=toybox
+[type=hlink] bin/find=toybox
+[type=hlink] bin/fmt=toybox
+[type=hlink] bin/groups=toybox
+[type=hlink] bin/gunzip=toybox
+[type=hlink] bin/gzip=toybox
+[type=hlink] bin/hd=toybox
+[type=hlink] bin/head=toybox
+[type=hlink] bin/hexdump=toybox
+[type=hlink] bin/id=toybox
+[type=hlink] bin/install=toybox
+[type=hlink] bin/link=toybox
+[type=hlink] bin/logname=toybox
+[type=hlink] bin/md5sum=toybox
+[type=hlink] bin/mkdir=toybox
+[type=hlink] bin/mkfifo=toybox
+[type=hlink] bin/mktemp=toybox
+[type=hlink] bin/more=toybox
+[type=hlink] bin/mv=toybox
+[type=hlink] bin/nl=toybox
+[type=hlink] bin/nohup=toybox
+[type=hlink] bin/od=toybox
+[type=hlink] bin/paste=toybox
+[type=hlink] bin/patch=toybox
+[type=hlink] bin/printenv=toybox
+[type=hlink] bin/printf=toybox
+[type=hlink] bin/pwd=toybox
+[type=hlink] bin/readlink=toybox
+[type=hlink] bin/realpath=toybox
+[type=hlink] bin/rmdir=toybox
+[type=hlink] bin/sed=toybox
+[type=hlink] bin/seq=toybox
+[type=hlink] bin/sha1sum=toybox
+[type=hlink] bin/sleep=toybox
+[type=hlink] bin/sort=toybox
+[type=hlink] bin/split=toybox
+[type=hlink] bin/stat=toybox
+[type=hlink] bin/strings=toybox
+[type=hlink] bin/tail=toybox
+[type=hlink] bin/tar=toybox
+[type=hlink] bin/tee=toybox
+[type=hlink] bin/test=toybox
+[type=hlink] bin/time=toybox
+[type=hlink] bin/timeout=toybox
+[type=hlink] bin/touch=toybox
+[type=hlink] bin/tr=toybox
+[type=hlink] bin/true=toybox
+[type=hlink] bin/truncate=toybox
+[type=hlink] bin/tty=toybox
+[type=hlink] bin/uname=toybox
+[type=hlink] bin/uniq=toybox
+[type=hlink] bin/unix2dos=toybox
+[type=hlink] bin/unlink=toybox
+[type=hlink] bin/uudecode=toybox
+[type=hlink] bin/uuencode=toybox
+[type=hlink] bin/uuidgen=toybox
+[type=hlink] bin/wc=toybox
+[type=hlink] bin/which=toybox
+[type=hlink] bin/whoami=toybox
+[type=hlink] bin/xargs=toybox
+[type=hlink] bin/xxd=toybox
+[type=hlink] bin/yes=toybox
+[type=hlink] bin/zcat=toybox
 
 #############################################
 ### suid Utilities
 #############################################
-[perms=ugo=rx,u+s] xbin/login=bin/login
-[perms=ugo=rx,u+s] xbin/su=bin/su
-[perms=ugo=rx,u+s] xbin/passwd=usr/bin/passwd
-[perms=ugo=rx,u+s] xbin/ping=sbin/ping
-[perms=ugo=rx,u+s] xbin/traceroute=usr/sbin/traceroute
-[perms=ugo=rx,u+s] xbin/traceroute6=usr/sbin/traceroute6
+[perms=ugo=rx,u+s] bin/login=bin/login
+[perms=ugo=rx,u+s] bin/su=bin/su
+[perms=ugo=rx,u+s] bin/passwd=usr/bin/passwd
+[perms=ugo=rx,u+s] bin/ping=sbin/ping
+[perms=ugo=rx,u+s] bin/traceroute=usr/sbin/traceroute
+[perms=ugo=rx,u+s] bin/traceroute6=usr/sbin/traceroute6
 
 #############################################
 ### Services
 #############################################
-xbin/fs-nfs3=usr/sbin/fs-nfs3
-xbin/dumper=usr/sbin/dumper
-xbin/qconn=usr/sbin/qconn
-xbin/mqueue=sbin/mqueue
-xbin/random=usr/sbin/random
-xbin/ntpd=usr/sbin/ntpd
-xbin/devb-loopback=sbin/devb-loopback
-xbin/devb-umass=sbin/devb-umass
-xbin/devc-pty=sbin/devc-pty
-xbin/pipe=sbin/pipe
+bin/fs-nfs3=usr/sbin/fs-nfs3
+bin/dumper=usr/sbin/dumper
+bin/qconn=usr/sbin/qconn
+bin/mqueue=sbin/mqueue
+bin/random=usr/sbin/random
+bin/ntpd=usr/sbin/ntpd
+bin/devb-loopback=sbin/devb-loopback
+bin/devb-umass=sbin/devb-umass
+bin/devc-pty=sbin/devc-pty
+bin/pipe=sbin/pipe
 
 #############################################
 ### io-sock
 #############################################
 #if defined(OPT_IO_SOCK_DIAG_yes)
-xbin/io-sock-diag=sbin/io-sock-diag
+bin/io-sock-diag=sbin/io-sock-diag
 lib/dll/mods-pci-diag.so=lib/dll/mods-pci-diag.so
 #if defined(OPT_ARCH_aarch64le)
 lib/dll/mods-fdt-diag.so=lib/dll/mods-fdt-diag.so
@@ -256,7 +256,7 @@ lib/dll/mods-phy_fdt-diag.so=lib/dll/mods-phy_fdt-diag.so
 lib/dll/mods-phy-diag.so=lib/dll/mods-phy-diag.so
 lib/dll/mods-usb-diag.so=lib/dll/mods-usb-diag.so
 #else
-xbin/io-sock=sbin/io-sock
+bin/io-sock=sbin/io-sock
 lib/dll/mods-pci.so=lib/dll/mods-pci.so
 #if defined(OPT_ARCH_aarch64le)
 lib/dll/mods-fdt.so=lib/dll/mods-fdt.so
@@ -269,7 +269,7 @@ lib/__LIBFDT__=usr/lib/__LIBFDT__
 lib/__LIBUSBDCI__=lib/__LIBUSBDCI__
 
 #if defined(OPT_IP_dhcp)
-xbin/dhcpcd=sbin/dhcpcd
+bin/dhcpcd=sbin/dhcpcd
 [type=dir dperms=555] etc/dhcpcd
 [perms=444] etc/dhcpcd/dhcpcd.conf=etc/dhcpcd.conf
 [perms=555] etc/dhcpcd/dhcpcd-run-hooks=output/build/dhcpcd-run-hooks
@@ -289,8 +289,8 @@ fi
 #############################################
 ### ssh
 #############################################
-xbin/sshd=usr/sbin/sshd
-xbin/ssh-keygen=usr/bin/ssh-keygen
+bin/sshd=usr/sbin/sshd
+bin/ssh-keygen=usr/bin/ssh-keygen
 [dperms=555 type=dir] etc/ssh
 [perms=444] etc/ssh/sshd_config={
 Protocol 2
@@ -312,11 +312,11 @@ PermitUserEnvironment yes
 PermitRootLogin yes
 #endif
 PidFile none
-Subsystem	sftp	/system/xbin/sftp-server
+Subsystem	sftp	/system/bin/sftp-server
 }
-xbin/scp=usr/bin/scp
-xbin/sftp-server=usr/libexec/sftp-server
-xbin/ssh=usr/bin/ssh
+bin/scp=usr/bin/scp
+bin/sftp-server=usr/libexec/sftp-server
+bin/ssh=usr/bin/ssh
 
 #############################################
 ## PAM

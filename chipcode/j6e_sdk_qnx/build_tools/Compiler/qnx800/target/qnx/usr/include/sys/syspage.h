@@ -257,7 +257,6 @@ struct hwinfo_entry {
  */
 #define SYSTEM_PRIVATE_FLAG_ABNORMAL_REBOOT	0x00000001u
 #define SYSTEM_PRIVATE_FLAG_TRACE_ACTIVE	0x00000004u
-#define SYSTEM_PRIVATE_FLAG_ETB_RUNNING		0x00000008u
 
 struct system_private_entry {
 	_Uint32t						cpupage_spacing;

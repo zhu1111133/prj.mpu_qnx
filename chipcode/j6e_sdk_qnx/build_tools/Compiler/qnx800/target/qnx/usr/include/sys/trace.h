@@ -79,25 +79,25 @@
 
 /* TraceEvent() - external classes */
 enum {
-	_NTO_TRACE_EMPTY,
-	_NTO_TRACE_CONTROL,
-	_NTO_TRACE_KERCALL,
-	_NTO_TRACE_KERCALLENTER,
-	_NTO_TRACE_KERCALLEXIT,
-	_NTO_TRACE_KERCALLINT,
-	_NTO_TRACE_INT,
-	_NTO_TRACE_RESERVEDCLASS1,
-	_NTO_TRACE_RESERVEDCLASS2,
-	_NTO_TRACE_PROCESS,
-	_NTO_TRACE_THREAD,
-	_NTO_TRACE_RESERVEDCLASS3,
-	_NTO_TRACE_USER,
-	_NTO_TRACE_SYSTEM,
-	_NTO_TRACE_COMM,
-	_NTO_TRACE_RESERVEDCLASS4,
-	_NTO_TRACE_RESERVEDCLASS5,
-	_NTO_TRACE_QUIP,
-	_NTO_TRACE_SEC,
+    _NTO_TRACE_EMPTY,
+    _NTO_TRACE_CONTROL,
+    _NTO_TRACE_KERCALL,
+    _NTO_TRACE_KERCALLENTER,
+    _NTO_TRACE_KERCALLEXIT,
+    _NTO_TRACE_KERCALLINT,
+    _NTO_TRACE_INT,
+    _NTO_TRACE_RESERVEDCLASS1,
+    _NTO_TRACE_RESERVEDCLASS2,
+    _NTO_TRACE_PROCESS,
+    _NTO_TRACE_THREAD,
+    _NTO_TRACE_RESERVEDCLASS3,
+    _NTO_TRACE_USER,
+    _NTO_TRACE_SYSTEM,
+    _NTO_TRACE_COMM,
+    _NTO_TRACE_RESERVEDCLASS4,
+    _NTO_TRACE_RESERVEDCLASS5,
+    _NTO_TRACE_QUIP,
+    _NTO_TRACE_SEC,
     _NTO_TRACE_QVM,
     _NTO_TRACE_NUM_CLASSES
 };
@@ -184,7 +184,7 @@ enum {
 #define _NTO_TRACE_SYS_FUNC_ENTER   (0x0000000au)
 #define _NTO_TRACE_SYS_FUNC_EXIT    (0x0000000bu)
 #define _NTO_TRACE_SYS_SLOG         (0x0000000cu)
-#define _NTO_TRACE_SYS_DEFRAG_START	(0x0000000du)
+#define _NTO_TRACE_SYS_DEFRAG_START (0x0000000du)
 #define _NTO_TRACE_SYS_RUNSTATE     (0x0000000eu)
 #define _NTO_TRACE_SYS_POWER        (0x0000000fu)
 #define _NTO_TRACE_SYS_IPI          (0x00000010u)
@@ -202,7 +202,8 @@ enum {
 #define _NTO_TRACE_SYS_SCHED_CONF   (0x0000001cu)
 #define _NTO_TRACE_SYS_IST_ATTACH   (0x0000001du)
 #define _NTO_TRACE_SYS_IST_DETACH   (0x0000001eu)
-#define _NTO_TRACE_SYS_LAST         _NTO_TRACE_SYS_IST_DETACH
+#define _NTO_TRACE_SYS_PCTRACE      (0x0000001fu)
+#define _NTO_TRACE_SYS_LAST         _NTO_TRACE_SYS_PCTRACE
 #define _NTO_TRACE_SYS_IPI_64       (_NTO_TRACE_SYS_IPI|_NTO_TRACE_KERCALL64)
 #define _NTO_TRACE_SYS_PROFILE_64   (_NTO_TRACE_SYS_PROFILE|_NTO_TRACE_KERCALL64)
 #define _NTO_TRACE_SYS_ADDRESS_64    (_NTO_TRACE_SYS_ADDRESS|_NTO_TRACE_KERCALL64)
@@ -210,7 +211,7 @@ enum {
 #define _NTO_TRACE_SYS_FUNC_EXIT_64  (_NTO_TRACE_SYS_FUNC_EXIT|_NTO_TRACE_KERCALL64)
 
 // For backwards compatibility
-#define _NTO_TRACE_SYS_COMPACTION	_NTO_TRACE_SYS_DEFRAG_START
+#define _NTO_TRACE_SYS_COMPACTION    _NTO_TRACE_SYS_DEFRAG_START
 
 #define _NTO_TRACE_COMM_SMSG        (0x00000000u)
 #define _NTO_TRACE_COMM_SPULSE      (0x00000001u)
@@ -243,23 +244,23 @@ enum {
 #define _NTO_TRACE_SUPPINSTR        (0x00000001u<<0)
 
 enum _TRACE_PATH_ATTACH_STATUS {
-	_TRACE_PATH_ATTACH_OK,
-	_TRACE_PATH_ATTACH_NO_RULE,
-	_TRACE_PATH_ATTACH_CONFLICT,
-	_TRACE_PATH_ATTACH_BAD_OP,
+    _TRACE_PATH_ATTACH_OK,
+    _TRACE_PATH_ATTACH_NO_RULE,
+    _TRACE_PATH_ATTACH_CONFLICT,
+    _TRACE_PATH_ATTACH_BAD_OP,
 };
 
 enum _TRACE_QNET_CONNECT_STATUS {
-	_TRACE_QNET_CONNECT_OK,
-	_TRACE_QNET_CONNECT_SERVER_FAILED,
-	_TRACE_QNET_CONNECT_CLIENT_FAILED,
+    _TRACE_QNET_CONNECT_OK,
+    _TRACE_QNET_CONNECT_SERVER_FAILED,
+    _TRACE_QNET_CONNECT_CLIENT_FAILED,
 };
 
 enum _TRACE_SEC_ABLE_FLAGS {
-	_TRACE_SEC_ABLE_DENY = 0u,
-	_TRACE_SEC_ABLE_ALLOW = 1u,
-	_TRACE_SEC_ABLE_IS_ROOT = 2u,
-	_TRACE_SEC_ABLE_UNCREATED = 4u,
+    _TRACE_SEC_ABLE_DENY = 0u,
+    _TRACE_SEC_ABLE_ALLOW = 1u,
+    _TRACE_SEC_ABLE_IS_ROOT = 2u,
+    _TRACE_SEC_ABLE_UNCREATED = 4u,
 };
 
 /* Security event flags */
@@ -298,8 +299,8 @@ enum _TRACE_SEC_ABLE_FLAGS {
 typedef _Uint32t __traceentry;
 
 typedef struct traceevent {
-	__traceentry header;  /* CPU, event, format */
-	__traceentry data[3]; /* event data         */
+    __traceentry header;  /* CPU, event, format */
+    __traceentry data[3]; /* event data         */
 } traceevent_t;
 
 /* tracefile header keywords */
@@ -307,27 +308,27 @@ typedef struct traceevent {
 #define _TRACE_HEADER_PREFIX        "TRACE_"
 #define _TRACE_HEADER_POSTFIX       "::"
 
-#define _TRACE_HEADER_KEYWORDS()				\
-	_TRACE_MK_HK(HEADER_BEGIN),					\
-		_TRACE_MK_HK(FILE_NAME),				\
-		_TRACE_MK_HK(DATE),						\
-		_TRACE_MK_HK(VER_MAJOR),				\
-		_TRACE_MK_HK(VER_MINOR),				\
-		_TRACE_MK_HK(LITTLE_ENDIAN),			\
-		_TRACE_MK_HK(BIG_ENDIAN),				\
-		_TRACE_MK_HK(MIDDLE_ENDIAN),			\
-		_TRACE_MK_HK(ENCODING),					\
-		_TRACE_MK_HK(BOOT_DATE),				\
-		_TRACE_MK_HK(CYCLES_PER_SEC),			\
-		_TRACE_MK_HK(CPU_NUM),					\
-		_TRACE_MK_HK(SYSNAME),					\
-		_TRACE_MK_HK(NODENAME),					\
-		_TRACE_MK_HK(SYS_RELEASE),				\
-		_TRACE_MK_HK(SYS_VERSION),				\
-		_TRACE_MK_HK(MACHINE),					\
-		_TRACE_MK_HK(SYSPAGE_LEN),				\
-		_TRACE_MK_HK(NORMALIZEDN),				\
-		_TRACE_MK_HK(HEADER_END)
+#define _TRACE_HEADER_KEYWORDS()    \
+    _TRACE_MK_HK(HEADER_BEGIN),     \
+    _TRACE_MK_HK(FILE_NAME),        \
+    _TRACE_MK_HK(DATE),             \
+    _TRACE_MK_HK(VER_MAJOR),        \
+    _TRACE_MK_HK(VER_MINOR),        \
+    _TRACE_MK_HK(LITTLE_ENDIAN),    \
+    _TRACE_MK_HK(BIG_ENDIAN),       \
+    _TRACE_MK_HK(MIDDLE_ENDIAN),    \
+    _TRACE_MK_HK(ENCODING),         \
+    _TRACE_MK_HK(BOOT_DATE),        \
+    _TRACE_MK_HK(CYCLES_PER_SEC),   \
+    _TRACE_MK_HK(CPU_NUM),          \
+    _TRACE_MK_HK(SYSNAME),          \
+    _TRACE_MK_HK(NODENAME),         \
+    _TRACE_MK_HK(SYS_RELEASE),      \
+    _TRACE_MK_HK(SYS_VERSION),      \
+    _TRACE_MK_HK(MACHINE),          \
+    _TRACE_MK_HK(SYSPAGE_LEN),      \
+    _TRACE_MK_HK(NORMALIZEDN),      \
+    _TRACE_MK_HK(HEADER_END)
 
 #define _TRACE_GET_FLAG(c)          ((unsigned)(c)&0x0fffffffu)
 #define _TRACE_GET_COUNT(c)         (((unsigned)(c)>>28)&0x7u)
@@ -346,15 +347,6 @@ typedef struct traceevent {
 #define _TRACE_MAX_QVM_NUM          (_NTO_TRACE_QVMLAST+1u)
 
 #define _NTO_TRACE_KERCALLMASK      (_TRACE_MAX_KER_CALL_NUM-1u)
-
-typedef struct {
-    __traceentry header;      /* same as traceevent header       */
-    _Uint32t*    data_array;  /* initialized by the user         */
-    _Uint32t     el_num;      /* number of elements returned     */
-    void*        area;        /* user data                       */
-    _Uint32t     feature_mask;/* bits indicate valid features    */
-    _Uint32t     feature[2]; /* feature array - additional data */
-} event_data_t;
 
 /* S-simple, C-comb., CC-comb.-cont, B-begin, E-end */
 #define _TRACE_STRUCT_S             ((_Uint32t)0x00000000u)
@@ -425,15 +417,15 @@ typedef struct {
 #endif
 
 typedef struct {
-	struct traceheader{
-		_Uintptrt reserved1;
-		_Uintptrt reserved2;
-		_Uint32t         flags;        /* event mask, locking states, ...   */
-		_Uint32t         num_events;   /* number of events in the buffer    */
-		_Uint32t         seq_buff_num; /* buffer number in the sequence     */
-		_Uint32t         reserved3[45];/* reserved for future expansions    */
-	} h;
-	struct traceevent data[_TRACELEMENTS];
+    struct traceheader{
+        _Uintptrt reserved1;
+        _Uintptrt reserved2;
+        _Uint32t         flags;        /* event mask, locking states, ...   */
+        _Uint32t         num_events;   /* number of events in the buffer    */
+        _Uint32t         seq_buff_num; /* buffer number in the sequence     */
+        _Uint32t         reserved3[45];/* reserved for future expansions    */
+    } h;
+    struct traceevent data[_TRACELEMENTS];
 } tracebuf_t;
 
 __BEGIN_DECLS

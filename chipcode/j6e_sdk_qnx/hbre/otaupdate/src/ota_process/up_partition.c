@@ -454,16 +454,19 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 static int32_t ota_update_image_clone(partition_info_t *partition_info)
 {
 	int32_t cur_slot;
 	char part1[ARRAY_256], part2[ARRAY_256];
 
 	cur_slot = ota_get_cur_slot();
-	if (cur_slot == (uint8_t)0) {
+	if (cur_slot == 0) {
 		OTA_LOGINFO("Current slot is A\n");
-	} else if (cur_slot == (uint8_t)1) {
-		OTA_LOGINFO("Current slot is B\n");
+	} else {
+		if (cur_slot == 1) {
+			OTA_LOGINFO("Current slot is B\n");
+		}
 	}
 	if (cur_slot < 0) {
 		OTA_LOGERR("Get slot failed\n");
@@ -691,6 +694,7 @@ static int32_t copy_part(char *part1, char *part2) {
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 int32_t copy_unupgraded_ab_parts(void) {
 	char abparts[GPT_ENTRY_MAX][MAX_FILE_PTAH_LEN];
 	update_part_t *update_part = NULL;

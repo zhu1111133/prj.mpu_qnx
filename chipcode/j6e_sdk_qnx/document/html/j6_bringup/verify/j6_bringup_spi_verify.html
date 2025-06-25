@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -321,6 +321,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -370,22 +377,13 @@
             
   <section id="spi">
 <h1 id="j6-bringup-verify-j6-bringup-spi-verify--page-root"><span class="section-number">3.4. </span>SPI验证<a class="headerlink" href="#j6-bringup-verify-j6-bringup-spi-verify--page-root" title="Link to this heading">¶</a></h1>
-<p>可以使用开源测试工具spidev_tc.c进行验证，测试命令参考如下。</p>
+<p>可以使用QNX提供的SPI测试工具进行验证，测试命令参考如下。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进行SPI内部回环测试(其原理是SPI硬件IP的tx fifo将数据发给rx fifo从而形成回环)</span>
 
-root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E02_Communication/spi_sample/bin/spidev_tc<span class="w"> </span>-D<span class="w"> </span>/dev/spidev0.0<span class="w"> </span>-v<span class="w"> </span>-s<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>-m<span class="w"> </span><span class="m">3</span><span class="w"> </span>-l<span class="w"> </span>-e<span class="w"> </span><span class="m">10</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span>
-spi<span class="w"> </span>mode:<span class="w"> </span>0x20
-bits<span class="w"> </span>per<span class="w"> </span>word:<span class="w"> </span><span class="m">8</span>
-max<span class="w"> </span>speed:<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>Hz<span class="w"> </span><span class="o">(</span><span class="m">1000</span><span class="w"> </span>KHz<span class="o">)</span>
-userspace<span class="w"> </span>spi<span class="w"> </span><span class="nb">read</span><span class="w"> </span>and<span class="w"> </span>write<span class="w"> </span>test,<span class="w"> </span><span class="nv">len</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">times</span><span class="o">=</span><span class="m">1</span>
-test,<span class="w"> </span><span class="nv">times</span><span class="o">=</span><span class="m">0</span>
-TX<span class="w">  </span><span class="m">67</span><span class="w"> </span>C6<span class="w"> </span><span class="m">69</span><span class="w"> </span><span class="m">73</span><span class="w"> </span><span class="m">51</span><span class="w"> </span>FF<span class="w"> </span>4A<span class="w"> </span>EC<span class="w"> </span><span class="m">29</span><span class="w"> </span>CD<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__
-__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__
-__
+root@hobot:~#<span class="w"> </span>spixchng<span class="w"> </span>-w<span class="w"> </span><span class="m">32</span><span class="w"> </span>-b<span class="w"> </span><span class="m">5000000</span><span class="w"> </span>-n<span class="w"> </span>/dev/io-spi/spi1/dev0<span class="w"> </span>-cpol<span class="o">=</span><span class="m">1</span><span class="w"> </span>-cpha<span class="o">=</span><span class="m">1</span><span class="w"> </span>-l2000<span class="w"> </span>-r
+Exchanged<span class="w"> </span><span class="m">2000</span><span class="w"> </span>bytes!!!
 
-RX<span class="w">  </span><span class="m">67</span><span class="w"> </span>C6<span class="w"> </span><span class="m">69</span><span class="w"> </span><span class="m">73</span><span class="w"> </span><span class="m">51</span><span class="w"> </span>FF<span class="w"> </span>4A<span class="w"> </span>EC<span class="w"> </span><span class="m">29</span><span class="w"> </span>CD<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__
-__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__<span class="w"> </span>__
-__
+<span class="nb">test</span><span class="w"> </span>is<span class="w"> </span>passed!<span class="w"> </span><span class="m">2000</span><span class="w"> </span>byte<span class="o">(</span>s<span class="o">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>tx<span class="w"> </span>and<span class="w"> </span>rx<span class="w"> </span>buffer<span class="w"> </span>is<span class="o">(</span>are<span class="o">)</span><span class="w"> </span>identical!
 </pre></div>
 </div>
 </section>

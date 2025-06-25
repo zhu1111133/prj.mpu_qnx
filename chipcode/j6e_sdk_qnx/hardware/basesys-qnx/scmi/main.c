@@ -3,7 +3,7 @@
  *
  * @NO{S15E01C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2024 Horizon Robotics, Inc.
@@ -43,5 +43,6 @@ int main(int argc, char *argv[])
 		osal_msleep(10000);
 	}
 
+	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return 0;
 }

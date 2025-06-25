@@ -554,6 +554,7 @@ typedef _Uint64t					_Uintmaxt;
 #define _NTO_SYNC_SPIN			0xfffffffaU	/*   -6  spinlock */
 #define _NTO_SYNC_JOB			0xfffffff9U	/*   -7  job */
 #define _NTO_SYNC_BARRIER		0xfffffff8U	/*   -8  barrier */
+#define _NTO_SYNC_RWLOCK		0xfffffff7U /*   -9  read-write lock */
 #define _NTO_SYNC_OWNERDEAD		0xffffff00U	/* -256  mutex (when a process dies with a mutex locked) */
 
 /*

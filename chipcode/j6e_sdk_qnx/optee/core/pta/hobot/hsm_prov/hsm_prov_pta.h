@@ -44,4 +44,10 @@
  */
 #define HSM_PROV_CMD_SET_MODE	2
 
+/*
+ * @def HSM_PROV_CMD_DIS_FAKEMODE
+ * fwupdate ipc command
+ */
+#define HSM_PROV_CMD_DIS_FAKEMODE 3 /**< disable fake efuse */
+
 #endif

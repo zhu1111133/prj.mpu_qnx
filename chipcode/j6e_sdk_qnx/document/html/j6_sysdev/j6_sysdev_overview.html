@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -269,63 +269,77 @@
     <li class="md-nav__item">
     
     
-      <a href="hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -363,6 +377,13 @@
     
     
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -418,8 +439,8 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-j6-sysdev-overview--page-root"><span class="section-number">1. </span>概述<a class="headerlink" href="#j6-sysdev-j6-sysdev-overview--page-root" title="Link to this heading">¶</a></h1>
-<p>征程6（以下代指J6X）是地平线新一代家族式产品系列，覆盖从主动安全ADAS到城区全场景NOA的智能驾驶需求；J6X系统软件用于J6X芯片软硬件资源的管理与使用，除特殊声明部分，适用于征程6系列芯片产品，如J6M/E等产品型号。J6E&amp;J6M是征程6家族面向中高阶智驾市场推出芯片产品，可支持客户实现高速NOA、记忆行车、记忆泊车等功能。</p>
-<p>J6X系统软件可以分为主控制单元Acore Qnx软件，MCU AutoSAR软件，BPU firmware软件和VDSP firmware软件四部分。</p>
+<p>征程6（以下代指J6X）是地平线新一代家族式产品系列，覆盖从主动安全ADAS到城区全场景NOA的智能驾驶需求；J6X系统软件用于J6X芯片软硬件资源的管理与使用，除特殊声明部分，适用于征程6系列芯片产品，如J6M/E等产品型号。J6E&amp;J6M是征程6家族面向中高阶智驾市场推出的芯片产品，可支持客户实现高速NOA、记忆行车、记忆泊车等功能。</p>
+<p>J6X系统软件可以分为主控制单元Acore Qnx软件，MCU AutoSAR软件，BPU firmware软件和VDSP firmware软件四部分。其中通过manifest决定Qnx or Linux。</p>
 <p>系统软件框图如下所示：</p>
 <img alt="../_images/image.jpg" class="img-zoomable" src="../_images/image.jpg"/>
 </section>

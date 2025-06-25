@@ -214,6 +214,11 @@ typedef struct isp_context_work_item_s {
 
 #define SOFT_TIMER_PIT_10S ((uint64_t)10000000)
 #define SOFT_SEM_TIMER_OUT_MS (3000u)
+#ifdef __linux__
+#define SOFT_OPEN_SEM_TIMER_OUT_MS  SOFT_SEM_TIMER_OUT_MS
+#elif defined(__QNX__)
+#define SOFT_OPEN_SEM_TIMER_OUT_MS  (10000u)
+#endif
 
 /**
  * @NO{S08E01C05}
@@ -284,8 +289,14 @@ typedef struct isp_context_work_item_s {
  */
 #define ISP_BUFFER_STATUS_CANCELLED (7u)
 
+#ifdef __QNX__
+#define ISP_INTER_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ + 1)
+#define ISP_INTER_BOTTON_HALF_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ)
+#define ISP_PROCESS_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ - 1)
+#else
 #define ISP_INTER_BOTTON_HALF_SCHED_PRIORITY (50u)
 #define ISP_PROCESS_SCHED_PRIORITY (49u)
+#endif
 
 /**
  * @NO{S08E01C05}

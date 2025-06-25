@@ -826,7 +826,7 @@ int32_t ide_i2c_read_reg16_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_ad
 	sendbuf[1] = (uint8_t)(reg_addr & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.send_len    = 2;
 	hdr.recv_len    = 2;
 	hdr.stop        = 1;
@@ -836,13 +836,16 @@ int32_t ide_i2c_read_reg16_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_ad
 	SETIOV(&riov[0], &hdr, sizeof(hdr));
 	SETIOV(&riov[1], &readbuf, 2);
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ide_i2c_devctlv(bus, DCMD_I2C_SENDRECV, 2, 2, siov, riov);
 	if (ret != 0) {
 		vpf_warn("ioctl r16d16 read %d@0x%02x 0x%x fail %d\n", /* PRQA S ALL */ /* print api */
 			bus, i2c_addr, reg_addr, ret);
 		return -HB_DISP_FAILED;
 	}
-	value = (readbuf[0] << 8) | readbuf[1]; /* PRQA S ALL */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	value = (int32_t)((readbuf[0] << 8) | readbuf[1]); /* PRQA S ALL */
 
 	return value;
 }
@@ -861,7 +864,7 @@ int32_t ide_i2c_read_reg16_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	sendbuf[1] = (uint8_t)(reg_addr & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.send_len    = 2;
 	hdr.recv_len    = 1;
 	hdr.stop        = 1;
@@ -871,13 +874,15 @@ int32_t ide_i2c_read_reg16_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	SETIOV(&riov[0], &hdr, sizeof(hdr));
 	SETIOV(&riov[1], &readbuf, 1);
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ide_i2c_devctlv(bus, DCMD_I2C_SENDRECV, 2, 2, siov, riov);
 	if (ret != 0) {
 		vpf_warn("ioctl r16d8 read %d@0x%02x 0x%x fail %d\n", /* PRQA S ALL */ /* print api */
 			bus, i2c_addr, reg_addr, ret);
 		return ret;
 	}
-	value = readbuf[0]; /* PRQA S ALL */
+	value = (int32_t)readbuf[0]; /* PRQA S ALL */
 
 	return value;
 }
@@ -895,7 +900,7 @@ int32_t ide_i2c_read_reg8_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_addr
 	sendbuf[0] = (uint8_t)((reg_addr) & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.send_len    = 1;
 	hdr.recv_len    = 1;
 	hdr.stop        = 1;
@@ -905,13 +910,15 @@ int32_t ide_i2c_read_reg8_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_addr
 	SETIOV(&riov[0], &hdr, sizeof(hdr));
 	SETIOV(&riov[1], &readbuf, 1);
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ide_i2c_devctlv(bus, DCMD_I2C_SENDRECV, 2, 2, siov, riov);
 	if (ret != 0) {
         vpf_warn("ioctl r8d8 read %d@0x%02x 0x%x fail %d\n", /* PRQA S ALL */ /* print api */
                 bus, i2c_addr, reg_addr, ret);
 		return ret;
 	}
-	value = readbuf[0]; /* PRQA S ALL */
+	value = (int32_t)readbuf[0]; /* PRQA S ALL */
 
 	return value;
 }
@@ -929,7 +936,7 @@ int32_t ide_i2c_read_reg8_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	sendbuf[0] = (uint8_t)((reg_addr) & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.send_len    = 1;
 	hdr.recv_len    = 2;
 	hdr.stop        = 1;
@@ -939,13 +946,16 @@ int32_t ide_i2c_read_reg8_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	SETIOV(&riov[0], &hdr, sizeof(hdr));
 	SETIOV(&riov[1], &readbuf, 2);
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ide_i2c_devctlv(bus, DCMD_I2C_SENDRECV, 2, 2, siov, riov);
 	if (ret != 0) {
         vpf_warn("ioctl r8d16 read %d@0x%02x 0x%x fail %d\n", /* PRQA S ALL */ /* print api */
                 bus, i2c_addr, reg_addr, ret);
 		return ret;
 	}
-	value = (readbuf[0] << 8) | readbuf[1]; /* PRQA S ALL */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	value = (int32_t)((readbuf[0] << 8) | readbuf[1]); /* PRQA S ALL */
 
 	return value;
 }
@@ -966,7 +976,7 @@ int32_t ide_i2c_write_reg16_data16(int32_t bus, uint8_t i2c_addr,
 	send_data[1] = (uint8_t)(value & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.len			= 4;
 	hdr.stop        = 1;
 
@@ -997,7 +1007,7 @@ int32_t ide_i2c_write_reg16_data8(int32_t bus, uint8_t i2c_addr,
 	send_addr[1] = (uint8_t)(reg_addr & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.len			= 3;
 	hdr.stop        = 1;
 
@@ -1030,7 +1040,7 @@ int32_t ide_i2c_write_reg8_data16(int32_t bus, uint8_t i2c_addr,
 	send_data[1] = (uint8_t)(value & 0xffu);
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.len			= 3;
 	hdr.stop        = 1;
 
@@ -1056,7 +1066,7 @@ int32_t ide_i2c_write_reg8_data8(int32_t bus, uint8_t i2c_addr,
 	iov_t	siov[3];
 
 	hdr.slave.addr  = i2c_addr;
-	hdr.slave.fmt   = I2C_ADDRFMT_7BIT;
+	hdr.slave.fmt   = (uint32_t)I2C_ADDRFMT_7BIT;
 	hdr.len			= 2;
 	hdr.stop        = 1;
 

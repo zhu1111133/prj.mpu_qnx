@@ -2,7 +2,7 @@
 #define _PCI_H_
 /*
  * $QNXLicenseC:
- * Copyright (c) 2012, 2022 QNX Software Systems. All Rights Reserved.
+ * Copyright (c) 2012, 2022, 2024 BlackBerry Limited.
  *
  * You must obtain a written license from and pay applicable license fees to QNX
  * Software Systems before you may reproduce, modify or distribute this software,
@@ -507,6 +507,14 @@ typedef enum
 	 *	  disconnection
 	 */
 	pci_attachFlags_e_DETACH_DISCONNECT = (1u << 3),
+	/*
+	 * pci_attachFlags_e_FULL_CONFIG_ACCESS
+	 *
+	 * Enable full write access to the entire configuration space of the device.
+	 * This flag and the privilege should be used only in special circumstances.
+	 * Improper use may endanger stability of pci-server and of the PCI subsystem.
+	 */
+	pci_attachFlags_e_FULL_CONFIG_ACCESS = (1u << 4),
 
 	/*=== some predefined combinations ===*/
 
@@ -1242,6 +1250,17 @@ pci_err_t pci_device_write_io_limit(pci_devhdl_t hdl, const pci_ba_val_t limit, 
 /*
  ===============================================================================
 
+ The following APIs are for ICI support
+
+ ===============================================================================
+*/
+
+pci_err_t pci_msix_remap_irq(pci_irq_t** irq, uint64_t** new_addr, uint32_t** data, uint32_t nirq, pci_bdf_t bdf, pci_server_id_t server_id, pci_cap_t cap);
+pci_err_t pci_msix_get_irq(pci_irq_t** irq, uint64_t** addr, uint32_t** data, uint32_t nirq, pci_bdf_t bdf, pci_server_id_t server_id, pci_cap_t cap);
+
+/*
+ ===============================================================================
+
                  PCI Server Connection and Disconnection
 
  Every process has one primary connection to the PCI server for the purpose of
@@ -1406,5 +1425,5 @@ pci_err_t pci_device_write_io_limit(pci_devhdl_t hdl, const pci_ba_val_t limit, 
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/pci/mainline/lib/public/pci/pci.h $ $Rev: 962169 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/pci/mainline/lib/public/pci/pci.h $ $Rev: 1004547 $")
 #endif

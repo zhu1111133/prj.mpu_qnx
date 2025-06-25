@@ -789,6 +789,11 @@ static uint32_t  idu_stl_read_ide_reg(enum ide_reg_name r)
 	const struct ide_reg_info_t *info = &ide_regs[r];
 	volatile uint32_t *ptr_reg;
 	void __iomem *reg_base = ide_get_ioreg_addr();
+
+	if (reg_base == NULL) {
+		IDU_ERR("[IDU STL]IDE base addr is NULL\n");
+		return -1;
+	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	ptr_reg = (volatile uint32_t *)(reg_base + info->offset);
@@ -816,6 +821,7 @@ static void idu_stl_write_ide_reg(struct idu_stl_priv_s *stl, enum ide_reg_name 
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
 		IDU_ERR("[IDU STL]IDE base addr is NULL\n");
+		return;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
@@ -1347,6 +1353,57 @@ static int32_t hobot_idu_stl_fault_clear(void *dev, struct diag_cb_info* cb_info
 	return 0;
 }
 
+static int32_t hobot_idu_stl_mask_check(struct idu_stl_priv_s *stl)
+{
+	uint32_t i, j, val;
+	struct idu_error_desp_s *err = NULL;
+	const struct idu_error_source_s *src = NULL;
+	uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
+
+	osal_spin_lock(&stl->fusa_lock);
+	if (osal_atomic_read(&stl->fusa_enable) != 0) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		for (i = 0U; i < DPI2IPI_IPI_PARITY_ERR; i++) {
+			err = &stl->err_info[i];
+			for (j = 0; j < err->src_cnt; j++) {
+				src = &err->src_ptr[j];
+				if (src->enable == 0U) {
+					continue;
+				}
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				val = idu_stl_read_idu_reg(stl->iomem, src->reg_mask);
+				if (val & src->mask) {
+					*(uint32_t*)&payload[0] = i;
+					(void)diag_send_event_software_payload(stl->module_id,
+						 (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+				}
+			}
+
+		}
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		for (i = (uint32_t)DPI2IPI_IPI_PARITY_ERR; i < stl->err_cnt; i++) {
+			err = &stl->err_info[i];
+			for (j = 0; j < err->src_cnt; j++) {
+				src = &err->src_ptr[j];
+				if (src->enable == 0U) {
+					continue;
+				}
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				val = idu_stl_read_ide_reg(src->reg_mask);
+				if (val & src->mask) {
+					*(uint32_t*)&payload[0] = i;
+					(void)diag_send_event_software_payload(stl->module_id,
+						 (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+				}
+			}
+		}
+	}
+
+	osal_spin_unlock(&stl->fusa_lock);
+
+	return 0;
+}
+
 static int32_t hobot_idu_stl_periodic_check(void *dev, struct diag_cb_info* cb_info)
 {
 	uint32_t check_value = 0;
@@ -1359,6 +1416,7 @@ static int32_t hobot_idu_stl_periodic_check(void *dev, struct diag_cb_info* cb_i
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	stl = (struct idu_stl_priv_s *)dev;
 	hb_ide_wrapper_reset_lock();
+	hobot_idu_stl_mask_check(stl);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	check_value = idu_stl_read_idu_reg(stl->iomem, IDU_R_DE_REVISION);
 	hb_ide_wrapper_reset_unlock();
@@ -1368,6 +1426,7 @@ static int32_t hobot_idu_stl_periodic_check(void *dev, struct diag_cb_info* cb_i
 
 		return -EFAULT;
 	}
+
 	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	IDU_DBG("[IDU%d] STL periodic check DE_REVISION[%d] success\n", stl->port, check_value);
@@ -1388,9 +1447,10 @@ static int32_t idu_hw_enable_fusa(int32_t port)
 	}
 
 	stl = &g_idu_stl[port];
-
+	osal_spin_lock(&stl->fusa_lock);
 	if (osal_atomic_inc_return(&stl->fusa_enable) != 1) {
 		IDU_DBG("idu%d fusa_enable ignore cnt=%d \n", port, osal_atomic_read(&stl->fusa_enable));
+		osal_spin_unlock(&stl->fusa_lock);
 		return 0;
 	}
 
@@ -1428,6 +1488,8 @@ static int32_t idu_hw_enable_fusa(int32_t port)
 		}
 	}
 
+	osal_spin_unlock(&stl->fusa_lock);
+
 	return 0;
 }
 
@@ -1445,8 +1507,10 @@ static int32_t idu_hw_disable_fusa(int32_t port)
 	}
 
 	stl = &g_idu_stl[port];
+	osal_spin_lock(&stl->fusa_lock);
 	if (osal_atomic_dec_return(&stl->fusa_enable) != 0) {
 		IDU_DBG("idu%d fusa_disable ignore cnt=%d \n", port, osal_atomic_read(&stl->fusa_enable));
+		osal_spin_unlock(&stl->fusa_lock);
 		return 0;
 	}
 
@@ -1475,7 +1539,7 @@ static int32_t idu_hw_disable_fusa(int32_t port)
 			idu_stl_write_ide_reg(stl, src->reg_mask, val | (src->mask));
 		}
 	}
-
+	osal_spin_unlock(&stl->fusa_lock);
 	// idu_stl_write_idu_reg(stl, IDU_R_PASSWORD, 0);
 
 	return 0;
@@ -1881,6 +1945,8 @@ static int32_t hobot_idu_stl_init(struct idu_stl_priv_s* stl, uint32_t port, voi
 	osal_sema_init(&stl->fusa_sem, 0);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	osal_atomic_set(&stl->fusa_enable, 0);
+	osal_spin_init(&stl->fusa_lock);
+
 	diag_set_stl_location(stl->module_id, KERNEL_SPACE_STL);
 
 	register_info->module_id = stl->module_id;
@@ -1912,8 +1978,8 @@ static int32_t hobot_idu_stl_init(struct idu_stl_priv_s* stl, uint32_t port, voi
 #endif
 
 #ifdef __QNX__
-	osal_timer_init(&stl->datamonitor, hobot_idu_indata_monitor_timer, stl);
-	osal_timer_init(&stl->outmonitor, hobot_idu_output_monitor_timer, stl);
+	osal_timer_init(&stl->datamonitor, (void *)hobot_idu_indata_monitor_timer, stl);
+	osal_timer_init(&stl->outmonitor, (void *)hobot_idu_output_monitor_timer, stl);
 #endif
 
 	return ret;

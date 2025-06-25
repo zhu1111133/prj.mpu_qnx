@@ -32,7 +32,7 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 {
 	int32_t ret;
 
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#if defined(VIDEOSYS_RST_NEED_REQ_IDLE)
 	int32_t loop = IDLEREQ_TIME;
 	uint32_t value;
 	ret = regmap_write_bits(regmaps, POWER_NIU, idlereq, idlereq);
@@ -69,7 +69,7 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 		return ret;
 	}
 
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#if defined(VIDEOSYS_RST_NEED_REQ_IDLE)
 	ret = regmap_write_bits(regmaps, POWER_NIU, idlereq, 0x0);
 	if (ret) {
 		(void)osal_pr_err("%s:%d: failed to write req\n", __func__, __LINE__);
@@ -97,15 +97,16 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-int32_t videosys_module_reset(struct regmap *regmaps, uint32_t modules)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t videosys_reset_submodule(struct regmap *regmaps, uint32_t modules)
 {
 	int32_t ret = 0;
 
 	switch (modules) {
-	case (uint32_t)VIDEO_RST:
+	case VIDEOSYS_MODULE_VPU:
 		videosys_ip_reset(regmaps, POWER_VPU_IDLEREQ_MASK, POWER_VPU_IDLE_IDLEACK_MASK, VPU_SOFT_RST);
 		break;
-	case (uint32_t)MJPEG_RST:
+	case VIDEOSYS_MODULE_JPU:
 		videosys_ip_reset(regmaps, POWER_JPU_IDLEREQ_MASK, POWER_JPU_IDLE_IDLEACK_MASK, JPU_SOFT_RST);
 		break;
 	default:
@@ -116,4 +117,3 @@ int32_t videosys_module_reset(struct regmap *regmaps, uint32_t modules)
 
 	return ret;
 }
-

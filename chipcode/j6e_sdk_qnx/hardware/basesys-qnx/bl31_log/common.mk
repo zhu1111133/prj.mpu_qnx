@@ -5,11 +5,12 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qtargets.mk
 
-LIBS+=drvr of miscfs
+LIBS+=drvr of miscfs qh slog2
 NAME=bl31_log
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS += -g -DRPROC_QNX
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"$(NAME)\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

@@ -153,6 +153,7 @@ static struct optee_supp_req  *supp_pop_entry(struct optee_supp *supp,
 		 * requests.
 		 */
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -168,17 +169,18 @@ static struct optee_supp_req  *supp_pop_entry(struct optee_supp *supp,
 	if (num_params < req->num_params) {
 		/* Not enough room for parameters */
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	}
 
 	/* *id = idr_alloc(&supp->idr, req, 1, 0, GFP_KERNEL); */
 	if (idr_pre_get(&supp->idr, 0) == 0) {
-		osal_pr_err("Fail to do supp idr.\n");
+		osal_pr_err("[%s:%d] Fail to do supp idr.\n", __func__, __LINE__);
 		return NULL;
 	}
 
     if (idr_get_new_above(&supp->idr, req, 1, id) != 0) {
-        osal_pr_err("get supp idr failed\n");
+        osal_pr_err("[%s:%d] get supp idr failed\n", __func__, __LINE__);
     }
 
 	osal_list_del(&req->link);
@@ -322,11 +324,13 @@ static struct optee_supp_req *supp_pop_req(struct optee_supp *supp,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
 	if (!num_params)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
 	if (supp->req_id == -1) {
 		if (param->attr != attr)
             //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+            //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 			return ERR_PTR(-EINVAL);
 		id = (int)(param->u.value.a);
 		nm = 1;
@@ -341,10 +345,12 @@ static struct optee_supp_req *supp_pop_req(struct optee_supp *supp,
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     if (!req)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	    return ERR_PTR(-ENOENT);
 
 	if ((num_params - nm) != req->num_params)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	    return ERR_PTR(-EINVAL);
 
     idr_remove(&supp->idr, id);

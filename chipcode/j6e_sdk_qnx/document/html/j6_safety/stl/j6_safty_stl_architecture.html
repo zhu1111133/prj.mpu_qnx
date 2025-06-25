@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -381,6 +381,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -480,7 +487,7 @@
 <span id="lable-fusa"></span><h2 id="fusa"><span class="section-number">1.3.2. </span>FuSa诊断软件架构概述<a class="headerlink" href="#fusa" title="Link to this heading">¶</a></h2>
 <img alt="" class="img-zoomable align-center" src="../../_images/3-2-1-FuSaDiagnoseSWFrame.jpg"/>
 <p>J6X FuSa故障诊断驱动模块是功能安全执行者，与功能安全硬件配合来保障J6X SOC的功能安全目标，J6X
-FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Safety Testlib Lib（以下简称，STL）。其描述分别如下：</p>
+FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Safety Testlib Library（以下简称，STL）。其描述分别如下：</p>
 <p>（1）Acore功能安全软件：作为Acore的功能安全中枢，实现Acore功能安全框架功能；</p>
 <p>（2）MCU域功能安全软件：作为J6X SOC的安全岛；</p>
 <p>（3）IP STL：作为IP模块的FuSa功能的软件执行单元。</p>
@@ -565,8 +572,8 @@ Acore功能安全软件主要由以下5部分组成：</p>
 <p>（1）诊断驱动：与IP STL配合实现驱动层的IP FuSa功能；</p>
 <p>（2）STL服务：用户层STL服务程序与用户层IP STL配合实现FuSa功能；</p>
 <p>（3）AFCHM驱动：由A_FCHM与L2_FCHM驱动组成，是J6X Acore硬件IP FuSa错误信号收集模块；</p>
-<p>（4）Acore心跳驱动：Acore-MCU心跳模块，用于监控Acore软件系统稳定性；</p>
-<p>（5）IP STL：IP Safety Testlib Lib，IP FuSa软件功能的执行单元。</p>
+<p>（4）Acore心跳驱动：Acore-MCU心跳模块，用于监控Acore软件系统稳定性，<a class="reference internal" href="j6_safty_stl_monitor.html"><span class="doc">具体内容请参考1.8.2.2章节</span></a></p>
+<p>（5）IP STL：IP Safety Testlib Library，IP FuSa软件功能的执行单元。</p>
 <img alt="" class="align-center" src="../../_images/3-4-1-AcoreFuSa.jpg"/>
 </section>
 <section id="id3">

@@ -1,6 +1,6 @@
-/* 
- * Copyright 2006 The Android Open Source Project 
- * Copyright 2023 Horizon Robotics
+/*
+ * Copyright 2006 The Android Open Source Project
+ * Copyright 2023, Horizon Robotics Modified it for log use
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -179,7 +179,7 @@ void printBinary(struct logger_entry *buf)
 {
     size_t size = sizeof(logger_entry) + buf->len;
     int ret;
-    
+
     do {
         ret = write(g_outFD, buf, size);
     } while (ret < 0 && errno == EINTR);
@@ -223,7 +223,7 @@ static void processBuffer(log_device_t* dev, struct logger_entry *buf)
 
     g_outByteCount += bytesWritten;
 
-    if (g_logRotateSizeKBytes > 0 
+    if (g_logRotateSizeKBytes > 0
         && (g_outByteCount / 1024) >= g_logRotateSizeKBytes
     ) {
         rotateLogs();
@@ -569,7 +569,7 @@ int main(int argc, char *argv[])
         }
 
         switch(ret) {
-            case 's': 
+            case 's':
                 /* default to all silent */
                 android_log_addFilterRule(g_logformat, "*:s");
             break;
@@ -627,8 +627,8 @@ int main(int argc, char *argv[])
             break;
 
             case 'r':
-                if (optarg == NULL) {                
-                    android::g_logRotateSizeKBytes 
+                if (optarg == NULL) {
+                    android::g_logRotateSizeKBytes
                                 = DEFAULT_LOG_ROTATE_SIZE_KBYTES;
                 } else {
                     if (!isdigit(optarg[0])) {
@@ -765,7 +765,7 @@ int main(int argc, char *argv[])
             err = setLogFormat(logFormat);
 
             if (err < 0) {
-                fprintf(stderr, "invalid format in ANDROID_PRINTF_LOG '%s'\n", 
+                fprintf(stderr, "invalid format in ANDROID_PRINTF_LOG '%s'\n",
                                     logFormat);
             }
         }
@@ -784,8 +784,8 @@ int main(int argc, char *argv[])
         if (env_tags_orig != NULL) {
             err = android_log_addFilterString(g_logformat, env_tags_orig);
 
-            if (err < 0) { 
-                fprintf(stderr, "Invalid filter expression in" 
+            if (err < 0) {
+                fprintf(stderr, "Invalid filter expression in"
                                     " ANDROID_LOG_TAGS\n");
                 android::show_help(argv[0]);
                 exit(-1);
@@ -796,7 +796,7 @@ int main(int argc, char *argv[])
         for (int i = optind ; i < argc ; i++) {
             err = android_log_addFilterString(g_logformat, argv[i]);
 
-            if (err < 0) { 
+            if (err < 0) {
                 fprintf (stderr, "Invalid filter expression '%s'\n", argv[i]);
                 android::show_help(argv[0]);
                 exit(-1);

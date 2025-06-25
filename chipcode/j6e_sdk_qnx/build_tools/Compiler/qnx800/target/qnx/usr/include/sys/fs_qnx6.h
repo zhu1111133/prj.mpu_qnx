@@ -65,7 +65,8 @@ typedef struct __attribute__ ((__packed__)) q6_dinode {
 	_Uint32t			i_acl_iextra_plus_one; /* One-greater than the iextra index where the ACL record starts.     */
 	        			                       /* Encoded this way so that QNX6FS_IE_INVALID_INDEX is stored as zero */
 	        			                       /* for backward compatibility with existing records that have no ACL. */
-	_Uint8t				i_spare2[8];
+	_Uint32t			i_generation;	/* inode generation (inode reuse bumps it up). */
+	_Uint8t				i_spare2[4];
 	_Uint32t			i_cksum32;    /* 32-bit inode checksum */
 } q6_dinode_t;
 
@@ -377,6 +378,7 @@ typedef struct q6_longname {
 #define QNX6FS_OVERSIZED_BITMAP	0x00000800	/* Volume has oversized bitmap */
 #define QNX6FS_QUOTAS			0x00001000
 #define QNX6FS_SBLK_V3_BE_RSRV	0x40000000
+#define QNX6FS_UDSGATE			0x00010000	/* forced layout change on account of unix domain socket hosting support */
 #define QNX6FS_SPARSEFILES		0x00020000
 #define QNX6FS_MASK_INCOMPAT	0x00FF0000
 #define QNX6FS_MASK_READONLY	0x0000FF00

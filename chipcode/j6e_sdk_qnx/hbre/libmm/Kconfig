@@ -4,7 +4,7 @@ config HB_PKG_LIBMM
     depends on HB_COMP_HBRE
     select HB_PKG_LIBLOG
     select HB_PKG_LIBHBMEM
-    select HB_PKG_HB_FFMPEG
+    select HB_PKG_HB_FFMPEG_DEV
     select HB_PKG_LIBTINYALSA
     select HB_PKG_LIBVPF
     select HB_PKG_LIBVIO

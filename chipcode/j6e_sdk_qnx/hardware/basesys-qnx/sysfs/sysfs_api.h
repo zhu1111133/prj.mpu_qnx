@@ -32,13 +32,14 @@ typedef struct sysfs_param {
 	uint32_t flag;
 } sysfs_param_t;
 #define SYSFS_PARAM_FLAG_TUINT		(0x0000)
-#define SYSFS_PARAM_FLAG_TSTRING	(0x0100)
-#define SYSFS_PARAM_FLAG_OREAD		(0x0001)
-#define SYSFS_PARAM_FLAG_OWRITE	(0x0002)
+#define SYSFS_PARAM_FLAG_TSTRING	(0x0100U)
+#define SYSFS_PARAM_FLAG_OREAD		(0x0001U)
+#define SYSFS_PARAM_FLAG_OWRITE	(0x0002U)
 #define SYSFS_PARAM_FLAG_ORW		(0x0003)
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_PARAM_START(d) \
 	static const struct sysfs_param _sysfs_param_##d[] = {
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_PARAM_ADD_UINT(p, f) { \
 		.name = #p, \
 		.addr = &p, \
@@ -50,6 +51,7 @@ typedef struct sysfs_param {
 		SYSFS_PARAM_ADD_UINT(p, SYSFS_PARAM_FLAG_TUINT | SYSFS_PARAM_FLAG_OWRITE)
 #define SYSFS_PARAM_ADD_UINT_RW(p)	\
 		SYSFS_PARAM_ADD_UINT(p, SYSFS_PARAM_FLAG_TUINT | SYSFS_PARAM_FLAG_ORW)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_PARAM_ADD_STRING(p, f) { \
 		.name = #p, \
 		.addr = p, \
@@ -64,6 +66,7 @@ typedef struct sysfs_param {
 #define SYSFS_PARAM_END() { \
 		.name = NULL, \
 }, }
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_PARAM_USE(d) \
 	(_sysfs_param_##d)
 
@@ -83,14 +86,16 @@ typedef struct sysfs_node {
 		} func;
 	};
 } sysfs_node_t;
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_START(d) \
 	static const struct sysfs_node _sysfs_node_dir_##d[] = {
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_ADD_FILE(f, sh, st)	{ \
 		.name = #f, \
 		.isdir = 0, \
 		.func = {sh, st}, \
 	}
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_ADD_DIR(d) { \
 		.name = #d, \
 		.isdir = 1, \
@@ -99,6 +104,7 @@ typedef struct sysfs_node {
 #define SYSFS_DIR_END() { \
 		.name = NULL, \
 }, }
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_USE(d) \
 	(_sysfs_node_dir_##d)
 
@@ -137,7 +143,7 @@ struct sysfs_open_node {
 int32_t os_sysfs_init(struct sysfs *sys);
 void os_sysfs_exit(struct sysfs *sys);
 int32_t os_sysfs_create_file(struct sysfs *sys, struct sysfs_node *node);
-int32_t os_sysfs_delete_file(struct sysfs *sys, char *name);
+int32_t os_sysfs_delete_file(struct sysfs *sys, struct sysfs_node *node);
 
 
 #endif

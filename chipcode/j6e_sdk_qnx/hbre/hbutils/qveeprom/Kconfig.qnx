@@ -1,0 +1,12 @@
+menu "qveeprom"
+
+config HB_PKG_QVEEPROM
+    bool "Build qnx veeprom driver"
+    default y
+
+config HB_PKG_QVEEPROM_PATH
+    depends on HB_PKG_QVEEPROM
+    string "Path to qnx veeprom driver"
+    default "hbre/hbutils/qveeprom"
+
+endmenu

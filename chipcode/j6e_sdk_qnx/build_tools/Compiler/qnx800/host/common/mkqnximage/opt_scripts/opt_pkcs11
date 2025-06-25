@@ -37,7 +37,7 @@ function configure()
 lib/dll/legacy.so=usr/lib/ossl-modules/legacy.so
 lib/dll/pkcs11.so=usr/lib/engines-3/pkcs11.so
 lib/libopensc.so.9=usr/lib/libopensc.so.9
-xbin/pkcs11-tool=usr/bin/pkcs11-tool
+bin/pkcs11-tool=usr/bin/pkcs11-tool
 EOF
 
     fi

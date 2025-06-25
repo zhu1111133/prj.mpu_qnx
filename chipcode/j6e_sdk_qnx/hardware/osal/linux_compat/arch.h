@@ -1,6 +1,8 @@
-
+#ifndef __LINUX_COMPAT_ARCH_H__
+#define __LINUX_COMPAT_ARCH_H__
 #include <stdint.h>
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define __stringify_1(x...)     #x
 #define __stringify(x...)       __stringify_1(x)
 
@@ -33,4 +35,4 @@ static inline u64 __arch_counter_get_cntpct(void)
         arch_counter_enforce_ordering(cnt);
         return cnt;
 }
-
+#endif

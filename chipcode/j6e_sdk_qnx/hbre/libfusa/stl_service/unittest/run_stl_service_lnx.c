@@ -16,11 +16,6 @@
 #include <errno.h>
 #include "stl_service.h"
 
-static void stop_stl_service(int32_t signo)
-{
-    stl_service_deinit();
-}
-
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(void)
 {
@@ -44,38 +39,7 @@ int main(void)
     }
 }
 
-
-/**
- * @NO{S20E02C01I}
- * @brief Deinit stl_service
- *
- * @param[in] None
- * @param[out] None
- *
- * @retval "= 0": success
- * @retval "< 0": Failure
- *
- * @data_read None
- * @data_updated None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t stl_service_deinit(void)
+static void stop_stl_service(int32_t signo)
 {
-    int32_t ret = 0;
-    void *p = NULL;
-
-    pthread_cancel(testlib_exe_id);
-    pthread_join(testlib_exe_id, &p);
-    pthread_cancel(kernel_diag_id);
-    pthread_join(kernel_diag_id, &p);
-    pthread_cancel(inject_diag_id);
-    pthread_join(inject_diag_id, &p);
-    user_stl_deinit();
-    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-    (void)diaglib_mq_destroy();
-    (void)stl_service_sta_set(DIAGDRIVER_STOPWORK);
-    return ret;
+    stl_service_deinit();
 }

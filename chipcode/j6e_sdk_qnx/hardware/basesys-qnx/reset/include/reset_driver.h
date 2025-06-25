@@ -88,10 +88,11 @@ int32_t j6x_reset_assert(struct j6x_reset_data *data, uint32_t id);
 
 #define DECLARE_J6X_INIT_DESC(_devs_array)            \
 	{                                                 \
-		.dev_num = ARRAY_SIZE(_devs_array),           \
+		.dev_num = (uint16_t)ARRAY_SIZE(_devs_array), \
 		.dev_array = _devs_array,                     \
 	},
 
+/* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01 */
 #define DECLARE_J6X_RSDEV_SEL(_name, _id, _method, _regbase, _regsize,       \
 			      _reset_off, _reset_bit, _need_idle, _idle_num, \
 			      _idle)                                         \
@@ -119,7 +120,7 @@ int32_t j6x_reset_assert(struct j6x_reset_data *data, uint32_t id);
 	DECLARE_J6X_RSDEV_SEL(_name, _id, J6X_RESET_METHOD_TEE, _regbase,   \
 			      _regsize, _reset_off, _reset_bit, _need_idle, \
 			      _idle_num, _idle)
-
+/* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01 */
 #define DECLARE_J6X_TEE_IDLE(_name, _node_name, _regbase, _regsize,            \
 			     _idle_req_off, _idle_req_bit, _idle_status_off,   \
 			     _idle_status_bit)                                 \

@@ -14,6 +14,8 @@
 
 #define PERISYS_SIZE (0x10000)
 
+/*coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]##violation reason SYSSW_V_8.4_02 */
+/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]##violation reason SYSSW_V_8.7_04 */
 j6x_reset_dev perisys_region_devs[] = {
 DECLARE_J6X_RSDEV(PERI_I2C0_APB, RST_IDX_IP_PERI_I2C0_APB, PERISYS_BASEADDR,
 		  PERISYS_SIZE, 12, BIT(27), 0, 0, NULL)

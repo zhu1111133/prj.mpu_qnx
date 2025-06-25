@@ -1218,12 +1218,17 @@ dtb-$(CONFIG_ARCH_QEMU) += qemu-arm.dtb qemu-arm64.dtb
 dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
 dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-qemu.dtb \
 			hobot-j6p-fpga.dtb
-dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-midtrimA.dtb \
-			hobot-j6e-midtrimB.dtb \
-			hobot-j6m-midtrimA.dtb \
-			hobot-j6m-midtrimB.dtb \
-			hobot-j6m-zeekrA.dtb \
-			hobot-j6m-zeekrB.dtb \
+dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-qemu.dtb \
+			hobot-j6e-matrix.dtb \
+			hobot-j6e-matrixA.dtb \
+			hobot-j6e-matrixB.dtb \
+			hobot-j6e-matrix-galaxy.dtb \
+			hobot-j6e-matrix-sip.dtb \
+			hobot-j6e-matrix-sipA.dtb \
+			hobot-j6e-matrix-sipB.dtb \
+			hobot-j6e-starfish-sip.dtb \
+			hobot-j6e-galaxy.dtb \
+			hobot-j6e-brandy.dtb \
 			hobot-j6e-evm.dtb
 
 include $(srctree)/scripts/Makefile.dts

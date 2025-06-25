@@ -1,2 +1,0 @@
-# vdsp_test
-

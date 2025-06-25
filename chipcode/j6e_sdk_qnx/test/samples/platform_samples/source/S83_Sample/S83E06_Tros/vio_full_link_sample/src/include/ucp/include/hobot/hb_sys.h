@@ -6,6 +6,8 @@
 // reproduced, copied, transmitted, or used in any way for any purpose,
 // without the express written permission of Horizon Robotics Inc.
 
+// This header is provided for compatibility purposes only.
+// Please consider using a newer version of the header file for best performance and functionality.
 #ifndef HB_SYS_H_
 #define HB_SYS_H_
 
@@ -42,66 +44,74 @@ typedef enum {
 } hbSysStatus;
 
 /**
- * Allocate system memory
- * @param[out] mem
- * @param[in] size
+ * @brief Allocate system memory
+ * 
+ * @param[out] mem Memory pointer.
+ * @param[in] size Size of the requested memory.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysAllocMem(hbSysMem *mem, uint64_t size);
 
 /**
- * Allocate cachable system memory
- * @param[out] mem
- * @param[in] size
+ * @brief Allocate cachable system memory
+ * 
+ * @param[out] mem Memory pointer.
+ * @param[in] size Size of the requested memory.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysAllocCachedMem(hbSysMem *mem, uint64_t size);
 
 /**
- * Flush cachable system memory
- * @param[in] mem
- * @param[in] flag
+ * @brief Flush cachable system memory
+ * 
+ * @param[in] mem Memory pointer.
+ * @param[in] flag Refresh marker.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysFlushMem(hbSysMem *mem, int32_t flag);
 
 /**
- * Write mem
- * @param[out] dest
- * @param[in] src
- * @param[in] size
+ * @brief Write mem
+ * 
+ * @param[out] dest Destination memory pointer
+ * @param[in] src Source memory pointer
+ * @param[in] size Size of the memory to be written
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysWriteMem(hbSysMem *dest, char *src, uint64_t size);
 
 /**
- * Read mem
- * @param[out] dest
- * @param[in] src
- * @param[in] size
+ * @brief Read mem
+ * 
+ * @param[out] dest Destination memory pointer
+ * @param[in] src Source memory pointer
+ * @param[in] size Size of the memory to be read
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysReadMem(char *dest, hbSysMem *src, uint64_t size);
 
 /**
- * Free mem
- * @param[in] mem
+ * @brief Free mem
+ * 
+ * @param[in] mem Memory pointer.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysFreeMem(hbSysMem *mem);
 
 /**
- * Register mem (vio etc) so that it can be used by BPU
+ * @brief Register mem (vio etc) so that it can be used by BPU
+ * 
  * @deprecated kept for compatibility purpose
- * @param[in] mem
+ * @param[in] mem Memory pointer.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysRegisterMem(hbSysMem *mem);
 
 /**
- * Unregister mem (already registered vio mem etc)
+ * @brief Unregister mem (already registered vio mem etc)
+ * 
  * @deprecated kept for compatibility purpose
- * @param[in] mem
+ * @param[in] mem Memory pointer.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbSysUnregisterMem(hbSysMem *mem);

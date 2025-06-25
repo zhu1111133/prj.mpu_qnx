@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -428,6 +428,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -496,7 +503,7 @@
 <section id="lut">
 <h2 id="lut"><span class="section-number">1.4.5.1. </span>驱动LUT方式<a class="headerlink" href="#lut" title="Link to this heading">¶</a></h2>
 <p>该类方式的tuning控制操作在driver space由sensor驱动统一框架内实现，结构如下：</p>
-<p><img alt="image31" src="../../../_images/image33.png"/></p>
+<p><img alt="image31" src="../../../_images/image331.png"/></p>
 <p>该方式主要用于较为简单标准的控制方式，由Sensor库在init操作内下发tuning相关配置参数，包括LUT表信息等，之后全由内核sensor驱动接管，与ISP交互并通过i2c向Sensor写控制寄存器，实现相应的控制调节。</p>
 <p>该方式主要的实现为：</p>
 <ul class="simple">
@@ -504,7 +511,7 @@
 <ul>
 <li><p>打开/dev/port_#(由参考dev_port指定)设备。</p></li>
 <li><p>填充并下发tuning参数，主要结构为: sensor_turning_data_t</p></li>
-<li><p>定义详见: hbre/camsys/libcam/src/inc/develop/camera_mod_sensor_data.h</p></li>
+<li><p>定义详见: hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h</p></li>
 </ul>
 </li>
 <li><p>主要需填充的点有:</p>
@@ -622,7 +629,7 @@
 <p>之后即可使用菜单方式调用，如下: 新增菜单 DEMOSNR_RGGB。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span>
 
-<span class="n">Hostname</span><span class="p">:</span> <span class="n">hobot</span>
+<span class="n">Hostname</span><span class="p">:</span> <span class="n">localhost</span>
 <span class="n">Folder</span><span class="p">:</span> <span class="n">matrix</span>
 <span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">item</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">7</span><span class="p">:</span>
  <span class="o">@</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">AR0233_RGGB</span>

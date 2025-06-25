@@ -20,11 +20,10 @@
 
 _LIBCPP_BEGIN_NAMESPACE_STD
 
-namespace chrono
-{
+namespace chrono {
 
 #if defined(__QNX__)
-class _LIBCPP_TYPE_VIS high_resolution_clock
+class _LIBCPP_TEMPLATE_VIS high_resolution_clock
 {
 public:
     typedef nanoseconds                                         duration;

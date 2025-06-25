@@ -128,3 +128,21 @@ TEE_Result hsm_ipc_prov_set_mode(uint32_t mode)
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
+
+TEE_Result hsm_ipc_prov_disable_fakemode(void)
+{
+	TEE_Result res;
+	Hsm_MsgSrvType hsm_prov_msg;
+	memset((void*)&hsm_prov_msg, 0, sizeof(Hsm_MsgSrvType));
+	res = hsm_ipc_prov_prepare_common(&hsm_prov_msg);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	CHECK_RES(res);
+	hsm_prov_msg.HsmSrv.HsmprovReq.Cmd = HSM_PROV_CMD_DIS_FAKEMODE;
+	res = hsm_ipc_service_request(&hsm_prov_msg, &hsm_prov_msg ,IPC_SERVICE_NEED_COPY);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	CHECK_RES(res);
+	res = hsm_ipc_fw_update_check_reply(&hsm_prov_msg, HSM_PROV_CMD_DIS_FAKEMODE);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	CHECK_RES(res);
+	return TEE_SUCCESS;
+}

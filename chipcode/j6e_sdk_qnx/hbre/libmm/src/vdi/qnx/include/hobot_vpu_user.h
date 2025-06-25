@@ -13,7 +13,8 @@
 #endif
 
 #define USE_VMALLOC_FOR_INSTANCE_POOL_MEMORY
-#define HOBOT_CODEC_NOT_SUPPORT_MAP_FD
+/* Notes: using shareid to support API */
+// #define HOBOT_CODEC_NOT_SUPPORT_MAP_FD
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
 #define VPU_DEV_NAME "vpu_pac"

@@ -23,8 +23,6 @@
 
 #include "cam_module.h"
 
-#include "bosch_camera_mod_sensor.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -43,6 +41,7 @@ extern "C" {
  * @NO{S10E02C04}
  */
 typedef struct sensor_module_s {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	CAMERA_MODULE_HEADER;
 	int32_t (*init)(sensor_info_t *sensor_info);
 	int32_t (*deinit)(sensor_info_t *sensor_info);
@@ -90,7 +89,6 @@ typedef struct sensor_module_s {
 	int32_t (*hotplug_init)(sensor_info_t *sensor_info);
 	int32_t (*diag_nodes_init)(sensor_info_t *sensor_info);
 	int32_t (*get_csi_attr)(sensor_info_t *sensor_info, csi_attr_t *csi_attr);
-	BOSCH_CAM_FUNC
 } sensor_module_t;
 
 /**

@@ -110,5 +110,5 @@ __END_DECLS
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/trunk/lib/img/lib/public/io/io.h $ $Rev: 697737 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/release/lib/img/lib/public/io/io.h $ $Rev: 697737 $")
 #endif

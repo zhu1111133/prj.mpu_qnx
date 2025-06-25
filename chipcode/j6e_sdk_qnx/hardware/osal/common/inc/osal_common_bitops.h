@@ -12,10 +12,11 @@
 
 #include "osal_common_atomic.h"
 
-#define BITS_PER_BYTE  8
-#define BYTES_PER_32BIT 4
-#define BYTES_PER_LONG (sizeof((size_t)0))
-#define BITS_PER_LONG (BYTES_PER_LONG * BITS_PER_BYTE)
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define BITS_PER_BYTE  8UL
+#define BYTES_PER_32BIT 4UL
+#define BYTES_PER_LONG __SIZEOF_LONG__
+#define BITS_PER_LONG ((unsigned long)BYTES_PER_LONG * BITS_PER_BYTE)
 #define BITS_PER_LONG_LONG 64
 
 #define BIT_MASK(nr)        ((size_t)(1) << ((nr) % BITS_PER_LONG))
@@ -26,26 +27,34 @@
 #define BIT_ULL_WORD(nr)    ((nr) / BITS_PER_LONG_LONG)
 
 #define BITS_PER_TYPE(type)     (sizeof(type) * BITS_PER_BYTE)
-#define DIV_ROUND_UP(n, d)  	(((n) + (d) - 1) / (d))
+#define DIV_ROUND_UP(n, d)  	(((n) + (d) - 1U) / (d))
 #define BITS_TO_LONGS(nr)       DIV_ROUND_UP(nr, BITS_PER_TYPE(long))
 #define BITS_TO_U64(nr)         DIV_ROUND_UP(nr, BITS_PER_TYPE(uint64_t))
 #define BITS_TO_U32(nr)         DIV_ROUND_UP(nr, BITS_PER_TYPE(uint32_t))
 #define BITS_TO_BYTES(nr)       DIV_ROUND_UP(nr, BITS_PER_TYPE(char))
 
+#define GENMASK_INPUT_CHECK(h, l) 0
+
+#define __GENMASK_ULL(h, l) \
+	(((~(0ULL)) - ((1ULL) << (l)) + 1) & \
+	 (~(0ULL) >> (BITS_PER_LONG_LONG - 1 - (h))))
+#define GENMASK_ULL(h, l) \
+	(GENMASK_INPUT_CHECK(h, l) + __GENMASK_ULL(h, l))
+
 
 static inline uint32_t __osal_cmn_ffs(uint64_t word)
 {
-    return __builtin_ctzll(word);
+    return (uint32_t)__builtin_ctzll(word);
 }
 
 static inline uint32_t __osal_cmn_ffz(uint64_t word)
 {
-    return __builtin_ctzll(~word);
+    return (uint32_t)__builtin_ctzll(~word);
 }
 
 static inline uint32_t __osal_cmn_fls(uint64_t word)
 {
-    return (BITS_PER_LONG - __builtin_clzll(word) - 1);
+    return (uint32_t)BITS_PER_LONG - (uint32_t)__builtin_clzll(word) - 1U;
 }
 
 #define __osal_bitops_min(a, b) ((a) > (b) ? (b) : (a))
@@ -60,11 +69,15 @@ static inline uint32_t __osal_cmn_fls(uint64_t word)
 static inline void osal_cmn_set_bit(uint32_t bit, volatile uint64_t *p)
 {
 	size_t mask = (size_t)BIT_MASK(bit);
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		(void)__osal_cmn_atomic_or((osal_atomic_t *)p, (osal_atomic_t)mask);
 	} else {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		(void)__osal_cmn_atomic_long_or((osal_atomic_long_t *)p, (osal_atomic_long_t)mask);
 	}
 }
@@ -78,12 +91,17 @@ static inline void osal_cmn_set_bit(uint32_t bit, volatile uint64_t *p)
 static inline void osal_cmn_clear_bit(uint32_t bit, volatile uint64_t *p)
 {
 	size_t mask = (size_t)BIT_MASK(bit);
+	size_t tmp_mask = ~mask;
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
-		(void)__osal_cmn_atomic_and((osal_atomic_t *)p, ~(osal_atomic_t)mask);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+		(void)__osal_cmn_atomic_and((osal_atomic_t *)p, (osal_atomic_t)tmp_mask);
 	} else {
-		(void)__osal_cmn_atomic_long_and((osal_atomic_long_t *)p, ~(osal_atomic_long_t)mask);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+		(void)__osal_cmn_atomic_long_and((osal_atomic_long_t *)p, (osal_atomic_long_t)tmp_mask);
 	}
 }
 
@@ -96,11 +114,15 @@ static inline void osal_cmn_clear_bit(uint32_t bit, volatile uint64_t *p)
 static inline void osal_cmn_change_bit(uint32_t bit, volatile uint64_t *p)
 {
 	size_t mask = (size_t)BIT_MASK(bit);
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		(void)__osal_cmn_atomic_xor((osal_atomic_t *)p, (osal_atomic_t)mask);
 	} else {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		(void)__osal_cmn_atomic_long_xor((osal_atomic_long_t *)p, (osal_atomic_long_t)mask);
 	}
 }
@@ -117,14 +139,18 @@ static inline uint32_t osal_cmn_test_and_set_bit(uint32_t bit, volatile uint64_t
 {
 	size_t old;
 	size_t mask = (size_t)BIT_MASK(bit);
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		old = (size_t)__osal_cmn_atomic_or((osal_atomic_t *)p, (osal_atomic_t)mask);
 	} else {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		old = (size_t)__osal_cmn_atomic_long_or((osal_atomic_long_t *)p, (osal_atomic_long_t)mask);
 	}
-	return (old & mask) != 0;
+	return (((old & mask) != 0UL) ? 1U : 0U);
 }
 
 /**
@@ -139,15 +165,20 @@ static inline int32_t osal_cmn_test_and_clear_bit(uint32_t bit, volatile uint64_
 {
 	size_t old;
 	size_t mask = (size_t)BIT_MASK(bit);
+	size_t tmp_mask = ~mask;
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
-		old = (size_t)__osal_cmn_atomic_and((osal_atomic_t *)p, ~(osal_atomic_t)mask);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+		old = (size_t)__osal_cmn_atomic_and((osal_atomic_t *)p, (osal_atomic_t)tmp_mask);
 	} else {
-		old = (size_t)__osal_cmn_atomic_long_and((osal_atomic_long_t *)p, ~(osal_atomic_long_t)mask);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+		old = (size_t)__osal_cmn_atomic_long_and((osal_atomic_long_t *)p, (osal_atomic_long_t)tmp_mask);
 	}
 
-	return (old & mask) != 0;
+	return (((old & mask) != 0UL) ? 1 : 0);
 }
 
 /**
@@ -162,15 +193,19 @@ static inline uint32_t osal_cmn_test_and_change_bit(uint32_t bit, volatile uint6
 {
 	size_t old;
 	size_t mask = (size_t)BIT_MASK(bit);
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	p = (size_t *)p + BIT_WORD(bit);
 
 	if (sizeof((size_t)0) == BYTES_PER_32BIT) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		old = (size_t)__osal_cmn_atomic_xor((osal_atomic_t *)p, (osal_atomic_t)mask);
 	} else {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		old = (size_t)__osal_cmn_atomic_long_xor((osal_atomic_long_t *)p, (osal_atomic_long_t)mask);
 	}
 
-	return (old & mask) != 0;
+	return (((old & mask) != 0UL) ? 1U : 0U);
 }
 
 /**
@@ -183,7 +218,8 @@ static inline uint32_t osal_cmn_test_and_change_bit(uint32_t bit, volatile uint6
  */
 static inline uint32_t osal_cmn_test_bit(uint32_t bit, const volatile uint64_t *p)
 {
-	return 1UL & (((size_t *)p)[BIT_WORD(bit)] >> (bit & (BITS_PER_LONG-1)));
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	return ((1UL & (((size_t *)p)[BIT_WORD(bit)] >> (bit & (BITS_PER_LONG-1UL)))) == 1UL) ? 1U : 0U;
 }
 
 /**
@@ -197,9 +233,9 @@ static inline uint32_t osal_cmn_test_bit(uint32_t bit, const volatile uint64_t *
  */
 static inline size_t osal_cmn_find_first_bit(const uint64_t *addr, size_t size)
 {
-	int32_t i;
+	size_t i;
 
-	for (i = 0; i * BITS_PER_LONG < size; i++) {
+	for (i = 0UL; i * BITS_PER_LONG < size; i++) {
 		if (addr[i])
 			return __osal_bitops_min(i * BITS_PER_LONG + __osal_cmn_ffs(addr[i]), size);
 	}
@@ -218,9 +254,9 @@ static inline size_t osal_cmn_find_first_bit(const uint64_t *addr, size_t size)
  */
 static inline size_t osal_cmn_find_first_zero_bit(const uint64_t *addr, size_t size)
 {
-	int32_t i;
+	size_t i;
 
-	for (i = 0; i * BITS_PER_LONG < size; i++) {
+	for (i = 0UL; i * BITS_PER_LONG < size; i++) {
 		if (addr[i] != ~0UL)
 			return __osal_bitops_min(i * BITS_PER_LONG + __osal_cmn_ffz(addr[i]), size);
 	}

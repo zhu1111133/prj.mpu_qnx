@@ -57,6 +57,8 @@ enum ion_heap_type {
 #define ION_FLAG_CACHED 1				/**< cached flag */
 #define ION_FLAG_CACHED_NEEDS_SYNC 2	/**< cached needs sync flag */
 #define ION_FLAG_USE_POOL		4		/**< use memory pool flag*/
+#define ION_FLAG_READ_PORT		8
+#define ION_FLAG_WRITE_PORT		16
 #define ION_FLAG_INITIALIZED 256		/**< buffer alloc with initialized flag*/
 #define ION_FLAG_UNINITIALIZED 512		/**< buffer alloc with uninitialized flag*/
 
@@ -142,6 +144,9 @@ struct ion_share_and_phy_data {
 	uint64_t paddr;				/**< buffer physical address.*/
 	uint64_t len;				/**< buffer size.*/
 	uint64_t reserved;			/**< reserved.*/
+#ifdef __QNX__
+	shm_handle_t shm_handle;
+#endif
 };
 
 /**
@@ -235,6 +240,13 @@ struct ion_import_buf_group_data {
 	uint64_t paddr[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];		/**< buffer physical address.*/
 	uint64_t len[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];		/**< buffer size.*/
 	int64_t flags[ION_MAX_BUFFER_NUM];
+};
+
+struct ion_permission_data {
+	int32_t share_id;		/**< share handle id*/
+	uint32_t owner_flags;
+	uint32_t group_flags;
+	uint32_t other_flags;
 };
 
 #define ION_IOC_MAGIC 0x49U
@@ -356,6 +368,10 @@ struct ion_import_buf_group_data {
 #define ION_IOC_IMPORT_GRAPH_BUF_GROUP		_IOWR(ION_IOC_MAGIC, 38U, struct ion_import_buf_group_data)	/**< ion driver import graphic buffer group command.*/
 
 #define ION_IOC_FREE_GRAPH_BUF_GROUP		_IOWR(ION_IOC_MAGIC, 39U, struct ion_import_buf_group_data)	/**< ion driver free graphic buffer group command.*/
+
+#define ION_IOC_PERMISSION_SET				_IOWR(ION_IOC_MAGIC, 41U, struct ion_permission_data)
+
+#define ION_IOC_PERMISSION_GET				_IOWR(ION_IOC_MAGIC, 42U, struct ion_permission_data)
 
 #ifdef __cplusplus
 }

@@ -29,7 +29,9 @@
 #include "hb_mem_log.h"
 //#include "find.h"
 #include "ion.h"
-
+#ifdef GEN_ALLOCTOR
+#include "genalloc.h"
+#endif
 
 #define ION_CARVEOUT_ALLOCATE_FAIL	-1
 
@@ -37,6 +39,8 @@ struct ion_carveout_heap {
 	struct ion_heap heap;
 #ifdef GEN_ALLOCTOR
 	struct gen_pool *pool;
+	void *virt_base;
+	size_t size;
 #endif
 	phys_addr_t base;
 };
@@ -67,13 +71,14 @@ int32_t get_carveout_info(struct ion_heap *heap, uint64_t *avail, uint64_t *max_
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//list_for_each_entry_rcu(chunk, &pool->chunks, next_chunk) {
 	osal_list_for_each_entry(chunk, &pool->chunks, next_chunk) {
-		avail_mem += (uint64_t)atomic_read(&chunk->avail);
-		if (max_range > (uint64_t)atomic_read(&chunk->avail))
+		avail_mem += (uint64_t)atomic_read((&chunk->avail));
+		if (max_range > (uint64_t)atomic_read((&chunk->avail)))
 			continue;
 
 		start_bit = 0;
 		end_bit = (chunk->end_addr - chunk->start_addr + 1U) >> (uint32_t)order;
 
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		index = osal_find_next_zero_bit(chunk->bits, end_bit, start_bit);
 		while(index < end_bit) {
 			//find next set bit
@@ -82,6 +87,7 @@ int32_t get_carveout_info(struct ion_heap *heap, uint64_t *avail, uint64_t *max_
 			max_range_bit = max_range_bit > (i - index) ? max_range_bit : (i - index);
 			max_range = (uint64_t)max_range_bit << (uint64_t)order;
 			//get the next range
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			index = osal_find_next_zero_bit(chunk->bits, end_bit, i);
 		}
 	}
@@ -197,12 +203,13 @@ static int ion_carveout_heap_allocate(struct ion_heap *heap,
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	if (qnx_buffer_map(heap, carveout_heap->base, buffer, paddr, size, align, flags)) {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	if (qnx_buffer_map(heap, carveout_heap->base, buffer, paddr, size, (uint64_t)carveout_heap->virt_base, flags)) {
 		ret = -ENOMEM;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_free_table;
 	}
-	sg_set_page(table->sgl, buffer->vaddr, size, offset_in_page(paddr));
+	//sg_set_page(table->sgl, buffer->vaddr, size, offset_in_page(paddr));
 #else
 	if(qnx_common_alloc(heap, buffer, size, flags)) {
 		ret = -ENOMEM;
@@ -254,7 +261,8 @@ static void ion_carveout_heap_free(struct ion_buffer *buffer)
 		CACHE_INVAL(&buffer->dev->cinfo, buffer->vaddr, buffer->priv_phys, buffer->size);
 	}
 
-	qnx_buffer_unmap(buffer);
+	//qnx_buffer_unmap(buffer);
+	qnx_buffer_free(buffer);
 	ion_carveout_free(heap, paddr, buffer->size);
 	sg_free_table(table);
 	osal_kfree(table);
@@ -287,8 +295,10 @@ static struct ion_heap_ops carveout_heap_ops = {
 struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 {
 	struct ion_carveout_heap *carveout_heap;
+#ifndef GEN_ALLOCTOR
 	int ret;
 	struct page *heap_page;
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	carveout_heap = osal_kzalloc(sizeof(*carveout_heap), 0);
@@ -302,21 +312,49 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 	if (carveout_heap->heap.fd < 0) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
 			TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
+		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		return (struct ion_heap *)ERR_PTR(-EFAULT);
 	}
 
 #ifdef GEN_ALLOCTOR
-	carveout_heap->pool = gen_pool_create(PAGE_SHIFT, -1);
-	if (carveout_heap->pool == NULL) {
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	carveout_heap->virt_base = (void *)mmap(NULL, heap_data->size,
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			(uint32_t)PROT_READ | (uint32_t)PROT_WRITE | (uint32_t)PROT_NOCACHE,
+			MAP_SHARED, carveout_heap->heap.fd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	if (carveout_heap->virt_base == MAP_FAILED) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to mmap physical address (%s).\n", TAG, __FUNCTION__, __LINE__, strerror(errno));
+		(void)close(carveout_heap->heap.fd);
 		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		return (struct ion_heap *)ERR_PTR(-ENOMEM);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		return (struct ion_heap *)MAP_FAILED;
+	}
+	MEMLOG(TRACE, "%s <%s:%d> Success to mmap physical address:0x%lx, vaddr: 0x%lx, size: 0x%lx.\n", TAG, __FUNCTION__, __LINE__,
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+			heap_data->base, (uint64_t)carveout_heap->virt_base, heap_data->size);
+
+	carveout_heap->pool = gen_pool_create(PAGE_SHIFT, -1);
+	if (carveout_heap->pool == NULL) {
+		munmap(carveout_heap->virt_base, heap_data->size);
+		(void)close(carveout_heap->heap.fd);
+		osal_kfree(carveout_heap);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(-ENOMEM);
 	}
 	carveout_heap->base = heap_data->base;
+#ifdef QNX_SMMU_OPT
+	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + (size_t)SZ_4K, heap_data->size - (size_t)SZ_4K,
+		     -1);
+#else
 	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base, heap_data->size,
 		     -1);
+#endif
+	carveout_heap->size = heap_data->size;
 #else
 	carveout_heap->base = heap_data->base;
 #endif
@@ -327,14 +365,20 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 	carveout_heap->heap.name = heap_data->name;
 	carveout_heap->heap.raw_name = heap_data->raw_name;
 
+#ifdef GEN_ALLOCTOR
+	memset(carveout_heap->virt_base, 0, heap_data->size);
+#else
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	heap_page = pfn_to_page(PFN_DOWN(heap_data->base));
 	ret = ion_heap_pages_zero(&carveout_heap->heap, heap_page, heap_data->size);
 	if (ret) {
+		(void)close(carveout_heap->heap.fd);
+		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return (struct ion_heap *)ERR_PTR(ret);
 	}
+#endif
 
 	return &carveout_heap->heap;
 }
@@ -342,8 +386,10 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 {
 	struct ion_carveout_heap *carveout_heap;
+#ifndef GEN_ALLOCTOR
 	int ret;
 	struct page *heap_page;
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	carveout_heap = osal_kzalloc(sizeof(struct ion_carveout_heap), 0);
@@ -357,21 +403,52 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 	if (carveout_heap->heap.fd < 0) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
 			TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
+		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		return (struct ion_heap *)ERR_PTR(-EFAULT);
 	}
 
 #ifdef GEN_ALLOCTOR
-	carveout_heap->pool = gen_pool_create(PAGE_SHIFT, -1);
-	if (carveout_heap->pool == NULL) {
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	carveout_heap->virt_base = (void *)mmap(NULL, heap_data->size,
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			(uint32_t)PROT_READ | (uint32_t)PROT_WRITE | (uint32_t)PROT_NOCACHE,
+			MAP_SHARED, carveout_heap->heap.fd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	if (carveout_heap->virt_base == MAP_FAILED) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to mmap physical address (%s).\n", TAG, __FUNCTION__, __LINE__, strerror(errno));
+		(void)close(carveout_heap->heap.fd);
 		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		return (struct ion_heap *)MAP_FAILED;
+	}
+	MEMLOG(TRACE, "%s <%s:%d> Success to mmap physical address:0x%lx, vaddr: 0x%lx, size: 0x%lx.\n", TAG, __FUNCTION__, __LINE__,
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+			heap_data->base, (uint64_t)carveout_heap->virt_base, heap_data->size);
+
+	carveout_heap->pool = gen_pool_create(PAGE_SHIFT, -1);
+	if (carveout_heap->pool == NULL) {
+		munmap(carveout_heap->virt_base, heap_data->size);
+		(void)close(carveout_heap->heap.fd);
+		osal_kfree(carveout_heap);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOMEM);
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	carveout_heap->base = heap_data->base;
+#ifdef QNX_SMMU_OPT
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + SZ_4K, heap_data->size - SZ_4K,
+		     -1);
+#else
 	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base, heap_data->size,
 					-1);
+#endif
+	carveout_heap->size = heap_data->size;
 #else
 	carveout_heap->base = heap_data->base;
 #endif
@@ -380,14 +457,20 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 	//snprintf(carveout_heap->heap.name, sizeof(carveout_heap->heap.name), "%s", heap_data->name);
 	carveout_heap->heap.name = heap_data->name;
 	carveout_heap->heap.raw_name = heap_data->raw_name;
+#ifdef GEN_ALLOCTOR
+	memset(carveout_heap->virt_base, 0, heap_data->size);
+#else
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	heap_page = pfn_to_page(PFN_DOWN(heap_data->base));
 	ret = ion_heap_pages_zero(&carveout_heap->heap, heap_page, heap_data->size);
 	if (ret) {
+		(void)close(carveout_heap->heap.fd);
+		osal_kfree(carveout_heap);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(ret);
 	}
+#endif
 
 	return &carveout_heap->heap;
 }
@@ -401,6 +484,7 @@ void ion_carveout_heap_destroy(struct ion_heap *heap)
 	     container_of(heap, struct  ion_carveout_heap, heap);
 #ifdef GEN_ALLOCTOR
 	gen_pool_destroy(carveout_heap->pool);
+	munmap(carveout_heap->virt_base, carveout_heap->size);
 #endif
 	osal_kfree(carveout_heap);
 	carveout_heap = NULL;

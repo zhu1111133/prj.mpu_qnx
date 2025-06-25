@@ -17,9 +17,6 @@
 #include <mach/hb_regmap.h>
 #include <hb_info.h>
 
-#if CONFIG_AVB_USE_KMS_SIGN
-#include CONFIG_AVB_KMS_PUBKEY
-#else
 static unsigned char avb_root_pub[1032] = {
 	0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
 	0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
@@ -152,7 +149,7 @@ static unsigned char avb_root_pub[1032] = {
 	0xac, 0x98, 0xc0, 0x46, 0x25, 0x83, 0xf9, 0xe6,
 
 };
-#endif
+
 
 /**
  * ============================================================================

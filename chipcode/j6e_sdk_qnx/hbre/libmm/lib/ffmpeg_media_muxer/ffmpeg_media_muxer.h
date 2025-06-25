@@ -6,9 +6,11 @@
 #ifndef FFMPEG_MEDIA_MUXER_H
 #define FFMPEG_MEDIA_MUXER_H
 
+#include "hb_media_muxer.h"
+#include <libavcodec/avcodec.h>
+#include <libavcodec/bsf.h>
 #include <libavformat/avformat.h>
 #include <libavutil/timestamp.h>
-#include "hb_media_muxer.h"
 
 #define MAX_MEDIA_MUXER_SUBTITLE_SIZE 1024U
 #define DEFAULT_MEDIA_MUXER_PLAYRESX 384
@@ -59,7 +61,7 @@ extern "C" {
 		hb_bool audioExtradataUpdated;
 		hb_bool haveAudio;
 		AVSubtitle *subtitle;
-		AVCodec *subtitleCodec;
+		const AVCodec *subtitleCodec;
 		AVStream *subtitleSt;
 		AVCodecContext *subtitleCodecCtx;
 		AVBSFContext *subtitleBSFCtx;
