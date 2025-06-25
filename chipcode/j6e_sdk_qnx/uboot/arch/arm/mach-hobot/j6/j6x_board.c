@@ -42,14 +42,13 @@ struct hb_j6x_btype_node {
 };
 
 const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-	/* J6E Midtrim */
-	{"0x42", "J6E", "MPC4", "rc", "A"},
-	{"0x44", "J6E", "MPC4", "rc", "A"},
-	{"0x45", "J6E", "MPC4", "rc", "A"},
-	{"0x46", "J6E", "MPC4", "rc", "A"},
-	{"0x47", "J6E", "MPC4", "rc", "A"},
-	{"0x4C", "J6E", "MPC4", "rc", "B"},
-	{"0x4D", "J6E", "MPC4", "rc", "B"},
+	{0x4, 0x2, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0x4, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0x5, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0x6, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0x7, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0xC, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x4, 0xD, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
 };
 
 static struct hb_j6x_btype_node btype_select_node = {0, 0, "hobot-j6e-evm", "j6e-evm-kernel"};
