@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -268,63 +268,77 @@
     <li class="md-nav__item">
     
     
-      <a href="hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -362,6 +376,13 @@
     
     
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -689,13 +710,32 @@
 <li class="toctree-l3"><a class="reference internal" href="soc/gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ.html">7.1.3. FAQ</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="soc/watchdog/index.html">7.2. watchdog</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_summary.html">7.2.1. 概况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html">7.2.2. 开发指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#id2">7.2.2.1. 用户开发</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-start">7.2.2.1.1. HB_WDT_START</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-restart">7.2.2.1.2. HB_WDT_RESTART</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-pause">7.2.2.1.3. HB_WDT_PAUSE</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-proceed">7.2.2.1.4. HB_WDT_PROCEED</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-settimeout">7.2.2.1.5. HB_WDT_SETTIMEOUT</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-gettimeout">7.2.2.1.6. HB_WDT_GETTIMEOUT</a></li>
+<li class="toctree-l5"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_development_instructions.html#hb-wdt-gettimeleft">7.2.2.1.7. HB_WDT_GETTIMELEFT</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_monitor.html">7.2.3. 看门狗监控方案</a></li>
+<li class="toctree-l3"><a class="reference internal" href="soc/watchdog/j6_sysdev_soc_watchdog_note.html">7.2.4. 注意事项</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="lbus/index.html">8. 低速总线</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="lbus/i2c/index.html">8.1. I2C</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="lbus/i2c/j6_sysdev_lbus_i2c.html">8.1.1. I2C使用说明</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="lbus/i2c/j6_sysdev_lbus_i2c.html#driver">8.1.1.1. Driver</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="lbus/i2c/j6_sysdev_lbus_i2c.html#id1">8.1.1.1.1. 接口速率配置(暂不支持)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="lbus/i2c/j6_sysdev_lbus_i2c.html#id1">8.1.1.1.1. 接口速率配置</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="lbus/i2c/j6_sysdev_lbus_i2c.html#user">8.1.1.2. User</a><ul>
@@ -754,361 +794,379 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="hbmem/index.html">9. HBMEM</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html">9.1. 功能说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id2">9.1.1. 内存分配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id3">9.1.2. 内存共享</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id4">9.1.3. 内存队列管理</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id5">9.1.4. 内存池</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id6">9.1.5. 共享内存池</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eth/index.html">9. ETH</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eth/j6_qnx_network.html">9.1. ETH参考文档</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware.html">9.2. 硬件信息</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware.html#j6x">9.2.1. J6X支持的内存大小和模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hbmem/index.html">10. HBMEM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html">10.1. 功能说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id2">10.1.1. 内存分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id3">10.1.2. 内存共享</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id4">10.1.3. 内存队列管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id5">10.1.4. 内存池</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id6">10.1.5. 共享内存池</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_introduce.html#id7">10.1.6. 内存权限控制</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html">9.3. 软件说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#api">9.3.1. API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id2">9.3.2. 内存分配属性说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#buffer">9.3.3. buffer类型说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#heap">9.3.4. heap介绍</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id3">9.3.5. 内存分配原则</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id4">9.3.6. 头文件说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id5">9.3.7. 静态库和动态库说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware.html">10.2. 硬件信息</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware.html#j6x">10.2.1. J6X支持的内存大小和模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware.html#j6x-ion">10.2.2. J6X 默认的ION预留内存</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html">9.4. debug信息</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#ion">9.4.1. 如何查看当前ION内存分配情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id1">9.4.2. 如何直接读写内存</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id2">9.4.2.1. 直接写入内存</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id3">9.4.2.2. 读取内存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html">10.3. 软件说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#api">10.3.1. API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id2">10.3.2. 内存分配属性说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#buffer">10.3.3. buffer类型说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#heap">10.3.4. heap介绍</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id3">10.3.5. 内存分配原则</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id4">10.3.6. 头文件说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html#id5">10.3.7. 静态库和动态库说明</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html">10.4. debug信息</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#ion">10.4.1. 如何查看当前ION内存分配情况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#fd">10.4.2. 如何查看与改变当前驱动进程fd的上限</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id1">10.4.3. 如何直接读写内存</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id2">10.4.3.1. 直接写入内存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_debug.html#id3">10.4.3.2. 读取内存</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html">9.5. FAQ</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq001">9.5.1. FAQ001: 内存概念</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq002">9.5.2. FAQ002: 结构体说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq003">9.5.3. FAQ003: 操作注意点</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq004">9.5.4. FAQ004: 函数接口</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq005">9.5.5. FAQ005: 内存分配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq006">9.5.6. FAQ006: 内存共享</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq007">9.5.7. FAQ007: 内存队列管理</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq008">9.5.8. FAQ008: 内存池</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq009">9.5.9. FAQ009: 软件性能</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq010">9.5.10. FAQ010: 内存泄漏</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq011">9.5.11. FAQ011: 软件调试</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq012">9.5.12. FAQ012: 模块使用</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html">10.5. FAQ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq001">10.5.1. FAQ001: 内存概念</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq002">10.5.2. FAQ002: 结构体说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq003">10.5.3. FAQ003: 操作注意点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq004">10.5.4. FAQ004: 函数接口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq005">10.5.5. FAQ005: 内存分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq006">10.5.6. FAQ006: 内存共享</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq007">10.5.7. FAQ007: 内存队列管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq008">10.5.8. FAQ008: 内存池</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq009">10.5.9. FAQ009: 软件性能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq010">10.5.10. FAQ010: 内存泄漏</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq011">10.5.11. FAQ011: 软件调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_FAQ.html#faq012">10.5.12. FAQ012: 模块使用</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="ipc/index.html">10. IPC</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html">10.1. IPC模块介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html#ipcf">10.1.1. IPCF软硬件组件框图</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html#rpmsg">10.1.2. RPMSG软硬件组件框图</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html">10.2. IPCFHAL开发说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#ipc">10.2.1. IPC典型使用场景</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id1">10.2.2. IPC实例分配方案</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#acore">10.2.2.1. Acore侧配置实例方法</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id2">10.2.2.1.1. 设备树配置说明</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id3">10.2.2.1.2. 设备树配置注意事项</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#json">10.2.2.1.3. 用户态Json配置文件使用方法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc/index.html">11. IPC</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html">11.1. IPC模块介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html#ipcf">11.1.1. IPCF软硬件组件框图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipc_introduce.html#rpmsg">11.1.2. RPMSG软硬件组件框图</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html">11.2. IPCFHAL开发说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#ipc">11.2.1. IPC典型使用场景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id1">11.2.2. IPC实例分配方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#acore">11.2.2.1. Acore侧配置实例方法</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id2">11.2.2.1.1. 设备树配置说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id3">11.2.2.1.2. 设备树配置注意事项</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#json">11.2.2.1.3. 用户态Json配置文件使用方法</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#acoremcu">10.2.3. Acore与MCU传输流程</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#mcuacore">10.2.3.1. MCU发送数据到Acore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id4">10.2.3.2. Acore发送数据到MCU</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id5">10.2.4. IPCFHAL接口使用序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id6">10.2.5. IPCFHAL使用注意事项</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id7">10.2.6. IPCFHAL调试方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id8">10.2.6.1. 调试日志</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#error-code-api">10.2.6.2. error code (api 返回值)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#sysfs-acore">10.2.6.3. sysfs调试节点(Acore侧)</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#statistic">10.2.6.3.1. statistic调试节点</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#tsdump">10.2.6.3.2. tsdump调试节点</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#wdump">10.2.6.3.3. wdump调试节点</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#rdump">10.2.6.3.4. rdump调试节点</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#dumplen">10.2.6.3.5. dumplen调试节点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#acoremcu">11.2.3. Acore与MCU传输流程</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#mcuacore">11.2.3.1. MCU发送数据到Acore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id4">11.2.3.2. Acore发送数据到MCU</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id5">11.2.4. IPCFHAL接口使用序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id6">11.2.5. IPCFHAL使用注意事项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id7">11.2.6. IPCFHAL调试方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#id8">11.2.6.1. 调试日志</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#error-code-api">11.2.6.2. error code (api 返回值)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#sysfs-acore">11.2.6.3. sysfs调试节点(Acore侧)</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#statistic">11.2.6.3.1. statistic调试节点</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#tsdump">11.2.6.3.2. tsdump调试节点</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#wdump">11.2.6.3.3. wdump调试节点</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#rdump">11.2.6.3.4. rdump调试节点</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_ipcfhal_usage.html#dumplen">11.2.6.3.5. dumplen调试节点</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html">10.3. RPMSG开发说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id1">10.3.1. RPMSG接口使用序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id2">10.3.2. RPMSG通道资源</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id3">10.3.3. RPMSG注意事项</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id4">10.3.4. RPMSG调试方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id5">10.3.4.1. 调试日志</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#error-code-api">10.3.4.2. error code (api 返回值)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#sysfs-acore">10.3.4.3. sysfs调试节点(Acore侧)</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#statistic">10.3.4.3.1. statistic 调试节点</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html">11.3. RPMSG开发说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id1">11.3.1. RPMSG接口使用序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id2">11.3.2. RPMSG通道资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id3">11.3.3. RPMSG注意事项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id4">11.3.4. RPMSG调试方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#id5">11.3.4.1. 调试日志</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#error-code-api">11.3.4.2. error code (api 返回值)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#sysfs-acore">11.3.4.3. sysfs调试节点(Acore侧)</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="ipc/j6_sysdev_rpmsg_usage.html#statistic">11.3.4.3.1. statistic 调试节点</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="timesync/index.html">11. 时间同步方案</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_timesync_abbreviation_zh_CN.html">11.1. 名词缩写及解释</a></li>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html">11.2. ptp时间同步</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id1">11.2.1. 功能</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#ptpd2">11.2.2. ptpd2使用方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id2">11.2.2.1. 命令行参数</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id3">11.2.3. 综合示例</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id4">11.2.3.1. 命令行参数</a></li>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#log">11.2.3.2. Log示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timesync/index.html">12. 时间同步方案</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_timesync_abbreviation_zh_CN.html">12.1. 名词缩写及解释</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html">12.2. ptp时间同步</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id1">12.2.1. 功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#ptpd2">12.2.2. ptpd2使用方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id2">12.2.2.1. 命令行参数</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id3">12.2.3. 综合示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#id4">12.2.3.1. 命令行参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync.html#log">12.2.3.2. Log示例</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_global_time.html">11.3. 全局时间源配置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_mcu_timesync.html">11.4. MCU时间同步说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id1">11.4.1. MCU支持的时间类型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id2">11.4.2. MCU支持的时间同步方式</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#ppstimesync">11.4.3. 基于PPS的Timesync</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id3">11.4.3.1. 支持的时间</a></li>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id4">11.4.3.2. 配置方法</a></li>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id5">11.4.3.3. 配置举例</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_global_time.html">12.3. 全局时间源配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_mcu_timesync.html">12.4. MCU时间同步说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id1">12.4.1. MCU支持的时间类型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id2">12.4.2. MCU支持的时间同步方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_mcu_timesync.html#ppstimesync">12.4.3. 基于PPS的Timesync</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id3">12.4.3.1. 支持的时间</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id4">12.4.3.2. 配置方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_mcu_timesync.html#id5">12.4.3.3. 配置举例</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_pps.html">11.5. PPS说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#j6x-pps">11.5.1. J6X PPS 介绍</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#pps-target">11.5.2. PPS Target</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#pps-source">11.5.3. PPS Source</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#ppspad">11.5.4. PPS的PAD配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#acore-eth-pps">11.5.5. Acore Eth PPS介绍</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_pps.html#id2">11.5.5.1. PPS整秒输出需求配置方法：</a></li>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_pps.html#id3">11.5.5.2. Acore Eth PPS的输出配置方法</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#mcu-eth-pps">11.5.6. MCU Eth PPS的配置方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_pps.html">12.5. PPS说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#j6x-pps">12.5.1. J6X PPS 介绍</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#pps-target">12.5.2. PPS Target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#pps-source">12.5.3. PPS Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#ppspad">12.5.4. PPS的PAD配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#acore-eth-pps">12.5.5. Acore Eth PPS介绍</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_pps.html#id2">12.5.5.1. PPS整秒输出需求配置方法：</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_timesync_solution.html">11.6. 时间同步整体方案</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_pps.html#mcu-eth-pps">12.5.6. MCU Eth PPS的配置方法</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="exposure_sync/index.html">12. 曝光同步</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html">12.1. 简介</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html#id2">12.1.1. 名词解释</a></li>
-<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html#id3">12.1.2. 曝光同步实现</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_timesync_solution.html">12.6. 时间同步整体方案</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html">12.2. LPWM使用</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id2">12.2.1. 硬件架构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id3">12.2.2. 软件说明</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id4">12.2.2.1. 软件架构</a></li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id5">12.2.2.2. 代码路径</a></li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#dts">12.2.2.3. DTS相关</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-dts">12.2.2.3.1. LPWM dts路径</a></li>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id6">12.2.2.3.2. LPWM dts配置</a></li>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id7">12.2.2.3.3. LPWM dts配置说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exposure_sync/index.html">13. 曝光同步</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html">13.1. 简介</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html#id2">13.1.1. 名词解释</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_introduction_zh_CN.html#id3">13.1.2. 曝光同步实现</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwmjson">12.2.2.4. LPWM用户层JSON配置</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#json">12.2.2.4.1. JSON参数说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html">13.2. LPWM使用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id2">13.2.1. 硬件架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id3">13.2.2. 软件说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id4">13.2.2.1. 软件架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id5">13.2.2.2. 代码路径</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#dts">13.2.2.3. DTS相关</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-dts">13.2.2.3.1. LPWM dts路径</a></li>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id6">13.2.2.3.2. LPWM dts配置</a></li>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id7">13.2.2.3.3. LPWM dts配置说明</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id8">12.2.2.5. 配置计算说明</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#period-offset-duty-time">12.2.2.5.1. period/offset/duty_time</a></li>
-<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#threshold-adjust-step">12.2.2.5.2. threshold/adjust_step</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwmjson">13.2.2.4. LPWM用户层JSON配置</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#json">13.2.2.4.1. JSON参数说明</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id9">12.2.2.6. 推荐使用配置</a></li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-trigger-time">12.2.2.7. LPWM trigger time</a></li>
-<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-debug">12.2.2.8. LPWM debug</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id8">13.2.2.5. 配置计算说明</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#period-offset-duty-time">13.2.2.5.1. period/offset/duty_time</a></li>
+<li class="toctree-l5"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#threshold-adjust-step">13.2.2.5.2. threshold/adjust_step</a></li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#id9">13.2.2.6. 推荐使用配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-trigger-time">13.2.2.7. LPWM trigger time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-debug">13.2.2.8. LPWM debug</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="bpu/index.html">13. BPU</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html">13.1. BPU sysfs接口说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#sysfs">13.1.1. sysfs节点说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#id1">13.1.2. 使用示例</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#bpu-core">13.1.2.1. bpu core 操作说明</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="bpu/index.html">14. BPU</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html">14.1. BPU sysfs接口说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#sysfs">14.1.1. sysfs节点说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#id1">14.1.2. 使用示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bpu/j6_sysdev_bpu_sysfs.html#bpu-core">14.1.2.1. bpu core 操作说明</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="storage/index.html">14. 存储</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="storage/emmc/index.html">14.1. eMMC</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html">14.1.1. 控制器介绍</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html#id2">14.1.1.1. 规格</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html#uhs-i">14.1.1.2. UHS-I 接口</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html#emmc">14.1.1.3. eMMC接口</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html#phy">14.1.1.4. PHY</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_controller_introduce_zh_CN.html#asf">14.1.1.5. ASF功能安全</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html">14.1.2. J6X soc实现</a></li>
-<li class="toctree-l3"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html">14.1.3. 文件系统支持</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#uboot">14.1.3.1. Uboot</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#ext4">14.1.3.1.1. ext4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage/index.html">15. 存储</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="storage/ufs/index.html">15.1. UFS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_implementation_j6_soc_zh_CN.html">15.1.1. J6X SOC实现</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_implementation_j6_soc_zh_CN.html#ufs">15.1.1.1. UFS控制器特性</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#qnx">14.1.3.2. QNX 内核</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#qnx6fs">14.1.3.2.1. qnx6fs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_linux_kernel_driver_zh_CN.html">15.1.2. UFS驱动软件介绍</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_uboot_user_guide_zh_CN.html">15.1.3. uboot下使用UFS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_uboot_user_guide_zh_CN.html#id1">15.1.3.1. 常见用法</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html">15.1.4. 文件系统支持</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#uboot">15.1.4.1. Uboot</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#ext4">15.1.4.1.1. ext4</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_add_new_device_zh_CN.html">14.1.4. 适配新的eMMC</a></li>
-<li class="toctree-l3"><a class="reference internal" href="storage/emmc/j6_sysdev_storage_emmc_lifecycle_reliability_zh_CN.html">14.1.5. eMMC可靠性评估（寿命分析）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#qnx">15.1.4.2. QNX 内核</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#qnx6fs">15.1.4.2.1. qnx6fs</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="storage/flash/index.html">14.2. 虚拟xSPI NOR Flash使用指南</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_controller_introduce_zh_CN.html">14.2.1. J6X虚拟xSPI NOR Flash流程框图介绍</a></li>
-<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html">14.2.2. Acore如何操作虚拟xSPI NOR Flash</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html#uboot">14.2.2.1. uboot</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html#kernel">14.2.2.2. kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#id2">15.1.4.3. 文件系统异常处理</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_filesystem_support_zh_CN.html#id3">15.1.4.3.1. qnx6fs</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html">14.2.3. J6X fpt分区内容详细介绍</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#ivt-hsm">14.2.3.1. IVT_HSM</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#ivt-host">14.2.3.2. IVT_HOST</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#xspicp">14.2.3.3. XSPICP</a></li>
-<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#flash-key">14.2.3.4. flash_key</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="storage/ufs/j6_sysdev_storage_ufs_add_new_device_zh_CN.html">15.1.5. 适配新的UFS</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="storage/flash/index.html">15.2. 虚拟xSPI NOR Flash使用指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_controller_introduce_zh_CN.html">15.2.1. J6X虚拟xSPI NOR Flash流程框图介绍</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html">15.2.2. Acore如何操作虚拟xSPI NOR Flash</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html#uboot">15.2.2.1. uboot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN.html#kernel">15.2.2.2. kernel</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="log/index.html">15. Log系统介绍</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html">15.1. log系统分区规划</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html#log-partition">15.1.1. log分区</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html#id2">15.1.2. log内容</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html">15.2.3. J6X fpt分区内容详细介绍</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#ivt-hsm">15.2.3.1. IVT_HSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#ivt-host">15.2.3.2. IVT_HOST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#xspicp">15.2.3.3. XSPICP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="storage/flash/j6_sysdev_storage_flash_fpt_introduce_CN.html#flash-key">15.2.3.4. flash_key</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html">15.2. log管理</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html#id1">15.2.1. log进程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html#id2">15.2.2. log管理方式</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html">15.3. log接口使用推荐</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#kernel">15.3.1. kernel</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#id1">15.3.2. 应用程序</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#mcu">15.3.3. mcu</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#dsp">15.3.4. dsp</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html">15.4. log使用注意</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html#id1">15.4.1. log调试注意点</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html#slog2info">15.4.2. slog2info使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="log/index.html">16. Log系统介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html">16.1. log系统分区规划</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html#log-partition">16.1.1. log分区</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_system_partition_plan_zh_CN.html#id2">16.1.2. log内容</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html">15.5. log debug</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html#coredump">15.5.1. coredump情况如何保存有效日志记录</a></li>
-<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html#id1">15.5.2. 有效获取问题时刻日志</a></li>
+<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html">16.2. log管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html#id1">16.2.1. log进程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_management_zh_CN.html#id2">16.2.2. log管理方式</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html">16.3. log接口使用推荐</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#kernel">16.3.1. kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#id1">16.3.2. 应用程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#mcu">16.3.3. mcu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_interface_usage_recommendation_zh_CN.html#dsp">16.3.4. dsp</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="board_id/index.html">16. Board Id</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html">16.1. J6X MCU Board Id 修改适配</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#sbl">16.1.1. SBL修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#autosar">16.1.2. AUTOSAR修改适配</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#service-boardid-info">16.1.2.1. service boardid info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#version">16.1.2.2. version检查</a></li>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#id1">16.1.2.3. 函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html">16.4. log使用注意</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html#id1">16.4.1. log调试注意点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_usage_note_zh_CN.html#slog2info">16.4.2. slog2info使用</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html">16.5. log debug</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html#coredump">16.5.1. coredump情况如何保存有效日志记录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log/j6_sysdev_log_debug_zh_CN.html#id1">16.5.2. 有效获取问题时刻日志</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html">16.2. J6X Acore Board Id 修改适配</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-spl-uboot">16.2.1. Acore SPL&amp;UBOOT 修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-ddr-board-id">16.2.2. Acore DDR Board ID 修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-build">16.2.3. Acore Build系统修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#kernel-dts">16.2.4. Kernel Dts修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#kernel-boardinfo-driver">16.2.5. Kernel boardinfo driver修改适配</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#dfu">16.2.6. Dfu下载脚本修改适配</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#usb-serial-download-sh">16.2.6.1. usb_serial_download.sh</a></li>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#usb-serial-download-secure-sh">16.2.6.2. usb_serial_download_secure.sh</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-buildmcu">16.2.7. Acore Build系统增加MCU镜像</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#mcu-json">16.2.7.1. MCU.json</a></li>
-<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#mcu-r-json">16.2.7.2. MCU_r.json</a></li>
+<li class="toctree-l1"><a class="reference internal" href="initrc/index.html">17. Initrc介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html">17.1. 功能介绍</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html#id2">17.2. 启动命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html#id3">17.3. 配置脚本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html#id4">17.4. 基础命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html#id5">17.5. 脚本内后台进程监控</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initrc/j6_sysdev_initrc.html#id6">17.6. 注意事项</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="board_id/index.html">18. Board Id</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html">18.1. J6X MCU Board Id 修改适配</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#sbl">18.1.1. SBL修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#autosar">18.1.2. AUTOSAR修改适配</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#service-boardid-info">18.1.2.1. service boardid info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#version">18.1.2.2. version检查</a></li>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_mcu_update.html#id1">18.1.2.3. 函数调用</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="power/index.html">17. 电源管理</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerstate.html">17.1. J6X电源状态</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id1">17.1.1. J6X芯片电源域</a></li>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id2">17.1.2. J6X电源状态列表</a></li>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id3">17.1.3. J6X电源状态迁移表</a></li>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id4">17.1.4. J6X电源状态迁移说明</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c1-off-mcu-only">17.1.4.1. C1(Off-&gt;MCU only)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c2-mcu-only-off">17.1.4.2. C2(MCU only-&gt;Off)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c4-mcu-only-working">17.1.4.3. C4(MCU only-&gt;Working)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c6-mcu-only-deep-sleep">17.1.4.4. C6(MCU only-&gt;Deep sleep)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c9-working-mcu-only">17.1.4.5. C9(Working-&gt;MCU only)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c12-deep-sleep-mcu-only">17.1.4.6. C12(Deep sleep-&gt;MCU only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html">18.2. J6X Acore Board Id 修改适配</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-spl-uboot">18.2.1. Acore SPL&amp;UBOOT 修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-ddr-board-id">18.2.2. Acore DDR Board ID 修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-build">18.2.3. Acore Build系统修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#kernel-dts">18.2.4. Kernel Dts修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#kernel-boardinfo-driver">18.2.5. Kernel boardinfo driver修改适配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#dfu">18.2.6. Dfu下载脚本修改适配</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#usb-serial-download-sh">18.2.6.1. usb_serial_download.sh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#usb-serial-download-secure-sh">18.2.6.2. usb_serial_download_secure.sh</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#acore-buildmcu">18.2.7. Acore Build系统增加MCU镜像</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#mcu-json">18.2.7.1. MCU.json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="board_id/j6_sysdev_boardid_acore_update.html#mcu-r-json">18.2.7.2. MCU_r.json</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerctl.html">17.2. J6X电源状态控制</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id1">17.2.1. J6X电源状态控制架构</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id2">17.3. J6X关机/重启/休眠流程控制</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#acore">17.3.1. Acore</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id3">17.3.1.1. Acore应用</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id4">17.3.1.1.1. 关机与重启回调</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id5">17.3.1.2. Acore关机</a></li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id6">17.3.1.3. Acore重启</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#spl-fail">17.3.1.3.1. Spl fail</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#bl31-optee-panic">17.3.1.3.2. Bl31/optee panic</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#uboot-panic">17.3.1.3.3. Uboot panic</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#watchdog-timeout">17.3.1.3.4. Watchdog timeout</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#reboot-mode">17.3.1.3.5. Reboot mode</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#kernel-reboot-reason">17.3.1.3.6. Kernel reboot reason</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power/index.html">19. 电源管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerstate.html">19.1. J6X电源状态</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id1">19.1.1. J6X芯片电源域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id2">19.1.2. J6X电源状态列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id3">19.1.3. J6X电源状态迁移表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerstate.html#id4">19.1.4. J6X电源状态迁移说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c1-off-mcu-only">19.1.4.1. C1(Off-&gt;MCU only)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c2-mcu-only-off">19.1.4.2. C2(MCU only-&gt;Off)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c4-mcu-only-working">19.1.4.3. C4(MCU only-&gt;Working)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c6-mcu-only-deep-sleep">19.1.4.4. C6(MCU only-&gt;Deep sleep)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c9-working-mcu-only">19.1.4.5. C9(Working-&gt;MCU only)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerstate.html#c12-deep-sleep-mcu-only">19.1.4.6. C12(Deep sleep-&gt;MCU only)</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#mcu">17.3.2. MCU</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#scmi">17.3.2.1. SCMI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerctl.html">19.2. J6X电源状态控制</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id1">19.2.1. J6X电源状态控制架构</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id2">19.3. J6X关机/重启/休眠流程控制</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#acore">19.3.1. Acore</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id3">19.3.1.1. Acore应用</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id4">19.3.1.1.1. 关机与重启回调</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_pmic.html">17.4. J6X PMIC适配</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_pmic.html#sbl">17.4.1. Sbl</a></li>
-<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_pmic.html#mcu">17.4.2. MCU</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_pmic.html#id1">17.4.2.1. 初始化</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#mcupmic">17.4.2.1.1. MCU相关pmic初始化</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#mainpmic">17.4.2.1.2. Main相关pmic初始化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id5">19.3.1.2. Acore关机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#id6">19.3.1.3. Acore重启</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#spl-fail">19.3.1.3.1. Spl fail</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#bl31-optee-panic">19.3.1.3.2. Bl31/optee panic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#uboot-panic">19.3.1.3.3. Uboot panic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#watchdog-timeout">19.3.1.3.4. Watchdog timeout</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#reboot-mode">19.3.1.3.5. Reboot mode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_powerctl.html#kernel-reboot-reason">19.3.1.3.6. Kernel reboot reason</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_pmic.html#id2">17.4.2.2. 运行场景</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#main-on-main-off">17.4.2.2.1. Main on/Main off</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#shutdown">17.4.2.2.2. Shutdown</a></li>
-<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#suspend">17.4.2.2.3. Suspend</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_powerctl.html#mcu">19.3.2. MCU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_powerctl.html#scmi">19.3.2.1. SCMI</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power/j6_sysdev_pmic.html">19.4. J6X PMIC适配</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_pmic.html#sbl">19.4.1. Sbl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power/j6_sysdev_pmic.html#mcu">19.4.2. MCU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_pmic.html#id1">19.4.2.1. 初始化</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#mcupmic">19.4.2.1.1. MCU相关pmic初始化</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#mainpmic">19.4.2.1.2. Main相关pmic初始化</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="power/j6_sysdev_pmic.html#id2">19.4.2.2. 运行场景</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#main-on-main-off">19.4.2.2.1. Main on/Main off</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#shutdown">19.4.2.2.2. Shutdown</a></li>
+<li class="toctree-l5"><a class="reference internal" href="power/j6_sysdev_pmic.html#suspend">19.4.2.2.3. Suspend</a></li>
 </ul>
 </li>
 </ul>

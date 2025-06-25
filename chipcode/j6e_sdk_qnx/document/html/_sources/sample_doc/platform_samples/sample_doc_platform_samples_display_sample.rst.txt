@@ -73,7 +73,7 @@ sample名称 display_sample
 代码位置   {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample
 代码结构   display_sample                                                                            Kconfig为编译系统配置，可配置加入整体编译；
 
-           ├── Kconfig                                                                               Makefile为编译规则，包括部署；
+           ├── Kconfig                                                                               common.mk为编译规则，包括部署；
 
            ├── Makefile                                                                              src下为sample源码，入口为main()；
 
@@ -84,6 +84,16 @@ sample名称 display_sample
            ├── cfg                                                                                   display_sample.sh为sample运行脚本；
 
            ├── res
+
+           ├── aarch64
+
+           ├── extra.mk
+
+           ├── common.mk
+
+           ├── display_sampe.use
+
+           ├── Makefile.qnx
 
            └── display_sample.sh
 
@@ -199,9 +209,7 @@ PYM输出绑定IDU运行命令：display_bind_sample，数据流参考 :ref:`绑
 
 .. _display_loopback_sample0-1:
 
-单路Loopback运行命令：matrix_display_loopback_sample_tx0\1，其中matrix_display_loopback_sample_tx0输出IDU0的1080P数据，matrix_display_loopback_sample_tx1由
-
-IDU1两个图层拼接输出1920x2160数据，数据流参考 :ref:`回环场景数据流 <loopback_flow>`。
+单路Loopback运行命令：matrix_display_loopback_sample_tx0或matrix_display_loopback_sample_tx1，其中matrix_display_loopback_sample_tx0输出IDU0的1080P数据，matrix_display_loopback_sample_tx1由IDU1两个图层拼接输出1920x2160数据，数据流参考 :ref:`回环场景数据流 <loopback_flow>`。
 
 .. code:: bash
 
@@ -396,7 +404,6 @@ IDU1两个图层拼接输出1920x2160数据，数据流参考 :ref:`回环场景
         isp0 ctx 0: | ich0  30 | och0  30 |
         pym0 ctx 0: | ich0  30 | och0  30 |
         idu0 ctx 0: | ich0  30 | ich1   0 | ich2   0 | ich3   0 | ich4   0 | ich5   0 | och0   0 | och1   0 | och2   0 |
-
 
 .. |image1| image:: media/display_sample/sample_arch.png
 

@@ -14,7 +14,9 @@
 #define QH_LOG_USER_CONTEXT_NAME "bpu"
 #define SOC_J6 1
 #define CONFIG_ION_READY 1
+#ifdef ENABLE_QNX_SMMU
 #define CONFIG_SMMU_READY 1
+#endif
 #include "uapi/bpu.h"
 #include "osal.h"
 
@@ -30,7 +32,7 @@
 #define USER_PRIO_MASK (0x7FFFFFFFu)
 
 /* must be a power of 2 */
-#define BPU_CORE_RECORE_NUM		(32)
+#define BPU_CORE_RECORE_NUM		(32u)
 
 #define BYPASS_TASK_TYEP		(0x0004)
 
@@ -311,7 +313,7 @@ struct bpu {
  * @def MAX_HW_FIFO_CAP
  * The max bpu hw fifo capacity
  */
-#define MAX_HW_FIFO_CAP	(1024)
+#define MAX_HW_FIFO_CAP	(1024U)
 
 /**
  * @struct bpu_core_hw_inst_t
@@ -598,9 +600,10 @@ int32_t bpu_sched_recover_core_index(int32_t index);
 
 /* ctrl apis */
 int32_t bpu_stat_reset(struct bpu *bpu);
-
+#ifndef __QNX__
 /* bpu state notifier notify */
 int32_t bpu_notifier_notify(uint64_t val, void *v);
+#endif
 int32_t bpu_memory_allocate(size_t size, uint64_t *paddr,
 		void **vaddr, uint64_t *handle);
 int32_t bpu_memory_free(size_t size, uint64_t paddr,
@@ -617,17 +620,15 @@ int32_t bpu_core_msg_init(struct bpu_core *core);
 void bpu_core_msg_deinit(struct bpu_core *core);
 
 /* apis for register extra_ops to bpu core, fusa can use */
-#if __linux__
 void bpu_core_discard_sys(const struct bpu_core *core);
 void bpu_sys_system_exit(const struct bpu *bpu);
+#if defined(__linux__)
 int32_t bpu_extra_ops_register(struct bpu_extra_ops *ops);
-#elif __QNX__
-void bpu_core_discard_sys(struct bpu_core *core);
-void bpu_sys_system_exit(struct bpu *bpu);
+#elif defined(__QNX__)
 int32_t bpu_extra_ops_register(struct bpu_extra_ops *ops, int (*probe)(struct platform_device *pdev));
 #endif
 void bpu_extra_ops_unregister(const struct bpu_extra_ops *ops);
-void bpu_extra_ops_report(struct bpu_core_hw_inst_t *hw_core, uint32_t info, uint64_t data, uint32_t error);
+void bpu_extra_ops_report(struct bpu_core_hw_inst_t *hw_core, uint32_t info, uint64_t data, uint32_t bpu_error);
 
 
 void bpu_error_report(struct bpu_core *core, uint16_t file_no, uint16_t line_no, const char *fmt, ...);
@@ -644,13 +645,11 @@ struct bpu *bpu_dev_alloc(void);
 void bpu_user_data_deinit(struct bpu *bpu_dev, struct bpu_user *buser);
 void release_real_bpu(struct bpu *bpu_dev);
 struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev);
-void bpu_delete_group(uint32_t group_id);
-struct bpu_task_group *bpu_create_group(uint32_t group_id);
-struct bpu_task_group *bpu_find_group(uint32_t group_id);
 void release_user_resource(struct bpu *bpu_dev, struct bpu_user *buser);
 int32_t bpu_core_fusa_init(struct bpu *host, struct bpu_core *core);
 void bpu_core_fusa_deinit(struct bpu *host, struct bpu_core *core);
 int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg);
 void *bpu_drv_thread(void *arg);
+void *bpu_core_thread(void *arg);
 
 #endif //__BPU_H__

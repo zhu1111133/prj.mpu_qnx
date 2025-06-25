@@ -65,8 +65,3 @@ typedef struct _ucb1400_read_write_data {
 __END_DECLS
 
 #endif /*  __DCMD_UCB1400_H_INCLUDED__ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/dcmd_ucb1400.h $ $Rev: 811496 $")
-#endif

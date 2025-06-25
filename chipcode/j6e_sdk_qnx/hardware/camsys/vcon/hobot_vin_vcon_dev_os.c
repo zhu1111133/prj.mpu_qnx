@@ -15,12 +15,14 @@
  * @var dummy_ok
  * dummy is ok if no sub insmod
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t dummy_ok = 0;
 
 /**
  * @var attr_show
  * attr info show level when insmod
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t attr_show = 0;
 
 #ifdef __linux__
@@ -55,7 +57,5 @@ int32_t vcon_sub_dummy_return(void)
 
 void vcon_device_get_devnum(struct vcon_device_s *vcon, uint32_t index)
 {
-#ifdef __linux__
 	vcon->osdev.devno = index;
-#endif
 }

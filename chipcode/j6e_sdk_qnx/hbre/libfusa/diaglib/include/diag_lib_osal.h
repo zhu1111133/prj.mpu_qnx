@@ -3,6 +3,8 @@
  *            Copyright (C) 2019 -2022 Horizon Robotics, Inc.
  *                   All rights reserved.
  ***/
+#ifndef __DIAG_LIB_OSAL_H
+#define __DIAG_LIB_OSAL_H
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -39,3 +41,4 @@ extern "C" {
 #endif
 #endif /* __cplusplus */
 
+#endif

@@ -248,6 +248,7 @@ static void *gettime_thread(void *arg)
 }
 
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 int main ()
 {
 	int ret;

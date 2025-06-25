@@ -20,32 +20,35 @@
 
 #define MIN_FW_RANGE_SIZE   (0x3000000U)
 
-int32_t load_file_to_addr(const char *file, void *addr)
+static int32_t load_file_to_addr(const char *filep, void *addr)
 {
 	int fd;
     char buffer[1024];
     ssize_t read_bytes, file_size = 0;
 	struct stat f_stat;
 
-	if (stat(file, &f_stat) != 0) {
-		bpu_pr_err("%s stat error! %s\n", file, strerror(errno));
+	if (stat(filep, &f_stat) != 0) {
+		bpu_pr_err("%s stat error! %s\n", filep, strerror(errno));
 		return -1;
 	}
 
-    fd = open(file, O_RDONLY);
+    fd = open(filep, O_RDONLY);
     if (fd < 0) {
         bpu_pr_err("Failed to open firmware file.\n");
         return -1;
     }
-
-    void *ddr_write_ptr = addr;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    char *ddr_write_ptr = (char *)addr;
     while ((read_bytes = read(fd, buffer, sizeof(buffer))) > 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
         memcpy(ddr_write_ptr, buffer, read_bytes);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
         ddr_write_ptr += read_bytes;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 		file_size += read_bytes;
     }
 	if (file_size == f_stat.st_size) {
-		osal_pr_info("firmware %s read ok!\n", file);
+		osal_pr_info("firmware %s read ok!\n", filep);
 	}
     if (read_bytes < 0 || file_size < 0 ) {
         bpu_pr_err("Failed to read firmware file.\n");
@@ -54,8 +57,8 @@ int32_t load_file_to_addr(const char *file, void *addr)
     }
 
     close(fd);
-
-    return file_size;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+    return (int32_t)file_size;
 }
 
 
@@ -99,27 +102,29 @@ int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *core,
 	}
 	bc_rst_assert(core_hp);
 
-	apm_size = load_file_to_addr("/usr/bin/bpu_apm.bin", fw_mem_addr);
+	apm_size = load_file_to_addr("/usr/lib/firmware/bpu_apm.bin", fw_mem_addr);
 	if (apm_size < 0) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		bpu_dev_err(core, "Unable open bpu apm fw(%d)\n", apm_size);
 		return apm_size;
 	}
-	if (apm_size > MIN_FW_RANGE_SIZE) {
-		if (apm_size / MIN_FW_RANGE_SIZE > 0u) {
+	if ((uint32_t)apm_size > MIN_FW_RANGE_SIZE) {
+		if ((uint32_t)apm_size / MIN_FW_RANGE_SIZE > 0u) {
 			split_pos = MIN_FW_RANGE_SIZE * ((uint32_t)apm_size / MIN_FW_RANGE_SIZE);
 		}
 	}
-	spu_size = load_file_to_addr("/usr/bin/bpu_spu.bin", fw_mem_addr + split_pos);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_01
+	spu_size = load_file_to_addr("/usr/lib/firmware/bpu_spu.bin", fw_mem_addr + split_pos);
 	if (spu_size < 0) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		bpu_dev_err(core, "Unable open bpu spu fw(%d)\n", spu_size);
 		return spu_size;
 	}
-	if (split_pos + spu_size > fw_mem->size) {
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if ((size_t)((int32_t)split_pos + spu_size) > fw_mem->size) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		bpu_dev_err(core, "BPU firmware range size to small[0x%llx], need >=[0x%llx]\n",
-					fw_mem->size, split_pos + spu_size);
+					fw_mem->size, split_pos + (uint32_t)spu_size);
 		return -ENOMEM;
 	}
 

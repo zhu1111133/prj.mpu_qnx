@@ -1,136 +1,85 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2024 Horizon Robotics, Inc.
+ *            Copyright 2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 
-#include <cstdint>
-#include <vector>
-#include <EGL/egl.h>
-#include <EGL/eglext.h>
-#include <GLES3/gl32.h>
-#include <GLES2/gl2ext.h>
-
-#include "hb_mem_mgr.h"
-
-#include "gpu_sample.hpp"
-#include "gles_debug.hpp"
-#include "gles_winsys.hpp"
-#include "gpu_sample_log.hpp"
-#include "gles_shader.hpp"
+#include "buf_import.hpp"
 
 namespace gpus
 {
 namespace buf_import
 {
 
-class BufImportSample
-{
-public:
-	enum Status {
-		SUCCESS,
-		INITIALIZATION_FAILED,
-		RUN_FAILED,
-	};
-
-	struct ImportedTex
-	{
-		int32_t width;
-		int32_t height;
-		int32_t stride;
-		uint32_t size;
-		int32_t screen_size[2];
-		uint32_t fourcc;
-		int32_t screen_format;
-		hb_mem_common_buf_t hb_com_buf;
-		screen_pixmap_t screen_pixmap;
-		screen_buffer_t screen_pixmap_buf;
-		EGLImage egl_image;
-		GLuint gl_tex_id;
-	};
-
-	struct Vertex
-	{
-		std::vector<GLfloat> data;
-		GLuint vbo_id;
-		GLuint vao_id;
-	};
-
-	struct GLSLProgram
-	{
-		std::string vert_shader_name;
-		std::string frag_shader_name;
-		GLuint gl_program_id;
-	};
-
-	BufImportSample(int32_t argc, char* argv[]);
-	~BufImportSample();
-
-	Status init();
-	Status run();
-
-	gpus::gpuc::GPUSample m_utils;
-
-private:
-	Status initMem();
-	Status initGLES();
-
-	const int32_t max_plane_num_ = 2;
-	gpus::glesc::EGLScreenWinsys m_winsys_;
-	ImportedTex m_imported_tex_;
-	Vertex m_vert_;
-	GLSLProgram m_program_;
-};
-
 BufImportSample::BufImportSample(int32_t argc, char* argv[])
-	: m_utils(argc, const_cast<const char**>(argv))
-	, m_winsys_(m_utils)
+	: glesc::GLESSample(argc, argv, false)
+	, m_viocam_(60)
 {
-	m_imported_tex_.width = 1920;
-	m_imported_tex_.height = 1080;
-	m_imported_tex_.stride = m_imported_tex_.width * 4;
-	m_imported_tex_.fourcc = DRM_FORMAT_RGBA8888;
-	m_imported_tex_.screen_format = SCREEN_FORMAT_RGBA8888;
-	m_imported_tex_.size = m_imported_tex_.width * m_imported_tex_.height * 4;
-	m_imported_tex_.screen_size[0] = m_imported_tex_.width;
-	m_imported_tex_.screen_size[1] = m_imported_tex_.height;
+	m_program_.vert_shader_name = (gpuc::FileSystem::get()->m_bin_dir / "shader.vert").string();
 
-	m_program_.vert_shader_name = (m_utils.m_filesystem.m_bin_dir / "shader.vert").string();
-	m_program_.frag_shader_name = (m_utils.m_filesystem.m_bin_dir / "shader.frag").string();
+	m_utils.m_options.insertOption(
+		gpuc::CustomOptionParser::shared_data(
+			new gpuc::CustomOptionParser::Data("--use_1v_camera_as_input",
+							   "--use_1v_camera_as_input=[0,1], you can chose to use 1v camera ouput as gpu sample input.",
+							   gpuc::CustomOptionParser::DATA_TYPE_INT,
+							   0)));
+	m_utils.m_options.insertOption(
+		gpuc::CustomOptionParser::shared_data(
+			new gpuc::CustomOptionParser::Data("--use_nv12_image_as_input",
+							   "--use_nv12_image_as_input=[0,1], you can chose to use nv12 image as gpu sample input.",
+							   gpuc::CustomOptionParser::DATA_TYPE_INT,
+							   0)));
+	m_utils.init();
+	m_use_1v_camera_as_input_ = static_cast<bool>(std::get<std::int32_t>(m_utils.m_options.getOptionValue("--use_1v_camera_as_input").value()));
+	m_use_nv12_image_as_input_ = static_cast<bool>(std::get<std::int32_t>(m_utils.m_options.getOptionValue("--use_nv12_image_as_input").value()));
+
+	if (m_use_1v_camera_as_input_ || m_use_nv12_image_as_input_) {
+		if (m_use_1v_camera_as_input_) {
+			m_utils.m_options.setOptionValue("--use_nv12_image_as_input", 0);
+			m_use_nv12_image_as_input_ = false;
+			m_viocam_.init();
+		}
+		m_imported_texs_.reserve(static_cast<uint32_t>(FormatPlaneNum::TWO));
+		m_imported_texs_.resize(static_cast<uint32_t>(FormatPlaneNum::TWO));
+
+		m_program_.frag_shader_name = (gpuc::FileSystem::get()->m_bin_dir / "nv12_wa.frag").string();
+
+		m_imported_texs_[0].image_source_rpath = "stitch_4v_3m/image_surrounding_1920x1080_nv12_1.yuv";
+		m_imported_texs_[0].offset = 0;
+		m_imported_texs_[0].image_create_info.image_info.width = 1920;
+		m_imported_texs_[0].image_create_info.image_info.height = 1080;
+		m_imported_texs_[0].image_create_info.image_info.screen_format = SCREEN_FORMAT_BYTE;
+		m_imported_texs_[1].image_source_rpath = "stitch_4v_3m/image_surrounding_1920x1080_nv12_1.yuv";
+		m_imported_texs_[1].offset = m_imported_texs_[0].image_create_info.image_info.width * m_imported_texs_[0].image_create_info.image_info.height;
+		m_imported_texs_[1].image_create_info.image_info.width = 1920 / 2;
+		m_imported_texs_[1].image_create_info.image_info.height = 1080 / 2;
+		m_imported_texs_[1].image_create_info.image_info.screen_format = SCREEN_FORMAT_RGBA4444;
+	} else {
+		m_imported_texs_.reserve(static_cast<uint32_t>(FormatPlaneNum::ONE));
+		m_imported_texs_.resize(static_cast<uint32_t>(FormatPlaneNum::ONE));
+
+		m_program_.frag_shader_name = (gpuc::FileSystem::get()->m_bin_dir / "shader.frag").string();
+
+		m_imported_texs_[0].image_source_rpath = "image_surrounding_1920x1080_rgba8888.rgb";
+		m_imported_texs_[0].offset = 0;
+		m_imported_texs_[0].image_create_info.image_info.width = 1920;
+		m_imported_texs_[0].image_create_info.image_info.height = 1080;
+		m_imported_texs_[0].image_create_info.image_info.screen_format = SCREEN_FORMAT_RGBA8888;
+	}
+
 }
 
-BufImportSample::~BufImportSample()
+void BufImportSample::deInit()
 {
-	glDeleteTextures(1, &m_imported_tex_.gl_tex_id);
-
-	eglDestroyImage(m_winsys_.m_egl_display, m_imported_tex_.egl_image);
-
-	screen_destroy_buffer(m_imported_tex_.screen_pixmap_buf);
-	screen_destroy_pixmap_buffer(m_imported_tex_.screen_pixmap);
-
-	m_winsys_.deInit();
-}
-
-BufImportSample::Status BufImportSample::init()
-{
-	if (m_winsys_.init() != gpus::glesc::EGLScreenWinsys::Status::SUCCESS) {
-		SAMPLE_LOG_ERROR("Winsys initialization failed");
-		return Status::INITIALIZATION_FAILED;
+	for (auto &imported_tex : m_imported_texs_) {
+		m_winsys_.m_egl_image_factory.release(&imported_tex.image_create_info);
+		hb_mem_free_buf_with_vaddr((uint64_t)imported_tex.hb_cbuf.virt_addr);
 	}
 
-	if (initMem() != SUCCESS) {
-		SAMPLE_LOG_ERROR("Mem initialization failed");
-		return Status::INITIALIZATION_FAILED;
+	if (m_use_1v_camera_as_input_) {
+		m_winsys_.m_egl_image_factory.releaseInternalRes();
+		m_viocam_.deInit();
 	}
-
-	if (initGLES() != SUCCESS) {
-		SAMPLE_LOG_ERROR("GLES initialization failed");
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	hb_mem_free_buf_with_vaddr((uint64_t)m_imported_tex_.hb_com_buf.virt_addr);
-
-	return Status::SUCCESS;
 }
 
 BufImportSample::Status BufImportSample::initMem()
@@ -138,99 +87,37 @@ BufImportSample::Status BufImportSample::initMem()
 	int32_t ret = 0;
 	int64_t hb_alloc_flags = HB_MEM_USAGE_CPU_READ_OFTEN |
 				 HB_MEM_USAGE_CPU_WRITE_OFTEN |
-				 HB_MEM_USAGE_CACHED;
-	std::filesystem::path image_file = "image_surrounding_1920x1080_rgba8888.rgba";
+				 HB_MEM_USAGE_CACHED |
+				 HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
 
-	ret = hb_mem_alloc_com_buf(m_imported_tex_.size, hb_alloc_flags, &m_imported_tex_.hb_com_buf);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("hb_mem_alloc_com_buf failed, ret: %d, size: %d\n", ret, m_imported_tex_.size);
-		return Status::INITIALIZATION_FAILED;
+	if (m_use_1v_camera_as_input_) {
+		return Status::SUCCESS;
 	}
 
-	// Import hbmem as screen image, so that we can create an egl_image
-	ret = screen_create_buffer(&m_imported_tex_.screen_pixmap_buf);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_create_buffer failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-	ret = screen_set_buffer_property_iv(m_imported_tex_.screen_pixmap_buf, SCREEN_PROPERTY_FORMAT, reinterpret_cast<const int32_t*>(&m_imported_tex_.screen_format));
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-	ret = screen_set_buffer_property_iv(m_imported_tex_.screen_pixmap_buf, SCREEN_PROPERTY_BUFFER_SIZE, reinterpret_cast<const int32_t*>(m_imported_tex_.screen_size));
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-	ret = screen_set_buffer_property_iv(m_imported_tex_.screen_pixmap_buf, SCREEN_PROPERTY_SIZE, reinterpret_cast<const int32_t*>(&m_imported_tex_.hb_com_buf.size));
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-	ret = screen_set_buffer_property_iv(m_imported_tex_.screen_pixmap_buf, SCREEN_PROPERTY_STRIDE, &m_imported_tex_.stride);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
+	for (auto &imported_tex : m_imported_texs_) {
+		ret = hb_mem_alloc_com_buf(imported_tex.image_create_info.image_info.size(),
+					   hb_alloc_flags,
+					   &imported_tex.hb_cbuf);
+		if (ret != 0) {
+			SAMPLE_LOG_ERROR("hb_mem_alloc_graph_buf failed, ret: %d\n", ret);
+			return Status::INITIALIZATION_FAILED;
+		}
 
-	ret = screen_set_buffer_property_pv(m_imported_tex_.screen_pixmap_buf, SCREEN_PROPERTY_POINTER, (void **)&m_imported_tex_.hb_com_buf.virt_addr);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_pv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
+		imported_tex.image_create_info.virt_addr = imported_tex.hb_cbuf.virt_addr;
 
-	ret = screen_create_pixmap(&m_imported_tex_.screen_pixmap, m_winsys_.m_screen_ctx_);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_buffer_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
+		std::error_code err_code = gpuc::FileSystem::get()->readFile(imported_tex.image_source_rpath,
+									     imported_tex.offset,
+									     imported_tex.image_create_info.image_info.size(),
+									     imported_tex.hb_cbuf.virt_addr);
+		if (err_code) {
+			SAMPLE_LOG_ERROR("readFile failed, ret: %d, message: %s\n", ret, err_code.message().c_str());
+			return Status::INITIALIZATION_FAILED;
+		}
 
-	ret = screen_set_pixmap_property_iv(m_imported_tex_.screen_pixmap, SCREEN_PROPERTY_FORMAT, &m_imported_tex_.screen_format);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	ret = screen_set_pixmap_property_iv(m_imported_tex_.screen_pixmap, SCREEN_PROPERTY_BUFFER_SIZE, m_imported_tex_.screen_size);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	const int pixmap_usage = SCREEN_USAGE_NATIVE | SCREEN_USAGE_READ | SCREEN_USAGE_WRITE | SCREEN_USAGE_OPENGL_ES3 | SCREEN_USAGE_OPENGL_ES2;
-	ret = screen_set_pixmap_property_iv(m_imported_tex_.screen_pixmap, SCREEN_PROPERTY_USAGE, &pixmap_usage);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_set_pixmap_property_iv failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	ret = screen_attach_pixmap_buffer(m_imported_tex_.screen_pixmap, m_imported_tex_.screen_pixmap_buf);
-	if (ret != 0) {
-		SAMPLE_LOG_ERROR("screen_attach_pixmap_buffer failed, ret: %d, errno: %d.", ret, errno);
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	m_imported_tex_.egl_image = eglCreateImage(m_winsys_.m_egl_display, EGL_NO_CONTEXT, EGL_NATIVE_PIXMAP_KHR, (EGLNativePixmapType)m_imported_tex_.screen_pixmap, NULL);
-	eglCheckError();
-	if (m_imported_tex_.egl_image == EGL_NO_IMAGE) {
-		SAMPLE_LOG_ERROR("eglCreateImage failed.");
-		return Status::INITIALIZATION_FAILED;
-	}
-
-	glGenTextures(1, &m_imported_tex_.gl_tex_id);
-	glBindTexture(GL_TEXTURE_2D, m_imported_tex_.gl_tex_id);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-
-	m_winsys_.glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, m_imported_tex_.egl_image);
-
-	std::error_code err_code = m_utils.m_filesystem.readFile(image_file, 0, m_imported_tex_.size, m_imported_tex_.hb_com_buf.virt_addr);
-	if (err_code) {
-		SAMPLE_LOG_ERROR("readFile failed, ret: %d, message: %s\n", ret, err_code.message().c_str());
-		return Status::INITIALIZATION_FAILED;
+		if (m_winsys_.m_egl_image_factory.create(&imported_tex.image_create_info) != glesc::EGLIMAGEFactory::Status::SUCCESS) {
+			SAMPLE_LOG_ERROR("EGL image create failed.");
+			return Status::INITIALIZATION_FAILED;
+		}
 	}
 
 	return Status::SUCCESS;
@@ -262,51 +149,63 @@ BufImportSample::Status BufImportSample::initGLES()
 	m_program_.gl_program_id = create_program(m_program_.vert_shader_name.c_str(), m_program_.frag_shader_name.c_str());
 	glUseProgram(m_program_.gl_program_id);
 
-	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, m_imported_tex_.gl_tex_id);
-	glUseProgram(m_program_.gl_program_id);
-	glUniform1i(glGetUniformLocation(m_program_.gl_program_id, "m_texture"), 0);
+	for (uint32_t image_index = 0; image_index < m_imported_texs_.size(); ++image_index) {
+		glActiveTexture(GL_TEXTURE0 + image_index);
+		glBindTexture(GL_TEXTURE_EXTERNAL_OES, m_imported_texs_[image_index].image_create_info.gl_tex);
+	}
+	glUniform1i(glGetUniformLocation(m_program_.gl_program_id, "m_texture_y"), 0);
+	glUniform1i(glGetUniformLocation(m_program_.gl_program_id, "m_texture_uv"), 1);
 
 	return Status::SUCCESS;
 }
 
-BufImportSample::Status BufImportSample::run()
+BufImportSample::Status BufImportSample::onDraw()
 {
 	int32_t cur_fbo_index = 0;
 	const GLushort indices[] = {0, 1, 2, 0, 2, 3};
 
-	m_utils.wait();
+	glBindFramebuffer(GL_FRAMEBUFFER, dynamic_cast<glesc::DummySwapChain*>(m_winsys_.m_swapchain.get())->getCurGLFrameTex());
 
-	cur_fbo_index = m_winsys_.m_swapchain->acquire();
-
-	glBindFramebuffer(GL_FRAMEBUFFER, m_winsys_.m_fbos[cur_fbo_index].gl_fbo);
-
-	glClear(GL_COLOR_BUFFER_BIT);
+	if (m_use_1v_camera_as_input_) {
+		pym_buffer_v3_t *pym_buf_ptr = m_viocam_.getVIOV3Buffer(0);
+		glesc::EGLIMAGEFactory::ImageCreateInfo image_create_info0 = {
+			.image_info = {
+				.width = pym_buf_ptr->ds_out[0].width,
+				.height = pym_buf_ptr->ds_out[0].height,
+				.screen_format = SCREEN_FORMAT_BYTE,
+			},
+			.virt_addr = reinterpret_cast<uint8_t *>(pym_buf_ptr->ds_out[0].addr[0])
+		};
+		glActiveTexture(GL_TEXTURE0);
+		glBindTexture(GL_TEXTURE_EXTERNAL_OES, m_winsys_.m_egl_image_factory.getGLtex(image_create_info0));
+		glesc::EGLIMAGEFactory::ImageCreateInfo image_create_info1 = {
+			.image_info = {
+				.width = pym_buf_ptr->ds_out[0].width / 2,
+				.height = pym_buf_ptr->ds_out[0].height / 2,
+				.screen_format = SCREEN_FORMAT_RGBA4444,
+			},
+			.virt_addr = reinterpret_cast<uint8_t *>(pym_buf_ptr->ds_out[0].addr[0] +
+								 pym_buf_ptr->ds_out[0].width *
+								 pym_buf_ptr->ds_out[0].height)
+		};
+		glActiveTexture(GL_TEXTURE1);
+		glBindTexture(GL_TEXTURE_EXTERNAL_OES, m_winsys_.m_egl_image_factory.getGLtex(image_create_info1));
+	}
 
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, indices);
-
-	glFinish();
-
-	m_winsys_.m_swapchain->present(cur_fbo_index);
 
 	return Status::SUCCESS;
 }
 
 }
+
+namespace glesc
+{
+
+std::unique_ptr<GLESSample> createSample(int32_t argc, char* argv[])
+{
+	return std::make_unique<buf_import::BufImportSample>(argc, argv);
+}
 }
 
-int main(int argc, char* argv[])
-{
-	gpus::buf_import::BufImportSample sample(argc, argv);
-
-	if (sample.init() != gpus::buf_import::BufImportSample::SUCCESS) {
-		std::cerr << "Sample initialization failed." << std::endl;
-		return EXIT_FAILURE;
-	}
-
-	do {
-		sample.run();
-	} while (!sample.m_utils.sampleShouldStop());
-
-	return EXIT_SUCCESS;
 }

@@ -440,7 +440,7 @@ SSIM计算代码：
     # 编译本sample:
     bdm gdc-correctness-sample
     # 输出文件:
-    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
 
 
 
@@ -463,7 +463,7 @@ Matrix 6E/M
 ``/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/``，
 GDC配置文件 ``layout.json`` 和参考输入yuv图像位于板端：
 ``/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/``，
-用户也可以通过 ``mount -o rw,remount /app`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
+用户也可以通过 ``mount -uw /app/`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
 
 运行指南
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -472,12 +472,13 @@ GDC配置文件 ``layout.json`` 和参考输入yuv图像位于板端：
 前置说明
 """""""""""""""""
 
-通过 ``mount -o rw,remount /app`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
+通过 ``mount -uw /app/`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
 
 本sample中的测试脚本与下文示例中主要使用的路径环境变量为:
 
 .. code:: bash
 
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib/:$LD_LIBRARY_PATH
 	TEST_BIN_DIR=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
 	CFG_DIR=${TEST_BIN_DIR}/res/
 
@@ -554,9 +555,11 @@ mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV
 提供的测试脚本中，mode 1执行的命令可拆分成以下两步功能：
 
 STEP1 GDC硬件模块：
-	-v vpm_config.json 指定vpm配置文件；
-	-g layout.json 指定gdc配置文件；
-	-y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 layout.json中设置了custom map坐标点文件路径，利用此文件将本地yuv原始图像通过GDC硬件模块进行畸变校正；
+	-v ${CFG_DIR}/vpm_config.json 指定vpm配置文件；
+	-g ${CFG_DIR}/layout.json 指定gdc配置文件；
+	-y ${CFG_DIR}/1920x1080.yuv 指定gdc输入文件；
+	-I 1920x1080  指定gdc输入图像大小；
+	layout.json中设置了custom map坐标点文件路径，利用此文件将本地yuv原始图像通过GDC硬件模块进行畸变校正；
 	-s 1 选择保存图片到本地，配置为0时关闭保存，配置为非0时保存指定的数量，在本sample中，配置为1保存一张gdc硬件模块输出图像即可，其他数值不支持。
 
 .. code:: bash
@@ -565,8 +568,10 @@ STEP1 GDC硬件模块：
 
 STEP2 opencv：
 	-m 1 指定gdc_opencv工作模式为处理结果正确性判断；
-	-c ${CFG_DIR}/custom_config_0_0.txtcustom坐标点文件
-	-y ${CFG_DIR}/1920x1080.yuv -I 1920x1080通过软件方式对本地yuv原始图像进行畸变校正，并计算与GDC硬件模块校正图像的结构相似性（Structural Similarity Index，SSIM）
+	-c ${CFG_DIR}/custom_config_0_0.txt 指定custom坐标点文件；
+	-y ${CFG_DIR}/1920x1080.yuv 指定gdc输入文件；
+	-I 1920x1080 指定gdc输入图像大小；
+	通过软件方式对本地yuv原始图像进行畸变校正，并计算与GDC硬件模块校正图像的结构相似性（Structural Similarity Index，SSIM）。
 
 .. code:: bash
 	

@@ -26,4 +26,6 @@ EXTRA_INCVPATH += $(TOP_PROJECT_DIR)/hbre/camsys/libvpf/src/vpf/
 EXTRA_INCVPATH += $(TOP_PROJECT_DIR)/install/usr/include/
 EXTRA_INCVPATH += $(TOP_PROJECT_DIR)/install/usr/include/ffmpeg/
 
+EXTRA_LIBVPATH += $(PROJECT_ROOT)/lib
+
 

@@ -232,7 +232,7 @@ hb_s32 mr_get_default_video_source_ex(mr_video_encoder_params_ex_t *params)
 static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 {
 	hb_s32 ret = 0;
-	char *error;
+	char *media_recorder_error;
 
 	if (task->vio_handle == NULL) {
 		task->vio_handle = dlopen(LIB_VIO_PATH, RTLD_LAZY);
@@ -247,9 +247,9 @@ static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	task->hb_vio_get_data = (int (*)(unsigned int, enum VIO_DATA_TYPE_S, void *))
 		dlsym(task->vio_handle, HB_VIO_GET_DATA);
-	error = dlerror();
-	if (error != NULL) {
-		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_GET_DATA, error);
+	media_recorder_error = dlerror();
+	if (media_recorder_error != NULL) {
+		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_GET_DATA, media_recorder_error);
 		(void)dlclose(task->vio_handle);
 		task->vio_handle = NULL;
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -258,9 +258,9 @@ static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	task->hb_vio_free_ipubuf = (int (*)(unsigned int, struct hb_vio_buffer_s *))
 		dlsym(task->vio_handle, HB_VIO_FREE_IPUBUF);
-	error = dlerror();
-	if (error != NULL) {
-		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_FREE_IPUBUF, error);
+	media_recorder_error = dlerror();
+	if (media_recorder_error != NULL) {
+		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_FREE_IPUBUF, media_recorder_error);
 		(void)dlclose(task->vio_handle);
 		task->vio_handle = NULL;
 		task->hb_vio_get_data = NULL;
@@ -270,9 +270,9 @@ static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	task->hb_vio_free_pymbuf = (int (*)(unsigned int, enum VIO_DATA_TYPE_S, void *))
 		dlsym(task->vio_handle, HB_VIO_FREE_PYMBUF);
-	error = dlerror();
-	if (error != NULL) {
-		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_FREE_PYMBUF, error);
+	media_recorder_error = dlerror();
+	if (media_recorder_error != NULL) {
+		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_FREE_PYMBUF, media_recorder_error);
 		(void)dlclose(task->vio_handle);
 		task->vio_handle = NULL;
 		task->hb_vio_get_data = NULL;
@@ -283,9 +283,9 @@ static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	task->hb_vio_get_param = (int (*)(unsigned int, enum VIO_INFO_TYPE_S, void *))
 		dlsym(task->vio_handle, HB_VIO_GET_PARAM);
-	error = dlerror();
-	if (error != NULL) {
-		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_GET_PARAM, error);
+	media_recorder_error = dlerror();
+	if (media_recorder_error != NULL) {
+		VLOG(ERR, "%s Fail to dlsym %s %s!\n", FILE_TAG, HB_VIO_GET_PARAM, media_recorder_error);
 		(void)dlclose(task->vio_handle);
 		task->vio_handle = NULL;
 		task->hb_vio_get_data = NULL;

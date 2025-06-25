@@ -38,6 +38,7 @@ static uint32_t inline bpu_upper32(uint64_t val)
 int32_t bpu_ipc_init(bpu_core_hw_inst_t *core);
 int32_t bpu_ipc_get_instance_num(struct bpu_core *core);
 int bpu_hw_io_init(void);
+void bpu_hw_io_exit(void);
 int32_t bpu_ipc_probe(void);
 
 #endif

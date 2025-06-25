@@ -12,7 +12,11 @@
 
 #define COMP_POLL_WORK_MODE      (0)
 #define COMP_SELECT_WORK_MODE    (1)
+#ifdef __QNX__
+#define SLEEP_TIME               (200) //us
+#else
 #define SLEEP_TIME               (500) //us
+#endif
 #define SCHED_TIME               (300) //us
 #define SELECT_TIMEOUT           (60) //s
 #define ONE_SEC_TO_MS            (1000)

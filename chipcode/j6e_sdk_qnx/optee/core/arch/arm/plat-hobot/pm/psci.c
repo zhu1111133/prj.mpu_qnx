@@ -24,30 +24,8 @@
 #include "hb_km_secure_key.h"
 #include "hsm_crypto_drv.h"
 #include "pm_crypto.h"
-#include <hsm_log_ta.h>
-
-/**
- * @NO{S06E07C02U}
- * @brief check thread is running
- *
- * @retval 0: thread is running
- * @retval 1: no thread is running
- * @callgraph
- * @callergraph
- * @design
- */
-static bool is_no_thread_run(void)
-{
-	int i = 0;
-
-	for (i = 0; i < CFG_NUM_THREADS; i++) {
-		if (threads[i].state != THREAD_STATE_FREE) {
-			return false;
-		}
-	}
-
-	return true;
-}
+#include <unw/unwind.h>
+#include <kernel/unwind.h>
 
 /**
  * @NO{S06E07C02I}
@@ -66,22 +44,8 @@ unsigned long thread_cpu_suspend_handler(unsigned long a0 __unused,
 						unsigned long a1 __unused)
 {
 	uint32_t   ret_val = TEE_SUCCESS;
-	uint16_t   part_type = 0;
-	uint16_t   part_id = 0;
-	uint32_t timeout = 2000;
 
 	IMSG("optee cpu suspend entry .\n");
-	while(1) {
-		if (0U == timeout) {
-			EMSG("optee busy .\n");
-			return TEE_ERROR_BUSY;
-		}
-		if (is_no_thread_run()) {
-			break;
-		}
-		timeout--;
-		mdelay(1);
-	}
 
 	ret_val = hsm_check_ipc_ready();
 	if (ret_val == (uint32_t)TEE_SUCCESS) {
@@ -91,7 +55,6 @@ unsigned long thread_cpu_suspend_handler(unsigned long a0 __unused,
 			return (unsigned long)ret_val;
 		}
 
-		hsm_log_suspend();
 		ret_val = hobot_crypto_suspend();
 		if(ret_val != 0U) {
 			EMSG("hobot crypto suspend fail 0x%x\n", ret_val);
@@ -101,16 +64,6 @@ unsigned long thread_cpu_suspend_handler(unsigned long a0 __unused,
 		ret_val = TEE_SUCCESS;
 	}
 
-	ret_val = hsm_ipc_get_part(&part_type, &part_id);
-	if(ret_val != 0U) {
-		EMSG("get hsm ipc part ip failed .\n");
-		return (unsigned long)ret_val;
-	}
-
-	ret_val = hsm_ipc_pm_setlock(part_type, 1U);
-	if(ret_val != 0U) {
-		EMSG("lock hsm ipc failed .\n");
-	}
 	IMSG("optee cpu suspend exit .\n");
 
 	return (unsigned long)ret_val;
@@ -144,16 +97,6 @@ unsigned long thread_cpu_resume_handler(unsigned long a0 __unused,
 
 	IMSG("optee cpu resume entry .\n");
 	hsm_ipc_service_reinit();
-	ret_val = hsm_ipc_get_part(&part_type, &part_id);
-	if(ret_val != 0U) {
-		EMSG("get hsm ipc part ip failed .\n");
-		return (unsigned long)ret_val;
-	}
-
-	ret_val = hsm_ipc_pm_setlock(part_type, 0U);
-	if(ret_val != 0U) {
-		EMSG("unlock hsm ipc failed .\n");
-	}
 
 	ret_val = hsm_check_ipc_ready();
 	if (ret_val == (uint32_t)TEE_SUCCESS) {
@@ -163,7 +106,6 @@ unsigned long thread_cpu_resume_handler(unsigned long a0 __unused,
 			return (unsigned long)ret_val;
 		}
 
-		hsm_log_resume();
 		ret_val = hobot_crypto_resume();
 		if(ret_val != 0U) {
 			EMSG("hobot crypto resume fail 0x%x\n", ret_val);
@@ -171,6 +113,17 @@ unsigned long thread_cpu_resume_handler(unsigned long a0 __unused,
 		}
 	} else {
 		ret_val = TEE_SUCCESS;
+	}
+
+	ret_val = hsm_ipc_get_part(&part_type, &part_id);
+	if(ret_val != 0U) {
+		EMSG("get hsm ipc part ip failed .\n");
+		return (unsigned long)ret_val;
+	}
+
+	ret_val = hsm_ipc_pm_setlock(part_type, 0U);
+	if(ret_val != 0U) {
+		EMSG("unlock hsm ipc failed .\n");
 	}
 
 	IMSG("optee cpu resume exit .\n");

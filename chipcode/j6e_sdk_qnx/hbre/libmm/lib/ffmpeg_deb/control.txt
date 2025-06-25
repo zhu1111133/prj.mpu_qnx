@@ -1,0 +1,103 @@
+Architecture: arm64
+Maintainer: hobot
+Section: video
+Priority: optional
+Homepage: https://ffmpeg.org/
+Description: Tools for transcoding, streaming and playing of multimedia files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ package author: dijian.xu@horizon.cc
+ compile scripts:
+ /*
+ OUT_DIRECT=out/armlinux
+  CFLAGS=
+  EXTRA_CFLAGS=
+  EXTRA_LDFLAGS=
+  CPU_NAME=cortex-a78
+  FFMPEG_FLAGS="--enable-cross-compile \
+    --target-os=linux \
+    --arch=aarch64 \
+    --cpu=$CPU_NAME \
+    --cc=${CROSS_COMPILE}gcc \
+    --disable-filters \
+    --prefix=${OUT_DIRECT} \
+    --disable-everything \
+    --enable-gray  \
+    --enable-safe-bitstream-reader \
+    --enable-encoder=adpcm_g726le \
+    --enable-encoder=flac       \
+    --enable-encoder=pcm_alaw   \
+    --enable-encoder=pcm_mulaw  \
+    --enable-encoder=adpcm_ima_wav \
+    --enable-encoder=srt \
+    --enable-encoder=subrip \
+    --enable-encoder=text \
+    --enable-encoder=movtext \
+    --enable-encoder=ass \
+    --enable-decoder=adpcm_g726le  \
+    --enable-decoder=flac        \
+    --enable-decoder=pcm_alaw    \
+    --enable-decoder=pcm_mulaw   \
+    --enable-decoder=adpcm_ima_wav \
+    --enable-decoder=h264  \
+    --enable-decoder=hevc  \
+    --enable-decoder=mjpeg \
+    --enable-muxer=adts \
+    --enable-muxer=mpegts \
+    --enable-muxer=rtsp \
+    --enable-muxer=rtp \
+    --enable-muxer=avi \
+    --enable-muxer=flv \
+    --enable-muxer=hls \
+    --enable-muxer=mp4 \
+    --enable-muxer=flac \
+    --enable-demuxer=flac \
+    --enable-demuxer=aac  \
+    --enable-demuxer=mpegts \
+    --enable-demuxer=h264 \
+    --enable-demuxer=hevc \
+    --enable-demuxer=mjpeg \
+    --enable-demuxer=image2 \
+    --enable-demuxer=mov \
+    --enable-demuxer=rtsp \
+    --enable-demuxer=hls \
+    --enable-demuxer=rtp \
+    --enable-demuxer=flv \
+    --enable-demuxer=mpegps \
+    --enable-demuxer=mpegtsraw \
+    --enable-demuxer=mpegvideo \
+    --enable-parser=h264 \
+    --enable-parser=hevc \
+    --enable-parser=aac \
+    --enable-parser=flac \
+    --enable-parser=mjpeg \
+    --enable-parser=mpeg4video \
+    --enable-parser=mpegvideo \
+    --enable-parser=mpegaudio \
+    --enable-bsf=h264_mp4toannexb \
+    --enable-bsf=aac_adtstoasc \
+    --enable-bsf=null          \
+    --enable-bsf=extract_extradata \
+    --enable-protocol=file     \
+    --enable-protocol=http \
+    --enable-protocol=rtp \
+    --enable-protocol=rtmpts \
+    --enable-protocol=https \
+    --enable-protocol=hls \
+    --enable-protocol=data \
+    --disable-armv5te \
+    --disable-armv6 \
+    --disable-mmx \
+    --disable-optimizations \
+    --disable-asm \
+    --cross-prefix=aarch64-linux-gnu- \
+    "
+  ./configure --enable-shared $FFMPEG_FLAGS --extra-cflags="-Os -fPIC -I$FDK_INCLUDE $ADDI_CFLAGS" --extra-ldflags="-L${FDK_LIB} ${ADDI_LDFLAGS}"
+  make clean
+  make -j4
+  make install
+  */
+

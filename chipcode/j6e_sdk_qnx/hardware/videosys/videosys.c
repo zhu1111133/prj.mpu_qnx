@@ -13,10 +13,9 @@
 #include "osal_log_ctx.h"
 #include "hobot_videosys_dev.h"
 
-struct workqueue_struct *system_wq;
-
-extern void *vpu_thread(void *arg);
-extern void *jpu_thread(void *arg);
+// struct workqueue_struct *system_wq;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+bool videosys_runing = true;
 
 //coverity[HIS_metric_violation:SUPPRESS]
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
@@ -24,43 +23,36 @@ int main(int argc, char **argv)
 {
 	struct rlimit64 rlim;
 	int ret = 0;
-	pthread_t vpu_tid, jpu_tid;
 
 	rlim.rlim_cur = 512;
 	rlim.rlim_max = 512;
 	setrlimit64(RLIMIT_CHANNELS_NP, &rlim);
-
-	osal_pr_err("enter main.\n");
-
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
-	if(!alloc_system_wq())
-		return	-1;
+	// if(!alloc_system_wq())
+	// 	return	-1;
 
-	osal_pr_err("1. hobot_videosys_module_init\n");
+	pthread_setname_np(0, "videosys");
+
+	osal_pr_info("----------- init videosys ------------\n");
 	ret = hobot_videosys_module_init();
-	if(ret) {
+	if (ret != 0) {
 		osal_pr_err("videosys module init error\n");
-		return ret;
-	}
-
-	osal_pr_err("2. create jpu_thread\n");
-	if (pthread_create(&jpu_tid, NULL, jpu_thread, NULL) != 0) {
-		osal_pr_err("Create jpu thread error\n");
 		return -1;
 	}
 
-	osal_pr_err("3. create vpu_thread\n");
-	if (pthread_create(&vpu_tid, NULL, vpu_thread, NULL) != 0) {
-		osal_pr_err("Create vpu thread error\n");
+	ret = hobot_videosys_register_submodule();
+	if (ret != 0) {
+		osal_pr_err("videosys register submodule error\n");
 		return -1;
 	}
 
-
-	// pthread_join(vpu_tid, NULL);
-	// pthread_join(jpu_tid, NULL);
-	while(1) {
+	while (videosys_runing) {
 		osal_msleep(1000);
 	}
+
+	(void)osal_pr_info("%s: videosys process exit.\n", __func__);
+
 	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return 0;
 }

@@ -139,6 +139,10 @@ static uint32_t DDR_Read_Adc_Code(void)
 #define AON_SRAM_DDR_RESUME_SIZE   (0x6C00U)     // 27k
 #define AON_SRAM_DDR_RESUME_PARAM     (0x232105E0u)     /* size 0x6C00 */
 
+#define AON_APB_SW_REGISTR10 (0x2320004cU)
+#define READY_SHUTDOWN_MAGIC (0xdead5a5aU)
+#define DO_SHUTDOWN_MAGIC (0xdeadbeefU)
+
 static int32_t RunImage_Lld_GetDefaultDdrPara(struct ddr_para *DdrParaPtr)
 {
 	if (NULL == DdrParaPtr)
@@ -164,6 +168,13 @@ static int32_t RunImage_Lld_GetDefaultDdrPara(struct ddr_para *DdrParaPtr)
 		DdrParaPtr->para_in.misc_flag |= BIT(DDR_MAINTAIN_PSTORE_BIT);
 	} else {
 		DdrParaPtr->para_in.misc_flag &= ~BIT(DDR_MAINTAIN_PSTORE_BIT);
+	}
+
+	if (readl(AON_APB_SW_REGISTR10) == READY_SHUTDOWN_MAGIC) {
+		DdrParaPtr->para_in.misc_flag |= BIT(DDR_MARCH_TEST_BIT);
+		printf("let ddr driver do march test\n");
+	} else {
+		DdrParaPtr->para_in.misc_flag &= ~BIT(DDR_MARCH_TEST_BIT);
 	}
 
 	return 0;
@@ -359,11 +370,34 @@ int32_t RunImage_Lld_RunInitDDR(uintptr_t DDR_InitFWAddr)
 
     NOTICE("begin init ddr, freq:%d mode:%d\r\n", para.para_in.boot_freq, para.para_in.inlv_mode);
     ret = init.p_ddr_init(&para);
-    if (ret)
-    {
-        ERROR("init ddr failed\r\n");
+
+	if (readl(AON_APB_SW_REGISTR10) == READY_SHUTDOWN_MAGIC) {
+		NOTICE("ready to shutdown\n");
+		if (para.para_out.update_quickboot_para)
+		{
+			// RetVal = DDR_Write_Param_To_Fls();
+			if (0 != DDR_Write_Param_To_Fls(block_dev, quickboot_start_lba, quickboot_status))
+			{
+				ERROR("update ddr para failed\r\n");
+			}
+		}
+		writel(DO_SHUTDOWN_MAGIC, AON_APB_SW_REGISTR10);
+		hb_spl_set_ddr_label(DDR_INIT_SUCCESS);
+		while(1);
+	}
+	if (ret)
+	{
+		ERROR("init ddr failed\r\n");
+		if (para.para_out.update_quickboot_para)
+		{
+			// RetVal = DDR_Write_Param_To_Fls();
+			if (0 != DDR_Write_Param_To_Fls(block_dev, quickboot_start_lba, quickboot_status))
+			{
+				ERROR("update ddr para failed\r\n");
+			}
+		}
 		hb_spl_set_ddr_label(DDR_INIT_FAILED);
-        return -1;
+		return -1;
 	} else {
 		hb_spl_set_ddr_label(DDR_INIT_SUCCESS);
 	}

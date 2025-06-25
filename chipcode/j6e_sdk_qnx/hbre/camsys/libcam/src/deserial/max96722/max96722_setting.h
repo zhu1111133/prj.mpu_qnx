@@ -21,8 +21,6 @@
 #define LINK_ALL		0xF
 #define LINK_MAP_REG1      0xF0
 #define LINK_MAP_REG2      0xF1
-#define LINK_MAP_REG3      0xF2
-#define LINK_MAP_REG4      0xF3
 #define LINK_NUM       4
 
 #define LINKA_LOCK_REG		0x1a
@@ -230,7 +228,7 @@ uint32_t max96722_phy_deskew_config[2][8] = {
 	}
 };
 
-uint32_t max96722_phy_mode_config[4][6] = {
+uint32_t max96722_phy_mode_config[2][6] = {
 	{
 		0x08A0, 0x04,    // 2x4 mode
 		0x08A3, 0xE4,    // Map data lanes for PHY 1
@@ -240,16 +238,6 @@ uint32_t max96722_phy_mode_config[4][6] = {
 		0x08A0, 0x01,    // 4x2 mode
 		0x08A3, 0x44,    // Map data lanes for PHY 1
 		0x08A4, 0x44,    // Map data lanes for PHY 0
-	},
-	{
-		0x08A0, 0x08,    // 4a_2x2 mode
-		0x08A3, 0xE4,    // Map data lanes for PHY 1
-		0x08A4, 0x44,    // Map data lanes for PHY 0
-	},
-	{
-		0x08A0, 0x10,    // 4b_2x2 mode
-		0x08A3, 0x44,    // Map data lanes for PHY 1
-		0x08A4, 0xE4,    // Map data lanes for PHY 0
 	}
 };
 
@@ -258,13 +246,6 @@ uint16_t max96722_phy_lane_reg[] = {
 	0x094A,
 	0x098A,
 	0x09CA,
-};
-
-uint16_t max96722_csi_con_reg[] = {
-	0x0931,
-	0x0971,
-	0x09B1,
-	0x09F1,
 };
 
 uint32_t max96722_cphy_timing_config[] = {
@@ -451,7 +432,7 @@ uint32_t max96722_raw_pipe_vc1_to_mipi_config[4][22] = {
 	},
 };
 
-uint32_t max96722_yuv_pipe_to_mipi_config[8][20] = {
+uint32_t max96722_yuv_pipe_to_mipi_config[4][20] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -499,54 +480,6 @@ uint32_t max96722_yuv_pipe_to_mipi_config[8][20] = {
 		0x09D2, 0xC1,
 		0x09D3, 0x12,
 		0x09D4, 0x92,
-	},
-	{
-		0x0A0B, 0x0F,    // Map source 0~2 for Link A
-		0x0A2D, 0xAA,    // Map source to controller 2
-		0x0A0D, 0x1E,    // src vc && datatype, vc = 0, YUV
-		0x0A0E, 0x1E,    // dst vc && datatype, vc = 0, YUV
-		0x0A0F, 0x00,    // src frame start
-		0x0A10, 0x00,    // dst frame start
-		0x0A11, 0x01,    // src frame end
-		0x0A12, 0x01,    // dst frame end
-		0x0A13, 0x12,    // src embeded
-		0x0A14, 0x12,    // dst embeded
-	},
-	{
-		0x0A4B, 0x0F,    // Map source 0~2 for Link B
-		0x0A6D, 0xAA,	// Map source to controller 2
-		0x0A4D, 0x1E,
-		0x0A4E, 0x5E,    // vc = 1
-		0x0A4F, 0x00,
-		0x0A50, 0x40,
-		0x0A51, 0x01,
-		0x0A52, 0x41,
-		0x0A53, 0x12,
-		0x0A54, 0x52,
-	},
-	{
-		0x0A8B, 0x0F,    // Map source 0~2 for Link C
-		0x0AAD, 0xAA,	// Map source to controller 2
-		0x0A8D, 0x1E,
-		0x0A8E, 0x9E,    // vc = 2
-		0x0A8F, 0x00,
-		0x0A90, 0x80,
-		0x0A91, 0x01,
-		0x0A92, 0x81,
-		0x0A93, 0x12,
-		0x0A94, 0x92,
-	},
-	{
-		0x0ACB, 0x0F,    // Map source 0~2 for Link D
-		0x0AED, 0xAA,	// Map source to controller 2
-		0x0ACD, 0x1E,
-		0x0ACE, 0xDE,    // vc = 3
-		0x0ACF, 0x00,
-		0x0AD0, 0xC0,
-		0x0AD1, 0x01,
-		0x0AD2, 0xC1,
-		0x0AD3, 0x12,
-		0x0AD4, 0x92,
 	},
 };
 

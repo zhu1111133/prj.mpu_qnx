@@ -2593,7 +2593,7 @@ MIPI DSI 配置结构体：
                         "vpg": 0 /* vpg使能 */
                     },
                     "board": { /* 子板配置 */
-                        "board_type": 0, /* 子板类型，0:无子板；1:serdes；2:hdmi转接板 */
+                        "board_type": 0, /* 子板类型，0:无子板；1:serdes；2:hdmi转接板；5:txser配置 */
                         "config": "/tmp/idu/case/vnode/serdes/ds981_yuv422_1920x1080_30fps.json" /* 子板配置文件 */
                     },
                     "writeback": /* idu回写配置 */

@@ -33,7 +33,8 @@ int32_t hobot_dw8250_periodic_check_cb(void *dev,struct diag_cb_info* cb_info)
 		return 0;
 	}
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	reg = *(uint32_t *)((uintptr_t)(data->port) + DW_UART_UCV);
+	const uintptr_t* const port = data->port;
+	reg = read_8250(port[DW_UART_UCV/0x4]);
 	osal_spin_unlock_irqrestore(&data->dw8250_stl_spinlock, &flags);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (reg != UART_VERSION) {

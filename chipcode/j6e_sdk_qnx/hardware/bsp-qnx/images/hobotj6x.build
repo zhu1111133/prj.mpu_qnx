@@ -32,12 +32,32 @@
     random 
 
 
+################################################################################################
+## j6e-dma need resource_seed
+################################################################################################
+	display_msg "Resource seed mdma 0-3"
+	resource_seed dma=dwc-mdma,0,3
+	display_msg "Resource seed pdma 0-27"
+	resource_seed dma=dwc-pdma,0,27
+
+
     ############################################################################################
     ## WatchDog utility
     ## Watchdog 0: kick every 5 seconds timeout set to ~10 seconds that startup is given -W parameter
     ############################################################################################
     display_msg "Starting watchdog kick ..."
     wdtkick -a 0x30100000 -t 5000 -W0x0c:0x76
+
+    ############################################################################################
+    ## PCI Server
+    ############################################################################################
+    PCI_DEBUG_MODULE=/lib/dll/pci/pci_debug2.so
+    PCI_SLOG_MODULE=/lib/dll/pci/pci_slog2.so
+    PCI_BKWD_COMPAT_MODULE=/lib/dll/pci/pci_bkwd_compat.so
+    PCI_HW_MODULE=/lib/dll/pci/
+
+    display_msg "Starting PCI server ..."
+    pci-server  --config=/etc/system/config/pci/pci_server.cfg
 
 
     #######################################################################
@@ -56,6 +76,7 @@
     waitfor /dev/io-spi
 
 
+    
     #######################################################################
     ## SD memory card / eMMC driver
     #######################################################################
@@ -63,7 +84,62 @@
     devb-sdmmc-hobotj6x sdio addr=0x394e0200,irq=197,emmc
     waitfor /dev/hd0 4
 
+    
+    #######################################################################
+    ## UFS driver
+    #######################################################################
+    display_msg "Starting UFS driver..."
+    devb-ufs ufs hc=/lib/dll/devb-ufs-hobot-j6x.so,ioport=0x39410000,irq=203
+    waitfor /dev/hd1 4
 
+
+
+    ############################################################################################
+    ## USB host driver
+    ############################################################################################
+    display_msg "Starting USB host driver ..."
+    io-usb-otg -d hobot_j6x-dwc3-xhci ioport=0x39820000,irq=199
+    waitfor /dev/usb/devu-hcd-hobot_j6x-dwc3-xhci.so
+
+    display_msg "Starting devb-umass ..."
+    devb-umass cam pnp dos exe=all disk name=umass
+
+
+    ############################################################################################
+    ## Storage service
+    ############################################################################################
+    /proc/boot/.storage-server.sh
+
+
+    ############################################################################################
+    ## Network driver
+    ############################################################################################
+    display_msg "Starting networking ..."
+    io-sock   -m fdt -m phy_fdt -d dwceqos -m pci -d em -d ix -d re -m usb -d axe -d axge -d cdce -d smsc 
+
+
+    ############################################################################################
+    ## DHCP client
+    ############################################################################################
+    display_msg "Starting DHCP client ..."
+    dhcpcd -bqq
+
+    ############################################################################################
+    ## SSH daemon
+    ############################################################################################
+    /proc/boot/.ssh-server.sh
+
+    ############################################################################################
+    ## REMOTE_DEBUG: gdb or Momentics
+    ##  - refer to the help documentation for the gdb, qconn and the IDE
+    ##    for more information on remote debugging
+    ##  - the commands shown require that NETWORK is enabled too
+    ############################################################################################
+    display_msg "Starting devc-pty manager ..."
+    devc-pty
+
+    display_msg "Starting qconn daemon ..."
+    qconn
 
 
     ############################################################################################
@@ -91,6 +167,13 @@
 
 
 ################################################################################################
+## DMA library
+################################################################################################
+/lib/libdma-j6e-mdma.so=libdma-j6e-mdma.so
+/lib/libdma-j6e-pdma.so=libdma-j6e-pdma.so
+
+
+################################################################################################
 ## WDT driver
 ################################################################################################
 /bin/wdtkick=wdtkick
@@ -114,6 +197,7 @@
 ## Block drivers
 ################################################################################################
 /sbin/devb-sdmmc-hobotj6x=devb-sdmmc-hobotj6x
+/sbin/devb-ufs=devb-ufs
 
 ################################################################################################
 ## Block driver support libraries
@@ -125,6 +209,7 @@
 /lib/dll/cam-cdrom.so=cam-cdrom.so
 /lib/dll/fs-qnx6.so=fs-qnx6.so
 /lib/dll/fs-dos.so=fs-dos.so
+/lib/dll/devb-ufs-hobot-j6x.so=devb-ufs-hobot-j6x.so
 
 
 ################################################################################################
@@ -152,6 +237,17 @@ fi
 ################################################################################################
 ## Network driver files
 ################################################################################################
+/lib/dll/devs-dwceqos.so=devs-dwceqos.so
+
+/lib/dll/devs-em.so=devs-em.so
+/lib/dll/devs-ix.so=devs-ix.so
+/lib/dll/devs-re.so=devs-re.so
+
+/lib/dll/devs-axe.so=devs-axe.so
+/lib/dll/devs-axge.so=devs-axge.so
+/lib/dll/devs-cdce.so=devs-cdce.so
+/lib/dll/devs-smsc.so=devs-smsc.so
+
 ################################################################################################
 ## Network driver shared libraries
 ################################################################################################
@@ -257,6 +353,93 @@ fi
     /usr/sbin/sshd
 }
 
+
+
+################################################################################################
+## USB host drivers
+################################################################################################
+/lib/dll/devu-hcd-hobot_j6x-dwc3-xhci.so=devu-hcd-hobot_j6x-dwc3-xhci.so
+
+################################################################################################
+## USB host shared libraries
+################################################################################################
+/lib/libhiddi.so=libhiddi.so
+/lib/libusbdi.so=libusbdi.so
+
+################################################################################################
+## USB host driver and support
+################################################################################################
+/sbin/io-usb-otg=io-usb-otg
+/sbin/usb=usb
+/sbin/devb-umass=devb-umass
+
+################################################################################################
+## USB device shared libraries
+################################################################################################
+/lib/libusbdci.so=libusbdci.so
+
+
+################################################################################################
+## PCI driver HW Modules and configuration file
+################################################################################################
+
+# This file can be used to configure pci-server via the --config option
+/etc/system/config/pci/pci_server.cfg = {
+[buscfg]
+
+[runtime]
+
+[envars]
+PCI_HW_MODULE=/lib/dll/pci/
+PCI_DEBUG_MODULE=pci_debug2.so
+
+}
+
+################################################################################################
+## PCIe driver shared libraries
+################################################################################################
+/lib/libpci.so=libpci.so
+
+/lib/dll/pci/pci_bkwd_compat.so=pci/pci_bkwd_compat.so
+/lib/dll/pci/pci_cap-0x01.so=pci/pci_cap-0x01.so
+/lib/dll/pci/pci_cap-0x04.so=pci/pci_cap-0x04.so
+/lib/dll/pci/pci_cap-0x05.so=pci/pci_cap-0x05.so
+/lib/dll/pci/pci_cap-0x07.so=pci/pci_cap-0x07.so
+/lib/dll/pci/pci_cap-0x09-ffffffff.so=pci/pci_cap-0x09-ffffffff.so
+/lib/dll/pci/pci_cap-0x0d.so=pci/pci_cap-0x0d.so
+/lib/dll/pci/pci_cap-0x10-16c3abcd.so=pci/pci_cap-0x10-16c3abcd.so
+/lib/dll/pci/pci_cap-0x10-19570400.so=pci/pci_cap-0x10-19570400.so
+/lib/dll/pci/pci_cap-0x10.so=pci/pci_cap-0x10.so
+/lib/dll/pci/pci_cap-0x11-ffffffff.so=pci/pci_cap-0x11-ffffffff.so
+/lib/dll/pci/pci_cap-0x11.so=pci/pci_cap-0x11.so
+/lib/dll/pci/pci_cap-0x12.so=pci/pci_cap-0x12.so
+/lib/dll/pci/pci_cap-0x13.so=pci/pci_cap-0x13.so
+/lib/dll/pci/pci_debug.so=pci/pci_debug.so
+/lib/dll/pci/pci_debug2.so=pci/pci_debug2.so
+/lib/dll/pci/pci_server-buscfg-generic.so=pci/pci_server-buscfg-generic.so
+/lib/dll/pci/pci_server-buscfg-hotplug.so=pci/pci_server-buscfg-hotplug.so
+/lib/dll/pci/pci_server-buscfg2-generic.so=pci/pci_server-buscfg2-generic.so
+/lib/dll/pci/pci_server-buscfg2-hotplug.so=pci/pci_server-buscfg2-hotplug.so
+/lib/dll/pci/pci_server-enable_features.so=pci/pci_server-enable_features.so
+/lib/dll/pci/pci_server-event_handler.so=pci/pci_server-event_handler.so
+/lib/dll/pci/pci_server-namespace.so=pci/pci_server-namespace.so
+/lib/dll/pci/pci_slog.so=pci/pci_slog.so
+/lib/dll/pci/pci_slog2.so=pci/pci_slog2.so
+/lib/dll/pci/pci_strings.so=pci/pci_strings.so
+/lib/dll/pci/pcie_xcap-0x0001.so=pci/pcie_xcap-0x0001.so
+/lib/dll/pci/pcie_xcap-0x0003.so=pci/pcie_xcap-0x0003.so
+/lib/dll/pci/pcie_xcap-0x000b-ffffffff.so=pci/pcie_xcap-0x000b-ffffffff.so
+/lib/dll/pci/pcie_xcap-0x0015.so=pci/pcie_xcap-0x0015.so
+
+################################################################################################
+## PCIe driver and support
+################################################################################################
+/sbin/pci-server=pci-server
+
+/usr/sbin/pci-tool=pci-tool
+/usr/sbin/rsrcdb_query=rsrcdb_query
+
+/etc/system/config/pci/pcidatabase.com-tab_delimited.txt=${QNX_TARGET}/etc/system/config/pci/pcidatabase.com-tab_delimited.txt
 
 
 ################################################################################################
@@ -575,6 +758,11 @@ export SYSNAME=nto
 export TERM=qansi
 export PATH=/proc/boot:/sbin:/bin:/usr/bin:/usr/sbin:/usr/libexec
 export LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll:/lib/dll/pci:/usr/lib/graphics/j6e
+
+export PCI_HW_MODULE=/lib/dll/pci/
+export PCI_DEBUG_MODULE=/lib/dll/pci/pci_debug2.so
+export PCI_SLOG_MODULE=/lib/dll/pci/pci_slog2.so
+export PCI_BKWD_COMPAT_MODULE=/lib/dll/pci/pci_bkwd_compat.so
 }
 
 
@@ -589,4 +777,10 @@ if [ -e /scripts/startup.sh ]; then
     ksh /scripts/startup.sh
 fi
 }
+
+
+################################################################################################
+## j6e-dma need resource_seed
+################################################################################################
+[uid=0 gid=0 perms=0755] /bin/resource_seed=resource_seed
 

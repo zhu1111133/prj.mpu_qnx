@@ -585,7 +585,7 @@ skcipher
     :header: "函数声明", "参数描述", "返回值", "功能描述"
     :widths: 20, 40, 20, 20
 
-	"void hb_skcipher_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", " free resources and close the connection with TEE"
+	"void hb_skcipher_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", "free resources and close the connection with TEE"
 	"TEEC_Result hb_skcipher_init(struct hb_crypto_st \*context, const hb_skcipher_config \*cipher_config);", "context：CA crypto context、cipher_config： ciphering init configure", "TEEC_SUCCESS: success、
     others: fail", "allocate TEE resources required for the skcipher operation and init the operation"
 	"TEEC_Result hb_skcipher_update(struct hb_crypto_st \*context, const uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);", "context: CA crypto context、in: input data、

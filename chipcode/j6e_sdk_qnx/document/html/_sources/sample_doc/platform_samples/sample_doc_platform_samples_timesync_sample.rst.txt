@@ -37,7 +37,7 @@ timesync sample
 上图时间同步流程总结如下：
 
 * 外部gptp master设备作为整个J6X的时间源；
-* 首先通过ntpd2软件将gptp master的时间同步给Acore侧的网卡；然后将网卡时间同步给QNX系统时间，该过程持续进行；
+* 首先通过ptpd2软件将gptp master的时间同步给Acore侧的网卡；然后将网卡时间同步给QNX系统时间，该过程持续进行；
 * 接下来通过Acore timesync_sample软件将网卡时间同步给MCU侧Rtc和Stbm；
 
 特性说明：
@@ -75,10 +75,10 @@ MCU侧timesync sample代码位于工程目录：``{mcu_dir}/mcu/Service/TimeSync
 Acore编译
 -----------
 
-.. 编译环境
-.. >>>>>>>>
+编译环境
+>>>>>>>>
 
-.. Acore侧本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+Acore侧本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
 
 编译说明
 >>>>>>>>
@@ -89,39 +89,41 @@ Acore编译
         # 编译本sample:
         bdm timesync_sample
         # 输出文件:
-        {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample
+        {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin/timesync_sample
 
 MCU编译
 -----------
+
+MCU侧本sample的编译环境使用MCU代码中的build工具。
 
 .. 编译环境
 .. >>>>>>>>
 
 .. MCU侧本sample的编译环境使用MCU代码中的build工具，请参考: :doc:`MCU代码编译指南 <../../j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build>`。
 
-编译说明
->>>>>>>>
+.. 编译说明
+.. >>>>>>>>
 
-        * 对于编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）
+..        * 对于编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）
 
-        .. code:: bash
+..        .. code:: bash
 
-               # 进入Build/Autosar目录
-               python build_autosar.py product_matrix_A # 硬件板或者项目名，比如这个的product_matrix_A表示地平线Matrix板
+..               # 进入Build/Autosar目录
+..               python build_autosar.py product_matrix_A # 硬件板或者项目名，比如这个的product_matrix_A表示地平线Matrix板
 
-        * 对于编译lite的ETAS镜像版本（假如您已有RTA-OS源码）
+..        * 对于编译lite的ETAS镜像版本（假如您已有RTA-OS源码）
 
-        .. code:: bash
+..        .. code:: bash
 
-               # 进入Build/Autosar目录
-               python build_lite.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
+..               # 进入Build/Autosar目录
+..               python build_lite.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
 
-        * 对于编译lite的FreeRtos镜像版本
+..        * 对于编译lite的FreeRtos镜像版本
 
-        .. code:: bash
+..        .. code:: bash
 
-               # 进入Build/FreeRtos目录
-               python build_freertos.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
+..               # 进入Build/FreeRtos目录
+..               python build_freertos.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
 
 注意事项
 >>>>>>>>

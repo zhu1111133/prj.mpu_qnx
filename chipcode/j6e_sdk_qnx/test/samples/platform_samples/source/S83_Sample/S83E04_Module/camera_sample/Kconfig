@@ -2,8 +2,6 @@ menu "camera-sample"
 
 config HB_PKG_CAMERA_SAMPLE
     depends on HB_COMP_SAMPLE
-    select HB_PKG_LIBVPF
-    select HB_PKG_LIBVPFHL
     select HB_PKG_LIBVIO
     select HB_PKG_LIBCAM
     select HB_PKG_LIBHBPLAYER

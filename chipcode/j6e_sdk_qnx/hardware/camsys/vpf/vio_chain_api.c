@@ -124,6 +124,7 @@ s32 vio_chain_init(struct vio_chain *vchain, u32 id)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void vio_chain_deinit(struct vio_chain *vchain)
 {
 	struct vio_metadata_mgr *meta_mgr;
@@ -472,7 +473,7 @@ struct vio_node *vio_get_vnode(u32 flow_id, u32 module_id)
 
 	vchain = vio_get_chain(flow_id);
 	if (vchain == NULL) {
-		vio_err("[S%d][M%d] %s: chain is not work", flow_id, module_id, __func__);
+		vio_info("[S%d][M%d] %s: chain is not work", flow_id, module_id, __func__);
 		return NULL;
 	}
 
@@ -504,6 +505,7 @@ EXPORT_SYMBOL(vio_get_vnode);
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 u32 vio_check_drop_info(u32 flow_id, u32 frame_id)
 {
 	u32 i, index;
@@ -560,6 +562,7 @@ EXPORT_SYMBOL(vio_check_drop_info);/*PRQA S 0605,0307*/
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_set_drop_info(u32 flow_id, u32 frame_id)
 {
 	u32 next_index, cur_index, prev_index;
@@ -573,7 +576,7 @@ void vio_set_drop_info(u32 flow_id, u32 frame_id)
 
 	vchain = vio_get_chain(flow_id);
 	if (vchain == NULL) {
-		vio_err("S%d %s: chain not work\n", flow_id, __func__);
+		vio_warn("S%d %s: chain not work\n", flow_id, __func__);
 		return;
 	}
 
@@ -628,6 +631,7 @@ EXPORT_SYMBOL(vio_set_drop_info);/*PRQA S 0605,0307*/
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void *vio_get_metadata(u32 flow_id, u32 frame_id)
 {
 	u32 cur_index;
@@ -641,7 +645,7 @@ void *vio_get_metadata(u32 flow_id, u32 frame_id)
 
 	vchain = vio_get_chain(flow_id);
 	if (vchain == NULL) {
-		vio_err("S%d %s: chain not work\n", flow_id, __func__);
+		vio_info("S%d %s: chain not work\n", flow_id, __func__);
 		return NULL;
 	}
 

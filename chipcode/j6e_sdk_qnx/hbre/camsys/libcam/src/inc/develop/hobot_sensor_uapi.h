@@ -16,8 +16,6 @@
 #ifndef __HOBOT_SENSOR_UAPI_H__
 #define __HOBOT_SENSOR_UAPI_H__
 
-#include "camera_mod_calib_data.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -259,6 +257,7 @@ typedef struct sensor_data_s {
 	uint32_t  RHS1;
 	uint32_t  RHS2;
 	uint32_t  lane;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t  clk;
 	uint32_t  fps;
 	uint32_t  gain_max;
@@ -483,6 +482,7 @@ typedef struct sensor_tuning_data_s {
 	char      sensor_name[CAMERA_SENSOR_NAME];
 	uint32_t  sensor_addr;
 	uint32_t  bus_num;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t  bus_type;
 	uint32_t  reg_width;
 	uint32_t  chip_id;
@@ -512,20 +512,6 @@ typedef enum sensor_event_type_e {
         SEN_EVENT_TYPE_MAX,
 } sensor_event_type_t;
 
-#ifdef __QNX__
-enum sensor_ev_state_e {
-	SEN_EV_STATE_DEFAULT = 0u,
-	SEN_EV_STATE_WAIT = 1u,
-	SEN_EV_STATE_DOING_NOWAIT = 2u,
-	SEN_EV_STATE_DOING = 3u,
-	SEN_EV_STATE_DONE = 4u,
-	SEN_EV_STATE_ERROR = 5u,
-	SEN_EV_STATE_FINISH = 6u,
-	SEN_EV_STATE_CANCEL = 7u,
-	SEN_EV_STATE_NOP_WAKE = 8u,
-	SEN_EV_STATE_MAX,
-};
-#endif
 /**
  * @struct sensor_event_info_s
  * sensor device event info struct
@@ -534,10 +520,6 @@ enum sensor_ev_state_e {
 typedef struct sensor_event_info_s {
         int32_t type;
         int32_t data;
-#ifdef __QNX__
-				uint32_t ev_state;
-				void* ev_info;
-#endif
         int32_t reserved[2];
 } sensor_event_info_t;
 

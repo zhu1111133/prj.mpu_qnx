@@ -688,7 +688,7 @@ u32 pym_get_status(const void __iomem *base_reg, u8 index)
  * @param[in] *base_reg: IO base address;
  * @param[in] shadow_index: shadow numbers of shadow group;
  * @param[in] shd_reg: reg index;
- * @param[in] reg_field: field index;
+ * @param[in] reg_field_id: field index;
  * @param[in] cfg: cfg value;
  * @retval None
  * @param[out] None
@@ -700,12 +700,12 @@ u32 pym_get_status(const void __iomem *base_reg, u8 index)
  * @design
  */
 static void pym_shd_set_field(void __iomem *base_reg, u8 shadow_index,
-	u32 shd_reg, u32 reg_field, u32 cfg)
+	u32 shd_reg, u32 reg_field_id, u32 cfg)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 	vio_hw_set_field(base_reg + SHD_OFFSET(shadow_index),
 			&pym_shd_regs[shd_reg],
-			&pym_fields[reg_field],
+			&pym_fields[reg_field_id],
 			cfg);
 }
 

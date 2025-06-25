@@ -84,6 +84,7 @@ static void clear_calib_by_slot_file(int64_t c_file)
 	}
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t calib_create_check(uint32_t flow_id)
 {
 	int32_t ret = 0;
@@ -136,6 +137,8 @@ static int32_t iq_get_calib_group(uint32_t id, camera_calib_t *ptr, iq_calib_par
 			break;
 		}
 		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if (osal_copy_from_app((void *)ptmp, calib_dev_ctx.share_buf[ptr->flow_id].buffer + (uint64_t)p_calib->temp.lut[i].ptr, tmp_c)) {
 			sen_err(NULL, "calib[%d][%d] rows %d, cols %d, width %d, ptr %pK.\n", id, i,
 			       p_calib->param[id].lut[i].rows, p_calib->param[id].lut[i].cols,
@@ -152,6 +155,7 @@ static int32_t iq_get_calib_group(uint32_t id, camera_calib_t *ptr, iq_calib_par
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t calib_create(camera_calib_t *ptr, int64_t c_file)
 {
 	int32_t ret = 0;
@@ -211,6 +215,7 @@ err_copy:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t calib_fops_open(struct inode *p_inode, struct file *f)
 {
 	struct calib_dev_s *p_ctx = NULL;
@@ -259,6 +264,7 @@ static int32_t calib_fops_open(struct inode *p_inode, struct file *f)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int calib_fops_release(struct inode *p_inode, struct file *f)
 {
 	int32_t ret = 0;
@@ -304,40 +310,49 @@ static ssize_t calib_fops_read(struct file *p_file, char __user *buf, size_t cou
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int sen_get_buffer_handle(calib_buf_t *share_info, int32_t pid)
 {
 	int32_t rc = 0;
 	uint32_t flow_id = share_info->flow_id;
 	int32_t mem_size = share_info->mem_size;
+	uint32_t port_flag =  (uint32_t)PROT_READ | (uint32_t)PROT_WRITE;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	calib_dev_ctx.share_buf[flow_id].shm_fd = shm_open(SHM_ANON, O_RDWR | O_CREAT | O_TRUNC, 0600);
 	if (calib_dev_ctx.share_buf[flow_id].shm_fd < 0) {
 		sen_err(NULL, "%s shm_open error \n", __func__);
 		rc = -EBADFD;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err;
 	}
 	ftruncate(calib_dev_ctx.share_buf[flow_id].shm_fd, mem_size);
 	calib_dev_ctx.share_buf[flow_id].mem_size = mem_size;
 
-	calib_dev_ctx.share_buf[flow_id].buffer = mmap(0, mem_size, PROT_READ | PROT_WRITE, MAP_SHARED,
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	calib_dev_ctx.share_buf[flow_id].buffer = mmap(NULL, (size_t)mem_size, (int32_t)port_flag, MAP_SHARED,
 					calib_dev_ctx.share_buf[flow_id].shm_fd, 0);
 	if (calib_dev_ctx.share_buf[flow_id].buffer == NULL) {
 		sen_err(NULL, "%s sen mmap error \n", __func__);
 		rc = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto map_err;
 	}
 	rc = shm_create_handle(calib_dev_ctx.share_buf[flow_id].shm_fd, pid, O_RDWR,
 			&calib_dev_ctx.share_buf[flow_id].handle, 0);
 	if (rc != 0) {
 		sen_err(NULL, "Error: shm_create_handle error pid %d .", pid);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto create_handle_err;
 	}
-	share_info->handle = calib_dev_ctx.share_buf[flow_id].handle;
+	share_info->handle = (int64_t)calib_dev_ctx.share_buf[flow_id].handle;
 
 	return rc;
 
 create_handle_err:
-	munmap(calib_dev_ctx.share_buf[flow_id].buffer, mem_size);
+	munmap(calib_dev_ctx.share_buf[flow_id].buffer, (size_t)mem_size);
 map_err:
 	close(calib_dev_ctx.share_buf[flow_id].shm_fd);
 err:
@@ -349,7 +364,7 @@ static int sen_put_buffer_handle(calib_buf_t *share_info)
 	int32_t rc = 0;
 	uint32_t flow_id = share_info->flow_id;
 
-	munmap(calib_dev_ctx.share_buf[flow_id].buffer, calib_dev_ctx.share_buf[flow_id].mem_size);
+	munmap(calib_dev_ctx.share_buf[flow_id].buffer, (size_t)calib_dev_ctx.share_buf[flow_id].mem_size);
 	shm_delete_handle(calib_dev_ctx.share_buf[flow_id].handle);
 	close(calib_dev_ctx.share_buf[flow_id].shm_fd);
 
@@ -379,6 +394,7 @@ static int sen_put_buffer_handle(calib_buf_t *share_info)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long arg)
 {
 	int32_t rc = 0;
@@ -451,6 +467,7 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 		}
 	} break;
 	case AC_CALIB_GET_MAP_SHARE: {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&share_info, (void __user *)arg, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
@@ -458,14 +475,18 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 		}
 		rc = sen_get_buffer_handle(&share_info, p_file->peer_pid);
 		if (rc != 0) {
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
 			goto err_copy;
 		}
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_to_app((void __user *)arg, (void *)&share_info, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
 			goto err_copy;
 		}
 	} break;
 	case AC_CALIB_PUT_MAP_SHARE: {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&share_info, (void __user *)arg, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
@@ -473,6 +494,7 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 		}
 		rc = sen_put_buffer_handle(&share_info);
 		if (rc != 0) {
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
 			goto err_copy;
 		}
 	} break;
@@ -494,6 +516,7 @@ err_copy:
 	return rc;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int calib_dev_s_init(struct calib_dev_s *p_ctx)
 {
 	int ret = 0;
@@ -509,7 +532,10 @@ static int calib_dev_s_init(struct calib_dev_s *p_ctx)
 
 	p_ctx->calib_dev.minor = MISC_DYNAMIC_MINOR;
 	p_ctx->calib_dev.fops = &calib_fops;
+#ifdef __QNX__
 	p_ctx->calib_dev.cdev.io_size = 512*1024;
+	p_ctx->calib_dev.cdev.pool_attr.hi_water = 2U;
+#endif
 
 	ret = misc_register(&p_ctx->calib_dev);
 	if (ret != 0) {

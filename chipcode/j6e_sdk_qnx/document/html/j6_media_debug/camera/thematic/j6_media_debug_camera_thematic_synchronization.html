@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -447,6 +447,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -567,7 +574,7 @@
 <h3 id="id4"><span class="section-number">1.6.3.2.2. </span>LPWM同步源<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>LPWM工作原理：LPWM 受PPS触发源trigger，其作为Trigger Bus的Target侧设备，每个LPWM设备可独立配置选择trigger源。</p>
 <p>收到PPS信号传输给cam-trig的过程如下图所示，PPS trigger会连接到LPWM模块，触发LPWM输出，LPWM的输出连接到camera：</p>
-<p><img alt="image35" src="../../../_images/image35.jpeg"/></p>
+<p><img alt="image35" src="../../../_images/image351.jpeg"/></p>
 <p>关于同步源PPS的功能说明，更多可参考: <a class="reference internal" href="../../../j6_sysdev/timesync/j6_pps.html"><span class="doc">PPS说明</span></a>。</p>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
@@ -582,7 +589,7 @@
 <section id="camera">
 <h3 id="camera"><span class="section-number">1.6.3.2.3. </span>多路Camera同步连接<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h3>
 <p>对于单J6的Camera接入场景，其一般连接方式如下：</p>
-<p><img alt="image36" src="../../../_images/image36.jpeg"/></p>
+<p><img alt="image36" src="../../../_images/image361.jpeg"/></p>
 <p>其中：</p>
 <ul class="simple">
 <li><p>J6的trigger源可来自外部GPS设备，或网络ETH PPS。</p></li>
@@ -595,7 +602,7 @@
 <section id="lidar">
 <h3 id="lidar"><span class="section-number">1.6.3.2.4. </span>与Lidar连接配合<a class="headerlink" href="#lidar" title="Link to this heading">¶</a></h3>
 <p>在有Lidar使用的场景中，有连接方案有如下:</p>
-<p><img alt="image37" src="../../../_images/image37.jpeg"/></p>
+<p><img alt="image37" src="../../../_images/image371.jpeg"/></p>
 <p>其中:</p>
 <ul class="simple">
 <li><p>J6的trigger源可来自外部GPS设备，或通过网络授时等方式。</p></li>
@@ -617,7 +624,7 @@
 <li><p>Camera图像数据的时间戳需与Lidar数据的时间戳在同一时间轴，并有一定的对齐关系，以便融合使用。</p></li>
 </ul>
 <p>其期望的时间对齐目标有如下:</p>
-<p><img alt="image38" src="../../../_images/image38.jpeg"/></p>
+<p><img alt="image38" src="../../../_images/image381.jpeg"/></p>
 <p>在PPS整秒开始: LPWM输出并曝光(若offset设为0)、Lidar开始扫描(若start为0)。</p>
 <p>此处软件方案适配上述连接图中实线连接的硬件方案：</p>
 <ul class="simple">
@@ -641,10 +648,10 @@
 <h3 id="id8"><span class="section-number">1.6.3.3.3. </span>Camera同步模式选择<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <p>Sensor曝光输出一般有Master模式(主动曝光输出，按配置，只要开流自动出帧)与Slave模式(等待触发曝光输出、需trigger后才输出)，对于一般运行默认使用Master模式运行，而要同步输出则使用Slave模式。</p>
 <p>以下为AR0820模组的Slave模式说明：以下以AR0820为例说明。</p>
-<p><img alt="image50" src="../../../_images/image50.png"/></p>
+<p><img alt="image50" src="../../../_images/image501.png"/></p>
 <p>同样的slave模式，还有多种同步方式，其中常用的为shutter sync:
 该模式在trigger后固定时间出图(可保证FS时间戳对齐)，且下不会丢失trigger信号(即在出图过程中来了trigger信号，不会被忽略)。</p>
-<p><img alt="image51" src="../../../_images/image51.png"/></p>
+<p><img alt="image51" src="../../../_images/image511.png"/></p>
 <p>配置有如下:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint16_t</span> <span class="n">ar0820_trigger_standard_setting</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -821,11 +828,6 @@
 <span class="w">        </span><span class="s2">"adjust_step"</span>:<span class="w"> </span><span class="m">0</span>
 <span class="w">    </span><span class="o">}</span>
 <span class="o">}</span>
-</pre></div>
-</div>
-<p>若使用trigger_mode为1，trigger_source为8，则使用ETH PPS0进行同步，为生效，还需执行如下命令使能：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># eth0: 网口设备; index 0: PPS0; interval 1000000000: 1s.</span>
-<span class="n">ethtool</span> <span class="n">hobot_gmac</span> <span class="o">--</span><span class="nb">set</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">pps</span> <span class="n">eth0</span> <span class="n">index</span> <span class="mi">0</span> <span class="n">fpps</span> <span class="n">on</span> <span class="n">interval</span> <span class="mi">1000000000</span>
 </pre></div>
 </div>
 </section>

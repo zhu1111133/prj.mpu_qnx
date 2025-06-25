@@ -464,7 +464,7 @@ Sensor诊断开发
 在Sensor
 lib库中，sensor\_init中初始化诊断，然后实现接口diag\_nodes\_init，添加注册诊断节点。
 
-例如，EVM上接入解串器max9296和Sensor
+例如，硬件上接入解串器max9296和Sensor
 ar0820，要添加电压故障和ERRB侦测：
 
 .. **sensor\_init中添加初始化故障诊断：**
@@ -482,7 +482,7 @@ ERRB映射：
 
 查看模组硬件规格，确认ar0820故障映射到加串器的MFP0，增加E0在sensor MODE\_TYPE枚举。从SUNNY\_M25F120D12G3\_S0R8T7改成SUNNY\_M25F120D12G3\_S0R8T7E0。
 
-根据硬件PIN脚连接关系，如max9296子板接到EVM的RX0，修改配置字段"camerr\_pin"和"sensor\_errb"：
+根据硬件PIN脚连接关系，如max9296子板接到RX0，修改配置字段"camerr\_pin"和"sensor\_errb"：
 
 ::
 
@@ -550,7 +550,7 @@ ERRB映射：
 
 说明：
 
-	- 电压监测需要读有5个寄存器，VAA adccode，VAAPIX、VDD、VDDPIN、VDDIO；
+	- 电压监测需要读取5个寄存器，VAA adccode，VAAPIX、VDD、VDDPIN、VDDIO；
 	- diag\_id 使用CAM\_SNR\_DIAG\_ID且指定port，故障类型，故障子类型；
 	- diag\_flag 上面值表示，报诊断，Sensor start后开始监测，监测需要delay；
 	- Reg 类型指定为VALUE\_TYPE，同时需要指定地址长度和值的长度；

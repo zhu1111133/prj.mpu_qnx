@@ -3,7 +3,6 @@
 
 debug_log="false"
 little_end="true"
-rec_suffix=""
 function help() {
     echo "Usage: $1 [debug|bigend|littleend] $2 json_file"
     echo "    debug: debug log show"
@@ -15,13 +14,12 @@ echo "$@" | grep -wq help && help $0
 echo "$@" | grep -wq debug && debug_log="true" && echo "INFO: debug log show"
 echo "$@" | grep -wq bigend && little_end="false" && echo "INFO: big-end mode"
 echo "$@" | grep -wq littleend && little_end="true" && echo "INFO: little-end mode"
-key_image_json=$2
-echo "$@" | grep -wq recovery && rec_suffix="_r" && key_image_json=$3 && echo "INFO: gen recovery keyimage.bin"
 
-script_dir="$(dirname "$(realpath "$0")")"
-out_dir="${script_dir}/out"
-target_name="keyimage$rec_suffix.bin"
+out_dir="out"
+target_name="keyimage.bin"
 # json key info
+key_image_json=$2
+key_image_keys_path=${PART_CRYPT_KEY_PATH}/keyimage/
 key_image_header_key="key_image_header"
 key_image_header_size_key="key_image_header_size"
 key_material_header_element_key="key_material_header_element_"
@@ -113,82 +111,25 @@ function gen_key_material() {
     local header="${element}"
     local key_type="$(get_json_data ${header}.KeyTypeName)"
     local KeyLen=$(($(get_json_data ${header}.KeyBitLen) / 8))
-    local key_Num="$(get_json_data ${header}.KeyNo)"
-    local key=""
+    local key_file="${key_image_keys_path}/$(get_json_data ${header}.KeyFileName)"
+    ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
     if [ "${key_type}" == "AES" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
-        key_file_basename=$(basename "$key_file")
-        if [[ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]]; then
-            echo "kms enabled"
-            if [[ "$key_file_basename" == *"AES_256_for_sbl_in_keyimage"* ]]; then
-                if [[ -z "$rec_suffix" ]]; then
-                    param='sbl_encrypt'
-                else
-                    param='sbl_r_encrypt'
-                fi
-            elif [[ "$key_file_basename" == *"AES_256_for_keystore_in_keyimage"* ]]; then
-                if [[ -z "$rec_suffix" ]]; then
-                    param='keystore_encrypt'
-                else
-                    param='' #key store key in keyimg_r
-                fi
-            else
-                param=''
-            fi
-
-            if [[ -n "$param" ]]; then
-                (python -u -c"
-import sys
-sys.path.append('${SRC_PARTITION_TOOLS_DIR}')
-from kms_keyderive_mcu import do_key_deriving_kms
-key_hex=do_key_deriving_kms('${param}')
-with open('${out_dir}/temp.txt', 'w') as file:
-    file.write(key_hex)
-")
-                status=$?
-                if [ $status -eq 0 ]; then
-                    key="$(cat ${out_dir}/temp.txt)"
-                    #echo "kimg use sbl key value: ${key}"
-                    echo "kimg get sbl key value successfully"
-                    rm ${out_dir}/temp.txt
-                else
-                    echo "Failed to get sbl header encrypt key from kms"
-                fi
-            else
-                key="$(cat ${key_file})"
-            fi
-        else
-            echo "kms off"
-            echo "recovery:$rec_suffix"
-            if [[ "$key_file_basename" == *"AES_256_for_sbl_in_keyimage"* ]] && [[ -n "$rec_suffix" ]]; then
-                key_file="${key_file/AES_256_for_sbl/AES_256_for_sbl_r}"
-                echo"key_file: $key_file"
-            fi
-            key="$(cat ${key_file})"
-        fi
+        local key="$(cat ${key_file})"
         cmd_debug "echo ${key_type} ${key}"
         write_key ${key} ${file}
-        local key_len=$(echo -en ${key} | wc -c | awk '{print $1/2}')
+	local key_len=$(echo -en ${key} | wc -c | awk '{print $1/2}')
         local add_len=$((32 - key_len))
         gen_hex_file 0x00 ${add_len} ${file}
 
     elif [ "${key_type}" == "SM4" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
         local key="$(cat ${key_file})"
         cmd_debug "echo ${key_type} ${key}"
         write_key ${key} ${file}
-        local key_len=$(echo -en ${key} | wc -c | awk '{print $1/2}')
+	local key_len=$(echo -en ${key} | wc -c | awk '{print $1/2}')
         local add_len=$((32 - key_len))
         gen_hex_file 0x00 ${add_len} ${file}
 
     elif [ "${key_type}" == "CERT" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
         local key="$(xxd -p ${key_file} | tr -d '\n')"
         cmd_debug "echo ${key_type} ${key}"
         write_key ${key} ${file}
@@ -198,38 +139,13 @@ with open('${out_dir}/temp.txt', 'w') as file:
         gen_hex_file 0x00 ${add_len} ${file}
 
     elif [ "${key_type}" == "ECDSA" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
         write_key_by_openssl "pub_key" "${file}" ${key_file} $((${KeyLen} * 2)) "pub:" "ASN1 OID:" "removeflag"
         write_key_by_openssl "priv_key" "${file}" ${key_file} ${KeyLen} "priv:" "pub:"
 
     elif [ "${key_type}" == "ECDSA_PUB" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
-        if [[ "$(basename "$key_file")" == *"EC_P256_for_host_secureboot_verity_pub"* ]] && [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-            temp_filename=$(basename -- "$key_file")
-            extension="${temp_filename##*.}"
-            filename_without_extension="${temp_filename%.*}"
-            new_filename="${filename_without_extension}_kms.${extension}"
-            directory=$(dirname -- "$key_file")
-            key_file="${directory}/${new_filename}"
-            echo "kimg ECCPUB: ${key}"
-            (python -u -c"
-import sys
-sys.path.append('${SRC_PARTITION_TOOLS_DIR}')
-from kms_sign_mcu import get_pub_key_by_KeyId
-from kms_sign_mcu import SigKey_use_case_id
-get_pub_key_by_KeyId(SigKey_use_case_id.PATITION_IA_SIGN_KEY)
-")
-        fi
         write_key_by_openssl "pub_key" "${file}" ${key_file} $((${KeyLen} * 2)) "pub:" "ASN1 OID:" "removeflag" "onlypub"
 
     elif [ "${key_type}" == "RSA" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
         write_key_by_openssl "RSAmodulus" ${file} ${key_file} ${KeyLen} "modulus:" "publicExponent:"
         local publicExponent=$(openssl pkey -in ${key_file} -text | grep "publicExponent:" | tr -d '()' | awk '{print $NF}')
         cmd_debug "echo publicExponent ${publicExponent}"
@@ -242,9 +158,6 @@ get_pub_key_by_KeyId(SigKey_use_case_id.PATITION_IA_SIGN_KEY)
         write_key_by_openssl "RSAprivateExponent" ${file} ${key_file} ${KeyLen} "privateExponent:" "prime1:"
 
     elif [ "${key_type}" == "RSA_PUB" ]; then
-        local key_file="$(get_json_data ${header}.KeyFileName)"
-        key_file="${script_dir}/${key_file}"
-        ls ${key_file} 1>/dev/null || out_err "${key_file} nonexistent"
         write_key_by_openssl "RSAmodulus" ${file} ${key_file} ${KeyLen} "Modulus:" "Exponent:" "onlypub"
         local publicExponent=$(openssl pkey -in ${key_file} -pubin -text | grep "Exponent:" | tr -d '()' | awk '{print $NF}')
         cmd_debug "echo publicExponent ${publicExponent}"

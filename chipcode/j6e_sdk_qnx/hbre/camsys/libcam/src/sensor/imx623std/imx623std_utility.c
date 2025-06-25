@@ -95,13 +95,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[SUNNY_GM24F100D12_S2T8E3R7] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x1a,		// sensor i2c addr
-		.eeprom_addr = 0,//0x50,	// eeprom i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	}
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -110,7 +103,6 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(LCE_GM24F100D12_S2T8E6R0, "0.0.1", "lib_CL_S62GB_L103_080_L_S.so", "0.23.11.23", &emode_data[LCE_GM24F100D12_S2T8E6R0]),
 	SENSOR_EMADD(LCE_GM24F60D12_S2T8E6R0, "0.0.1", "lib_CL_S62GB_L060_047_L_S.so", "0.23.11.06", &emode_data[LCE_GM24F60D12_S2T8E6R0]),
 	SENSOR_EMADD(HORN_GM24F200D12_S2T8E6R0, "0.0.1", "lib_CN_S62GB_A200_171_L_S.so", "0.24.09.18", &emode_data[HORN_GM24F200D12_S2T8E6R0]),
-	SENSOR_EMADD(SUNNY_GM24F100D12_S2T8E3R7, "0.0.1", "lib_CL_S62GB_L103_080_L_S.so", "0.23.11.23", &emode_data[SUNNY_GM24F100D12_S2T8E3R7]),
 	SENSOR_EMEND()
 };
 
@@ -937,30 +929,6 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	return ret;
 }
 
-static int32_t sensor_emb_disable(sensor_info_t *sensor_info)
-{
-	int32_t ret = RET_OK;
-	int32_t setting_size = 0;
-
-	ret = sensor_stream_off(sensor_info);
-	if (ret) {
-		vin_err("%s set emb config stream off failed\n", sensor_info->sensor_name);
-		return ret;
-	}
-
-	setting_size = sizeof(imx623_emb_disable) / sizeof(uint32_t)/2;
-	vin_info("port:%d imx623_emb_disable = %d\n",
-			sensor_info->port, setting_size);
-	ret = imx623_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL8,
-						setting_size, imx623_emb_disable);
-	if (ret < 0) {
-		vin_err("write imx623_emb_disable error\n");
-		return ret;
-	}
-	vin_info("sensor_mode_config_init() write imx623 emb disable setting success...\n");
-
-	return ret;
-}
 
 static int32_t sensor_init(sensor_info_t *sensor_info)
 {
@@ -990,16 +958,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
 	}
-
-	/* 4. sensor emb disable */
-	if (sensor_info->extra_mode == SUNNY_GM24F100D12_S2T8E3R7) {
-		ret = sensor_emb_disable(sensor_info);
-		if (ret < 0) {
-			vin_err("%d : disable sensor emb %s fail\n", __LINE__, sensor_info->sensor_name);
-		}
-	}
-
-	/* 5. config_index_init */
+	/* 4. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
 
 	return ret;

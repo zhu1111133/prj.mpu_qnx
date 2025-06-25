@@ -287,6 +287,7 @@ EXPORT_SYMBOL(vio_hw_resource_put);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_reset_control(u32 module_id, u32 hw_id, const char *name)
 {
 	s32 ret;
@@ -329,6 +330,7 @@ EXPORT_SYMBOL(vio_reset_control);/*PRQA S 0605,0307*/
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 u64 vio_hw_get_clk_gate(u32 module_id, u32 hw_id, const char *name)
 {
 	u64 frequency = 0;
@@ -399,6 +401,7 @@ static void vio_check_recovery_policy(struct vio_chain *vchain)
 	vio_x_barrier_irqr(rec_mgr, flags);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static u8 vio_check_do_recovery(struct vio_chain *vchain, u32 module_id)
 {
 	u64 flags = 0;
@@ -448,6 +451,7 @@ static u8 vio_check_do_recovery(struct vio_chain *vchain, u32 module_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_notify_recovery(struct vio_node *vnode, enum vio_err_type event)
 {
 	u8 do_recovery = 0;
@@ -502,6 +506,7 @@ EXPORT_SYMBOL(vio_notify_recovery);/*PRQA S 0605,0307*/
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_recovery_done(struct vio_node *vnode)
 {
 	u64 flags = 0;

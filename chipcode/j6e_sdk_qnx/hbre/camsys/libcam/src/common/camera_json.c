@@ -1346,7 +1346,7 @@ static int32_t camera_json_file_parse_mipi_cfg(camera_json_t *jmipi, mipi_config
 	/* get dev(bypass) config */
 	if ((bdev != NULL) && (dev != NULL)) {
 		/* if enable ? */
-		ret = camera_json_parse_int_checkif(dev, "enable", &value, -1, 0, CAM_CONFIG_TXSER_MAX + 1);
+		ret = camera_json_parse_int_checkif(dev, "enable", &value, -1, 0, CAM_CONFIG_TX_MAX + 1);
 		if (ret < 0)
 			return ret;
 		cam_jshow("%s: %s = %d(0x%x)\n", dev->string, "enable", value, value); \
@@ -1472,7 +1472,7 @@ static int32_t camera_json_file_parse_sensor_cfg(camera_json_t *jsen, camera_jso
 	camera_json_sensor_parse(serial_addr, 0, 0xFF);
 	camera_json_sensor_parse(sensor_mode, 1, 5);
 	camera_json_sensor_parse(sensor_clk, 0, CAMERA_JSON_INT_MAX);
-	camera_json_sensor_parse(gpio_enable, 0, 0xF);
+	camera_json_sensor_parse(gpio_enable, 0, 0x1F);
 	camera_json_sensor_parse(gpio_level, 0, 0xF);
 	camera_json_sensor_parse(bus_select, 0, 1);
 	camera_json_sensor_parse(bus_timeout, 0, 10000);
@@ -1804,7 +1804,7 @@ static int32_t camera_json_file_parse_poc_cfg(camera_json_t *jpoc, poc_config_t 
 	}
 	/* poc add config */
 	camera_json_poc_parse_x(poc_addr, addr, 0, 0xFF);
-	camera_json_poc_parse(gpio_enable, 0, 0xFF);
+	camera_json_poc_parse(gpio_enable, 0, 0x1FF);
 	camera_json_poc_parse(gpio_level, 0, 0xFF);
 	camera_json_poc_parse(poc_map, 0, 0x3333);
 	camera_json_poc_parse(power_delay, 0, 10000);
@@ -1898,7 +1898,7 @@ static int32_t camera_json_file_parse_deserial_cfg(camera_json_t *jdes, camera_j
 	strncpy(des_cfg->name, svalue, sizeof(des_cfg->name) - (uint64_t)1);
 	/* deserial add config */
 	camera_json_deserial_parse_x(deserial_addr, addr, 0, 0xFF);
-	camera_json_deserial_parse(gpio_enable, 0, 0xFFF);
+	camera_json_deserial_parse(gpio_enable, 0, 0x1FFF);
 	camera_json_deserial_parse(gpio_level, 0, 0xFFF);
 	pfun = cJSON_GetObjectItem(jdes->root, "gpio_mfp");
 	for (i = 0; i < (int32_t)CAMERA_DES_GPIO_MAX; i++)
@@ -2252,7 +2252,7 @@ static int32_t camera_json_file_parse_txser_cfg(camera_json_t *jtxs, camera_json
 	strncpy(txs_cfg->name, svalue, sizeof(txs_cfg->name) - (uint64_t)1);
 	/* txser add config */
 	camera_json_txser_parse_x(txser_addr, addr, 0, 0xFF);
-	camera_json_txser_parse(gpio_enable, 0, 0xFF);
+	camera_json_txser_parse(gpio_enable, 0, 0x1FF);
 	camera_json_txser_parse(gpio_level, 0, 0xFF);
 	parray = cJSON_GetObjectItem(jtxs->root, "txser_gpio");
 	for (i = 0; i < (int32_t)CAMERA_DES_GPIO_MAX; i++)
@@ -2269,11 +2269,12 @@ static int32_t camera_json_file_parse_txser_cfg(camera_json_t *jtxs, camera_json
 			}
 		}
 	}
-	camera_json_txser_parse(bus_select, 0, 1);
+	camera_json_txser_parse(bus_select, 0, 2);
 	camera_json_txser_parse(bus_timeout, 0, 10000);
 	camera_json_txser_parse(lane_mode, 0, CAMERA_JSON_INT_MAX);
 	camera_json_txser_parse(link_map, 0, 0xFFFF);
 	camera_json_txser_parse(reset_delay, 0, 10000);
+	camera_json_txser_parse(extra_mode, 0, CAMERA_JSON_INT_MAX);
 	camera_json_txser_parse(flags, 0, CAMERA_JSON_INT_MAX);
 	/* txser bypass config */
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01

@@ -20,6 +20,7 @@
 
 #include "hb_powerctl.h"
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_powerctl_reboot(uint32_t cmd, char *arg)
 {
 	int32_t ret;

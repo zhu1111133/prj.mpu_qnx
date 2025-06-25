@@ -2,7 +2,6 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../_common/
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/inc
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../bosch_power_switch
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../../external/liblog/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../libvpf/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../libvpf/src/vpf

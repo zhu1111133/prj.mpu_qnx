@@ -15,7 +15,6 @@
 #define __HB_CAMERA_DATA_INFO_H__
 
 #include <stdint.h>
-#include "OmniviIsion_Sensor_CustomData.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -221,7 +220,6 @@ typedef struct embed_data_info_s {
 
 	int32_t  reserved[16];
 	struct embed_data_cust_info_s cust;
-	SensorErrorInfo SensErrorInfo;
 } embed_data_info_t;
 
 /**

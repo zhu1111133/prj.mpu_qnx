@@ -121,6 +121,12 @@ ifneq ($(findstring klocwork,$(goals)),)
 	include mk/qtargets_klocwork.mk
 endif
 
+## disable recursive make if running the 'make coverity' target
+ifneq ($(findstring coverity,$(goals)),)
+	DISABLE_RECURSIVE_MAKE=1
+	include mk/qtargets_coverity.mk
+endif
+
 ## conditionally disable recursive make
 ifeq ($(DISABLE_RECURSIVE_MAKE),0)
 makecmd = $(ignore)$(MAKE) $(MAKE_JLEVEL) -C$(dir) -f$(notdir $(firstword $(wildcard $(dir)/$(MAKEFILE)))) $(if $(MAKECMDGOALS),$@)

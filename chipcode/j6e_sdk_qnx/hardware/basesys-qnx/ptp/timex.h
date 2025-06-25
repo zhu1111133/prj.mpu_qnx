@@ -43,21 +43,21 @@ struct __kernel_timex {
 /*
  * Mode codes (timex.mode)
  */
-#define ADJ_OFFSET		0x0001	/* time offset */
-#define ADJ_FREQUENCY		0x0002	/* frequency offset */
-#define ADJ_MAXERROR		0x0004	/* maximum time error */
-#define ADJ_ESTERROR		0x0008	/* estimated time error */
-#define ADJ_STATUS		0x0010	/* clock status */
-#define ADJ_TIMECONST		0x0020	/* pll time constant */
-#define ADJ_TAI			0x0080	/* set TAI offset */
-#define ADJ_SETOFFSET		0x0100  /* add 'time' to current time */
-#define ADJ_MICRO		0x1000	/* select microsecond resolution */
-#define ADJ_NANO		0x2000	/* select nanosecond resolution */
-#define ADJ_TICK		0x4000	/* tick value */
+#define ADJ_OFFSET		0x0001U	/* time offset */
+#define ADJ_FREQUENCY		0x0002U	/* frequency offset */
+#define ADJ_MAXERROR		0x0004U	/* maximum time error */
+#define ADJ_ESTERROR		0x0008U	/* estimated time error */
+#define ADJ_STATUS		0x0010U	/* clock status */
+#define ADJ_TIMECONST		0x0020U	/* pll time constant */
+#define ADJ_TAI			0x0080U	/* set TAI offset */
+#define ADJ_SETOFFSET		0x0100U  /* add 'time' to current time */
+#define ADJ_MICRO		0x1000U	/* select microsecond resolution */
+#define ADJ_NANO		0x2000U	/* select nanosecond resolution */
+#define ADJ_TICK		0x4000U	/* tick value */
 
 #ifndef __KERNEL__
-#define ADJ_OFFSET_SINGLESHOT	0x8001	/* old-fashioned adjtime */
-#define ADJ_OFFSET_SS_READ	0xa001	/* read-only adjtime */
+#define ADJ_OFFSET_SINGLESHOT	0x8001U	/* old-fashioned adjtime */
+#define ADJ_OFFSET_SS_READ	0xa001U	/* read-only adjtime */
 #endif
 
 /* NTP userland likes the MOD_ prefix better */
@@ -75,25 +75,25 @@ struct __kernel_timex {
 /*
  * Status codes (timex.status)
  */
-#define STA_PLL		0x0001	/* enable PLL updates (rw) */
-#define STA_PPSFREQ	0x0002	/* enable PPS freq discipline (rw) */
-#define STA_PPSTIME	0x0004	/* enable PPS time discipline (rw) */
-#define STA_FLL		0x0008	/* select frequency-lock mode (rw) */
+#define STA_PLL		0x0001U	/* enable PLL updates (rw) */
+#define STA_PPSFREQ	0x0002U	/* enable PPS freq discipline (rw) */
+#define STA_PPSTIME	0x0004U	/* enable PPS time discipline (rw) */
+#define STA_FLL		0x0008U	/* select frequency-lock mode (rw) */
 
-#define STA_INS		0x0010	/* insert leap (rw) */
-#define STA_DEL		0x0020	/* delete leap (rw) */
-#define STA_UNSYNC	0x0040	/* clock unsynchronized (rw) */
-#define STA_FREQHOLD	0x0080	/* hold frequency (rw) */
+#define STA_INS		0x0010U	/* insert leap (rw) */
+#define STA_DEL		0x0020U	/* delete leap (rw) */
+#define STA_UNSYNC	0x0040U	/* clock unsynchronized (rw) */
+#define STA_FREQHOLD	0x0080U	/* hold frequency (rw) */
 
-#define STA_PPSSIGNAL	0x0100	/* PPS signal present (ro) */
-#define STA_PPSJITTER	0x0200	/* PPS signal jitter exceeded (ro) */
-#define STA_PPSWANDER	0x0400	/* PPS signal wander exceeded (ro) */
-#define STA_PPSERROR	0x0800	/* PPS signal calibration error (ro) */
+#define STA_PPSSIGNAL	0x0100U	/* PPS signal present (ro) */
+#define STA_PPSJITTER	0x0200U	/* PPS signal jitter exceeded (ro) */
+#define STA_PPSWANDER	0x0400U	/* PPS signal wander exceeded (ro) */
+#define STA_PPSERROR	0x0800U	/* PPS signal calibration error (ro) */
 
-#define STA_CLOCKERR	0x1000	/* clock hardware fault (ro) */
-#define STA_NANO	0x2000	/* resolution (0 = us, 1 = ns) (ro) */
-#define STA_MODE	0x4000	/* mode (0 = PLL, 1 = FLL) (ro) */
-#define STA_CLK		0x8000	/* clock source (0 = A, 1 = B) (ro) */
+#define STA_CLOCKERR	0x1000U	/* clock hardware fault (ro) */
+#define STA_NANO	0x2000U	/* resolution (0 = us, 1 = ns) (ro) */
+#define STA_MODE	0x4000U	/* mode (0 = PLL, 1 = FLL) (ro) */
+#define STA_CLK		0x8000U	/* clock source (0 = A, 1 = B) (ro) */
 
 /* read-only bits */
 #define STA_RONLY (STA_PPSSIGNAL | STA_PPSJITTER | STA_PPSWANDER | \

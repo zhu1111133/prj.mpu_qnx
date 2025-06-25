@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 waitfor /sys/kernel/debug/reboot_reason 3
 waitfor /proc/bootloader_log 3
 /system/bin/hobot-log &

@@ -24,6 +24,8 @@
 static hbn_version_t g_idu_vnode_version = { 1, 0 };
 static hbn_vnode_handle_t g_idu_vnode_handle[MAX_DISP_NUM] = {0};
 static disp_cfg_t g_disp_cfg[MAX_DISP_NUM] = {0};
+static uint32_t g_hbmem_opened = 0; //ion open control
+static int32_t g_hbmem_status = -1; //ion open control
 
 hobot_status idu_vnode_start(vnode_entity_t *vnode);
 hobot_status idu_vnode_stop(vnode_entity_t *vnode);
@@ -91,6 +93,18 @@ int32_t idu_vnode_open(vnode_entity_t *vnode)
 	vnode->start_status = 0;
 	vnode->vnode_start = idu_vnode_start;
 	vnode->vnode_stop = idu_vnode_stop;
+
+	if (g_hbmem_opened == 0U) {
+		g_hbmem_status = hb_mem_module_open();
+		if (g_hbmem_status) {
+			vpf_err("hb_mem_module_open failed ret %d\n", g_hbmem_status);
+			return g_hbmem_status;
+		}
+		g_hbmem_opened = 1;
+	} else {
+		g_hbmem_opened++;
+	}
+
 	vpf_log("open ichn %x ochn%x\n", vnode->ichn_active, vnode->ochn_active);
 
 	return 0;
@@ -126,7 +140,20 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 		return -HB_DISP_INPUT_POINTER_NULL;
 	}
 
-	if (disp_cfg->board_info.type != NONE_BOARD) {
+	if (g_hbmem_opened > 0U) {
+		g_hbmem_opened--;
+	}
+
+	if (g_hbmem_opened == 0U && g_hbmem_status == 0) {
+		ret = hb_mem_module_close();
+		if (ret) {
+			vpf_err("hb_mem_module_close failed ret %d\n", ret);
+			return ret;
+		}
+		g_hbmem_status = -1;
+	}
+
+	if (disp_cfg->board_info.type == SERDES) {
 		ret = hbn_disp_board_deinit(&disp_cfg->board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -134,6 +161,16 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 			vpf_err("[idu%d] Failed to deinit board (ret = %d)\n", vnode->hw_id, ret);
 			return -HB_DISP_FAILED;
 		}
+	} else if (disp_cfg->board_info.type == TXSER) {
+		ret = hbn_disp_txser_deinit(disp_cfg);
+		if (ret) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			vpf_err("[idu%d] Failed to deinit txser (ret = %d)\n", disp_cfg->disp_id, ret);
+			return -HB_DISP_FAILED;
+		}
+	} else {
+		/* Nothing need to do */
 	}
 
 	g_idu_vnode_handle[vnode->hw_id] = 0;
@@ -192,7 +229,6 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 
 
 	for (i = 0; i < (uint32_t)IDU_ICHN_NUM; i++) {
-		disp_channel_cfg_log(&disp_cfg->channel_base_cfg[i]);
 		ret = hbn_vnode_set_ichn_attr(vnode_magic_id, i, &disp_cfg->channel_base_cfg[i]);
 		if (ret < 0) {
 			vpf_err("Set ichn%d attr failed.\n", i);
@@ -211,7 +247,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
 
-	if (disp_cfg->board_info.type != NONE_BOARD) {
+	if (disp_cfg->board_info.type == SERDES || disp_cfg->board_info.type == DSI2HDMI) {
 		ret = hbn_disp_board_init(&g_disp_cfg[disp_cfg->disp_id].board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -220,6 +256,17 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			hbn_vnode_close(vnode_magic_id);
 			return -HB_DISP_FAILED;
 		}
+	} else if (disp_cfg->board_info.type == TXSER) {
+		ret = hbn_disp_txser_init(&g_disp_cfg[disp_cfg->disp_id]);
+		if (ret) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			vpf_err("[idu%d] Failed to init serdes (ret = %d)\n", disp_cfg->disp_id, ret);
+			hbn_vnode_close(vnode_magic_id);
+			return -HB_DISP_FAILED;
+		}
+	} else {
+		/* Nothing need to do */
 	}
 
 	ret = hbn_vnode_set_ochn_attr( vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &disp_cfg->output_cfg);
@@ -228,7 +275,13 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
-		hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		if (disp_cfg->board_info.type == SERDES) {
+			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		} else if (disp_cfg->board_info.type == TXSER) {
+			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
+		} else {
+			/* Nothing need to do */
+		}
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
@@ -244,7 +297,13 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
-		hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		if (disp_cfg->board_info.type == SERDES) {
+			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
+		} else if (disp_cfg->board_info.type == TXSER) {
+			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
+		} else {
+			/* Nothing need to do */
+		}
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}

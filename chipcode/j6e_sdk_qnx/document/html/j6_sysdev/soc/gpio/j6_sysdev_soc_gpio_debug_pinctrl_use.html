@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -305,6 +305,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../watchdog/index.html" class="md-nav__link">7.2. watchdog</a>
+      
+    
     </li></ul>
     
     </li>
@@ -318,63 +325,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -412,6 +433,13 @@
     
     
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -541,7 +569,7 @@ hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6e.c<span class="w">     
 <span class="w">            </span><span class="n">function</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"peri_i2c5"</span><span class="p">;</span>
 <span class="w">            </span><span class="n">pins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"peri_i2c5_scl"</span><span class="p">,</span><span class="w"> </span><span class="s">"peri_i2c5_sda"</span><span class="p">;</span>
 <span class="w">        </span><span class="p">};</span>
-<span class="w">        </span><span class="cm">/* pinconf 的设置， 为peri_i2c5_scl和peri_i2c5_sda两个引脚配置驱动电流，上下拉，输入使能，电压模式，压摆率，输入施密特等电器属性配置*/</span>
+<span class="w">        </span><span class="cm">/* pinconf 的设置， 为peri_i2c5_scl和peri_i2c5_sda两个引脚配置驱动电流，上下拉，输入使能，电压模式，压摆率，输入施密特等电气属性配置*/</span>
 <span class="w">        </span><span class="n">pinconf</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="cm">/* 两个引脚 */</span>
 <span class="w">            </span><span class="n">pins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"peri_i2c5_scl"</span><span class="p">,</span><span class="w"> </span><span class="s">"peri_i2c5_sda"</span><span class="p">;</span>
@@ -671,7 +699,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
 </pre></div>
 </div>
 <p><strong>节点引用</strong></p>
-<p>驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动probe的时候，会将”default”对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。</p>
+<p>驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动调用probe函数的时候，会将”default”对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">pinctrl_test</span><span class="p">:</span><span class="w"> </span><span class="n">pinctrl_test</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"horizon,j6-pinctrl-test"</span><span class="p">;</span>
 <span class="w">        </span><span class="n">pinctrl</span><span class="o">-</span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"sleep"</span><span class="p">;</span>
@@ -682,7 +710,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
 <span class="p">};</span>
 </pre></div>
 </div>
-<p>显示切换pinctrl state需要调用pinctrl_select_state接口。</p>
+<p>显示切换pinctrl state需要调用devm_pinctrl_set接口。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm"> * devm_pinctrl_set() - select/activate/program a pinctrl state to HW</span>
 <span class="cm"> * @index: the dev ofnode index to find dev device tree</span>
@@ -698,7 +726,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
 <p><strong>pin信息查询</strong></p>
 <p><strong>&lt;debugfs&gt;/pinctrl-devices</strong>
 查看系统中都有哪些pinctrl设备，是否使用pinmux和pinconf模块。</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>&lt;debugfs&gt;/pinctrl/pinctrl-devices
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-devices
 name<span class="w"> </span><span class="o">[</span>pinmux<span class="o">]</span><span class="w"> </span><span class="o">[</span>pinconf<span class="o">]</span>
 peri<span class="w"> </span>yes<span class="w"> </span>yes
 cam<span class="w"> </span>yes<span class="w"> </span>yes
@@ -707,7 +735,7 @@ video<span class="w"> </span>yes<span class="w"> </span>yes
 </div>
 <p><strong>&lt;debugfs&gt;/pinctrl/pinctrl-handles</strong></p>
 <p>查看已经被申请过的引脚配置映射。</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>&lt;debugfs&gt;/pinctrl/pinctrl-handles
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-handles
 <span class="w"> </span>Requested<span class="w"> </span>pin<span class="w"> </span>control<span class="w"> </span>handlers<span class="w"> </span>their<span class="w"> </span>pinmux<span class="w"> </span>maps:
 <span class="w"> </span>device:<span class="w"> </span><span class="m">39420000</span>.i2c<span class="w"> </span>current<span class="w"> </span>state:<span class="w"> </span>default
 <span class="w"> </span>state:<span class="w"> </span>default
@@ -740,7 +768,7 @@ video<span class="w"> </span>yes<span class="w"> </span>yes
 </pre></div>
 </div>
 <p><strong>&lt;debugfs&gt;/pinctrl/pinctrl-maps</strong></p>
-<p>查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于那一组引脚，被复用为什么功能。</p>
+<p>查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于哪一组引脚，被复用为什么功能。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-maps
 Pinctrl<span class="w"> </span>maps:
 device<span class="w"> </span><span class="m">39420000</span>.i2c

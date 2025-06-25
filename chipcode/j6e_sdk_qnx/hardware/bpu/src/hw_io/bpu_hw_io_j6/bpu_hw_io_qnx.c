@@ -29,8 +29,6 @@
 
 #define upper_32_bits(n) ((u32)(((n) >> 16) >> 16))
 
-extern int mbox_send_message(struct mbox_chan *chan, void *mssg);
-extern struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index);
 /**
  * lower_32_bits - return bits 0-31 of a number
  * @n: the number we're accessing
@@ -99,8 +97,8 @@ int32_t bpu_ipc_init(bpu_core_hw_inst_t *core)
 
 	tx = mbox_request_channel(&tx_client, 0);
 	if (IS_ERR(tx)) {
-		bpu_dev_err(core->host, "no bpu ipc channel find %d\n", PTR_ERR(tx));
-		return PTR_ERR(tx);
+		bpu_dev_err(host_core, "no bpu ipc channel find %d\n", PTR_ERR(tx));
+		return (int32_t)PTR_ERR(tx);
 	}
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03

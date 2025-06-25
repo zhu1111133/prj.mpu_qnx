@@ -33,7 +33,7 @@ static int32_t j6x_wait_reg(struct regmap *map, uint32_t reg, uint32_t mask,
 	while (timeout > 0) {
 		ret = regmap_read(map, reg, &read_val);
 		if (ret != 0) {
-			printf("regmap_read failed, reg:0x%x, ret:%d\n", reg,
+			osal_pr_err("regmap_read failed, reg:0x%x, ret:%d\n", reg,
 			       ret);
 			return ret;
 		}
@@ -43,7 +43,7 @@ static int32_t j6x_wait_reg(struct regmap *map, uint32_t reg, uint32_t mask,
 		timeout--;
 	}
 	if (timeout == 0) {
-		printf("wait reg timeout, reg:0x%x, mask:0x%x, val:0x%x, read_val:0x%x\n",
+		osal_pr_err("wait reg timeout, reg:0x%x, mask:0x%x, val:0x%x, read_val:0x%x\n",
 		       reg, mask, val, read_val);
 		return -ETIMEDOUT;
 	}
@@ -64,7 +64,7 @@ static int32_t j6x_lpc_idle_enter(j6x_reset_dev *rs_dev, uint32_t index)
 			   idle->idle_status_bit);
 	if (ret != 0) {
 		regmap_read(map, idle->idle_status_off, &read_val);
-		printf("dev %s enter idle failed, off:0x%x, val:0x%x\n",
+		osal_pr_err("dev %s enter idle failed, off:0x%x, val:0x%x\n",
 		       idle->name, idle->idle_status_off, read_val);
 	}
 
@@ -83,7 +83,7 @@ static int32_t j6x_lpc_idle_exit(j6x_reset_dev *rs_dev, uint32_t index)
 			   0);
 	if (ret != 0) {
 		regmap_read(map, idle->idle_status_off, &read_val);
-		printf("dev %s exit idle failed, off:0x%x, val:0x%x\n",
+		osal_pr_err("dev %s exit idle failed, off:0x%x, val:0x%x\n",
 		       idle->name, idle->idle_status_off, read_val);
 	}
 
@@ -107,7 +107,7 @@ exit_idle:
 	for (; index >= 0; index--) {
 		err = j6x_lpc_idle_exit(rs_dev, (uint32_t)index);
 		if (err != 0) {
-			printf("dev %s exit idle failed %d\n",
+			osal_pr_err("dev %s exit idle failed %d\n",
 			       rs_dev->idle[index].name, err);
 		}
 	}
@@ -138,13 +138,13 @@ int32_t j6x_rsdev_assert(struct j6x_reset_data *data, uint32_t id)
 
 	rs_dev = j6x_rsdev_lookup(data->rs_tree_ptr, id);
 	if (rs_dev == NULL) {
-		printf("failed to find reset id %d\n", id);
+		osal_pr_err("failed to find reset id %d\n", id);
 		return -ENXIO;
 	}
 	if (rs_dev->need_idle != 0U) {
 		ret = j6x_idle_enter(rs_dev);
 		if (ret != 0) {
-			printf("dev %s enter idle failed\n", rs_dev->name);
+			osal_pr_err("dev %s enter idle failed\n", rs_dev->name);
 			return ret;
 		}
 	}
@@ -162,7 +162,7 @@ int32_t j6x_rsdev_deassert(struct j6x_reset_data *data, uint32_t id)
 
 	rs_dev = j6x_rsdev_lookup(data->rs_tree_ptr, id);
 	if (rs_dev == NULL) {
-		printf("failed to find reset id %d\n", id);
+		osal_pr_err("failed to find reset id %d\n", id);
 		return -ENXIO;
 	}
 
@@ -171,7 +171,7 @@ int32_t j6x_rsdev_deassert(struct j6x_reset_data *data, uint32_t id)
 	if (rs_dev->need_idle != 0U) {
 		ret = j6x_idle_exit(rs_dev);
 		if (ret != 0)
-			printf("dev %s exit idle failed\n", rs_dev->name);
+			osal_pr_err("dev %s exit idle failed\n", rs_dev->name);
 	}
 
 	return ret;
@@ -200,15 +200,17 @@ static int32_t j6x_rsdev_init_newidle(j6x_reset_idle *idle, struct device_node *
 	} else {
 		idle->map = syscon_tee_node_to_regmap(np);
 	}
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
 	/* coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01 */
 	if (IS_ERR(idle->map)) {
-		printf("failed to init regmap for %s\n", idle->name);
+		osal_pr_err("failed to init regmap for %s\n", idle->name);
 		ret = -EINVAL;
 	}
 
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t j6x_rsdev_init_idleinfo(j6x_reset_dev *rsdev)
 {
 	int32_t ret = -1;
@@ -233,6 +235,7 @@ static int32_t j6x_rsdev_init_idleinfo(j6x_reset_dev *rsdev)
 						rsdev->idle[index].name);
 					return -ENODEV;
 				}
+				/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 				for_each_available_child_of_node(node, np) {
 					if (!of_node_name_eq(np, rsdev->idle[index].node_name))
 						continue;
@@ -242,7 +245,7 @@ static int32_t j6x_rsdev_init_idleinfo(j6x_reset_dev *rsdev)
 				break;
 			}
 			if (ret != 0) {
-				printf("failed to init idle %s\n",
+				osal_pr_err("failed to init idle %s\n",
 				       rsdev->idle[index].name);
 				return ret;
 			}
@@ -252,6 +255,7 @@ static int32_t j6x_rsdev_init_idleinfo(j6x_reset_dev *rsdev)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t j6x_rsdev_init_newdev(j6x_reset_dev *rsdev)
 {
 	struct device_node *np;
@@ -277,9 +281,10 @@ static int32_t j6x_rsdev_init_newdev(j6x_reset_dev *rsdev)
 		}
 		rsdev->map = syscon_tee_node_to_regmap(np);
 	}
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
 	/* coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01 */
 	if (IS_ERR(rsdev->map)) {
-		printf("failed to init regmap for %s\n", rsdev->name);
+		osal_pr_err("failed to init regmap for %s\n", rsdev->name);
 		ret = -EINVAL;
 	}
 
@@ -306,7 +311,7 @@ int32_t j6x_rsdev_init(j6x_reset_dev *rsdev)
 
 	ret = j6x_reset_add(&rs_tree, rsdev);
 	if (ret != 0) {
-		printf("Add reset node %s failed\n", rsdev->name);
+		osal_pr_err("Add reset node %s failed\n", rsdev->name);
 	}
 
 	j6x_rsdev_init_idleinfo(rsdev);

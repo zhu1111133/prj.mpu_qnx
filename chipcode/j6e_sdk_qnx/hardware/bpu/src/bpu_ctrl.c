@@ -145,7 +145,7 @@ int32_t bpu_core_is_pending(const struct bpu_core *core)
 		bpu_pr_err("BPU:Check invalid core!\n");
 		return -EINVAL;
 	}
-
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_02
 	return osal_atomic_read((osal_atomic_t *)&core->pend_flag);
 }
 
@@ -255,8 +255,9 @@ static int32_t bpu_core_pend_to_leisure(struct bpu_core *core, int32_t timeout)
 		}
 
 		if (timeout > 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 			if (osal_complete_wait_interruptible_timeout(
-					&core->no_task_comp, (uint64_t)timeout) == 0u) {
+					&core->no_task_comp, (uint64_t)timeout) == 0) {
 				ret = hw_io_work_state(core, &state);
 				if ((ret == 0) && (state == pre_state)) {
 					/* if states between wait are same, break to not wait*/
@@ -423,6 +424,7 @@ static int32_t bpu_core_hw_io_disable(struct bpu_core *core)
 	}
 
 	if (core->hw_io->ops.disable != NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 		ret = core->hw_io->ops.disable(&core->inst);
 		osal_mdelay((uint64_t)core->power_delay);
 	} else {
@@ -711,6 +713,9 @@ int32_t bpu_core_process_recover(struct bpu_core *core)
 	prio_num = BPU_CORE_PRIO_NUM(core);
 	osal_spin_lock_irqsave(core_spin_lock, &flags);
 	for (i = (int32_t)prio_num - 1; i >= 0; i--) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		osal_list_for_each_entry_safe(tmp_task, tmp_task_next, &core->run_task_list[i], list) {
 			ret = bpu_task_recover(core, tmp_task);
 			if (ret != 0) {
@@ -1021,6 +1026,7 @@ EXPORT_SYMBOL(bpu_core_load_fw);
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
 int32_t bpu_core_bind_set_rate_volt(struct bpu_core *core,
 		uint64_t target_rate, uint64_t target_volt)
 {

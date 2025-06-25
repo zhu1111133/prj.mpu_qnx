@@ -1,3 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ *  PCA953x 4/8/16/24/40 bit I/O ports
+ *
+ *  Copyright (C) 2005 Ben Gardner <bgardner@wabtec.com>
+ *  Copyright (C) 2007 Marvell International Ltd.
+ *
+ *  Derived from drivers/i2c/chips/pca9539.c
+ */
 
 #include <errno.h>
 #include "libgpio.h"
@@ -5,10 +14,10 @@
 #include "gpio_resmgr.h"
 #include "gpio_osdep.h"
 
-#define PCA953X_INPUT           0
-#define PCA953X_OUTPUT          1
-#define PCA953X_INVERT          2
-#define PCA953X_DIRECTION       3
+#define PCA953X_INPUT           0u
+#define PCA953X_OUTPUT          1u
+#define PCA953X_INVERT          2u
+#define PCA953X_DIRECTION       3u
 
 #define PCA_GPIO_MASK           0x00FF
 #define PCA_INT                 0x0100
@@ -17,15 +26,12 @@
 #define PCA_TYPE_MASK           0xF000
 #define PCA_CHIP_TYPE(x)        ((x) & PCA_TYPE_MASK)
 
-enum {
-	PCA953X_DIRECTION_IN,
-	PCA953X_DIRECTION_OUT,
-};
 
+#define PCA953X_DIRECTION_IN 0U
+#define PCA953X_DIRECTION_OUT 1U
 
-
-#define GPIO_COUNT_TCA9539 16
-#define GPIO_COUNT_TCA6408 8
+#define GPIO_COUNT_TCA9539 16U
+#define GPIO_COUNT_TCA6408 8U
 
 
 /*
@@ -44,9 +50,9 @@ struct pca953x_info {
 	struct i2c_dev *dev;
 	int addr;
 	int invert;
-	int gpio_count;
+	uint32_t gpio_count;
 	int chip_type;
-	int bank_count;
+	uint32_t bank_count;
 
 	DECLARE_BITMAP(irq_mask, MAX_LINE);
 	DECLARE_BITMAP(irq_stat, MAX_LINE);
@@ -57,11 +63,12 @@ struct pca953x_info {
 	uint8_t reg_direction[MAX_BANK];
 };
 
-static int pca953x_write_single(struct pca953x_info *info, int reg, uint8_t val,
-				int gpio)
+static int pca953x_write_single(struct pca953x_info *info, uint32_t reg, uint8_t val,
+				uint32_t gpio)
 {
-	int bank_shift = fls((info->gpio_count - 1) / BANK_SZ);
-	int off = gpio / BANK_SZ;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	uint32_t bank_shift = (uint32_t)fls((info->gpio_count - 1U) / BANK_SZ);
+	uint32_t off = gpio / BANK_SZ;
 	int ret = 0;
 
 	ret = gpio_i2c_write(info->dev, (reg << bank_shift) + off, &val, 1);
@@ -73,11 +80,12 @@ static int pca953x_write_single(struct pca953x_info *info, int reg, uint8_t val,
 	return 0;
 }
 
-static int pca953x_read_single(struct pca953x_info *info, int reg, uint8_t *val,
-			       int gpio)
+static int pca953x_read_single(struct pca953x_info *info, uint32_t reg, uint8_t *val,
+			       uint32_t gpio)
 {
-	int bank_shift = fls((info->gpio_count - 1) / BANK_SZ);
-	int off = gpio / BANK_SZ;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	uint32_t bank_shift = (uint32_t)fls((info->gpio_count - 1U) / BANK_SZ);
+	uint32_t off = gpio / BANK_SZ;
 	int ret;
 	uint8_t byte;
 
@@ -92,21 +100,21 @@ static int pca953x_read_single(struct pca953x_info *info, int reg, uint8_t *val,
 	return 0;
 }
 
-static int pca953x_read_regs(struct pca953x_info *info, int reg, uint8_t *val)
+static int pca953x_read_regs(struct pca953x_info *info, uint32_t reg, uint8_t *val)
 {
 	int ret = 0;
 
-	if (info->gpio_count <= 8) {
+	if (info->gpio_count <= 8U) {
 		ret = gpio_i2c_read(info->dev, reg, val, 1);
-	} else if (info->gpio_count <= 16) {
-		ret = gpio_i2c_read(info->dev, reg << 1, val, info->bank_count);
-	} else if (info->gpio_count <= 24) {
+	} else if (info->gpio_count <= 16U) {
+		ret = gpio_i2c_read(info->dev, reg << 1U, val, info->bank_count);
+	} else if (info->gpio_count <= 24U) {
 		/* Auto increment */
-		ret = gpio_i2c_read(info->dev, (reg << 2) | 0x80, val,
+		ret = gpio_i2c_read(info->dev, (reg << 2U) | 0x80U, val,
 				  info->bank_count);
-	} else if (info->gpio_count == 40) {
+	} else if (info->gpio_count == 40U) {
 		/* Auto increment */
-		ret = gpio_i2c_read(info->dev, (reg << 3) | 0x80, val,
+		ret = gpio_i2c_read(info->dev, (reg << 3U) | 0x80U, val,
 				  info->bank_count);
 	} else {
 		GPIO_ALOGE("Unsupported now\n");
@@ -116,21 +124,21 @@ static int pca953x_read_regs(struct pca953x_info *info, int reg, uint8_t *val)
 	return ret;
 }
 
-static int pca953x_write_regs(struct pca953x_info *info, int reg, uint8_t *val)
+static int pca953x_write_regs(struct pca953x_info *info, uint32_t reg, uint8_t *val)
 {
 	int ret = 0;
 
-	if (info->gpio_count <= 8) {
-		ret = gpio_i2c_write(info->dev, reg, val, 1);
-	} else if (info->gpio_count <= 16) {
-		ret = gpio_i2c_write(info->dev, reg << 1, val, info->bank_count);
-	} else if (info->gpio_count <= 24) {
+	if (info->gpio_count <= 8U) {
+		ret = gpio_i2c_write(info->dev, (unsigned int)reg, val, 1);
+	} else if (info->gpio_count <= 16U) {
+		ret = gpio_i2c_write(info->dev, (((unsigned int)reg) << 1U), val, info->bank_count);
+	} else if (info->gpio_count <= 24U) {
 		/* Auto increment */
-		ret = gpio_i2c_write(info->dev, (reg << 2) | 0x80, val,
+		ret = gpio_i2c_write(info->dev, (((unsigned int)reg) << 2U) | 0x80U, val,
 				   info->bank_count);
-	} else if (info->gpio_count == 40) {
+	} else if (info->gpio_count == 40U) {
 		/* Auto increment */
-		ret = gpio_i2c_write(info->dev, (reg << 3) | 0x80, val, info->bank_count);
+		ret = gpio_i2c_write(info->dev, (((unsigned int)reg) << 3U) | 0x80U, val, info->bank_count);
 	} else {
 		return -EINVAL;
 	}
@@ -138,10 +146,10 @@ static int pca953x_write_regs(struct pca953x_info *info, int reg, uint8_t *val)
 	return ret;
 }
 
-static int pca953x_is_output(struct pca953x_info *info, int gpio)
+static int pca953x_is_output(struct pca953x_info *info, uint32_t gpio)
 {
-	int bank = gpio / BANK_SZ;
-	int off = gpio % BANK_SZ;
+	uint32_t bank = gpio / BANK_SZ;
+	uint32_t off = gpio % BANK_SZ;
 	int ret;
 	uint8_t reg_direction[MAX_BANK];
 
@@ -150,53 +158,59 @@ static int pca953x_is_output(struct pca953x_info *info, int gpio)
 		GPIO_ALOGE("Error reading direction register\n");
 		return ret;
 	}
-	ret = !(reg_direction[bank] & (1 << off));
+
+	ret = ((reg_direction[bank] & (1U << off)) == 0U) ? 1 : 0;
 	/*0: output; 1: input */
 	return ret;
 }
 
 static int pca953x_get_value(void *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
 	int ret;
 	uint8_t val = 0;
-
-	int off = gpio % BANK_SZ;
+	uint32_t off = gpio % BANK_SZ;
 
 	ret = pca953x_read_single(info, PCA953X_INPUT, &val, gpio);
 	if (ret)
 		return ret;
 
-	return (val >> off) & 0x1;
+	uint32_t reg = ((uint32_t)val >> off) & 0x1U;
+	return (int)reg;
 }
+
 
 static int pca953x_get_output_value(void *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
 	int ret;
 	uint8_t val = 0;
-
-	int off = gpio % BANK_SZ;
+	uint8_t off = (uint8_t)(gpio % BANK_SZ);
 
 	ret = pca953x_read_single(info, PCA953X_OUTPUT, &val, gpio);
 	if (ret)
 		return ret;
-
-	return (val >> off) & 0x1;
+	uint32_t reg = (((uint32_t)val >> off) & 0x1U);
+	return (int)reg;
 }
 
-static int32_t pca953x_set_value(void *gpio_res, uint gpio, uint value)
+static int32_t pca953x_set_value(void *gpio_res, uint32_t gpio, uint32_t value)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
-	int bank = gpio / BANK_SZ;
-	int off = gpio % BANK_SZ;
+	uint32_t bank = gpio / BANK_SZ;
+	uint32_t off = gpio % BANK_SZ;
 	uint8_t val;
 	int ret;
 
 	if (value)
-		val = info->reg_output[bank] | (1 << off);
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		val = (uint8_t)(info->reg_output[bank] | (1U << off));
 	else
-		val = info->reg_output[bank] & ~(1 << off);
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		val = (uint8_t)(info->reg_output[bank] & ~(1U << off));
 
 	ret = pca953x_write_single(info, PCA953X_OUTPUT, val, gpio);
 	if (ret)
@@ -207,18 +221,22 @@ static int32_t pca953x_set_value(void *gpio_res, uint gpio, uint value)
 	return 0;
 }
 
-static int pca953x_set_direction(void *gpio_res, uint gpio, int dir)
+
+static int pca953x_set_direction(void *gpio_res, uint32_t gpio, uint32_t dir)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
-	int bank = gpio / BANK_SZ;
-	int off = gpio % BANK_SZ;
+	uint32_t bank = gpio / BANK_SZ;
+	uint32_t off = gpio % BANK_SZ;
 	uint8_t val;
 	int ret;
 
 	if (dir == PCA953X_DIRECTION_IN)
-		val = info->reg_direction[bank] | (1 << off);
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		val = (uint8_t)((unsigned int)info->reg_direction[bank] | (unsigned int)(1U << (unsigned int)off));
 	else
-		val = info->reg_direction[bank] & ~(1 << off);
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		val = (uint8_t)((unsigned int)info->reg_direction[bank] & ~(unsigned int)(1U << (unsigned int)off));
 
 	ret = pca953x_write_single(info, PCA953X_DIRECTION, val, gpio);
 	if (ret)
@@ -247,11 +265,9 @@ static int pca953x_direction_output(void *gpio_res, uint32_t gpio, uint32_t val)
 
 static int pca953x_get_function(void *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
-	if (pca953x_is_output(info, gpio))
-		return GPIO_OUT;
-	else
-		return GPIO_IN;
+	return pca953x_is_output(info, gpio);
 }
 
 // static int pca953x_xlate(struct i2c_dev *dev, struct gpio_desc *desc,
@@ -263,7 +279,8 @@ static int pca953x_get_function(void *gpio_res, uint32_t gpio)
 // 	return 0;
 // }
 
-static int32_t pca953x_irq_pending(struct pca953x_info *info, unsigned long *pending)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static bool pca953x_irq_pending(struct pca953x_info *info, unsigned long *pending)
 {
 	int32_t ret;
 
@@ -276,7 +293,7 @@ static int32_t pca953x_irq_pending(struct pca953x_info *info, unsigned long *pen
 	ret = pca953x_read_regs(info, PCA953X_INPUT, (uint8_t *)cur_stat);
 	if (ret) {
 		GPIO_ALOGE(" read PCA953X_INPUT fialed ret =  %d\n", ret);
-		return false;
+		return 0;
 	}
 	GPIO_ALOGD("cur_stat %lx\n", cur_stat[0]);
 
@@ -284,7 +301,7 @@ static int32_t pca953x_irq_pending(struct pca953x_info *info, unsigned long *pen
 	ret = pca953x_read_regs(info, PCA953X_DIRECTION, (uint8_t *)reg_direction);
 	if (ret) {
 		GPIO_ALOGE(" read PCA953X_DIRECTION fialed ret =  %d\n", ret);
-		return false;
+		return 0;
 	}
 	GPIO_ALOGD("reg_direction %lx\n", reg_direction[0]);
 	bitmap_copy(old_stat, info->irq_stat, info->gpio_count);
@@ -296,7 +313,7 @@ static int32_t pca953x_irq_pending(struct pca953x_info *info, unsigned long *pen
 	bitmap_copy(info->irq_stat, new_stat, info->gpio_count);
 	GPIO_ALOGD("trigger %lx\n", trigger[0]);
 	if (bitmap_empty(trigger, info->gpio_count))
-		return false;
+		return 0;
 
 	bitmap_and(cur_stat, info->irq_trig_fall, old_stat, info->gpio_count);
 	bitmap_and(old_stat, info->irq_trig_raise, new_stat, info->gpio_count);
@@ -306,36 +323,43 @@ static int32_t pca953x_irq_pending(struct pca953x_info *info, unsigned long *pen
 	return !bitmap_empty(pending, info->gpio_count);
 }
 
+
 static int32_t pca953x_irq_set_type(void *gpio_res, uint32_t gpio, uint32_t val)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
 
-	if (!(val & IRQF_TRIGGER_BOTHEDGE)) {
+	if ((val & IRQF_TRIGGER_BOTHEDGE) == 0U) {
 		GPIO_ALOGE(" unsupported type %d\n", val);
 		return -EINVAL;
 	}
 
-	assign_bit(gpio, info->irq_trig_fall, val & IRQF_TRIGGER_FALLING);
-	assign_bit(gpio, info->irq_trig_raise, val & IRQF_TRIGGER_RISING);
+	assign_bit((long)gpio, info->irq_trig_fall, (val & IRQF_TRIGGER_FALLING) != 0U);
+	assign_bit((long)gpio, info->irq_trig_raise, (val & IRQF_TRIGGER_RISING) != 0U);
 	return 0;
 }
 
+
 static int32_t pca953x_irq_enable(void *gpio_res, uint32_t gpio, uint32_t enable)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = dev->reserved;
 	DECLARE_BITMAP(reg_direction, MAX_LINE);
 	DECLARE_BITMAP(irq_stat, MAX_LINE);
 	int ret;
 	gpio_res_t *parent;
-	if (0 == enable) {
+	if (0 == (int)enable) {
+//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		info->irq_mask[0] &= (~(1U << gpio));
 		osal_atomic_dec(&dev->enable_cnt);
 	} else {
-		info->irq_mask[0] = (1U << info->gpio_count) - 1;
+		info->irq_mask[0] = (1UL << (unsigned long)info->gpio_count) - 1UL;
 		osal_atomic_inc(&dev->enable_cnt);
 	}
 	GPIO_ALOGD("enable_cnt %d\n", osal_atomic_read(&dev->enable_cnt));
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	parent = (gpio_res_t *)dev->parent_gpio_res;
 	if (parent != NULL){
 		if (osal_atomic_read(&dev->enable_cnt) <= 0) {
@@ -360,48 +384,63 @@ static int32_t pca953x_irq_enable(void *gpio_res, uint32_t gpio, uint32_t enable
 
 static int32_t pca953x_get_intr_enable(void *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = dev->reserved;
 
-	return info->irq_mask[0] >> gpio & 0x1;
+	unsigned int reg = (unsigned int)info->irq_mask[0] >> gpio & 0x1U;
+
+	return (int32_t)reg;
 }
 
 static int32_t pca953x_get_intr_mode(void *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = dev->reserved;
-	uint32_t fall = info->irq_trig_fall[0] >> gpio & 0x1;
-	uint32_t rise = info->irq_trig_raise[0] >> gpio & 0x1;
-	if (fall && rise)
-		return IRQF_TRIGGER_BOTHEDGE;
+	uint32_t fall = ((unsigned int)info->irq_trig_fall[0]) >> gpio & 0x1U;
+	uint32_t rise = ((unsigned int)info->irq_trig_raise[0]) >> gpio & 0x1U;
+	uint32_t bothedge = IRQF_TRIGGER_BOTHEDGE;
+	if ((fall != 0U) && (rise != 0U))
+		return (int32_t)bothedge;
 	else if (fall)
-		return IRQF_TRIGGER_FALLING;
+		return (int32_t)IRQF_TRIGGER_FALLING;
 	else if (rise)
-		return IRQF_TRIGGER_RISING;
+		return (int32_t)IRQF_TRIGGER_RISING;
 	else
-		return IRQF_TRIGGER_NONE;
+		return (int32_t)IRQF_TRIGGER_NONE;
 }
 
 static int32_t irq_wake_handler(gpio_res_t *gpio_res, uint32_t gpio)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
 	int32_t num = 1;
-	MsgSend(dev->gpio_coid[gpio], &num, sizeof(num), NULL, 0);
+	for (int i = 0; i < MAX_RETRIES; i++)
+	{
+		if (dev->gpio_coid[gpio][i] != 0) {
+			MsgSend(dev->gpio_coid[gpio][i], &num, sizeof(num), NULL, 0);
+		}
+	}
+
 	return 0;
 }
 
 static int32_t pca953x_irq_handle(void *data)
 {
-	struct pca953x_info *info = ((gpio_res_t *)data)->reserved;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	gpio_res_t *res = (gpio_res_t *)data;
+	struct pca953x_info *info = res->reserved;
 	DECLARE_BITMAP(pending, MAX_LINE);
-	int32_t bit;
-	bool ret;
+	uint32_t bit;
 	bitmap_zero(pending, MAX_LINE);
 
-	ret = pca953x_irq_pending(info, pending);
-	if (ret) {
+	if (pca953x_irq_pending(info, pending)) {
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		for_each_set_bit(bit, pending, info->gpio_count) {
-			irq_wake_handler(data, bit);
+			irq_wake_handler(res, bit);
 		}
 	}
 
@@ -409,10 +448,14 @@ static int32_t pca953x_irq_handle(void *data)
 
 }
 
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t pca953x_irq_init(gpio_res_t *gpio_res, struct device_node *np)
 {
-	struct pca953x_info *info = (gpio_res)->reserved;
-	uint32_t gpio_num, gpio_type;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct pca953x_info *info = (struct pca953x_info *)gpio_res->reserved;
+	uint32_t gpio_num = 0;
+	uint32_t gpio_type = 0;
 	int32_t ret;
 	struct device_node *p;
 	phandle parent;
@@ -431,13 +474,13 @@ static int32_t pca953x_irq_init(gpio_res_t *gpio_res, struct device_node *np)
 		return ret;
 
 	bitmap_and(info->irq_stat, irq_stat, reg_direction, info->gpio_count);
-	info->irq_mask[0] = (1U << info->gpio_count) -1;
+	info->irq_mask[0] = (1UL << (unsigned long)info->gpio_count) -1UL;
 	// set parent gpio_res->handle
 	if((of_property_read_u32(np, "interrupt-parent", &parent))) {
 		return -ENOTSUP;
 	}
 	p = of_find_node_by_phandle(parent);
-	if (!(p && p->dev)) {
+	if (!((p != NULL) && ((p->dev) != NULL))) {
 		GPIO_ALOGE("of_find_node_by_phandle \n");
 		return -ENOTSUP;
 	}
@@ -455,16 +498,19 @@ static int32_t pca953x_irq_init(gpio_res_t *gpio_res, struct device_node *np)
 		return ret;
 	}
 	GPIO_ALOGI("gpio_num %d gpio_type %d \n", gpio_num, gpio_type);
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	child_irq = osal_malloc(sizeof(child_irq_t));
 	if (child_irq == NULL) {
 		return -ENOMEM;
 	}
 	child_irq->handle = pca953x_irq_handle;
 	child_irq->data = gpio_res;
-	child_irq->gpio_num = gpio_num;
+	child_irq->gpio_num = (int)gpio_num;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	parent_gpio_res = (gpio_res_t *)dev_get_drvdata(p->dev);
 	if (parent_gpio_res == NULL) {
 		GPIO_ALOGE("parent_gpio_res is NULL\n");
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(child_irq);
 		return -ENOENT;
 	}
@@ -473,11 +519,11 @@ static int32_t pca953x_irq_init(gpio_res_t *gpio_res, struct device_node *np)
 
 	parent_gpio_res->ops->direction_input(parent_gpio_res, gpio_num);
 	parent_gpio_res->ops->intr_trigger_mode_cfg(parent_gpio_res, gpio_num, gpio_type);
-	// parent_gpio_res->ops->intr_enable(parent_gpio_res, gpio_num, INTR_ENABLE);
+// parent_gpio_res->ops->intr_enable(parent_gpio_res, gpio_num, INTR_ENABLE);
 	return 0;
 }
 
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static gpio_ops_t pca953x_ops = {
 	.direction_input	= pca953x_direction_input,
 	.direction_output	= pca953x_direction_output,
@@ -491,6 +537,10 @@ static gpio_ops_t pca953x_ops = {
 	.intr_mode_get = pca953x_get_intr_mode,
 	// .xlate			= pca953x_xlate,
 };
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int pca953x_probe(struct platform_device *pdev)
 {
 	struct pca953x_info *info;
@@ -502,7 +552,7 @@ int pca953x_probe(struct platform_device *pdev)
 	gpio_res_t *gpio_res;
 	struct i2c_dev *dev;
 	const char *compatible;
-
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	info = osal_malloc(sizeof(struct pca953x_info));
 	if(info == NULL) {
 		GPIO_ALOGE("pca953x_info malloc failed.\n");
@@ -512,19 +562,22 @@ int pca953x_probe(struct platform_device *pdev)
 	ret = of_property_read_u32(np, "reg", &addr);
 	if (ret) {
 		ret = -ENODEV;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_info;
 	}
 
-	info->addr = addr;
+	info->addr = (int)addr;
 	osal_pr_debug("info->addr %x\n", info->addr);
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	compatible = of_get_property(np, "compatible", NULL);
-	if (compatible) {
+	if (compatible != NULL) {
 		GPIO_ALOGI("Device compatible: %s\n", compatible);
 	} else {
 		GPIO_ALOGE("Failed to get compatible property\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
+		goto err_info;
 	}
-
 
 	if (strcmp(compatible, "ti,tca9539") == 0) {
        info->gpio_count = GPIO_COUNT_TCA9539;
@@ -533,31 +586,36 @@ int pca953x_probe(struct platform_device *pdev)
     } else {
         GPIO_ALOGE("Unknown compatible: %s\n", compatible);
 		ret = -EINVAL;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_info;
     }
 	GPIO_ALOGD("info->gpio_count %d\n", info->gpio_count);
 	if (info->gpio_count > MAX_BANK * BANK_SZ) {
 		GPIO_ALOGE("Max support %d pins now\n", MAX_BANK * BANK_SZ);
 		ret = -EINVAL;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_info;
 	}
-
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	info->bank_count = DIV_ROUND_UP(info->gpio_count, BANK_SZ);
 	GPIO_ALOGD("info->bank_count %x\n", info->bank_count);
 	if(np->parent == NULL) {
 		GPIO_ALOGE("np->parent is null\n");
 		ret = -ENODEV;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_info;
 	}
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	dev = osal_malloc(sizeof(struct i2c_dev));
 	if(dev == NULL) {
 		GPIO_ALOGE("i2c dev malloc failed.\n");
 		ret = -ENOMEM;
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_info;
 	}
 	// set i2c dev information
-	dev->slave_addr = info->addr;
+	dev->slave_addr = (unsigned int)info->addr;
 	dev->bus = of_alias_get_id(np->parent, "i2c");
 	GPIO_ALOGD("info->dev->bus %x\n", dev->bus);
 
@@ -567,12 +625,14 @@ int pca953x_probe(struct platform_device *pdev)
 	ret = pca953x_read_regs(info, PCA953X_OUTPUT, info->reg_output);
 	if (ret) {
 		GPIO_ALOGE("Error reading output register\n");
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_dev;
 	}
 
 	ret = pca953x_read_regs(info, PCA953X_DIRECTION, info->reg_direction);
 	if (ret) {
 		GPIO_ALOGE("Error reading direction register\n");
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_dev;
 	}
 
@@ -583,12 +643,15 @@ int pca953x_probe(struct platform_device *pdev)
 	ret = pca953x_write_regs(info, PCA953X_INVERT, val);
 	if (ret < 0) {
 		dev_err(dev, "Error writing invert register\n");
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_dev;
 	}
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res = osal_malloc(sizeof(gpio_res_t));
 	if (gpio_res == NULL) {
 		GPIO_ALOGE("gpio_res malloc failed.\n");
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err_dev;
 	}
 	memset(gpio_res, 0, sizeof(gpio_res_t));
@@ -613,11 +676,16 @@ err_info:
 	return ret;
 
 }
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int pca953x_release(gpio_res_t *gpio_res)
 {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = ((gpio_res_t *)gpio_res)->reserved;
 	if(info->dev != NULL)
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(info->dev);
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(gpio_res->reserved);
 	return 0;
 }

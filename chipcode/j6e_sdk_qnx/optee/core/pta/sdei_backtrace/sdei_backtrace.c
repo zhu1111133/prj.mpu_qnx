@@ -5,6 +5,7 @@
 #include <kernel/thread_arch.h>
 #include "sdei_backtrace.h"
 
+/* coverity[misra_c_2012_rule_8_7_violation], ## violation reason SYSSW_V_8.7_01 */
 uint8_t backtrace_stack[MAX_CORE_COUNT][SDEI_BACKTRACE_STACK_SIZE];
 cpu_context_t optee_ctx[MAX_CORE_COUNT];
 

@@ -213,6 +213,7 @@ static os_dev_t *mipi_host_osdev(int32_t index)
  * @brief mipi host driver ops
  */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct mipi_sub_ops_s mipi_host_ops = {
 	.open = mipi_host_open,
 	.close = mipi_host_close,

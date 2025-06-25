@@ -46,6 +46,9 @@ export PYTHONPATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_KBUILD_TOOLS_DIR}":\
 "${PYTHONPATH}"
 
+# secure tools part
+export SECURE_PATH=${SRC_HOBOT_TOOLS_DIR}/secure_tools/
+
 export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_PARTITION_TOOLS_DIR}":\
 "${SRC_SDK_TOOLS_DIR}":\
@@ -53,6 +56,7 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_MISC_TOOLS_DIR}":\
 "${SRC_BEAR_TOOLS_DIR}":\
 "${SRC_ROOTFS_DIR}/source/scripts/":\
+"${SECURE_PATH}":\
 "${PATH}"
 
 export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"
@@ -87,7 +91,7 @@ if [[ "$1" == full ]];then
     # configure python environment
     # cd ${OUTPUT_DIR}
     if [ ! -z "$is_in_docker" ];then
-        py_venv_path="${HOME}/.local/build-python3-env"
+        py_venv_path="/root/.local/build-python3-env"
     else
         py_venv_path="${HOME}/.local/build-python3-env"
     fi

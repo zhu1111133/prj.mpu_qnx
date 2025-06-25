@@ -36,4 +36,4 @@ fi
 
 # bash $SCRIPT_DIR/../monitor/monitor_cpu.sh -s &
 
-cpuloadgen $* >> $OUTPUT_DIR/data &
+on -p1 cpuloadgen $* >> $OUTPUT_DIR/data &

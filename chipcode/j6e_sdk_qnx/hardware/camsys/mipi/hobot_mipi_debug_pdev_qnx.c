@@ -32,13 +32,12 @@ extern struct mipi_dpdev_s g_dpdevs;
  * see: hobot_mipi_dphy_probe_cdev, hobot_mipi_dphy_remove_cdev
  */
 static uint32_t g_mp_major;
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 {
 	int32_t ret;
 	struct os_dev *osdev = &dpdev->osdev;
 	struct qnx_cdev *p_cdev = &osdev->cdev_s;
-	char devname[10];
-	char file_path[128];
 	struct class *p_class = NULL;
 
 	if ((dpdev->dops != NULL) && (dpdev->dops->class_phy != NULL))
@@ -51,6 +50,7 @@ static int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 
 	osdev->devno = MKDEV(g_mp_major, 0U);
 	//cdev_init(p_cdev, &hobot_mipi_phy_regs_fops);
+	p_cdev->pool_attr.hi_water = 1U;
 	ret = qnx_drv_register_ops_unlocked(p_cdev, MIPI_PHY_DNAME, osdev->devno, &hobot_mipi_phy_regs_fops);
 	if (ret != 0) {
 		mipi_err(NULL, "[%s] qnx cdev add error %d\n", __func__, ret);
@@ -58,7 +58,9 @@ static int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 		dpdev->dops->class_phy(0);
 		return ret;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	osdev->dev = osal_malloc(sizeof (struct device));
+	memset(osdev->dev, 0, sizeof (struct device));
 	snprintf(osdev->dev->kobj.sfs.path, sizeof(osdev->dev->kobj.sfs.path), "%s%s",
 					MIPIPHY_SYSFS_PATH, MIPI_PHY_DNAME);
 	ret = sysfs_create_groups(&osdev->dev->kobj, phy_attr_groups);
@@ -90,6 +92,7 @@ static void hobot_mipi_phy_remove_cdev(struct mipi_dpdev_s *dpdev)
 	return;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_mipi_phy_debug_remove(void)
 {
 	struct mipi_dpdev_s *dpdev = &g_dpdevs;
@@ -114,7 +117,6 @@ int32_t hobot_mipi_phy_debug_probe(const struct mipi_phy_ops_s *ops,
 		const struct mipi_phy_dbg_ops_s *dops)
 {
 	struct mipi_dpdev_s *p_dpdev;
-	dev_t devno;
 	int32_t ret = 0;
 
 	p_dpdev = &g_dpdevs;

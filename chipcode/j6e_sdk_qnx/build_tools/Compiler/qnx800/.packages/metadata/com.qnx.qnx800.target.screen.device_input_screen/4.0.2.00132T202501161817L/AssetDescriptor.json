@@ -1,0 +1,112 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input_screen/4.0.2.00132T202501161817L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1521",
+      "digestSHA512": "Ed2cFmj9b0qkdwdD2vwDZydty31MZ1iIXe5WqOP1PfpnvGTcr1+2WxuZOgk/h+DygZCQydeg/6dlJWbY+ZcACg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input_screen/4.0.2.00132T202501161817L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "356",
+      "digestSHA512": "2CGfcnBkEvS4hZHSX8evA9BzQwcL8FgYcJQPSAUkptrbNEO3Ntukw6jdmn8hW+D6bQpXvaXhYtLWzXj7iJ3e4A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/calib-touch.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "431432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4qUpeI1tLDeiDoG8l6Bi3wPZx34OvndAcHw/hsv/6SbLq6GbGHcfpdg669VJl4x5kcK9Brp1DisZMi/CmrlTiA==",
+      "buildID": "c7083adfb33ed2ddfed6440a77e31167",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/calib-touch",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "357072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ILG1PGJD/oANdiSWG77OeePtJ/t5+UrmI1MzMKqjQ2tijCgLDFl9K9XAT6agG07qiIWHa8JYsaoMZCFuxZk8lw==",
+      "buildID": "c7083adfb33ed2ddfed6440a77e31167",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/calib-touch.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "425744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "h1hNtJQEYDbCdb7SHbiti/BBHVZarrMgze447Yp4h64v3H8xM/PwoS/IKVqao9UK/BV6w//bOZ7XAoYZHuDh3Q==",
+      "buildID": "434fa7a936e916566d0f0b1d868f2b69",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/calib-touch",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "354056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "niXLcU0Apj++XCQj1oyvboQu0gs4ktoYbSl/s7NMrrJwckV9pJ+YWIdLEG4xIaz8EsqTx+XFyoTqRKikNt4gUA==",
+      "buildID": "434fa7a936e916566d0f0b1d868f2b69",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/mtouch.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "141592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hYVR2QNLH4DxVveMWnGbZ35MeWZzges6I7Ctoc1gtgF7oQckDtkpxorScPJZj2crVg0lotdyWnML9r9/CAHVjw==",
+      "buildID": "7e912f1b0688ab2f39589bc1f65283ee",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/mtouch",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "42632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "t6ymOnX2goiK9niXJMKfc5gwyIaChgZBcNQ+d7Lx4rFlJxAD+zBeskD0uFbFE/vW9lpitK/QletLONtPySn3gw==",
+      "buildID": "7e912f1b0688ab2f39589bc1f65283ee",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/mtouch.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "142888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lwaGijDBm4RRKrcMLR213P/2srwxkyPlQsfF8zokGaGrlYxPfEaDODojXyi9q3vIPIUtHbibjiBKR9mZ1mxyBw==",
+      "buildID": "8de684447182f21eaf16f4f22068989b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/mtouch",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "43872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FTYlwvak+390X+ixWGvYbqfBxBV9zcHDm2SM8H5E8q9K3wQcNXN57tIE+jfbQPkH3yr9E0eszJn/rD7JFky6fA==",
+      "buildID": "8de684447182f21eaf16f4f22068989b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input_screen/4.0.2.00132T202501161817L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "48",
+      "digestSHA512": "Fz2m5wcmIY/mQYpmMh/Ixnz37csUBy/arxtsP1Kbo1fGb7ZnKeCuwWfPNznxuSi+U+ptMNGjc51FBwX5zr+tPg=="
+    }
+  ]
+}

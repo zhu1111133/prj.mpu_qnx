@@ -434,6 +434,7 @@ int32_t bpu_core_set_clkrate(struct bpu_core *core, uint64_t rate)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t bpu_reset_ctrl(struct reset_control *rstc, uint16_t val)
 {
 

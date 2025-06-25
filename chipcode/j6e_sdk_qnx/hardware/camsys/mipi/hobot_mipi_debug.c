@@ -118,8 +118,11 @@ static const char *g_cdbg_txcalls [MIPI_CSI_DBG_CALL_NUM] = {
 	[MIPI_CSI_DBG_INT_BASE + 27] = "diag_ipi4",
 	[MIPI_CSI_DBG_INT_BASE + 28] = "diag_ipi4_fifoctrl",
 };
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 struct mipi_csidbg_s g_cdbg = {};
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static void *hobot_mipi_csi_class_get(void)
 {
@@ -130,6 +133,7 @@ static void *hobot_mipi_csi_class_get(void)
 		return g_cdbg.csi_class;
 
 	if (g_cdbg.p_class == NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		p_class = class_create(THIS_MODULE, cname);
 		if (IS_ERR((void *)p_class)) {
 			p_class = NULL;
@@ -173,6 +177,8 @@ static void *hobot_mipi_csi_class(int32_t op)
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 const struct mipi_dbg_ops_s mipi_csi_rx_debug_ops;
 
 /**
@@ -197,7 +203,7 @@ static void mipi_csi_debug_call_clear(struct mipi_csidbg_call_s *call, int32_t c
 {
 	if (clear_all == 0) {
 		call->count = 0U;
-		call->error = 0U;
+		call->error_id = 0U;
 		call->in_ns = 0UL;
 		call->out_ns = 0UL;
 	} else {
@@ -266,7 +272,7 @@ static void mipi_csi_debug_call(mipi_dbg_hook_e type, struct mipi_csidbg_call_s 
 		break;
 	case MIPI_CSI_DBG_HOOKERR:
 	default:
-		call->error ++;
+		call->error_id ++;
 		call->error_all ++;
 		call->out_ns = osal_time_get_ns();
 		break;
@@ -421,7 +427,7 @@ static int32_t mipi_csi_debug_call_show(struct mipi_csidbg_dev_s *dbg, const cha
 			continue;
 		diff_ns = (call->out_ns > call->in_ns) ? (uint32_t)(call->out_ns - call->in_ns) : 0U;
 		l += snprintf(&s[l], (size_t)count - (size_t)l, "%-18s %u/%u\t%u/%u\t%llu-%llu/%u.%03uus\t%u.%03uus/%u.%03uus\n",
-			dbg->calls_name[index], call->count, call->count_all, call->error, call->error_all,
+			dbg->calls_name[index], call->count, call->count_all, call->error_id, call->error_all,
 			call->in_ns, call->out_ns, diff_ns / 1000U, diff_ns % 1000U,
 			call->dmin_ns / 1000U, call->dmin_ns % 1000U, call->dmax_ns / 1000U, call->dmax_ns % 1000U);
 	}
@@ -636,6 +642,7 @@ static int32_t mipi_csi_rx_debug_close(mipi_dbg_hook_e type, int32_t index)
  */
 static int32_t mipi_csi_rx_debug_ioctl(mipi_dbg_hook_e type, int32_t index, uint32_t cmd, mipi_ioc_arg_t arg)
 {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -731,6 +738,8 @@ const struct mipi_dbg_ops_s mipi_csi_rx_debug_ops = {
 	.class_host = hobot_mipi_csi_class,
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 const struct mipi_phy_dbg_ops_s mipi_csi_phy_debug_ops;
 /**
  * @NO{S10E03C01I}
@@ -944,6 +953,7 @@ static int32_t mipi_csi_tx_debug_close(mipi_dbg_hook_e type, int32_t index)
  */
 static int32_t mipi_csi_tx_debug_ioctl(mipi_dbg_hook_e type, int32_t index, uint32_t cmd, mipi_ioc_arg_t arg)
 {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1030,6 +1040,7 @@ static void mipi_csi_tx_debug_int(int32_t index, uint32_t icnt, uint32_t subirq)
  * mipi csi dev(tx) debug ops struct.
  */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct mipi_dbg_ops_s mipi_csi_tx_debug_ops = {
 	.setup = mipi_csi_tx_debug_setup,
 	.open = mipi_csi_tx_debug_open,

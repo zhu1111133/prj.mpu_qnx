@@ -13,6 +13,7 @@
 #include "vio_node_api.h"
 #include "hobot_vpf_manager.h"
 
+static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame, u32 pingpong);
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -167,6 +168,7 @@ static s32 vio_subdev_qbuf_cont(struct vio_subdev *vdev, const struct frame_info
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_subdev_qbuf(struct vio_subdev *vdev, const struct frame_info *frameinfo)
 {
 	s32 ret = 0;
@@ -232,6 +234,7 @@ EXPORT_SYMBOL(vio_subdev_qbuf);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_subdev_dqbuf(struct vio_subdev *vdev, struct frame_info *frameinfo)
 {
 	s32 ret = 0;
@@ -416,7 +419,7 @@ static u32 vio_check_pingpong_ring(struct vio_subdev *vdev)
 	u32 pingpong_ring = 0;
 	u64 flags = 0;
 	struct vio_framemgr *framemgr;
-	struct vio_frame *frame;
+	struct vio_frame *frame, *done_frame = NULL;
 	struct vio_node *vnode;
 
 	if (vdev->pingpong_ring == 1u) {
@@ -424,13 +427,15 @@ static u32 vio_check_pingpong_ring(struct vio_subdev *vdev)
 		framemgr = vdev->cur_fmgr;
 		vio_e_barrier_irqs(framemgr, flags);
 		if ((framemgr->queued_count[FS_REQUEST] + framemgr->queued_count[FS_PROCESS]) <= PINGPONG_RES_NUM) {
-			frame = peek_frame(framemgr, FS_PROCESS);
-			trans_frame(framemgr, frame, FS_COMPLETE);
+			done_frame = peek_frame(framemgr, FS_PROCESS);
+			trans_frame(framemgr, done_frame, FS_COMPLETE);
 			frame = peek_frame(framemgr, FS_COMPLETE);
 			trans_frame(framemgr, frame, FS_REQUEST);// trasnfer the oldest frame to request queue;
 			pingpong_ring = 1u;
 		}
 		vio_x_barrier_irqr(framemgr, flags);
+		if (done_frame != NULL)
+			update_frame(vdev, done_frame, 1u);
 		if (pingpong_ring == 1u) {
 			vio_drop_calculate(&vdev->fdebug, SW_DROP, &vnode->frameid);
 			osal_clear_bit((u32)VIO_NODE_SHOT, &vnode->state);
@@ -513,6 +518,7 @@ static void update_all_event(struct vio_subdev *vdev, enum FrameEventType event)
  * @brief Update frame information and do several information statistics;
  * @param[in] *vdev: point to struct vio_subdev instance;
  * @param[in] *frame: point to struct vio_frame instance;
+  * @param[in] pingpong: pingpong buffers update frame info;
  * @retval None
  * @param[out] None
  * @data_read None
@@ -522,7 +528,7 @@ static void update_all_event(struct vio_subdev *vdev, enum FrameEventType event)
  * @callergraph
  * @design
  */
-static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame)
+static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame, u32 pingpong)
 {
 	u32 frame_id;
 	void *metadata;
@@ -543,7 +549,8 @@ static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame)
 			sizeof(u32) * VIO_BUFFER_MAX_PLANES);
 
 	vio_set_stat_info(vnode->flow_id, vnode->id, STAT_FE, frame_id);
-	vio_fps_calculate(&vdev->fdebug, &vnode->frameid);
+	if (pingpong == 0u)
+		vio_fps_calculate(&vdev->fdebug, &vnode->frameid);
 	vio_check_delay_time(vdev, &vnode->frameid);
 
 	metadata = vio_get_metadata(vnode->flow_id, frame_id);
@@ -594,6 +601,7 @@ static u32 vio_check_frame_drop(struct vio_subdev *vdev)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_done(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -622,7 +630,7 @@ void vio_frame_done(struct vio_subdev *vdev)
 			pingpong_ring = vio_check_pingpong_ring(vdev);
 			if (pingpong_ring == 1u)
 				return;
-			update_frame(vdev, frame);
+			update_frame(vdev, frame, 0u);
 		}
 
 		vio_e_barrier_irqs(framemgr, flags);
@@ -666,6 +674,7 @@ EXPORT_SYMBOL(vio_frame_done);
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_ndone(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -725,11 +734,12 @@ EXPORT_SYMBOL(vio_frame_ndone);
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_frame_predone(struct vio_subdev *vdev, u32 pre)
 {
 	u64 flags = 0;
 	u32 count;
-	enum FrameEventType event;
+	enum FrameEventType event = 0;
 	struct vio_framemgr *framemgr;
 	struct vio_frame *frame;
 	struct vio_node *vnode;

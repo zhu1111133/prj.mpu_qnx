@@ -29,10 +29,10 @@
 /*
  * Bits of the ptp_extts_request.flags field:
  */
-#define PTP_ENABLE_FEATURE (1<<0)
-#define PTP_RISING_EDGE    (1<<1)
-#define PTP_FALLING_EDGE   (1<<2)
-#define PTP_STRICT_FLAGS   (1<<3)
+#define PTP_ENABLE_FEATURE (1U<<0U)
+#define PTP_RISING_EDGE    (1U<<1U)
+#define PTP_FALLING_EDGE   (1U<<2U)
+#define PTP_STRICT_FLAGS   (1U<<3U)
 #define PTP_EXTTS_EDGES    (PTP_RISING_EDGE | PTP_FALLING_EDGE)
 
 /*
@@ -54,9 +54,9 @@
 /*
  * Bits of the ptp_perout_request.flags field:
  */
-#define PTP_PEROUT_ONE_SHOT		(1<<0)
-#define PTP_PEROUT_DUTY_CYCLE		(1<<1)
-#define PTP_PEROUT_PHASE		(1<<2)
+#define PTP_PEROUT_ONE_SHOT		(1U<<0U)
+#define PTP_PEROUT_DUTY_CYCLE		(1U<<1U)
+#define PTP_PEROUT_PHASE		(1U<<2U)
 
 /*
  * flag fields valid for the new PTP_PEROUT_REQUEST2 ioctl.
@@ -159,6 +159,7 @@ struct ptp_sys_offset_extended {
 };
 
 struct ptp_sys_offset_precise {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct ptp_clock_time device;
 	struct ptp_clock_time sys_realtime;
 	struct ptp_clock_time sys_monoraw;

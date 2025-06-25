@@ -98,7 +98,7 @@
 		"stdin=serial\0" 				\
 		"stderr=serial\0"				\
 		"scriptaddr=0xA8200000\0"     \
-		"fdt_addr_r=0xF0000000\0"		\
+		"fdt_addr_r=0xABA00000\0"		\
 		"xen_addr_r=0x8a000000\0"		\
 		"kernel_addr_r=0x89000000\0"  \
 		"domu1_addr_r=0x8f000000\0"	\
@@ -197,5 +197,19 @@
 #define UBOOT_IMAGE_ADDR IMAGE_BASE + 0xb200000
 #define OPTEE_IMAGE_ADDR IMAGE_BASE + 0x2000000
 #define BL31_DTB_ADDR IMAGE_BASE + 0xb000000
+
+#ifdef CONFIG_HB_SEC_ENHANCE
+#define HB_FIREWALL_REGION_COUNT   64U
+
+#define DDR0_FW            0x3B070000U
+#define DDR1_FW            0x3D070000U
+#define DDR2_FW            0x3F070000U
+#define UBOOT_CODE_BASE    0xAB200000U
+#define UBOOT_CODE_SIZE    0x200000U
+
+#define VDSP0_TCM_FW       0x35060000U
+#define SPL_CODE_BASE      0x8000000U
+#define SPL_CODE_SIZE      0x30000U
+#endif
 
 #endif

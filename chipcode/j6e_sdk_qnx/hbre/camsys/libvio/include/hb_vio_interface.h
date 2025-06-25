@@ -15,7 +15,6 @@ extern "C" {
 #include "hb_camera_data_info.h"
 #include "hb_vin_data_info.h"
 #include "hb_vpm_data_info.h"
-#include "bosch_vio_interface.h"
 
 #define MULTI_FLAG_PATH \
 	"/sys/module/hobot_vio_common/parameters/vio_mp_en" /**< vio server multi-process config file path  @NO{S09E06C01U} */

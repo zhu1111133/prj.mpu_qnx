@@ -29,5 +29,6 @@
 #define __AARCH64_FAULT_H_INCLUDED
 
 #define FLTNOFPU	(_FIRST_CPU_FAULT+0) 	/* No Floating Point Device */
+#define FLTFPAC 	(_FIRST_CPU_FAULT+1) 	/* Pointer Authentication Failure */
 
 #endif /* __AARCH64_FAULT_H_INCLUDED */

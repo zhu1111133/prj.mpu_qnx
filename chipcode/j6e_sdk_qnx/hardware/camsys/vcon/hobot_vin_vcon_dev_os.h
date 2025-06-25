@@ -23,13 +23,9 @@
 #include "osal.h"
 
 typedef struct vin_vcon_os_dev {
-#if defined __linux__
 	dev_t                  devno;
 	struct platform_device *pdev;
-#elif defined __QNX__
-	dev_t                  devno;
-	struct platform_device *pdev;
-#endif
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } os_dev_t;
 
 

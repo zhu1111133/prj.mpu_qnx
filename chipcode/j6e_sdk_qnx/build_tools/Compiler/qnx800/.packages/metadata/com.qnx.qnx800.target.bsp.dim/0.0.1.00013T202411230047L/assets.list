@@ -1,0 +1,7 @@
+AssetDescriptor.json
+target/qnx/x86_64/sbin/dim.sym
+target/qnx/x86_64/sbin/dim
+target/qnx/x86_64/lib/libdim.a
+target/qnx/aarch64le/lib/libdim.a
+target/qnx/usr/include/sys/dim.h
+META-INF/buildinfo

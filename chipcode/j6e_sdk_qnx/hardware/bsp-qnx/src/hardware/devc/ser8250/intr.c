@@ -19,6 +19,24 @@
 
 
 #include "proto.h"
+#include "hobot_diag.h"
+
+void error_recover(DEV_8250* dev)
+{
+    uintptr_t* port = dev->port;
+    int busy = 0, wait = 0;
+
+    write_8250(port[REG_MC], read_8250(port[REG_MC]) | 0x10);
+    busy = read_8250(port[REG_USR]) & 0x01;
+    while (busy && wait < 10) {
+        usleep(1000);
+        dw8250_clear_fifos(dev);
+        dw8250_reinit_fifos(dev);
+        busy = read_8250(port[REG_USR]) & 0x01;
+        wait++;
+    }
+    write_8250(port[REG_MC], read_8250(port[REG_MC]) & ~(0x10));
+}
 
 /*
  * Process data in a line status register
@@ -44,6 +62,7 @@ process_lsr(DEV_8250 *dev, const unsigned char lsr)
 			key |= TTI_OVERRUN;
 		} else if(lsr & LSR_FE) {
 			key |= TTI_FRAME;
+			error_recover(dev);
 		} else if(lsr & LSR_PE) {
 			key |= TTI_PARITY;
 		} else {
@@ -70,10 +89,18 @@ static void do_interrupts(struct dev_list* const list)
 			status = 0;
 
 			iir = read_8250(port[REG_II]) & 0x0Fu;
+
+#if defined(IRQMISMATCH_CHECK)
+			if (iir == 0) {
+			    diag_send_event_software(dev->module_id, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+			}
+#endif
+
 			switch(iir) {
 			case II_RX:		/* Receive data */
 			case II_RX_TO:	/* Receive data on recv timeout */
 #if defined(VARIANT_dw)
+				if(dev->dma_channel) break;
 				if(iir == II_RX_TO) {
 					if(!(read_8250(port[REG_LS]) & (LSR_RXRDY | LSR_BI))) {
 						/* Rx timeout but no data in the fifo. Dummy read from the fifo to
@@ -95,6 +122,7 @@ static void do_interrupts(struct dev_list* const list)
 				 * to clear the LS interrupt we must read out all of the characters
 				 * in the FIFO until we find and handle the erronous character.
 				 */
+				if(dev->dma_channel) break;
 				while((lsr = (unsigned char)read_8250(port[REG_LS])) & LSR_RXRDY) {
 					c = read_8250(port[REG_RX]);
 					c |= process_lsr(dev, lsr);

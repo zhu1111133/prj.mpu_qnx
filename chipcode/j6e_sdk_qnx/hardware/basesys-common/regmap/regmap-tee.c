@@ -140,8 +140,6 @@ static hobot_invoke_fn *get_invoke_func(struct device_node *np)
 		return hobot_smccc_hvc;
 	else if (0 == strcmp("smc", method))
 		return hobot_smccc_smc;
-	else
-		return hobot_smccc_smc;
 
 	pr_warn("invalid \"method\" property: %s\n", method);
 	// coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
@@ -150,6 +148,23 @@ static hobot_invoke_fn *get_invoke_func(struct device_node *np)
 	return ERR_PTR(-EINVAL);
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief chck regmap tee register bits.
+ *
+ * @param[in] reg_bits: register bit length
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -163,6 +178,23 @@ static int regmap_tee_regbits_check(size_t reg_bits)
 	}
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief get the minimal stride for regmap tee.
+ *
+ * @param[in] val_bits: register bit length
+ *
+ * @retval ">=0": regmap stride
+ * @retval "<0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -181,6 +213,25 @@ static int regmap_tee_get_min_stride(size_t val_bits)
 	return min_stride;
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief write 32bits register value through regmap.
+ *
+ * @param[in] ctx: regmap tee context
+ * @param[in] reg: the register to write
+ * @param[in] val: write value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -198,6 +249,25 @@ static void regmap_tee_write32le(struct regmap_tee_context *ctx,
 		      (int32_t)res.a0);
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief write register value through regmap.
+ *
+ * @param[in] context: regmap tee context
+ * @param[in] reg: the register to write
+ * @param[in] val: write value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -211,6 +281,25 @@ static int regmap_tee_write(void *context, unsigned int reg, unsigned int val)
 	return 0;
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief read tee 32bits register value through regmap.
+ *
+ * @param[in] ctx: regmap tee context
+ * @param[in] reg: the register to read
+ * @param[out] val: read value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -230,6 +319,25 @@ static unsigned int regmap_tee_read32le(struct regmap_tee_context *ctx,
 	return (unsigned int)res.a1;
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief read tee register value through regmap.
+ *
+ * @param[in] context: regmap tee context
+ * @param[in] reg: the register to read
+ * @param[out] val: read value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -243,6 +351,26 @@ static int regmap_tee_read(void *context, unsigned int reg, unsigned int *val)
 	return 0;
 }
 
+/**
+ * @NO{S18E15C01U}
+ * @ASIL{B}
+ * @brief update tee 32bits register value through regmap.
+ *
+ * @param[in] ctx: regmap tee context
+ * @param[in] reg: the register to update
+ * @param[in] mask: update mask
+ * @param[in] val: udpate value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -264,6 +392,26 @@ static unsigned int regmap_tee_update_bits32le(struct regmap_tee_context *ctx,
 	return (unsigned int)res.a1;
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief update tee register value through regmap.
+ *
+ * @param[in] context: regmap context
+ * @param[in] reg: the register to update
+ * @param[in] mask: update mask
+ * @param[in] val: udpate value
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -278,6 +426,17 @@ static int regmap_tee_update_bits(void *context, unsigned int reg,
 	return 0;
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief free the regmap tee context
+ *
+ * @param[in] context: regmap tee context
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -296,9 +455,26 @@ static const struct regmap_bus regmap_tee = {
 	.val_format_endian_default = REGMAP_ENDIAN_LITTLE,
 };
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief Initialise regmap tee
+ *
+ * @param[in] dev: Device that will be interacted with
+ * @param[in] np: Device Tree Node that will be interacted with
+ * @param[in] regs: register to operate
+ * @param[in] config: regmap config information
+ *
+ * @return regmap tee context
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static struct regmap_tee_context *
 regmap_tee_gen_context(struct device *dev, struct device_node *np,
 		       void __iomem *regs, const struct regmap_config *config)
@@ -435,6 +611,22 @@ err_free:
 	return ERR_PTR(ret);
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief Initialise regmap tee
+ *
+ * @param[in] dev: Device that will be interacted with
+ * @param[in] np: Device Tree Node that will be interacted with
+ * @param[in] regs: Pointer to memory-mapped IO region
+ * @param[in] config: regmap config information
+ *
+ * @return the structure of regmap, return NULL when failure
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
@@ -458,6 +650,24 @@ struct regmap *__regmap_init_tee(struct device *dev, struct device_node *np,
 			     lock_name);
 }
 
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief Initialise regmap tee
+ *
+ * @param[in] dev: Device that will be interacted with
+ * @param[in] np: Device Tree Node that will be interacted with
+ * @param[in] regs: Pointer to memory-mapped IO region
+ * @param[in] config: regmap config information
+ * @param[in] lock_key: key of the lock
+ * @param[in] lock_name: name of the lock
+ *
+ * @return the structure of regmap, return NULL when failures
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01

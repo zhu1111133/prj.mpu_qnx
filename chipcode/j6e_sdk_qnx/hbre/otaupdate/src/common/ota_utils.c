@@ -216,7 +216,7 @@ int32_t get_file_lock(char *lock_file)
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (fcntl(lockfd, F_SETLK, &lock) == 0) {
-		OTA_LOGDEBUG("lock file %s successfully.\n", lock_file);
+		OTA_LOGINFO("lock file %s successfully.\n", lock_file);
 		g_lockfd = lockfd;
 		return 0;
 	} else {
@@ -283,6 +283,7 @@ int32_t put_file_lock(char *lock_file)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 int32_t get_system_version(const char *ver_path, char *verbuf)
 {
 	int32_t ver_len = 0;
@@ -691,6 +692,7 @@ int32_t ota_get_update_slot(void)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int32_t is_xxx_file(const char *file, const char *cmp_name)
 {
 	int32_t ret = 0;
@@ -714,7 +716,7 @@ int32_t is_xxx_file(const char *file, const char *cmp_name)
 		strsep(&buffer, "/");
 		if (buffer == NULL)
 			break;
-		strncpy(tmp, buffer, MAX_FILE_PTAH_LEN -1);
+		strncpy(tmp, buffer, MAX_FILE_PTAH_LEN - 1U);
 		i++;
 	}
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
@@ -730,7 +732,7 @@ int32_t is_xxx_file(const char *file, const char *cmp_name)
 		strsep(&buffer, ".");
 		if (buffer == NULL)
 			break;
-		strncpy(tmp, buffer, MAX_FILE_PTAH_LEN-1);
+		strncpy(tmp, buffer, MAX_FILE_PTAH_LEN - 1U);
 	}
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(p);
@@ -917,12 +919,10 @@ int32_t get_boot_mode()
 				*(p + i) = '\0';
 			}
 		}
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 		if (strcmp(p, "recovery") == 0) {
 			OTA_LOGINFO("recovery mode\n");
 			ret = (int32_t)RECOVERY_MODE;
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		} else if (strcmp(p, "normal") == 0) {
 			OTA_LOGINFO("normal mode\n");
 			ret = (int32_t)NORMAL_MODE;
@@ -936,6 +936,7 @@ exit:
 
 static int32_t get_config_values(const char *file_path, char *const ota_dir) {
     OTA_LOGDEBUG("runtime_config file path: %s\n", file_path);
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     FILE *file = fopen(file_path, "r");
     if (NULL == file) {
         OTA_LOGINFO("warning runtime_config not opend\n");

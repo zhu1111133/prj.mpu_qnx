@@ -27,6 +27,7 @@ BPULIST=aarch64 stl
 EXCLUDE_OBJS=bpu_core_hp_linux.o bpu_core_linux.o bpu_debug_linux.o bpu_drv_linux.o bpu_ctrl_linux.o
 EXCLUDE_OBJS += bpu_fw_load_linux.o bpu_hw_io_linux.o
 EXCLUDE_OBJS += hb_mbox.o
+EXCLUDE_OBJS += bpu_debug_linux.o bpu_debug_qnx.o
 ifndef QRECURSE
 QRECURSE=recurse.mk
 ifdef QCONFIG

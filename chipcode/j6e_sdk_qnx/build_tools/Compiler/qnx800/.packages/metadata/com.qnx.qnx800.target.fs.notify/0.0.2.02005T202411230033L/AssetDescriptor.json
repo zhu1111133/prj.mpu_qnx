@@ -1,0 +1,151 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.notify/0.0.2.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1301",
+      "digestSHA512": "Ol6SvgMVAblZgDiLRydfV1ZRVu/9KKCrVo3aPQShHT4eZKQ9zV/ZnRxahFad+J2RUaDekMmGa394S+aO0WoUJg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.notify/0.0.2.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "541",
+      "digestSHA512": "yhH2ZDO+03uTVo90dgsNiVNSKKtzFNREbGafTsmPgCjUPWUwZhKwYY5ni8Rtn94/wbiO3fFNv7vsrVyABn4rnw=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fsnotify.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "14393",
+      "digestSHA512": "1/iK7w31ZS0cSSwTKpbB7Y1HJr+dmxNN8i094TYLLYnfvJhwgZKvPxWFk997yiISt8FN2Hz3C8KAWsM2ZAB9cA=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/inotify_ext.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "4423",
+      "digestSHA512": "tP0LyXzNFrG0l3ruvHhELv+Vla3CgMbp3usXiz2jilDWpre2juGsefTaQxHAslO+Irl6Ytp2ya8kkMoEXI5+vg=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/inotify.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "8667",
+      "digestSHA512": "bMEMvJTMc1DMk0GakNHWwa7050Dc4oji+GwQ8Oq6F6FMVTpTCeYzl1s0dK2Wut0m68hRz4YsltRFTJX4TLOC+A=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/fsevmgr.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "134448",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bcLYwOPW7BmRs3QL+pAnzbtKit2c2SvYPPZUVrD6vH4Jnbn2nLIN8+9y4Shj36o9whCjTCPmValmOdCO+PtVjw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/fsevmgr",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "35096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0Wvf1mQmTBL3RUkEUhJfdMxmc2BSI8tSaC90O2OT2t4XPUGHuZBCi0PkXswTb/fGNDX5ljziiJX9lP/WzQZ9Pw==",
+      "buildID": "c1394e4d55ef9352ca3ff1645741e6de",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/fsevmgr.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "136552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "f0eSulNsRwjQitl/+IWpM1rP5AIiaZjuzviavYnnzoInmjUMn3KiwzFq4VBtNqahRhE8kPwZ2nEvpn8CauTMew=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/fsevmgr",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "36544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8DsfM+H7EY6sXtlvHjZ0ZMYudvT8Aat1IfCLQf5OUMyWrKTc9VfCvxgkLEBwbmwnvecqd5966ipe3BopBN2FhA==",
+      "buildID": "9047ebf9b43223980a22d98371ebd877",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libfsnotify.so.1.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "215512",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pLhxLMc2v74KQWfNf+RHQ15hU7Xii6QkDIZdSA7B48DOrBR477CnzS9LLWPc7VX7Jy+IGlIZRSHbFp8Td5QpYA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libfsnotify.so.1",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "60136",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FLdgGB99zNQQSJ1VM7++UAh1NvUX9dv0rCCZFKi4suVYaD0RBRZ4ErwgOwjMKy8IfnovYSU8iPx+FG5lzd9BlA==",
+      "buildID": "89c11e8ceff22ac936d5100b16433255",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libfsnotify.so.1.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "216192",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "323ukgyp7fIKSo5r5GAi1Ln0jtiM7n57Ww5ZpOJERyYVw1FCwncmsz1XfsICjfp+XKhaeJMQiwfinYyuUUDM1A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libfsnotify.so.1",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "60896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Y3o/Hq7wWEUnMN5FhrEl22ZDjz29F1b5WytO+pya6GRaRICZ1F8lpa3LoF+2S5+BPIKnDK4yLyxhKlRI16pX4w==",
+      "buildID": "decdfec4414a8c577ff2267d6a1b4f51",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.notify/0.0.2.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libfsnotify.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "60064",
+      "linkto": "libfsnotify.so.1",
+      "digestSHA512": "B/Nmim8Tpk05wMhALjqIenzfUXgUB/pDlRWBMvDk+HqVRqVd+bV7rpc1frgSjNCE1DvUvfgMwoGBhqoMvpCe3g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libfsnotify.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "60824",
+      "linkto": "libfsnotify.so.1",
+      "digestSHA512": "B/Nmim8Tpk05wMhALjqIenzfUXgUB/pDlRWBMvDk+HqVRqVd+bV7rpc1frgSjNCE1DvUvfgMwoGBhqoMvpCe3g=="
+    }
+  ]
+}

@@ -8,6 +8,29 @@
 #include "crypto_accel.h"
 #include "aes_ecb.h"
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief ecb encryption and decryption
+ * 
+ * @param[in] ctx: aes context
+ * @param[in] mode: aes encryption or decryption mode 
+ * @param[in] input: the intput data
+ * @param[out] output: the output data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_read sample_data_read1: desc for sample_data_read1
+ * @data_updated sample_data_updated1: desc for sample_data_updated1
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int armce_aes_crypt_ecb(armce_aes_context *ctx, int mode,
 			  const unsigned char input[16],
 			  unsigned char output[16])

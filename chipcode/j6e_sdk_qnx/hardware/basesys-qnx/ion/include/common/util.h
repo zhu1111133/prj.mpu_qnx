@@ -16,9 +16,9 @@
 #define virt_to_page(ptr)		((struct page *)((unsigned long)ptr & ~(PAGE_SIZE - 1)))
 
 #define pfn_to_page(pfn)	    (struct page *)(PFN_PHYS(pfn))
-#define page_to_pfn(page)       ((unsigned long)page >> PAGE_SHIFT)
+#define page_to_pfn(page_num)       ((unsigned long)page_num >> PAGE_SHIFT)
 #define atomic_read(v)			(*v)
-#define nth_page(page,n)        pfn_to_page(page_to_pfn((page)) + (n))
+#define nth_page(page_num,n)        pfn_to_page(page_to_pfn((page_num)) + (n))
 
 //#define min(x, y)               ((x) < (y) ? (x) : (y))
 //#define max(x, y)               ((x) > (y) ? (x) : (y))
@@ -37,6 +37,25 @@ unsigned int _parse_integer_limit(const char *s, unsigned int base, unsigned lon
 				  size_t max_chars);
 unsigned int _parse_integer(const char *s, unsigned int base, unsigned long long *res);
 #endif
+
+static inline void cpu_relax(void)
+{
+	asm volatile("yield" ::: "memory");
+}
+
+static inline unsigned long cmpxchg(void *ptr, unsigned long old, unsigned long new)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	volatile atomic_ulong *tmp = (volatile atomic_ulong *)ptr;
+	unsigned long *p_old = &old;
+
+	if (atomic_compare_exchange_strong(tmp, p_old, new)) {
+		return old;
+	} else {
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		return *(unsigned long *)ptr;
+	}
+}
 
 
 #endif

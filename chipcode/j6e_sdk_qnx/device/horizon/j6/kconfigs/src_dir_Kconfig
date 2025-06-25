@@ -96,6 +96,10 @@ config SRC_DEVICE_CONFIG_DIR
 	string "project configuration files dir" if ADVANCE
 	default "${HR_TOP_DIR}/device/${HR_TARGET_VENDOR}/${HR_CHIP_DIR}"
 
+config PART_CRYPT_KEY_PATH
+    string "Partition keys path, all keys in this path"
+    default "${SRC_DEVICE_CONFIG_DIR}/secure_keys_files"
+
 config SRC_DEFCONFIG_CONFIG_DIR
 	string
 	string "defconfig dir" if ADVANCE
@@ -125,11 +129,6 @@ config SRC_ANDROID_TOOLS_DIR
 	string "android tools dir" if ADVANCE
 	default "${SRC_BUILD_TOOLS_DIR}/android_tools"
 
-config SRC_AVBTOOLS_DIR
-	string
-	string "avbtools dir" if ADVANCE
-	default "${SRC_ANDROID_TOOLS_DIR}/avb"
-
 config SRC_BUILD_IMAGE_DIR
 	string
 	string "build_image dir" if ADVANCE
@@ -139,6 +138,15 @@ config SRC_HOBOT_TOOLS_DIR
 	string
 	string "hobot tools dir" if ADVANCE
 	default "${SRC_BUILD_TOOLS_DIR}/hobot_tools"
+
+config SRC_SECURE_TOOLS_DIR
+    string "secure tools dir"
+    default "${SRC_HOBOT_TOOLS_DIR}/secure_tools/"
+
+config SRC_AVBTOOLS_DIR
+	string
+	string "avbtools dir" if ADVANCE
+	default "${SRC_SECURE_TOOLS_DIR}/avb"
 
 config SRC_KBUILD_TOOLS_DIR
 	string

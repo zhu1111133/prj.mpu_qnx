@@ -3,11 +3,12 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-LIBS+=drvr of regmap interrupt fusa-driver
+LIBS+=drvr of regmap interrupt fusa-driver qh slog2
 NAME=watchdog
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS = -g -DCONFIG_HOBOT_FCHM_FUSA -DCONFIG_HOBOT_STL_WATCHDOG
+CCFLAGS+= -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"watchdog\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

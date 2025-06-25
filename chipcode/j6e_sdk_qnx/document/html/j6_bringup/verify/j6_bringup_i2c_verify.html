@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -372,6 +372,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -547,21 +554,25 @@ hardware/basesys-qnx/i2c/hobot-j6i2c-master.c<span class="w"> </span><span class
 </tbody>
 </table>
 <p><strong>DTS设备节点配置</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/*hobot-drivers/kernel-dts/hobot-j6e-matrix.dts*/
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/*hbbin/qnxdts/hobot-j6e-soc.dtsi*/
 i2c0:<span class="w"> </span>i2c@39420000<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span>power-domains<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>scmi_smc_pd<span class="w"> </span>PD_IDX_LSPERI_TOP&gt;<span class="p">;</span>
 <span class="w">      </span><span class="c1">#address-cells = &lt;1&gt;;</span>
 <span class="w">      </span><span class="c1">#size-cells = &lt;0&gt;;</span>
 <span class="w">      </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"snps,designware-i2c"</span><span class="p">;</span>
 <span class="w">      </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x39420000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;<span class="p">;</span>
-<span class="w">      </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>clk_240m&gt;<span class="p">;</span>
+<span class="w">      </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>scmi_clk<span class="w"> </span>CLK_MCU_IDX_TOP_PERI_I2C0&gt;<span class="p">;</span>
 <span class="w">      </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"apb_pclk"</span><span class="p">;</span>
 <span class="w">      </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>PERISYS_I2C0_INTR<span class="w"> </span>PERISYS_I2C0_INTR_TRIG_TYPE&gt;<span class="p">;</span>
-<span class="w">      </span>clock-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">400000</span>&gt;<span class="p">;</span><span class="w">  </span>//接口速率配置,支持100000/400000/1000000/3400000
+<span class="w">      </span>clock-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">400000</span>&gt;<span class="p">;</span>
+<span class="w">      </span>i2c-sda-hold-time-ns<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">50</span>&gt;<span class="p">;</span>
 <span class="w">      </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span>,<span class="w"> </span><span class="s2">"gpio"</span><span class="p">;</span>
 <span class="w">      </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_i2c0&gt;<span class="p">;</span>
 <span class="w">      </span>pinctrl-1<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_i2c0_gpio&gt;<span class="p">;</span>
 <span class="w">      </span>scl-gpios<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_port0<span class="w"> </span><span class="m">8</span><span class="w"> </span>GPIO_ACTIVE_HIGH&gt;<span class="p">;</span>
 <span class="w">      </span>sda-gpios<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_port0<span class="w"> </span><span class="m">9</span><span class="w"> </span>GPIO_ACTIVE_HIGH&gt;<span class="p">;</span>
+<span class="w">      </span>i2c-gpios<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">464</span><span class="w"> </span><span class="m">465</span>&gt;<span class="p">;</span>
+<span class="w">      </span>module-id<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;ModuleId_I2c0&gt;<span class="p">;</span>
 <span class="w">      </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
@@ -694,7 +705,7 @@ Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h<span class="w">  </span><span cl
 <p><strong>I2C使用</strong></p>
 <section id="id4">
 <h3 id="id4"><span class="section-number">3.3.2.1. </span>驱动层面配置<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>默认的I2C速率为400K，支持100k/400k/1M/3.4M四种速率，可通过I2c_PBcfg.c修改中相应i2c代码完成主从模式配置和速率修改。</p>
+<p>默认的I2C速率为400K，支持100k/400k/1M/3.4M四种速率，可通过修改I2c_PBcfg.c中相应i2c代码完成主从模式配置和速率修改。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>const<span class="w"> </span>I2c_ConfigType<span class="w"> </span>I2cConfig<span class="o">[</span><span class="m">2</span><span class="o">]</span><span class="w"> </span><span class="o">=</span>
 <span class="o">{</span>
 

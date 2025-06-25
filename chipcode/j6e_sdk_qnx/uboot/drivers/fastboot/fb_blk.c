@@ -794,6 +794,20 @@ static struct blk_desc *fb_blk_get_dev(char *response)
 	return block_dev;
 }
 
+static int32_t hb_gpt_extend(void)
+{
+	char cmd_buf[128] = {0};
+	int32_t ret = 0;
+	char *bootintf = env_get("bootintf");
+	char *bootdev = env_get("bootdev");
+
+	if (0 == (strncmp(bootintf, "mmc", sizeof("mmc"))) || 0 == (strncmp(bootintf, "scsi", sizeof("scsi")))) {
+		snprintf(cmd_buf, sizeof(cmd_buf),  "gpt extend %s %s", bootintf, bootdev);
+		ret = run_command(cmd_buf, 0);
+	}
+	return ret;
+}
+
  /**
   * @NO{S02E02C14}
   * @ASIL{B}
@@ -854,12 +868,9 @@ void fastboot_blk_flash_write(const char *cmd, void *download_buffer,
 			fastboot_fail("invalid GPT partition", response);
 			return;
 		}
-		if (write_mbr_and_gpt_partitions(dev_desc, download_buffer)) {
-			printf("%s: writing GPT partitions failed\n", __func__);
-			fastboot_fail("writing GPT partitions failed",
-				      response);
-			return;
-		}
+
+		hb_gpt_extend();
+
 		part_init(dev_desc);
 		printf("........ success\n");
 		fastboot_okay(NULL, response);

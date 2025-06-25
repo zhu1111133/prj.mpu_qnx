@@ -83,11 +83,8 @@ else
 	fi
 fi
 
-COPY_SUDO=sudo
-
 # If no copy destination is indicated, make one based on the vm type
 if [ "$OPT_COPY_DEST" = none ]; then
-	COPY_SUDO=
 	sed -e "s/__DISK_SIZE__/$DISK_SECTORS/" -e "s/__TYPE__/${OPT_TYPE}/" ${TOOL_DIR}/inputs/disk.vmdk >output/disk-${OPT_TYPE}.vmdk
 	DEST_FILE=output/disk-${OPT_TYPE}
 	if [ -n "$boot_part" -a -n  "$system_part" -a -n  "$data_part" ]; then
@@ -97,15 +94,16 @@ if [ "$OPT_COPY_DEST" = none ]; then
 else
 	DEST_FILE=$OPT_COPY_DEST
 
-	# We only want to use sudo for a device special file that the user does not
-	# have write access to.
-	if [ ! -e ${DEST_FILE} -o -f ${DEST_FILE} -o -w ${DEST_FILE} ]; then
-		COPY_SUDO=
-	elif [ "${HOST_UNAME}" = Linux ]; then
-		cat <<EOF
-It might be a good idea to set up udev rules so you can write to ${DEST_FILE}
-without using sudo.
+	# If the path exists but can't be written to, it is most likely a SD card.
+	# Output a helpful message on how to fix it (on Linux). On Windows, who knows?
+	if [ -b ${DEST_FILE} -a ! -w ${DEST_FILE} ]; then
+		if [ "${HOST_UNAME}" = Linux ]; then
+			cat <<EOF
+The path ${DEST_FILE} is not writable. If this is the path to an SD card, you
+should set up udev rules to give yourself write access when you insert the card.
 EOF
+			exit 1
+		fi
 	fi
 fi
 
@@ -157,7 +155,7 @@ fi
 if [ -n "${system_part}" -a ${SYS_GUID} = qtd -a "${OPT_PART_SIZES}" != full ]; then
 	QTD_SECTORS=`file_size output/system-qtd.part 512`
 	QTD_OFFSET=$((${BOOT_SECTORS} + ${SYS_SECTORS} + 1 - ${QTD_SECTORS}))
-	if ! ${COPY_SUDO} dd bs=512 if=output/system-qtd.part of=$DEST_FILE seek=$QTD_OFFSET conv=notrunc; then
+	if ! dd bs=512 if=output/system-qtd.part of=$DEST_FILE seek=$QTD_OFFSET conv=notrunc; then
 		echo "Failed to copy qtd metadata"
 		exit 1
 	fi
@@ -166,7 +164,7 @@ else
 fi
 
 diskimage=`which diskimage`
-if ! ${COPY_SUDO} ${diskimage} ${diskimage_options[@]} 2>output/diskimage.out; then
+if ! ${diskimage} ${diskimage_options[@]} 2>output/diskimage.out; then
 	grep -v chkqnx6fs output/diskimage.out
 	if grep -q 'Permission denied' output/diskimage.out; then
 		echo "Perhaps the device is read-only"

@@ -23,6 +23,7 @@
  * @var deserial_num
  * deserial device number
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t deserial_num = DESERIAL_NUM_DEFAULT;
 module_param(deserial_num, uint, 0644);
 
@@ -154,7 +155,7 @@ static int32_t deserial_fop_release(struct inode *pinode, struct file *pfile)
 	int32_t minor = (int32_t)iminor(pinode);
 	struct deserial_device_s *des = deserial_dev_by_minor(minor);
 	struct os_dev *dev = &des->osdev;
-	cur_pid = osal_get_pid();
+	cur_pid = (int32_t)osal_get_pid();
 
 	for (i = 0; (uint32_t)i < DESERIAL_LINK_NUM_MAX; i++) {
 		if (des->link[i].init_by_pid == cur_pid) {
@@ -168,7 +169,17 @@ static int32_t deserial_fop_release(struct inode *pinode, struct file *pfile)
 
 	return ret;
 }
+#ifdef __QNX__
+static int deserial_fop_unblock(struct inode *pinode, struct file *pfile)
+{
+	int32_t ret;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct deserial_device_s *des = (struct deserial_device_s *)pfile->private_data;
 
+	ret = deserial_device_unblock(des);
+	return ret;
+}
+#endif
 /**
  * @NO{S10E02C11I}
  * @ASIL{B}
@@ -194,14 +205,6 @@ static long deserial_fop_ioctl(struct file *pfile, uint32_t cmd, unsigned long a
 	struct deserial_device_s *des = (struct deserial_device_s *)pfile->private_data;
 
 	ret = deserial_device_ioctl(des, cmd, arg);
-	return ret;
-}
-
-static __poll_t deserial_fop_poll(struct file *pfile, struct poll_table_struct *wait)
-{
-	int32_t ret = 0;
-	struct deserial_device_s *des = (struct deserial_device_s *)pfile->private_data;
-	ret = deserial_device_poll(des, wait);
 	return ret;
 }
 
@@ -240,7 +243,9 @@ static int32_t deserial_miscdev_init(struct deserial_device_s *des)
 		.release = deserial_fop_release,
 		.unlocked_ioctl = deserial_fop_ioctl,
 		.compat_ioctl = deserial_fop_ioctl,
-		.poll = deserial_fop_poll,
+#ifdef __QNX__
+		.unblock = deserial_fop_unblock,
+#endif
 	};
 
 	snprintf(mdev->name, DESERIAL_NAME_LEN_MAX, "%s%d", DESERIAL_DEV_NAME, des->index);
@@ -360,6 +365,7 @@ static void deserial_dev_exit(struct deserial_device_s *des)
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+ //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t hobot_deserial_module_init(void)
 {
 	int32_t ret;
@@ -429,6 +435,8 @@ int32_t hobot_deserial_module_init(void)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void  hobot_deserial_module_exit(void)
 {
 	struct deserial_s *gdes = deserial_global();

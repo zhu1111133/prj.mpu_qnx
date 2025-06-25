@@ -115,13 +115,8 @@ Flags参数的使用（使用位操作符）:
 
 - RPMSG_F_NONBLOCK 非阻塞式传输
 
-- RPMSG_F_BLOCK_TIMEOUT 阻塞式传输时同时设置的超时时间（单位：ms）
+- RPMSG_F_CRC_CHECK 支持CRC check
 
-- RPMSG_F_CB_RECV 基于callback的数据接收方式
-
-- RPMSG_F_QUEUE_RECV 基于queue的数据接收方式
-
-注意：如果是基于queue方式接收，callback参数为NULL。
 
 ..
 
@@ -490,13 +485,8 @@ Flags参数的使用（使用位操作符）:
 
 - RPMSG_F_NONBLOCK 非阻塞式传输
 
-- RPMSG_F_BLOCK_TIMEOUT 阻塞式传输时同时设置的超时时间（单位：ms）
+- RPMSG_F_CRC_CHECK 支持CRC check
 
-- RPMSG_F_CB_RECV 基于callback的数据接收方式
-
-- RPMSG_F_QUEUE_RECV 基于queue的数据接收方式
-
-注意：如果是基于queue方式接收，callback参数为NULL。
 
 ..
 
@@ -975,11 +965,11 @@ hb_ipcfhal_init
 
 【函数声明】
 
-``int32_t hb_ipcfhal_init(ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_init(ipcfhal_chan_t \*channel);
 
 【参数描述】
 
-- [IN] channel：ipcfhal通道
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1063,7 +1053,7 @@ hb_ipcfhal_getchan_byjson
 
 【函数声明】
 
-``int32_t hb_ipcfhal_getchan_byjson(const char *name, ipcfhal_chan_t *channel, const char *json_file);``
+int32_t hb_ipcfhal_getchan_byjson(const char \*name, ipcfhal_chan_t \*channel, const char \*json_file);
 
 【参数描述】
 
@@ -1100,7 +1090,7 @@ hb_ipcfhal_config
 
 【函数声明】
 
-``int32_t hb_ipcfhal_config(ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_config(ipcfhal_chan_t \*channel);
 
 【参数描述】
 
@@ -1131,7 +1121,7 @@ hb_ipcfhal_send
 
 【函数声明】
 
-``int32_t hb_ipcfhal_send(const uint8_t *data, int16_t length, ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_send(const uint8_t \*data, int16_t length, ipcfhal_chan_t \*channel);
 
 【参数描述】
 
@@ -1139,7 +1129,7 @@ hb_ipcfhal_send
 
 - [IN] length：发送的buffer长度
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1167,7 +1157,7 @@ hb_ipcfhal_recv
 
 【函数声明】
 
-``int32_t hb_ipcfhal_recv(uint8_t *data, int16_t length, int32_t timeout, ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_recv(uint8_t \*data, int16_t length, int32_t timeout, ipcfhal_chan_t \*channel);
 
 【参数描述】
 
@@ -1175,7 +1165,7 @@ hb_ipcfhal_recv
 
 - [IN] timeout：0 非阻塞, >0 阻塞超时ms, -1 阻塞.
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 - [OUT] data：接收的数据buffer
 
@@ -1206,11 +1196,11 @@ hb_ipcfhal_deinit
 
 【函数声明】
 
-``int32_t hb_ipcfhal_deinit(ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_deinit(ipcfhal_chan_t \*channel);
 
 【参数描述】
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1239,7 +1229,7 @@ hb_ipcfhal_trans_err
 
 【函数声明】
 
-``int32_t hb_ipcfhal_trans_err(int32_t err_code, char **err_str);``
+int32_t hb_ipcfhal_trans_err(int32_t err_code, char \*\*err_str);
 
 【参数描述】
 
@@ -1274,7 +1264,7 @@ hb_ipcfhal_get_version
 
 【函数声明】
 
-``int32_t hb_ipcfhal_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);``
+int32_t hb_ipcfhal_get_version(uint32_t \*major, uint32_t \*minor, uint32_t \*patch);
 
 【参数描述】
 
@@ -1310,11 +1300,11 @@ HorizonHal_IPCF_Init
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_Init(IPCFHAL_Channel *channel);``
+int32_t HorizonHal_IPCF_Init(IPCFHAL_Channel \*channel);
 
 【参数描述】
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1387,7 +1377,7 @@ HorizonHal_IPCF_GetChannelbyJson
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_GetChannelbyJson(const char *name, IPCFHAL_Channel *channel, const char *json_file);``
+int32_t HorizonHal_IPCF_GetChannelbyJson(const char \*name, IPCFHAL_Channel \*channel, const char \*json_file);
 
 【参数描述】
 
@@ -1424,11 +1414,11 @@ HorizonHal_IPCF_Config
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_Config(IPCFHAL_Channel *channel);``
+int32_t HorizonHal_IPCF_Config(IPCFHAL_Channel \*channel);
 
 【参数描述】
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1457,7 +1447,7 @@ HorizonHal_IPCF_Send
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_Send(const uint8_t *data, int16_t length, IPCFHAL_Channel *channel);``
+int32_t HorizonHal_IPCF_Send(const uint8_t \*data, int16_t length, IPCFHAL_Channel \*channel);
 
 【参数描述】
 
@@ -1465,7 +1455,7 @@ HorizonHal_IPCF_Send
 
 - [IN] length：发送的buffer长度
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1494,7 +1484,7 @@ HorizonHal_IPCF_Recv
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_Recv(uint8_t *data, int16_t length, int32_t timeout, IPCFHAL_Channel *channel);``
+int32_t HorizonHal_IPCF_Recv(uint8_t \*data, int16_t length, int32_t timeout, IPCFHAL_Channel \*channel);
 
 【参数描述】
 
@@ -1502,7 +1492,7 @@ HorizonHal_IPCF_Recv
 
 - [IN] timeout：0 非阻塞, >0 阻塞超时ms, -1 阻塞.
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 - [OUT] data：接收的数据buffer
 
@@ -1533,11 +1523,11 @@ HorizonHal_IPCF_Deinit
 
 【函数声明】
 
-``int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel *channel);``
+int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel \*channel);
 
 【参数描述】
 
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1564,13 +1554,13 @@ hb_ipcfhal_register_callback
 
 【函数声明】
 
-``int32_t hb_ipcfhal_register_callback(uint8_t *user_data, user_cb_t user_cb, ipcfhal_chan_t *channel);``
+int32_t hb_ipcfhal_register_callback(uint8_t \*user_data, user_cb_t user_cb, ipcfhal_chan_t \*channel);
 
 【参数描述】
 
 - [IN] user_data：用户数据
 - [IN] user_cb：用户回调函数
-- [IN] channel：channel信息
+- [IN] channel：ipcfhal channel信息
 
 ..
 
@@ -1630,7 +1620,7 @@ IPCFHAL注册回调函数，VDSP侧接收方式配置为回调方式；参数为
 核间通信IPCFHAL(Acore侧) API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:doc:`[参考 IPC API 介绍] <api_basic_ipcf>`
+参考 :doc:`IPC API 介绍 <api_basic_ipcf>`
 
 
 
@@ -2030,7 +2020,7 @@ hb_vdsp_get_version
 
 【函数声明】
 
-``int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);``
+int32_t hb_vdsp_get_version(uint32_t \*major, uint32_t \*minor, uint32_t \*patch);
 
 【参数描述】
 
@@ -2083,7 +2073,7 @@ hb_vdsp_init
 
 【函数声明】
 
-``int32_t hb_vdsp_init(int32_t dsp_id);``
+int32_t hb_vdsp_init(int32_t dsp_id);
 
 【参数描述】
 
@@ -2138,7 +2128,7 @@ hb_vdsp_deinit
 
 【函数声明】
 
-``int32_t hb_vdsp_deinit(int32_t dsp_id);``
+int32_t hb_vdsp_deinit(int32_t dsp_id);
 
 【参数描述】
 
@@ -2172,7 +2162,7 @@ hb_vdsp_start
 
 【函数声明】
 
-``int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char *pathname);``
+int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char \*pathname);
 
 【参数描述】
 
@@ -2350,7 +2340,7 @@ hb_vdsp_stop
 
 【函数声明】
 
-int32_t hb_vdsp_stop (int32_t dsp_id);
+int32_t hb_vdsp_stop(int32_t dsp_id);
 
 【参数描述】
 
@@ -2383,7 +2373,7 @@ hb_vdsp_get_status
 
 【函数声明】
 
-int32_t hb_vdsp_get_status (int32_t dsp_id, int32_t \*status);
+int32_t hb_vdsp_get_status(int32_t dsp_id, int32_t \*status);
 
 【参数描述】
 
@@ -2416,7 +2406,7 @@ hb_vdsp_reset
 
 【函数声明】
 
-int32_t hb_vdsp_reset (int32_t dsp_id);
+int32_t hb_vdsp_reset(int32_t dsp_id);
 
 【参数描述】
 
@@ -2509,7 +2499,7 @@ hb_vdsp_set_path
 
 【函数声明】
 
-int32_t hb_vdsp_set_path (int32_t dsp_id, const char* path);
+int32_t hb_vdsp_set_path(int32_t dsp_id, const char* path);
 
 【参数描述】
 
@@ -2648,7 +2638,7 @@ int32_t hb_vdsp_get_fd(int32_t dsp_id, int32_t \*retfd);
 【参数描述】
 
 - [IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1
-- [IN] retfd：vdsp设备fd句柄
+- [OUT] retfd：vdsp设备fd句柄
 
 ..
 
@@ -2712,7 +2702,7 @@ hb_vdsp_mem_alloc
 
 【函数声明】
 
-``int32_t hb_vdsp_mem_alloc(int32_t dsp_id, uint64_t size, int64_t flags, uint64_t *va, uint64_t *iova);``
+int32_t hb_vdsp_mem_alloc(int32_t dsp_id, uint64_t size, int64_t flags, uint64_t \*va, uint64_t \*iova);
 
 【参数描述】
 
@@ -2794,7 +2784,7 @@ hb_vdsp_mem_free
 
 【函数声明】
 
-``int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va);``
+int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va);
 
 【参数描述】
 
@@ -2829,7 +2819,7 @@ hb_vdsp_mmu_map
 
 【函数声明】
 
-``int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *iova);``
+int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*iova);
 
 【参数描述】
 
@@ -2956,7 +2946,7 @@ hb_vdsp_mmu_unmap
 
 【函数声明】
 
-``int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);``
+int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);
 
 【参数描述】
 

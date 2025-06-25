@@ -39,11 +39,11 @@ ifeq ($(HB_PKG_OTAUPDATE_RUNTIME_DEB), y)
 	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin
 	install $(OBJ_OUT) ${MODULE_RUNTIME_DIR}/usr/hobot/bin
 	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
-	install $(SRC_OTA_TOOLS_DIR)/keys/public_key.pem ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
+	install ${PART_CRYPT_KEY_PATH}/ota/public_key.pem ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
 endif
 ifeq ($(HB_PKG_OTAUPDATE_DEV_DEB), y)
 	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/bin
 	install $(OBJ_OUT) ${MODULE_DEV_DIR}/usr/hobot/bin
 	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/share/ota
-	install $(SRC_OTA_TOOLS_DIR)/keys/public_key.pem ${MODULE_DEV_DIR}/usr/hobot/share/ota
+	install ${PART_CRYPT_KEY_PATH}/ota/public_key.pem ${MODULE_DEV_DIR}/usr/hobot/share/ota
 endif

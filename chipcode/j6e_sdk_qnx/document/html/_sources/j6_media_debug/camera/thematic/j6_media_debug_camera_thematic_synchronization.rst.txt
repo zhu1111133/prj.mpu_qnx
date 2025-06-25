@@ -376,12 +376,6 @@ LPWM的配置由json完成，配置示例如下，更多可参考: :ref:`LPWM JS
         }
     }
 
-若使用trigger_mode为1，trigger_source为8，则使用ETH PPS0进行同步，为生效，还需执行如下命令使能：
-
-::
-
-   # eth0: 网口设备; index 0: PPS0; interval 1000000000: 1s.
-   ethtool hobot_gmac --set-flex-pps eth0 index 0 fpps on interval 1000000000
 
 .. _总结-1:
 

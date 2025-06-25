@@ -92,12 +92,19 @@ struct camsys_interface_ops {
 #if 1 // add back after other nodes added
 struct cim_interface_ops {
 	void (*get_frame_id)(struct vio_node *vnode, struct frame_id_desc *frameid);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	void (*cim_isp_write_reg)(uint32_t flow_id, uint32_t offset, uint32_t *value);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	s32 (*cim_isp_read_reg)(uint32_t flow_id, uint32_t offset, uint32_t *value);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	s32 (*cim_isp_update_calib_param)(uint32_t flow_id, uint32_t module_type, void *param);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	u64 (*cim_get_lpwm_timestamps)(uint32_t lpwm_chn);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	s32 (*cim_mipi_drop_notify)(uint32_t rx_index, uint32_t vc_mask);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	s32 (*cim_mipi_reset_notify)(uint32_t rx_index, uint32_t ipi_index);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	s32 (*cim_check_module_support)(uint32_t flow_id, uint32_t module_type);
 	s32 (*cim_sensor_pre_stop)(uint32_t flow_id);
 	s32 (*cim_sensor_pre_start)(uint32_t flow_id);

@@ -31,6 +31,7 @@
 
 #ifdef USE_MUTEX_IN_KERNEL_SPACE
 #elif defined(USE_SHARE_SEM_BT_KERNEL_AND_USER)
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void * MUTEX_HANDLE;
 #else
 typedef pthread_mutex_t MUTEX_HANDLE;
@@ -319,7 +320,7 @@ Int32 vdi_init(Int32 core_idx)
 			}
 		}
 	}
-	VLOG(TRACE, "%s product_code = 0x%lx.\n", FILE_TAG, vdi->product_code);
+	VLOG(TRACE, "%s product_code = 0x%x.\n", FILE_TAG, vdi->product_code);
 
 	if (vdi_allocate_common_memory(core_idx) < 0) {
 		VLOG(ERR, "%s Fail to get vpu common buffer from driver.\n", FILE_TAG);
@@ -643,7 +644,7 @@ hb_vpu_instance_pool_t *vdi_get_instance_pool(Int32 core_idx)
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-		vdb.virt_addr = (uint64_t)mmap(0, vdb.size, (uint32_t)PROT_READ | (uint32_t)PROT_WRITE, MAP_SHARED, vdb.fd, 0);
+		vdb.virt_addr = (uint64_t)mmap(0, vdb.size, (int)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE), MAP_SHARED, vdb.fd, 0);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (vdb.virt_addr == (uint64_t)MAP_FAILED) {
 			close(vdb.fd);
@@ -1706,7 +1707,8 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		map.size = vb->size;
 		if (vdi_map_ion_phys(core_idx, inst_idx, &map) == 0) {
 #else
-		map.fd = vb->fd;
+		/* Notes: using shareid to support API */
+		map.fd = vb->share_id;
 		if (vdi_map_ion_fd(core_idx, inst_idx, &map) == 0) {
 #endif
 			vb->iova = map.iova;
@@ -1914,7 +1916,8 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 	hb_vpu_ion_fd_map_t map = {0, };
 #endif
 #endif
-#if defined(J5) || defined(HOBOT_CODEC_NOT_SUPPORT_MAP_FD)
+#if defined(J5)
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	hb_vpu_ion_phys_map_t phys_map = {0, };
 #endif
 
@@ -1987,7 +1990,8 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		map.size = vb->size;
 		if (vdi_unmap_ion_phys(core_idx, &map) == 0) {
 #else
-		map.fd = vb->fd;
+		/* Notes: using shareid to support API */
+		map.fd = vb->share_id;
 		map.iova = vb->iova;
 		if (vdi_unmap_ion_fd(core_idx, &map) == 0) {
 #endif
@@ -2896,7 +2900,7 @@ Int32 vdi_unmap_ion_phys(Int32 core_idx, hb_vpu_ion_phys_map_t * unmap)
 Int32 vdi_set_enc_dec_pic_fifo(Int32 core_idx, CodecInst* instance)
 {
 	vdi_info_t *vdi;
-	Int32 ret = 0;
+	Int32 ret = 0, retry_cnt = 0;
 	hb_vpu_prio_enc_data_t enc_data = {0, };
 
 	vdi = vdi_get_vdi(core_idx);
@@ -2909,11 +2913,25 @@ Int32 vdi_set_enc_dec_pic_fifo(Int32 core_idx, CodecInst* instance)
 	enc_data.priority = (uint32_t)instance->cmd_prio;
 	enc_data.codecMode = instance->codecMode;
 	enc_data.core_idx = (uint32_t)instance->coreIdx;
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_ENC_DEC_PIC, (void *)&enc_data, sizeof(enc_data));
-	if (ret != 0) {
-		VLOG(ERR, "%s Fail to set enc prio([error=%s]).\n", FILE_TAG, strerror(errno));
+	while (retry_cnt < 10) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_ENC_DEC_PIC, (void *)&enc_data, sizeof(enc_data));
+		if (ret == 0) {
+			break;
+		} else if (ret == -ETIME) {
+			VLOG(WARN, "%s%02d Timeout set enc prio(ret=%d).\n", FILE_TAG, instance->instIndex, ret);
+			retry_cnt++;
+			continue;
+		} else {
+			VLOG(ERR, "%s%02d set enc prio fault(ret=%d).\n", FILE_TAG, instance->instIndex, ret);
+			break;
+		}
+	}
+
+	// Notes: execute cmd cmd even if retry timeout.
+	if ((ret != 0) && (ret != -ETIME)) {
+		VLOG(ERR, "%s%02d Failed to set enc prio(ret=%d).\n", FILE_TAG, instance->instIndex, ret);
 		return -1;
 	}
 

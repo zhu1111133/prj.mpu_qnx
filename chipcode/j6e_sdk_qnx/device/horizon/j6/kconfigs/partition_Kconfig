@@ -10,6 +10,22 @@ config GPT_RECOVERY_CONFIG
     string "partition recovery file"
     default "${SRC_GPT_CONFIG_DIR}/j6e-gpt-recovery.json"
 
+config GPT_SUB_CONFIG_TMP_FILE
+    string "sub partition temple file"
+    default "${SRC_GPT_CONFIG_DIR}/sub_config_tmp.json"
+
+config ENV_CONFIG_FILE
+    string "env config file"
+    default "${SRC_GPT_CONFIG_DIR}/part_env.json"
+
+config OTA_CONFIG_FILE
+    string "ota config file"
+    default "${SRC_GPT_CONFIG_DIR}/part_ota_cmd.json"
+
+config ENV_SECURE_CONFIG_FILE
+    string "env secure config file"
+    default "${PART_CRYPT_KEY_PATH}/secure_env.json"
+
 config HR_RUNTIME_CONFIG
 	string "runtime config"
 	default "${SRC_DEVICE_CONFIG_DIR}/runtime_config_files/j6e_evm_runtime_config"
@@ -25,62 +41,11 @@ config DM_VERIFY_ENABLE
 
 config PART_RECOVERY_ENABLE
     bool "enable recovery part"
-    default y if qnx
-    default n if gcc_9
-    default n if gcc_11
-    default n if gcc_12
-
-config BLK_SZ
-    int "BLK_SZ"
-    default 512
-
-config MMC_UFS_ERASE_SIZE
-    int "MMC_UFS_ERASE_SIZE"
-    default 524288
-
-config NOR_ERASE_SIZE
-    int "NOR_ERASE_SIZE"
-    default 32768
-
-config HYPER_ERASE_SIZE
-    int "HYPER_ERASE_SIZE"
-    default 262144
+    default n
 
 config NOR_IMG_HEADER_SUPPORT
     string "NOR_IMG_HEADER_SUPPORT"
     default "false"
-
-config NOR_IMG_SPLIT_SIZE
-    int "NOR_IMG_SPLIT_SIZE"
-    default 2097152
-
-config NOR_IMG_SIGN_SIZE
-    int "NOR_IMG_SIGN_SIZE"
-    default 2048
-
-config HOST_ANTIROLLBACK_VER
-    int "Host Antirollback Version"
-    default 0
-
-config PART_CRYPT_IA_MODE
-    int "Partition encryption Mode of image auth"
-    default 0
-
-config PART_KEYIMAGE_ENCRYPT_TYPE
-    string "Partition encryption type of keyimage"
-    default "aes128"
-
-config PART_SBL_ENCRYPT_TYPE
-    string "Partition encryption type of sbl"
-    default "aes256"
-
-config PART_BUILD_WITH_KMS_KEYS
-    string "is the build using kms keys,use y or n to config"
-    default "n"
-
-config TA_RESIGN_WITH_KMS
-    string "offline rebuild ta binaries with kms key,use y or n to config"
-    default "n"
 
 config PART_MISC_ENC_MODE
     string "Partition encryption mode of keyimage hsm fpt, oscca or fips"
@@ -92,63 +57,24 @@ config QTD_KEY_PATH
 
 config QTD_ENABLE
     string "enable QTD"
-    default "no"
+    default "yes"
 
 config FLASH_MODEL
     string "flash model"
     default "gd25"
 
-config PART_CRYPT_IA_KEY
-    string "Partition encryption key of image auth"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/ia_p256_private.pem"
-
 config PART_SIGN_KEY
     string "Partition Signature Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/ota_p256_private.pem"
+    default "${PART_CRYPT_KEY_PATH}/ota/ota_p256_private.pem"
 
-config PART_KEYIMAGE_HEADER_SM4_KEY
-    string "Partition of keyimage code encryption sm4 Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_sm4.key"
-
-config PART_KEYIMAGE_HEADER_AES_KEY
-    string "Partition of keyimage code encryption aes Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_aes128.key"
-
-config PART_KEYIMAGE_R_HEADER_SM4_KEY
-    string "Partition of keyimage code encryption sm4 Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_r_sm4.key"
-
-config PART_KEYIMAGE_R_HEADER_AES_KEY
-    string "Partition of keyimage code encryption aes Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_r_aes128.key"
-
-config PART_KEYIMAGE_OHP_HEADER_AES_KEY
-    string "Partition of keyimage code encryption aes Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_aes128_ohp.key"
-
-config PART_SBL_HEADER_SM4_KEY
-    string "Partition of sbl code encryption sm4 Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_sm4.key"
-
-config PART_SBL_HEADER_AES_KEY
-    string "Partition of sbl code encryption aes Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_aes256.key"
-
-config PART_SBL_R_HEADER_SM4_KEY
-    string "Partition of sbl code encryption sm4 Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_r_sm4.key"
-
-config PART_SBL_R_HEADER_AES_KEY
-    string "Partition of sbl code encryption aes Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_r_aes256.key"
 
 config PART_COMMON_HEADER_PRIV_KEY
     string "Partition of uboot header priv Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/spl_rsa_common_img_priv.pem"
+    default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_priv.pem"
 
 config PART_COMMON_HEADER_PUB_KEY
     string "Partition of uboot header priv Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/spl_rsa_common_img_pub.der.sign"
+    default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_pub.der.sign"
 
 endmenu
 
@@ -178,7 +104,7 @@ menu "kernel configuration"
 
 config KERNEL_MODULE_SIG_KEYS_NAME
     string "kernel module signature verification Key"
-    default "${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/module_signature"
+    default "${PART_CRYPT_KEY_PATH}/module_signature"
 
 endmenu
 

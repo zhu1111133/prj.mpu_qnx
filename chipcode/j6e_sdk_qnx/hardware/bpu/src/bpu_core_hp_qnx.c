@@ -30,6 +30,7 @@
 #define REG_BPU_SYS_REG_VERSION					(0x0100)
 #define READY_VAL								(0xABCD1234U)
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int16_t g_bpu_core_hp_idx = 0;
 
 /**
@@ -48,15 +49,15 @@ static int16_t g_bpu_core_hp_idx = 0;
  * @callergraph
  * @design
  */
-int32_t bpu_core_hp_probe(struct platform_device *pdev)
+static int32_t bpu_core_hp_probe(struct platform_device *pdev)
 {
     struct bpu_core_hp *core_hp;
 	struct resource *res;
 #ifdef ENABLE_QNX_SMMU_HP
 	int32_t ret = 0;
 #endif
-
-    core_hp = osal_kzalloc(sizeof(struct bpu_core_hp), OSAL_KMALLOC_KERNEL);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    core_hp = (struct bpu_core_hp *)osal_kzalloc(sizeof(struct bpu_core_hp), OSAL_KMALLOC_KERNEL);
     if (core_hp == NULL) {
        bpu_pr_err("bpu core hp probe failed\n");
        return -ENOMEM;
@@ -125,12 +126,12 @@ struct bpu_core_hp *bpu_core_hp_init(void)
 	struct platform_device *pdev = NULL;
 
 	pdev = qnx_drv_register_device("bpu_hp", "hobot,hobot-bpu-hp", bpu_core_hp_probe);
-	if (pdev == 0) {
+	if (pdev == NULL) {
 		bpu_pr_err("BPU Core hypervisor driver register failed\n");
 		return NULL;
 	}
-
-	return dev_get_drvdata(&pdev->dev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	return (struct bpu_core_hp *)dev_get_drvdata(&pdev->dev);
 }
 #if 0
 /**
@@ -570,9 +571,11 @@ int32_t bpu_core_hp_iommu_map(struct bpu_core *core, uint64_t raw_addr,
         return 0;
 	}
 #ifdef ENABLE_QNX_SMMU
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	ret = ion_iommu_map_ion_phys(core_hp->dev, raw_addr,
 			size, (dma_addr_t *)map_addr, IOMMU_READ | IOMMU_WRITE);
 #else
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	ret = ion_iommu_map_ion_phys(NULL, raw_addr,
 			size, (dma_addr_t *)map_addr, IOMMU_READ | IOMMU_WRITE);
 #endif

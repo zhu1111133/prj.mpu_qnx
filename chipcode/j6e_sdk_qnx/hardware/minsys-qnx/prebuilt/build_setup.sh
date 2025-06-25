@@ -40,7 +40,6 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/usr/sbin/ifwatchd $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/ip6addrctl $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/ndp $USR_PATH/sbin
-    cp $COMPILER_BIN_PATH/usr/sbin/tcpdump $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/traceroute $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/traceroute6 $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/sbin/pci-server $SBIN_PATH
@@ -60,6 +59,16 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/sbin/mkdosfs $SBIN_PATH
     cp $COMPILER_BIN_PATH/sbin/fsencrypt $SBIN_PATH
     cp $COMPILER_BIN_PATH/bin/slmctl $BIN_PATH
+    cp $COMPILER_BIN_PATH/usr/bin/valgrind $BIN_PATH
+    cp $COMPILER_BIN_PATH/usr/bin/valgrind-di-server $BIN_PATH
+    cp $COMPILER_BIN_PATH/usr/bin/valgrind-listener $BIN_PATH
+    cp -r $COMPILER_BIN_PATH/usr/lib/valgrind $LIB_PATH
+    cp $COMPILER_BIN_PATH/bin/setfacl $BIN_PATH
+    cp $COMPILER_BIN_PATH/bin/getfacl $BIN_PATH
+    cp $COMPILER_BIN_PATH/sbin/devb-ram $SBIN_PATH
+    if [ "${HR_TARGET_MODE}" = "debug" ]; then
+        cp $COMPILER_BIN_PATH/usr/sbin/tcpdump $USR_PATH/sbin
+    fi
 
     #lib
     mkdir -p $LIB_PATH/dll/
@@ -75,7 +84,7 @@ if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/devc-ser8250-dw $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/spi-dwc-hobotj6x $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/devs-dwceqos.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
+    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/lib/devs-dwceqos.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/mods-fdt.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/mods-phy_fdt.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/devb-ufs $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
@@ -94,39 +103,38 @@ if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/hobot-j6e.smmu $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/libdma-j6.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
     cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/smmuman $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
+    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
 else
     echo "not bsp-qnx"
 fi
 
-cp -v Makefile.dnm external/glm
-cp -v Makefile.dnm external/libdrm
-cp -v Makefile.dnm external/selinux
-cp -v Makefile.dnm external/vulkan_loader
-cp -v Makefile.dnm external/wayland
+cp Makefile.dnm external/glm
+cp Makefile.dnm external/libdrm
+cp Makefile.dnm external/selinux
+cp Makefile.dnm external/vulkan_loader
+cp Makefile.dnm external/wayland
 
-cp -v Makefile.dnm hbre/boot-utils
-cp -v Makefile.dnm hbre/cgroup
-cp -v Makefile.dnm hbre/hbutils/boardinfo
-cp -v Makefile.dnm hbre/hbutils/bpu_group_ratio
-cp -v Makefile.dnm hbre/hbutils/hrut_ipfull
-cp -v Makefile.dnm hbre/hbutils/hrut_mac
-cp -v Makefile.dnm hbre/hbutils/mcu_panic_dump
-cp -v Makefile.dnm hbre/hbutils/mcu_shell
-cp -v Makefile.dnm hbre/hbutils/pcie_tool
-cp -v Makefile.dnm hbre/hbutils/utility
-cp -v Makefile.dnm hbre/hbutils/veeprom
-cp -v Makefile.dnm hbre/hbutils/watchdog
-cp -v Makefile.dnm hbre/libhbpcie
-cp -v Makefile.dnm hbre/libhbpciehl
-cp -v Makefile.dnm hbre/libhsm-update
-cp -v Makefile.dnm hbre/libload-hbm
-cp -v Makefile.dnm hbre/libsystrace
-cp -v Makefile.dnm hbre/perflock
-cp -v Makefile.dnm hbre/stackdump
+cp Makefile.dnm hbre/boot-utils
+cp Makefile.dnm hbre/cgroup
+cp Makefile.dnm hbre/hbutils/bpu_group_ratio
+cp Makefile.dnm hbre/hbutils/hrut_ipfull
+cp Makefile.dnm hbre/hbutils/hrut_mac
+cp Makefile.dnm hbre/hbutils/mcu_panic_dump
+cp Makefile.dnm hbre/hbutils/mcu_shell
+cp Makefile.dnm hbre/hbutils/pcie_tool
+cp Makefile.dnm hbre/hbutils/veeprom
+cp Makefile.dnm hbre/hbutils/watchdog
+cp Makefile.dnm hbre/libhbpcie
+cp Makefile.dnm hbre/libhbpciehl
+cp Makefile.dnm hbre/libhsm-update
+cp Makefile.dnm hbre/libload-hbm
+cp Makefile.dnm hbre/libsystrace
+cp Makefile.dnm hbre/perflock
+cp Makefile.dnm hbre/stackdump
 
 # skip bpu building
-#cp -v Makefile.dnm hardware/bpu/
+#cp Makefile.dnm hardware/bpu/
 
-cp -v Makefile.dnm hardware/ide
+cp Makefile.dnm hardware/ide
 
 rm -f Makefile.dnm

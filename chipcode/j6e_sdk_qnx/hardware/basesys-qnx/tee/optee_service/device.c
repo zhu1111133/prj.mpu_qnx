@@ -77,8 +77,8 @@ static int get_devices(struct tee_context *ctx, u32 session,
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((ret < 0) || ((inv_arg.ret != TEEC_SUCCESS) &&
 			  (inv_arg.ret != TEEC_ERROR_SHORT_BUFFER))) {
-		osal_pr_err("PTA_CMD_GET_DEVICES invoke function err: %x\n",
-		       inv_arg.ret);
+		osal_pr_err("[%s:%d] PTA_CMD_GET_DEVICES invoke function err: %x\n",
+		       __func__, __LINE__, inv_arg.ret);
 		return -EINVAL;
 	}
 
@@ -207,7 +207,7 @@ static int __optee_enumerate_devices(u32 func)
 
 	device_shm = tee_shm_alloc_kernel_buf(ctx, shm_size);
 	if (IS_ERR(device_shm)) {
-		osal_pr_err("tee_shm_alloc_kernel_buf failed\n");
+		osal_pr_err("[%s:%d] tee_shm_alloc_kernel_buf failed\n", __func__, __LINE__);
 		rc = (int)(PTR_ERR(device_shm));
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_sess;
@@ -221,7 +221,7 @@ static int __optee_enumerate_devices(u32 func)
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	device_uuid = tee_shm_get_va(device_shm, 0);
 	if (IS_ERR(device_uuid)) {
-		osal_pr_err("tee_shm_get_va failed\n");
+		osal_pr_err("[%s:%d] tee_shm_get_va failed\n", __func__, __LINE__);
 		rc = (int)(PTR_ERR(device_uuid));
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_shm;

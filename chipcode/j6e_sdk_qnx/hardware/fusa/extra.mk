@@ -4,6 +4,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/acore_heart/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/stl/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/hb_fusa_regmap/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/qnx/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/test/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../basesys-qnx/helper/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/common/src/
 

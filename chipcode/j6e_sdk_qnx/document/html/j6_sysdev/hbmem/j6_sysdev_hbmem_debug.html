@@ -46,7 +46,7 @@
   
   
   
-    <title>9.4. debug信息</title>
+    <title>10.4. debug信息</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="9.5. FAQ" href="j6_sysdev_hbmem_FAQ.html" />
-    <link rel="prev" title="9.3. 软件说明" href="j6_sysdev_hbmem_software.html" />
+    <link rel="next" title="10.5. FAQ" href="j6_sysdev_hbmem_FAQ.html" />
+    <link rel="prev" title="10.3. 软件说明" href="j6_sysdev_hbmem_software.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 9.4. debug信息 </span>
+          <span class="md-header-nav__topic"> 10.4. debug信息 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">9. </span>HBMEM</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">10. </span>HBMEM</a></li>
       </ul>
     </div>
   </nav>
@@ -261,26 +261,33 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">10. HBMEM</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_introduce.html" class="md-nav__link">9.1. 功能说明</a>
+      <a href="j6_sysdev_hbmem_introduce.html" class="md-nav__link">10.1. 功能说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_hardware.html" class="md-nav__link">9.2. 硬件信息</a>
+      <a href="j6_sysdev_hbmem_hardware.html" class="md-nav__link">10.2. 硬件信息</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_software.html" class="md-nav__link">9.3. 软件说明</a>
+      <a href="j6_sysdev_hbmem_software.html" class="md-nav__link">10.3. 软件说明</a>
       
     
     </li>
@@ -288,23 +295,25 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 9.4. debug信息 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.4. debug信息 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">9.4. debug信息</a>
+      <a href="#" class="md-nav__link md-nav__link--active">10.4. debug信息</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" class="md-nav__link">9.4. debug信息</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" class="md-nav__link">10.4. debug信息</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ion" class="md-nav__link">9.4.1. 如何查看当前ION内存分配情况</a>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">10.4.1. 如何查看当前ION内存分配情况</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">9.4.2. 如何直接读写内存</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">9.4.2.1. 直接写入内存</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3.1. 直接写入内存</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">9.4.2.2. 读取内存</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.2. 读取内存</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -316,14 +325,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#ion" class="md-nav__link">9.4.1. 如何查看当前ION内存分配情况</a>
+      <a href="#ion" class="md-nav__link">10.4.1. 如何查看当前ION内存分配情况</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">9.4.2. 如何直接读写内存</a>
+      <a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a>
       
     
     </li></ul>
@@ -332,7 +348,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_FAQ.html" class="md-nav__link">9.5. FAQ</a>
+      <a href="j6_sysdev_hbmem_FAQ.html" class="md-nav__link">10.5. FAQ</a>
       
     
     </li></ul>
@@ -341,56 +357,63 @@
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -428,6 +451,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -473,15 +503,17 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" class="md-nav__link">9.4. debug信息</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" class="md-nav__link">10.4. debug信息</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ion" class="md-nav__link">9.4.1. 如何查看当前ION内存分配情况</a>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">10.4.1. 如何查看当前ION内存分配情况</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">9.4.2. 如何直接读写内存</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">9.4.2.1. 直接写入内存</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3.1. 直接写入内存</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">9.4.2.2. 读取内存</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.2. 读取内存</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -497,25 +529,38 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="debug">
-<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root"><span class="section-number">9.4. </span>debug信息<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root"><span class="section-number">10.4. </span>debug信息<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug--page-root" title="Link to this heading">¶</a></h1>
 <p>Hbmem支持通过sys节点查询相关debug信息。</p>
 <section id="ion">
-<h2 id="ion"><span class="section-number">9.4.1. </span>如何查看当前ION内存分配情况<a class="headerlink" href="#ion" title="Link to this heading">¶</a></h2>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/all_heap_info
+<h2 id="ion"><span class="section-number">10.4.1. </span>如何查看当前ION内存分配情况<a class="headerlink" href="#ion" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/ion_cma
+cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/cma_reserved
+cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/carveout
+cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/all_heap_info
+</pre></div>
+</div>
+</section>
+<section id="fd">
+<h2 id="fd"><span class="section-number">10.4.2. </span>如何查看与改变当前驱动进程fd的上限<a class="headerlink" href="#fd" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#查看当前ion进程的fd上限值</span>
+cat<span class="w">  </span>/sys/kernel/debug/ion/ion_ulimit
+
+<span class="c1">#修改当前ion进程的fd上限值为目标值</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">2000</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/debug/ion/ion_ulimit
 </pre></div>
 </div>
 </section>
 <section id="id1">
-<h2 id="id1"><span class="section-number">9.4.2. </span>如何直接读写内存<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">10.4.3. </span>如何直接读写内存<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="id2">
-<h3 id="id2"><span class="section-number">9.4.2.1. </span>直接写入内存<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<h3 id="id2"><span class="section-number">10.4.3.1. </span>直接写入内存<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>devmem<span class="w"> </span>0xE0000000<span class="w"> </span>0x12345678
 Read<span class="w"> </span>back:<span class="w"> </span><span class="nv">0xe0000000</span><span class="o">=</span>0x12345678
 </pre></div>
 </div>
 </section>
 <section id="id3">
-<h3 id="id3"><span class="section-number">9.4.2.2. </span>读取内存<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<h3 id="id3"><span class="section-number">10.4.3.2. </span>读取内存<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>devmem<span class="w"> </span>0xE0000000
 <span class="nv">0xe0000000</span><span class="o">=</span>0x12345678
 </pre></div>
@@ -534,7 +579,7 @@ Read<span class="w"> </span>back:<span class="w"> </span><span class="nv">0xe000
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_hbmem_software.html" title="9.3. 软件说明"
+            <a href="j6_sysdev_hbmem_software.html" title="10.3. 软件说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -543,17 +588,17 @@ Read<span class="w"> </span>back:<span class="w"> </span><span class="nv">0xe000
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">9.3. </span>软件说明 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">10.3. </span>软件说明 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_hbmem_FAQ.html" title="9.5. FAQ"
+            <a href="j6_sysdev_hbmem_FAQ.html" title="10.5. FAQ"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">9.5. </span>FAQ </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.5. </span>FAQ </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

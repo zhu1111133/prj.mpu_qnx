@@ -3,7 +3,7 @@
  *
  * @NO{S15E01C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2024 Horizon Robotics, Inc.
@@ -34,18 +34,19 @@ extern int scmi_proto_pd_power(struct scmi_protocol *proto, uint32_t id, bool po
 
 struct hb_scmi_server *scmi_smc_server = NULL;
 
-int smmu_power_on(struct hb_scmi_server *scmi_server)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int smmu_power_on(struct hb_scmi_server *scmi_server)
 {
 	struct scmi_protocol *scmi_proto;
-	struct scmi_drv *scmi_drv = NULL;
+	struct scmi_drv *scmi_driver = NULL;
 	int32_t proto_id = 0;
 	int ret = 0;
 
 	scmi_smc_server = scmi_server;
 
-	scmi_drv = scmi_server->scmi_drv;
-	proto_id = SCMI_PROTOCOL_POWER - SCMI_PROTOCOL_BASE;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_server->scmi_driver;
+	proto_id = (int)SCMI_PROTOCOL_POWER - (int)SCMI_PROTOCOL_BASE;
+	scmi_proto = &scmi_driver->proto[proto_id];
 
 	ret = scmi_proto_pd_power(scmi_proto, PD_IDX_BPU_CLUST0_TOP, true);
 	if (ret) {

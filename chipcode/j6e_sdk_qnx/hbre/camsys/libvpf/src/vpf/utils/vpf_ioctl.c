@@ -72,12 +72,32 @@
 #define DEBUG_BUF_SIZE 3072u
 
 #if defined __QNX__
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief vpf share memory buffer get
+ *
+ * @param[in] dev_fd: vnode channel fd
+ * @param[out] share_buf: vnode share memory buffer
+ * @param[in] size: share memory buffer size
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t vpf_node_get_shm_buffer(int32_t dev_fd, vpf_shm_buf_t *share_buf, uint32_t size)
 {
 	int32_t ret = 0;
 	struct _server_info info;
 
-	if (size == 0) {
+	if (size == 0u) {
 		share_buf->size = 0;
 		return 0;
 	}
@@ -85,31 +105,44 @@ int32_t vpf_node_get_shm_buffer(int32_t dev_fd, vpf_shm_buf_t *share_buf, uint32
 	if (share_buf == NULL) {
 		ret = HBN_STATUS_INVALID_NULL_PTR;
 		vpf_err("share_buf is null\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
 	if (ConnectServerInfo(0, dev_fd, &info) != dev_fd) {
 		vpf_err("get ConnectServerInfo error\n");
 		ret = -EBADF;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
-
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason  SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	share_buf->shm_fd = shm_open(SHM_ANON, O_RDWR | O_CREAT | O_TRUNC, 0600);
 	if (share_buf->shm_fd == -1) {
 		ret = -HBN_STATUS_SYSFS_OPEN_FAIL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
-	ret = ftruncate(share_buf->shm_fd, size);
-	share_buf->buf = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, share_buf->shm_fd, 0);
+	ret = ftruncate(share_buf->shm_fd, (off_t)size);
+//coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason  SYSSW_V_4.12_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	share_buf->buf = mmap(NULL, size, (uint32_t)(PROT_READ | PROT_WRITE), MAP_SHARED, share_buf->shm_fd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
 	if (share_buf->buf == MAP_FAILED) {
 		vpf_err("alloc memory failed.\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto mmap_err;
 	}
-	share_buf->size = size;
+	share_buf->size = (int32_t)size;
 
 	ret = shm_create_handle(share_buf->shm_fd, info.pid, O_RDWR, &share_buf->handle, 0);
 	if (ret != 0) {
 		vpf_err("shm_create_handle error peer pid %d .\n", info.pid);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto handle_err;
 	}
 	share_buf->use_shm = 1;
@@ -117,19 +150,37 @@ int32_t vpf_node_get_shm_buffer(int32_t dev_fd, vpf_shm_buf_t *share_buf, uint32
 	return ret;
 
 handle_err:
-	munmap(share_buf->buf, size);
+	munmap(share_buf->buf, (size_t)size);
 mmap_err:
 	close(share_buf->shm_fd);
 err:
 	return ret;
 }
 
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief vpf share memory buffer put
+ *
+ * @param[in] share_buf: vnode share memory buffer
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t vpf_node_put_shm_buffer(vpf_shm_buf_t *share_buf)
 {
 	int ret = 0;
 	if (share_buf->size == 0)
 		return 0;
-	ret = munmap(share_buf->buf, share_buf->size);
+	ret = munmap(share_buf->buf, (size_t)share_buf->size);
 	if (ret != 0) {
 		vpf_err("share buffer %p munmap error\n", share_buf->buf);
 	}
@@ -1036,8 +1087,8 @@ osal_static void vio_dbg_log_show(int32_t fd, uint32_t id)
 	ext_ctrl.arg = buf;
 
 #if defined __QNX__
-	ext_ctrl.data_size = DEBUG_BUF_SIZE;
-	ret = vpf_node_get_shm_buffer(fd, &ext_ctrl.shm_buf, ext_ctrl.data_size);
+	ext_ctrl.data_size = (int32_t)DEBUG_BUF_SIZE;
+	ret = vpf_node_get_shm_buffer(fd, &ext_ctrl.shm_buf, (uint32_t)ext_ctrl.data_size);
 	if(ret != 0 ) {
 		vpf_err("vpf_node_get_shm_buffer error, %d\n", ret);
 		return;
@@ -1094,6 +1145,8 @@ int32_t vio_dev_node_dqbuf_poll(int32_t fd, frame_desc_t *frame_desc, int32_t ti
 	}
 
 	pfds.fd = fd;
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
 	pfds.events = (short)((uint16_t)POLLIN | (uint16_t)POLLERR);
 	pfds.revents = 0;
 
@@ -1110,7 +1163,8 @@ int32_t vio_dev_node_dqbuf_poll(int32_t fd, frame_desc_t *frame_desc, int32_t ti
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
-
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (((uint16_t)pfds.revents & (uint16_t)POLLIN) != 0u) {
 		ret = vpf_ioc_dqbuf(fd, frame_desc);
 		if (ret < 0) {

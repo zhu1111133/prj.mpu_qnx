@@ -11,6 +11,7 @@
 #include "hobot_lpwm_dev_os.h"
 #include "hobot_vin_common.h"
 #include "hbn_vin_cfg.h"
+#include "pwm.h"
 
 #define LPWM_NAME		"hobot-lpwm"	/**< Name of lpwm */
 #define LPWM_CNUM		4U		/**< Core number of lpwm */
@@ -69,10 +70,15 @@ typedef enum chip_type {
  * @NO{S10E05C01}
  */
 struct hobot_lpwm_ins {
-	struct osctx		osctx;
+	// struct osctx		osctx;
+	struct pwm_chip		chip;			/**< Struct of pwm chip dev */
 	char			name[16];		/**< Name of lpwm */
+	struct clk		*lpwm_clk;			/**< Pointer of lpwm clock */
 	void __iomem		*base;			/**< The virtual address of base */
 	lpwm_chn_attr_t		lpwm_attr[LPWM_CNUM];	/**< Struct of lpwm attr */
+	struct pinctrl		*lpwm_pinctrl;		/**< Pointer of pinctrl */
+	struct pinctrl_state	*pins_default;		/**< Pointer of pinctrl state */
+	struct lpwm_chip_cdev	*lpwm_cdev;		/**< Pointer of char dev */
 	osal_atomic_t		rcount[LPWM_CNUM];	/**< request count */
 	osal_atomic_t		enable_cnt[LPWM_CNUM];	/**< enable count */
 	uint32_t			irq;			/**< Interrupt id */
@@ -80,6 +86,7 @@ struct hobot_lpwm_ins {
 	chip_type_t		utype;			/**< which sys occupy lpwm */
 	osal_mutex_t		con_lock;		/**< protect lpwm_attr */
 	osal_timer_t		swtrigger_timer;	/**< software trigger timer struct */
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	struct vio_callback_ops	*cim_cops;		/**< callback ops register by cim */
 	int32_t valid_chn[LPWM_CNUM];		// lpwm channel index 4.
 };

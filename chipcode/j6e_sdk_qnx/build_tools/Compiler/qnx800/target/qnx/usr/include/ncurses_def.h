@@ -15,8 +15,3 @@
 #include <ppc/ncurses_def.h>
 #endif
 #endif
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/build/ncurses_def.h $ $Rev: 3753 $")
-#endif

@@ -3,7 +3,7 @@
  *
  * @NO{S15E01C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2024 Horizon Robotics, Inc.

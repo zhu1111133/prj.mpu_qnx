@@ -278,7 +278,7 @@ struct gen_pool *gen_pool_create(int min_alloc_order, int nid)
 		pool->name = NULL;
         //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
         if (pthread_rwlock_init(&pool->rwlock, 0) != 0) {
-            osal_pr_err("gen pool rwlock init failed\n");
+            osal_pr_err("[%s:%d] gen pool rwlock init failed\n", __func__, __LINE__);
             return NULL;
         }
 	}
@@ -573,12 +573,13 @@ void *qnx_gen_pool_phys_to_virt(int fd, size_t size, phys_addr_t pa)
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
-    //coverity[misra_c_2012_rule_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     va = mmap(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED, fd, (off_t)pa);
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
     if (va == MAP_FAILED) {
-        osal_pr_err( "mmap_device_memory for physical address %lx failed", pa);
+        osal_pr_err("[%s:%d] mmap_device_memory for physical address %lx failed",
+                __func__, __LINE__, pa);
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
     }
 

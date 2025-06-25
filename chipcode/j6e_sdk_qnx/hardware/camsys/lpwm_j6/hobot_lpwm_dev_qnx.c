@@ -9,7 +9,7 @@
 #include "hobot_lpwm_hw_reg.h"
 #include "hobot_lpwm_dev.h"
 #include "hobot_lpwm_ops.h"
-#include "hobot_lpwm_ops_qnx.h"
+// #include "hobot_lpwm_ops_qnx.h"
 #include "qnx_cdev.h"
 #include <drvr/hwinfo.h>
 #include <hw/sysinfo.h>
@@ -50,6 +50,7 @@ struct hobot_lpwm_ins *lpwm_ins_ptr(uint32_t i_id)
  */
 static osal_timer_fn_ret_t swtig_timer_func(void *data)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02
 	osal_timer_t *hrt = (osal_timer_t *)data;
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
@@ -102,6 +103,7 @@ static struct vin_common_ops vin_lpwm_ops = {
 	.video_reset = lpwm_reset,
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 static const struct file_operations lpwm_cdev_ops = {
 	.owner          = THIS_MODULE,
 	.open           = lpwm_chip_open,
@@ -144,6 +146,15 @@ static int32_t lpwm_get_pinctrl(struct device *dev, struct hobot_lpwm_ins *lpwm)
 	}
 	return LPWM_RET_OK;
 }
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static const struct pwm_ops pwm_lite_ops = {
+	.request = hobot_lpwm_request,
+	.free	 = hobot_lpwm_free,
+	.apply	 = hobot_lpwm_apply,
+	.owner	 = THIS_MODULE,
+};
+
 
 /**
  * @NO{S10E05C01}
@@ -218,17 +229,16 @@ static int32_t lpwm_platform_init(struct platform_device *pdev, struct hobot_lpw
 	osal_mutex_init(&lpwm->con_lock);
 	lpwm->utype = INIT_STATE;
 	// qnx not support pwm chip now
-	//lpwm->osctx.chip.dev = &pdev->dev;
-	//lpwm->osctx.chip.ops = &pwm_lite_ops;
-	//lpwm->osctx.chip.npwm = LPWM_CNUM;
-	//lpwm->osctx.chip.base = -1;
+	lpwm->chip.dev = &pdev->dev;
+	lpwm->chip.ops = &pwm_lite_ops;
+	lpwm->chip.npwm = LPWM_CNUM;
+	lpwm->chip.base = -1;
 
 	return ret;
 }
 static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 {
 	int ret = LPWM_RET_OK;
-	struct device *devf = NULL;
 	struct lpwm_chip_cdev *lpwm_cdev = NULL;
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	lpwm_cdev = (struct lpwm_chip_cdev *)
@@ -247,9 +257,11 @@ static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 	ret = qnx_drv_register_ops_unlocked(&lpwm_cdev->chip_cdev, lpwm_cdev->name, 0, &lpwm_cdev_ops);
 	if (ret < 0) {
 		vio_err("register drv ops failed\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02
 		goto err_unregister;
 	}
-	lpwm->osctx.lpwm_cdev = lpwm_cdev;
+	lpwm->lpwm_cdev = lpwm_cdev;
 
 	return ret;
 err_unregister:
@@ -302,6 +314,7 @@ static ssize_t lpwm_interrupt_store(struct device *dev, struct device_attribute 
 	return (ssize_t)count;
 }
 //static DEVICE_ATTR_RW(lpwm_interrupt);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_01
 static DEVICE_ATTR(lpwm_interrupt, 0660, lpwm_interrupt_show, lpwm_interrupt_store);
 
 static ssize_t lpwm_config_info_show(struct device *dev,
@@ -328,6 +341,7 @@ static ssize_t lpwm_config_info_show(struct device *dev,
 	return (ssize_t)len;
 }
 //static DEVICE_ATTR_RO(lpwm_config_info);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_01
 static DEVICE_ATTR(lpwm_config_info, 0660, lpwm_config_info_show, NULL);
 
 static ssize_t trigger_source_show(struct device *dev,
@@ -380,6 +394,7 @@ static ssize_t trigger_source_store(struct device *dev,
 	return (ssize_t)count;
 }
 //static DEVICE_ATTR_RW(trigger_source);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_01
 static DEVICE_ATTR(trigger_source, 0660, trigger_source_show, trigger_source_store);
 static struct attribute *debug_attributes[] = {
 	&dev_attr_lpwm_interrupt.attr,
@@ -433,10 +448,11 @@ struct cim_interface_ops cim_ops = {
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_lpwm_probe(struct platform_device *pdev)
 {
 	struct hobot_lpwm_ins *lpwm;
-	uint32_t ret = LPWM_RET_OK;
+	int32_t ret = LPWM_RET_OK;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
@@ -451,12 +467,12 @@ static int32_t hobot_lpwm_probe(struct platform_device *pdev)
 		return ret;
 	}
 	// qnx not support pwmchip framwork
-	//ret = pwmchip_add(&lpwm->osctx.chip);
-	//if (ret < 0) {
-	//	vio_err("[lpwm%d]%s Add to Linux pwm chip failed\n", lpwm->dev_idx, __func__);
-//co//verity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-	//	goto err_free_irq;
-	//}
+	ret = pwmchip_add(&lpwm->chip);
+	if (ret < 0) {
+		vio_err("[lpwm%d]%s Add to Linux pwm chip failed\n", lpwm->dev_idx, __func__);
+//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_free_irq;
+	}
 
 	ret = lpwm_sysfs_create(pdev, lpwm);
 	if (ret < 0) {
@@ -471,12 +487,15 @@ static int32_t hobot_lpwm_probe(struct platform_device *pdev)
 		return ret;
 	}
 	glpwm_chip[lpwm->dev_idx] = lpwm;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02
 	lpwm->cim_cops = vio_get_callback_ops(&cim_ops, VIN_MODULE, COPS_9);
 	vin_register_device_node(VIN_LPWM, &vin_lpwm_ops);
 
 	vio_info("[lpwm%d]%s Probe success\n", lpwm->dev_idx, __func__);
 	return ret;
 err_free_pwm:
+	pwmchip_remove(&lpwm->chip);
+err_free_irq:
 	osal_free((void *)lpwm);
 	lpwm = NULL;
 	return ret;
@@ -496,6 +515,7 @@ err_free_pwm:
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
 int hobot_lpwm_init(void)
 {
 	struct platform_device *pdev;
@@ -507,4 +527,22 @@ int hobot_lpwm_init(void)
 	}
 
 	return 0;
+}
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+void hobot_lpwm_exit(void)
+{
+	uint32_t i;
+	struct hobot_lpwm_ins *lpwm;
+	for (i = 0; i < LPWM_INUM; i++)
+	{
+		if (glpwm_chip[i] == NULL)
+			continue;
+		lpwm = glpwm_chip[i];
+		vio_info("[lpwm%d]%s Remove\n", lpwm->dev_idx, __func__);
+		glpwm_chip[lpwm->dev_idx] = NULL;
+		pwmchip_remove(&lpwm->chip);
+		osal_free((void *)lpwm);
+		lpwm = NULL;
+	}
 }

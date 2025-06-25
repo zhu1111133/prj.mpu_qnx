@@ -21,8 +21,22 @@
 
 #include "osal.h"
 
-#define VIDEO_RST 0
-#define MJPEG_RST 1
+#ifndef __QNX__
+#define VIDEOSYS_SUPPORT_PM
+#endif
+
+#define VIDEOSYS_MODULE_VPU 0U
+#define VIDEOSYS_MODULE_JPU 1U
+#define VIDEOSYS_MODULE_MAX 2U
+
+#ifdef __QNX__
+enum VIDEOSYS_STATE {
+	VIDEOSYS_STATE_READY = 0,
+	VIDEOSYS_STATE_BUSY,
+	VIDEOSYS_STATE_PRE_EXIT,
+	VIDEOSYS_STATE_EXITED,
+};
+#endif
 
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 struct videosys_stl_support {
@@ -44,10 +58,20 @@ struct videosys_dev {
 	void __iomem *base_reg;
 	resource_size_t regs_start;
 	resource_size_t regs_end;
-	struct regmap *regmaps;
-	osal_sem_t rst_sem;
+	// struct regmap *regmaps;
 	struct reset_control *vpu_rst;
 	struct reset_control *jpu_rst;
+	osal_sem_t rst_sem;
+
+#ifdef __QNX__
+	volatile uint32_t state;
+	osal_list_head_t client_list;
+	osal_sem_t client_sem;
+	uint32_t client_count[VIDEOSYS_MODULE_MAX];
+	uint32_t total_client_count;
+	osal_waitqueue_t client_exit_wait_q[VIDEOSYS_MODULE_MAX];
+#endif
+
 	/* fusa features */
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 	uint32_t set_err_testing;
@@ -73,5 +97,11 @@ struct videosys_stl_ops {
 
 int32_t videosys_set_module_reset(uint32_t module);
 int32_t hobot_videosys_module_init(void);
+int32_t hobot_videosys_register_submodule(void);
+#ifdef __QNX__
+int32_t videosys_register_client(uint32_t modules, int32_t tgid);
+int32_t videosys_unregister_client(uint32_t modules, int32_t tgid);
+int32_t videosys_complete_module_exit(uint32_t modules);
+#endif
 
 #endif//HOBOT_VIDEOSYS_DEV_H

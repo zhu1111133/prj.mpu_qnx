@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<?NLS TYPE="org.eclipse.help.toc"?>
-<toc label="System Analysis Toolkit User's Guide" topic="topic/samples.html"><topic label="Sample Programs" href="topic/samples.html"><topic label="Data-capture program" href="topic/samples_datacapture.html"/><topic label="Parser" href="topic/samples_parser.html"/></topic><topic label="Current Trace Events and Data" href="topic/kercall_table.html"><topic label="Interpreting the table" href="topic/kercall_table_Interpreting.html"/><topic label="Table of events" href="topic/kercall_table_Events.html"/></topic></toc>

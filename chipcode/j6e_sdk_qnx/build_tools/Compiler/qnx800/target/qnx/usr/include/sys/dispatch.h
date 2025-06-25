@@ -89,8 +89,6 @@ int select_detach(void *dpp, int fd);
 #define RESMGR_FLAG_ATTACH_OTHERFUNC	(_Pragma ("GCC warning \"RESMGR_FLAG_ATTACH_OTHERFUNC has been deprecated\"")	0x00000004)	/* other_func member is called for unhandled I/O messages */
 #define RESMGR_FLAG_CROSS_ENDIAN		0x00000008	/* Server handles cross-endian support - deprecated */
 
-#define RESMGR_FLAG_RCM					0x00000010	/* Server handles resource constraint mode */
-
 typedef struct _resmgr_attr {
 	unsigned					flags;			/* Flags in RESMGR_FLAG_xxx set */
 	unsigned					nparts_max;		/* Number of components to allocate for the IOV array */
@@ -123,9 +121,7 @@ int resmgr_detach_ctp(const dispatch_t *dpp, resmgr_context_t *ctp, const int id
 
 #define _NAME_FLAG_COF_SHIFT		(4)
 #define _NAME_FLAG_COF_CLOEXEC		(_NTO_COF_CLOEXEC     << _NAME_FLAG_COF_SHIFT)
-#define _NAME_FLAG_COF_INSECURE		(_NTO_COF_INSECURE    << _NAME_FLAG_COF_SHIFT)
 #define _NAME_FLAG_COF_NOEVENT		(_NTO_COF_NOEVENT     << _NAME_FLAG_COF_SHIFT)
-#define _NAME_FLAG_COF_REG_EVENTS	(_NTO_COF_REG_EVENTS  << _NAME_FLAG_COF_SHIFT)
 #define _NAME_FLAG_CALLER_FLAG_MASK	(_NTO_COF_MASK << _NAME_FLAG_COF_SHIFT)
 
 #define NAME_FLAG_ATTACH_GLOBAL		0x00000002		/* Attach a global name */

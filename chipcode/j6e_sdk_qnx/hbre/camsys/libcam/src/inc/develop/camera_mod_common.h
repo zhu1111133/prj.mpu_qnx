@@ -37,6 +37,7 @@ extern "C" {
  * @NO{S10E02C07}
  */
 typedef struct common_module_s {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	CAMERA_MODULE_HEADER;
 	void *module_fucs;
 } common_module_t;

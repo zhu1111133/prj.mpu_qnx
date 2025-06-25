@@ -269,6 +269,8 @@ static int32_t camera_debug_info_get_as_des(camera_handle_head_t *handle_head,
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t camera_debug_info_get_as_txs(camera_handle_head_t *handle_head,
 		int32_t *l_index, camera_debug_i2c_info_t *i2c_info)
 {
@@ -287,7 +289,10 @@ static int32_t camera_debug_info_get_as_txs(camera_handle_head_t *handle_head,
 	vin = &htxs->vin_attr;
 	vcon = &vin->vcon_attr;
 
-	*l_index = VIN_ATTR_TO_TXSER_INDEX(vin);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	*l_index = (int32_t)VIN_ATTR_TO_TXSER_INDEX(vin, tcfg->bus_select);
 	if ((tcfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & (uint32_t)VCON_ATTR_V_BUS_MAIN) != 0U))
 		i2c_info->bus = (uint8_t)vcon->bus_main;
 	else if ((tcfg->bus_select != 0U) && (((uint32_t)vcon->attr_valid & (uint32_t)VCON_ATTR_V_BUS_SEC) != 0U))
@@ -685,45 +690,6 @@ void camera_debug_handle_detach(camera_handle_head_t *handle_head)
 /**
  * @NO{S10E02C07}
  * @ASIL{B}
- * @brief camera debug add dev to global with hw info
- *
- * @param[in] handle_head: the handle head struct
- * @param[in] addr: the dev addr to add to handle
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-void camera_debug_handle_devadd(camera_handle_head_t *handle_head, uint8_t bus, uint8_t addr)
-{
-	camera_debug_node_t **pnode = camera_debug_pnode_get(handle_head);
-	camera_debug_node_t *node;
-
-	if ((pnode == NULL) || (*pnode == NULL))
-		return;
-	node = *pnode;
-	if (node->record.i2c.info.base_us == 0UL)
-		return;
-
-	/* i2c map add */
-	if ((bus < CAM_CONFIG_I2C_BUS_MAX) && (addr < CAMERA_DEBUG_I2C_ADDR_MAX)) {
-		if (g_cam_dbg.i2c_dbg[bus][addr] != NULL)
-			cam_warn("camera debug %d@0x%02x duplication\n", bus, addr);
-		else
-			cam_dbg("camera debug %d@0x%02x add\n", bus, addr);
-		g_cam_dbg.i2c_dbg[bus][addr] = &node->record.i2c;
-	}
-
-	return;
-}
-
-/**
- * @NO{S10E02C07}
- * @ASIL{B}
  * @brief camera debug set enable for handle
  *
  * @param[in] handle_head: the handle head struct
@@ -946,13 +912,13 @@ static void camera_debug_call(camera_debug_node_t *node, const char *func_name,
 						cam_info("[-- %c%d %d.%03d| %d T%lx %s(%d-%d) cost %d.%03dms --]\n",
 							node->type_flag, node->index,
 							CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-							call->count_func, func->tid, func->name, func->line[0], line,
+							call->count_func, (uint64_t)func->tid, func->name, func->line[0], line,
 							CAMERA_USE_MS(us), CAMERA_USE_RUS(us));
 					else
 						cam_dbg("[-- %c%d %d.%03d| %d T%lx %s(%d-%d) cost %d.%03dms --]\n",
 							node->type_flag, node->index,
 							CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-							call->count_func, func->tid, func->name, func->line[0], line,
+							call->count_func, (uint64_t)func->tid, func->name, func->line[0], line,
 							CAMERA_USE_MS(us), CAMERA_USE_RUS(us));
 				}
 				break;
@@ -1107,13 +1073,13 @@ static void camera_debug_loop_in(camera_debug_node_t *node, const char *func_nam
 			cam_info("[-- %c%d %d.%03d| T%lx %s%s%s%d %s(%d-%d) loop %d.%03dms --]\n",
 				node->type_flag, node->index,
 				CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-				tid, pre, alias, post, loop, func->name, func->line[0], line,
+				(uint64_t)tid, pre, alias, post, loop, func->name, func->line[0], line,
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us));
 		else
 			cam_dbg("[-- %c%d %d.%03d| T%lx %s%s%s%d %s(%d-%d) loop %d.%03dms --]\n",
 				node->type_flag, node->index,
 				CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-				tid, pre, alias, post, loop, func->name, func->line[0], line,
+				(uint64_t)tid, pre, alias, post, loop, func->name, func->line[0], line,
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us));
 	}
 }
@@ -1188,13 +1154,13 @@ static void camera_debug_loop_out(camera_debug_node_t *node, const char *func_na
 			cam_info("[-- %c%d %d.%03d| T%lx %s%s%s%d %s(%d-%d) cost %d.%03dms --]\n",
 				node->type_flag, node->index,
 				CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-				tid, pre, alias, post, loop, func->name, func->line[0], line,
+				(uint64_t)tid, pre, alias, post, loop, func->name, func->line[0], line,
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us));
 		else
 			cam_dbg("[-- %c%d %d.%03d| T%lx %s%s%s%d %s(%d-%d) cost %d.%03dms --]\n",
 				node->type_flag, node->index,
 				CAMERA_USE_MS(bdiff_us), CAMERA_USE_RUS(bdiff_us),
-				tid, pre, alias, post, loop, func->name, func->line[0], line,
+				(uint64_t)tid, pre, alias, post, loop, func->name, func->line[0], line,
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us));
 	}
 }
@@ -1484,7 +1450,7 @@ static void camera_debug_show_tags(camera_debug_node_t *node, FILE *fp)
 			/* only in */
 			diff_us = in_us - in_last;
 			camera_debug_pe(fp, "* %2d(%2d): T%lx %-12s %3d.%03d +%3d.%03d %4d-    \t-\t%s\n",
-				i, tag->index_func, func->tid, tag->name,
+				i, tag->index_func, (uint64_t)func->tid, tag->name,
 				CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us),
 				func->line[0], func->name);
@@ -1493,7 +1459,7 @@ static void camera_debug_show_tags(camera_debug_node_t *node, FILE *fp)
 			use_us = out_us  - in_us;
 			diff_us = in_us - in_last;
 			camera_debug_pr(fp, "  %2d(%2d): T%lx %-12s %3d.%03d +%3d.%03d %4d-%-4d %3d.%03dms\t%s\n",
-				i, tag->index_func, func->tid, tag->name,
+				i, tag->index_func, (uint64_t)func->tid, tag->name,
 				CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us),
 				func->line[0], lend,
@@ -1567,7 +1533,7 @@ static void camera_debug_show_call(camera_debug_node_t *node, FILE *fp)
 			/* only in */
 			diff_us = in_us - in_last;
 			camera_debug_pe(fp, "*%c%2d(%2d): T%lx %3d.%03d +%3d.%03d %4d-    \t-\t%s\n",
-				desp, i, l_index, func->tid,
+				desp, i, l_index, (uint64_t)func->tid,
 				CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us),
 				func->line[0], func->name);
@@ -1576,7 +1542,7 @@ static void camera_debug_show_call(camera_debug_node_t *node, FILE *fp)
 			use_us = out_us  - in_us;
 			diff_us = in_us - in_last;
 			camera_debug_pr(fp, " %c%2d(%2d): T%lx %3d.%03d +%3d.%03d %4d-%-4d %3d.%03dms\t%s\n",
-				desp, i, l_index, func->tid,
+				desp, i, l_index, (uint64_t)func->tid,
 				CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 				CAMERA_USE_MS(diff_us), CAMERA_USE_RUS(diff_us),
 				func->line[0], lend,
@@ -1636,7 +1602,7 @@ static void camera_debug_show_loop(camera_debug_node_t *node, FILE *fp)
 			if (lcall->count_call <= 1U) {
 				/* first in */
 				camera_debug_pr(fp, "  %2d(%4d): T%lx %-20s %3d.%03d in %4d-\t%s\n",
-					i, lcall->count_call, func->tid,
+					i, lcall->count_call, (uint64_t)func->tid,
 					(lcall->alias != NULL) ? lcall->alias : "",
 					CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 					func->line[0],
@@ -1645,7 +1611,7 @@ static void camera_debug_show_loop(camera_debug_node_t *node, FILE *fp)
 				/* loop in */
 				camera_debug_pr(fp, "  %2d(%4d): T%lx %-20s %3d.%03d in %3d.%03d %3d.%03d %3d.%03d"
 					" %4d-\t%s\n",
-					i, lcall->count_call, func->tid,
+					i, lcall->count_call, (uint64_t)func->tid,
 					(lcall->alias != NULL) ? lcall->alias : "",
 					CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 					CAMERA_USE_MS(lcall->t_in.avg_us), CAMERA_USE_RUS(lcall->t_in.avg_us),
@@ -1658,7 +1624,7 @@ static void camera_debug_show_loop(camera_debug_node_t *node, FILE *fp)
 			/* in - out */
 			camera_debug_pr(fp, "  %2d(%4d): T%lx %-20s %3d.%03d in %3d.%03d %3d.%03d %3d.%03d"
 				" use %3d.%03d %3d.%03d %3d.%03d %4d-%-4d\t%s\n",
-				i, lcall->count_call, func->tid,
+				i, lcall->count_call, (uint64_t)func->tid,
 				(lcall->alias != NULL) ? lcall->alias : "",
 				CAMERA_USE_MS(in_us), CAMERA_USE_RUS(in_us),
 				CAMERA_USE_MS(lcall->t_in.avg_us), CAMERA_USE_RUS(lcall->t_in.avg_us),
@@ -1846,7 +1812,7 @@ static void camera_debug_get_proc_info(int32_t *pid, char *name, uint32_t size)
 		*pid = npid;
 	if ((name == NULL) || (size == 0U))
 		return;
-
+#if defined __linux__
 	sprintf(proc_file_path, "/proc/%d/status", npid);
 	fp = fopen(proc_file_path, "r");
 	if (fp == NULL)
@@ -1859,6 +1825,17 @@ static void camera_debug_get_proc_info(int32_t *pid, char *name, uint32_t size)
 			break;
 		}
 	}
+#elif defined __QNX__
+	sprintf(proc_file_path, "/proc/%d/exefile", npid);
+	fp = fopen(proc_file_path, "r");
+	if (fp == NULL)
+		return;
+
+	if (fgets(line, (int32_t)sizeof(line), fp) != NULL) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		pname = strrchr(line, (int32_t)'/') + 1;
+	}
+#endif
 	if (pname != NULL) {
 		pname[strcspn(pname, "\n")] = '\0'; // remove the trailing newline
 		strncpy(name, pname, ((uint64_t)size - (uint64_t)1U));
@@ -1955,7 +1932,7 @@ void camera_debug_show(void)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void camera_debug_dump_i2c(const char *file)
+void camera_debug_dump_i2c(const char *file_path)
 {
 	int32_t id, fd;
 	uint32_t ret, size = (uint32_t)sizeof(camera_debug_i2c_t);
@@ -1963,11 +1940,12 @@ void camera_debug_dump_i2c(const char *file)
 	camera_debug_node_t** pnode;
 	camera_debug_node_t *node;
 
-	if (file == NULL)
+	if (file_path == NULL)
 		return;
-	fd = open(file, (int32_t)((uint8_t)O_CREAT|(uint8_t)O_WRONLY), 0644);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	fd = open(file_path, O_CREAT | O_WRONLY, 0644);
 	if (fd < 0) {
-		cam_warn("camera debug dump i2c cannot open %s\n", file);
+		cam_warn("camera debug dump i2c cannot open %s, reason %s\n", file_path,strerror(errno));
 		return;
 	}
 
@@ -1981,14 +1959,14 @@ void camera_debug_dump_i2c(const char *file)
 		node = *pnode;
 		ret = (uint32_t)write(fd, &node->record.i2c, size);
 		if (ret < size) {
-			cam_warn("camera debug dump i2c write %s ret %d\n", file, ret);
+			cam_warn("camera debug dump i2c write %s ret %d\n", file_path, ret);
 			close(fd);
 			return;
 		}
 	}
 	close(fd);
 
-	cam_dbg("camera debug dump i2c to %s\n", file);
+	cam_dbg("camera debug dump i2c to %s\n", file_path);
 	return;
 }
 
@@ -2006,7 +1984,7 @@ void camera_debug_dump_i2c(const char *file)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void camera_debug_exec_i2c(const char *file)
+void camera_debug_exec_i2c(const char *file_path)
 {
 	return;
 }
@@ -2025,7 +2003,7 @@ void camera_debug_exec_i2c(const char *file)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void camera_debug_dump(const char *file)
+void camera_debug_dump(const char *file_ptr)
 {
 	int32_t id, pid = 0;
 	FILE *fp = NULL;
@@ -2041,25 +2019,25 @@ void camera_debug_dump(const char *file)
 	cur_us = camera_sys_gettime_us();
 
 #ifndef CAM_CONFIG_DEBUG_DUMP_PATH
-	if (file == NULL) {
+	if (file_ptr == NULL) {
 		cam_warn("camera debug dump path not set and ignore\n");
 		reutrn;
 	} else {
 		/* this file */
-		strncpy(file_name, file, sizeof(file_name) - 1);
+		strncpy(file_name, file_ptr, sizeof(file_name) - 1);
 	}
 #else
-	if (file == NULL) {
+	if (file_ptr == NULL) {
 		/* auto gen dump file name */
 		snprintf(file_name, sizeof(file_name), "%s/camdump-%s-%d-%ld.log",
 			CAM_CONFIG_DEBUG_DUMP_PATH, p_name, pid, cur_us);
-	} else if ((file[0] == '.') || (file[0] == '/')) {
+	} else if ((file_ptr[0] == '.') || (file_ptr[0] == '/')) {
 		/* this file */
-		strncpy(file_name, file, sizeof(file_name) - 1U);
+		strncpy(file_name, file_ptr, sizeof(file_name) - 1U);
 	} else {
 		/* path add file */
 		snprintf(file_name, sizeof(file_name), "%s/%s",
-			CAM_CONFIG_DEBUG_DUMP_PATH, file);
+			CAM_CONFIG_DEBUG_DUMP_PATH, file_ptr);
 	}
 #endif
 
@@ -2110,13 +2088,13 @@ void camera_debug_dump(const char *file)
  * @callergraph
  * @design
  */
-void camera_debug_dump_err(const char *file)
+void camera_debug_dump_err(const char *file_ptr)
 {
 	uint32_t level;
 
 	level = camera_env_get_ulong(CAMENV_DEBUG_LEVEL, CAMERA_DEBUG_LEVEL_DEFAULT);
 	if (CAMERA_DEBUG_LEVEL_EN(level, CAMERA_DEBUG_LEVEL_DUMP_ERR)) {
-		camera_debug_dump(file);
+		camera_debug_dump(file_ptr);
 	}
 
 	return;
@@ -2127,7 +2105,7 @@ void camera_debug_dump_err(const char *file)
  * @ASIL{B}
  * @brief camera debug init done to show or dump if level enable
  *
- * @param[in] file: the file path to dump show, NULL as default
+ * @param[in] file_ptr: the file path to dump show, NULL as default
  * @param[in] state: 0-init done, 1-start done, 2-always done
  *
  * @data_read None
@@ -2138,7 +2116,7 @@ void camera_debug_dump_err(const char *file)
  * @callergraph
  * @design
  */
-void camera_debug_done(const char *file, int32_t state)
+void camera_debug_done(const char *file_ptr, int32_t state)
 {
 	uint32_t level;
 
@@ -2150,7 +2128,7 @@ void camera_debug_done(const char *file, int32_t state)
 				camera_debug_show();
 			}
 			if (CAMERA_DEBUG_LEVEL_EN(level, CAMERA_DEBUG_LEVEL_IDONE_DUMP)) {
-				camera_debug_dump(file);
+				camera_debug_dump(file_ptr);
 			}
 		}
 	} else if (state == 1) {
@@ -2159,12 +2137,12 @@ void camera_debug_done(const char *file, int32_t state)
 				camera_debug_show();
 			}
 			if (CAMERA_DEBUG_LEVEL_EN(level, CAMERA_DEBUG_LEVEL_SDONE_DUMP)) {
-				camera_debug_dump(file);
+				camera_debug_dump(file_ptr);
 			}
 		}
 	} else if (state == 2) {
 		camera_debug_show();
-		camera_debug_dump(file);
+		camera_debug_dump(file_ptr);
 	} else {
 		/* do nothing */
 		;

@@ -65,9 +65,10 @@ extern void *valloc(size_t __size) __attribute__((__alloc_size__(1)));
 
 #if defined(__EXT_QNX)		/* SVID/XPG/ELIX functions */
 
-extern void *reallocarray(void *optr, size_t nmemb, size_t size)
+extern void *reallocarray(void *__optr, size_t __nmemb, size_t __size)
 		__attribute__((__alloc_size__(2, 3)));
-extern void *recallocarray(void *ptr, size_t oldnmemb, size_t newnmemb, size_t size)
+extern void *recallocarray(void *__ptr, size_t __oldnmemb,
+						   size_t __newnmemb, size_t __size)
 		__attribute__((__alloc_size__(3, 4)));
 
 /* Deprecated */
@@ -131,7 +132,7 @@ struct mallinfo {
     size_t  arena;  /* size of the arena */
     size_t  ordblks;/* the number of free chunks */
     size_t  smblks; /* always zero */
-    size_t  hblks;  /* always zero */
+    size_t  hblks;  /* number of arenas */
     size_t  hblkhd; /* total bytes held in mmapped regions */
     size_t  usmblks;/* the maximum total allocated space. This will be
                      * greater than current total if trimming has
@@ -147,6 +148,7 @@ struct mallinfo {
                       */
 };
 
+extern size_t malloc_usable_size(void *__mem);
 extern struct mallinfo mallinfo(void);
 extern int mallopt(int __cmd, intptr_t __value);
 

@@ -218,6 +218,7 @@ struct j6_cim_dev {
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 	struct cim_statistics stat[CIM_IPI_MAX_NUM];
 	struct vio_callback_ops *sensor_cops;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	struct vio_callback_ops *isp_cops;
 	u32 global_time_type;
 	osal_thread_t thread;
@@ -232,7 +233,6 @@ struct j6_cim_dev *cim_get_dev(u32 hw_id);
 s32 cim_set_clk_enable(struct j6_cim_dev *cim, u32 enable);
 void cim_set_dev(struct j6_cim_dev *cim_dev, u32 hw_id);
 s32 j6_cim_device_node_init(void);
-void vio_cim_register_callback_ops(void);
 irqreturn_t cim_isr(int irq, void *data);
 
 #endif/*HOBOT_DEV_CIM_H*/

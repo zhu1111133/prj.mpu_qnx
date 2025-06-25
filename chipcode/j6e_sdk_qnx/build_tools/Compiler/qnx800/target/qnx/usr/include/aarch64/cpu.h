@@ -53,10 +53,10 @@
 #define	AARCH64_PSTATE_EL3t	0xcu
 #define	AARCH64_PSTATE_EL3h	0xdu
 
-#define	AARCH64_PSTATE_F	(1u << 6)
-#define	AARCH64_PSTATE_I	(1u << 7)
-#define	AARCH64_PSTATE_A	(1u << 8)
-#define	AARCH64_PSTATE_D	(1u << 9)
+#define	AARCH64_PSTATE_F	((_Uint32t)1u << 6)
+#define	AARCH64_PSTATE_I	((_Uint32t)1u << 7)
+#define	AARCH64_PSTATE_A	((_Uint32t)1u << 8)
+#define	AARCH64_PSTATE_D	((_Uint32t)1u << 9)
 
 #define	AARCH64_PSTATE_IL	(1u << 20)
 #define	AARCH64_PSTATE_SS	(1u << 21)
@@ -103,34 +103,34 @@
 /*
  * AArch64 SCTLR_EL1 bits
  */
-#define	AARCH64_SCTLR_EL1_EnIA	(1u << 31)
-#define	AARCH64_SCTLR_EL1_EnIB	(1u << 30)
-#define	AARCH64_SCTLR_EL1_UCI	(1u << 26)
-#define	AARCH64_SCTLR_EL1_EE	(1u << 25)
-#define	AARCH64_SCTLR_EL1_E0E	(1u << 24)
-#define	AARCH64_SCTLR_EL1_WXN	(1u << 19)
-#define	AARCH64_SCTLR_EL1_nTWE	(1u << 18)
-#define	AARCH64_SCTLR_EL1_nTWI	(1u << 16)
-#define	AARCH64_SCTLR_EL1_UCT	(1u << 15)
-#define	AARCH64_SCTLR_EL1_DZE	(1u << 14)
-#define	AARCH64_SCTLR_EL1_I		(1u << 12)
-#define	AARCH64_SCTLR_EL1_UMA	(1u << 9)
-#define	AARCH64_SCTLR_EL1_SED	(1u << 8)
-#define	AARCH64_SCTLR_EL1_ITD	(1u << 7)
-#define	AARCH64_SCTLR_EL1_BEN	(1u << 5)
-#define	AARCH64_SCTLR_EL1_SA0	(1u << 4)
-#define	AARCH64_SCTLR_EL1_SA	(1u << 3)
-#define	AARCH64_SCTLR_EL1_C		(1u << 2)
-#define	AARCH64_SCTLR_EL1_A		(1u << 1)
-#define	AARCH64_SCTLR_EL1_M		(1u << 0)
+#define	AARCH64_SCTLR_EL1_EnIA	((_Uint32t)1u << 31)
+#define	AARCH64_SCTLR_EL1_EnIB	((_Uint32t)1u << 30)
+#define	AARCH64_SCTLR_EL1_UCI	((_Uint32t)1u << 26)
+#define	AARCH64_SCTLR_EL1_EE	((_Uint32t)1u << 25)
+#define	AARCH64_SCTLR_EL1_E0E	((_Uint32t)1u << 24)
+#define	AARCH64_SCTLR_EL1_WXN	((_Uint32t)1u << 19)
+#define	AARCH64_SCTLR_EL1_nTWE	((_Uint32t)1u << 18)
+#define	AARCH64_SCTLR_EL1_nTWI	((_Uint32t)1u << 16)
+#define	AARCH64_SCTLR_EL1_UCT	((_Uint32t)1u << 15)
+#define	AARCH64_SCTLR_EL1_DZE	((_Uint32t)1u << 14)
+#define	AARCH64_SCTLR_EL1_I		((_Uint32t)1u << 12)
+#define	AARCH64_SCTLR_EL1_UMA	((_Uint32t)1u << 9)
+#define	AARCH64_SCTLR_EL1_SED	((_Uint32t)1u << 8)
+#define	AARCH64_SCTLR_EL1_ITD	((_Uint32t)1u << 7)
+#define	AARCH64_SCTLR_EL1_BEN	((_Uint32t)1u << 5)
+#define	AARCH64_SCTLR_EL1_SA0	((_Uint32t)1u << 4)
+#define	AARCH64_SCTLR_EL1_SA	((_Uint32t)1u << 3)
+#define	AARCH64_SCTLR_EL1_C		((_Uint32t)1u << 2)
+#define	AARCH64_SCTLR_EL1_A		((_Uint32t)1u << 1)
+#define	AARCH64_SCTLR_EL1_M		((_Uint32t)1u << 0)
 #define	AARCH64_SCTLR_EL1_RES1		\
 	(								\
-		(1u << 29) |				\
-		(1u << 28) |				\
-		(1u << 23) |				\
-		(1u << 22) |				\
-		(1u << 20) |				\
-		(1u << 11) \
+		((_Uint32t)1u << 29) |				\
+		((_Uint32t)1u << 28) |				\
+		((_Uint32t)1u << 23) |				\
+		((_Uint32t)1u << 22) |				\
+		((_Uint32t)1u << 20) |				\
+		((_Uint32t)1u << 11) \
 	)
 
 /*

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -375,6 +375,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -620,8 +627,7 @@
 <img alt="" class="align-center" src="../../_images/6-2-2-1-AcoreHeartbeat.jpg"/>
 <p>注意：</p>
 <p>①A-Core心跳触发后，由J6X MCU来控制重启J6X Main域：</p>
-<p>②休眠唤醒场景下，心跳监控功能会在Acore Heartbeat驱动唤醒后恢复监控。</p>
-<p>③驱动态中断心跳监控和Watchdog监控是对J6X A-Core IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X A-Core发生IRQ异常。</p>
+<p>②驱动态中断心跳监控和Watchdog监控是对J6X A-Core IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X A-Core发生IRQ异常。</p>
 <p>（2）VDSP心跳监控</p>
 <p>J6X A-Core利用心跳机制实现对VDSP进行监控，若J6X A-Core监控到J6X VDSP心跳异常，则认为J6X VDSP发生异常，并进行故障上报。VDSP心跳监控的监控频率和超时处理如下：</p>
 <table>

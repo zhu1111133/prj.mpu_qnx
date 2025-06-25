@@ -16,6 +16,7 @@
 #include "hobot-j6i2c.h"
 #include "hobot-j6i2c-debug.h"
 #include "hobot-j6i2c-stl.h"
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define _i2c_slogf(dev, level, fmt, ...) \
 	(i2c_slogf((dev)->verbosity, (level), (fmt), ##__VA_ARGS__))
 
@@ -42,7 +43,8 @@ static void hobot_j6i2c_reset(hobot_j6i2c_t *dev)
 
 static void hobot_j6i2c_configure_master(hobot_j6i2c_t *dev)
 {
-	dev->functionality = I2C_FUNC_10BIT_ADDR | (uint32_t)DW_IC_DEFAULT_FUNCTIONALITY;	/* PRQA S 4542, 1841 */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_1
+	dev->functionality = (uint32_t)I2C_FUNC_10BIT_ADDR | (uint32_t)DW_IC_DEFAULT_FUNCTIONALITY;	/* PRQA S 4542, 1841 */
 
 	dev->master_cfg = DW_IC_CON_MASTER | DW_IC_CON_SLAVE_DISABLE | DW_IC_CON_RESTART_EN;
 
@@ -101,7 +103,7 @@ static void hobot_j6i2c_clk_init(hobot_j6i2c_t *dev)
 	 * Some DSTDs use a non standard speed, round down to the lowest
 	 * standard speed.
 	 */
-	for (i = 0; i < ARRAY_SIZE(supported_speeds); i++) {	/* PRQA S 1822, 1840, 3395 */
+	for (i = 0; i < (int32_t)ARRAY_SIZE(supported_speeds); i++) {	/* PRQA S 1822, 1840, 3395 */
 		if (acpi_speed >= supported_speeds[i]) {
 			acpi_speed = supported_speeds[i];
 			break;
@@ -122,7 +124,7 @@ static void hobot_j6i2c_clk_init(hobot_j6i2c_t *dev)
 
 static uint32_t hobot_j6i2c_get_clk_rate_khz(const hobot_j6i2c_t *dev)
 {
-	return clk_get_rate(dev->i2c_pclk) / I2C_KHZ_DIV;
+	return (uint32_t)clk_get_rate(dev->i2c_pclk) / I2C_KHZ_DIV;
 }
 
 static int32_t hobot_j6i2c_scl_timing_init(hobot_j6i2c_t *dev, uint32_t ht)
@@ -131,7 +133,7 @@ static int32_t hobot_j6i2c_scl_timing_init(hobot_j6i2c_t *dev, uint32_t ht)
 
 	hobot_j6i2c_prepare_clk(dev, true);
 
-	if (dev->i2c_pclk)
+	if (dev->i2c_pclk != NULL)
 		dev->get_clk_rate_khz = hobot_j6i2c_get_clk_rate_khz;
 
 	if ((dev->sda_hold_time == 0u) && (ht != 0u))
@@ -207,154 +209,210 @@ static int32_t hobot_j6i2c_early_init(hobot_j6i2c_t *dev)
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 i2c_status_t hobot_j6i2c_send(void *hdl, void *buf, unsigned int len,
 		unsigned int stop)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	hobot_j6i2c_t  *dev = hdl;
 	struct i2c_msg *msg;
 	int32_t ret;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	if ((msg = calloc(1, sizeof(struct i2c_msg))) == NULL) {
 		dev_err(dev, "%s: calloc msg fail\n", __func__);
-		dev->status = I2C_STATUS_ERROR;
+		dev->status = (uint32_t)I2C_STATUS_ERROR;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto end;
 	}
 
-	if (len == 0) {
+	if (len == 0u) {
 		dev_info(dev, "%s: I2C_STATUS_DONE\n", __func__);
-		dev->status = I2C_STATUS_DONE;
+		dev->status = (uint32_t)I2C_STATUS_DONE;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto end;
 	}
 
 	if (dev->slave_addr_fmt == I2C_ADDRFMT_10BIT)
-		msg->flags |= I2C_M_TEN;
+		msg->flags |= (uint16_t)I2C_M_TEN;
 
-	msg->addr = dev->slave_addr;
+	msg->addr = (uint16_t)dev->slave_addr;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	msg->buf = buf;
-	msg->len = len;
+	msg->len = (uint16_t)len;
 
 	ret = hobot_j6i2c_xfer(dev, msg, 1);
 	if(ret == 0)
-		dev->status = I2C_STATUS_ERROR;
+		dev->status = (uint32_t)I2C_STATUS_ERROR;
 
 end:
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(msg);
-	return dev->status;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	return (i2c_status_t)dev->status;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 i2c_status_t hobot_j6i2c_recv(void *hdl, void *buf, unsigned int len,
 		unsigned int stop)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	hobot_j6i2c_t  *dev = hdl;
 	struct i2c_msg *msg;
 	int32_t ret;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	if ((msg = calloc(1, sizeof(struct i2c_msg))) == NULL) {
 		dev_err(dev, "%s: calloc msg fail\n", __func__);
-		dev->status = I2C_STATUS_ERROR;
+		dev->status = (uint32_t)I2C_STATUS_ERROR;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto end;
 	}
 
-	if (len == 0) {
+	if (len == 0u) {
 		dev_info(dev, "%s: I2C_STATUS_DONE\n", __func__);
-		dev->status = I2C_STATUS_DONE;
+		dev->status = (uint32_t)I2C_STATUS_DONE;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto end;
 	}
 
 	if (dev->slave_addr_fmt == I2C_ADDRFMT_10BIT)
-		msg->flags |= I2C_M_TEN;
+		msg->flags |= (uint16_t)I2C_M_TEN;
 
-	msg->flags |= I2C_M_RD;
-	msg->addr = dev->slave_addr;
+	msg->flags |= (uint16_t)I2C_M_RD;
+	msg->addr = (uint16_t)dev->slave_addr;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	msg->buf = buf;
-	msg->len = len;
+	msg->len = (uint16_t)len;
 	ret = hobot_j6i2c_xfer(dev, msg, 1);
 	if(ret == 0)
-		dev->status = I2C_STATUS_ERROR;
+		dev->status = (uint32_t)I2C_STATUS_ERROR;
 
 end:
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(msg);
-	return dev->status;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	return (i2c_status_t)dev->status;
 }
-i2c_status_t hobot_j6i2c_sendrecv(void *hdl, void *txbuf, unsigned int tx_len,
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+static i2c_status_t hobot_j6i2c_sendrecv(void *hdl, void *txbuf, unsigned int tx_len,
 		void *rxbuf, unsigned int rx_len, unsigned int stop)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	hobot_j6i2c_t  *dev = hdl;
 	struct i2c_msg msg[2];
 	int32_t ret;
 
-	if (tx_len == 0 || rx_len == 0) {
+	msg->flags = 0;
+
+	if (tx_len == 0u || rx_len == 0u) {
 		dev_info(dev, "%s: I2C_STATUS_DONE\n", __func__);
-		dev->status = I2C_STATUS_DONE;
+		dev->status = (uint32_t)I2C_STATUS_DONE;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto end;
 	}
 
 	if (dev->slave_addr_fmt == I2C_ADDRFMT_10BIT)
-		msg->flags |= I2C_M_TEN;
+		msg->flags |= (uint16_t)I2C_M_TEN;
 
 	msg[0].flags = 0;
-	msg[0].addr = dev->slave_addr;
+	msg[0].addr = (uint16_t)dev->slave_addr;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	msg[0].buf = txbuf;
-	msg[0].len = tx_len;
+	msg[0].len = (uint16_t)tx_len;
 
 	msg[1].flags = 0;
-	msg[1].flags |= I2C_M_RD;
-	msg[1].addr = dev->slave_addr;
+	msg[1].flags |= (uint16_t)I2C_M_RD;
+	msg[1].addr = (uint16_t)dev->slave_addr;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	msg[1].buf = rxbuf;
-	msg[1].len = rx_len;
+	msg[1].len = (uint16_t)rx_len;
 	ret = hobot_j6i2c_xfer(dev, msg, 2);
 	if(ret == 0)
-		dev->status = I2C_STATUS_ERROR;
+		dev->status = (uint32_t)I2C_STATUS_ERROR;
 end:
-	return dev->status;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	return (i2c_status_t)dev->status;
 }
 
-/*
-	BEWARE: This function overrides _i2c_master_sendrecv in lib/i2c/master/sendrecv.c
-			and is called from _i2c_devctl in lib/i2c/master/devctl.c
-*/
-int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb);
-
-int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
+static void _i2c_master_sendrecv_mstatus_print(i2c_status_t mstatus, i2c_dev_t *dev, i2c_sendrecv_t *hdr)
 {
-	i2c_dev_t		   *dev = (i2c_dev_t *)ocb->hdr.attr;
-	i2c_sendrecv_t	  *hdr;
-	void				*txbuf, *rxbuf;
-	i2c_status_t		mstatus;
-	unsigned			maxbuflen;
-
-	if (msg->i.nbytes < sizeof(*hdr)) {
-		_i2c_slogf(dev, _SLOG_ERROR, "Incomplete sendrecv hdr");
-		return EINVAL;
+	if (!(((uint32_t)mstatus & (uint32_t)I2C_STATUS_DONE) != 0u)) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv did not terminate for slave 0x%x", hdr->slave.addr);
 	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ERROR) != 0u) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv unknown error for slave 0x%x", hdr->slave.addr);
+	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ADDR_NACK) != 0u) {
+		//_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv address NACK for slave 0x%x", hdr->slave.addr);
+		_i2c_slogf(dev, _SLOG_DEBUG1, "Master sendrecv address NACK for slave 0x%x", hdr->slave.addr);
+	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_DATA_NACK) != 0u) {
+		//_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv data NACK for slave 0x%x", hdr->slave.addr);
+		_i2c_slogf(dev, _SLOG_DEBUG1, "Master sendrecv data NACK for slave 0x%x", hdr->slave.addr);
+	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ARBL) != 0u) {
+		_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv ARBL for slave 0x%x", hdr->slave.addr);
+	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_BUSY) != 0u) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv BUSY for slave 0x%x", hdr->slave.addr);
+	}
+	if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ABORT) != 0u) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv ABORT for slave 0x%x", hdr->slave.addr);
+	}
+}
 
-	hdr = _DEVCTL_DATA(msg->i);
-
+static unsigned _i2c_master_sendrecv_get_maxbuflen(i2c_sendrecv_t *hdr)
+{
+	unsigned maxbuflen;
 	if (hdr->send_len < hdr->recv_len) {
 		maxbuflen = hdr->recv_len;
 	}
 	else {
 		maxbuflen = hdr->send_len;
 	}
-
-	if (maxbuflen == 0) {
-		memset(&msg->o, 0, sizeof(msg->o));
-		return _RESMGR_PTR(ctp, msg, sizeof(*msg) + sizeof(*hdr));
+	return maxbuflen;
+}
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
+static int _i2c_master_sendrecv_check(resmgr_context_t *ctp, i2c_dev_t *dev,
+								i2c_sendrecv_t	**hdr, io_devctl_t *msg)
+{
+	unsigned maxbuflen;
+	if (msg->i.nbytes < sizeof(**hdr)) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Incomplete sendrecv hdr");
+		return EINVAL;
 	}
 
-	if ((sizeof(*hdr) + hdr->send_len) > msg->i.nbytes) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	*hdr = _DEVCTL_DATA(msg->i);
+
+	maxbuflen = _i2c_master_sendrecv_get_maxbuflen(*hdr);
+	if (maxbuflen == 0u) {
+		memset(&msg->o, 0, sizeof(msg->o));
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		return -1;
+	}
+
+	if ((sizeof(**hdr) + (*hdr)->send_len) > msg->i.nbytes) {
 		_i2c_slogf(dev, _SLOG_ERROR, "Incomplete send data");
 		return EINVAL;
 	}
 
-	if ((sizeof(*hdr) + hdr->recv_len) > msg->i.nbytes) {
+	if ((sizeof(**hdr) + (*hdr)->recv_len) > msg->i.nbytes) {
 		_i2c_slogf(dev, _SLOG_ERROR, "Receive buffer too short");
 		return EINVAL;
 	}
 
-	if ((sizeof(*msg) + sizeof(*hdr) + maxbuflen) > ctp->msg_max_size) {
+	if ((sizeof(*msg) + sizeof(**hdr) + maxbuflen) > ctp->msg_max_size) {
 		if (maxbuflen > dev->buflen) {
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			free(dev->buf);
+			//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			dev->buf = malloc(maxbuflen);
 			if (dev->buf == NULL) {
 				dev->buflen = 0;
@@ -363,29 +421,64 @@ int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb
 			dev->buflen = maxbuflen;
 		}
 	}
+	return 0;
+}
 
-	if ((sizeof(*msg) + sizeof(*hdr) + hdr->send_len) > ctp->msg_max_size) {
+static size_t i2c_master_sendrecv_calsize(io_devctl_t *msg,i2c_sendrecv_t *hdr){
+	return sizeof(*msg) + sizeof(*hdr);
+}
+
+static int i2c_master_sendrecv_checksize(i2c_dev_t *dev,io_devctl_t *msg,i2c_sendrecv_t *hdr,
+		resmgr_context_t *ctp,void **txbuf,void **rxbuf) {
+	if ((i2c_master_sendrecv_calsize(msg,hdr) + hdr->send_len) > ctp->msg_max_size) {
 		int status;
-		status = (int)resmgr_msgread(ctp, dev->buf, (size_t)hdr->send_len, sizeof(*msg) + sizeof(*hdr));
+		status = (int)resmgr_msgread(ctp, dev->buf, (size_t)hdr->send_len, i2c_master_sendrecv_calsize(msg,hdr));
 		if (status < 0) {
 			return errno;
 		}
 		if ((unsigned)status < hdr->send_len) {
 			return EFAULT;
 		}
-		txbuf = dev->buf;
+		*txbuf = dev->buf;
 	} else {
-		txbuf = (void *)(hdr + 1);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		*txbuf = (void *)(hdr + 1);
 	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	*rxbuf = ((i2c_master_sendrecv_calsize(msg,hdr) + hdr->recv_len) > ctp->msg_max_size) ? dev->buf : (void *)(hdr + 1);
 
-	if ((sizeof(*msg) + sizeof(*hdr) + hdr->recv_len) > ctp->msg_max_size) {
-		rxbuf = dev->buf;
-	} else {
-		rxbuf = (void *)(hdr + 1);
+	SETIOV(&ctp->iov[0], msg, i2c_master_sendrecv_calsize(msg,hdr));
+	SETIOV(&ctp->iov[1], *rxbuf, hdr->recv_len);
+	return 0;
+}
+
+
+/*
+	BEWARE: This function overrides _i2c_master_sendrecv in lib/i2c/master/sendrecv.c
+			and is called from _i2c_devctl in lib/i2c/master/devctl.c
+*/
+int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
+{
+	i2c_dev_t		   *dev = (i2c_dev_t *)ocb->hdr.attr;
+	i2c_sendrecv_t	  *hdr;
+	void				*txbuf  = NULL, *rxbuf = NULL;
+	i2c_status_t		mstatus;
+
+	int ret = _i2c_master_sendrecv_check(ctp, dev, &hdr, msg);
+	if( ret == EINVAL || ret == ENOMEM) {
+		return ret;
 	}
-
-	SETIOV(&ctp->iov[0], msg, sizeof(*msg) + sizeof(*hdr));
-	SETIOV(&ctp->iov[1], rxbuf, hdr->recv_len);
+	if(ret == -1){
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		return _RESMGR_PTR(ctp, msg, i2c_master_sendrecv_calsize(msg,hdr));
+	}
+	int ret1 = i2c_master_sendrecv_checksize(dev, msg, hdr, ctp, &txbuf, &rxbuf);
+	if(ret1 == errno || ret1 == EFAULT)
+		return ret1;
 
 	if (dev->bus_speed != ocb->bus_speed) {
 		if (-1 == dev->mfuncs.set_bus_speed(dev->hdl, ocb->bus_speed, NULL)) {
@@ -397,40 +490,21 @@ int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb
 
 	if (-1 == dev->mfuncs.set_slave_addr(dev->hdl, hdr->slave.addr, hdr->slave.fmt)) {
 		_i2c_slogf(dev, _SLOG_ERROR, "Bad slave address: %x (%s): %s", hdr->slave.addr,
-				   (hdr->slave.fmt == I2C_ADDRFMT_7BIT)? "7-bit": "10-bit", strerror(errno));
+				   (hdr->slave.fmt == (unsigned int)I2C_ADDRFMT_7BIT)? "7-bit": "10-bit", strerror(errno));
 		return EIO;
 	}
-	ocb->status = 0;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	ocb->status = (i2c_status_t)0;
 
-	if (hdr->send_len + hdr->recv_len > 0) {
+	if (hdr->send_len + hdr->recv_len > 0u) {
 		mstatus = hobot_j6i2c_sendrecv(dev->hdl, txbuf, hdr->send_len, rxbuf, hdr->recv_len, hdr->stop);
 		ocb->status = mstatus;
 		if (mstatus != I2C_STATUS_DONE) {
-			if (!(mstatus & I2C_STATUS_DONE)) {
-				_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv did not terminate for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_ERROR) {
-				_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv timeout for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_ADDR_NACK) {
-				_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv address NACK for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_DATA_NACK) {
-				_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv data NACK for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_ARBL) {
-				_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv ARBL for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_BUSY) {
-				_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv BUSY for slave 0x%x", hdr->slave.addr);
-			}
-			if (mstatus & I2C_STATUS_ABORT) {
-				_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv ABORT for slave 0x%x", hdr->slave.addr);
-			}
+			_i2c_master_sendrecv_mstatus_print(mstatus , dev, hdr);
 			/* General error code - more info is available through a devctl */
 			return EIO;
 		}
-		dev->hdr.flags |= IOFUNC_ATTR_MTIME | IOFUNC_ATTR_CTIME;
+		dev->hdr.flags |= (uint32_t)IOFUNC_ATTR_MTIME | (uint32_t)IOFUNC_ATTR_CTIME;
 	}
 
 	memset(&msg->o, 0, sizeof(msg->o));
@@ -440,6 +514,46 @@ int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb
 
 }
 
+static void hobot_j6i2c_init_dev_free(hobot_j6i2c_t  *dev) {
+	if (dev->i2c_pclk != NULL)
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
+		devm_clk_release(&dev->dev, dev->i2c_pclk);
+	if (dev->regbase)
+		munmap_device_io((uintptr_t)dev->regbase, (uint64_t)dev->regsize);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(dev);
+}
+
+static bool hobot_j6i2c_init_check(hobot_j6i2c_t  *dev){
+	if (!(dev->physbase != 0u) || !(dev->irq != 0u)) {
+		dev_err(dev, "%s: missing physbase or irq", __func__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;
+	}
+
+	dev->i2c_pclk = devm_clk_get(&dev->dev, "apb_pclk");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
+	if (IS_ERR(dev->i2c_pclk)) {
+		dev_err(dev, "%s: can't find i2c pclk", __func__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;
+	}
+
+	dev->regsize = I2C_OFFSET_SIZE;
+	if((dev->regbase =
+			(uintptr_t)mmap_device_io((size_t)dev->regsize, dev->physbase))
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			== (uintptr_t)MAP_FAILED) {
+		dev_err(dev, "%s: fail mmap_device_io %x, %d",
+				__func__, dev->physbase, dev->regsize);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;
+	}
+	return false;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void * hobot_j6i2c_init(int argc, char *argv[])
 {
 	hobot_j6i2c_t  *dev = NULL;
@@ -447,20 +561,25 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 	uint64_t flags;
 	uint32_t clock_freq;
 
-	if (-1 == ThreadCtl(_NTO_TCTL_IO_PRIV, 0)) {
+	if (-1 == ThreadCtl(_NTO_TCTL_IO_PRIV, NULL)) {
 		perror("ThreadCtl");
 		return NULL;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	dev = calloc(1, sizeof(hobot_j6i2c_t));
-	if ((!dev)) {
+	if ((!(dev != NULL))) {
 		perror("fail malloc of dev");
 		return NULL;
 	}
 
+	memset(dev, 0, sizeof(hobot_j6i2c_t));
+	dev->verbose = _SLOG_DEBUG1;
 	if (-1 == hobot_j6i2c_parse_options(dev, argc, argv)) {
 		fprintf(stderr, "Incorrect arguments. Check the use message.");
 		dev_err(dev, "%s: fail j5_i2c_parse_options", __func__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
@@ -469,28 +588,11 @@ void * hobot_j6i2c_init(int argc, char *argv[])
         dev_warn(dev, "fail to get dts clock-frequecey, use default 100KHz");
 		clock_freq = 100000u;
     }
-	dev->verbose = i2c_normal_verbose;
 	dev->clk_freq = clock_freq;
 	dev->curr_freq = dev->clk_freq;
 
-
-	if (!dev->physbase || !dev->irq) {
-		dev_err(dev, "%s: missing physbase or irq", __func__);
-		goto fail;
-	}
-
-	dev->i2c_pclk = devm_clk_get(&dev->dev, "apb_pclk");
-	if (IS_ERR(dev->i2c_pclk)) {
-		dev_err(dev, "%s: can't find i2c pclk", __func__);
-		goto fail;
-	}
-
-	dev->regsize = I2C_OFFSET_SIZE;
-	if((dev->regbase =
-			(uintptr_t)mmap_device_io(dev->regsize, dev->physbase))
-			== (uintptr_t)MAP_FAILED) {
-		dev_err(dev, "%s: fail mmap_device_io %x, %d",
-				__func__, dev->physbase, sizeof(uintptr32_t));
+	if(hobot_j6i2c_init_check(dev)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
@@ -499,12 +601,14 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 	ret = hobot_j6i2c_early_init(dev);
 	if (ret != 0) {
 		dev_err(dev, "i2c early init failed\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
 	ret = devm_pinctrl_set(dev->dev.of_node->index, "default");
 	if (ret < 0) {
 		dev_err(dev, "%s: i2c set pinctrl failed", __func__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
@@ -512,6 +616,7 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 
 	ret=hobot_j6i2c_master_probe(dev);
 	if (ret < 0)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	else
 		dev_info(dev,"%s done\n", __func__);
@@ -522,7 +627,7 @@ void * hobot_j6i2c_init(int argc, char *argv[])
     }
 #endif
 #ifdef CONFIG_I2C_STL
-	if (dev->mode == DW_IC_MASTER) {
+	if (dev->mode == (uint32_t)DW_IC_MASTER) {
         osal_spin_init(&(dev->i2c_stl_spinlock));
         osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
         dev->is_assert = true;
@@ -537,11 +642,6 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 
 	fail:
 		dev_err(dev,"%s faild\n", __func__);
-		if (dev->i2c_pclk)
-			devm_clk_release(&dev->dev, dev->i2c_pclk);
-		if (dev->regbase)
-			munmap_device_io((uintptr_t)dev->regbase, dev->regsize);
-		if (dev)
-			free(dev);
+		hobot_j6i2c_init_dev_free(dev);
 		return NULL;
 }

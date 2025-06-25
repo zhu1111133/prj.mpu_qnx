@@ -8,6 +8,7 @@
 #include "cim_hw_api.h"
 #include "hobot_dev_cim_os.h"
 
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern uint32_t g_cim_tp_blank;
 
 /**
@@ -2614,6 +2615,7 @@ void dma_set_res_size(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void cim_hw_dump(void __iomem *base_reg)
 {
 	u8 ipi_chn;

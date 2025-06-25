@@ -150,5 +150,5 @@ struct ptp_hdr {
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL$ $Rev$")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/io-sock/ptp.h $ $Rev: 4840 $")
 #endif

@@ -215,4 +215,3 @@ Indicators {
 	<Num_Lock>
 	<CAPS_LED>
 	}
-

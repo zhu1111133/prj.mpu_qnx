@@ -162,6 +162,40 @@ static int32_t sensor_stop(int32_t index);
 static int32_t sensor_detach(int32_t index, int32_t flow_id, int32_t add_id);
 static void sensor_set_cim_pre_start(struct sensor_device_s *sen);
 static void sensor_set_cim_pre_stop(struct sensor_device_s *sen);
+
+/**
+ * @NO{S10E02C08}
+ * @ASIL{B}
+ * @brief camera sensor device operation: release
+ *
+ * @param[in] sen: sensor device struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t sensor_release_func(struct sensor_device_s *sen)
+{
+	struct sensor_link_s *link;
+
+	if (sen == NULL)
+		return -ENODEV;
+	link = &sen->link;
+
+	if (link->attach != 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		sensor_stop(sen->port);
+		sensor_detach((int32_t)sen->port, link->flow_id, link->ctx_id);
+	}
+	return 0;
+}
+
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -181,23 +215,26 @@ static void sensor_set_cim_pre_stop(struct sensor_device_s *sen);
  */
 int32_t sensor_device_close(struct sensor_device_s *sen)
 {
-	struct sensor_link_s *link;
-
 	if (sen == NULL)
 		return -ENODEV;
-	link = &sen->link;
-
-	if (link->attach != 0) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		sensor_stop(sen->port);
-		sensor_detach((int32_t)sen->port, link->flow_id, link->ctx_id);
-	}
-
 	camera_dev_release(sen);
-
 	return 0;
 }
 
+#ifdef __QNX__
+int32_t sensor_device_unblock(struct sensor_device_s *sen)
+{
+	struct sensor_user_s *p_user;
+	if (sen == NULL)
+		return -ENODEV;
+	p_user = &sen->muser;
+	osal_mutex_lock(&p_user->ops_mutex);
+	sensor_ev_cancel(sen);
+	osal_mutex_unlock(&p_user->ops_mutex);
+
+	return 0;
+}
+#endif
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -216,6 +253,7 @@ int32_t sensor_device_close(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_get_version(struct sensor_device_s *sen, unsigned long arg)
 {
 	struct os_dev *dev;
@@ -333,33 +371,6 @@ int32_t sensor_device_ioctl(struct sensor_device_s *sen, uint32_t cmd, unsigned 
 		break;
 	}
 
-	return ret;
-}
-
-int32_t sensor_device_poll(struct sensor_device_s *sen, struct poll_table_struct *wait)
-{
-	int32_t ret = 0;
-	resmgr_context_t *ctp = wait->ctp;
-	io_notify_t *msg = wait->msg;
-	int trig_flag = 0;
-	struct sensor_user_s *p_user;
-
-	if (sen == NULL) {
-		return EFAULT;
-	}
-
-	p_user = &sen->muser;
-	osal_mutex_lock(&p_user->ops_mutex);
-	if (p_user->evu_wake_count > 0) {
-		trig_flag |= _NOTIFY_COND_INPUT;
-		p_user->evu_wake_count--;
-	}
-	osal_mutex_unlock(&p_user->ops_mutex);
-	ret = iofunc_notify(ctp, msg, p_user->evu_wq.notify, trig_flag, NULL, NULL);
-	if (ret != -1) {
-		vio_err("sensor %s: iofunc_notify ret %d\n",  __func__, ret);
-		return ret;
-	}
 	return ret;
 }
 
@@ -1264,12 +1275,7 @@ static int32_t sensor_evk_do(struct sensor_device_s *sen, sensor_event_info_t *e
 		sen_info(dev, "%s: %s to %s\n", __func__,
 			g_sen_ev_state_names[ev_state],
 			g_sen_ev_state_names[p_user->ev_state]);
-#ifdef __linux__
 		osal_wake_up(&p_user->evu_wq);
-#elif defined(__QNX__)
-		p_user->evu_wake_count++;
-		osal_wake_up_poll(&p_user->evu_wq);
-#endif
 		if (nowait != 0)
 			return 0;
 	}
@@ -1279,6 +1285,7 @@ static int32_t sensor_evk_do(struct sensor_device_s *sen, sensor_event_info_t *e
 	while (finish == 0) {
 		if (ev_timeout_ms == -1) {
 			/* wait forever */
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_interruptible(p_user->evk_wq,
 				((p_user->ev_state == (uint32_t)SEN_EV_STATE_CANCEL) ||
 				 (p_user->ev_state == (uint32_t)SEN_EV_STATE_WAIT) ||
@@ -1288,6 +1295,8 @@ static int32_t sensor_evk_do(struct sensor_device_s *sen, sensor_event_info_t *e
 			toout = 1;
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_interruptible_timeout(p_user->evk_wq,
 				((p_user->ev_state == (uint32_t)SEN_EV_STATE_CANCEL) ||
 				 (p_user->ev_state == (uint32_t)SEN_EV_STATE_WAIT) ||
@@ -1347,12 +1356,7 @@ static int32_t sensor_evk_do(struct sensor_device_s *sen, sensor_event_info_t *e
 				g_sen_ev_state_names[SEN_EV_STATE_WAIT],
 				g_sen_ev_state_names[p_user->ev_state]);
 			/* this op ready to run */
-#ifdef __linux__
 			osal_wake_up(&p_user->evu_wq);
-#elif defined(__QNX__)
-			p_user->evu_wake_count++;
-			osal_wake_up_poll(&p_user->evu_wq);
-#endif
 			if (nowait != 0) {
 				p_user->evk_wait--;
 				ret = 0;
@@ -1393,6 +1397,7 @@ static int32_t sensor_evk_do(struct sensor_device_s *sen, sensor_event_info_t *e
  */
 static void sensor_set_cim_pre_stop(struct sensor_device_s *sen)
 {
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	struct vio_callback_ops *cim_ops;
 	cim_ops = sensor_iq_get_cim_func_ops();
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -1417,6 +1422,7 @@ static void sensor_set_cim_pre_stop(struct sensor_device_s *sen)
  */
 static void sensor_set_cim_pre_start(struct sensor_device_s *sen)
 {
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	struct vio_callback_ops *cim_ops;
 	cim_ops = sensor_iq_get_cim_func_ops();
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -1492,6 +1498,7 @@ int32_t sensor_streaming_do(struct sensor_device_s *sen, int32_t state)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_attach(int32_t index, int32_t flow_id, int32_t add_id)
 {
 	struct sensor_device_s *sen;
@@ -1546,6 +1553,7 @@ static int32_t sensor_attach(int32_t index, int32_t flow_id, int32_t add_id)
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t sensor_detach(int32_t index, int32_t flow_id, int32_t add_id)
 {
 	struct sensor_device_s *sen;
@@ -1599,6 +1607,7 @@ static int32_t sensor_detach(int32_t index, int32_t flow_id, int32_t add_id)
  * @design
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_start(int32_t index)
 {
 	struct sensor_device_s *sen;
@@ -1661,6 +1670,7 @@ static int32_t sensor_start(int32_t index)
  * @design
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t sensor_stop(int32_t index)
 {
 	struct sensor_device_s *sen;

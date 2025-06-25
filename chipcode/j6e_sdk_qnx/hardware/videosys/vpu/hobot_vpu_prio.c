@@ -127,14 +127,17 @@ int32_t vpu_prio_set_enc_dec_pic(struct file *filp, void *vpu, u_long arg)
 		(vpq->prio_done_flags[prio_cmd.priority][prio_cmd.inst_idx] == 1U), msecs_to_jiffies(30));
 #else
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = (int32_t)osal_wait_event_interruptible_timeout(vpq->cmd_wait_q[prio_cmd.priority],
 		(vpq->prio_done_flags[prio_cmd.priority][prio_cmd.inst_idx] == 1U), 30);
 #endif
 	if (ret == 0) {
-		VPU_INFO_DEV(dev->device, "Wait cmd finish timeout, prio=%d, inst_idx=%d.\n",
+		VPU_INFO_DEV(dev->device, "Wait cmd finish timeout-------, prio=%d, inst_idx=%d.\n",
 				prio_cmd.priority, prio_cmd.inst_idx);
-		ret = (int32_t)osal_fifo_out_spinlocked(&(vpq->prio_fifo[prio_cmd.priority]),
+		(void)osal_fifo_out_spinlocked(&(vpq->prio_fifo[prio_cmd.priority]),
 				&prio_cmd, (uint32_t)sizeof(hb_vpu_prio_cmd_data_t), &vpq->vpu_prio_lock);
+		vpq->prio_done_flags[prio_cmd.priority][prio_cmd.inst_idx] = 0;
+		return -ETIME;
 	}
 
 	vpq->prio_done_flags[prio_cmd.priority][prio_cmd.inst_idx] = 0;
@@ -144,6 +147,7 @@ int32_t vpu_prio_set_enc_dec_pic(struct file *filp, void *vpu, u_long arg)
 
 int32_t vpu_prio_reset_fifo(void *vpu, int32_t inst_idx)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	hb_vpu_dev_t *dev = (hb_vpu_dev_t *)vpu;
 	hb_vpu_prio_queue_t *vpq = NULL;
 
@@ -198,14 +202,13 @@ int32_t vpu_prio_init(void *vpu)
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	vpq = (hb_vpu_prio_queue_t *)devm_kzalloc(dev->device, sizeof(hb_vpu_prio_queue_t), GFP_KERNEL);
 #else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	vpq = (hb_vpu_prio_queue_t *)osal_kzalloc(sizeof(hb_vpu_prio_queue_t), OSAL_KMALLOC_ATOMIC);
 #endif
 	if (vpq == NULL) {
 		VPU_ERR_DEV(dev->device, "Not enough memory for prio queue.\n");
 		return -ENOMEM;
 	}
-
-	dev->prio_queue = vpq;
 
 	for (i = 0; i < (uint32_t)MAX_PRIO_32; i++) {
 #ifndef __QNX__
@@ -237,7 +240,7 @@ int32_t vpu_prio_init(void *vpu)
 	}
 
 	vpq->dev = dev;
-
+	dev->prio_queue = vpq;
 	return 0;
 }
 

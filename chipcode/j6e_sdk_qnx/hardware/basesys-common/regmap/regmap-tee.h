@@ -2,7 +2,7 @@
 #define REGMAP_TEE_H
 
 #if defined(REGMAP_QNX)
-#include <regmap/regmap.h>
+#include <regmap.h>
 #else
 #include <linux/regmap.h>
 #endif

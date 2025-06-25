@@ -115,7 +115,7 @@ vmsg(const char *fmt, va_list args) {
 		}
 	}
 }
-				
+
 void
 kprintf(const char *fmt, ...) {
 	va_list args;
@@ -126,10 +126,20 @@ kprintf(const char *fmt, ...) {
 }	
 
 static char *string_ptr;
+static size_t ksnprinf_len = 0;
+static size_t ksnprintf_max_len = 0;
 
 static void
 string_print_char(int c) {
 	*string_ptr++ = c;
+}
+
+static void
+string_print_n_char(const int ch) {
+	if(ksnprinf_len < ksnprintf_max_len) {
+		*string_ptr++ = (char)ch;
+		ksnprinf_len++;
+	}
 }
 
 
@@ -146,7 +156,25 @@ ksprintf(char *buff, const char *fmt, ...) {
 	*string_ptr = '\0';
 	print_char = old_print_char;
 }
-				
+
+void
+ksnprintf(char * const buff, const size_t num, const char * const fmt, ...) {
+	va_list args;
+	void	(*old_print_char)(int) = print_char;
+
+	print_char = string_print_n_char;
+	ksnprinf_len = 0;
+	ksnprintf_max_len = num;
+	string_ptr = buff;
+	va_start(args, fmt);
+	vmsg(fmt, args);
+	va_end(args);
+	*string_ptr = '\0';
+	ksnprinf_len = 0;
+	ksnprintf_max_len = 0;
+	print_char = old_print_char;
+}
+
 void
 crash(const char *fmt, ...) {
 	va_list args;

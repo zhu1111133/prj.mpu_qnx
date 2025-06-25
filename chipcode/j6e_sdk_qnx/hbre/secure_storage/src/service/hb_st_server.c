@@ -31,7 +31,7 @@
 #include <log.h>
 
 #define STORAGE_SOCKET_PATH	"/userdata/optee/storage_socket"	/**< socket used file path */
-#define USERINFO_FILE_PATH 	"/userdata/optee_data/userlist.txt"	/**< accecpt user list */
+#define USERINFO_FILE_PATH 	"/system/bin/userlist.txt"	/**< accecpt user list */
 #define MAX_CONNECT 		36u		/**< max connect number */
 #define HB_ST_INVALID_DATA 	0xffffffff
 #define PAY_LOAD 		4096	/**< default key max length */
@@ -1234,6 +1234,7 @@ static int64_t hb_st_load_data_inner(st_msg_t *msg)
 
 	ret = hb_st_load_data_inner_decrypt(msg, &meta_data);
 
+    //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	ret = hb_st_load_data_inner_after_decrypt(fd, msg, meta_data, &st_sendmsg, ret);
 err_exit:
 	return ret;
@@ -1366,6 +1367,7 @@ static void *hb_st_client_handle_thread(void *arg)
 		client_msg.client_fd = client_fd;
 		client_msg.client_id = client_id;
 		if (client_msg.cmd == (uint32_t)HB_PERSIST_CMD_CONNECT) {	// connect
+            //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 			if (hb_st_connect_inner(&client_msg)) 
 				continue;
 			else
@@ -1547,12 +1549,12 @@ int main(int argc, char *argv[])
 	uint32_t i = 0;
 	static int32_t s_Clientfd[MAX_CONNECT] = {0};
 
-    ret = ham_server_restart("hb_st_server", "hb_st_server");
-    if (ret < 0) {
-        ALOGE("%s:%d inited fail\n", __func__, __LINE__);
-        //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-        goto err_exit;
-	}
+    /* ret = ham_server_restart("hb_st_server", "hb_st_server");
+     * if (ret < 0) {
+     *     ALOGE("%s:%d inited fail\n", __func__, __LINE__);
+     *     //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+     *     goto err_exit;
+	 * } */
 
 	ret = hb_st_server_init(&server_fd);
 	if (ret < 0) {

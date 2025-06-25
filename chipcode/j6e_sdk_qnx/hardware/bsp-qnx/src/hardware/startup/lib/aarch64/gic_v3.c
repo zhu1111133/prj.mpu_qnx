@@ -1438,13 +1438,13 @@ static void gic_v3_gicc_init(const unsigned cpu)
 		 */
 		unsigned pending_tbl_share_bits = (in64(gic_core_gicr + ARM_GICR_PENDBASER) >> 10) & 0x3;
 		const unsigned flipped_cur_share_bits = ~pending_tbl_share_bits & 0x3;
-		out64(gic_core_gicr + ARM_GICR_PENDBASER, (_Uint64t)flipped_cur_share_bits << 10);
+		// out64(gic_core_gicr + ARM_GICR_PENDBASER, (_Uint64t)flipped_cur_share_bits << 10);
 		pending_tbl_share_bits = (in64(gic_core_gicr + ARM_GICR_PENDBASER) >> 10) & 0x3;
 		const unsigned pending_tbl_share_bits_settable = (pending_tbl_share_bits == flipped_cur_share_bits);
 
 		if (pending_tbl_share_bits_settable == 0)
 		{
-			if (debug_flag > 1) kprintf("PENDBASER shareability bits non-settable, use non-cached attributes\n");
+			kprintf("PENDBASER shareability bits non-settable, use non-cached attributes\n");
 
 			lpi_pend_tbl_params->mem.shareability = arm_gic_tbl_shareability_NONE;
 			lpi_pend_tbl_params->mem.cacheability.inner = arm_gic_tbl_cacheability_NONE;
@@ -1459,7 +1459,7 @@ static void gic_v3_gicc_init(const unsigned cpu)
 		pendbaser |= ((_Uint64t)lpi_pend_tbl_params->mem.cacheability.inner << 7);
 		pendbaser |= ((_Uint64t)lpi_pend_tbl_params->mem.cacheability.outer << 56);
 		/* set shareability */
-		pendbaser |= ((_Uint64t)lpi_pend_tbl_params->mem.shareability << 10);
+		// pendbaser |= ((_Uint64t)lpi_pend_tbl_params->mem.shareability << 10);
 
 		DCACHE_FLUSH_FOR_GIC_ITS(MAKE_1TO1_PTR(pendbaser), dcache_flush_len);
 		/* Set the field, but also turn on the PTZ bit since there's nothing pending */
@@ -1484,14 +1484,13 @@ static void gic_v3_gicc_init(const unsigned cpu)
 							in64(gic_core_gicr + ARM_GICR_PROPBASER), cpu);
 			}
 		}
+		/* Enable LPI's */
+		out32(gic_core_gicr + ARM_GICR_CTLR, 1);
+		kprintf("Enable LPIs in GICR_CTLR @ %P for CPU%d\n", gic_core_gicr + ARM_GICR_CTLR, cpu);
 		/* invalidate */
 		const unsigned uses_ITS = gic_v3_lpi_uses_its();
 		if (uses_ITS == 0) out64(gic_core_gicr + ARM_GICR_INVALLR, 0);
 		else gic_v3_its_mapc(0, cpu, gic_core_gicr);	/* only 1 ITS instance supported */
-
-		/* Enable LPI's */
-		out32(gic_core_gicr + ARM_GICR_CTLR, 1);
-		kprintf("Enable LPIs in GICR_CTLR @ %P for CPU%d\n", gic_core_gicr + ARM_GICR_CTLR, cpu);
 	}
 
 	/* SGI base address */

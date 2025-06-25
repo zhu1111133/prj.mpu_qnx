@@ -1,11 +1,17 @@
 /*
- * Copyright (c) 2014-2022, BlackBerry Limited. All rights reserved.
+ * Copyright (c) 2014-2023, BlackBerry Limited.
  *
- * BlackBerry Limited and its licensors retain all intellectual property and
- * proprietary rights in and to this software and related documentation. Any
- * use, reproduction, disclosure or distribution of this software and related
- * documentation without an express license agreement from BlackBerry Limited
- * is strictly prohibited.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 /*
@@ -88,16 +94,16 @@ Notes:	This function is for internal use and should not be called directly.
 #define DCMD_CHR_TCFLUSH		__DIOT(_CMD_IOCTL_TTY, 16, int)             /* TIOCFLUSH */
 
 /*
-Desc:	This call is made to obtain information about a terminal device.  
+Desc:	This call is made to obtain information about a terminal device.
 		This call returns the name of the device associated with its file descriptor
 		and the number of clients that have an open file descriptor to this
 		terminal device.
-Args: 	A pointer to a struct _ttyinfo is passed in and filled by the terminal device.
-Notes:	
+Args:	A pointer to a struct _ttyinfo is passed in and filled by the terminal device.
+Notes:
 */
 #define DCMD_CHR_TTYINFO		__DIOF(_DCMD_CHR, 10, struct _ttyinfo)
 	struct _ttyinfo {
-		int	opencount;
+		unsigned int	opencount;
 		char ttyname[32];
 		} ;
 
@@ -114,8 +120,8 @@ typedef enum _tty_queue {
 struct _pidtid {
 	pid_t pid;
 	int   tid;
-	int   offset;
-	int   nbytes;
+	unsigned int   offset;
+	unsigned int   nbytes;
 };
 
 
@@ -435,9 +441,4 @@ typedef struct {
 
 #include <_packpop.h>
 
-#endif
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/io-char/public/sys/dcmd_chr.h $ $Rev: 957076 $")
 #endif

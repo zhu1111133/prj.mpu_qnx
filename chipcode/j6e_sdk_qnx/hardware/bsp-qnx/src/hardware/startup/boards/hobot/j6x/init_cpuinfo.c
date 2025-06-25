@@ -33,39 +33,102 @@ struct hobot_board_info {
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_board_info board_of_id[] = {
-        /* J6E Midtrim */
-        {"0x42", "J6E", "Midtrim", "rc", "A"},
-        {"0x44", "J6E", "Midtrim", "rc", "A"},
-        {"0x45", "J6E", "Midtrim", "rc", "A"},
-        {"0x46", "J6E", "Midtrim", "rc", "A"},
-        {"0x47", "J6E", "Midtrim", "rc", "A"},
-        {"0x4C", "J6E", "Midtrim", "rc", "B"},
-        {"0x4D", "J6E", "Midtrim", "rc", "B"},
-        /* J6M Midtrim */
-        {"0x4E", "J6M", "Midtrim", "rc", "A"},
-        {"0x4F", "J6M", "Midtrim", "rc", "B"},
-        {"0x52", "J6M", "Midtrim", "rc", "A"},
-        {"0x53", "J6M", "Midtrim", "rc", "B"},
-        {"0x54", "J6M", "Midtrim", "rc", "B"},
+	/* J6M EVM */
+	{"0x30", "J6M", "EVM", "ep", "V1.0"},
+	{"0x39", "J6M", "EVM", "rc", "V1.0"},
+	/* J6E EVM */
+	{"0x3A", "J6E", "EVM", "rc", "V1.0"},
+	{"0x3B", "J6E", "EVM", "ep", "V1.0"},
+	/* J6E Matrix */
+	{"0x40", "J6E", "Matrix", "rc", "V1.0"},
+	{"0x41", "J6E", "Matrix", "ep", "V1.0"},
+	{"0x42", "J6E", "Matrix", "rc", "V1.1"},
+	{"0x43", "J6E", "Matrix", "ep", "V1.1"},
+	/* J6E Matrix B*/
+	{"0x44", "J6E", "Matrix", "rc", "V2.0"},
+	{"0x45", "J6E", "Matrix", "ep", "V2.0"},
+	/* J6M Matrix */
+	{"0x48", "J6M", "Matrix", "rc", "V1.0"},
+	{"0x49", "J6M", "Matrix", "ep", "V1.0"},
+	{"0x4A", "J6M", "Matrix", "rc", "V1.1"},
+	{"0x4B", "J6M", "Matrix", "ep", "V1.1"},
+	/* J6M Matrix B*/
+	{"0x4C", "J6M", "Matrix", "rc", "V2.0"},
+	{"0x4D", "J6M", "Matrix", "ep", "V2.0"},
+	/* J6E/M EMC */
+	{"0x50", "J6E", "EMC", "", "V1.0"},
+	{"0x51", "J6M", "EMC", "", "V1.0"},
+	/* J6M SIP Matrix */
+	{"0x60", "J6M", "SIP_Matrix", "rc", "V1.0"},
+	{"0x61", "J6M", "SIP_Matrix", "ep", "V1.0"},
+	{"0x62", "J6M", "SIP_Matrix", "rc", "V1.1"},
+	{"0x63", "J6M", "SIP_Matrix", "ep", "V1.1"},
+	{"0x64", "J6M", "SIP_Matrix", "rc", "V2.0"},
+	{"0x65", "J6M", "SIP_Matrix", "ep", "V2.0"},
+	/* J6E SIP Matrix */
+	{"0x68", "J6E", "SIP_Matrix", "rc", "V1.1"},
+	{"0x69", "J6E", "SIP_Matrix", "ep", "V1.1"},
+	{"0x6A", "J6E", "SIP_Matrix", "rc", "V2.0"},
+	{"0x6B", "J6E", "SIP_Matrix", "ep", "V2.0"},
+	/* J6M PAC */
+	{"0x80", "J6M", "PAC", "", "V1.0"},
+	{"0x81", "J6M", "PAC", "", "V1.0"},
+	/* J6E SLT */
+	{"0x90", "J6E", "SLT", "", "V1.0"},
+	/* J6E SIP EMC */
+	{"0xA0", "J6E", "SIP_EMC", "", "V1.0"},
 };
 
-#define J6X_BOOT_FLAGS_BASE 0xa0000000
-#define J6X_BOOT_FLAGS_ADC_CH0 0x214
-#define J6X_BOOT_FLAGS_ADC_CH1 0x218
-#define VAL_TO_CHAR(v) (((v) >= 0 && (v) <= 15) ? ((v) < 10 ? '0' + (v) : 'A' + ((v) - 10)) : '?')
+#define J6X_BOOT_FLAGS_BASE 0xa0000000U
+#define J6X_BOOT_FLAGS_ADC_CH0 0x214U
+#define J6X_BOOT_FLAGS_ADC_CH1 0x218U
+#define VAL_TO_CHAR(v) (((v) >= (uint8_t)0 && (v) <= (uint8_t)15) ? ((v) < (uint8_t)10 ? '0' + (v) : 'A' + ((v) - (uint8_t)10)) : '?')
+
+#define CPUSYS0_CFG_BASE 0x30080000U
+#define CGM_CORE_CFG 0x20U
+#define CGM_CORE_MASK 0x7U
+#define CGM_CORE_EN_BIT (1U << 15U)
 
 /*
  * Calculate the core frequency (in MHz).
  *
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_04
 uint32_t aarch64_cpuspeed(void)
 {
 	uint8_t ch0, ch1;
 	char boardid[8];
-	int arrsize = (sizeof(board_of_id) / sizeof((board_of_id)[0]));
-	int i;
+	uint32_t arrsize = (uint32_t)(sizeof(board_of_id) / sizeof((board_of_id)[0]));
+	uint32_t i;
 	char *soc_name = "";
 	uint32_t freq_MHZ = 0;
+	uint32_t cgm_core_cfg = 0;
+	uint32_t cgm_core = 0;
+
+	cgm_core_cfg = in32(CPUSYS0_CFG_BASE + CGM_CORE_CFG);
+
+	if ((CGM_CORE_EN_BIT & cgm_core_cfg) != 0U) {
+		cgm_core = cgm_core_cfg & CGM_CORE_MASK;
+	}
+
+	switch (cgm_core) {
+	case 0:
+		freq_MHZ = 26;
+		break;
+	case 1:
+	case 2:
+		freq_MHZ = 1500;
+		break;
+	case 3:
+		freq_MHZ = 1800;
+		break;
+	case 4:
+		freq_MHZ = 2000;
+		break;
+	default:
+		freq_MHZ = 1500;
+		break;
+	}
 
 	ch0 = in8(J6X_BOOT_FLAGS_BASE + J6X_BOOT_FLAGS_ADC_CH0);
 	ch1 = in8(J6X_BOOT_FLAGS_BASE + J6X_BOOT_FLAGS_ADC_CH1);
@@ -74,25 +137,16 @@ uint32_t aarch64_cpuspeed(void)
 	boardid[1] = 'x';
 	boardid[2] = VAL_TO_CHAR(ch0);
 	boardid[3] = VAL_TO_CHAR(ch1);
-	boardid[4] = 0;
+	boardid[4] = '\0';
 
-	for (i = 0; i < arrsize; i++) {
-		if (!strcmp(board_of_id[i].code, boardid)) {
+	for (i = 0U; i < arrsize; i++) {
+		if (strcmp(board_of_id[i].code, boardid) == 0) {
 			soc_name = board_of_id[i].soc_name;
 			break;
 		}
 	}
 
-	kprintf("boardid:%s, soc_name:%s\n", boardid, soc_name);
-
-	if (!strcmp(soc_name, "J6E")) {
-		freq_MHZ = 1500;
-	} else if (!strcmp(soc_name, "J6M")) {
-		freq_MHZ = 2000;
-	} else {
-		kprintf("warning: failed to get boardid, set cpuseepd to 1.5GHZ, maybe incorrect!\n");
-		freq_MHZ = 1500;
-	}
+	kprintf("boardid:%s, soc_name:%s, cpu_freq:%dMHz\n", boardid, soc_name, freq_MHZ);
 
 	return freq_MHZ;
 }

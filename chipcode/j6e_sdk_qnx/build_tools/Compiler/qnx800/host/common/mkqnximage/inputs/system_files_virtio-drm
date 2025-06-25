@@ -1,4 +1,4 @@
-/xbin/drm-virtio=sbin/drm-virtio
+/bin/drm-virtio=sbin/drm-virtio
 /lib/dll/screen-virtiodrm.so=lib/dll/screen-virtiodrm.so
 
  ####################################################################################

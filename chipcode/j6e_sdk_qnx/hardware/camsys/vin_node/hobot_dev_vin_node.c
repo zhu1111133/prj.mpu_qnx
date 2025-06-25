@@ -71,6 +71,7 @@ static int32_t vin_node_get_version(struct vio_version_info *version)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 u32 vin_get_perline_size(u32 width, u32 pack_mode, u32 format)
 {
 	u32 bytesPerLine;
@@ -152,6 +153,7 @@ EXPORT_SYMBOL(vin_get_perline_size);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vin_node_video_set_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret;
@@ -195,6 +197,8 @@ static s32 vin_node_video_set_attr(struct vio_video_ctx *vctx, unsigned long arg
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vin_node_video_get_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret;
@@ -284,6 +288,7 @@ static s32 vin_node_video_set_attr_ex(struct vio_video_ctx *vctx, unsigned long 
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vin_node_video_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret;
@@ -655,6 +660,7 @@ EXPORT_SYMBOL(vin_register_device_node_hwid);
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int vin_node_video_open(struct vio_video_ctx *vctx)
 {
 	s32 ret = 0;
@@ -923,7 +929,9 @@ s32 vin_node_device_node_init(u8 hw_id)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
 	vin_node_dev->vps_device[SRC_INDEX].base_reg = (u64)vin_node_dev->cim_dev->base_reg;
 	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[SRC_INDEX], vin_node_dev);
-
+#ifdef __QNX__
+	vin_node_dev->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "vin%d_src", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[0]);
 
@@ -934,7 +942,9 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[CAP_INDEX].max_ctx = VIO_MAX_STREAM;
 	//vin_node_dev->vps_device[CAP_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
 	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[CAP_INDEX], vin_node_dev);
-
+#ifdef __QNX__
+	vin_node_dev->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "vin%d_cap", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[1]);
 
@@ -945,7 +955,9 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[EMB_INDEX].max_ctx = VIO_MAX_STREAM;
 	//vin_node_dev->vps_device[EMB_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
 	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[EMB_INDEX], vin_node_dev);
-
+#ifdef __QNX__
+	vin_node_dev->vps_device[3].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "vin%d_emb", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[3]);
 
@@ -956,6 +968,9 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[ROI_INDEX].max_ctx = VIO_MAX_STREAM;
 	//vin_node_dev->vps_device[ROI_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
 	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[ROI_INDEX], vin_node_dev);
+#ifdef __QNX__
+	vin_node_dev->vps_device[4].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "vin%d_roi", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[4]);
 
@@ -965,6 +980,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 EXPORT_SYMBOL(vin_node_device_node_init);
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vin_node_device_node_deinit(u8 hw_id)
 {
 	struct j6_vin_node_dev *vin_node_dev;

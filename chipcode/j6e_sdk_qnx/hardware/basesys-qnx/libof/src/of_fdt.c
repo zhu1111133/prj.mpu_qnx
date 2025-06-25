@@ -26,6 +26,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <errno.h>
+#include <sys/procfs.h>
 
 #include <osal.h>
 
@@ -38,6 +39,8 @@
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
+
+#define TYPED_MEMORY_NAME_FDT "fdt"
 
 #define fdt32_to_cpu(x) be32_to_cpu(x)
 #define cpu_to_fdt32(x) cpu_to_be32(x)
@@ -56,7 +59,7 @@
 #define OF_DETACHED		2 /* detached from the device tree */
 
 #define for_each_of_allnodes_from(from, dn) \
-	for (dn = __of_find_all_nodes(from); dn; dn = __of_find_all_nodes(dn))
+	for (dn = __of_find_all_nodes(from); dn != NULL; dn = __of_find_all_nodes(dn))
 #define for_each_of_allnodes(dn) for_each_of_allnodes_from(NULL, dn)
 
 #define PCI_BASE_ADDRESS_0	0x10	/* 32 bits */
@@ -107,12 +110,19 @@ static inline u64 of_read_number(const __be32 *cell, int size);
 /******************************************************************************/
 /*---------------------------- Global variables  -----------------------------*/
 /******************************************************************************/
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 osal_list_head_t aliases_lookup;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 osal_spinlock_t devtree_lock;
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 osal_mutex_t of_mutex;
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct device_node *of_root;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct device_node *of_chosen;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct device_node *of_aliases;
 
 extern void *initial_boot_params;
@@ -129,41 +139,47 @@ static struct device_node *phandle_cache[OF_PHANDLE_CACHE_SZ];
 
 
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int of_bus_n_addr_cells(struct device_node *np)
 {
 	u32 cells;
 
-	for (; np; np = np->parent)
-		if (!of_property_read_u32(np, "#address-cells", &cells))
-			return cells;
+	for (; np != NULL; np = np->parent)
+		if ((of_property_read_u32(np, "#address-cells", &cells) == 0))
+			return (int)cells;
 
 	/* No #address-cells property for the root node */
 	return OF_ROOT_NODE_ADDR_CELLS_DEFAULT;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_n_addr_cells(struct device_node *np)
 {
-	if (np->parent)
+	if (np->parent != NULL)
 		np = np->parent;
 
 	return of_bus_n_addr_cells(np);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int of_bus_n_size_cells(struct device_node *np)
 {
 	u32 cells;
 
-	for (; np; np = np->parent)
-		if (!of_property_read_u32(np, "#size-cells", &cells))
-			return cells;
+	for (; np != NULL; np = np->parent)
+		if ((of_property_read_u32(np, "#size-cells", &cells)) == 0)
+			return (int)cells;
 
 	/* No #size-cells property for the root node */
 	return OF_ROOT_NODE_SIZE_CELLS_DEFAULT;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_n_size_cells(struct device_node *np)
 {
-	if (np->parent)
+	if (np->parent != NULL)
 		np = np->parent;
 
 	return of_bus_n_size_cells(np);
@@ -176,9 +192,9 @@ int of_n_size_cells(struct device_node *np)
 static void of_bus_default_count_cells(struct device_node *dev,
 				       int *addrc, int *sizec)
 {
-	if (addrc)
+	if (addrc != NULL)
 		*addrc = of_n_addr_cells(dev);
-	if (sizec)
+	if (sizec != NULL)
 		*sizec = of_n_size_cells(dev);
 }
 
@@ -188,6 +204,7 @@ static u64 of_bus_default_map(__be32 *addr, const __be32 *range,
 	u64 cp, s, da;
 
 	cp = of_read_number(range, na);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	s  = of_read_number(range + na + pna, ns);
 	da = of_read_number(addr, na);
 
@@ -201,7 +218,7 @@ static u64 of_bus_default_map(__be32 *addr, const __be32 *range,
 static int of_bus_default_translate(__be32 *addr, u64 offset, int na)
 {
 	u64 a = of_read_number(addr, na);
-	memset(addr, 0, na * 4);
+	memset(addr, 0, (size_t)na * 4UL);
 	a += offset;
 	if (na > 1)
 		addr[na - 2] = cpu_to_be32(a >> 32);
@@ -223,20 +240,21 @@ static unsigned int of_bus_pci_get_flags(const __be32 *addr)
 	// if (!IS_ENABLED(CONFIG_PCI))
 	// 	return 0;
 
-	switch((w >> 24) & 0x03) {
+	//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
+	switch((w >> 24) & (uint32_t)0x03) {
 	case 0x01:
-		flags |= IORESOURCE_IO;
+		flags |= (uint32_t)IORESOURCE_IO;
 		break;
 	case 0x02: /* 32 bits */
-		flags |= IORESOURCE_MEM;
+		flags |= (uint32_t)IORESOURCE_MEM;
 		break;
 
 	case 0x03: /* 64 bits */
-		flags |= IORESOURCE_MEM | IORESOURCE_MEM_64;
+		flags |= (uint32_t)IORESOURCE_MEM | (uint32_t)IORESOURCE_MEM_64;
 		break;
 	}
-	if (w & 0x40000000)
-		flags |= IORESOURCE_PREFETCH;
+	if (w & (uint32_t)0x40000000)
+		flags |= (uint32_t)IORESOURCE_PREFETCH;
 	return flags;
 }
 
@@ -256,6 +274,7 @@ static bool of_node_is_pcie(struct device_node *np)
 
 static inline const char *of_node_get_device_type(const struct device_node *np)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	return of_get_property(np, "device_type", NULL);
 }
 
@@ -263,7 +282,7 @@ static inline bool of_node_is_type(const struct device_node *np, const char *typ
 {
 	const char *match = of_node_get_device_type(np);
 
-	return np && match && type && !strcmp(match, type);
+	return (np != NULL) && (match != NULL) && (type != NULL) && (strcmp(match, type) == 0);
 }
 
 static int of_bus_pci_match(struct device_node *np)
@@ -276,7 +295,8 @@ static int of_bus_pci_match(struct device_node *np)
 	 * If none of the device_type match, and that the node name is
 	 * "pcie", accept the device as PCI (with a warning).
 	 */
-	return of_node_is_type(np, "pci") || of_node_is_type(np, "pciex") ||
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	return  of_node_is_type(np, "pci") || of_node_is_type(np, "pciex") ||
 		of_node_is_type(np, "vci") || of_node_is_type(np, "ht") ||
 		of_node_is_pcie(np);
 }
@@ -284,9 +304,9 @@ static int of_bus_pci_match(struct device_node *np)
 static void of_bus_pci_count_cells(struct device_node *np,
 				   int *addrc, int *sizec)
 {
-	if (addrc)
+	if (addrc != NULL)
 		*addrc = 3;
-	if (sizec)
+	if (sizec != NULL)
 		*sizec = 2;
 }
 
@@ -300,12 +320,15 @@ static u64 of_bus_pci_map(__be32 *addr, const __be32 *range, int na, int ns,
 	rf = of_bus_pci_get_flags(range);
 
 	/* Check address type match */
-	if ((af ^ rf) & (IORESOURCE_MEM | IORESOURCE_IO))
+	if ((af ^ rf) & ((uint32_t)IORESOURCE_MEM | (uint32_t)IORESOURCE_IO))
 		return OF_BAD_ADDR;
 
 	/* Read address values, skipping high cell */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	cp = of_read_number(range + 1, na - 1);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	s  = of_read_number(range + na + pna, ns);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	da = of_read_number(addr + 1, na - 1);
 
 	fdt_dbg("PCI map, cp=%lx, s=%lx, da=%lx\n", cp, s, da);
@@ -317,9 +340,10 @@ static u64 of_bus_pci_map(__be32 *addr, const __be32 *range, int na, int ns,
 
 static int of_bus_pci_translate(__be32 *addr, u64 offset, int na)
 {
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return of_bus_default_translate(addr + 1, offset, na - 1);
 }
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct of_bus of_busses[] = {
 	/* PCI */
 	{
@@ -348,8 +372,8 @@ static struct of_bus *of_match_bus(struct device_node *np)
 {
 	int i;
 
-	for (i = 0; i < ARRAY_SIZE(of_busses); i++)
-		if (!of_busses[i].match || of_busses[i].match(np))
+	for (i = 0; i < (int)ARRAY_SIZE(of_busses); i++)
+		if ((of_busses[i].match == NULL) || (of_busses[i].match(np) != 0))
 			return &of_busses[i];
 	// BUG();
 	osal_pr_err("######## of_match_bus error! !!!!!\n");
@@ -367,7 +391,7 @@ struct device_node *of_get_parent(const struct device_node *node)
 	struct device_node *np;
 	unsigned long flags;
 
-	if (!node)
+	if (node == NULL)
 		return NULL;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
@@ -376,12 +400,13 @@ struct device_node *of_get_parent(const struct device_node *node)
 	return np;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct device_node *of_get_next_parent(struct device_node *node)
 {
 	struct device_node *parent;
 	unsigned long flags;
 
-	if (!node)
+	if (node == NULL)
 		return NULL;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
@@ -396,12 +421,12 @@ static struct property *__of_find_property(const struct device_node *np,
 {
 	struct property *pp;
 
-	if (!np)
+	if (np == NULL)
 		return NULL;
 
-	for (pp = np->properties; pp; pp = pp->next) {
+	for (pp = np->properties; pp != NULL; pp = pp->next) {
 		if (of_prop_cmp(pp->name, name) == 0) {
-			if (lenp)
+			if (lenp != NULL)
 				*lenp = pp->length;
 			break;
 		}
@@ -410,28 +435,32 @@ static struct property *__of_find_property(const struct device_node *np,
 	return pp;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 const void *__of_get_property(const struct device_node *np,
 			      const char *name, int *lenp)
 {
 	struct property *pp = __of_find_property(np, name, lenp);
 
-	return pp ? pp->value : NULL;
+	return (pp != NULL) ? pp->value : NULL;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static bool __of_device_is_available(const struct device_node *device)
 {
 	const char *status;
 	int statlen;
 
-	if (!device)
+	if (device == NULL)
 		return false;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	status = __of_get_property(device, "status", &statlen);
 	if (status == NULL)
 		return true;
 
 	if (statlen > 0) {
-		if (!strcmp(status, "okay") || !strcmp(status, "ok"))
+		if ((strcmp(status, "okay") == 0) || (strcmp(status, "ok") == 0))
 			return true;
 	}
 
@@ -446,6 +475,7 @@ static bool __of_device_is_available(const struct device_node *device)
  *  Return: True if the status property is absent or set to "okay" or "ok",
  *  false otherwise
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 bool of_device_is_available(const struct device_node *device)
 {
 	unsigned long flags;
@@ -477,7 +507,7 @@ const void *of_get_property(const struct device_node *np, const char *name,
 {
 	struct property *pp = of_find_property(np, name, lenp);
 
-	return pp ? pp->value : NULL;
+	return (pp != NULL) ? pp->value : NULL;
 }
 
 static void *of_find_property_value_of_size(const struct device_node *np,
@@ -485,17 +515,21 @@ static void *of_find_property_value_of_size(const struct device_node *np,
 {
 	struct property *prop = of_find_property(np, propname, NULL);
 
-	if (!prop)
+	if (prop == NULL)
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
-	if (!prop->value)
+	if (prop->value == NULL)
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENODATA);
-	if (prop->length < min)
+	if (prop->length < (int)min)
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EOVERFLOW);
-	if (max && prop->length > max)
+	if ((max != 0U) && prop->length > (int)max)
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EOVERFLOW);
 
-	if (len)
-		*len = prop->length;
+	if (len != NULL)
+		*len = (size_t)(prop->length);
 
 	return prop->value;
 }
@@ -504,18 +538,22 @@ int of_property_read_u32_index(const struct device_node *np,
 				       const char *propname,
 				       u32 index, u32 *out_value)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const u32 *val = of_find_property_value_of_size(np, propname,
-					((index + 1) * sizeof(*out_value)),
+					(uint32_t)(((size_t)index + 1UL) * sizeof(*out_value)),
 					0,
 					NULL);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	*out_value = be32_to_cpup(((__be32 *)val) + index);
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_match_string(const struct device_node *np, const char *propname,
 			     const char *string)
 {
@@ -524,16 +562,22 @@ int of_property_match_string(const struct device_node *np, const char *propname,
 	int i;
 	const char *p, *end;
 
-	if (!prop)
+	if (prop == NULL)
 		return -EINVAL;
-	if (!prop->value)
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	if (prop->value == NULL)
 		return -ENODATA;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	p = prop->value;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	end = p + prop->length;
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	for (i = 0; p < end; i++, p += l) {
-		l = strnlen(p, end - p) + 1;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		l = strnlen(p, end - p) + 1UL;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		if (p + l > end)
 			return -EILSEQ;
 		osal_pr_debug("comparing %s with %s\n", string, p);
@@ -547,16 +591,17 @@ int of_property_read_variable_u16_array(const struct device_node *np,
 					const char *propname, u16 *out_values,
 					size_t sz_min, size_t sz_max)
 {
-	size_t sz, count;
+	size_t sz = 0UL, count = 0UL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const __be16 *val = of_find_property_value_of_size(np, propname,
-						(sz_min * sizeof(*out_values)),
-						(sz_max * sizeof(*out_values)),
+						(uint32_t)(sz_min * sizeof(*out_values)),
+						(uint32_t)(sz_max * sizeof(*out_values)),
 						&sz);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
-	if (!sz_max)
+	if (sz_max == 0U)
 		sz = sz_min;
 	else
 		sz /= sizeof(*out_values);
@@ -565,23 +610,25 @@ int of_property_read_variable_u16_array(const struct device_node *np,
 	while (count--)
 		*out_values++ = be16_to_cpup(val++);
 
-	return sz;
+	return (int)sz;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_variable_u32_array(const struct device_node *np,
 			       const char *propname, u32 *out_values,
 			       size_t sz_min, size_t sz_max)
 {
-	size_t sz, count;
+	size_t sz = 0UL, count = 0UL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const __be32 *val = of_find_property_value_of_size(np, propname,
-						(sz_min * sizeof(*out_values)),
-						(sz_max * sizeof(*out_values)),
+						(uint32_t)(sz_min * sizeof(*out_values)),
+						(uint32_t)(sz_max * sizeof(*out_values)),
 						&sz);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
-	if (!sz_max)
+	if (sz_max == 0U)
 		sz = sz_min;
 	else
 		sz /= sizeof(*out_values);
@@ -590,9 +637,10 @@ int of_property_read_variable_u32_array(const struct device_node *np,
 	while (count--)
 		*out_values++ = be32_to_cpup(val++);
 
-	return sz;
+	return (int)sz;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_u32_array(const struct device_node *np,
 					     const char *propname,
 					     u32 *out_values, size_t sz)
@@ -605,6 +653,7 @@ int of_property_read_u32_array(const struct device_node *np,
 		return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_u32(const struct device_node *np,
 				       const char *propname,
 				       u32 *out_value)
@@ -612,32 +661,38 @@ int of_property_read_u32(const struct device_node *np,
 	return of_property_read_u32_array(np, propname, out_value, 1);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_u64(const struct device_node *np, const char *propname,
 			 u64 *out_value)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const __be32 *val = of_find_property_value_of_size(np, propname,
-						sizeof(*out_value),
+						(uint32_t)sizeof(*out_value),
 						0,
 						NULL);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
 	*out_value = of_read_number(val, 2);
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_u64_index(const struct device_node *np,
 				       const char *propname,
 				       u32 index, u64 *out_value)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const u64 *val = of_find_property_value_of_size(np, propname,
-					((index + 1) * sizeof(*out_value)),
+					(uint32_t)((uint32_t)(index + 1U) * sizeof(*out_value)),
 					0, NULL);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	*out_value = be64_to_cpup(((__be64 *)val) + index);
 	return 0;
 }
@@ -646,12 +701,14 @@ int of_property_read_string(const struct device_node *np, const char *propname,
 				const char **out_string)
 {
 	const struct property *prop = of_find_property(np, propname, NULL);
-	if (!prop)
+	if (prop == NULL)
 		return -EINVAL;
-	if (!prop->length)
+	if (prop->length == 0)
 		return -ENODATA;
-	if (strnlen(prop->value, prop->length) >= prop->length)
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	if (strnlen(prop->value, (size_t)(prop->length)) >= (size_t)(prop->length))
 		return -EILSEQ;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	*out_string = prop->value;
 	return 0;
 }
@@ -664,31 +721,39 @@ int of_property_read_string_helper(const struct device_node *np,
 	int l = 0, i = 0;
 	const char *p, *end;
 
-	if (!prop)
+	if (prop == NULL)
 		return -EINVAL;
-	if (!prop->value)
+	if (prop->value == NULL)
 		return -ENODATA;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	p = prop->value;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	end = p + prop->length;
 
-	for (i = 0; p < end && (!out_strs || i < skip + sz); i++, p += l) {
-		l = strnlen(p, end - p) + 1;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	for (i = 0; p < end && ( (out_strs == NULL) || i < skip + (int)sz); i++, p += l) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		l = (int)strnlen(p, end - p) + 1;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		if (p + l > end)
 			return -EILSEQ;
-		if (out_strs && i >= skip)
+		if ((out_strs != NULL) && i >= skip)
 			*out_strs++ = p;
 	}
 	i -= skip;
 	return i <= 0 ? -ENODATA : i;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int of_phandle_iterator_args(struct of_phandle_iterator *it,
 			     uint32_t *args,
 			     int size)
 {
 	int i, count;
 
-	count = it->cur_count;
+	count = (int)(it->cur_count);
 
 	if (WARN_ON(size < count))
 		count = size;
@@ -699,17 +764,19 @@ int of_phandle_iterator_args(struct of_phandle_iterator *it,
 	return count;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct device_node *__of_find_all_nodes(struct device_node *prev)
 {
 	struct device_node *np;
-	if (!prev) {
+	if (prev == NULL) {
 		np = of_root;
-	} else if (prev->child) {
+	} else if (prev->child != NULL) {
 		np = prev->child;
 	} else {
 		/* Walk back up looking for a sibling, or the end of the structure */
 		np = prev;
-		while (np->parent && !np->sibling)
+		while ((np->parent != NULL) && (np->sibling == NULL))
 			np = np->parent;
 		np = np->sibling; /* Might be null at the end of the tree */
 	}
@@ -722,15 +789,15 @@ struct device_node *of_get_next_available_child(const struct device_node *node,
 	struct device_node *next;
 	unsigned long flags;
 
-	if (!node)
+	if (node == NULL)
 		return NULL;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
-	next = prev ? prev->sibling : node->child;
-	for (; next; next = next->sibling) {
+	next = (prev != NULL) ? prev->sibling : node->child;
+	for (; next != NULL; next = next->sibling) {
 		if (!__of_device_is_available(next))
 			continue;
-		if (of_node_get(next))
+		if (of_node_get(next) != NULL)
 			break;
 	}
 	of_node_put(prev);
@@ -744,21 +811,22 @@ struct device_node *of_find_node_by_phandle(phandle handle)
 	unsigned long flags;
 	u32 handle_hash;
 
-	if (!handle)
+	if (handle == 0U)
 		return NULL;
 
 	handle_hash = of_phandle_cache_hash(handle);
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
 
-	if (phandle_cache[handle_hash] &&
+	if ((phandle_cache[handle_hash] != NULL)&&
 	    handle == phandle_cache[handle_hash]->phandle)
 		np = phandle_cache[handle_hash];
 
-	if (!np) {
+	if (np == NULL) {
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		for_each_of_allnodes(np)
 			if (np->phandle == handle &&
-			    !of_node_check_flag(np, OF_DETACHED)) {
+			    (of_node_check_flag(np, OF_DETACHED) == 0)) {
 				phandle_cache[handle_hash] = np;
 				break;
 			}
@@ -769,35 +837,37 @@ struct device_node *of_find_node_by_phandle(phandle handle)
 	return np;
 }
 
-int of_phandle_iterator_next(struct of_phandle_iterator *it)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int of_phandle_iterator_next(struct of_phandle_iterator *it)
 {
 	uint32_t count = 0;
 
-	if (it->node) {
+	if (it->node != NULL) {
 		of_node_put(it->node);
 		it->node = NULL;
 	}
 
-	if (!it->cur || it->phandle_end >= it->list_end)
+	if ((it->cur == NULL) || it->phandle_end >= it->list_end)
 		return -ENOENT;
 
 	it->cur = it->phandle_end;
 
 	/* If phandle is 0, then it is an empty entry with no arguments. */
-	it->phandle = be32_to_cpup(it->cur++);
+	it->p_handle = be32_to_cpup(it->cur++);
 
-	if (it->phandle) {
+	if (it->p_handle) {
 
 		/*
 		 * Find the provider node and parse the #*-cells property to
 		 * determine the argument length.
 		 */
-		it->node = of_find_node_by_phandle(it->phandle);
+		it->node = of_find_node_by_phandle(it->p_handle);
 
-		if (it->cells_name) {
-			if (!it->node) {
+		if (it->cells_name != NULL) {
+			if ((it->node == NULL)) {
 				osal_pr_err("%pOF: could not find phandle %d\n",
-				       it->parent, it->phandle);
+				       it->parent, it->p_handle);
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err;
 			}
 
@@ -809,25 +879,27 @@ int of_phandle_iterator_next(struct of_phandle_iterator *it)
 				 * of the cells_name property
 				 */
 				if (it->cell_count >= 0) {
-					count = it->cell_count;
+					count = (uint32_t)(it->cell_count);
 				} else {
 					osal_pr_err("%pOF: could not get %s for %pOF\n",
 					       it->parent,
 					       it->cells_name,
 					       it->node);
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 					goto err;
 				}
 			}
 		} else {
-			count = it->cell_count;
+			count = (uint32_t)(it->cell_count);
 		}
 
 		/*
 		 * Make sure that the arguments actually fit in the remaining
 		 * property data length
 		 */
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		if (it->cur + count > it->list_end) {
-			if (it->cells_name)
+			if (it->cells_name != NULL)
 				osal_pr_err("%pOF: %s = %d found %td\n",
 					it->parent, it->cells_name,
 					count, it->list_end - it->cur);
@@ -835,17 +907,19 @@ int of_phandle_iterator_next(struct of_phandle_iterator *it)
 				osal_pr_err("%pOF: phandle %s needs %d, found %td\n",
 					it->parent, of_node_full_name(it->node),
 					count, it->list_end - it->cur);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 	}
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	it->phandle_end = it->cur + count;
 	it->cur_count = count;
 
 	return 0;
 
 err:
-	if (it->node) {
+	if (it->node != NULL) {
 		of_node_put(it->node);
 		it->node = NULL;
 	}
@@ -853,6 +927,8 @@ err:
 	return -EINVAL;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int of_phandle_iterator_init(struct of_phandle_iterator *it,
 		const struct device_node *np,
 		const char *list_name,
@@ -868,17 +944,19 @@ int of_phandle_iterator_init(struct of_phandle_iterator *it,
 	 * one of cell_count or cells_name must be provided to determine the
 	 * argument length.
 	 */
-	if (cell_count < 0 && !cells_name)
+	if (cell_count < 0 && (cells_name == NULL))
 		return -EINVAL;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	list = of_get_property(np, list_name, &size);
-	if (!list)
+	if (list == NULL)
 		return -ENOENT;
 
 	it->cells_name = cells_name;
 	it->cell_count = cell_count;
 	it->parent = np;
-	it->list_end = list + size / sizeof(*list);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	it->list_end = list + (u32)size / (u32)sizeof(*list);
 	it->phandle_end = list;
 	it->cur = list;
 
@@ -898,6 +976,7 @@ int __of_parse_phandle_with_args(const struct device_node *np,
 		return -EINVAL;
 
 	/* Loop over the phandles until all the requested entry is found */
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	of_for_each_phandle(&it, rc, np, list_name, cells_name, cell_count) {
 		/*
 		 * All of the error cases bail out of the loop, so at
@@ -907,10 +986,11 @@ int __of_parse_phandle_with_args(const struct device_node *np,
 		 */
 		rc = -ENOENT;
 		if (cur_index == index) {
-			if (!it.phandle)
+			if (it.p_handle == 0U)
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err;
 
-			if (out_args) {
+			if (out_args != NULL) {
 				int c;
 
 				c = of_phandle_iterator_args(&it,
@@ -940,6 +1020,7 @@ int __of_parse_phandle_with_args(const struct device_node *np,
 	return rc;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_parse_phandle_with_args(const struct device_node *np,
 					     const char *list_name,
 					     const char *cells_name,
@@ -949,13 +1030,15 @@ int of_parse_phandle_with_args(const struct device_node *np,
 	int cell_count = -1;
 
 	/* If cells_name is NULL we assume a cell count of 0 */
-	if (!cells_name)
+	if (cells_name == NULL)
 		cell_count = 0;
 
 	return __of_parse_phandle_with_args(np, list_name, cells_name,
 					    cell_count, index, out_args);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int of_count_phandle_with_args(const struct device_node *np, const char *list_name,
                                 const char *cells_name)
 {
@@ -968,15 +1051,16 @@ int of_count_phandle_with_args(const struct device_node *np, const char *list_na
          * phandle and no arguments are to consider. So we don't iterate through
          * the list but just use the length to determine the phandle count.
          */
-        if (!cells_name) {
+        if (cells_name == NULL) {
                 const __be32 *list;
                 int size;
 
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
                 list = of_get_property(np, list_name, &size);
-                if (!list)
+                if (list == NULL)
                         return -ENOENT;
 
-                return size / sizeof(*list);
+                return size / (int)sizeof(*list);
         }
 
         rc = of_phandle_iterator_init(&it, np, list_name, cells_name, -1);
@@ -992,6 +1076,7 @@ int of_count_phandle_with_args(const struct device_node *np, const char *list_na
         return cur_index;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_count_strings(const struct device_node *np,
 					    const char *propname)
 {
@@ -1003,9 +1088,9 @@ int of_property_count_elems_of_size(const struct device_node *np,
 {
 	struct property *prop = of_find_property(np, propname, NULL);
 
-	if (!prop)
+	if (prop == NULL)
 		return -EINVAL;
-	if (!prop->value)
+	if (prop->value == NULL)
 		return -ENODATA;
 
 	if (prop->length % elem_size != 0) {
@@ -1017,6 +1102,7 @@ int of_property_count_elems_of_size(const struct device_node *np,
 	return prop->length / elem_size;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_property_read_string_array(const struct device_node *np,
 						const char *propname, const char **out_strs,
 						size_t sz)
@@ -1024,12 +1110,16 @@ int of_property_read_string_array(const struct device_node *np,
 	return of_property_read_string_helper(np, propname, out_strs, sz, 0);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_alias_get_id(struct device_node *np, const char *stem)
 {
 	struct alias_prop *app;
 	int id = -ENODEV;
 
 	osal_mutex_lock(&of_mutex);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_entry(app, &aliases_lookup, link) {
 		if (strcmp(app->stem, stem) != 0)
 			continue;
@@ -1044,25 +1134,31 @@ int of_alias_get_id(struct device_node *np, const char *stem)
 	return id;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 const __be32 *of_prop_next_u32(struct property *prop, const __be32 *cur,
 			       u32 *pu)
 {
 	const void *curv = cur;
 
-	if (!prop)
+	if (prop == NULL)
 		return NULL;
 
-	if (!cur) {
+	if (cur == NULL) {
 		curv = prop->value;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_val;
 	}
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	curv += sizeof(*cur);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	if (curv >= prop->value + prop->length)
 		return NULL;
 
 out_val:
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	*pu = be32_to_cpup(curv);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	return curv;
 }
 
@@ -1096,16 +1192,18 @@ static int of_translate_one(struct device_node *parent, struct of_bus *bus,
 	 * This quirk also applies for 'dma-ranges' which frequently exist in
 	 * child nodes without 'dma-ranges' in the parent nodes. --RobH
 	 */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ranges = of_get_property(parent, rprop, &rlen);
 	if (ranges == NULL &&
-	    strcmp(rprop, "dma-ranges")) {
+	    (strcmp(rprop, "dma-ranges") != 0)) {
 		fdt_dbg("no ranges; cannot translate\n");
 		return 1;
 	}
 	if (ranges == NULL || rlen == 0) {
 		offset = of_read_number(addr, na);
-		memset(addr, 0, pna * 4);
+		memset(addr, 0, (size_t)pna * 4UL);
 		fdt_dbg("empty ranges; 1:1 translation\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto finish;
 	}
 
@@ -1114,6 +1212,7 @@ static int of_translate_one(struct device_node *parent, struct of_bus *bus,
 	/* Now walk through the ranges */
 	rlen /= 4;
 	rone = na + pna + ns;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	for (; rlen >= rone; rlen -= rone, ranges += rone) {
 		offset = bus->map(addr, ranges, na, ns, pna);
 		if (offset != OF_BAD_ADDR)
@@ -1123,7 +1222,8 @@ static int of_translate_one(struct device_node *parent, struct of_bus *bus,
 		fdt_dbg("not found !\n");
 		return 1;
 	}
-	memcpy(addr, ranges + na, 4 * pna);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	memcpy(addr, ranges + na, 4UL * (size_t)pna);
 
  finish:
 	of_dump_addr("parent translation for:", addr, pna);
@@ -1133,16 +1233,18 @@ static int of_translate_one(struct device_node *parent, struct of_bus *bus,
 	return pbus->translate(addr, offset, pna);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 bool of_node_name_eq(const struct device_node *np, const char *name)
 {
 	const char *node_name;
 	size_t len;
 
-	if (!np)
+	if (np == NULL)
 		return false;
 
 	node_name = kbasename(np->full_name);
-	len = strchrnul(node_name, '@') - node_name;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	len = strchrnul(node_name, (int)'@') - node_name;
 
 	// if (strncmp(np->full_name, name, strlen(np->full_name)) == 0) {
 	// 	return true;
@@ -1151,6 +1253,7 @@ bool of_node_name_eq(const struct device_node *np, const char *name)
 	return (strlen(name) == len) && (strncmp(node_name, name, len) == 0);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct device_node *of_find_node_by_name(struct device_node *from,
 	const char *name)
 {
@@ -1158,9 +1261,10 @@ struct device_node *of_find_node_by_name(struct device_node *from,
 	unsigned long flags;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes_from(from, np) {
 		fdt_dbg("np->fullname:%s, name:%s\n", np->full_name, name);
-		if (of_node_name_eq(np, name) && of_node_get(np))
+		if (of_node_name_eq(np, name) && (of_node_get(np) != NULL))
 			break;
 	}
 	of_node_put(from);
@@ -1169,15 +1273,17 @@ struct device_node *of_find_node_by_name(struct device_node *from,
 	return np;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct device_node *of_find_node_by_index(struct device_node *from, int index)
 {
 	struct device_node *np;
 	unsigned long flags;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes_from(from, np) {
 		fdt_info("np->fullname:%s, np->id:%d, index:%d\n", np->full_name, np->index, index);
-		if (np->index == index && of_node_get(np))
+		if (np->index == index && (of_node_get(np) != NULL))
 			break;
 	}
 	of_node_put(from);
@@ -1186,6 +1292,7 @@ struct device_node *of_find_node_by_index(struct device_node *from, int index)
 	return np;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 unsigned int irq_of_parse_and_map(struct device_node *dev, int index)
 {
 	struct of_phandle_args oirq;
@@ -1196,29 +1303,32 @@ unsigned int irq_of_parse_and_map(struct device_node *dev, int index)
 
 	if (3 != oirq.args_count) {
 		osal_pr_err("irq item count error: %dn", oirq.args_count);
-		return -EINVAL;
+		return 0U;
 	}
 
 	irq = oirq.args[1]; // dts: interrupts = <0x1 0x5 0x4>;
 
 	fdt_dbg("get irq id:%d\n", irq);
 
-	irq += GIC_SPI_IRQ_MIN;
+	irq += (uint32_t)GIC_SPI_IRQ_MIN;
 
 	return irq;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct platform_device *platform_device_alloc(const char *name, int id)
 {
 	struct platform_device *pdev;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	pdev = osal_malloc(sizeof(*pdev));
-	if (pdev) {
+	if (pdev != NULL) {
 		memset(pdev, 0, sizeof(*pdev));
-		pdev->id = id;
+		pdev->id = (uint32_t)id;
 	}
 
-	return pdev ? pdev : NULL;
+	return (pdev != NULL) ? pdev : NULL;
 }
 
 static inline u64 of_read_number(const __be32 *cell, int size)
@@ -1229,6 +1339,8 @@ static inline u64 of_read_number(const __be32 *cell, int size)
 	return r;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 const __be32 *__of_get_address(struct device_node *dev, int index, int bar_no,
 			       u64 *size, unsigned int *flags)
 {
@@ -1243,7 +1355,7 @@ const __be32 *__of_get_address(struct device_node *dev, int index, int bar_no,
 	if (parent == NULL)
 		return NULL;
 	bus = of_match_bus(parent);
-	if (strcmp(bus->name, "pci") && (bar_no >= 0)) {
+	if ((strcmp(bus->name, "pci") != 0) && (bar_no >= 0)) {
 		of_node_put(parent);
 		return NULL;
 	}
@@ -1253,20 +1365,23 @@ const __be32 *__of_get_address(struct device_node *dev, int index, int bar_no,
 		return NULL;
 
 	/* Get "reg" or "assigned-addresses" property */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	prop = of_get_property(dev, bus->addresses, &psize);
 	if (prop == NULL)
 		return NULL;
 	psize /= 4;
 
 	onesize = na + ns;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	for (i = 0; psize >= onesize; psize -= onesize, prop += onesize, i++) {
 		u32 val = be32_to_cpu(prop[0]);
 		/* PCI bus matches on BAR number instead of index */
-		if (((bar_no >= 0) && ((val & 0xff) == ((bar_no * 4) + PCI_BASE_ADDRESS_0))) ||
+		if (((bar_no >= 0) && ((val & 0xffU) == ((uint32_t)bar_no * 4U +(uint32_t)PCI_BASE_ADDRESS_0))) ||
 		    ((index >= 0) && (i == index))) {
-			if (size)
+			if (size != NULL)
+				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 				*size = of_read_number(prop + na, ns);
-			if (flags)
+			if (flags != NULL)
 				*flags = bus->get_flags(prop);
 			return prop;
 		}
@@ -1294,6 +1409,7 @@ static u64 __of_translate_address(struct device_node *dev,
 	/* Get parent & match bus type */
 	parent = get_parent(dev);
 	if (parent == NULL)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto bail;
 	bus = of_match_bus(parent);
 
@@ -1301,9 +1417,10 @@ static u64 __of_translate_address(struct device_node *dev,
 	bus->count_cells(dev, &na, &ns);
 	if (!OF_CHECK_COUNTS(na, ns)) {
 		fdt_dbg("Bad cell count for %pOF\n", dev);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto bail;
 	}
-	memcpy(addr, in_addr, na * 4);
+	memcpy(addr, in_addr, (size_t)na * 4UL);
 
 	fdt_dbg("bus is %s (na=%d, ns=%d) on %pOF\n",
 	    bus->name, na, ns, parent);
@@ -1368,6 +1485,8 @@ static u64 __of_translate_address(struct device_node *dev,
 }
 
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 u64 of_translate_address(struct device_node *dev, const __be32 *in_addr)
 {
 	struct device_node *host;
@@ -1375,7 +1494,7 @@ u64 of_translate_address(struct device_node *dev, const __be32 *in_addr)
 
 	ret = __of_translate_address(dev, of_get_parent,
 				     in_addr, "ranges", &host);
-	if (host) {
+	if (host != NULL) {
 		of_node_put(host);
 		return OF_BAD_ADDR;
 	}
@@ -1430,9 +1549,9 @@ static int __of_address_to_resource(struct device_node *dev, int index, int bar_
 	if (index >= 0)
 		of_property_read_string_index(dev, "reg-names",	index, &name);
 
-	if (flags & IORESOURCE_MEM)
+	if (flags & (uint32_t)IORESOURCE_MEM)
 		taddr = of_translate_address(dev, addrp);
-	else if (flags & IORESOURCE_IO)
+	else if (flags & (uint32_t)IORESOURCE_IO)
 		taddr = of_translate_ioport(dev, addrp, size);
 	else
 		return -EINVAL;
@@ -1444,13 +1563,14 @@ static int __of_address_to_resource(struct device_node *dev, int index, int bar_
 	fdt_dbg("taddr:0x%lx, size:0x%lx\n", taddr, size);
 
 	r->start = taddr;
-	r->end = taddr + size - 1;
+	r->end = taddr + size - 1U;
 	r->flags = flags;
-	r->name = name ? name : dev->full_name;
+	r->name = (name != NULL) ? name : dev->full_name;
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_address_to_resource(struct device_node *dev, int index,
 			   struct resource *r)
 {
@@ -1458,28 +1578,35 @@ int of_address_to_resource(struct device_node *dev, int index,
 }
 
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 const char *of_prop_next_string(struct property *prop, const char *cur)
 {
 	const void *curv = cur;
 
-	if (!prop)
+	if (prop == NULL)
 		return NULL;
 
-	if (!cur)
+	if (cur == NULL)
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		return prop->value;
 
-	curv += strlen(cur) + 1;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	curv += strlen(cur) + 1U;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	if (curv >= prop->value + prop->length)
 		return NULL;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	return curv;
 }
 
 static bool __of_node_is_type(const struct device_node *np, const char *type)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const char *match = __of_get_property(np, "device_type", NULL);
 
-	return np && match && type && !strcmp(match, type);
+	return (np != NULL) && (match != NULL) && (type != NULL) && (strcmp(match, type) == 0);
 }
 
 /**
@@ -1512,36 +1639,39 @@ static bool __of_node_is_type(const struct device_node *np, const char *type)
  * 10. type
  * 11. name
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int __of_device_is_compatible(const struct device_node *device,
 				     const char *compat, const char *type, const char *name)
 {
 	struct property *prop;
 	const char *cp;
 	int index = 0, score = 0;
+	uint32_t tmp = 0U;
 
 	/* Compatible match has highest priority */
-	if (compat && compat[0]) {
+	if ((compat != NULL) && (compat[0] != (char)0)) {
 		prop = __of_find_property(device, "compatible", NULL);
-		for (cp = of_prop_next_string(prop, NULL); cp;
+		for (cp = of_prop_next_string(prop, NULL); cp != NULL;
 		     cp = of_prop_next_string(prop, cp), index++) {
 			if (of_compat_cmp(cp, compat, strlen(compat)) == 0) {
-				score = INT_MAX/2 - (index << 2);
+				tmp = (uint32_t)index << 2U;
+				score = INT_MAX/2 - (int)tmp;
 				break;
 			}
 		}
-		if (!score)
+		if (score == 0)
 			return 0;
 	}
 
 	/* Matching type is better than matching name */
-	if (type && type[0]) {
+	if ((type != NULL) && (type[0] != (char)0)) {
 		if (!__of_node_is_type(device, type))
 			return 0;
 		score += 2;
 	}
 
 	/* Matching name is a bit better than not */
-	if (name && name[0]) {
+	if ((name != NULL) && (name[0] != (char)0)) {
 		if (!of_node_name_eq(device, name))
 			return 0;
 		score++;
@@ -1550,6 +1680,8 @@ static int __of_device_is_compatible(const struct device_node *device,
 	return score;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int of_device_is_compatible(const struct device_node *device,
 		const char *compat)
 {
@@ -1557,11 +1689,13 @@ int of_device_is_compatible(const struct device_node *device,
 	int res;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	res = __of_device_is_compatible(device, compat, NULL, NULL);
 	osal_spin_unlock_irqrestore(&devtree_lock, &flags);
 	return res;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct device_node *of_find_compatible_node(struct device_node *from,
 	const char *type, const char *compatible)
 {
@@ -1569,9 +1703,10 @@ struct device_node *of_find_compatible_node(struct device_node *from,
 	unsigned long flags;
 
 	osal_spin_lock_irqsave(&devtree_lock, &flags);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes_from(from, np)
-		if (__of_device_is_compatible(np, compatible, type, NULL) &&
-		    of_node_get(np))
+		if ((__of_device_is_compatible(np, compatible, type, NULL) != 0) &&
+		    (of_node_get(np) != NULL))
 			break;
 	of_node_put(from);
 	osal_spin_unlock_irqrestore(&devtree_lock, &flags);
@@ -1582,16 +1717,18 @@ int of_property_read_variable_u8_array(const struct device_node *np,
 					const char *propname, u8 *out_values,
 					size_t sz_min, size_t sz_max)
 {
-	size_t sz, count;
+	size_t sz = 0UL, count = 0UL;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const u8 *val = of_find_property_value_of_size(np, propname,
-						(sz_min * sizeof(*out_values)),
-						(sz_max * sizeof(*out_values)),
+						(uint32_t)(sz_min * sizeof(*out_values)),
+						(uint32_t)(sz_max * sizeof(*out_values)),
 						&sz);
 
 	if (IS_ERR(val))
-		return PTR_ERR(val);
+		return (int)PTR_ERR(val);
 
-	if (!sz_max)
+	if (sz_max == 0U)
 		sz = sz_min;
 	else
 		sz /= sizeof(*out_values);
@@ -1600,9 +1737,10 @@ int of_property_read_variable_u8_array(const struct device_node *np,
 	while (count--)
 		*out_values++ = *val++;
 
-	return sz;
+	return (int)sz;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 void *of_iomap(struct device_node *np, int index)
 {
 	struct resource res;
@@ -1616,7 +1754,7 @@ void *of_iomap(struct device_node *np, int index)
 
 unsigned long resource_type(const struct resource *res)
 {
-	return res->flags & IORESOURCE_TYPE_BITS;
+	return res->flags & (unsigned long)IORESOURCE_TYPE_BITS;
 }
 
 
@@ -1628,10 +1766,11 @@ __devm_ioremap_resource(struct device *dev, const struct resource *res,
 	void __iomem *dest_ptr;
 	// char *pretty_name;
 
-	BUG_ON(!dev);
+	BUG_ON(dev == NULL);
 
-	if (!res || resource_type(res) != IORESOURCE_MEM) {
+	if ((res == NULL) || resource_type(res) != (unsigned long)IORESOURCE_MEM) {
 		osal_pr_err("invalid resource\n");
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -1656,21 +1795,25 @@ __devm_ioremap_resource(struct device *dev, const struct resource *res,
 	// }
 
 	dest_ptr = osal_iomap(res->start, size);
-	if (!dest_ptr) {
+	if (dest_ptr == NULL) {
 		osal_pr_err("ioremap failed for resource %pR\n", res);
 		// devm_release_mem_region(dev, res->start, size);
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		dest_ptr = ERR_PTR(-ENOMEM);
 	}
 
 	return dest_ptr;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 void __iomem *devm_ioremap_resource(struct device *dev,
 				    const struct resource *res)
 {
 	return __devm_ioremap_resource(dev, res, DEVM_IOREMAP);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void platform_device_put(struct platform_device *pdev)
 {
 	// if (!IS_ERR_OR_NULL(pdev))
@@ -1683,10 +1826,11 @@ static const struct of_device_id *__of_match_node(const struct of_device_id *mat
 	const struct of_device_id *best_match = NULL;
 	int score, best_score = 0;
 
-	if (!matches)
+	if (matches == NULL)
 		return NULL;
 
-	for (; matches->name[0] || matches->type[0] || matches->compatible[0]; matches++) {
+	for (; (matches->name[0] != (char)0)|| (matches->type[0] != (char)0) || (matches->compatible[0] != (char)0); matches++) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 		score = __of_device_is_compatible(node, matches->compatible,
 						  matches->type, matches->name);
 		if (score > best_score) {
@@ -1698,6 +1842,8 @@ static const struct of_device_id *__of_match_node(const struct of_device_id *mat
 	return best_match;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 const struct of_device_id *of_match_node(const struct of_device_id *matches,
 					 const struct device_node *node)
 {
@@ -1713,18 +1859,19 @@ const struct of_device_id *of_match_node(const struct of_device_id *matches,
 const struct of_device_id *of_match_device(const struct of_device_id *matches,
 					   const struct device *dev)
 {
-	if (!matches || !dev->of_node)
+	if ((matches == NULL) || (dev->of_node == NULL))
 		return NULL;
 	return of_match_node(matches, dev->of_node);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 const char *of_get_cmdline(void)
 {
 	struct device_node *of_bootargs = of_find_node_by_name(NULL, "bootargs");
 	const char *cmdline = NULL;
 	int ret = 0;
 
-	if (!of_bootargs)
+	if (of_bootargs == NULL)
 		return NULL;
 
 	ret = of_property_read_string(of_bootargs, "cmdline", &cmdline);
@@ -1736,6 +1883,8 @@ const char *of_get_cmdline(void)
 	return cmdline;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int device_pm_init(struct device *dev)
 {
 	int ret;
@@ -1743,7 +1892,7 @@ int device_pm_init(struct device *dev)
 	const char *pd_name;
 	struct of_phandle_args pd_args;
 
-	if (!dev->of_node)
+	if (dev->of_node == NULL)
 		return 0;
 
 	dev->power.runtime_status = RPM_SUSPENDED;
@@ -1765,13 +1914,13 @@ int device_pm_init(struct device *dev)
 
 	pd_name = of_node_full_name(pd_args.np);
 	/* similar to reset, we simply compare clk node's name */
-	if (!strncmp(pd_name, "scmi_devpd", strlen("scmi_devpd"))) {
+	if (strncmp(pd_name, "scmi_devpd",strlen("scmi_devpd")) == 0) {
 		fd = open("/dev/scmi_mb", O_RDWR);
 		if (fd < 0) {
 			osal_pr_err("%s, fail to open dev %s\n", __func__, "/dev/scmi_mb");
 			return -ENODEV;
 		}
-	} else if (!strncmp(pd_name, "protocol@11", strlen("protocol@11"))) {
+	} else if (strncmp(pd_name, "protocol@11",strlen("protocol@11")) == 0) {
 		fd = open("/dev/scmi_smc", O_RDWR);
 		if (fd < 0) {
 			osal_pr_err("%s, fail to open dev %s\n", __func__, "/dev/scmi_smc");
@@ -1783,24 +1932,28 @@ int device_pm_init(struct device *dev)
 	}
 
 	dev->power.pd_available = 1;
-	dev->power.pd_id = pd_args.args[0];
-	dev->power.pd_fd = fd;
+	dev->power.pd_id = (int)pd_args.args[0];
+	dev->power.pd_fd = (uint32_t)fd;
 
-	osal_pr_err("%s, dev name %s, pd id %d, fd %d\n",
+	osal_pr_info("%s, dev name %s, pd id %d, fd %d\n",
 		__func__, of_node_full_name(dev->of_node), dev->power.pd_id, dev->power.pd_fd);
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void dump_all_node_and_property(void)
 {
 	struct device_node *np;
 	struct property *pp;
 
 	osal_mutex_lock(&of_mutex);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes(np) {
 		printf("device_node:%s\n", np->name);
 
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		for_each_property_of_node(np, pp) {
 			printf("\t\t property:%s\n", pp->name);
 		}
@@ -1808,6 +1961,8 @@ void dump_all_node_and_property(void)
 	osal_mutex_unlock(&of_mutex);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct platform_device *of_device_alloc(struct device_node *np,
 				  const char *bus_id,
 				  struct device *parent)
@@ -1817,7 +1972,7 @@ struct platform_device *of_device_alloc(struct device_node *np,
 	struct resource *res, temp_res;
 
 	dev = platform_device_alloc("", PLATFORM_DEVID_NONE);
-	if (!dev)
+	if (dev == NULL)
 		return NULL;
 
 	dev->dev.of_node = of_node_get(np);
@@ -1831,21 +1986,23 @@ struct platform_device *of_device_alloc(struct device_node *np,
 
 	/* Populate the resource table */
 	if (num_reg) {
-		res = osal_calloc(num_reg, sizeof(*res));
-		if (!res) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		res = osal_calloc((uint32_t)num_reg, sizeof(*res));
+		if (res == NULL) {
 			platform_device_put(dev);
 			return NULL;
 		}
 
-		dev->num_resources = num_reg;
+		dev->num_resources = (uint32_t)num_reg;
 		dev->resource = res;
 		for (i = 0; i < num_reg; i++, res++) {
 			rc = of_address_to_resource(np, i, res);
 			fdt_dbg("%s: res:0x%lx - 0x%lx\n", np->full_name, res->start, res->end);
-			WARN_ON(rc);
+			WARN_ON(rc != 0);
 		}
 	}
 
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	dev->dev.init_name = (char *)np->full_name;
 	dev->name = np->name;
 	np->dev = &dev->dev;
@@ -1861,35 +2018,111 @@ struct platform_device *of_device_alloc(struct device_node *np,
 	return dev;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void of_core_init(void)
 {
 	struct device_node *np;
 
 	osal_mutex_lock(&of_mutex);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes(np) {
-		if (np->name && np->full_name) {
+		if ((np->name != NULL) && (np->full_name != NULL)) {
 			fdt_dbg("device_node:%p, name:%s, fullname:%s\n", 
 						np, np->name, np->full_name);
 		}
 
-		if (np->phandle && !phandle_cache[of_phandle_cache_hash(np->phandle)])
+		if ((np->phandle != 0U) && (phandle_cache[of_phandle_cache_hash(np->phandle)] == NULL))
 			phandle_cache[of_phandle_cache_hash(np->phandle)] = np;
 	}
 	osal_mutex_unlock(&of_mutex);
 }
 
+static int of_fdt_addr_get(off_t *fdt_addr, size_t *fdt_size)
+{
+	int fd = -1, len = 0, i = 0, n = 0;
+	struct syspage_entry *ptr = NULL;
+	struct asinfo_entry *as = NULL;
+	char *str = NULL;
+	pid_t pid = 0;
+	char path[PROC_NAME_MAX] = {0};
+	bool found = false;
+
+	pid = getpid();
+
+	snprintf(path, sizeof(path), "/proc/%d/as", pid);
+
+	fd = open(path, O_RDONLY);
+	if (fd == -1) {
+		osal_pr_err("%s: open error! %s\n", __func__, strerror(errno));
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if (devctl(fd, DCMD_PROC_SYSINFO, NULL, 0, &len) != EOK) {
+		osal_pr_err("%s: devctl get len error! %s\n", __func__, strerror(errno));
+		return -EFAULT;
+	}
+
+	/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
+	ptr = osal_malloc((size_t)len);
+	if (ptr == NULL) {
+		osal_pr_err("%s: malloc error! %s\n", __func__, strerror(errno));
+		return -ENOMEM;
+	}
+
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if (devctl(fd, DCMD_PROC_SYSINFO, ptr, (size_t)len, NULL) != EOK) {
+		osal_pr_err("%s(%d): devctl get sysinfo error! %s\n", __func__, __LINE__, strerror(errno));
+		osal_free(ptr);
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	str = _SYSPAGE_ENTRY(ptr, strings)->data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	as = _SYSPAGE_ENTRY(ptr, asinfo);
+	n = (int)ptr->asinfo.entry_size / (int)sizeof(struct asinfo_entry);
+
+	for (i = 0; i < n; ++i, ++as) {
+		if (strcmp(&str[as->name], TYPED_MEMORY_NAME_FDT) == 0) {
+			found = true;
+			*fdt_addr = (off_t)as->start;
+			*fdt_size = as->end - as->start + 1UL;
+			break;
+		}
+	}
+
+	osal_free(ptr);
+
+	if (!found)
+		return -EINVAL;
+
+	return EOK;
+}
+
+
 static int of_fdt_init(void)
 {
-	int prot = 0;
+	int32_t prot = (int32_t)((uint32_t)PROT_READ | (uint32_t)PROT_NOCACHE);
+	off_t  fdt_addr = 0;
+	size_t fdt_size = 0UL;
 
-	prot = PROT_READ | PROT_NOCACHE;
+	if (of_fdt_addr_get(&fdt_addr, &fdt_size) != EOK) {
+		osal_pr_err("%s: of_fdt_addr_get error!\n", __func__);
+		return -EFAULT;
+	}
 
-	initial_boot_params = mmap_device_memory(NULL, 0x30000, prot, MAP_SHARED, 0xf0000000);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	initial_boot_params = mmap_device_memory(NULL, fdt_size, prot, MAP_SHARED, fdt_addr);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	if (initial_boot_params == MAP_FAILED) {
 		perror("dtb: mmap_device_memory");
 		return -EFAULT;
 	}
-	fdt_info("DTB shmem vaddr:%p, paddr:0x%x, size:0x%x\n", initial_boot_params, 0xf0000000, 0x30000);
+	fdt_info("DTB shmem vaddr:%p, paddr:0x%x, size:0x%x\n", initial_boot_params, fdt_addr, fdt_size);
 
 	/* parse deivce tree */
 	unflatten_device_tree();
@@ -1899,36 +2132,42 @@ static int of_fdt_init(void)
 
 static int libfdt_init(void)
 {
+	int ret = 0;
+
 	osal_list_head_init(&aliases_lookup);
 	osal_spin_init(&devtree_lock);
 	osal_mutex_init(&of_mutex);
 
-	of_fdt_init();
+	ret = of_fdt_init();
+	if (ret != 0) {
+		return -EFAULT;
+	}
 
 	of_core_init();
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int libfdt_init_once(void)
 {
 	static bool init_done = false;
-	static osal_mutex_t init_lock = PTHREAD_MUTEX_INITIALIZER;
+	static osal_mutex_t libfdt_init_lock = PTHREAD_MUTEX_INITIALIZER;
 	int ret = 0;
 
-	osal_mutex_lock(&init_lock);
+	osal_mutex_lock(&libfdt_init_lock);
 	if (!init_done) {
 		ret = libfdt_init();
 		if (ret) {
 			osal_pr_err("of_fdt_init error: %d\n", ret);
-			osal_mutex_unlock(&init_lock);
+			osal_mutex_unlock(&libfdt_init_lock);
 			return -EFAULT;
 		}
 
 		init_done = true;
-		osal_pr_debug("fdt init OK\n");
+		fdt_dbg("fdt init OK\n");
 	}
-	osal_mutex_unlock(&init_lock);
+	osal_mutex_unlock(&libfdt_init_lock);
 
 	// dump_all_node_and_property();
 
@@ -1951,6 +2190,7 @@ static inline s32 qnx_init_device_sysfs(struct platform_device *pdev, char* path
 	return ret <= 0? -1 : 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct platform_device *qnx_drv_register_device(const char *match_name,
 			const char *compatible, int (*probe)(struct platform_device *pdev))
 {
@@ -1958,6 +2198,9 @@ struct platform_device *qnx_drv_register_device(const char *match_name,
 }
 
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 				const char *compatible, int (*probe)(struct platform_device *pdev), char *path)
 {
@@ -1973,10 +2216,12 @@ struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 		return NULL;
 	}
 
-	if (compatible) {
-		while ((dev_node = of_find_compatible_node(dev_node, NULL, compatible))) {
+	if (compatible != NULL) {
+		while ((dev_node = of_find_compatible_node(dev_node, NULL, compatible)) != NULL) {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 			status = (void*)of_get_property(dev_node, "status", NULL);
-			if (status && !strcmp(status, "disabled")) {
+			if ((status != NULL) && (strcmp(status, "disabled") == 0)) {
 				fdt_info("node:%s is disabled\n", dev_node->full_name);
 				continue;
 			}
@@ -1984,7 +2229,7 @@ struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 			fdt_info("of_find_compatible_node OK, node:%s\n", dev_node->full_name);
 
 			pdev = of_device_alloc(dev_node, NULL, NULL);
-			if (!pdev) {
+			if (pdev == NULL) {
 				osal_pr_err("Alloc platform_device error, compatible:%s\n", compatible);
 				return NULL;
 			}
@@ -2006,9 +2251,9 @@ struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 		}
 
 		return pdev; /* the last pdev */
-	} else if (match_name) {
+	} else if (match_name != NULL) {
 		dev_node = of_find_node_by_name(NULL, match_name);
-		if (!dev_node) {
+		if (dev_node == NULL) {
 			osal_pr_err("Can not find dev node, name:%s\n", match_name);
 			return NULL;
 		}
@@ -2016,7 +2261,7 @@ struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 		fdt_info("of_find_node_by_name OK, node:%s\n", dev_node->full_name);
 
 		pdev = of_device_alloc(dev_node, NULL, NULL);
-		if (!pdev) {
+		if (pdev == NULL) {
 			osal_pr_err("Alloc platform_device error, name:%s\n", match_name);
 			return NULL;
 		}
@@ -2036,15 +2281,16 @@ struct platform_device *qnx_drv_register_device_sysfs(const char *match_name,
 		}
 
 		return pdev;
+	} else {
+		osal_pr_err("Must assign match_name or compatible!\n");
+		return NULL;
 	}
-
-	osal_pr_err("Must assign match_name or compatible!\n");
-	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int qnx_drv_release_device(struct platform_device *pdev)
 {
-	if (pdev)
+	if (pdev != NULL)
 		osal_free(pdev);
 
 	return 0;

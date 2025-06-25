@@ -190,7 +190,7 @@ FAQ008: 内存池
 
 **问：如何理解先申请一大块内存再去使用，然后利用自己的内存管理队列管理？**
 
-**答：内存池分配函数，首先会从某个heap中分配得到一大块内存。后续可以在这块内存中去反复分配，它分配时不需要进入内核态处理，所以分配效率是比直接调用对应的API接口要高很多。free的操作相当于将内存还给内存池，最后使用完之后可以将内存池销毁。对于分配得到的多块buffer，如果需要进行队列管理，可以自己管理，或者利用我们提供的管理队列去管理。**
+**答：内存池分配函数，首先会从某个heap中分配得到一大块内存。后续可以在这块内存中去反复分配，它分配时不需要进入驱动进程进行处理，所以分配效率是比直接调用对应的API接口要高很多。free的操作相当于将内存还给内存池，最后使用完之后可以将内存池销毁。对于分配得到的多块buffer，如果需要进行队列管理，可以自己管理，或者利用我们提供的管理队列去管理。**
 
 **问：使用内存池，是否需要提前预判一下，总共需要多少内存，在应用层预留出来？**
 
@@ -231,12 +231,23 @@ FAQ011: 软件调试
 
 .. code:: shell
 
-  #对应获取所有heap信息
-  cat /sys/kernel/debug/heaps/all_heap_info
+  #对应HB_MEM_USAGE_PRIV_HEAP_DMA
+  cat /sys/kernel/debug/ion/heaps/ion_cma
 
 .. code:: shell
 
-  cat /sys/kernel/debug/clients/"client名称"
+  #对应HB_MEM_USAGE_PRIV_HEAP_RESERVED
+  cat /sys/kernel/debug/ion/heaps/carveout
+
+.. code:: shell
+
+  #对应HB_MEM_USAGE_PRIV_HEAP_2_RESERVED
+  cat /sys/kernel/debug/ion/heaps/cma_reserved
+
+.. code:: shell
+
+  #对应获取所有heap信息
+  cat /sys/kernel/debug/ion/heaps/all_heap_info
 
 FAQ012: 模块使用
 --------------------

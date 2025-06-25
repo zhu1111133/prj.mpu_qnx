@@ -33,18 +33,21 @@
 #define CHIP_TYPE_FIPS  (0u)
 #define CHIP_TYPE_OSCCA (1u)
 
+#define HCK_BANK_NUM	(4U)
 #define HUK_BANK_NUM	(4U)
 #define HRK_BANK_NUM	(8U)
 #define FLAGRegin_BANK	(1U)
+#define HORIZON_LOCK_BANK	(4U)
+#define CUSTOMER_BANK_NUM  (47)
 
 #define EFUSEMAP_JSON_FILE "efuse_keyregion.json"
-#define CUSTOMER_BANK_NUM  (47)
 
 #define CUSTOMER_STARTBANK_NUM  (65)
 #define KEY_REGION_SIZE (16u)
 #define KEY_REGION_BANKNUM (4u)
 #define KEY_REGION_NUMMAX (9u)
 #define HRK_REGION_SIZE (32u)
+#define HCK_REGION_SIZE (16u)
 
 #define EFUSEMAP_PARSE_SUCCESS (0)
 #define EFUSEMAP_PARSE_FAILED  (-1)
@@ -81,6 +84,9 @@
 
 #define BANK_BITS (32u)
 #define BANK_BYTES (BANK_BITS / 8)
+
+#define HUK_LOCK_MASK 0x003c0000
+#define HRK_LOCK_MASK 0x3fc00000
 
 static uint32_t chip_type_flag;
 static uint32_t crc_status_flag = 0;
@@ -198,7 +204,6 @@ static uint32_t efusemap_parse_keyregion_keystr(cJSON* KeyRegionArr, uint32_t *e
 	return EFUSEMAP_PARSE_SUCCESS;
 }
 
-
 static uint32_t efusemap_parse_keyregion_index(cJSON* KeyRegionArr, uint32_t *efusemap, uint32_t region_num)
 {
 	cJSON* Index;
@@ -296,8 +301,6 @@ static uint32_t efusemap_parse_hrkstr_to_buf(char* keystr, uint32_t *keybuf)
 	for(cnt = 0; cnt < HRK_BANK_NUM; cnt++) {
 		keybuf[cnt] = EndianSw32(efusebank.bank[cnt]);
 	}
-	printf("hrkbuf1 0x%x 0x%x 0x%x 0x%x\n", keybuf[0], keybuf[1], keybuf[2], keybuf[3]);
-	printf("hrkbuf2 0x%x 0x%x 0x%x 0x%x\n", keybuf[4], keybuf[5], keybuf[6], keybuf[7]);
 	return EFUSEMAP_PARSE_SUCCESS;
 }
 
@@ -324,6 +327,8 @@ static uint32_t efusemap_parse_hukregion(cJSON* KeyRegion, uint32_t *efusemap)
 	cJSON* region_arr;
 	uint32_t arr_size;
 	uint32_t res;
+	cJSON* Lock;
+	uint32_t *HorizonLockFlagAddr;
 
 	arr_size = cJSON_GetArraySize(KeyRegion);
 	if (arr_size != 1) {
@@ -341,6 +346,16 @@ static uint32_t efusemap_parse_hukregion(cJSON* KeyRegion, uint32_t *efusemap)
 	if(strcmp(RegionType->valuestring, "KeyStr") != 0) {
 		printf("%s %d:RegionType %s should be KeyStr\n", __func__, __LINE__, RegionType->valuestring);
 		return EFUSEMAP_PARSE_FAILED;
+	}
+
+	Lock = cJSON_GetObjectItem(region_arr, "Lock");
+	PTR_CHECK(Lock);
+	JSON_TYPE_CHECK("Lock", Lock, cJSON_False | cJSON_True);
+	printf("huk lock %d\n", Lock->valueint);
+
+	if (Lock->valueint != 0) {
+		HorizonLockFlagAddr = efusemap + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + HCK_BANK_NUM;
+		HorizonLockFlagAddr[1] |= HUK_LOCK_MASK;
 	}
 
 	res = efusemap_parse_hukregion_keystr(region_arr, efusemap);
@@ -353,6 +368,8 @@ static uint32_t efusemap_parse_hrkregion(cJSON* KeyRegion, uint32_t *efusemap)
 	cJSON* region_arr;
 	uint32_t arr_size;
 	uint32_t res;
+	cJSON* Lock;
+	uint32_t *HorizonLockFlagAddr;
 
 	arr_size = cJSON_GetArraySize(KeyRegion);
 	if (arr_size != 1) {
@@ -370,6 +387,16 @@ static uint32_t efusemap_parse_hrkregion(cJSON* KeyRegion, uint32_t *efusemap)
 	if(strcmp(RegionType->valuestring, "KeyStr") != 0) {
 		printf("%s %d:RegionType %s should be KeyStr\n", __func__, __LINE__, RegionType->valuestring);
 		return EFUSEMAP_PARSE_FAILED;
+	}
+
+	Lock = cJSON_GetObjectItem(region_arr, "Lock");
+	PTR_CHECK(Lock);
+	JSON_TYPE_CHECK("Lock", Lock, cJSON_False | cJSON_True);
+	printf("hrk lock %d\n", Lock->valueint);
+
+	if (Lock->valueint != 0) {
+		HorizonLockFlagAddr = efusemap + HRK_BANK_NUM + HCK_BANK_NUM;
+		HorizonLockFlagAddr[1] |= HRK_LOCK_MASK;
 	}
 
 	res = efusemap_parse_hrkregion_keystr(region_arr, efusemap);
@@ -648,7 +675,7 @@ static uint32_t efusemap_parse_crc(uint32_t *efusemap)
 
 int main()
 {
-	uint32_t efusemap[CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM] = {0};
+	static uint32_t efusemap[CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + HCK_BANK_NUM + HORIZON_LOCK_BANK] = {0};
 	char* json_buf;
 	uint32_t json_size;
 	cJSON* efuse_json;
@@ -662,6 +689,10 @@ int main()
 	uint32_t *HukAddr;
 	uint32_t *HrkAddr;
 	uint32_t *FlagAddr;
+	uint32_t *HorizonLockFlagAddr;
+
+	memset(efusemap, 0, sizeof(efusemap));
+	printf("efusemap size = %ld\n", sizeof(efusemap));
 
 	json_buf = (char*)file_read_alloc(EFUSEMAP_JSON_FILE, &json_size);
 	PTR_CHECK(json_buf);
@@ -737,20 +768,24 @@ int main()
 
 	printf_hex("efusemap", (uint8_t*)efusemap, sizeof(efusemap));
 
-	for(int i=0; i < 47; i++)
+	for(int i=0; i < CUSTOMER_BANK_NUM; i++)
 	{
 		printf("bank[%d]:%x\n", i+65, ((uint32_t*)efusemap)[i]);
 	}
 
-	for(int i=0; i < 4; i++)
+	for(int i=0; i < HUK_BANK_NUM; i++)
 	{
-		printf("huk_bank[%d]:%x\n", i+50, ((uint32_t*)efusemap)[i+47]);
+		printf("huk_bank[%d]:%x\n", i+50, HukAddr[i]);
 	}
 
-	for(int i=0; i < 8; i++)
+	for(int i=0; i < HRK_BANK_NUM; i++)
 	{
-		printf("hrk_bank[%d]:%x\n", i+54, ((uint32_t*)efusemap)[i+52]);
+		printf("hrk_bank[%d]:%x\n", i+54, HrkAddr[i]);
 	}
+
+	HorizonLockFlagAddr = efusemap + CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + HCK_BANK_NUM;
+	printf("horizon_lock_l:%x\n", HorizonLockFlagAddr[0]);
+	printf("horizon_lock_h:%x\n", HorizonLockFlagAddr[1]);
 
 	file_write("efuse_map.bin", (uint8_t*)efusemap, sizeof(efusemap));
 	return 0;

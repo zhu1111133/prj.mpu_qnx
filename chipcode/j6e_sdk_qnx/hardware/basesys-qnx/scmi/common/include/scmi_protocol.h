@@ -156,12 +156,8 @@ enum scmi_power_scale {
 
 void shm_tx_prepare(struct scmi_shm *shmem,
 		      struct scmi_xfer *xfer, struct scmi_chan *cinfo);
-uint32_t shm_read_header(struct scmi_shm *shmem);
 void shm_fetch_response(struct scmi_shm *shmem,
 			  struct scmi_xfer *xfer);
-void shm_fetch_notification(struct scmi_shm *shmem,
-			      size_t max_len, struct scmi_xfer *xfer);
-void shm_clear_channel(struct scmi_shm *shmem);
 bool shm_poll_done(struct scmi_shm *shmem,
 		     struct scmi_xfer *xfer);
 bool shm_channel_free(struct scmi_shm *shmem);
@@ -182,6 +178,8 @@ int scmi_proto_perf_handle(struct scmi_protocol *proto, void *setting);
 
 int scmi_sensors_protocol_init(struct scmi_drv *scmi_drv);
 int scmi_proto_sensor_handle(struct scmi_protocol *proto, void *setting);
+
+int scmi_proto_system_init(struct scmi_drv *scmi_drv);
 
 
 #endif

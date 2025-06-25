@@ -129,7 +129,7 @@ void gic_v3_its_initialize(const unsigned its_num)
 	 * process each GITS_BASER register to obtain entry sizes for each table
 	 * type. Currently we only look for the Device and Collection Tables
 	 */
-	for (unsigned i=0; i<8; i++)
+	for (unsigned i=0; i<2; i++)
 	{
 		const _Uint64t gits_baser = in64(gits_paddr_base + 0x100 + (i * 8));
 		const _Uint64t table_type = (gits_baser >> 56) & 0x7;

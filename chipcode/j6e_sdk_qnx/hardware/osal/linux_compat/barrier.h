@@ -12,6 +12,7 @@
 #define mb()		asm volatile("dmb ish" ::: "memory")
 #define wmb()		asm volatile("dmb ishst" ::: "memory")
 #define rmb()		asm volatile("dmb ishld" ::: "memory")
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
 
 /*
@@ -24,10 +25,10 @@
 // #define smp_wmb()	asm volatile("dmb ishst" ::: "memory")
 // #define smp_rmb()	asm volatile("dmb ishld" ::: "memory")
 
-#define smp_store_release(p, v)						\
+#define smp_store_release(p, value)						\
 do {									\
 	union { typeof(*p) __val; char __c[1]; } __u =			\
-		{ .__val = (v) }; 					\
+		{ .__val = (value) }; 					\
 									\
 	switch (sizeof(*p)) {						\
 	case 1:								\

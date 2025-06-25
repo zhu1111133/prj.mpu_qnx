@@ -48,13 +48,14 @@
 /******************************************************************************/
 /*---------------------------- Global Function -------------------------------*/
 /******************************************************************************/
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct device_node *of_irq_find_parent(struct device_node *child)
 {
 	struct device_node *p;
 	phandle parent;
 
-	if (!of_node_get(child))
+	if (of_node_get(child) == NULL)
 		return NULL;
 
 	do {
@@ -68,19 +69,26 @@ struct device_node *of_irq_find_parent(struct device_node *child)
 		}
 		of_node_put(child);
 		child = p;
-	} while (p && of_get_property(p, "#interrupt-cells", NULL) == NULL);
+	} while ((p != NULL) && of_get_property(p, "#interrupt-cells", NULL) == NULL);
 
 	return p;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 {
 	struct device_node *ipar, *tnode, *old = NULL, *newpar = NULL;
 	__be32 initial_match_array[MAX_PHANDLE_ARGS];
 	const __be32 *match_array = initial_match_array;
-	const __be32 *tmp, *imap, *imask, dummy_imask[] = { [0 ... MAX_PHANDLE_ARGS] = cpu_to_be32(~0) };
+	//coverity[misra_c_2012_rule_9_5_violation:SUPPRESS], ## violation reason SYSSW_V_9.5_01
+	const __be32 *tmp, *imap, *imask, dummy_imask[] = { [0 ... MAX_PHANDLE_ARGS] = cpu_to_be32(~0UL) };
 	u32 intsize = 1, addrsize, newintsize = 0, newaddrsize = 0;
-	int imaplen, match, i, rc = -EINVAL;
+	int imaplen, i, rc = -EINVAL;
+	u32 match;
 
 #ifdef DEBUG
 	of_print_phandle_args("of_irq_parse_raw: ", out_irq);
@@ -93,20 +101,22 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 	 * is none, we are nice and just walk up the tree
 	 */
 	do {
-		if (!of_property_read_u32(ipar, "#interrupt-cells", &intsize))
+		if ((of_property_read_u32(ipar, "#interrupt-cells", &intsize) == 0))
 			break;
 		tnode = ipar;
 		ipar = of_irq_find_parent(ipar);
 		of_node_put(tnode);
-	} while (ipar);
+	} while (ipar != NULL);
 	if (ipar == NULL) {
 		fdt_dbg(" -> no parent found !\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
 	fdt_dbg("of_irq_parse_raw: ipar=%pOF, size=%d\n", ipar, intsize);
 
-	if (out_irq->args_count != intsize)
+	if (out_irq->args_count != (int)intsize)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 
 	/* Look for this #address-cells. We have to implement the old linux
@@ -114,28 +124,31 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 	 */
 	old = of_node_get(ipar);
 	do {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		tmp = of_get_property(old, "#address-cells", NULL);
 		tnode = of_get_parent(old);
 		of_node_put(old);
 		old = tnode;
-	} while (old && tmp == NULL);
+	} while (old != NULL && tmp == NULL);
 	of_node_put(old);
 	old = NULL;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	addrsize = (tmp == NULL) ? 2 : be32_to_cpu(*tmp);
 
 	fdt_dbg(" -> addrsize=%d\n", addrsize);
 
 	/* Range check so that the temporary buffer doesn't overflow */
-	if (WARN_ON(addrsize + intsize > MAX_PHANDLE_ARGS)) {
+	if (WARN_ON(addrsize + intsize > (u32)MAX_PHANDLE_ARGS)) {
 		rc = -EFAULT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
 	/* Precalculate the match array - this simplifies match loop */
-	for (i = 0; i < addrsize; i++)
-		initial_match_array[i] = addr ? addr[i] : 0;
-	for (i = 0; i < intsize; i++)
-		initial_match_array[addrsize + i] = cpu_to_be32(out_irq->args[i]);
+	for (i = 0; i < (int)addrsize; i++)
+		initial_match_array[i] = (addr != NULL) ? addr[i] : 0U;
+	for (i = 0; i < (int)intsize; i++)
+		initial_match_array[(int)addrsize + i] = cpu_to_be32(out_irq->args[i]);
 
 	/* Now start the actual "proper" walk of the interrupt tree */
 	while (ipar != NULL) {
@@ -147,7 +160,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 		 * interrupt-map themselves for $reason.
 		 */
 		bool intc = of_property_read_bool(ipar, "interrupt-controller");
-
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		imap = of_get_property(ipar, "interrupt-map", &imaplen);
 #if 0
 		if (intc &&
@@ -156,7 +169,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			return 0;
 		}
 #else
-		if (intc && (!imap)) {
+		if (intc && (imap == NULL)) {
 			fdt_dbg(" -> got it !\n");
 			return 0;
 		}
@@ -165,8 +178,9 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 		 * interrupt-map parsing does not work without a reg
 		 * property when #address-cells != 0
 		 */
-		if (addrsize && !addr) {
+		if ((addrsize != 0U) && (addr == NULL)) {
 			fdt_dbg(" -> no reg passed in when needed !\n");
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto fail;
 		}
 
@@ -174,22 +188,24 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 		if (imap == NULL) {
 			fdt_dbg(" -> no map, getting parent\n");
 			newpar = of_irq_find_parent(ipar);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto skiplevel;
 		}
-		imaplen /= sizeof(u32);
+		imaplen /= (int)sizeof(u32);
 
 		/* Look for a mask */
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		imask = of_get_property(ipar, "interrupt-map-mask", NULL);
-		if (!imask)
+		if (imask == NULL)
 			imask = dummy_imask;
 
 		/* Parse interrupt-map */
 		match = 0;
-		while (imaplen > (addrsize + intsize + 1) && !match) {
+		while (imaplen > ((int)addrsize + (int)intsize + 1) && (match == 0U)) {
 			/* Compare specifiers */
 			match = 1;
-			for (i = 0; i < (addrsize + intsize); i++, imaplen--)
-				match &= !((match_array[i] ^ *imap++) & imask[i]);
+			for (i = 0; i < ((int)addrsize + (int)intsize); i++, imaplen--)
+				match = ((uint32_t)match & ((((match_array[i] ^ *imap++) & imask[i]) == 0U) ? 1U : 0U));
 
 			fdt_dbg(" -> match=%d (imaplen=%d)\n", match, imaplen);
 
@@ -204,6 +220,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			/* Check if not found */
 			if (newpar == NULL) {
 				fdt_dbg(" -> imap parent not found !\n");
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto fail;
 			}
 
@@ -216,6 +233,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			if (of_property_read_u32(newpar, "#interrupt-cells",
 						 &newintsize)) {
 				fdt_dbg(" -> parent lacks #interrupt-cells!\n");
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto fail;
 			}
 			if (of_property_read_u32(newpar, "#address-cells",
@@ -226,18 +244,20 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			    newintsize, newaddrsize);
 
 			/* Check for malformed properties */
-			if (WARN_ON(newaddrsize + newintsize > MAX_PHANDLE_ARGS)
-			    || (imaplen < (newaddrsize + newintsize))) {
+			if (WARN_ON(newaddrsize + newintsize > (u32)MAX_PHANDLE_ARGS)
+			    || (imaplen < (int)newaddrsize + (int)newintsize)) {
 				rc = -EFAULT;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto fail;
 			}
 
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 			imap += newaddrsize + newintsize;
-			imaplen -= newaddrsize + newintsize;
+			imaplen -= (int)newaddrsize + (int)newintsize;
 
 			fdt_dbg(" -> imaplen=%d\n", imaplen);
 		}
-		if (!match) {
+		if (match == 0U) {
 			if (intc) {
 				/*
 				 * The PASEMI Nemo is a known offender, so
@@ -249,6 +269,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 				return 0;
 			}
 
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto fail;
 		}
 
@@ -256,10 +277,12 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 		 * Successfully parsed an interrupt-map translation; copy new
 		 * interrupt specifier into the out_irq structure
 		 */
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		match_array = imap - newaddrsize - newintsize;
-		for (i = 0; i < newintsize; i++)
+		for (i = 0; i < (int)newintsize; i++)
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 			out_irq->args[i] = be32_to_cpup(imap - newintsize + i);
-		out_irq->args_count = intsize = newintsize;
+		out_irq->args_count = (int)(intsize = newintsize);
 		addrsize = newaddrsize;
 
 		if (ipar == newpar) {
@@ -283,7 +306,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 
 	return rc;
 }
-
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_args *out_irq)
 {
 	struct device_node *p;
@@ -294,6 +317,7 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 	fdt_dbg("of_irq_parse_one: dev=%pOF, index=%d\n", device, index);
 
 	/* Get the reg property (if any) */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	addr = of_get_property(device, "reg", NULL);
 
 	// /* Try the new-style interrupts-extended first */
@@ -310,6 +334,7 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 	/* Get size of interrupt specifier */
 	if (of_property_read_u32(p, "#interrupt-cells", &intsize)) {
 		res = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 	}
 
@@ -317,12 +342,15 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 
 	/* Copy intspec into irq structure */
 	out_irq->np = p;
-	out_irq->args_count = intsize;
-	for (i = 0; i < intsize; i++) {
+	out_irq->args_count = (int)intsize;
+	for (i = 0; i < (int)intsize; i++) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		res = of_property_read_u32_index(device, "interrupts",
-						 (index * intsize) + i,
+						 (((u32)index * intsize) + (u32)i),
+						 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 						 out_irq->args + i);
 		if (res)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto out;
 	}
 
@@ -336,6 +364,7 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 	return res;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int of_irq_get(struct device_node *dev, int index)
 {
 	int rc;
@@ -359,7 +388,7 @@ int of_irq_get(struct device_node *dev, int index)
 		return -EINVAL;
 	}
 
-	return oirq.args[1]; // dts: interrupts = <0x1 0x5 0x4>;
+	return (int)oirq.args[1]; // dts: interrupts = <0x1 0x5 0x4>;
 
 	// domain = irq_find_host(oirq.np);
 	// if (!domain)
@@ -368,6 +397,7 @@ int of_irq_get(struct device_node *dev, int index)
 	// return irq_create_of_mapping(&oirq);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct resource *platform_get_resource(struct platform_device *dev,
 				       unsigned int type, unsigned int num)
 {
@@ -376,20 +406,23 @@ struct resource *platform_get_resource(struct platform_device *dev,
 	for (i = 0; i < dev->num_resources; i++) {
 		struct resource *r = &dev->resource[i];
 
-		if (type == resource_type(r) && num-- == 0)
+		if (type == resource_type(r) && (int)num-- == 0)
 			return r;
 	}
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 {
 	int ret;
 	// struct resource *r;
 
-	if (dev->dev.of_node) {
-		ret = of_irq_get(dev->dev.of_node, num);
+	if (dev->dev.of_node != NULL) {
+		ret = of_irq_get(dev->dev.of_node, (int)num);
 		if (ret > 0 || ret == -EPROBE_DEFER)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto out;
 	}
 
@@ -441,14 +474,15 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 // out_not_found:
 	ret = -ENXIO;
 out:
-	if (WARN(!ret, "0 is an invalid IRQ number\n"))
-		return -EINVAL;
+	// if (WARN((ret == 0), "0 is an invalid IRQ number\n"))
+	// 	return -EINVAL;
 
 	fdt_dbg("get irq id:%d\n", ret);
 	ret += GIC_SPI_IRQ_MIN;
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int platform_get_irq(struct platform_device *dev, unsigned int num)
 {
 	int ret;
@@ -469,6 +503,7 @@ int platform_get_irq(struct platform_device *dev, unsigned int num)
 }
 
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct resource *platform_get_resource_byname(struct platform_device *dev,
 					      unsigned int type,
 					      const char *name)
@@ -478,10 +513,10 @@ struct resource *platform_get_resource_byname(struct platform_device *dev,
 	for (i = 0; i < dev->num_resources; i++) {
 		struct resource *r = &dev->resource[i];
 
-		if (!r->name)
+		if (r->name == NULL)
 			continue;
 
-		if (type == resource_type(r) && !strcmp(r->name, name))
+		if (type == resource_type(r) && (strcmp(r->name, name) == 0))
 			return r;
 	}
 	return NULL;

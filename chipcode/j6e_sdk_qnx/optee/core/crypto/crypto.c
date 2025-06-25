@@ -1087,7 +1087,7 @@ TEE_Result crypto_acipher_ed448ph_sign(struct montgomery_keypair *key __unused,
 	return TEE_ERROR_NOT_IMPLEMENTED;
 }
 
-TEE_Result crypto_acipher_ed448ph_verify(struct ed448_public_key *key
+TEE_Result crypto_acipher_ed448ph_verify(struct montgomery_public_key *key
 							 __unused,
 					    const uint8_t *msg __unused,
 					    size_t msg_len __unused,

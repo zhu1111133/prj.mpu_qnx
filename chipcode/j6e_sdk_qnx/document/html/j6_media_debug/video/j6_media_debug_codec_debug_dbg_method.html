@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -400,6 +400,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -736,7 +743,7 @@ VPU可以实现H265视频格式的编解码处理。用户通过Codec提供的�
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/vpu/venc
 </pre></div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@j6dvb:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/venc
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/venc
 ----encode<span class="w"> </span>enc<span class="w"> </span>param----
 enc_idx<span class="w">  </span>enc_id<span class="w">     </span>profile<span class="w">       </span>level<span class="w"> </span>width<span class="w"> </span>height<span class="w"> </span>pix_fmt<span class="w"> </span>fbuf_count<span class="w"> </span>extern_buf_flag<span class="w"> </span>bsbuf_count<span class="w"> </span>bsbuf_size<span class="w"> </span>mirror<span class="w"> </span>rotate
 <span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">        </span>Main<span class="w"> </span>unspecified<span class="w">  </span><span class="m">4096</span><span class="w">   </span><span class="m">2160</span><span class="w">       </span><span class="m">0</span><span class="w">          </span><span class="m">5</span><span class="w">               </span><span class="m">1</span><span class="w">           </span><span class="m">5</span><span class="w">   </span><span class="m">13271040</span><span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
@@ -957,7 +964,7 @@ enc_idx<span class="w">  </span>enc_id<span class="w"> </span>cur_input_buf_cnt<
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/vpu/vdec
 </pre></div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@j6dvb:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/vdec
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/vdec
 ----decode<span class="w"> </span>param----
 dec_idx<span class="w"> </span>dec_id<span class="w"> </span>feed_mode<span class="w"> </span>pix_fmt<span class="w"> </span>bitstream_buf_size<span class="w"> </span>bitstream_buf_count<span class="w"> </span>frame_buf_count
 <span class="w">   </span><span class="m">0</span><span class="w">   </span>h265<span class="w">     </span><span class="m">1</span><span class="w">      </span><span class="m">0</span><span class="w">     </span><span class="m">13271040</span><span class="w">          </span><span class="m">6</span>
@@ -1037,7 +1044,7 @@ dec_idx<span class="w"> </span>dec_id<span class="w"> </span>cur_input_buf_cnt<s
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jenc
 </pre></div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@j6dvb:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jenc
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jenc
 ----encode<span class="w"> </span>param----
 enc_idx<span class="w">  </span>enc_id<span class="w"> </span>width<span class="w"> </span>height<span class="w"> </span>pix_fmt<span class="w"> </span>fbuf_count<span class="w"> </span>extern_buf_flag<span class="w"> </span>bsbuf_count<span class="w"> </span>bsbuf_size<span class="w"> </span>mirror<span class="w"> </span>rotate
 <span class="w">      </span><span class="m">0</span><span class="w">    </span>jpeg<span class="w">  </span><span class="m">1920</span><span class="w">   </span><span class="m">1088</span><span class="w">       </span><span class="m">1</span><span class="w">          </span><span class="m">5</span><span class="w">               </span><span class="m">0</span><span class="w">           </span><span class="m">5</span><span class="w">    </span><span class="m">3137536</span><span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
@@ -1102,7 +1109,7 @@ enc_idx<span class="w">  </span>enc_id<span class="w"> </span>cur_input_buf_cnt<
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jdec
 </pre></div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@j6dvb:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jdec
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/jpu/jdec
 
 ----decode<span class="w"> </span>param----
 dec_idx<span class="w">  </span>dec_id<span class="w"> </span>feed_mode<span class="w"> </span>pix_fmt<span class="w"> </span>bitstream_buf_size<span class="w"> </span>bitstream_buf_count<span class="w"> </span>frame_buf_count<span class="w"> </span>mirror<span class="w"> </span>rotate

@@ -48,7 +48,7 @@ static inline void osal_change_bit(uint32_t nr, volatile uint64_t *p)
  */
 static inline bool osal_test_and_set_bit(uint32_t nr, volatile uint64_t *p)
 {
-	return osal_cmn_test_and_set_bit(nr, p);
+	return (osal_cmn_test_and_set_bit(nr, p) != 0U) ? true : false;
 }
 
 /**
@@ -61,7 +61,7 @@ static inline bool osal_test_and_set_bit(uint32_t nr, volatile uint64_t *p)
  */
 static inline bool osal_test_and_clear_bit(uint32_t nr, volatile uint64_t *p)
 {
-	return osal_cmn_test_and_clear_bit(nr, p);
+	return (osal_cmn_test_and_clear_bit(nr, p) != 0) ? true : false;
 }
 
 /**
@@ -74,7 +74,7 @@ static inline bool osal_test_and_clear_bit(uint32_t nr, volatile uint64_t *p)
  */
 static inline bool osal_test_bit(uint32_t nr, const volatile uint64_t *p)
 {
-	return osal_cmn_test_bit(nr, p);
+	return (osal_cmn_test_bit(nr, p) != 0U) ? true : false;
 }
 
 /**
@@ -87,7 +87,7 @@ static inline bool osal_test_bit(uint32_t nr, const volatile uint64_t *p)
  */
 static inline bool osal_test_and_change_bit(uint32_t nr, volatile uint64_t *p)
 {
-	return osal_cmn_test_and_change_bit(nr, p);
+	return (osal_cmn_test_and_change_bit(nr, p) != 0U) ? true : false;
 }
 
 /**
@@ -132,8 +132,9 @@ static inline size_t osal_find_first_zero_bit(const uint64_t *addr, size_t size)
 static inline unsigned long osal_find_next_bit(const unsigned long *addr, unsigned long size,
 		unsigned long offset)
 {
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	const unsigned long *p = addr + BITOP_WORD(offset);
-	unsigned long result = offset & ~(BITS_PER_LONG-1);
+	unsigned long result = offset & ~(BITS_PER_LONG-1UL);
 	unsigned long tmp;
 
 	if (offset >= size)
@@ -144,19 +145,22 @@ static inline unsigned long osal_find_next_bit(const unsigned long *addr, unsign
 		tmp = *(p++);
 		tmp &= (~0UL << offset);
 		if (size < BITS_PER_LONG)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_first;
 		if (tmp)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_middle;
 		size -= BITS_PER_LONG;
 		result += BITS_PER_LONG;
 	}
-	while (size & ~(BITS_PER_LONG-1)) {
+	while (size & ~(BITS_PER_LONG-1UL)) {
 		if ((tmp = *(p++)))
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_middle;
 		result += BITS_PER_LONG;
 		size -= BITS_PER_LONG;
 	}
-	if (!size)
+	if (size == 0UL)
 		return result;
 	tmp = *p;
 
@@ -165,7 +169,7 @@ found_first:
 	if (tmp == 0UL) 	/* Are any bits set? */
 		return result + size;	/* Nope. */
 found_middle:
-	return result + ffsl(tmp) - 1;
+	return result + (unsigned long)ffsl((long)tmp) - 1UL;
 }
 
 /**
@@ -178,42 +182,48 @@ found_middle:
  * @return [offset, size): the postion of bit 0
  *             size: bit 0 is not found
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static inline long osal_find_next_zero_bit(const unsigned long *addr, unsigned long size,
 		unsigned long offset)
 {
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	const unsigned long *p = addr + BITOP_WORD(offset);
-	unsigned long result = offset & ~(BITS_PER_LONG-1);
+	unsigned long result = offset & ~(BITS_PER_LONG-1UL);
 	unsigned long tmp;
 
 	if (offset >= size)
-		return size;
+		return (long)size;
 	size -= result;
 	offset %= BITS_PER_LONG;
 	if (offset) {
 		tmp = *(p++);
 		tmp |= ~0UL >> (BITS_PER_LONG - offset);
 		if (size < BITS_PER_LONG)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_first;
 		if (~tmp)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_middle;
 		size -= BITS_PER_LONG;
 		result += BITS_PER_LONG;
 	}
-	while (size & ~(BITS_PER_LONG-1)) {
+	while (size & ~(BITS_PER_LONG-1UL)) {
 		if (~(tmp = *(p++)))
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto found_middle;
 		result += BITS_PER_LONG;
 		size -= BITS_PER_LONG;
 	}
-	if (!size)
-		return result;
+	if (size == 0UL)
+		return (long)result;
 	tmp = *p;
 
 found_first:
 	tmp |= ~0UL << size;
 	if (tmp == ~0UL)	/* Are any bits zero? */
-		return result + size;	/* Nope. */
+		return ((long)result + (long)size);	/* Nope. */
 found_middle:
-	return result + ffsl(~tmp) - 1;
+	tmp = ~tmp;
+	return ((long)result + (long)ffsl((long)tmp) - 1L);
 }
 #endif

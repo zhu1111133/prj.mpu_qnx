@@ -11,7 +11,7 @@ log进程
       .. code:: bash
 
          root@hobot:/# pidin ar | grep log | grep -v grep
-               2 slogger2 -s2048k
+               2 slogger2 -s512k
           335903 dumper -d /log/coredump -N 5
           352285 bl31_log
           352297 bootloader_log
@@ -43,7 +43,7 @@ log进程
 
    -  日志管理：hobot-log
 
-      -  log记录：记录reset，pstore，uboot的log信息
+      -  log记录：记录reset，uboot的log信息
 
       -  log管理：定期每10分钟将原始log文件转存成固定格式文件，管控各个分区目录的存储空间，
          超过固定容量会进行删除，删除时间比较早产生的文件
@@ -106,7 +106,7 @@ log的文件生成和目录空间管控主要是由hobot-log脚本去管理的�
 
             -  board: J6X
 
-            -  module: Kernel，Usr，Uboot，Pstore等首字母大写
+            -  module: Kernel，Usr，Uboot等首字母大写
 
             -  count: 4位数字，0000到9999，示例中代表第3次重启
 
@@ -134,8 +134,8 @@ log的文件生成和目录空间管控主要是由hobot-log脚本去管理的�
 
       -  日志大小在hobot-log中修改，修改ROTATESIZE变量的定义，单位是KB，当前值是2048
 
-      -  日志数量在hobot-log中修改，修改ROTATEGENS_KER、ROTATEGENS_USR、ROTATEGENS_REMOTE、UBOOT_LOGMAX、PSTORE_LOGMAX变量的定义，
-         对应的分别是kernel、usr、remoteproc_log、uboot、pstore的日志数量限制，当前值分别是200、200、200、100、100
+      -  日志数量在hobot-log中修改，修改ROTATEGENS_KER、ROTATEGENS_USR、ROTATEGENS_REMOTE、UBOOT_LOGMAX变量的定义，
+         对应的分别是kernel、usr、remoteproc_log、uboot的日志数量限制，当前值分别是200、200、200、100
 
    -  log命名修改
 

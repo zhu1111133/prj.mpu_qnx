@@ -82,7 +82,10 @@ typedef __ID_T		id_t;
 #define RLIMIT_CHANNELS_NP    14   /* maximum number of channels created by a process */
 #define RLIMIT_SHM_HANDLES_NP 15   /* maximum number of concurrent shmem handles created
                                     * by a process and not yet consumed */
-#define RLIM_NLIMITS          16   /* number of resource limits */
+#define RLIMIT_MQUEUE_SIZE_NP 16   /* maximum total size in bytes of created-and-still-referenced mqueues */
+#define RLIMIT_MQUEUE_NUM_NP  17   /* maximum number of created-and-still-referenced mqueues */
+#define RLIMIT_SYNC_NP		  18   /* maximum number of persistent sync objects */
+#define RLIM_NLIMITS          19   /* number of resource limits */
 
 #define	_RLIM64_INFINITY	((_Uint64t)-3)	/* A value of rlim_t indicating no limit. */
 #define	_RLIM64_SAVED_MAX	((_Uint64t)-2)	/* A value of type rlim_t indicating an unrepresentable saved hard limit. */

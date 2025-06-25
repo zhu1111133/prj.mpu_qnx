@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -534,6 +534,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -823,11 +830,8 @@ flags, rl_ept_rx_cb_t</p>
 <ul class="simple">
 <li><p>RPMSG_F_BLOCK 阻塞式传输</p></li>
 <li><p>RPMSG_F_NONBLOCK 非阻塞式传输</p></li>
-<li><p>RPMSG_F_BLOCK_TIMEOUT 阻塞式传输时同时设置的超时时间（单位：ms）</p></li>
-<li><p>RPMSG_F_CB_RECV 基于callback的数据接收方式</p></li>
-<li><p>RPMSG_F_QUEUE_RECV 基于queue的数据接收方式</p></li>
+<li><p>RPMSG_F_CRC_CHECK 支持CRC check</p></li>
 </ul>
-<p>注意：如果是基于queue方式接收，callback参数为NULL。</p>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：0</p></li>
@@ -1076,11 +1080,8 @@ timeout, rpmsg_handle **handle);</p>
 <ul class="simple">
 <li><p>RPMSG_F_BLOCK 阻塞式传输</p></li>
 <li><p>RPMSG_F_NONBLOCK 非阻塞式传输</p></li>
-<li><p>RPMSG_F_BLOCK_TIMEOUT 阻塞式传输时同时设置的超时时间（单位：ms）</p></li>
-<li><p>RPMSG_F_CB_RECV 基于callback的数据接收方式</p></li>
-<li><p>RPMSG_F_QUEUE_RECV 基于queue的数据接收方式</p></li>
+<li><p>RPMSG_F_CRC_CHECK 支持CRC check</p></li>
 </ul>
-<p>注意：如果是基于queue方式接收，callback参数为NULL。</p>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：0</p></li>
@@ -1410,10 +1411,10 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-init">
 <h4 id="hb-ipcfhal-init"><span class="section-number">1.3.2.3.1. </span>hb_ipcfhal_init<a class="headerlink" href="#hb-ipcfhal-init" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_init(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_init(ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] channel：ipcfhal通道</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1483,7 +1484,7 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-getchan-byjson">
 <h4 id="hb-ipcfhal-getchan-byjson"><span class="section-number">1.3.2.3.2. </span>hb_ipcfhal_getchan_byjson<a class="headerlink" href="#hb-ipcfhal-getchan-byjson" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_getchan_byjson(const</span> <span class="pre">char</span> <span class="pre">*name,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*json_file);</span></code></p>
+<p>int32_t hb_ipcfhal_getchan_byjson(const char *name, ipcfhal_chan_t *channel, const char *json_file);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] name：ipcfhal channel 名字</p></li>
@@ -1503,7 +1504,7 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-config">
 <h4 id="hb-ipcfhal-config"><span class="section-number">1.3.2.3.3. </span>hb_ipcfhal_config<a class="headerlink" href="#hb-ipcfhal-config" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_config(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_config(ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] channel：ipcfhal channel信息</p></li>
@@ -1521,12 +1522,12 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-send">
 <h4 id="hb-ipcfhal-send"><span class="section-number">1.3.2.3.4. </span>hb_ipcfhal_send<a class="headerlink" href="#hb-ipcfhal-send" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_send(const</span> <span class="pre">uint8_t</span> <span class="pre">*data,</span> <span class="pre">int16_t</span> <span class="pre">length,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_send(const uint8_t *data, int16_t length, ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] data：发送的数据buffer</p></li>
 <li><p>[IN] length：发送的buffer长度</p></li>
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1541,12 +1542,12 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-recv">
 <h4 id="hb-ipcfhal-recv"><span class="section-number">1.3.2.3.5. </span>hb_ipcfhal_recv<a class="headerlink" href="#hb-ipcfhal-recv" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">int16_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_recv(uint8_t *data, int16_t length, int32_t timeout, ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] length：buffer最大长度</p></li>
 <li><p>[IN] timeout：0 非阻塞, &gt;0 阻塞超时ms, -1 阻塞.</p></li>
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 <li><p>[OUT] data：接收的数据buffer</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1562,10 +1563,10 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-deinit">
 <h4 id="hb-ipcfhal-deinit"><span class="section-number">1.3.2.3.6. </span>hb_ipcfhal_deinit<a class="headerlink" href="#hb-ipcfhal-deinit" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_deinit(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_deinit(ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1580,7 +1581,7 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-trans-err">
 <h4 id="hb-ipcfhal-trans-err"><span class="section-number">1.3.2.3.7. </span>hb_ipcfhal_trans_err<a class="headerlink" href="#hb-ipcfhal-trans-err" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_trans_err(int32_t</span> <span class="pre">err_code,</span> <span class="pre">char</span> <span class="pre">**err_str);</span></code></p>
+<p>int32_t hb_ipcfhal_trans_err(int32_t err_code, char **err_str);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] err_code：返回值错误编码</p></li>
@@ -1599,7 +1600,7 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-get-version">
 <h4 id="hb-ipcfhal-get-version"><span class="section-number">1.3.2.3.8. </span>hb_ipcfhal_get_version<a class="headerlink" href="#hb-ipcfhal-get-version" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_get_version(uint32_t</span> <span class="pre">*major,</span> <span class="pre">uint32_t</span> <span class="pre">*minor,</span> <span class="pre">uint32_t</span> <span class="pre">*patch);</span></code></p>
+<p>int32_t hb_ipcfhal_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[OUT] major：libhbipcfhal major 版本号</p></li>
@@ -1619,10 +1620,10 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-init">
 <h4 id="horizonhal-ipcf-init"><span class="section-number">1.3.2.3.9. </span>HorizonHal_IPCF_Init<a class="headerlink" href="#horizonhal-ipcf-init" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Init(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t HorizonHal_IPCF_Init(IPCFHAL_Channel *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1679,7 +1680,7 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-getchannelbyjson">
 <h4 id="horizonhal-ipcf-getchannelbyjson"><span class="section-number">1.3.2.3.10. </span>HorizonHal_IPCF_GetChannelbyJson<a class="headerlink" href="#horizonhal-ipcf-getchannelbyjson" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_GetChannelbyJson(const</span> <span class="pre">char</span> <span class="pre">*name,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*json_file);</span></code></p>
+<p>int32_t HorizonHal_IPCF_GetChannelbyJson(const char *name, IPCFHAL_Channel *channel, const char *json_file);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] name：ipcfhal channel 名字</p></li>
@@ -1699,10 +1700,10 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-config">
 <h4 id="horizonhal-ipcf-config"><span class="section-number">1.3.2.3.11. </span>HorizonHal_IPCF_Config<a class="headerlink" href="#horizonhal-ipcf-config" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Config(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t HorizonHal_IPCF_Config(IPCFHAL_Channel *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1717,12 +1718,12 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-send">
 <h4 id="horizonhal-ipcf-send"><span class="section-number">1.3.2.3.12. </span>HorizonHal_IPCF_Send<a class="headerlink" href="#horizonhal-ipcf-send" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Send(const</span> <span class="pre">uint8_t</span> <span class="pre">*data,</span> <span class="pre">int16_t</span> <span class="pre">length,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t HorizonHal_IPCF_Send(const uint8_t *data, int16_t length, IPCFHAL_Channel *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] data：发送的数据buffer</p></li>
 <li><p>[IN] length：发送的buffer长度</p></li>
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1737,12 +1738,12 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-recv">
 <h4 id="horizonhal-ipcf-recv"><span class="section-number">1.3.2.3.13. </span>HorizonHal_IPCF_Recv<a class="headerlink" href="#horizonhal-ipcf-recv" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">int16_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t HorizonHal_IPCF_Recv(uint8_t *data, int16_t length, int32_t timeout, IPCFHAL_Channel *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] length：buffer最大长度</p></li>
 <li><p>[IN] timeout：0 非阻塞, &gt;0 阻塞超时ms, -1 阻塞.</p></li>
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 <li><p>[OUT] data：接收的数据buffer</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1758,10 +1759,10 @@ len, int32_t timeout);</p>
 <section id="horizonhal-ipcf-deinit">
 <h4 id="horizonhal-ipcf-deinit"><span class="section-number">1.3.2.3.14. </span>HorizonHal_IPCF_Deinit<a class="headerlink" href="#horizonhal-ipcf-deinit" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Deinit(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1776,12 +1777,12 @@ len, int32_t timeout);</p>
 <section id="hb-ipcfhal-register-callback">
 <h4 id="hb-ipcfhal-register-callback"><span class="section-number">1.3.2.3.15. </span>hb_ipcfhal_register_callback<a class="headerlink" href="#hb-ipcfhal-register-callback" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_register_callback(uint8_t</span> <span class="pre">*user_data,</span> <span class="pre">user_cb_t</span> <span class="pre">user_cb,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
+<p>int32_t hb_ipcfhal_register_callback(uint8_t *user_data, user_cb_t user_cb, ipcfhal_chan_t *channel);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] user_data：用户数据</p></li>
 <li><p>[IN] user_cb：用户回调函数</p></li>
-<li><p>[IN] channel：channel信息</p></li>
+<li><p>[IN] channel：ipcfhal channel信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1829,7 +1830,7 @@ len, int32_t timeout);</p>
 </section>
 <section id="ipcfhal-acore-api">
 <h3 id="ipcfhal-acore-api"><span class="section-number">1.3.2.4. </span>核间通信IPCFHAL(Acore侧) API<a class="headerlink" href="#ipcfhal-acore-api" title="Link to this heading">¶</a></h3>
-<p><a class="reference internal" href="api_basic_ipcf.html"><span class="doc">[参考 IPC API 介绍]</span></a></p>
+<p>参考 <a class="reference internal" href="api_basic_ipcf.html"><span class="doc">IPC API 介绍</span></a></p>
 </section>
 </section>
 <section id="heap">
@@ -2121,7 +2122,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-get-version">
 <h4 id="hb-vdsp-get-version"><span class="section-number">1.3.4.3.1. </span>hb_vdsp_get_version<a class="headerlink" href="#hb-vdsp-get-version" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_get_version(uint32_t</span> <span class="pre">*major,</span> <span class="pre">uint32_t</span> <span class="pre">*minor,</span> <span class="pre">uint32_t</span> <span class="pre">*patch);</span></code></p>
+<p>int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[OUT] major：libvdsp major 版本号</p></li>
@@ -2159,7 +2160,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-init">
 <h4 id="hb-vdsp-init"><span class="section-number">1.3.4.3.2. </span>hb_vdsp_init<a class="headerlink" href="#hb-vdsp-init" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_init(int32_t</span> <span class="pre">dsp_id);</span></code></p>
+<p>int32_t hb_vdsp_init(int32_t dsp_id);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2198,7 +2199,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-deinit">
 <h4 id="hb-vdsp-deinit"><span class="section-number">1.3.4.3.3. </span>hb_vdsp_deinit<a class="headerlink" href="#hb-vdsp-deinit" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_deinit(int32_t</span> <span class="pre">dsp_id);</span></code></p>
+<p>int32_t hb_vdsp_deinit(int32_t dsp_id);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2216,7 +2217,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-start">
 <h4 id="hb-vdsp-start"><span class="section-number">1.3.4.3.4. </span>hb_vdsp_start<a class="headerlink" href="#hb-vdsp-start" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_start(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*pathname);</span></code></p>
+<p>int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char *pathname);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2365,7 +2366,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-stop">
 <h4 id="hb-vdsp-stop"><span class="section-number">1.3.4.3.5. </span>hb_vdsp_stop<a class="headerlink" href="#hb-vdsp-stop" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>int32_t hb_vdsp_stop (int32_t dsp_id);</p>
+<p>int32_t hb_vdsp_stop(int32_t dsp_id);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2383,7 +2384,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-get-status">
 <h4 id="hb-vdsp-get-status"><span class="section-number">1.3.4.3.6. </span>hb_vdsp_get_status<a class="headerlink" href="#hb-vdsp-get-status" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>int32_t hb_vdsp_get_status (int32_t dsp_id, int32_t *status);</p>
+<p>int32_t hb_vdsp_get_status(int32_t dsp_id, int32_t *status);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2402,7 +2403,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-reset">
 <h4 id="hb-vdsp-reset"><span class="section-number">1.3.4.3.7. </span>hb_vdsp_reset<a class="headerlink" href="#hb-vdsp-reset" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>int32_t hb_vdsp_reset (int32_t dsp_id);</p>
+<p>int32_t hb_vdsp_reset(int32_t dsp_id);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2479,7 +2480,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-set-path">
 <h4 id="hb-vdsp-set-path"><span class="section-number">1.3.4.3.8. </span>hb_vdsp_set_path<a class="headerlink" href="#hb-vdsp-set-path" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>int32_t hb_vdsp_set_path (int32_t dsp_id, const char* path);</p>
+<p>int32_t hb_vdsp_set_path(int32_t dsp_id, const char* path);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2586,7 +2587,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
-<li><p>[IN] retfd：vdsp设备fd句柄</p></li>
+<li><p>[OUT] retfd：vdsp设备fd句柄</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -2619,7 +2620,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-mem-alloc">
 <h4 id="hb-vdsp-mem-alloc"><span class="section-number">1.3.4.3.12. </span>hb_vdsp_mem_alloc<a class="headerlink" href="#hb-vdsp-mem-alloc" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_mem_alloc(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">uint64_t</span> <span class="pre">size,</span> <span class="pre">int64_t</span> <span class="pre">flags,</span> <span class="pre">uint64_t</span> <span class="pre">*va,</span> <span class="pre">uint64_t</span> <span class="pre">*iova);</span></code></p>
+<p>int32_t hb_vdsp_mem_alloc(int32_t dsp_id, uint64_t size, int64_t flags, uint64_t *va, uint64_t *iova);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2680,7 +2681,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-mem-free">
 <h4 id="hb-vdsp-mem-free"><span class="section-number">1.3.4.3.13. </span>hb_vdsp_mem_free<a class="headerlink" href="#hb-vdsp-mem-free" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_mem_free(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">uint64_t</span> <span class="pre">va);</span></code></p>
+<p>int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2699,7 +2700,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-mmu-map">
 <h4 id="hb-vdsp-mmu-map"><span class="section-number">1.3.4.3.14. </span>hb_vdsp_mmu_map<a class="headerlink" href="#hb-vdsp-mmu-map" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_mmu_map(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">uint64_t</span> <span class="pre">va,</span> <span class="pre">uint64_t</span> <span class="pre">size,</span> <span class="pre">uint64_t</span> <span class="pre">*iova);</span></code></p>
+<p>int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *iova);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>
@@ -2807,7 +2808,7 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-mmu-unmap">
 <h4 id="hb-vdsp-mmu-unmap"><span class="section-number">1.3.4.3.15. </span>hb_vdsp_mmu_unmap<a class="headerlink" href="#hb-vdsp-mmu-unmap" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_vdsp_mmu_unmap(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">uint64_t</span> <span class="pre">va);</span></code></p>
+<p>int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] dsp_id：dsp编号，取值0、1, 对应dsp0、dsp1</p></li>

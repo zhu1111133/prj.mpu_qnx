@@ -1571,11 +1571,33 @@ static uint32_t hsm_ipc_check_req(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, ui
 	}
 
 	if (g_ctx.locked[core_id] != 0U) {
-		EMSG("locked(%d)\n",core_id);
+		IMSG("locked(%d)\n",core_id);
 		return TEE_ERROR_GENERIC;
 	}
 	return TEE_SUCCESS;
 }
+
+static uint32_t hsm_ipc_check_req_no_lock(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, uint32_t addr_type __maybe_unused)
+{
+       Hsm_ReqType  req_type;
+
+       if ((req== NULL) || (reply == NULL)) {
+               EMSG("invalid params fail\n");
+               return TEE_ERROR_BAD_PARAMETERS;
+       }
+
+       req_type = req->ReqType;
+       if ((req->Magic != HSM_MSG_DATA_MAGIC) ||
+                (req_type != HSM_IPC_REQTYPE_ASYNC_IRQ &&
+                req_type != HSM_IPC_REQTYPE_SYNC &&
+                req_type != HSM_IPC_REQTYPE_ASYNC_POLL)) {
+               EMSG("invalid params fail\n");
+               return TEE_ERROR_BAD_PARAMETERS;
+       }
+
+       return TEE_SUCCESS;
+}
+
 /**
  * @NO{S06E08C10I}
  * @ASIL{B}
@@ -1602,7 +1624,7 @@ uint32_t hsm_ipc_service_request(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, uin
 
 	ret_val = hsm_ipc_check_req(req, reply, addr_type);
 	if (ret_val != (uint32_t)TEE_SUCCESS) {
-		EMSG("%s:hsm_ipc_get_req_channel fail\n",__func__);
+		IMSG("%s:hsm_ipc_get_req_channel fail\n",__func__);
 		return TEE_ERROR_GENERIC;
 	}
 
@@ -1655,7 +1677,7 @@ uint32_t hsm_ipc_service_request(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, uin
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	priv = (struct hsm_ipc_priv_t  *)p_entry->PrivData;	
 	p_entry->MsgEntry.Result  = HSM_RSP_INIT;
-
+	dsb();
 	mutex_lock(&g_ctx.ipc_channel[instance_id][chan_id].channel_mutex);
 
 	ret_val = hsm_ipc_send_request(instance_id, chan_id, (uint8_t *)p_entry);
@@ -1889,7 +1911,7 @@ uint32_t hsm_ipc_service_request_nolock(Hsm_MsgSrvType *req, Hsm_MsgSrvType *rep
 	hsm_ipc_entry_t  *p_entry = NULL;
 	struct hsm_ipc_priv_t  *priv = NULL;
 
-	ret_val = hsm_ipc_check_req(req, reply, addr_type);
+	ret_val = hsm_ipc_check_req_no_lock(req, reply, addr_type);
 	if (ret_val != (uint32_t)TEE_SUCCESS) {
 		EMSG("%s:hsm_ipc_get_req_channel fail\n",__func__);
 		return TEE_ERROR_GENERIC;

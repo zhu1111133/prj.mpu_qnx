@@ -107,7 +107,7 @@ int main(int argc, char **argv)
             printf("ip=%s\n", log_ip);
 
             if (flag[0] == (char)0) {
-                printf("ERR: invalid ip, drop IP value from eeprom!!\n");
+                printf("INFO: ip not set, drop IP value from eeprom\n");
                 veeprom_exit();
                 return -1;
             }
@@ -127,7 +127,7 @@ int main(int argc, char **argv)
             sprintf(log_mask, "%d.%d.%d.%d",flag[0], flag[1], flag[2], flag[3]);
             printf("mask=%s\n", log_mask);
             if (flag[0] == (char)0) {
-                printf("ERR: invalid mask, drop MASK value from eeprom!!\n");
+                printf("INFO: mask not set, drop MASK value from eeprom\n");
                 veeprom_exit();
                 return -1;
             }
@@ -147,7 +147,7 @@ int main(int argc, char **argv)
             sprintf(log_gate, "%d.%d.%d.%d",flag[0], flag[1], flag[2], flag[3]);
             printf("gw=%s\n", log_gate);
             if (flag[0] == (char)0) {
-                printf("ERR: invalid gateway, drop gateway value from eeprom!!\n");
+                printf("INFO: gateway not set, drop gateway value from eeprom\n");
                 veeprom_exit();
                 return -1;
             }
@@ -265,8 +265,8 @@ int main(int argc, char **argv)
 			help();
 			break;
     }
-    
+
     veeprom_exit();
-    
+
     return 0;
 }

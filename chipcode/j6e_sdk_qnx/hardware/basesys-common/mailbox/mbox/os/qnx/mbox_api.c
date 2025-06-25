@@ -28,13 +28,13 @@ static osal_mutex_t con_mutex;
 
 static int add_to_rbuf(struct mbox_chan *chan, void *mssg)
 {
-	int idx;
+	uint32_t idx;
 	unsigned long flags;
 
 	osal_spin_lock_irqsave(&chan->lock, &flags);
 
 	/* See if there is any space left */
-	if (chan->msg_count == MBOX_TX_QUEUE_LEN) {
+	if (chan->msg_count == (unsigned)MBOX_TX_QUEUE_LEN) {
 		osal_spin_unlock_irqrestore(&chan->lock, &flags);
 		return -ENOBUFS;
 	}
@@ -43,14 +43,14 @@ static int add_to_rbuf(struct mbox_chan *chan, void *mssg)
 	chan->msg_data[idx] = mssg;
 	chan->msg_count++;
 
-	if (idx == MBOX_TX_QUEUE_LEN - 1)
+	if (idx == MBOX_TX_QUEUE_LEN - 1U)
 		chan->msg_free = 0;
 	else
 		chan->msg_free++;
 
 	osal_spin_unlock_irqrestore(&chan->lock, &flags);
 
-	return idx;
+	return (int)idx;
 }
 
 static void msg_submit(struct mbox_chan *chan)
@@ -62,7 +62,8 @@ static void msg_submit(struct mbox_chan *chan)
 
 	osal_spin_lock_irqsave(&chan->lock, &flags);
 
-	if (!chan->msg_count || chan->active_req)
+	if ((chan->msg_count == 0U) || (chan->active_req != NULL))
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 
 	count = chan->msg_count;
@@ -74,11 +75,11 @@ static void msg_submit(struct mbox_chan *chan)
 
 	data = chan->msg_data[idx];
 
-	if (chan->cl->tx_prepare)
+	if (chan->cl->tx_prepare != NULL)
 		chan->cl->tx_prepare(chan->cl, data);
 	/* Try to submit a message to the MBOX controller */
 	err = chan->mbox->ops->send_data(chan, data);
-	if (!err) {
+	if (err == 0) {
 		chan->active_req = data;
 		chan->msg_count--;
 	}
@@ -106,17 +107,18 @@ static void tx_tick(struct mbox_chan *chan, int r)
 	/* Submit next message */
 	msg_submit(chan);
 
-	if (!mssg)
+	if (mssg == NULL)
 		return;
 
 	/* Notify the client */
-	if (chan->cl->tx_done)
+	if (chan->cl->tx_done != NULL)
 		chan->cl->tx_done(chan->cl, mssg, r);
 
 	if (r != -ETIME && chan->cl->tx_block)
 		osal_complete(&chan->tx_complete);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
 {
 	struct device *dev = cl->dev;
@@ -126,8 +128,10 @@ struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
 	unsigned long flags;
 	int ret;
 
-	if (!dev || !dev->of_node) {
+	if ((dev == NULL) || (dev->of_node == NULL)) {
 		mbox_dbg("%s: No owner device node\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		return ERR_PTR(-ENODEV);
 	}
 
@@ -137,10 +141,17 @@ struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
 				       "#mbox-cells", index, &spec)) {
 		mbox_dbg("%s: can't parse \"mboxes\" property\n", __func__);
 		osal_mutex_unlock(&con_mutex);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		return ERR_PTR(-ENODEV);
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	chan = ERR_PTR(-EPROBE_DEFER);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_entry(mbox, &mbox_cons, node)
 		if (mbox->dev->of_node == spec.np) {
 			chan = mbox->of_xlate(mbox, &spec);
@@ -155,9 +166,11 @@ struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
 		return chan;
 	}
 
-	if (chan->cl) {
+	if (chan->cl != NULL) {
 		mbox_dbg("%s: mailbox not free\n", __func__);
 		osal_mutex_unlock(&con_mutex);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		return ERR_PTR(-EBUSY);
 	}
 
@@ -169,16 +182,18 @@ struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
 	osal_complete_init(&chan->tx_complete);
 
 	if (chan->txdone_method	== TXDONE_BY_POLL && cl->knows_txdone)
-		chan->txdone_method = TXDONE_BY_ACK;
+		chan->txdone_method = (unsigned)TXDONE_BY_ACK;
 
 	osal_spin_unlock_irqrestore(&chan->lock, &flags);
 
-	if (chan->mbox->ops->startup) {
+	if (chan->mbox->ops->startup != NULL) {
 		ret = chan->mbox->ops->startup(chan);
 
 		if (ret) {
 			mbox_err("Unable to startup the chan (%d)\n", ret);
 			mbox_free_channel(chan);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 			chan = ERR_PTR(ret);
 		}
 	}
@@ -197,7 +212,7 @@ int mbox_send_message(struct mbox_chan *chan, void *mssg)
 {
 	int t;
 
-	if (!chan || !chan->cl)
+	if ((chan == NULL) || (chan->cl == NULL))
 		return -EINVAL;
 
 	t = add_to_rbuf(chan, mssg);
@@ -212,7 +227,7 @@ int mbox_send_message(struct mbox_chan *chan, void *mssg)
 		unsigned long wait;
 		int ret;
 
-		if (!chan->cl->tx_tout) { /* wait forever */
+		if (chan->cl->tx_tout == 0UL) { /* wait forever */
 			// wait = msecs_to_jiffies(3600000);
 			wait = 3600000;
 		} else {
@@ -220,7 +235,7 @@ int mbox_send_message(struct mbox_chan *chan, void *mssg)
 			wait = chan->cl->tx_tout;
 		}
 
-		ret = osal_complete_wait_interruptible_timeout(&chan->tx_complete, wait);
+		ret = (int)osal_complete_wait_interruptible_timeout(&chan->tx_complete, (uint32_t)wait);
 		if (ret == 0) {
 			t = -ETIME;
 			tx_tick(chan, t);
@@ -232,7 +247,7 @@ int mbox_send_message(struct mbox_chan *chan, void *mssg)
 
 void mbox_chan_txdone(struct mbox_chan *chan, int r)
 {
-	if (!(chan->txdone_method & TXDONE_BY_IRQ)) {
+	if ((chan->txdone_method & TXDONE_BY_IRQ) == 0U) {
 		mbox_err("Controller can't run the TX ticker\n");
 		return;
 	}
@@ -244,7 +259,7 @@ int mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 {
 	int ret;
 
-	if (!chan->mbox->ops->flush)
+	if (chan->mbox->ops->flush == NULL)
 		return -EINVAL;
 
 	ret = chan->mbox->ops->flush(chan, timeout);
@@ -256,18 +271,19 @@ int mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 int mbox_controller_register(struct mbox_controller *mbox)
 {
-	int i, txdone;
+	int i;
+	uint32_t txdone;
 
 	/* Sanity check */
-	if (!mbox || !mbox->dev || !mbox->ops || !mbox->num_chans)
+	if ((mbox == NULL) || (mbox->dev == NULL) || (mbox->ops == NULL) || (mbox->num_chans == 0))
 		return -EINVAL;
 
 	if (mbox->txdone_irq)
-		txdone = TXDONE_BY_IRQ;
+		txdone = (uint32_t)TXDONE_BY_IRQ;
 	else if (mbox->txdone_poll)
-		txdone = TXDONE_BY_POLL;
+		txdone = (uint32_t)TXDONE_BY_POLL;
 	else /* It has to be ACK then */
-		txdone = TXDONE_BY_ACK;
+		txdone = (uint32_t)TXDONE_BY_ACK;
 
 	for (i = 0; i < mbox->num_chans; i++) {
 		struct mbox_chan *chan = &mbox->chans[i];
@@ -288,7 +304,7 @@ int mbox_controller_register(struct mbox_controller *mbox)
 void mbox_chan_received_data(struct mbox_chan *chan, void *mssg)
 {
 	/* No buffering the received data */
-	if (chan->cl->rx_callback)
+	if (chan->cl->rx_callback != NULL)
 		chan->cl->rx_callback(chan->cl, mssg);
 }
 
@@ -297,10 +313,10 @@ void mbox_free_channel(struct mbox_chan *chan)
 {
 	unsigned long flags;
 
-	if (!chan || !chan->cl)
+	if ((chan == NULL) || (chan->cl == NULL))
 		return;
 
-	if (chan->mbox->ops->shutdown)
+	if (chan->mbox->ops->shutdown != NULL)
 		chan->mbox->ops->shutdown(chan);
 
 	/* The queued TX requests are simply aborted, no callbacks are made */
@@ -308,7 +324,7 @@ void mbox_free_channel(struct mbox_chan *chan)
 	chan->cl = NULL;
 	chan->active_req = NULL;
 	if (chan->txdone_method == TXDONE_BY_ACK)
-		chan->txdone_method = TXDONE_BY_POLL;
+		chan->txdone_method = (unsigned)TXDONE_BY_POLL;
 
 	// module_put(chan->mbox->dev->driver->owner);
 	osal_spin_unlock_irqrestore(&chan->lock, &flags);

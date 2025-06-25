@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -321,6 +321,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -370,15 +377,14 @@
             
   <section id="uboot-dts">
 <h1 id="j6-bringup-board-configure-uboot-dts-config--page-root"><span class="section-number">1.3. </span>Uboot dts的定义和适配<a class="headerlink" href="#j6-bringup-board-configure-uboot-dts-config--page-root" title="Link to this heading">¶</a></h1>
-<p>$TOPDIR/uboot/arch/arm/dts/hobot-j6e-evm.dts为我们对j6芯片uboot dts的参考配置，可根据该结合实际的硬件板卡修改生成专门的dts文件。参考dts如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/dts-v1/<span class="p">;</span>
-include<span class="w"> </span><span class="s2">"hobot-pinctrl-j6e.dtsi"</span>
+<p>$TOPDIR/uboot/arch/arm/dts/hobot-j6e-matrix.dts为我们对j6芯片uboot dts的参考配置，可根据该结合实际的硬件板卡修改生成专门的dts文件。参考dts如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "hobot-j6e-soc.dtsi"</span>
 
-...
-/<span class="w"> </span><span class="o">{</span>
-<span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6e-evm"</span><span class="p">;</span>
-<span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Horizon Robotics J6E Evaluation Module Board"</span><span class="p">;</span>
-...
+<span class="w">    </span>...
+<span class="w">    </span>/<span class="w"> </span><span class="o">{</span>
+<span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Horizon Robotics J6E Matrix Development Board"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6e-matrix"</span><span class="p">;</span>
+<span class="w">    </span>...
 </pre></div>
 </div>
 </section>

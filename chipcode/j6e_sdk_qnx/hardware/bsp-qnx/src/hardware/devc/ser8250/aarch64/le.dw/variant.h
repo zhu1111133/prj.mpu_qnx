@@ -22,8 +22,10 @@
 #define VARIANT_H_
 
 #include <inttypes.h>
+#define dma_addr_t _dma_addr_t
 #include "osal.h"
-
+#undef dma_addr_t
+#include <hw/dma.h>
 #undef REG_TOTAL
 #define REG_TOTAL                   64
 
@@ -32,6 +34,16 @@
 
 #define REG_DLF                     (0xC0 >> 2)
 #define DLF_SIZE                    (6)
+typedef struct {
+    dma_functions_t     dma_funcs;
+    dma_attach_flags    dma_flags;
+    void                *rx_ch_handle;
+    void                *tx_ch_handle;
+    uint32_t            rx_channel;
+    uint32_t            tx_channel;
+    dma_addr_t *src_addr;
+    dma_addr_t *dst_addr;
+} serial_dma_t;
 
 /* Override the DEV_8250 struct to support backing up the divisor */
 typedef struct dev_8250 {
@@ -49,6 +61,13 @@ typedef struct dev_8250 {
 	uint32_t module_id;
 	bool disable_stl;
 	osal_spinlock_t dw8250_stl_spinlock;
+
+	serial_dma_t dma;
+	unsigned phy_port;
+	struct _pulse pulse;
+	int chid;
+	unsigned dma_channel;
+
 } DEV_8250_DW;
 
 #define DEV_8250                    DEV_8250_DW

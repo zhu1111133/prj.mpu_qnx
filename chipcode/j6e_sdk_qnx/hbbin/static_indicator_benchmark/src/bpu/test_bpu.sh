@@ -1,5 +1,8 @@
 #!/bin/bash
 out_put_file=$1
+
+set -x
+
 bpu_parse() {
     file="parse.log"
     model_key="hrt_model_exec"

@@ -90,4 +90,5 @@ u32 sth_hw_get_runtime(void __iomem *base_addr);
 void sth_hw_dump(const void __iomem *base_reg);
 s32 sth_judge_done(void __iomem *base_addr, u32 *frame_cnt);
 s32 sth_hw_judge_irq_state(void __iomem *base_addr);
+u32  sth_get_framedone_cnt(void __iomem *base_addr);
 #endif

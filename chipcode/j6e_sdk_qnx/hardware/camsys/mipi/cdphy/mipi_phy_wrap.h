@@ -36,8 +36,8 @@
 		mipi_err(NULL, format "\n", ##__VA_ARGS__)
 
 /* phy wrap apis */
-void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value);
-void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg, uint32_t value);
+void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_names field, uint32_t field_value);
+void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_names reg, uint32_t value);
 void __iomem * mipi_phy_wrap_get_phy_base(void);
 int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable);
 int8_t mipi_phy_wrap_id_get(uint32_t rx_id);

@@ -370,6 +370,7 @@ static int32_t isp_stl_diag_inject_cb(void *dev, struct diag_cb_info* cb_info)
 	return HB_SUCCESS;
 }
 
+/** @Requirement ID {SYSSW-S61E04C01-0061} */
 /**
 * @NO{S08E05C01U}
 * @ASIL{B}
@@ -388,12 +389,16 @@ static int32_t isp_stl_diag_inject_cb(void *dev, struct diag_cb_info* cb_info)
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb_info)
 {
 	int32_t ret;
 	uint32_t hw_id;
 	isp_hw_ctx_t * p_hw_ctx = HB_NULL;
 	uint32_t isp_version;
+	uint32_t mask[ISP_ECC_CPE_TOP_STATUS_NUM];
+	uint32_t mask_default[ISP_ECC_CPE_TOP_STATUS_NUM] = {0x1eu, 0x1fffu, 0xffffffffu, 0xffffffffu,
+		0xffffffffu, 0x1fffu, 0xffffffffu, 0xffffffffu, 0xffffffffu};
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_02
 	hw_id = *(uint32_t *)dev;
@@ -409,7 +414,7 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 		return HB_FAILURE;
 	}
 
-	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_SEM_TIMER_OUT_MS)) {
+	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
 		LOG(LOG_ERR, "[hw%d]get hw_sem is timeout", hw_id);
 		return HB_FAILURE;
 	}
@@ -426,6 +431,24 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 		return HB_FAILURE;
 	} else {
 		LOG(LOG_NOTICE, "[hw%d]isp_stl_diag_periodic_check_cb is ok", hw_id);
+	}
+	mask[0] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask0));
+	mask[1] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask1));
+	mask[2] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask2));
+	mask[3] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask3));
+	mask[4] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask4));
+	mask[5] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask5));
+	mask[6] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask6));
+	mask[7] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask7));
+	mask[8] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask8));
+	for (uint32_t i = 0u; i < ISP_ECC_CPE_TOP_STATUS_NUM; i++) {
+		if (mask[i] != mask_default[i]) {
+			osal_sema_up(&p_hw_ctx->hw_sem);
+			LOG(LOG_ERR, "[hw%d]isp_stl_diag_periodic_check_cb mask%u fail, mask=0x%x default=0x%x",
+					hw_id, i, mask[i], mask_default[i]);
+			diag_send_event_software(((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+			return DIAG_PERIODIC_CHECK_MASK_INVALID;
+		}
 	}
 
 	osal_sema_up(&p_hw_ctx->hw_sem);

@@ -194,6 +194,9 @@ extern int gpt_ccitt32_crc_init(uint32_t *pcrc);
 extern int gpt_ccitt32_crc_update(uint32_t *pcrc, const void *buf, size_t nbytes);
 extern int gpt_ccitt32_crc_finish(uint32_t *pcrc);
 
+extern int gpt_calc_header_crc(uint32_t *pcrc, gpt_header_t *hdr);
+extern int gpt_entry_array_crc(uint32_t *pcrc, const gpt_header_t *hdr, const void *entries);
+
 extern int gpt_utf8_to_utf32(const uint8_t **psrc, uint32_t *dst);
 extern int gpt_utf32_to_utf8(uint32_t c, uint8_t **pdst, uint8_t *end);
 extern int gpt_utf16_to_utf32(const uint16_t **psrc, uint32_t *dst);
@@ -206,9 +209,7 @@ extern int gpt_header_endianize(gpt_header_t *hdr);
 extern int gpt_entry_endian_swap(gpt_entry_t *entry);
 extern int gpt_entries_endian_swap(const gpt_header_t *hdr, void *entries, unsigned nentries);
 extern int gpt_entries_endianize(const gpt_header_t *hdr, void *entries, unsigned nentries);
-extern int gpt_calc_header_crc(uint32_t *pcrc, gpt_header_t *hdr);
 extern int gpt_check_header(gpt_header_t *hdr);
-extern int gpt_entry_array_crc(uint32_t *pcrc, const gpt_header_t *hdr, const void *entries);
 extern int gpt_get_partn_name_mb(char *buf, size_t bufsz, const gpt_entry_t *entry);
 extern int gpt_set_partn_name_mb(gpt_entry_t *entry, const char *name);
 

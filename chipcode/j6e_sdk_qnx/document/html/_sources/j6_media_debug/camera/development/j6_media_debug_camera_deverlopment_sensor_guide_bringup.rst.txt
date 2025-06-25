@@ -1,7 +1,7 @@
 模组点亮
 ===========
 
-上述都为Sensor点亮接入的前期准备，本节则为接入调试的具体实操。
+上述章节都为Sensor点亮接入的前期准备，本节则为接入调试的具体实操。
 
 本节的目标为点亮接入一颗新模组，调试并取得正确的RAW/YUV图，具体如下。
 
@@ -48,9 +48,9 @@
 .. note::
    下文中默认以Matrix6E/M上RX0(I2C0)上接入Camera为例进行，实际请根据硬件做相应配置，主要影响的配项:
 
-   **RX** 号配置: cam json中: CIM json中**rx_index**。
+   **RX** 号配置: cam json中: CIM json中 **rx_index**。
    
-   **DES内Link** 号配置: cam json中: port_#下的deserial_port及CIM json中**vc_index**。
+   **DES内Link** 号配置: cam json中: port_#下的deserial_port及CIM json中 **vc_index**。
 
 ..
 
@@ -62,7 +62,7 @@ DES的 **PWDNB**: 需要输出1，使其工作。
 
 POC的 **EN** (若有): 需要输出1，使Sensor有供电。
 
-J6上各GPIO对应的索引请参考GPIO相关描述文档。
+J6上各GPIO对应的索引根据实际硬件连接确认。
 
 ..
 
@@ -409,7 +409,7 @@ SerDes配置
 
 ..
 
-关于SerDes的配置，不在本文档中详细描述，请参考现有sensor库实现与SerDes手册文档。.
+关于SerDes的配置，不在本文档中详细描述，请参考现有sensor库实现与SerDes手册文档。
 
 编码实现sensor库
 -------------------
@@ -564,7 +564,7 @@ API支持    set_awb                hb_vin_set_awb_data        设置AWB        
    
       - sensor库只需下发该机制定义的配置结构(tuning_data)。
    
-      - 可参考的实现有: ar0820std,ar0233std.
+      - 可参考的实现有: ar0820std,ar0233std。
    
    - 需要特别做计算和控制，无法使用sensor驱动内建机制的，由sensor库内定制API实现。
    
@@ -1289,7 +1289,7 @@ deserial库: libdemoDes.so -- src/deserial/demoDes/demoDes_utility.c
 
 - src/sensor/demoSnr/demoSnr_utility.c
 
-其中.h文件中存放的是配置序列，而.c文件则为sensor库的实现及对使用配置进行实际配置的实现，此处需要根据上述准备好的实际sensor与serdes配置填充到对应的配置数组中，之后再.c对应API实现中使用配置。
+其中.h文件中存放的是配置序列，而.c文件则为sensor库的实现及对使用配置进行实际配置的实现，此处需要根据上述准备好的实际sensor与serdes配置填充到对应的配置数组中，之后在.c对应API实现中使用配置。
 
 .. note::
    上述示例中将配置以uint32_t数组形式存放，再使用vin_write_array()函数去写入。
@@ -1523,7 +1523,7 @@ hb_j6dev.json
 vpm_config.json
 ``````````````````
 
-   此处不赘述，其内配置主要关注以下参数。
+此处不赘述，其内配置主要关注以下参数。
 
 .. note::
    使用不同的RX接入，则对应RX的配置:
@@ -1898,11 +1898,11 @@ ISP状态查看
 
 对于接入有使用ISP设备的场景，可通过ISP状态查看确认Sensor接入是否正常。
 
-ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当前配置与运行状态:
+ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当前配置与运行状态：
 
 ::
 
-   # ISP0状态查看: 8个pipe
+   # ISP0状态查看: 12个slot
 
    cat /proc/hb_isp
 
@@ -1918,7 +1918,7 @@ ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当
 
 
 .. note::
-   每个ISP有12个ctx，在vmp_config.json内配置ctx_id使用，与CIM有一定对应关系:
+   每个ISP有12个ctx，在vmp_config.json内配置ctx_id使用，与CIM有一定对应关系：
    
    0~3 -- CIM的online的通路，由CIM配置中的isp_ch0~isp_ch3选通，并由VPM配置选用。
    
@@ -1930,11 +1930,11 @@ ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当
 
 图像数据流从SENSOR输出到内部VPS，各设备节点上都提供有帧率统计功能。
 
-对于SENSOR接入调试，主要关注CIM的帧率信息:
+对于SENSOR接入调试，主要关注CIM的帧率信息：
 
 ::
 
-   # 帧率信息:
+   # 帧率信息：
 
    cat /sys/class/vps/flow/fps
 
@@ -1988,7 +1988,7 @@ Camera子系统内默认使用qnx slog进行打印输出，分不同LOG等级输
 .. note::
    对于已运行过的程序，其log信息会自动保存如下目录，可供查历史问题使用:
    
-   /tmp/slogger2/
+   /log/usr/
 
 
 ..

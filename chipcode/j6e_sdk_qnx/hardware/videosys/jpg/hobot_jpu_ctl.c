@@ -17,7 +17,24 @@ int32_t hb_jpu_hw_reset(void)
 	JPU_DEBUG("request jpu reset from application. \n"); /* PRQA S 3432,4543,4403,4558,4542,1861,3344 */
 
 #if defined(CONFIG_HOBOT_VIDEOSYS) || defined(CONFIG_HOBOT_VIDEOSYS_MODULE)
-	ret = videosys_set_module_reset(MJPEG_RST);
+	ret = videosys_set_module_reset(VIDEOSYS_MODULE_JPU);
 #endif
 	return ret;
 }
+
+#ifdef __QNX__
+int32_t hb_jpu_register_client(int32_t tgid)
+{
+	return videosys_register_client(VIDEOSYS_MODULE_JPU, tgid);
+}
+
+int32_t hb_jpu_unregister_client(int32_t tgid)
+{
+	return videosys_unregister_client(VIDEOSYS_MODULE_JPU, tgid);
+}
+
+int32_t hb_jpu_set_all_client_exit(void)
+{
+	return videosys_complete_module_exit(VIDEOSYS_MODULE_JPU);
+}
+#endif

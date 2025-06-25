@@ -52,6 +52,7 @@ int32_t isp_register_contrl_channel_device_os(struct ctrl_channel_dev_context *c
 
 	devno = MKDEV(g_ctrl_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
 	ctx->devno = devno;
+	ctx->ctrl_dev.pool_attr.hi_water = 2U;
 	rc = qnx_drv_register_ops_unlocked(&ctx->ctrl_dev, ctx->dev_name, devno, &isp_ctrl_fops);
 	if (rc) {
 		LOG(LOG_ERR, "Error: [hw%d][slot%d] register ISP ctrl channel device failed, ret: %d.", hw_id, slot_id, rc);

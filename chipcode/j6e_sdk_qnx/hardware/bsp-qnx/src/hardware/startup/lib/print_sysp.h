@@ -27,6 +27,7 @@
 #define PSP_STARTUP			1
 #define PSP_SYSPAGE			lsp.syspage.p
 #define PSP_SPRINTF			ksprintf
+#define PSP_SNPRINTF(buf, n, fmt, ...)		(ksnprintf((buf), (n), (fmt), __VA_ARGS__))
 #define PSP_VERBOSE(lvl)	(debug_flag > (lvl))
 
 #endif

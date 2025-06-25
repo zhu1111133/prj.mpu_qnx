@@ -122,14 +122,16 @@ int32_t gpio_irq_status(uint32_t gpio);
 
 int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), void *__arg);
 
+void gpio_irq_unregister(uint32_t gpio_num, uint32_t index);
+
 
 #ifndef IRQF_TRIGGER_NONE
-#define IRQF_TRIGGER_NONE 		0x00000000
-#define	IRQF_TRIGGER_RISING		0x00000001
-#define IRQF_TRIGGER_FALLING	0x00000002
+#define IRQF_TRIGGER_NONE 		0x00000000U
+#define	IRQF_TRIGGER_RISING		0x00000001U
+#define IRQF_TRIGGER_FALLING	0x00000002U
 #define IRQF_TRIGGER_BOTHEDGE   (IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING)
-#define	IRQF_TRIGGER_HIGH		0x00000004
-#define	IRQF_TRIGGER_LOW		0x00000008
+#define	IRQF_TRIGGER_HIGH		0x00000004U
+#define	IRQF_TRIGGER_LOW		0x00000008U
 #define	IRQF_TRIGGER_MASK		(IRQF_TRIGGER_HIGH | IRQF_TRIGGER_LOW | \
 								IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING)
 #endif

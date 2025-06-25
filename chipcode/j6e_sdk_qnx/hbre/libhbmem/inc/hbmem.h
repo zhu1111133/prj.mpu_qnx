@@ -58,7 +58,7 @@ enum hbmem_backends {
  *
  * @param[out] major: Major version number
  * @param[out] minor: Minor version number
- * @param[out] patch: Patch version number
+ * @param[out] patch_version: Patch version number
  *
  * @retval "0": succeed
  * @retval "-1": failed
@@ -72,7 +72,7 @@ enum hbmem_backends {
  * @callergraph
  * @design
  */
-int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
+int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version);
 
 /**
  * @NO{S21E04C02I}

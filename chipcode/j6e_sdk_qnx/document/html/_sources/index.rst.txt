@@ -19,6 +19,7 @@
     api/index
     j6_safety/index
     j6_security/index
+    j6_gpu/index
     vdsp/index
     pc_tools/index
     sample_doc/index

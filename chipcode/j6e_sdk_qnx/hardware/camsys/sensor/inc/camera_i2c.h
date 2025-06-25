@@ -19,6 +19,7 @@
  */
 
 #ifndef DRIVERS_MEDIA_PLATFORM_HOBOT_SENSOR_INC_CAMERA_I2C_H_
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define DRIVERS_MEDIA_PLATFORM_HOBOT_SENSOR_INC_CAMERA_I2C_H_
 
 #include "camera_dev.h"

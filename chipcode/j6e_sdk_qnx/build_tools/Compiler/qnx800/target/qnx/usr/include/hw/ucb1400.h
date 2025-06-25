@@ -221,8 +221,3 @@
 #define UCB1400_ID2              (0x4304)   /* Real vendor ID2 value expected to be in reg 0x7e */
 
 #endif /*  __HW_UCB1400_H_INCLUDED  */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/hw/ucb1400.h $ $Rev: 680332 $")
-#endif

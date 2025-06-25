@@ -1,0 +1,6 @@
+JOB_NAME=bsp_dim_be-800
+BUILD_NUMBER=13
+CODE LOCATION=git@gitlab.rim.net:qnx/products/bsp/dim.git
+
+CODE REVISION=c5c6e5124eee30b1332c7d24752fabb3198762e3
+

@@ -47,57 +47,68 @@ static int32_t vdsp_smmu_client_create()
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG3,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG3,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG4,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG4,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG5,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG5,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG6,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG6,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG7,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG7,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG8,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG8,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG9,
 			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG9,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN
+			.mapping_len = J6E_VDSP_RSV_REG_LEN,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM1,
 			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM1,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM1
+			.mapping_len = J6E_VDSP_RSV_LEN_MEM1,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM2,
 			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM2,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM2
+			.mapping_len = J6E_VDSP_RSV_LEN_MEM2,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE,
 		},
 		{
 			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM3,
 			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM3,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM3
-		}
+			.mapping_len = J6E_VDSP_RSV_LEN_MEM3,
+			.iommu_port = IOMMU_READ | IOMMU_WRITE,
+		},
 	};
 
 	g_vdsp_smmu = smmu_client_create(vdsp_smmu_client_dev_info, \
-			sizeof(vdsp_smmu_client_dev_info) / sizeof(vdsp_smmu_client_dev_info[0]));
+			sizeof(vdsp_smmu_client_dev_info) / sizeof(vdsp_smmu_client_dev_info[0]),
+			HOBOT_SMMU_DYNAMIC_MAPPING);
 	if (IS_ERR((void *)g_vdsp_smmu)) {
 		osal_pr_info("%s: vdsp smmu client create failed.\n", __func__);
 		return -EFAULT;
@@ -105,7 +116,49 @@ static int32_t vdsp_smmu_client_create()
 
 	ret = g_vdsp_smmu->smmu_fixed_map(g_vdsp_smmu, vdsp_fixed_entry,
 		sizeof(vdsp_fixed_entry) / sizeof(vdsp_fixed_entry[0]));
+	if (ret < 0) {
+		osal_pr_err("%s: vdsp smmu fixed map failed, %d.\n", __func__, ret);
+		smmu_client_destroy(g_vdsp_smmu);
+		return -EFAULT;
+	}
 	return ret;
+}
+
+static int32_t vdsp_reserve_iova_as(int fd, uint64_t va, uint32_t len)
+{
+	uint64_t mapped_va;
+	mapped_va = (uint64_t)mmap((void *)va, len, PROT_READ, MAP_SHARED | MAP_FIXED, fd, 0);
+	if (mapped_va != va) {
+		osal_pr_err("%s:%d fail to reserve va:0x%lx, mapped_va:0x%lx\n", __func__, __LINE__, va, mapped_va);
+		return -1;
+	}
+	osal_pr_info("%s:%d fixed mapping va:0x%lx len:0x%x\n", __func__, __LINE__, va, len);
+	return 0;
+}
+
+static int32_t vdsp_reserve_iova_all()
+{
+	int ret;
+	int fd;
+
+	ret = procmgr_ability(0, PROCMGR_AID_MAP_FIXED | PROCMGR_AOP_ALLOW | PROCMGR_ADN_ROOT | PROCMGR_AID_EOL);
+	if (ret != 0) {
+		osal_pr_err("%s:%d set PROCMGR_AID_MAP_FIXED failed, ret %d\n", __func__, __LINE__, ret);
+		return ret;
+	}
+
+	fd = open("/dev/zero", O_RDONLY);
+	if (fd < 0) {
+		osal_pr_err("fail to openn /dev/zero\n");
+		return -1;
+	}
+
+	(void)vdsp_reserve_iova_as(fd, J6E_VDSP_RSV_ADDR_REG1, J6E_VDSP_RSV_REG_LEN);
+	(void)vdsp_reserve_iova_as(fd, J6E_VDSP_RSV_ADDR_REG2, J6E_VDSP_RSV_REG_LEN);
+
+	(void)close(fd);
+
+	return 0;
 }
 
 static struct smmu_client * vdsp_get_smmu_handle(void)
@@ -879,6 +932,12 @@ static int32_t vdsp_smmu_init(struct hobot_vdsp_dev_data *vdev)
 	struct ion_device *local_hb_ion_dev;
 #ifdef ENABLE_QNX_SMMU
 	int32_t ret = 0;
+
+	ret = vdsp_reserve_iova_all();
+	if (ret != 0) {
+		dev_err(vdev->dev, "%s: vdsp reserve iova failed ret:%d\n", __func__, ret);
+		return -EFAULT;
+	}
 
 	ret = vdsp_smmu_client_register(vdev->dev);
 	if (ret != 0) {

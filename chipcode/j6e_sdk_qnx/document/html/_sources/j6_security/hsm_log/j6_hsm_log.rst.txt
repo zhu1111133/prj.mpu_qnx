@@ -10,7 +10,7 @@
 
 |image1|
 
-kernel启动后，会启动hsm log服务，hsm log服务会初始化log buf并告诉hsm，让hsm写入log，hsm log服务会轮训调用optee的接口获取log，optee中会实际从ddr中获取log，并返回log，hsm log服务将log存入/log分区
+kernel启动后，会启动hsm log服务，hsm log服务会初始化log buf并告诉hsm，让hsm写入log，hsm log服务会轮训调用optee的接口获取log，optee中会实际从ddr中获取log，并返回log，hsm log服务将log存入/log分区。
 
 使用说明
 ==============

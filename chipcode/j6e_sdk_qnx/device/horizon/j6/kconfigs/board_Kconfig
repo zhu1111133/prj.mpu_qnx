@@ -12,10 +12,6 @@ choice
         bool "MATRIX"
     config EVM
         bool "EVM"
-    config MIDTRIM
-        bool "MIDTRIM"
-    config ZEEKR
-        bool "ZEEKR"
 endchoice
 
 config HR_BASE_BOARD_TYPE
@@ -24,8 +20,6 @@ config HR_BASE_BOARD_TYPE
     default "fpga" if FPGA
     default "matrix" if MATRIX
     default "evm" if EVM
-    default "midtrim" if MIDTRIM
-    default "zeekr" if ZEEKR
 
 config HR_SUB_BOARD_TYPE
     string "HR_SUB_BOARD_TYPE"

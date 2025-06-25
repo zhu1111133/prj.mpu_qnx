@@ -48,15 +48,8 @@
 #elif defined(IPC_QNX)
 #include <osal.h>
 #include <of_fdt.h>
-#include <ipc_os.h>
 #include <mbox_os.h>
 #include "mbox_platform.h"
-
-extern struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index);
-extern int mbox_send_message(struct mbox_chan *chan, void *mssg);
-extern void mbox_chan_txdone(struct mbox_chan *chan, int r);
-extern int mbox_flush(struct mbox_chan *chan, unsigned long timeout);
-
 #endif
 
 #include "ipc_os.h"
@@ -106,20 +99,20 @@ struct ipc_priv_dev_data {
 };
 
 /**
- * @struct ipc_priv_dev_data
- * Define the global instance pointer of private data
+ * @global_var Define the global instance pointer of private data
  * @NO{S17E09C06}
  */
 static struct ipc_priv_dev_data* g_ipc_local_inst[INS_ENABLE_NUM];/**< private data pointer of per instance*/
 
 #if defined(IPC_QNX)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 bool is_instance_enabled(int32_t instance)
 {
 	if (instance >= INS_ENABLE_NUM) {
 		return false;
 	}
 
-	if (g_ipc_local_inst[instance]) {
+	if (g_ipc_local_inst[instance] != NULL) {
 		return true;
 	}
 
@@ -186,6 +179,7 @@ static void ipc_os_handler(void *cb_arg, uint8_t ipcm_id,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_os_mbox_open(struct ipc_priv_dev_data *data)
 {
 	int32_t ret;
@@ -330,6 +324,8 @@ static int32_t ipc_os_mbox_close(struct ipc_priv_dev_data *data)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		int32_t (*rx_cb)(int32_t, int32_t))
 {
@@ -455,7 +451,12 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		memset_io((void *)(virt_addr + i), 0, sizeof(uint8_t));
 	}
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#elif defined(IPC_QNX)
+	for (uint32_t i = 0; i < sizeof(uint64_t); i++) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		iowrite8(0u, (void *)(virt_addr + i));
+	}
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS) 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	memset((void *)virt_addr, 0, sizeof(uint64_t));
 #elif defined(IPC_UBOOT)
@@ -508,6 +509,8 @@ err_data_local:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t ipc_os_free(int32_t instance)
 {
 	int32_t ret = 0;
@@ -527,7 +530,12 @@ int32_t ipc_os_free(int32_t instance)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		memset_io((void *)(virt_addr + i), 0, sizeof(uint8_t));
 	}
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#elif defined(IPC_QNX)
+	for (uint32_t i = 0; i < sizeof(uint64_t); i++) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		iowrite8(0u, (void *)(virt_addr + i));
+	}
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	memset((void *)virt_addr, 0, sizeof(uint64_t));
 #elif defined(IPC_UBOOT)
@@ -651,6 +659,7 @@ uint64_t ipc_os_get_ctrl_remote_shm(int32_t instance)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_os_mbox_notify(int32_t instance)
 {
 	int32_t ret = 0;
@@ -930,6 +939,7 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 #if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
 static int32_t get_ipc_def_shm_resource(struct platform_device *pdev,
 				struct ipc_priv_dev_data *ipc_dev)
@@ -1172,6 +1182,8 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 }
 
 #if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t hb_ipc_probe(struct platform_device *pdev)
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 int32_t hb_ipc_probe(struct ipc_platform_device *pdev)
@@ -1283,6 +1295,7 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 }
 
 #if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_remove(struct platform_device *pdev)
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 int32_t hb_ipc_remove(struct ipc_platform_device *pdev)

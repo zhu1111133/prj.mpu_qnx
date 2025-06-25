@@ -10,6 +10,10 @@
 #include <mm/core_mmu.h>
 #include "hb_lifecycle_pta.h"
 #include "hb_lifecycle_ipc.h"
+#include <kernel/delay.h>
+#include <kernel/thread.h>
+#include <kernel/thread_private.h>
+#include "hsm_ipc_service.h"
 
 /**
  * @NO{S06E08C08}
@@ -71,6 +75,84 @@ static TEE_Result hobot_debugctrl_read(uint32_t types,
 	debugctrl_vaddr = core_mmu_add_mapping(MEM_AREA_IO_SEC, 0x2320001c, 4);
 	params[0].value.a = *debugctrl_vaddr;
 	return res;
+}
+
+static uint32_t run_thread_count(void)
+{
+	int i = 0;
+	int count = 0;
+
+	for (i = 0; i < CFG_NUM_THREADS; i++) {
+		if (threads[i].state != THREAD_STATE_FREE) {
+			count++;
+		}
+	}
+
+	return count;
+}
+
+static TEE_Result hobot_optee_stat_read(uint32_t types,
+					TEE_Param params[TEE_NUM_PARAMS])
+{
+	uint16_t   part_type = 0;
+	uint16_t   part_id = 0;
+	uint32_t   ret_val = TEE_SUCCESS;
+
+	if (types != (uint32_t)TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT,
+					TEE_PARAM_TYPE_NONE,
+					TEE_PARAM_TYPE_NONE,
+					TEE_PARAM_TYPE_NONE)) {
+
+		EMSG("%s %d:entry type error!! types %d\n", __func__, __LINE__, types);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	ret_val = hsm_ipc_get_part(&part_type, &part_id);
+	if(ret_val != 0U) {
+		EMSG("get hsm ipc part ip failed .\n");
+		return (unsigned long)ret_val;
+	}
+
+	ret_val = hsm_ipc_pm_setlock(part_type, 1);
+	if(ret_val != 0U) {
+		EMSG("set hsm ipc failed .\n");
+	}
+
+	params[0].value.a = run_thread_count();
+
+	return TEE_SUCCESS;
+}
+
+static TEE_Result hobot_optee_enable_ipc(uint32_t types,
+					TEE_Param params[TEE_NUM_PARAMS])
+{
+	uint16_t   part_type = 0;
+	uint16_t   part_id = 0;
+	uint32_t   ret_val = TEE_SUCCESS;
+
+	(void) params;
+
+	if (types != (uint32_t)TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
+					TEE_PARAM_TYPE_NONE,
+					TEE_PARAM_TYPE_NONE,
+					TEE_PARAM_TYPE_NONE)) {
+
+		EMSG("%s %d:entry type error!! types %d\n", __func__, __LINE__, types);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	ret_val = hsm_ipc_get_part(&part_type, &part_id);
+	if(ret_val != 0U) {
+		EMSG("get hsm ipc part ip failed .\n");
+		return (unsigned long)ret_val;
+	}
+
+	ret_val = hsm_ipc_pm_setlock(part_type, 0);
+	if(ret_val != 0U) {
+		EMSG("set hsm ipc failed .\n");
+	}
+
+	return TEE_SUCCESS;
 }
 
 /**
@@ -187,6 +269,10 @@ static TEE_Result invoke_command(void *session __unused,
 		return hobot_lifecycle_auth_write(ptypes, params);
 	case TA_DEBUGCTRL_READ:
 		return hobot_debugctrl_read(ptypes, params);
+	case TA_OPTEE_STAT_READ:
+		return hobot_optee_stat_read(ptypes, params);
+	case TA_OPTEE_ENABLE_IPC:
+		return hobot_optee_enable_ipc(ptypes, params);
 	default:
 		EMSG("%s %d:cmd not support!! cmd %d\n", __func__, __LINE__, cmd);
 		break;

@@ -132,6 +132,14 @@ config HOBOT_INVALID_RUNTIME_SLOT_ON
 	  This option is used to open or close the feature--when secure boot failed,the system
 	  could invalid current a/b slot
 
+config HB_SEC_ENHANCE
+	bool "HOBOT Secure Ehancement"
+	default n
+	help
+	  This option is used to enable the HOBOT Secure Ehancement.
+	  SPL code would be protect by firewall to avoid unexpected destruction
+	  UBOOT code would be protect by firewall to avoid unexpected destruction
+
 source "board/hobot/common/Kconfig"
 
 endmenu

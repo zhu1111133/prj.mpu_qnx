@@ -1,18 +1,11 @@
 /*
- * $QNXLicenseC:
- * Copyright 2017-2019, QNX Software Systems. All Rights Reserved.
+ * Copyright (c) 2017-2019, 2024, BlackBerry Limited. All rights reserved.
  *
- * You must obtain a written license from and pay applicable license fees to QNX
- * Software Systems before you may reproduce, modify or distribute this software,
- * or any work that includes all or part of this software.   Free development
- * licenses are available for evaluation and non-commercial purposes.  For more
- * information visit http://licensing.qnx.com or email licensing@qnx.com.
- *
- * This file may contain contributions from others.  Please review this entire
- * file for other proprietary rights or license notices, as well as the QNX
- * Development Suite License Guide at http://licensing.qnx.com/license-guide/
- * for other information.
- * $
+ * BlackBerry Limited and its licensors retain all intellectual property and
+ * proprietary rights in and to this software and related documentation. Any
+ * use, reproduction, disclosure or distribution of this software and related
+ * documentation without an express license agreement from BlackBerry Limited
+ * is strictly prohibited.
  */
 
 #ifndef LIBQCFS_FS_QCFS_H_INCLUDED_
@@ -31,7 +24,7 @@ __BEGIN_DECLS
 #define QCFS_DIR_LINK_MAX		USHRT_MAX
 #define QCFS_SYMLINK_MAX		QCFS_NAME_MAX
 #define QCFS_PATH_MAX			PATH_MAX
-#define QCFS_MAX_FSIZE			(1u<<48)	/* ~256TB */
+#define QCFS_MAX_FSIZE			(1u<<48)	/* ~256TiB */
 
 /* Root inode number */
 #define QCFS_ROOT_INODE			1u
@@ -49,11 +42,11 @@ __BEGIN_DECLS
 #define QCFS_SUPERBLOCK_MAGIC		0xB1FFBAFFu
 #define QCFS_SUPERBLOCK_VERSION		0x00000001u
 
-#define QCFS_META_BLKSIZE_MIN		4096u		/* 4K */
-#define QCFS_META_BLKSIZE_MAX		32768u		/* 32K */
+#define QCFS_META_BLKSIZE_MIN		4096u		/* 4KiB */
+#define QCFS_META_BLKSIZE_MAX		16384u		/* 16KiB */
 
-#define QCFS_COMP_BLKSIZE_MIN		16384u		/* 16KB */
-#define QCFS_COMP_BLKSIZE_MAX		1048576u	/* 1MB */
+#define QCFS_COMP_BLKSIZE_MIN		16384u		/* 16KiB */
+#define QCFS_COMP_BLKSIZE_MAX		1048576u	/* 1MiB */
 
 /* bit set to 1 == compressed */
 #define QCFS_DATA_COMPRESSED_BIT	((uint16_t)1 << 15)
@@ -91,7 +84,7 @@ __BEGIN_DECLS
  * The size of a data block is derived from the difference of
  * the following block minus the current block.
  *
- * Data blocks have an upper limit of 16MB because file
+ * Data blocks have an upper limit of 16MiB because file
  * fragments are expressed as qcfs_meta_addr_t types (see below)
  */
 typedef uint64_t	qcfs_data_addr_t;
@@ -113,9 +106,9 @@ typedef uint64_t	qcfs_data_addr_t;
  * separate meta data blocks to avoid empty space to
  * maximize compression.
  *
- * Meta data uncompressed size is limited to 32KB (lower 15 bits offset)
- * because the msb is used to indicate if the meta data block is
- * compressed or not (1 = compressed)
+ * Meta data uncompressed size is limited to 16KiB (highest power of 2 that can
+ * be represented by the lower 15 bits) because the msb is used to indicate if
+ * the meta data block is compressed or not (1 = compressed)
  *
  * Note: Meta addresses in inode, directory and fragment tables are
  * always relative to the beginning of that table
@@ -138,7 +131,7 @@ typedef union __attribute__((__packed__)) {
 /*
  * QCFS Superblock
  *
- * Superblock is 4K in size for alignment reasons
+ * Superblock is 4KiB in size for alignment reasons
  * filled with empty
  *
  * The root inode address is where to get the first

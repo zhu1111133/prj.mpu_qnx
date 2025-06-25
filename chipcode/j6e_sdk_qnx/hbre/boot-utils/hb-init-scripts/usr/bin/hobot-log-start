@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 #Copyright: Horizon Robotic
 #Function: This scripts is used to start log processes.
 
-function output()
+output()
 {
 	echo "hobot-log: $1"
 	echo "hobot-log: $1" > /dev/kmsg
@@ -57,10 +57,10 @@ syslogd)
 	syslogd -n -O ${KER_ORI_LOG_DIR}/${LOG_FILE_NAME} -s ${ROTATESIZE} -b ${ROTATEGENS_KER}
 	;;
 qnx)
-	slog2info -w | grep -v "ALOG" > ${KER_ORI_LOG_DIR}/${LOG_FILE_NAME}.1
+	hobot-qnx-log.sh -f ${KER_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_KER} -t kernel
 	;;
 qnx_app)
-	slog2info -w | grep "ALOG" > ${USR_ORI_LOG_DIR}/${LOG_FILE_NAME}.1
+	hobot-qnx-log.sh -f ${USR_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_USR} -t app
 	;;
 *)
 	echo "Usage: $0 { syslogd | klogd | logcat | mcu | dsp0 | dsp1 | bl31 | hsm | bpu }" >&2

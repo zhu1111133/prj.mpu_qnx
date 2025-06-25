@@ -366,7 +366,7 @@ void dump_pym_buf_for_codec(uint32_t pipe_id, pym_buffer_v3_t *pym_buf) {
   }
 }
 #endif
-
+#ifdef __linux__
 void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count) {
   char file_name[128];
   int size;
@@ -395,6 +395,7 @@ void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count) {
     }
   }
 }
+#endif
 
 int vio_worker_func(uint32_t pipe_id, int loop_count) {
   int ret = 0;
@@ -435,8 +436,13 @@ int vio_worker_func(uint32_t pipe_id, int loop_count) {
   }
 #endif
 
-  if (g_pym_save >= loop_count)
+  if (g_pym_save >= loop_count) {
+#ifdef __linux__
     dump_pym_buf(pipe_id, &pym_buf, loop_count);
+#elif defined(__QNX__)
+		dump_pym_buf(pipe_id, 0, &pym_buf, loop_count);
+#endif
+	}
 
 #ifdef ENABLE_MULTI_MEDIA
   if (g_codec_save >= loop_count)
@@ -580,6 +586,10 @@ int vio_cim_gdc_worker_func(uint32_t pipe_id) {
 void *vio_worker_thread(void *arg) {
   int32_t ret;
   uint32_t pipe_id;
+	struct sched_param s_parm;
+
+	s_parm.sched_priority = 60;
+	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 
   pipe_id = *(int32_t *)arg;
   vio_print_dbg("pipe(%u) pym feedback worker_thread Ready !\n", pipe_id);
@@ -661,11 +671,11 @@ int32_t hbn_alloc_graphic_buffer(hbn_vnode_image_t *img, uint32_t width,
 
 void *idu_feedback_loopback_work_func(void *data) {
 
-  channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {
+  static channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {
       0,
   };
-  output_cfg_t output_cfg = {0};
-  struct hb_mem_graphic_buf_t out_buf = {0};
+  static output_cfg_t output_cfg = {0};
+  static struct hb_mem_graphic_buf_t out_buf = {0};
   hbn_vnode_image_t img[IDU_ICHN_NUM] = {
       0,
   };
@@ -681,6 +691,8 @@ void *idu_feedback_loopback_work_func(void *data) {
   queue_node_t *stitch_dst_node;
   result_addr_t *result_addr;
   dp_info_t dump_info = {0};
+  memset(ichn_cfg, 0, sizeof(ichn_cfg));
+  memset(&output_cfg, 0, sizeof(output_cfg_t));
 
   for (i = 0; i < IDU_ICHN_NUM; i++) {
     memset(&ichn_cfg[i], 0, sizeof(channel_base_cfg_t));

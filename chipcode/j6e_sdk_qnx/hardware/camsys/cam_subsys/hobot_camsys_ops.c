@@ -26,6 +26,7 @@
  */
 static struct j6_camsys_dev *g_camsys_dev;
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 struct j6_camsys_dev *camsys_get_drvdata(u32 hw_id)
 {
 	if (hw_id >= CAM_MAX_HW_ID)
@@ -100,6 +101,29 @@ void camsys_set_ipi_mission_mask(u32 rx_index, u32 cfg)
 }
 EXPORT_SYMBOL(camsys_set_ipi_mission_mask);
 
+u32 camsys_get_ipi_mission_mask(u32 rx_index)
+{
+	struct j6_camsys_dev *camsys_dev;
+	u32 mask = 0U;
+
+	camsys_dev = camsys_get_drvdata(CAM_HW_ID);
+	switch (rx_index) {
+	case CPE0_ID:
+		mask = cpe_get_mission_mask(camsys_dev->map[CPE0_TOP_REG]);
+		break;
+	case CPE1_ID:
+		mask = cpe_get_mission_mask(camsys_dev->map[CPE1_TOP_REG]);
+		break;
+	case CPEL_ID:
+		mask = cpel_get_mission_mask(camsys_dev->map[CPEL_TOP_REG]);
+		break;
+	default:
+		vio_err("%s: rx_index %d is invalid\n", __func__, rx_index);
+		break;
+	}
+	return mask;
+}
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 void camsys_set_ipi_mission_set(u32 rx_index, u32 cfg)
 {
@@ -171,6 +195,29 @@ void camsys_set_rx_diag_mask(u32 rx_index, u32 mask)
 	}
 }
 EXPORT_SYMBOL(camsys_set_rx_diag_mask);
+
+u32 camsys_get_rx_diag_mask(u32 rx_index)
+{
+	struct j6_camsys_dev *camsys_dev;
+	u32 mask = 0U;
+
+	camsys_dev = camsys_get_drvdata(CAM_HW_ID);
+	switch (rx_index) {
+	case CPE0_ID:
+		mask = cpe_get_rx_diag_mask(camsys_dev->map[CPE0_TOP_REG]);
+		break;
+	case CPE1_ID:
+		mask = cpe_get_rx_diag_mask(camsys_dev->map[CPE1_TOP_REG]);
+		break;
+	case CPEL_ID:
+		mask = cpel_get_rx_diag_mask(camsys_dev->map[CPEL_TOP_REG]);
+		break;
+	default:
+		vio_err("%s: rx_index %d is invalid\n", __func__, rx_index);
+		break;
+	}
+	return mask;
+}
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 void camsys_set_tx_fun(u32 tx_index, u32 cfg)

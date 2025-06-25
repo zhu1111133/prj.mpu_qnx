@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -418,63 +418,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -512,6 +526,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -681,7 +702,7 @@
 <span id="id4"></span><h3 id="misc-ab"><span class="section-number">6.5.2.3. </span>misc （AB状态机）<a class="headerlink" href="#misc-ab" title="Link to this heading">¶</a></h3>
 <section id="id5">
 <h4 id="id5"><span class="section-number">6.5.2.3.1. </span>区域分配<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
-<p>地平线使用andriod AB机制来应用AB系统，下面的信息都是对于该机制的部分原理介绍，详细原理请参考：<a class="reference external" href="https://source.android.google.cn/docs/core/ota?hl=zh-cn">https://source.android.google.cn/docs/core/ota?hl=zh-cn</a></p>
+<p>地平线使用andriod AB机制来应用AB系统，下面的信息都是对于该机制的部分原理介绍，详细原理请参考：<a class="reference external" href="https://source.android.com/docs/core/ota/">https://source.android.com/docs/core/ota/</a></p>
 <p>bootloader_message_ab 总共占4K：
 其中AB使用的bootloader_control 位于struct bootloader_message_ab-&gt;slot_suffix处，占32个字节。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">bootloader_message_ab</span><span class="w"> </span><span class="p">{</span>
@@ -889,7 +910,7 @@
 <li><p>OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。</p></li>
 <li><p>升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。</p></li>
 </ul>
-<p>注：如果用户拥有root权限，可通过修改 echo 20 &gt; /etc/version来临时解锁降级的能力。</p>
+<p>注：如果用户拥有root权限，可通过修改 echo 20200101-0101 &gt; /userdata/version来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。</p>
 </section>
 <section id="id16">
 <h3 id="id16"><span class="section-number">6.5.6.3. </span>分区校验<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>

@@ -15,6 +15,7 @@ extern "C" {
 #define BPU_NON_CACHEABLE (0) /**< bpu mem no cacheable flag */
 #define BPU_CACHEABLE (1) /**< bpu mem cacheable flag */
 #define BPU_CONHERENCE (2) /**< bpu mem conherence flag */
+#define BPU_RDONLY (0x100U) /**< bpu mem Read only by BPU */
 #define BPU_CORE0 (0x10000) /**< bpu core0 flag */
 #define BPU_CORE1 (0x20000) /**< bpu core1 flag */
 #define BPU_CORE2 (0x40000) /**< bpu core2 flag */
@@ -259,6 +260,46 @@ int32_t hb_bpu_mem_is_cacheable(bpu_addr_t addr);
  * @design
  */
 uint64_t hb_bpu_mem_phyaddr(bpu_addr_t addr);
+
+/**
+ * @NO{S04E01C02I}
+ * @ASIL{B}
+ * @brief Get the bpu mem address's device iova address
+ *
+ * @param[in] addr: bpu mem address
+ * @param[in] core_index: bpu core index
+ *
+ * @retval =0: can't find the device iova address of the bpu core
+ * @retval !=0: valid iova address
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 2.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+uint64_t hb_bpu_mem_device_iova(bpu_addr_t addr, uint32_t core_index);
+
+/**
+ * @NO{S04E01C02I}
+ * @ASIL{B}
+ * @brief Get the bpu mem address's host iova address
+ *
+ * @param[in] addr: bpu mem address
+ * @param[in] core_index: bpu core index
+ *
+ * @retval =0: can't find the host iova address of the bpu core
+ * @retval !=0: valid iova address
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 2.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+uint64_t hb_bpu_mem_host_iova(bpu_addr_t addr, uint32_t core_index);
 
 #ifdef __cplusplus
 }

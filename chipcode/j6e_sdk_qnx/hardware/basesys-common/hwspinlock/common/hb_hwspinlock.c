@@ -164,8 +164,9 @@ int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 			spinlock_taken[lock_taken_id].err_flag = HWLOCK_IS_ERR;
 			if (flags == (uint32_t)SWLOCK_MODE)
 				(void)os_swlock_unlock(&spinlock_taken[lock_taken_id].swlock);
-			hwlock_err("lock_id[%d] timeout: %d, count: %d\n",lock_id,
-				timeout, count);
+			hwlock_err("lock_id[%d] timeout: %d, count: %d key_value:%d call_value:%d\n",
+				lock_id, timeout, count, key_value, call_value);
+			(void)hb_hwspinlock_reset(lock_id);
 
 			return HWSPINLOCK_TIMEOUT;
 		}

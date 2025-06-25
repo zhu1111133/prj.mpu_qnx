@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -335,6 +335,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -391,37 +398,17 @@
             
   <section id="mipi-tx">
 <h1 id="j6-bringup-verify-j6-bringup-mipitx-verify--page-root"><span class="section-number">3.7. </span>MIPI TX 验证<a class="headerlink" href="#j6-bringup-verify-j6-bringup-mipitx-verify--page-root" title="Link to this heading">¶</a></h1>
-<p>目前系统有支持MAX9295A/E的加串场景的loopback支持，可直接使用。</p>
+<p>目前系统有支持MAX9295E的加串场景的loopback支持，可直接使用。</p>
 <section id="max9295e">
 <h2 id="max9295e"><span class="section-number">3.7.1. </span>MAX9295E<a class="headerlink" href="#max9295e" title="Link to this heading">¶</a></h2>
-<p>IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX9296A-&gt;RX0</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX9296-&gt;RX0 Loopback 1080P@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_1080p_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-
-<span class="c1"># IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX9296-&gt;RX0 Loopback 1080P@60 case:</span>
-<span class="w"> </span>/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_1080p_60fps<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-<span class="c1"># IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX9296-&gt;RX0 Loopback 4K@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_4k_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-
-<span class="c1"># IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX9296-&gt;RX0-&gt;CIM0-&gt;hbplayer 1080P@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w">  </span>plane1_nv12_csi_yuv422_1080p_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000000</span><span class="w"> </span><span class="p">&amp;</span>
-<span class="nb">cd</span><span class="w"> </span>/app/testcase/S10_Camera/testsuite/cfg/case_evm
-../../scripts/hbn_camera_test.sh<span class="w"> </span>tr_1v_yuv_cim0_ddr_1080p_dummy_idu<span class="w"> </span>S1<span class="w"> </span>r100
+<p>IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX96712-&gt;RX0</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># IDU0-&gt;TX0-&gt;MAX9295E-&gt;MAX96712-&gt;RX0 Loopback 1080P@30 case:</span>
+/app/sample/S83_Sample/S83E04_Module/display_sample/script/display_sample.sh<span class="w"> </span>matrix_display_loopback_sample_tx0
 </pre></div>
 </div>
-<p>IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX9296A-&gt;RX1</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX9296-&gt;RX1 Loopback 1080P@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_1080p_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">2</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-
-<span class="c1"># IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX9296-&gt;RX1 Loopback 1080P@60 case:</span>
-<span class="w"> </span>/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_1080p_60fps<span class="w"> </span>-d<span class="w"> </span><span class="m">2</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-<span class="c1"># IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX9296-&gt;RX1 Loopback 4K@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w"> </span>plane1_nv12_csi_yuv422_max9295_max9296_rx_4k_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">2</span><span class="w"> </span>-l<span class="w"> </span><span class="m">100</span>
-
-<span class="c1"># IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX9296-&gt;RX1-&gt;CIM1-&gt;hbplayer 1080P@30 case:</span>
-/app/testcase/S12_Display/testsuite/script/display_test.sh<span class="w"> </span>-a<span class="w"> </span>vnode_soc<span class="w"> </span>-c<span class="w">  </span>plane1_nv12_csi_yuv422_1080p_30fps<span class="w"> </span>-d<span class="w"> </span><span class="m">2</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000000</span><span class="w"> </span><span class="p">&amp;</span>
-<span class="nb">cd</span><span class="w"> </span>/app/testcase/S10_Camera/testsuite/cfg/case_evm
-../../scripts/hbn_camera_test.sh<span class="w"> </span>tr_1v_yuv_cim1_ddr_1080p_dummy_idu<span class="w"> </span>S1<span class="w"> </span>r100
+<p>IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX96712-&gt;RX0</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># IDU1-&gt;TX1-&gt;MAX9295E-&gt;MAX96712-&gt;RX0 Loopback 1080P@30 case:</span>
+/app/sample/S83_Sample/S83E04_Module/display_sample/script/display_sample.sh<span class="w"> </span>matrix_display_loopback_sample_tx1
 </pre></div>
 </div>
 <table>

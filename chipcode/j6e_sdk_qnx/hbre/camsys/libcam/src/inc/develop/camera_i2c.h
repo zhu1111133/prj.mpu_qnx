@@ -103,9 +103,9 @@ extern int32_t camera_i2c_write_block_reg16(uint32_t bus, uint8_t i2c_addr, uint
 extern int32_t camera_i2c_write_block_reg8(uint32_t bus, uint8_t i2c_addr, uint16_t reg_addr,
 			unsigned char *buf, uint32_t count);
 
-extern int32_t camera_i2c_write(int32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
+extern int32_t camera_i2c_write(uint32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
 			int32_t reg_addr_len, const uint8_t *buf, uint8_t buf_len);
-extern int32_t camera_i2c_read(int32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
+extern int32_t camera_i2c_read(uint32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
 			int32_t reg_addr_len, uint8_t *buf, uint8_t buf_len);
 
 #ifdef __cplusplus

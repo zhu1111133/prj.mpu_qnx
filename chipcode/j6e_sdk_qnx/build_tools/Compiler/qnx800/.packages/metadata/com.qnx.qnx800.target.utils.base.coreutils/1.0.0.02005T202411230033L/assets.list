@@ -1,0 +1,6 @@
+AssetDescriptor.json
+target/qnx/x86_64/bin/ps.sym
+target/qnx/x86_64/bin/ps
+target/qnx/aarch64le/bin/ps.sym
+target/qnx/aarch64le/bin/ps
+META-INF/buildinfo

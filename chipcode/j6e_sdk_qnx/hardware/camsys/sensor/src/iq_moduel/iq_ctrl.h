@@ -43,10 +43,14 @@
 #define CALIBRATION_CIM_DPC_RANGE_THRESHOLD_LUT (319u) /**< calibration param, cim dpc range thershold parameter */
 #define CALIBRATION_CIM_DPC_DIFF_THRESHOLD_LUT (320u) /**< calibration param, cim dpc diff threshold parameter */
 
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_H_TEMPER (321u) /**< calibration param, cim rgbir irremove config parameter */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_M_TEMPER (322u) /**< calibration param, cim rgbir irremove config parameter */
 #define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_L_TEMPER (323u) /**< calibration param, cim rgbir irremove config parameter */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_CIM_RGBIR_BLENDING_LUT_H_TEMPER (324u) /**< calibration param, cim rgbir blend config parameter */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_CIM_RGBIR_BLENDING_LUT_M_TEMPER (325u) /**< calibration param, cim rgbir blend config parameter */
 #define CALIBRATION_CIM_RGBIR_BLENDING_LUT_L_TEMPER (326u) /**< calibration param, cim rgbir blend config parameter */
 
@@ -66,10 +70,13 @@
 #define CALIBRATION_YNR_3DNR_MD_BLK_STRENGTH_CTRL \
 	(412u) /**< calibration param, ynr 3dnr motion blk strength parameter */
 #define CALIBRATION_YNR_3DNR_BLK_BLEND_WT_CTRL (413u) /**< calibration param, ynr 3dnr blk blend parameter  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_YNR_3DNR_TNR_MR_THRD_L_CTRL (414u) /**< calibration param, ynr 3dnr mr low threshold parameter */
 #define CALIBRATION_YNR_3DNR_TNR_MR_THRD_H_CTRL (415u) /**< calibration param, ynr 3dnr mr high threshold parameter */
 #define CALIBRATION_YNR_3DNR_MOTION_MAP_GAIN (416u) /**< calibration param, ynr 3dnr motion map gain parameter */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_YNR_3DNR_MOTION_MAP_IN_LUT (417u) /**< calibration param, ynr 3dnr motion map in lut */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define CALIBRATION_YNR_3DNR_MOTION_MAP_OUT_LUT (418u) /**< calibration param, ynr 3dnr motion map out lut */
 #define CALIBRATION_YNR_3DNR_FRAME_DEVIATION_LUT (419u)
 

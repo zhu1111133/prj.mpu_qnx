@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -451,10 +451,14 @@
         <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id19" class="md-nav__link">1.5.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
@@ -489,7 +493,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id19" class="md-nav__link">1.5.4. Hbmem返回值</a>
+      <a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
       
     
     </li>
@@ -580,6 +584,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -808,10 +819,14 @@
         <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id19" class="md-nav__link">1.5.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
@@ -832,8 +847,9 @@
 <h1 id="api-basic-api-api-basic-hbmem--page-root"><span class="section-number">1.5. </span>Hbmem API<a class="headerlink" href="#api-basic-api-api-basic-hbmem--page-root" title="Link to this heading">¶</a></h1>
 <section id="hbmem">
 <h2 id="hbmem"><span class="section-number">1.5.1. </span>Hbmem接口说明<a class="headerlink" href="#hbmem" title="Link to this heading">¶</a></h2>
-<p>Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池等功能，便于用户操作系统物理内存。</p>
+<p>Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统物理内存。</p>
 <p>内存分配功能为用户提供接口从内置的Heap上分配连续物理内存；内存共享功能支持用户使用内存handle在不同的线程或进程间共享内存空间，且自动管理内存引用计数，保证使用中的内存不被意外释放；内存队列管理功能提供输入输出队列管理，内存分配端将内存送入输入队列供内存消费端使用，内存消费端将不再使用的内存送入输出队列由分配端释放；内存池功能支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。</p>
+<p>共享内存权限控制支持用户可以利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。</p>
 <p>该模块生成的链接库是libhbmem.so，需要的头文件是：hb_mem_mgr.h、hbmem.h和hb_mem_err.h。</p>
 <section id="id1">
 <h3 id="id1"><span class="section-number">1.5.1.1. </span>Hbmem限制<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
@@ -3673,9 +3689,143 @@ size,</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id18"><span class="std std-ref">hb_mem_inc_user_consume_cnt</span></a></p>
 </section>
+<section id="hb-mem-set-buf-rw-permission">
+<h3 id="hb-mem-set-buf-rw-permission"><span class="section-number">1.5.3.80. </span>hb_mem_set_buf_rw_permission<a class="headerlink" href="#hb-mem-set-buf-rw-permission" title="Link to this heading">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] fd: buffer相关文件描述符</p></li>
+<li><p>[IN] owner_flags: 同一个owner的其他进程针对该buffer的读写权限</p></li>
+<li><p>[IN] group_flags: 同一个group的其他进程针对该buffer的读写权限</p></li>
+<li><p>[IN] other_flags: 不同group的其他进程针对该buffer的读写权限</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>0：成功</p></li>
+<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
+</ul>
+<p>【功能描述】</p>
+<p>通过fd设定同一个owner的其他进程针对该buffer的读写权限，同一个group的其他进程针对该buffer的读写权限，不同group的其他进程针对该buffer的读写权限，
+只有该buffer的owner进程有权限设置该buffer的权限。</p>
+<p id="id19">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CACHED</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_alloc_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"alloc com buf, share_id: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">com_buf</span><span class="p">.</span><span class="n">share_id</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_set_buf_rw_permission</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_set_buf_rw_permission failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"free com buf</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
-<section id="id19">
-<h2 id="id19"><span class="section-number">1.5.4. </span>Hbmem返回值<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<section id="hb-mem-set-buf-gid">
+<h3 id="hb-mem-set-buf-gid"><span class="section-number">1.5.3.81. </span>hb_mem_set_buf_gid<a class="headerlink" href="#hb-mem-set-buf-gid" title="Link to this heading">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] fd: buffer相关文件描述符</p></li>
+<li><p>[IN] hb_gid: 当前进程预期切换的group id</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>0：成功</p></li>
+<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
+</ul>
+<p>【功能描述】</p>
+<p>通过fd修改对应buffer owner的group id。</p>
+<p id="id20">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CACHED</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_alloc_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"alloc com buf, share_id: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">com_buf</span><span class="p">.</span><span class="n">share_id</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_set_buf_gid</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_set_buf_gid failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"free com buf</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id21">
+<h2 id="id21"><span class="section-number">1.5.4. </span>Hbmem返回值<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
 <p>错误码信息参考。</p>
 <table>
 <tbody>
@@ -3771,11 +3921,15 @@ size,</p>
 <td><p>HB_MEM_ERR_INVALID_GROUPID</p></td>
 <td><p>无效的group ID</p></td>
 </tr>
+<tr class="row-even"><td><p>0xFF000017</p></td>
+<td><p>HB_MEM_ERR_PERMISSION_ERR</p></td>
+<td><p>没有相应操作权限</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="hbmem-alloc-att">
-<span id="id20"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.5.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
+<span id="id22"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.5.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
 <p>内存分配属性参考。</p>
 <table>
 <tbody>
@@ -3889,29 +4043,34 @@ size,</p>
 <p>需指定该参数，即使指定该参数，内部默认忽略；</p>
 </td>
 </tr>
-<tr class="row-even"><td><p>HB_MEM_USAGE_TRIVIAL_MASK</p></td>
+<tr class="row-even"><td><p>HB_MEM_USAGE_STRICT_RW_PERMISSION</p></td>
+<td><p>当该flag设置时，在import buffer时，如果输入权限大于该buffer</p>
+<p>在当前进程的权限则会返回错误；如果不设置，则只会有相应的WARNING打印</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_TRIVIAL_MASK</p></td>
 <td><p>用于获取杂项相关属性的掩码，该掩码下的属性，除了HB_MEM_USAGE_MAP_INITIALIZED和</p>
 <p>HB_MEM_USAGE_MAP_UNINITIALIZED互斥，其他可以并存</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
 <td><p>指定从DMA heap分配内存</p></td>
 </tr>
-<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD</p>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD</p>
 <p>/HB_MEM_USAGE_PRIV_HEAP_RESERVED</p>
 </td>
 <td><p>指定从Carveoutheap分配内存，第一个是原始定义(兼容客户已使用的枚举)，</p>
 <p>第二个是最新定义，建议使用第二个。</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD</p>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD</p>
 <p>/HB_MEM_USAGE_PRIV_HEAP_2_RESERVED</p>
 </td>
 <td><p>指定从Carveout heap2分配内存，第一个是原始定义(兼容客户已使用的枚举)，</p>
 <p>第二个是最新定义，建议使用第二个。</p>
 </td>
 </tr>
-<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_MASK</p></td>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_MASK</p></td>
 <td><p>用于获取私有属性的掩码，该掩码下的属性互斥，从上到下优先级依次降低，</p>
 <p>当指定多个属性时，默认选用高优属性，当指定为非上述值时，默认从DMA heap</p>
 <p>分配buffer</p>

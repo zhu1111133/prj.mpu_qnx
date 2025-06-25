@@ -706,18 +706,12 @@ int32_t hb_rpmsg_send_timeout(const rpmsg_handle* handle, char *buf, uint32_t le
 	uint16_t crc_val = 0;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	const struct rpmsg_handle_t *phandle = handle;
-	uint32_t timeout_send = 0;
+	uint32_t timeout_send = timeout;
 
 	// parameter check
 	if ((phandle == NULL) || (buf == NULL) || (len == 0U)) {
 		ret = RPMSG_ERR_INVALID_ARG;
 		return ret;
-	}
-
-	if (timeout == 0u) {
-		timeout_send = phandle->timeout;
-	} else {
-		timeout_send = timeout;
 	}
 
 	block = phandle->flags & RPMSG_F_BLOCK;
@@ -813,17 +807,11 @@ int32_t hb_rpmsg_recv_timeout(rpmsg_handle* handle, char* buf, uint32_t len, uin
 	uint32_t crc_check;
 	uint16_t crc_val_expect = 0;
 	uint16_t crc_val_cal = 0;
-	uint32_t timeout_recv = 0;
+	uint32_t timeout_recv = timeout;
 
 	ret = check_valid_recv(phandle, temp_buf, len);
 	if(ret != 0) {
 		return ret;
-	}
-
-	if (timeout == 0u) {
-		timeout_recv = phandle->timeout;
-	} else {
-		timeout_recv = timeout;
 	}
 
 	block = (phandle->flags & RPMSG_F_BLOCK);

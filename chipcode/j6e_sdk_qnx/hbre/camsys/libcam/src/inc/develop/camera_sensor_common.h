@@ -125,6 +125,7 @@ enum JSON_TYPE {
 #define D65_LCG_COLOR_RATIO_RG_V2          (0x143)
 #define COLOR_RATIO_CHECKSUM_V2            (0x15B)
 /* v3 only for LCE */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define GOLDEN_D65_LCG_COLOR_RATIO_RG_V3   (0x12B)
 #define GOLDEN_COLOR_RATIO_LEN             (2*4)
 #define D65_LCG_COLOR_RATIO_RG_V3          (0x14B)

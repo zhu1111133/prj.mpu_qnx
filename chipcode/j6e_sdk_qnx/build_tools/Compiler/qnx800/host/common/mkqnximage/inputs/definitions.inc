@@ -9,6 +9,8 @@
 #define __IFS_PATH__ /proc/boot
 #endif
 
+#define __BIN_PATH__ bin
+
 #if defined(OPT_ASLR_yes)
 #define __ASLR_OPTION__ -mr
 #else
@@ -16,12 +18,6 @@
 #endif
 
 #define __IOPKT_TCPIP_OPTS__
-
-#if defined(OPT_QVM_yes)
-#define __MODULE_QVM__ module=qvm__SAFETY__
-#else
-#define __MODULE_QVM__
-#endif
 
 #if defined(OPT_APS_yes)
 #define __MODULE_APS__ module=aps__SAFETY__
@@ -51,7 +47,7 @@
 #define __PROCNTO__ procnto-smp-instr
 #endif
 
-#define __PROC_PATH__ __IFS_PATH__:/system/xbin
+#define __PROC_PATH__ __IFS_PATH__:/system/bin
 #if defined(OPT_GRAPHICS_yes)
 #define __PROC_LIB__ __IFS_PATH__:/system/lib:/system/lib/dll:/system/graphics/driver
 #else
@@ -101,6 +97,10 @@
 
 #if ! defined(__IOSOCK_OPTIONS__)
 #define __IOSOCK_OPTIONS__
+#endif
+
+#if ! defined(__IOSOCK_QVM_OPTIONS__)
+#define __IOSOCK_QVM_OPTIONS__
 #endif
 
 #if ! defined(__STARTUP_OPTS__)

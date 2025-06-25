@@ -165,6 +165,7 @@ static void fdt_set_status_by_env(void *fdt_blob)
 	}
 }
 
+#if 0
 static int hb_set_reserved_size(void *blob, u64 size, const char *name, const char *comp_name,
 				u64 start)
 {
@@ -331,6 +332,7 @@ static int j6_setup_cma_size(void *blob)
 
 	return 0;
 }
+#endif
 
 static int j6_fdt_get_sram_base(void *blob, int32_t *sram_node, uintptr_t *sram_base)
 {
@@ -635,7 +637,7 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 #endif
 	fdt_set_status_by_env(blob);
 	reserved_uboot_memory(blob);
-	j6_setup_cma_size(blob);
+	//j6_setup_cma_size(blob);
 #if CONFIG_IS_ENABLED(TARGET_FPGA)
 	fdt_set_status_by_sysinfo(blob);
 #endif

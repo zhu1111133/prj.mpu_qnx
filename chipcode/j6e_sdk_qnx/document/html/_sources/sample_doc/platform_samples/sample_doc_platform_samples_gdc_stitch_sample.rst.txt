@@ -352,7 +352,7 @@ Matrix 6E/M
 刷写系统软件镜像后，本sample的可执行文件位于板端： ``/app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/bin/libvio_hal_gdc_stitch_sample``；
 
 需要用到的资源文件均位于板端： ``/app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/``，
-用户也可以通过 ``mount -o rw,remount /app`` 指令将 ``/app`` 分区权限变更为可读写后对齐进行修改替换。
+用户也可以通过 ``mount -uw /app/`` 指令将 ``/app`` 分区权限变更为可读写后对齐进行修改替换。
 
 运行指南
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>

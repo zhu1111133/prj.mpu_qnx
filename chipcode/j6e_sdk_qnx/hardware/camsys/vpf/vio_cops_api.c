@@ -32,6 +32,7 @@
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_register_callback_ops(struct vio_callback_ops *vio_cops, u32 module_id, enum cops_type ctype)
 {
 	struct vio_callback_ops *vcops = NULL;
@@ -126,6 +127,7 @@ EXPORT_SYMBOL(vio_unregister_callback_ops);/*PRQA S 0605,0307*/
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void *vio_get_callback_ops(void *empty_ops, u32 module_id, enum cops_type ctype)
 {
 	struct vio_callback_ops *vio_cops = NULL;

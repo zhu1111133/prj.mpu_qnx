@@ -10,6 +10,7 @@
  * All rights reserved.
  */
 
+#define OTA_NON_PCV
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
@@ -56,8 +57,14 @@ typedef struct ota_pkg_info_s {
 } ota_pkg_info_t;
 
 static bool		   g_is_reboot = true;
+#ifdef  OTA_NON_PCV
+static bool		   g_skip_set_partition = false;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const char	   g_short_options[] = "vbfs:gt:p:nci:fhk";
+#else
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const char	   g_short_options[] = "vbfs:gt:p:nci:fh";
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct option g_long_options[] = {
 	{ "version", no_argument, NULL, (int)'v' },
@@ -69,6 +76,9 @@ static const struct option g_long_options[] = {
 	{ "verify", no_argument, NULL, (int)'c' },
 	{ "signature", required_argument, NULL, (int)'i' },
 	{ "force", no_argument, NULL, (int)'f' },
+	#ifdef  OTA_NON_PCV
+	{ "skip_set_partition", no_argument, NULL, (int)'k' },
+	#endif
 	{ "help", no_argument, NULL, (int)'h' },
 	{ 0, 0, 0, (int)0 }
 };
@@ -102,6 +112,9 @@ static void show_usage(char *process)
 	       "   -c, --checksign                    signature check.\n"
 	       "   -i, --signature                    signature information file.\n"
 	       "   -f, --force                        reboot to recovery mode and start force upgrading automatically.\n"
+#ifdef OTA_NON_PCV
+	       "   -k, --skip_set_partition           skipping setting partition to the opposite.\n"
+#endif
 	       "   -h, --help                         Display this help screen.\n",
 	       process);
 }
@@ -337,6 +350,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if (pkey == NULL) {
 	printf("Failed to read public key from file\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err3;
 	}
 
@@ -344,6 +358,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if ((inputFilePtr = fopen(zip_path, "rb")) == NULL) {
 	printf("Failed to open input file\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err2;
 	}
 
@@ -351,6 +366,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if ((signatureFilePtr = fopen(signature_file, "rb")) == NULL) {
 	printf("Failed to open signature file\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err1;
 	}
 
@@ -359,6 +375,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if (md_ctx == NULL) {
 	printf("Failed to create message digest context\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err0;
 	}
 
@@ -366,6 +383,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if (EVP_DigestVerifyInit(md_ctx, NULL, EVP_sha256(), NULL, pkey) != 1) {
 	printf("Failed to initialize message digest\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err;
 	}
 
@@ -374,6 +392,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if (EVP_DigestVerifyUpdate(md_ctx, g_sign_read_buf, bytes_read) != 1) {
 		printf("Failed to update digest\n");
 		ret = -1;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	}
@@ -385,6 +404,7 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 	if (EVP_DigestVerifyFinal(md_ctx, g_signature_buf, signature_len) != 1) {
 	printf("Signature verification failed\n");
 	ret = -1;
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err;
 	} else {
 	printf("Signature verification succeeded.\n");
@@ -478,9 +498,6 @@ static int32_t ota_boot_check(void)
 
 	if (owner == NORMAL_BOOT) {
 		printf("Normal boot\n");
-		if ((ret = otaCheckSysVersion()) != 0) {
-			printf("error: ota check sys version failed\n");
-		}
 		if ((ret = otaMarkOTASuccessful()) != 0) {
 			printf("error: mark boot success failed\n");
 		}
@@ -500,12 +517,6 @@ static int32_t ota_boot_check(void)
 
 	if ((ret = otaMarkOTASuccessful()) != 0) {
 		printf("error: mark boot success failed\n");
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
-		goto exit;
-	}
-
-	if ((ret = otaSetSysVersion()) != 0) {
-		printf("error: set sys version failed\n");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
@@ -657,11 +668,24 @@ static int32_t ota_update_all_img(const char *zip_path)
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
+#ifdef OTA_NON_PCV
+		if (g_skip_set_partition == true) {
+			printf("skipped partition setting.\n");
+		} else {
+			printf("setting slot to %u\n", next_slot);
+			ret = otaSetPartition(next_slot);
+			if (ret < 0) {
+				printf("error: set partition failed!\n");
+				return ret;
+			}
+		}
+#else
 		ret = otaSetPartition(next_slot);
 		if (ret < 0) {
 			printf("error: set partition failed!\n");
 			return ret;
 		}
+#endif
 		OTA_show_Process_Bar("OTA DONE", 100, "OTA SUCCESSFULL");
 		if (g_is_reboot == true) {
 			printf("notify mcu to pre reboot\n");
@@ -710,6 +734,7 @@ static int32_t otarecovery_command_write(int argc, char **argv) {
 }
 
 static int32_t ota_get_config_values(const char *file_path, char *const ota_dir) {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     FILE *file = fopen(file_path, "r");
     if (NULL == file) {
         printf("warning runtime_config not opend\n");
@@ -899,6 +924,11 @@ int main(int argc, char *argv[])
 		case (int)'n':
 			g_is_reboot = false;
 			break;
+#ifdef OTA_NON_PCV
+		case (int)'k':
+			g_skip_set_partition = true;
+			break;
+#endif
 		case (int)'f':
 			is_force = true;
 			break;

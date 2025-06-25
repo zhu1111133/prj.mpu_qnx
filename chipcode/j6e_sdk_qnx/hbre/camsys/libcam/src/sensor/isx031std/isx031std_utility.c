@@ -117,18 +117,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[BAOLONG_M24F200D4P0A2_S2R0T8E5] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x1a,		// sensor i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[HIRIGE_M24F200D4P0A2_S2R0T8E7] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x1a,		// sensor i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 	[STARFISH_M24F196D4P0A3_S2R0T8E5] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x1a,		// sensor i2c addr
@@ -150,12 +138,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[LCE_M24F200D4P0A2_S2R7T8E4] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x1a,		// sensor i2c addr
-		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 5,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -166,12 +148,9 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(HIKVISION_M24F196D4P1A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[HIKVISION_M24F196D4P1A1_S2T8E5]),
 	SENSOR_EMADD(HIKVISION_M24F196D4P0A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[HIKVISION_M24F196D4P0A1_S2T8E5]),
 	SENSOR_EMADD(LCE_M24F195D4P0A1_S2R8T0E6N2, "0.0.1", "NULL", "NULL", &emode_data[LCE_M24F195D4P0A1_S2R8T0E6N2]),
-    SENSOR_EMADD(BAOLONG_M24F200D4P0A2_S2R0T8E5, "0.0.1", "NULL", "NULL", &emode_data[BAOLONG_M24F200D4P0A2_S2R0T8E5]),
-    SENSOR_EMADD(HIRIGE_M24F200D4P0A2_S2R0T8E7, "0.0.1", "NULL", "NULL", &emode_data[HIRIGE_M24F200D4P0A2_S2R0T8E7]),
 	SENSOR_EMADD(STARFISH_M24F196D4P0A3_S2R0T8E5, "0.0.1", "NULL", "NULL", &emode_data[STARFISH_M24F196D4P0A3_S2R0T8E5]),
 	SENSOR_EMADD(LONGHORN_M24F200D4P0A1_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F200D4P0A1_S2R0T8E6]),
 	SENSOR_EMADD(BRANDY_M24F210D4P1A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[BRANDY_M24F210D4P1A1_S2T8E5]),
-    SENSOR_EMADD(LCE_M24F200D4P0A2_S2R7T8E4, "0.0.1", "NULL", "NULL", &emode_data[LCE_M24F200D4P0A2_S2R7T8E4]),
 	SENSOR_EMEND(),
 };
 
@@ -188,25 +167,6 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	[B_FLIP] = sensor_config_index_filp_setting,
 	[B_MIRROR] = sensor_config_index_mirror_setting
 };
-
-static int32_t sensor_config_remap_mode(sensor_info_t *sensor_info, uint8_t remap_mode)
-{
-	int32_t ret = RET_OK;
-
-	vin_info("set isx031 remap mode: %d\n", remap_mode);
-	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num,
-										sensor_info->sensor_addr,
-										0xFFFFu,
-										remap_mode);
-	if (ret < 0) {
-		vin_err("sensor %s fail to write remap mode:%d\n",
-					sensor_info->sensor_name, remap_mode);
-		return ret;
-	}
-	(void)usleep(1 * 1000);// 1ms delay is needed
-
-	return ret;
-}
 
 static int32_t sensor_config_index_test_pattern(sensor_info_t *sensor_info)
 {
@@ -260,8 +220,6 @@ static int32_t sensor_config_index_test_pattern(sensor_info_t *sensor_info)
 		vin_err("serial mfp config fail\n");
 		return ret;
 	}
-
-	sensor_config_remap_mode(sensor_info, 0u);
 	vin_info("set isx031 test pattern\n");
 	setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
@@ -357,8 +315,6 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 			}
 		}
 	}
-
-	sensor_config_remap_mode(sensor_info, 0u);
 	setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 		SERDES_REG_WIDTH, setting_size, isx031_stream_off_setting);
@@ -454,8 +410,6 @@ static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info
 			}
 		}
 	}
-
-	sensor_config_remap_mode(sensor_info, 0u);
 	setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 		SERDES_REG_WIDTH, setting_size, isx031_stream_off_setting);
@@ -506,7 +460,6 @@ static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info)
 		return -1;
 	}
 
-	sensor_config_remap_mode(sensor_info, 0u);
 	setting_size = sizeof(isx031_stream_on_setting) / sizeof(uint32_t) / 2;
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			SERDES_REG_WIDTH, setting_size, isx031_stream_on_setting);
@@ -737,7 +690,6 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 			}
 		}
 	} else {
-		sensor_config_remap_mode(sensor_info, 0u);
 		setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
 		vin_info("%s sensor_stop setting_size %d\n",
 		sensor_info->sensor_name, setting_size);
@@ -750,8 +702,6 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 				return ret;
 			}
 		}
-		/* Delay is needed to translate to start-up */
-		usleep(40 * 1000);
 	}
 	return ret;
 }
@@ -824,7 +774,6 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 		return ret;
 	}
 	if (!SENSOR_CONFIG_ISEN(sensor_info, (TRIG_SHUTTER_SYNC | TRIG_EXTERNAL))) {
-		sensor_config_remap_mode(sensor_info, 0u);
 		ret = sensor_config_index_trig_none_mode(sensor_info);
 		if (ret < 0) {
 			vin_err("sensor trig none mode fail!\n");
@@ -843,15 +792,12 @@ static int32_t sensor_stop(sensor_info_t *sensor_info)
 	uint32_t sensor_addr = sensor_info->sensor_addr;
 	uint32_t bus = sensor_info->bus_num;
 
-	sensor_config_remap_mode(sensor_info, 0u);
 	pdata = isx031_stream_off_setting;
 	setting_size = sizeof(isx031_stream_off_setting)/sizeof(uint32_t)/2;
 	ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size, pdata);
 	if (ret < 0) {
 		vin_err("write %s register stream off error\n", sensor_info->sensor_name);
 	}
-	/* Delay is needed to translate to start-up */
-	usleep(40 * 1000);
 	return ret;
 }
 
@@ -896,7 +842,6 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 			}
 		}
 	} else {
-		sensor_config_remap_mode(sensor_info, 0u);
 		setting_size = sizeof(isx031_stream_on_setting) / sizeof(uint32_t) / 2;
 		for (i = 0; i < setting_size; i++) {
 			ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num,
@@ -906,8 +851,6 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 				vin_err("%s : stream on failed\n", sensor_info->sensor_name);
 			}
 		}
-		/* Delay is needed to translate to start-up */
-		usleep(40 * 1000);
 	}
 	return ret;
 }
@@ -998,7 +941,6 @@ static int flash_size_set(sensor_info_t *sensor_info)
 		vin_warn("%s : Register Access request ret %d\n",
 			sensor_info->sensor_name, ret);
 	}
-	(void)usleep(1 * 1000);// 1ms delay is needed
 
 	// FLASH_SIZE
 	reg_addr[0] = 0x8a;
@@ -1469,7 +1411,6 @@ int32_t sensor_intrinsic_params_from_flash_addr0(sensor_info_t *si,
 		vin_err("%s : Register Access request failed\n",
 			si->sensor_name);
 	}
-	(void)usleep(1 * 1000);
 	return RET_OK;
 }
 

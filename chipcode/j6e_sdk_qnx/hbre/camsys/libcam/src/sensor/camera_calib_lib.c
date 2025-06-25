@@ -469,6 +469,24 @@ static int32_t camera_calib_data_get(calib_info_t *cal_if)
 }
 
 #ifdef __QNX__
+/**
+ * @NO{S10E02C04}
+ * @ASIL{B}
+ * @brief camera map share calib data mem and relayout
+ *
+ * @param[in] cal_if: the calib info struct
+ * @param[out] pcalib: the calib struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t camera_calib_mem_relayout(calib_info_t *cal_if, camera_calib_t *pcalib)
 {
 	int32_t ret = RET_OK;
@@ -524,6 +542,23 @@ static int32_t camera_calib_mem_relayout(calib_info_t *cal_if, camera_calib_t *p
 	return ret;
 }
 
+/**
+ * @NO{S10E02C04}
+ * @ASIL{B}
+ * @brief camera map share calib data mem release
+ *
+ * @param[in] cal_if: the calib info struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t camera_calib_mem_release(calib_info_t *cal_if)
 {
 	int32_t ret = RET_OK;
@@ -542,6 +577,23 @@ static int32_t camera_calib_mem_release(calib_info_t *cal_if)
 	return ret;
 }
 
+/**
+ * @NO{S10E02C04}
+ * @ASIL{B}
+ * @brief camera calib data init update to idev
+ *
+ * @param[in] cal_if: the calib info struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t camera_calib_data_init(calib_info_t *cal_if)
 {
 	int32_t ret;

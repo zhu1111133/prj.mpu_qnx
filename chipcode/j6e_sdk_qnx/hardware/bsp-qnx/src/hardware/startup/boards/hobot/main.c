@@ -25,20 +25,20 @@
 #include "hobot_startup.h"
 #include "hobot_j6e.h"
 
-extern void init_board(void);
-extern void wdt_enable(void);
-extern void init_clocks(void);
-extern uint32_t aarch64_midr(void);
-extern void board_mmu_enable();
-extern void board_mmu_disable();
+//extern void init_board(void);
+//extern void wdt_enable(void);
+//extern void init_clocks(void);
+//extern uint32_t aarch64_midr(void);
+//extern void board_mmu_enable();
+//extern void board_mmu_disable();
 
-extern uint8_t detect_ram;
-extern uint8_t max_cpus_cluster0;
+//extern uint8_t detect_ram;
+//extern uint8_t max_cpus_cluster0;
 
-extern struct callout_rtn reboot_psci_smc;
-const struct callout_slot callouts[] = {
-    {CALLOUT_SLOT(reboot, _psci_smc)},
-};
+//extern struct callout_rtn reboot_psci_smc;
+//const struct callout_slot callouts[] = {
+//    {(unsigned)CALLOUT_SLOT(reboot, _psci_smc)},
+//};
 
 char *hobot_machine_string;
 
@@ -58,7 +58,7 @@ char *hobot_machine_string;
 int main(const int argc, char **const argv, const char **const envv) {
     const struct callout_slot callouts[] = {
         {
-            .offset  = offsetof(struct callout_entry, reboot),
+            .offset  = (unsigned int)offsetof(struct callout_entry, reboot),
             .callout = &reboot_psci_smc
         },
     };
@@ -82,20 +82,23 @@ int main(const int argc, char **const argv, const char **const envv) {
     uint32_t options = 0;
     uint32_t  wdt_timeout = HORIZON_WDT_USE_DEFAULT;
 
-    add_callout_array(callouts, sizeof(callouts));
+    add_callout_array(callouts, (unsigned int)sizeof(callouts));
     init_board_early();
 
     /*
      * Initialize debugging output
      */
-    select_debug(debug_devices_uart, sizeof(debug_devices_uart));
-
+    select_debug(debug_devices_uart, (unsigned int)sizeof(debug_devices_uart));
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS] ## violation reason SYSSW_V_4.7_01 
     while ((opt = getopt(argc, argv, COMMON_OPTIONS_STRING "W:")) != -1) {
         switch (opt) {
-            case 'W':
+            case (int)'W':
                 options |= HORIZON_WDT_ENABLE;
                 if (optarg != NULL) {
                     /* unit is ms, mimum is 5ms */
+                    //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS] ## violation reason SYSSW_V_22.9_01 
+                    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS] ## violation reason SYSSW_V_22.8_01 
+                    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS]  ## violation reason SYSSW_V_4.7_01 
                     wdt_timeout = (uint32_t)strtoul(optarg, &optarg, 0);
                 }
                 break;
@@ -127,16 +130,16 @@ int main(const int argc, char **const argv, const char **const envv) {
      * Initialize SMP
      */
     init_smp();
-    if (shdr->flags1 & STARTUP_HDR_FLAGS1_VIRTUAL) {
+    if (shdr->flags1 & (uint32_t)STARTUP_HDR_FLAGS1_VIRTUAL) {
         board_mmu_enable();
         init_mmu();
     }
 
     init_intrinfo();
     init_qtime();
-    init_cacheattr();
+    //init_cacheattr();
     init_cpuinfo();
-    init_hwinfo();
+    //init_hwinfo();
 
     add_typed_string(_CS_MACHINE, HOBOT_BOARD_NAME);
 

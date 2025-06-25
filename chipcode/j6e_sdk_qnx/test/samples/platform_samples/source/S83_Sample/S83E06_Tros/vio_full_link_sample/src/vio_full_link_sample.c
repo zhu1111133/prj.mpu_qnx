@@ -418,9 +418,13 @@ void *vio_worker_thread(void *arg)
 	int32_t ret;
 	uint32_t pipe_id;
 	int32_t run_count = 0;
+	struct sched_param s_parm;
 
 	pipe_id = *(int32_t *)arg;
 	vio_print_dbg("pipe(%u) pym feedback worker_thread Ready !\n", pipe_id);
+
+	s_parm.sched_priority = 60;
+	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 
 	while (run_count < g_loop_count && elapsed_time() < g_exec_time) {
 		run_count++;
@@ -517,14 +521,12 @@ int main(int argc, char *argv[])
 			vio_print_err("hb_cam_start");
 			goto err;
 		}
-
+		pipe_id[id] = id;
 #ifdef ENABLE_MULTI_MEDIA
 		ret = pthread_create(&codec_thid[id], NULL, codec_encoding,
-					 (void *)(&id));
+					 (void *)(&pipe_id[id]));
 		vio_print_dbg("pipe(%d)Test encode work thread---running.\n", id);
 #endif
-
-		pipe_id[id] = id;
 		ret = pthread_create(&thid[id], NULL, vio_worker_thread,
 					 (void *)(&pipe_id[id]));
 

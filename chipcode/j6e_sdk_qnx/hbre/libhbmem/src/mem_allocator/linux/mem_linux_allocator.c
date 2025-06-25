@@ -4250,3 +4250,65 @@ int32_t mem_osal_free_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t *bu
 
 	return ret;
 }
+
+int32_t mem_osal_set_permission(int32_t fd, int32_t share_id,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+
+	ion_owner_flags = mem_get_ion_flag(owner_flags);
+	ion_group_flags = mem_get_ion_flag(group_flags);
+	ion_other_flags = mem_get_ion_flag(other_flags);
+
+	struct ion_permission_data data = {
+		.share_id = share_id,
+		.owner_flags = ion_owner_flags,
+		.group_flags = ion_group_flags,
+		.other_flags = ion_other_flags,
+	};
+
+	ret = ioctl(fd, ION_IOC_PERMISSION_SET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		return ret;
+	}
+
+	return ret;
+}
+
+int32_t mem_osal_get_permission(int32_t fd, int32_t share_id, int64_t *permission_flags)
+{
+	int32_t ret = 0;
+	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+
+	struct ion_permission_data data = {
+		.share_id = share_id,
+	};
+
+	ret = ioctl(fd, ION_IOC_PERMISSION_SET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		return ret;
+	}
+
+	ion_owner_flags = data.owner_flags;
+	ion_group_flags = data.group_flags;
+	ion_other_flags = data.other_flags;
+
+	if (ion_owner_flags != 0U) {
+		mem_get_permission_flags(ion_owner_flags, permission_flags);
+	} else if (ion_group_flags != 0U) {
+		mem_get_permission_flags(ion_group_flags, permission_flags);
+	} else if (ion_other_flags != 0U) {
+		mem_get_permission_flags(ion_other_flags, permission_flags);
+	} else {
+		MEMLOG(ERR, "%s <%s:%d> invalid permission_flags, owner_flags:0x%x, group_flags:0x%x, other_flags:0x%x!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ion_owner_flags, ion_group_flags, ion_other_flags);
+		return ret;
+	}
+
+	return ret;
+}

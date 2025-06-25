@@ -13,14 +13,14 @@ BPU Core类型定义
 
 .. code:: c
 
-    enum cnn_core_type {
+    typedef enum {
         CORE_TYPE_UNKNOWN,
         CORE_TYPE_4PE,
         CORE_TYPE_1PE,
         CORE_TYPE_2PE,
         CORE_TYPE_ANY,
         CORE_TYPE_INVALID,
-    };
+    } hb_bpu_core_type_t;
 
 +-----------------------+---------------------------------------------+
 | **数据项**            | **描述**                                    |
@@ -256,3 +256,5 @@ BPU API返回值
 #define BPU_CANCEL -10 //取消
 
 #define BPU_UNKNOW -11 //未知错误
+
+#define	BPU_IOCTL -12 //ioctl 错误

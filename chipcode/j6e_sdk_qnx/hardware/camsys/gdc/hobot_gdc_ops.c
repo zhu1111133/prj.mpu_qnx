@@ -296,6 +296,7 @@ static void gdc_iommu_ummap(struct gdc_subdev *subdev)
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void gdc_config_input(struct gdc_subdev *subdev)
 {
 	u32 lineoffset;
@@ -354,6 +355,7 @@ static void gdc_config_input(struct gdc_subdev *subdev)
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void gdc_config_output(struct gdc_subdev *subdev)
 {
 	u32 lineoffset;
@@ -533,6 +535,7 @@ static void gdc_subdev_process(struct vio_subdev *vdev)
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 gdc_check_ichn_bind_param(struct vio_subdev *vdev, struct vio_chn_attr *chn_attr)
 {
 	s32 ret = 0;
@@ -649,6 +652,7 @@ s32 gdc_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, enum
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 gdc_check_status(u32 status)
 {
 	s32 ret = 0;

@@ -458,8 +458,3 @@ extern FORM_EXPORT(FORM *)	NCURSES_SP_NAME(new_form) (SCREEN*, FIELD **);
 /* *INDENT-ON*/
 
 #endif /* FORM_H */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/dist/form/form.h $ $Rev: 4090 $")
-#endif

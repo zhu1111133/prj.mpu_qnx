@@ -33,7 +33,7 @@ function configure()
 ### QAudit
 #############################################
 /qaudit=tools/qaudit
-xbin/qaudit=usr/bin/qaudit
+bin/qaudit=usr/bin/qaudit
 
 /qaudit/config.sh = {
 SSHD_CONFIG_FILE=/system/etc/ssh/sshd_config
@@ -43,7 +43,7 @@ EOF
 
     if [ -z "$OPT_SECPOL" -o "$OPT_SECPOL" == "no" ]; then
         cat >>output/option_files/system_files.opt_qaudit <<EOF
-xbin/secpol=bin/secpol
+bin/secpol=bin/secpol
 EOF
     fi
 

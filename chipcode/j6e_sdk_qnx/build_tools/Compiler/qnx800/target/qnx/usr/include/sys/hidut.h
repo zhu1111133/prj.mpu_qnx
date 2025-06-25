@@ -1542,8 +1542,3 @@ enum {
 };
 
 #endif /* __HIDD_USAGE_TABLE_INCLUDED */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/hiddi/public/sys/hidut.h $ $Rev: 955500 $")
-#endif

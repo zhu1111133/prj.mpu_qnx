@@ -1,0 +1,6 @@
+JOB_NAME=OSR-less-git_br-qnx-master_be-800
+BUILD_NUMBER=31
+CODE LOCATION=git@gitlab.rim.net:qnx/osr/less.git
+
+CODE REVISION=e0af72a3caf60170205e7eb53ad3791825500bcc
+

@@ -1585,14 +1585,6 @@ static int32_t hobot_mcu_remoteproc_sysfs_log_show(struct sysfs *sys, const char
 	return hobot_log_show(&pdata->rproc->dev, NULL, buf);
 }
 
-static int32_t hobot_mcu_remoteproc_sysfs_shell_in(struct sysfs *sys, const char* name, char* buf, uint32_t cnt)
-{
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
-	struct hobot_rproc_pdata *pdata = (struct hobot_rproc_pdata *)sys->priv;
-
-	return hobot_shell_store(&pdata->rproc->dev, NULL, buf, cnt);
-}
-
 static int hobot_mcu_remoteproc_init_qnx_sysfs(
 	struct sysfs *_sysfs, const char *sysfs_dir, const struct sysfs_node *_sysfs_node)
 {
@@ -1614,7 +1606,6 @@ static int hobot_mcu_remoteproc_init_qnx_sysfs_all()
 	SYSFS_DIR_START(remoteproc0)
 	// "/sys/class/remoteproc/remoteproc0/log"
 	SYSFS_DIR_ADD_FILE(log, hobot_mcu_remoteproc_sysfs_log_show, NULL),
-	SYSFS_DIR_ADD_FILE(shell, NULL, hobot_mcu_remoteproc_sysfs_shell_in),
 	SYSFS_DIR_END();
 
 	hobot_mcu_remoteproc_init_qnx_sysfs(&g_sysfs_remoteproc0, "/sys/class/remoteproc/remoteproc0", SYSFS_DIR_USE(remoteproc0));

@@ -1,6 +1,0 @@
-#!/bin/bash
-#disable 793 mipiout
-i2ctransfer -f -y 4 w3@0x42 0x00 0x02 0x03
-sleep 0.1
-#enable 793 mipiout
-i2ctransfer -f -y 4 w3@0x42 0x00 0x02 0x43

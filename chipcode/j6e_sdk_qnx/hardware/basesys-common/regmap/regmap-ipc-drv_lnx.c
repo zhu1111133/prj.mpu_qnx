@@ -3,7 +3,7 @@
  *
  * @NO{S18E15C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2023 Horizon Robotics, Inc.
@@ -71,7 +71,7 @@ static struct platform_driver regmap_ipc_driver = {
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Init function for regmap ipc
  * It will register regmap-ipc driver into kernel module platform.
  *
@@ -95,7 +95,7 @@ arch_initcall(regmap_ipc_init);
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Remove function for regmap ipc.
  * It will remove regmap ipc driver from kernel module platform.
  *

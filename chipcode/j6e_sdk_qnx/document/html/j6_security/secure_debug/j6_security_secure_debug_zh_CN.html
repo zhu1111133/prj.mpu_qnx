@@ -64,7 +64,7 @@
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="J6X VDSP数字信号处理器" href="../../vdsp/index.html" />
+    <link rel="next" title="J6X GPU模块开发和调试指南" href="../../j6_gpu/index.html" />
     <link rel="prev" title="14. Secure Debug" href="index.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -487,6 +487,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -620,7 +627,7 @@ Debug功能打开相应的调试功能，进行调试工作。</p>
 <h1 id="host-secure-debug"><span class="section-number">14.2. </span>Host Secure Debug鉴权<a class="headerlink" href="#host-secure-debug" title="Link to this heading">¶</a></h1>
 <section id="id4">
 <h2 id="id4"><span class="section-number">14.2.1. </span>总体方案<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image12.jpg"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1.jpg"/>
 <p>JTAG可以连接到HSM DAP与HOST DAP两个DAP，通过HSM
 DAP可以访问auth_reg寄存器组与auth_ram
 sram，用于进行鉴权。通过Host侧鉴权之后，JTAG可以访问Host
@@ -753,8 +760,8 @@ Debug脚本当中，以下内容作为介绍。</p>
 <h3 id="password"><span class="section-number">14.2.4.1. </span>使用Password进行鉴权<a class="headerlink" href="#password" title="Link to this heading">¶</a></h3>
 <p>操作方法</p>
 <p>以劳德巴赫调试器为例。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image215.png"/>
-<img alt="" class="img-zoomable align-center" src="../../_images/image311.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image216.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image314.png"/>
 <p>需要使用的工具如上图所示。</p>
 <p>首先执行j6e_hsm_auth.cmm打开对于Host的Debug权限控制。</p>
 <p>然后对于MCU Domain调试执行j6e_attatch_mcu.cmm，连接上Host MCU核心。对于Main Domain调试执行j6e_a78_6core.cmm，连接上Host Main核心。</p>
@@ -774,7 +781,7 @@ stl_config_l2fchm_fault<span class="w"> </span><span class="m">21</span><span cl
 <h3 id="id6"><span class="section-number">14.2.4.2. </span>对称鉴权<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>操作方法</p>
 <p>以windows的TRACE32调试器为例。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image311.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image314.png"/>
 <p>需要的脚本如上图所示。</p>
 <p>将sysdebug.py当中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)当中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
 <p>首先执行sysdebug.py打开对于Host的Debug权限控制。</p>
@@ -789,13 +796,13 @@ stl_config_l2fchm_fault<span class="w"> </span><span class="m">21</span><span cl
 <p>为了保障Debug Authentication Key的安全性，sysdebug.py当中的函数encrypt应该替换为与操作者隔离的服务器中执行的程序，只交换随机数信息以及密文信息。以上操作方法仅作为示例。</p>
 <p>内容简介</p>
 <p>对称鉴权挑战应答的流程如下图所示。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image46.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image45.png"/>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">14.2.4.3. </span>非对称鉴权<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>操作方法</p>
 <p>以windows的TRACE32调试器为例。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image311.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image314.png"/>
 <p>需要的脚本如上图所示。</p>
 <p>将asydebug.py当中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)当中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
 <p>首先执行asydebug.py打开对于Host的Debug权限控制。</p>
@@ -822,7 +829,7 @@ stl_config_l2fchm_fault<span class="w"> </span><span class="m">21</span><span cl
 </section>
 <section id="hb-apdp">
 <h2 id="hb-apdp"><span class="section-number">14.3.2. </span>HB_APDP的生成<a class="headerlink" href="#hb-apdp" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image610.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image612.png"/>
 <p>uidlist.txt当中记录着所有该次生成HB_APDP分区镜像能够支持的UID。perm当中记录着权限信息。执行make_hb_apdp.sh脚本即可生成相应的HB_APDP分区镜像。另外，需要keyimage当中的ecdsa-p256证书对应的私钥进行签名，用以进行镜像校验。</p>
 <p>其中的perm为一个32bit的二进制文件。里面每个bit代表着一个可以配置的功能的权限。具体支持的权限参考 <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">已经支持的权限控制</span></a>。</p>
 <p>其中的uidlist.txt为包含着需要支持的UID的列表，每个UID长度16字节。可以从/sys/class/boardinfo/soc_uid中获取，并按如下命令转换为打包脚本所需的信息。</p>
@@ -1015,12 +1022,12 @@ stl_config_l2fchm_fault<span class="w"> </span><span class="m">21</span><span cl
             </a>
           
           
-            <a href="../../vdsp/index.html" title="J6X VDSP数字信号处理器"
+            <a href="../../j6_gpu/index.html" title="J6X GPU模块开发和调试指南"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> J6X VDSP数字信号处理器 </span>
+                class="md-footer-nav__direction"> "Next" </span> J6X GPU模块开发和调试指南 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

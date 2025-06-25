@@ -41,6 +41,9 @@ static u16 vio_id_cov_module_id(u32 id, u32 hw_id)
 		case VIN_MODULE:
 			module_id = (u32)ModuleId_Cim0 + hw_id;
 			break;
+		case ISP_MODULE:
+			module_id = (u32)ModuleId_Isp0 + hw_id;
+			break;
 		case YNR_MODULE:
 			module_id = (u32)ModuleId_Ynr0;
 			break;
@@ -49,6 +52,9 @@ static u16 vio_id_cov_module_id(u32 id, u32 hw_id)
 			break;
 		case GDC_MODULE:
 			module_id = (u32)ModuleId_Gdc0 + hw_id;
+			break;
+		case DPU_MODULE:
+			module_id = (u32)ModuleId_Idu0 + hw_id;
 			break;
 		case STH_MODULE:
 			module_id = (u32)ModuleId_Stitch0 + hw_id;
@@ -153,6 +159,18 @@ static void vio_fusa_check_rback_error(void __iomem *base_addr, const struct vio
 	}
 }
 
+static void vio_stl_irq_mismatch(u32 id, u32 hw_id)
+{
+	u16 module_id;
+	s32 ret;
+
+	module_id = vio_id_cov_module_id(id, hw_id);
+	ret = diag_send_event_software(module_id, (u16)EventId_IrqMismatch, (u8)NCF_LEVEL, (u8)EventStaFail);
+	if (ret < 0)
+		vio_err("%s diagnose_send_event failed\n", __func__);
+}
+
+
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -167,6 +185,8 @@ static void vio_fusa_check_rback_error(void __iomem *base_addr, const struct vio
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int __init hobot_vio_stl_init(void)
 {
 	s32 ret = 0;
@@ -182,6 +202,7 @@ int __init hobot_vio_stl_init(void)
 	}
 
 	vstl->stl_ops.stl_rback = vio_fusa_check_rback_error;
+	vstl->stl_ops.stl_irq_mismatch = vio_stl_irq_mismatch;
 	vpf_dev->vstl = vstl;
 	vio_info("%s: done\n", __func__);
 

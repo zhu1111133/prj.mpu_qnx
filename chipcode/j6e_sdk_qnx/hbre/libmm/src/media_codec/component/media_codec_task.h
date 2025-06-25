@@ -96,6 +96,7 @@ typedef struct MCTaskContext {
 	pthread_condattr_t cond_attr;
 	osal_mutex_t stateLock;
 	media_codec_state_t taskState;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 	hb_s32 error;
 	VideoEncListenerCtx videoEncLsnCtx;
 	VideoDecListenerCtx videoDecLsnCtx;

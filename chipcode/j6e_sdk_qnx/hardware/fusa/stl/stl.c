@@ -13,6 +13,7 @@
 #if defined __QNX__
 #include <osal.h>
 #include <hobot_diag.h>
+#include "stl_qnx.h"
 
 #else
 #include <linux/module.h>

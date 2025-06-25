@@ -19,6 +19,9 @@
 #include <stdbool.h>
 #include <sys/eventfd.h>
 
+static int32_t efd;
+static fd_set rfds;
+
 /**
  * @NO{S20E02C01I}
  * @brief Get the fchm_info from diag driver
@@ -197,16 +200,58 @@ static int32_t diag_inform_app_ready_ok(void) {
     return 0;
 }
 
+/**
+* @NO{S20E02C01I}
+* @brief Get period_permit
+*
+* @param[in] period_permit
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+static int32_t diag_get_period_permit(struct diaglib_period_permit *permit_info)
+{
+    int32_t fd;
+    int32_t ret;
+    int32_t  flags;
+    struct diaglib_period_permit ppermit;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+        pr_err("open diag dev error\n");
+        return -1;
+    }
+    ppermit.module_id = permit_info->module_id;
+    ret = osal_ioctl(fd, IOCS_GET_PERIOD_PERMIT, &ppermit, sizeof(ppermit));
+    if (ret < 0) {
+        pr_err("osal_ioctl diag dev error, IOCS_GET_PERIOD_PERMIT\n");
+        close(fd);
+        return -1;
+    }
+    close(fd);
+    permit_info->all_period_permit = ppermit.all_period_permit;
+    permit_info->period_time = ppermit.period_time;
+    permit_info->module_permit = ppermit.module_permit;
+    return 0;
+}
 
 /**
  * @NO{S20E02C01I}
- * @brief Set Stl Service Status Function
+ * @brief The func of the testlib_exe_thread
  *
- * @param[in] ioctrlsta
- * @param[out] None
+ * @param[in] args
+ * @param[out] args
  *
- * @retval "= 0": success
- * @retval "< 0": Failure
+ * @return None
  *
  * @data_read None
  * @data_updated None
@@ -215,33 +260,29 @@ static int32_t diag_inform_app_ready_ok(void) {
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-static int32_t stl_service_sta_set(uint8_t ioctrlsta)
+static void *testlib_exe_thread(void *args)
 {
-    int32_t fd;
+    struct diaglib_period_permit period_t = {0};
     int32_t ret;
-    uint8_t cmd;
-    int32_t  flags;
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
-    // first of all, test kernel to diag app.
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
-        pr_err("open diag dev error\n");
-        return -1;
-    }
 
-    cmd = ioctrlsta;
-    ret = osal_ioctl(fd, IOCS_DIAGDRIVER_STA, &cmd, sizeof(cmd));
-    if (ret < 0) {
-        pr_err("osal_ioctl diag dev error\n");
-        close(fd);
-        return -2;
+    period_t.all_period_permit = (uint32_t)TURN_OFF_STL_PERIOD_CHECK;
+    period_t.period_time = DIAG_DEFAULT_PERIOD_CHECK_TIME;            // Default value 100ms
+    while (1) {
+        ret = diag_get_period_permit(&period_t);
+        if (ret != 0) {
+            pr_err("diag_get_period_permit error!\n");
+            break;
+        }
+        if (period_t.all_period_permit == (uint32_t)TURN_OFF_STL_PERIOD_CHECK) {
+            usleep(DIAG_DEFAULT_TIME);
+            continue;
+        }
+        user_stl_periodic_check();
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        usleep(period_t.period_time * 1000);
     }
-
-    close(fd);
-    return 0;
+    return NULL;
 }
-
 
 /**
  * @NO{S20E02C01I}

@@ -33,6 +33,8 @@
 #define le64_to_cpu(val) (val)
 #endif
 
+#define DTS_MODE_NAME_LEN 32
+
 #define REBOOT_MODE_MAJOR_VERSION(ver) (((ver) >> 24U) & 0xffU)
 #define REBOOT_MODE_MINOR_VERSION(ver) (((ver) >> 16U) & 0xffU)
 #define REBOOT_MODE_PATCH_VERSION(ver) (((ver) >> 0U) & 0xffU)
@@ -46,7 +48,7 @@
 #define READ_OFPROP_U32(_node, _name, _dst)				\
 		ret = of_property_read_u32(_node, _name, _dst);		\
 		if (ret != 0) {						\
-			osal_pr_err("%s: failed to get " _name " %d\n", __func__, ret); \
+			osal_pr_err("%s: failed to get %s, %d\n", __func__, _name, ret); \
 			return ret;					\
 		}
 
@@ -70,16 +72,124 @@ struct hb_syscon_reboot_mode {
 	uint32_t s_cmd;	/**< call id of smc call to set reboot mode */
 	uint32_t v_cmd;	/**< call id of smc call to get reboot mode driver version */
 	uint32_t osoff_magic;	/**< magic of osoff */
-	uint32_t osreboot_magic;/**< magic of os reboot */
-	uint32_t sysoff_magic;	/**< magic of system off */
-	uint32_t sysreboot_magic; /**< magic of system reboot */
+	uint32_t main_magic;/**< magic of os reboot */
+	uint32_t wholeoff_magic;	/**< magic of system off */
+	uint32_t whole_magic; /**< magic of system reboot */
 	bool osoff_flag;	/**< flag of osoff */
 #ifdef __KERNEL__
 	struct notifier_block reboot_blk;
 #endif
 };
 
-struct hb_syscon_reboot_mode *g_hb_syscon_rbm = NULL;
+/**
+ * @global_var reboot mode syscon global information
+ * @NO{S15E07C01}
+ */
+static struct hb_syscon_reboot_mode *g_hb_syscon_rbm = NULL;
+
+#ifndef __KERNEL__
+
+/**
+ * @struct reboot_mode_info
+ * @brief Define the reboot mode name, index and magic information
+ * @NO{S15E07C01}
+ */
+struct reboot_mode_info {
+	char *mode_name; /**< reboot mode name */
+	uint32_t mode_id; /**< reboot mode index */
+	uint32_t magic; /**< reboot mode magic */
+};
+
+/**
+ * @global_var reboot mode index, reboot name and reboot magic information
+ * @NO{S15E07C01}
+ */
+static struct reboot_mode_info reboot_mode_arr[] = {
+	{"normal", (uint32_t)SHUTDOWN_MODE_NORMAL, 0},
+	{"main", (uint32_t)SHUTDOWN_MODE_OS_REBOOT, 0},
+	{"osoff", (uint32_t)SHUTDOWN_MODE_OS_OFF, 0},
+	{"whole", (uint32_t)SHUTDOWN_MODE_SYS_REBOOT, 0},
+	{"wholeoff", (uint32_t)SHUTDOWN_MODE_SYS_OFF, 0},
+	{"recovery", (uint32_t)SHUTDOWN_MODE_RECOVERY, 0},
+	{"bootloader", (uint32_t)SHUTDOWN_MODE_BOOTLOADER, 0},
+	{"usb-download", (uint32_t)SHUTDOWN_MODE_USB_DOWNLOAD, 0},
+	{"uart-download", (uint32_t)SHUTDOWN_MODE_UART_DOWNLOAD, 0},
+	{"flash", (uint32_t)SHUTDOWN_MODE_FLASH, 0},
+	{"usb-download-sec", (uint32_t)SHUTDOWN_MODE_USB_DOWNLOAD_SEC, 0},
+	{"uart-download-sec", (uint32_t)SHUTDOWN_MODE_UART_DOWNLOAD_SEC, 0},
+	{"flash-sec", (uint32_t)SHUTDOWN_MODE_FLASH_SEC, 0},
+};
+
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode index get by name
+ *
+ * @param[in] name: reboot mode name
+ * @param[out] mode: reboot mode index
+ *
+ * @retval 0: Success
+ * @retval <0: Error code on failure
+ *
+ * @data_read reboot_mode_arr
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t shutdown_mode_get_byname(char *name, uint32_t *mode)
+{
+	int32_t ret = -EINVAL;
+	uint32_t i = 0;
+	struct reboot_mode_info *mode_info = NULL;
+	uint32_t mode_info_max = (uint32_t)ARRAY_SIZE(reboot_mode_arr);
+
+	for (i = 0; i < mode_info_max; i++) {
+		mode_info = &reboot_mode_arr[i];
+		if (strcmp(name, mode_info->mode_name) == 0) {
+			*mode = mode_info->mode_id;
+			ret = 0;
+		}
+	}
+
+	return ret;
+}
+
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode magic get by mode_id
+ *
+ * @param[in] mode_id: reboot mode index
+ *
+ * @return the reboot mode magic
+ *
+ * @data_read reboot_mode_arr
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static uint32_t shutdown_mode_magic_get(uint32_t mode_id)
+{
+	uint32_t i = 0;
+	struct reboot_mode_info *mode_info = NULL;
+	uint32_t mode_info_max = (uint32_t)ARRAY_SIZE(reboot_mode_arr);
+
+	for (i = 0; i < mode_info_max; i++) {
+		mode_info = &reboot_mode_arr[i];
+		if (mode_id == mode_info->mode_id) {
+			return mode_info->magic;
+		}
+	}
+
+	return 0;
+}
+#endif
 
 #ifdef __KERNEL__
 /**
@@ -127,6 +237,25 @@ static int32_t hb_syscon_reboot_mode_write(struct reboot_mode_driver *reboot,
 }
 #endif
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode driver version get from Rcore
+ *
+ * @param[in] hb_syscon_rbm: reboot mode syscon information
+ * @param[out] version: reboot mode driver version
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t reboot_mode_drv_version_get(struct hb_syscon_reboot_mode *hb_syscon_rbm, uint32_t *version)
 {
 	struct arm_smccc_res res;
@@ -141,11 +270,32 @@ static int32_t reboot_mode_drv_version_get(struct hb_syscon_reboot_mode *hb_sysc
 		return (int32_t)res.a0;
 	}
 
-	*version = le32_to_cpu(res.a1);
+	*version = (uint32_t)le32_to_cpu(res.a1);
 
 	return 0;
 }
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode driver version get from device-tree
+ *
+ * @param[in] pdev: the platform device pointer
+ * @param[out] major_version: reboot mode driver major version
+ * @param[out] minor_version: reboot mode driver minor version
+ * @param[out] patch_version: reboot mode driver patch version
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t reboot_mode_dev_version_get(struct platform_device *pdev, uint32_t *major_version, uint32_t *minor_version, uint32_t *patch_version)
 {
 	int32_t ret;
@@ -158,17 +308,20 @@ static int32_t reboot_mode_dev_version_get(struct platform_device *pdev, uint32_
 	return 0;
 }
 /**
- * @NO{S15E07C01}
+ * @NO{S15E07C01U}
  * @ASIL{B}
- * @brief: This is a static function that check reboot mode driver version is match or not
+ * @brief Function that check reboot mode driver version is match or not
  *
- * @param[in] *pdev: A pointer to a platform_device struct
- * @param[in] *hb_syscon_rbm: A pointer to a hb_syscon_reboot_mode struct
+ * @param[in] pdev: the platform device pointer
+ * @param[in] hb_syscon_rbm: reboot mode syscon information
+ *
  * @retval 0: Success
- * @retval negative: Error code on failure
+ * @retval !0: Error code on failure
+ *
  * @data_read None
  * @data_updated None
  * @compatibility None
+ *
  * @callgraph
  * @callergraph
  * @design
@@ -206,6 +359,26 @@ static int32_t reboot_mode_version_check(struct platform_device *pdev,
 
 	return 0;
 }
+
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode syscon information get
+ *
+ * @param[in] pdev: the platform device pointer
+ * @param[in] hb_syscon_rbm: reboot mode syscon information
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated reboot_mode_arr
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hb_syscon_reboot_mode_info_probe(struct platform_device *pdev, struct hb_syscon_reboot_mode *hb_syscon_rbm)
 {
@@ -215,19 +388,23 @@ static int32_t hb_syscon_reboot_mode_info_probe(struct platform_device *pdev, st
 	uint32_t *g_cmd = &hb_syscon_rbm->g_cmd;
 	uint32_t *s_cmd = &hb_syscon_rbm->s_cmd;
 	uint32_t *v_cmd = &hb_syscon_rbm->v_cmd;
-	uint32_t *osoff_magic = &hb_syscon_rbm->osoff_magic;
-	uint32_t *osreboot_magic = &hb_syscon_rbm->osreboot_magic;
-	uint32_t *sysoff_magic = &hb_syscon_rbm->sysoff_magic;
-	uint32_t *sysreboot_magic = &hb_syscon_rbm->sysreboot_magic;
+	uint32_t i = 0;
+	struct reboot_mode_info *mode_info = NULL;
+	uint32_t mode_info_max = (uint32_t)ARRAY_SIZE(reboot_mode_arr);
+	char dts_mode_str[DTS_MODE_NAME_LEN] = {0};
 
 	READ_OFPROP_U32(dev_node, "fid", fid);
 	READ_OFPROP_U32(dev_node, "g_cmd", g_cmd);
 	READ_OFPROP_U32(dev_node, "s_cmd", s_cmd);
 	READ_OFPROP_U32(dev_node, "v_cmd", v_cmd);
-	READ_OFPROP_U32(dev_node, "mode-osoff", osoff_magic);
-	READ_OFPROP_U32(dev_node, "mode-main", osreboot_magic);
-	READ_OFPROP_U32(dev_node, "mode-whole", sysreboot_magic);
-	READ_OFPROP_U32(dev_node, "mode-wholeoff", sysoff_magic);
+
+	for (i = 0; i < mode_info_max; i++) {
+		mode_info = &reboot_mode_arr[i];
+		memset(dts_mode_str, 0, DTS_MODE_NAME_LEN);
+		snprintf(dts_mode_str, DTS_MODE_NAME_LEN, "mode-%s", mode_info->mode_name);
+		READ_OFPROP_U32(dev_node, dts_mode_str, (&(mode_info->magic)));
+		// osal_pr_err("dts:%s, magic:0x%x\n", dts_mode_str, mode_info->magic);
+	}
 
 	return 0;
 }
@@ -262,12 +439,30 @@ static int32_t hb_syscon_reboot_mode_reboot_handler(struct notifier_block *this,
 	return 0;
 }
 #else
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode set operation function
+ *
+ * @param[in] magic: the reboot magic value
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read g_hb_syscon_rbm
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t hb_syscon_reboot_mode_reboot_handler(uint32_t magic)
 {
 	struct arm_smccc_res res;
 	struct hb_syscon_reboot_mode *hb_syscon_rbm = g_hb_syscon_rbm;
 
-	if (!hb_syscon_rbm) {
+	if (hb_syscon_rbm == NULL) {
 		osal_pr_err("hb_syscon_reboot_mode is NULL\n");
 		return -EINVAL;
 	}
@@ -288,38 +483,34 @@ static int32_t hb_syscon_reboot_mode_reboot_handler(uint32_t magic)
 	return 0;
 }
 
+/**
+ * @NO{S15E07C01I0003}
+ * @ASIL{B}
+ * @brief Reboot mode set
+ *
+ * @param[in] mode: the reboot mode id
+ *
+ * @retval 0: Success
+ * @retval <0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t shutdown_mode_set(uint32_t mode)
 {
 	uint32_t magic = 0;
-	struct hb_syscon_reboot_mode *hb_syscon_rbm = g_hb_syscon_rbm;
 
-	osal_pr_info("%s\n", __func__);
+	osal_pr_info("%s: mode: %d\n", __func__, mode);
 
-	if (!hb_syscon_rbm) {
-		osal_pr_err("hb_syscon_reboot_mode is NULL\n");
-		return -EINVAL;
-	}
-
-	switch (mode) {
-	case SHUTDOWN_MODE_OS_REBOOT:
-		magic = hb_syscon_rbm->osreboot_magic;
-		osal_pr_info("%s, mode:osreboot magic:0x%x\n", __func__, magic);
-		break;
-	case SHUTDOWN_MODE_OS_OFF:
-		magic = hb_syscon_rbm->osoff_magic;
-		osal_pr_info("%s, mode:osoff magic:0x%x\n", __func__, magic);
-		break;
-	case SHUTDOWN_MODE_SYS_REBOOT:
-		magic = hb_syscon_rbm->sysreboot_magic;
-		osal_pr_info("%s, mode:sysreboot magic:0x%x\n", __func__, magic);
-		break;
-	case SHUTDOWN_MODE_SYS_OFF:
-		magic = hb_syscon_rbm->sysoff_magic;
-		osal_pr_info("%s, mode:sysoff magic:0x%x\n", __func__, magic);
-		break;
-	default:
-		osal_pr_err("shutdown mode is invalid: %u\n", mode);
-		return -EINVAL;
+	magic = shutdown_mode_magic_get(mode);
+	if (magic == 0U) {
+		magic = shutdown_mode_magic_get((int)SHUTDOWN_MODE_NORMAL);
+		osal_pr_warn("mode:%u is invalid, use normal mode\n", mode);
 	}
 
 	return hb_syscon_reboot_mode_reboot_handler(magic);
@@ -327,16 +518,19 @@ int32_t shutdown_mode_set(uint32_t mode)
 #endif
 
 /**
- * @NO{S15E07C01}
+ * @NO{S15E07C01U}
  * @ASIL{B}
- * @brief: This function is a probe function for the hb_syscon_reboot_mode device driver.
+ * @brief This function is a probe function for the hb_syscon_reboot_mode device driver.
  *
  * @param[in] *pdev: Pointer to the platform_device structure of the device being probed.
+ *
  * @retval 0: Success
- * @retval negative: Error code on failure
+ * @retval <0: Error code on failure
+ *
  * @data_read None
- * @data_updated None
+ * @data_updated g_hb_syscon_rbm
  * @compatibility None
+ *
  * @callgraph
  * @callergraph
  * @design
@@ -374,11 +568,15 @@ static int32_t hb_syscon_reboot_mode_probe(struct platform_device *pdev)
 	ret = hb_syscon_reboot_mode_info_probe(pdev, hb_syscon_rbm);
 	if (ret != 0) {
 		osal_pr_err("failed to get reboot mode info\n");
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(hb_syscon_rbm);
 		return ret;
 	}
 
 	if (reboot_mode_version_check(pdev, hb_syscon_rbm) != 0) {
 		osal_pr_err("reboot mode driver version check failed\n");
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(hb_syscon_rbm);
 		return -1;
 	}
 
@@ -413,6 +611,7 @@ MODULE_AUTHOR("Xin Zhu <xin01.zhu@horizon.cc>");
 MODULE_DESCRIPTION("SYSCON reboot mode driver");
 MODULE_LICENSE("GPL v2");
 #else
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hb_reboot_mode_probe(struct platform_device *pdev)
 {
 	return hb_syscon_reboot_mode_probe(pdev);

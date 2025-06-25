@@ -15,35 +15,39 @@
 #include "osal_debug.h"
 #include "types.h"
 
-extern __attribute__((__weak__)) const struct scmi_xport_desc scmi_mailbox;
-extern __attribute__((__weak__)) const struct scmi_xport_desc scmi_smc;
+extern __attribute__((__weak__)) const struct scmi_xport_desc scmi_xport_mailbox;
+extern __attribute__((__weak__)) const struct scmi_xport_desc scmi_xport_smc;
 
-static int scmi_drv_chan_setup(struct scmi_drv *scmi_drv, bool tx)
+static int scmi_drv_chan_setup(struct scmi_drv *scmi_driver, bool tx)
 {
-	struct scmi_chan **cinfo = tx ? &scmi_drv->tx_cinfo : &scmi_drv->rx_cinfo;
-
+	struct scmi_chan **cinfo = tx ? &scmi_driver->tx_cinfo : &scmi_driver->rx_cinfo;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	*cinfo = calloc(1, sizeof(struct scmi_chan));
-	if (!(*cinfo)) {
+	if (*cinfo == NULL) {
 		osal_pr_err("Err, allocate scmi chan failed\n");
 		return -ENOMEM;
 	}
 
-	(*cinfo)->rx_timeout = scmi_drv->xport_desc->max_rx_timeout;
-	if (!(*cinfo)->rx_timeout)
+	(*cinfo)->rx_timeout = (uint32_t)scmi_driver->xport_desc->max_rx_timeout;
+	if ((*cinfo)->rx_timeout == 0U)
 		(*cinfo)->rx_timeout = 100;
 
-	return scmi_drv->xport_desc->ops->chan_setup(*cinfo, scmi_drv->dev, tx);
+	return scmi_driver->xport_desc->ops->chan_setup(*cinfo, scmi_driver->dev, tx);
 }
 
-static void scmi_drv_chan_free(struct scmi_drv *scmi_drv)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static void scmi_drv_chan_free(struct scmi_drv *scmi_driver)
 {
-	if (scmi_drv->rx_cinfo) {
-		scmi_drv->xport_desc->ops->chan_free(scmi_drv->rx_cinfo);
-		free(scmi_drv->rx_cinfo);
+	if (scmi_driver->rx_cinfo != NULL) {
+		scmi_driver->xport_desc->ops->chan_free(scmi_driver->rx_cinfo);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(scmi_driver->rx_cinfo);
 	}
-	if (scmi_drv->tx_cinfo) {
-		scmi_drv->xport_desc->ops->chan_free(scmi_drv->tx_cinfo);
-		free(scmi_drv->tx_cinfo);
+	if (scmi_driver->tx_cinfo != NULL) {
+		scmi_driver->xport_desc->ops->chan_free(scmi_driver->tx_cinfo);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(scmi_driver->tx_cinfo);
 	}
 }
 
@@ -57,27 +61,28 @@ static void xfer_put(struct scmi_protocol *proto,
 }
 
 /* we only support xfer in serial, not check xfer lock/status/completion for parallel */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int do_xfer(struct scmi_protocol *proto, struct scmi_xfer *xfer)
 {
 	int ret;
 	bool done = false;
-	struct scmi_drv *scmi_drv = proto->drv;
-	struct scmi_chan *cinfo = scmi_drv->tx_cinfo;
-	int timeout_us = cinfo->rx_timeout * 1000;
+	struct scmi_drv *scmi_driver = proto->drv;
+	struct scmi_chan *cinfo = scmi_driver->tx_cinfo;
+	int timeout_us = (int)(cinfo->rx_timeout) * 1000;
 
 	xfer->hdr.poll_completion = cinfo->poll_completion;
 	xfer->hdr.protocol_id = proto->id;
 
-	ret = scmi_drv->xport_desc->ops->send_message(cinfo, xfer);
+	ret = scmi_driver->xport_desc->ops->send_message(cinfo, xfer);
 	if (ret < 0) {
 		osal_pr_err("Failed to send message %d\n", ret);
 		return ret;
 	}
 
 	if (xfer->hdr.poll_completion) {
-		if (!scmi_drv->xport_desc->sync_cmds_completed_on_ret) {
+		if (!scmi_driver->xport_desc->sync_cmds_completed_on_ret) {
 			do {
-				done = scmi_drv->xport_desc->ops->poll_done(cinfo, xfer);
+				done = scmi_driver->xport_desc->ops->poll_done(cinfo, xfer);
 				if (done)
 					break;
 				usleep(10);
@@ -93,14 +98,14 @@ static int do_xfer(struct scmi_protocol *proto, struct scmi_xfer *xfer)
 		delay(10);
 	}
 
-	if (!ret)
-		scmi_drv->xport_desc->ops->fetch_response(cinfo, xfer);
+	if (ret == 0)
+		scmi_driver->xport_desc->ops->fetch_response(cinfo, xfer);
 
-	if (!ret && xfer->hdr.status)
-		ret = xfer->hdr.status;
+	if (ret == 0 && xfer->hdr.status != 0U)
+		ret = (int)xfer->hdr.status;
 
-	if (scmi_drv->xport_desc->ops->mark_txdone)
-		scmi_drv->xport_desc->ops->mark_txdone(cinfo, ret, xfer);
+	if (scmi_driver->xport_desc->ops->mark_txdone != NULL)
+		scmi_driver->xport_desc->ops->mark_txdone(cinfo, ret, xfer);
 
 	return ret;
 }
@@ -109,15 +114,15 @@ static int xfer_get_init(struct scmi_protocol *proto,
 			 uint8_t msg_id, size_t tx_size, size_t rx_size,
 			 struct scmi_xfer *p)
 {
-	struct scmi_drv *scmi_drv = proto->drv;
+	struct scmi_drv *scmi_driver = proto->drv;
 
 	/* Ensure we have sane transfer sizes */
-	if (rx_size > scmi_drv->xport_desc->max_msg_size ||
-	    tx_size > scmi_drv->xport_desc->max_msg_size)
+	if (rx_size > (size_t)scmi_driver->xport_desc->max_msg_size ||
+	    tx_size > (size_t)scmi_driver->xport_desc->max_msg_size)
 		return -ERANGE;
 
 	p->tx.len = tx_size;
-	p->rx.len = rx_size ? : scmi_drv->xport_desc->max_msg_size;
+	p->rx.len = (rx_size != 0U) ? rx_size : (size_t)scmi_driver->xport_desc->max_msg_size;
 	p->hdr.type = MSG_TYPE_COMMAND;
 	p->hdr.id = msg_id;
 	p->hdr.poll_completion = false;
@@ -128,7 +133,7 @@ static int xfer_get_init(struct scmi_protocol *proto,
 static void reset_rx_to_maxsz(struct scmi_protocol *proto,
 			      struct scmi_xfer *xfer)
 {
-	xfer->rx.len = proto->drv->xport_desc->max_msg_size;
+	xfer->rx.len = (size_t)proto->drv->xport_desc->max_msg_size;
 }
 
 
@@ -137,17 +142,18 @@ static int version_get(struct scmi_protocol *proto, uint32_t *version)
 	int ret;
 	struct scmi_xfer t;
 
-	ret = xfer_get_init(proto, PROTOCOL_VERSION, 0, sizeof(*version), &t);
+	ret = xfer_get_init(proto, (uint8_t)PROTOCOL_VERSION, 0, sizeof(*version), &t);
 	if (ret)
 		return ret;
 
 	ret = do_xfer(proto, &t);
-	if (!ret)
+	if (ret == 0)
 		*version = *(uint32_t *)t.rx.buf;
 
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
 static const struct scmi_xfer_ops xfer_ops = {
 	.version_get = version_get,
 	.xfer_get_init = xfer_get_init,
@@ -173,13 +179,14 @@ static int scmi_common_extended_name_get(struct scmi_protocol *proto,
 	ret = proto->xfer_ops->xfer_get_init(proto, cmd_id, sizeof(res_id),
 				      sizeof(*resp), &t);
 	if (ret)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 
 	put_unaligned_t(uint32_t, res_id, t.tx.buf);
 	resp = (struct scmi_msg_resp_domain_name_get *)t.rx.buf;
 
 	ret = proto->xfer_ops->do_xfer(proto, &t);
-	if (!ret)
+	if (ret == 0)
 		strncpy(name, resp->name, len);
 out:
 	if (ret)
@@ -205,9 +212,10 @@ static void *scmi_iterator_init(struct scmi_protocol *proto,
 {
 	int ret;
 	struct scmi_iterator *i;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	i = calloc(1, sizeof(*i));
-	if (!i)
+	if (i == NULL)
 		return NULL;
 
 	i->proto = proto;
@@ -216,6 +224,7 @@ static void *scmi_iterator_init(struct scmi_protocol *proto,
 
 	ret = proto->xfer_ops->xfer_get_init(proto, msg_id, tx_size, 0, &i->t);
 	if (ret) {
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(i);
 		return NULL;
 	}
@@ -227,15 +236,17 @@ static void *scmi_iterator_init(struct scmi_protocol *proto,
 	return i;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int scmi_iterator_run(void *iter)
 {
 	int ret = -EINVAL;
 	struct scmi_iterator_ops *iops;
 	struct scmi_protocol *proto;
 	struct scmi_iterator_state *st;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct scmi_iterator *i = iter;
 
-	if (!i || !i->ops || !i->proto)
+	if (i == NULL || i->ops == NULL || i->proto == NULL)
 		return ret;
 
 	iops = i->ops;
@@ -264,6 +275,7 @@ static int scmi_iterator_run(void *iter)
 		     st->loop_idx++) {
 			ret = iops->process_response(proto, i->resp, st, i->priv);
 			if (ret)
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto out;
 		}
 
@@ -273,10 +285,11 @@ static int scmi_iterator_run(void *iter)
 		 * check for both returned and remaining to avoid infinite
 		 * loop due to buggy firmware
 		 */
-	} while (st->num_returned && st->num_remaining);
+	} while (st->num_returned != 0U && st->num_remaining != 0U);
 
 out:
 	/* Finalize and destroy iterator */
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(i);
 
 	return ret;
@@ -290,7 +303,7 @@ struct scmi_msg_get_fc_info {
 struct scmi_msg_resp_desc_fc {
 	uint32_t attr;
 #define SUPPORTS_DOORBELL(x)		((x) & BIT(0))
-#define DOORBELL_REG_WIDTH(x)		FIELD_GET(GENMASK(2, 1), (x))
+#define DOORBELL_REG_WIDTH(x)		FIELD_GET(GENMASK(2U, 1U), (x))
 	uint32_t rate_limit;
 	uint32_t chan_addr_low;
 	uint32_t chan_addr_high;
@@ -303,6 +316,7 @@ struct scmi_msg_resp_desc_fc {
 	uint32_t db_preserve_hmask;
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void
 scmi_common_fastchannel_init(struct scmi_protocol *proto,
 			     uint8_t describe_id, uint32_t message_id, uint32_t valid_size,
@@ -319,14 +333,16 @@ scmi_common_fastchannel_init(struct scmi_protocol *proto,
 	struct scmi_msg_get_fc_info *info;
 	struct scmi_msg_resp_desc_fc *resp;
 
-	if (!p_addr) {
+	if (p_addr == NULL) {
 		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_out;
 	}
 
 	ret = proto->xfer_ops->xfer_get_init(proto, describe_id,
 				      sizeof(*info), sizeof(*resp), &t);
 	if (ret)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_out;
 
 	info = (struct scmi_msg_get_fc_info *)t.tx.buf;
@@ -335,44 +351,53 @@ scmi_common_fastchannel_init(struct scmi_protocol *proto,
 
 	ret = proto->xfer_ops->do_xfer(proto, &t);
 	if (ret)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_out;
 
 	resp = (struct scmi_msg_resp_desc_fc *)t.rx.buf;
 	flags = resp->attr;
-	size = resp->chan_size;
+	size = (uint8_t)resp->chan_size;
 	if (size != valid_size) {
 		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_out;
 	}
 
 	phys_addr = resp->chan_addr_low;
 	phys_addr |= (uint64_t)resp->chan_addr_high << 32;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	addr = (void *)mmap_device_io(size, (_Uintptrt)phys_addr);
-	if (!addr) {
+	if (addr == NULL) {
 		ret = -EADDRNOTAVAIL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_out;
 	}
 
 	*p_addr = addr;
 
-	if (p_db && SUPPORTS_DOORBELL(flags)) {
+	if (p_db != NULL && SUPPORTS_DOORBELL(flags) != 0U) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		db = calloc(1, sizeof(*db));
-		if (!db) {
+		if (db == NULL) {
 			ret = -ENOMEM;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_db;
 		}
 
-		size = 1 << DOORBELL_REG_WIDTH(flags);
+		size = 1U << DOORBELL_REG_WIDTH(flags);
 		phys_addr = resp->db_addr_low;
 		phys_addr |= (uint64_t)resp->db_addr_high << 32;
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		addr = (void *)mmap_device_io(size, phys_addr);
-		if (!addr) {
+		if (addr == NULL) {
 			ret = -EADDRNOTAVAIL;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_db_mem;
 		}
 
 		db->addr = addr;
-		db->width = size;
+		db->width = (int)size;
 		db->set = resp->db_set_lmask;
 		db->set |= (uint64_t)resp->db_set_hmask << 32;
 		db->mask = resp->db_preserve_lmask;
@@ -387,6 +412,7 @@ scmi_common_fastchannel_init(struct scmi_protocol *proto,
 	return;
 
 err_db_mem:
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(db);
 
 err_db:
@@ -397,30 +423,37 @@ err_out:
 		 proto->id, message_id, domain, ret);
 }
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SCMI_PROTO_FC_RING_DB(w)			\
 do {							\
 	uint##w##_t val = 0;					\
 							\
 	if (db->mask)					\
-		val = in##w((_Uintptrt)db->addr) & db->mask;	\
+		val = (uint##w##_t)(in##w((_Uintptrt)db->addr) & db->mask);	\
 	out##w((_Uintptrt)db->addr, (uint##w##_t)db->set | val);	\
 } while (0)
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void scmi_common_fastchannel_db_ring(struct scmi_fc_db_info *db)
 {
-	if (!db || !db->addr)
+	if (db == NULL || db->addr == NULL)
 		return;
 
 	if (db->width == 1)
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		SCMI_PROTO_FC_RING_DB(8);
 	else if (db->width == 2)
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		SCMI_PROTO_FC_RING_DB(16);
 	else if (db->width == 4)
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		SCMI_PROTO_FC_RING_DB(32);
 	else /* db->width == 8 */
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		SCMI_PROTO_FC_RING_DB(64);
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
 static const struct scmi_proto_helpers_ops helpers_ops = {
 	.extended_name_get = scmi_common_extended_name_get,
 	.iter_response_init = scmi_iterator_init,
@@ -430,16 +463,16 @@ static const struct scmi_proto_helpers_ops helpers_ops = {
 };
 
 static bool
-scmi_is_protocol_implemented(struct scmi_drv *scmi_drv, uint8_t prot_id)
+scmi_is_protocol_implemented(struct scmi_drv *scmi_driver, uint8_t prot_id)
 {
 	int i;
-	struct scmi_version *rev = &scmi_drv->version;
+	struct scmi_version *rev = &scmi_driver->version;
 
-	if (!scmi_drv->proto_supported)
+	if (scmi_driver->proto_supported == NULL)
 		return false;
 
-	for (i = 0; i < rev->num_proto; i++)
-		if (scmi_drv->proto_supported[i] == prot_id)
+	for (i = 0; i < (int)rev->num_proto; i++)
+		if (scmi_driver->proto_supported[i] == prot_id)
 			return true;
 	return false;
 }
@@ -447,100 +480,114 @@ scmi_is_protocol_implemented(struct scmi_drv *scmi_drv, uint8_t prot_id)
 static struct scmi_proto_init_array {
 	uint32_t proto_id;
 	int (*init)(struct scmi_drv *scmi_drv);
+	//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
 } scmi_proto_inits[] = {
-	{ .proto_id = SCMI_PROTOCOL_POWER, .init = scmi_proto_power_init },
-	{ .proto_id = SCMI_PROTOCOL_PERF, .init = scmi_proto_perf_init },
-	{ .proto_id = SCMI_PROTOCOL_CLOCK, .init = scmi_proto_clock_init },
-	{ .proto_id = SCMI_PROTOCOL_SENSOR, .init = scmi_sensors_protocol_init },
-	{ .proto_id = SCMI_PROTOCOL_RESET, .init = scmi_proto_reset_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_POWER, .init = scmi_proto_power_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_SYSTEM, .init = scmi_proto_system_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_PERF, .init = scmi_proto_perf_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_CLOCK, .init = scmi_proto_clock_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_SENSOR, .init = scmi_sensors_protocol_init },
+	{ .proto_id = (uint32_t)SCMI_PROTOCOL_RESET, .init = scmi_proto_reset_init },
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
 static struct of_device_id scmi_of_match[] = {
-	{ .compatible = "arm,scmi-smc", .data = &scmi_smc},
-	{ .compatible = "hobot,scmi", .data = &scmi_mailbox},
+	{ .compatible = "arm,scmi-smc", .data = &scmi_xport_smc},
+	{ .compatible = "hobot,scmi", .data = &scmi_xport_mailbox},
 	{},
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_02
+//coverity[HIS_CCM:SUPPRESS],  ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS],  ## violation reason SYSSW_V_HIS_STMT_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int scmi_drv_init(struct platform_device *pdev)
 {
 	bool matched = false;
-	int ret, i, match_num = ARRAY_SIZE(scmi_of_match);
-	struct scmi_drv *scmi_drv;
+	int ret, i, match_num = (int)ARRAY_SIZE(scmi_of_match);
+	struct scmi_drv *scmi_driver;
 	struct device_node *child, *np = pdev->dev.of_node;
-
-	scmi_drv = calloc(1, sizeof(struct scmi_drv));
-	if (!scmi_drv) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	scmi_driver = calloc(1, sizeof(struct scmi_drv));
+	if (scmi_driver == NULL) {
 		osal_pr_err("%s, Fail to alloc scmi_drv\n", __func__);
 		return -ENOMEM;
 	}
 
-	scmi_drv->dev = &pdev->dev;
+	scmi_driver->dev = &pdev->dev;
 	for (i = 0; i < match_num; i++) {
-		if (scmi_of_match[i].data && of_device_is_compatible(np,
-				scmi_of_match[i].compatible)) {
+		if (scmi_of_match[i].data != NULL  && of_device_is_compatible(np,scmi_of_match[i].compatible) != 0) {
 			matched = true;
-			scmi_drv->xport_desc = scmi_of_match[i].data;
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			scmi_driver->xport_desc = scmi_of_match[i].data;
 			break;
 		}
 	}
 	if (!matched) {
 		osal_pr_err("%s, Fail to get xport desc, expect name %s\n",
 			__func__, of_node_full_name(np));
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(scmi_driver);
+		scmi_driver = NULL;
 		return -ENOENT;
 	}
 
-	scmi_drv->xfer_ops = &xfer_ops;
-	scmi_drv->hops = &helpers_ops;
+	scmi_driver->xfer_ops = &xfer_ops;
+	scmi_driver->hops = &helpers_ops;
 
-	ret = scmi_drv_chan_setup(scmi_drv, true);
-	if (!ret) {
-		ret = scmi_drv_chan_setup(scmi_drv, false);
-		if (ret && ret != -ENODEV) {
+	ret = scmi_drv_chan_setup(scmi_driver, true);
+	if (ret == 0) {
+		ret = scmi_drv_chan_setup(scmi_driver, false);
+		if (ret != 0 && ret != -ENODEV) {
 			osal_pr_err("SCMI: Failed to setup rx chan\n");
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto free_chan;
 		}
 	} else {
 		osal_pr_err("SCMI: Failed to setup tx chan\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto free_drv;
 	}
 
-	ret = scmi_proto_base_init(scmi_drv);
+	ret = scmi_proto_base_init(scmi_driver);
 	if (ret) {
 		osal_pr_err("%s, fail to init base proto, %d\n", __func__, ret);
 		return ret;
 	}
 
 	for_each_available_child_of_node(np, child) {
-		uint32_t prot_num = ARRAY_SIZE(scmi_proto_inits);
+		uint32_t prot_num = (uint32_t)ARRAY_SIZE(scmi_proto_inits);
 		uint32_t prot_id;
 
 		if (of_property_read_u32(child, "reg", &prot_id))
 			continue;
 
-		if (!scmi_is_protocol_implemented(scmi_drv, prot_id)) {
+		if (!scmi_is_protocol_implemented(scmi_driver, (uint8_t)prot_id)) {
 			osal_pr_err("SCMI protocol %d not implemented\n",
 				prot_id);
 			continue;
 		}
-		for (i = 0; i < prot_num; i++) {
+		for (i = 0; i < (int)prot_num; i++) {
 			if (scmi_proto_inits[i].proto_id == prot_id) {
-				scmi_proto_inits[i].init(scmi_drv);
+				scmi_proto_inits[i].init(scmi_driver);
 				break;
 			}
 		}
-		if (i == prot_num)
+		if (i == (int)prot_num)
 			osal_pr_warn("SCMI protocol %d init func not ready\n", prot_id);
 	}
 
-	platform_set_drvdata(pdev, scmi_drv);
+	platform_set_drvdata(pdev, scmi_driver);
 
 	osal_pr_info("scmi drv init success\n");
 
 	return 0;
 free_chan:
-	scmi_drv_chan_free(scmi_drv);
+	scmi_drv_chan_free(scmi_driver);
 free_drv:
-	free(scmi_drv);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(scmi_driver);
 
 	return ret;
 }

@@ -13,26 +13,33 @@
 #include <proto.h>
 #include "device.h"
 
-void i2c_slogf(const unsigned minVerbose, unsigned verbose, const char *fmt, ...)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void i2c_slogf(const unsigned i2cverbose, unsigned vbose, const char *fmt, ...)
 {
     int32_t         status = 0;
+    //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
     va_list     arg;
-    if (minVerbose <= verbose) {
+    if (i2cverbose >= vbose) {
+        //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
         va_start(arg, fmt);
-        status = vslogf(_SLOG_SETCODE(_SLOGC_TEST, 0), _SLOG_ERROR, fmt, arg);
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        status = vslogf(_SLOG_SETCODE(_SLOGC_TEST, 0), (int32_t)vbose, fmt, arg);
+        //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
         va_end(arg);
 
         // If slogger not running, send output to stderr
         if (-1 == status) {
+            //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
             va_start(arg, fmt);
             status = vfprintf(stderr, fmt, arg);
+            //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
             va_end(arg);
         }
     }
     //return status;
 }
 
-void hobot_j6i2c_parse_devicetree(hobot_j6i2c_t *dev, unsigned interface)
+static int32_t hobot_j6i2c_parse_devicetree(hobot_j6i2c_t *dev)
 {
 
 	struct device_node *dev_node = NULL;
@@ -41,25 +48,32 @@ void hobot_j6i2c_parse_devicetree(hobot_j6i2c_t *dev, unsigned interface)
 	ret = libfdt_init_once();
 	if (ret) {
 		dev_err(dev, "libfdt_init_once error: %d\n", ret);
-		return ;
+		return -1;
 	}
-	while ((dev_node = of_find_compatible_node(dev_node, NULL, "snps,designware-i2c"))) {
+	while ((dev_node = of_find_compatible_node(dev_node, NULL, "snps,designware-i2c")) != NULL) {
 		id = of_alias_get_id(dev_node, "i2c");
-		if (id == (int)interface) {
+		if (id == (int)dev->bus_num) {
 			dev_dbg(dev, "find i2c%d dts node\n",id);
 			break;
 		}
 	}
+	if (dev_node == NULL) {
+		dev_err(dev, "Can't find i2c dts node\n");
+		return -1;
+	}
 	ret = of_address_to_resource(dev_node, 0, &res);
 	if (ret != 0) {
 		dev_err(dev, "get dtb reg failed\n");
+		return -1;
 	}
-	dev->physbase = res.start;
-	dev->regsize = res.end - res.start + 1;
-	dev->irq = of_irq_get(dev_node, 0) + 32;
+	dev->physbase = (uint32_t)res.start;
+	dev->regsize = (int32_t)res.end - (int32_t)res.start + 1;
+	dev->irq = (uint32_t)of_irq_get(dev_node, 0) + 32u;
 	dev->dev.of_node = dev_node;
-	dev->dev.init_name = (char *)dev_node->full_name;
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    dev->dev.init_name = (char *)dev_node->full_name;
 	dev_node->dev = &dev->dev;
+	return 0;
 }
 
 int32_t hobot_j6i2c_parse_options(hobot_j6i2c_t *dev, int32_t argc, char *argv[])
@@ -73,26 +87,38 @@ int32_t hobot_j6i2c_parse_options(hobot_j6i2c_t *dev, int32_t argc, char *argv[]
 
     optind = 0;
 
-    while (!done) {
+    while (!(done != 0)) {
         prev_optind = optind;
         c = getopt(argc, argv, "I:p:i:v:");
         switch (c) {
-            case 'I':
-                interface = strtoul(optarg, &optarg, 0);
-                hobot_j6i2c_parse_devicetree(dev, interface);
-                dev->bus_num = interface;
+            case (int32_t)'I':
+                //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+                //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                interface = (unsigned int)strtoul(optarg, &optarg, 0);
+                //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                dev->bus_num = (int16_t)interface;
                 break;
-            case 'p':
-                dev->physbase = strtoul(optarg, NULL, 0);
+            case (int32_t)'p':
+                //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+                //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                dev->physbase = (uint32_t)strtoul(optarg, NULL, 0);
                 break;
-            case 'i':
-                dev->irq = strtoul(optarg, NULL, 0);
+            case (int32_t)'i':
+                //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+                //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                dev->irq = (uint32_t)strtoul(optarg, NULL, 0);
                 break;
-			case 'v':
-                dev->verbose = strtoul(optarg, NULL, 0);
+			case (int32_t)'v':
+                //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+                //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                dev->verbose = (int32_t)strtoul(optarg, NULL, 0);
                 break;
-            case '?':
-                if (optopt == '-') {
+            case (int32_t)'?':
+                if (optopt == (int)'-') {
                     ++optind;
                     break;
                 }
@@ -120,9 +146,8 @@ int32_t hobot_j6i2c_parse_options(hobot_j6i2c_t *dev, int32_t argc, char *argv[]
 
     if (dev->bus_num < 0) {
         dev->bus_num = 0;
-        hobot_j6i2c_parse_devicetree(dev, 0);
     }
 
-    return 0;
+    return hobot_j6i2c_parse_devicetree(dev);
 }
 

@@ -73,10 +73,11 @@ typedef __PTHREAD_ATTR_T	pthread_attr_t;
 #define SIGEV_SEM           9   /* notify, coid */
 
 union sigval {
-    int         sival_int;
-    void       *sival_ptr;
+	int				sival_int;
+	void			*sival_ptr;
 #ifdef __EXT_QNX
-    long        sival_long;
+	long			sival_long;
+	unsigned long	sival_ulong;
 #endif
 };
 
@@ -113,35 +114,6 @@ struct sigevent {
 # define sigev_priority				__sigev_un2.__st.__sigev_priority
 # define sigev_memop				__sigev_un2.__sigev_memop
 /* </STAN_MACRO1, STAN_MACRO5> */
-
-
-#define SIGEV_64BIT				0
-
-#define SIGEV_NONE_32 SIGEV_NONE
-#define SIGEV_SIGNAL_32 SIGEV_SIGNAL
-#define SIGEV_SIGNAL_CODE_32 SIGEV_SIGNAL_CODE
-#define SIGEV_SIGNAL_THREAD_32 SIGEV_SIGNAL_THREAD
-#define SIGEV_PULSE_32 SIGEV_PULSE
-#define SIGEV_UNBLOCK_32 SIGEV_UNBLOCK
-#define SIGEV_INTR_32 SIGEV_INTR
-#define SIGEV_THREAD_32 SIGEV_THREAD
-#define SIGEV_MEMORY_32 SIGEV_MEMORY
-#define SIGEV_SEM_32 SIGEV_SEM
-
-#define SIGEV_NONE_64 SIGEV_NONE
-#define SIGEV_SIGNAL_64 SIGEV_SIGNAL
-#define SIGEV_SIGNAL_CODE_64 SIGEV_SIGNAL_CODE
-#define SIGEV_SIGNAL_THREAD_64 SIGEV_SIGNAL_THREAD
-#define SIGEV_PULSE_64 SIGEV_PULSE
-#define SIGEV_UNBLOCK_64 SIGEV_UNBLOCK
-#define SIGEV_INTR_64 SIGEV_INTR
-#define SIGEV_THREAD_64 SIGEV_THREAD
-#define SIGEV_MEMORY_64 SIGEV_MEMORY
-#define SIGEV_SEM_64 SIGEV_SEM
-
-#define __sigevent32 sigevent
-#define __sigevent64 sigevent
-
 
 #ifdef __EXT_QNX
 

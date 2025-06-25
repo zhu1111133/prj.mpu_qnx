@@ -17,18 +17,6 @@ echo "---> Starting slogger2"
 STARTU_P(slogger_t,__SLOGGER_ID__) slogger2 DROPROOT_N(__SLOGGER_ID__)
 waitfor /dev/slog
 
-#if defined (OPT_GRAPHICS_no)
-STARTU_P(devc_t,__DEVC_ID__) __DEVC_NAME__ -e __DEVC_OPTS__
-
-on SUBST_P(-T console_t) -d -t __DEVC_PATH__ ksh -l
-#if defined(__DEVC_PATH2__)
-# Start more consoles which can be switched to using ctrl-alt-[1-4]
-on SUBST_P(-T console2_t) -d -t __DEVC_PATH2__ ksh -l
-on SUBST_P(-T console3_t) -d -t __DEVC_PATH3__ ksh -l
-on SUBST_P(-T console4_t) -d -t __DEVC_PATH4__ ksh -l
-#endif
-#endif
-
 echo "---> Starting PCI Services"
 #if defined (__HAS_PCI__)
 STARTU_P(pci_server_t,__PCI_SERVER_ID__) pci-server --config=__IFS_PATH__/pci_server.cfg
@@ -38,6 +26,18 @@ chmod a+rx /dev/pci/server_id_1
 #if ! defined(OPT_SECPOL_no)
 chmod a+r /dev/shmem/pci/pci_db
 setfacl -m user:__IO_USB_ID__:rw,user:__IO_SOCK_ID__:rw /dev/shmem/pci/pci_hw /dev/shmem/pci/pci_sync
+#endif
+#endif
+
+#if defined (OPT_GRAPHICS_no)
+STARTU_P(devc_t,__DEVC_ID__) __DEVC_NAME__ -e __DEVC_OPTS__
+
+on SUBST_P(-T console_t) -d -t __DEVC_PATH__ ksh -l
+#if defined(__DEVC_PATH2__)
+# Start more consoles which can be switched to using ctrl-alt-[1-4]
+on SUBST_P(-T console2_t) -d -t __DEVC_PATH2__ ksh -l
+on SUBST_P(-T console3_t) -d -t __DEVC_PATH3__ ksh -l
+on SUBST_P(-T console4_t) -d -t __DEVC_PATH4__ ksh -l
 #endif
 #endif
 
@@ -96,9 +96,9 @@ setconf _CS_HOSTNAME __HOSTNAME__
 #define __IO_SOCK__ io-sock
 #endif
 #if defined(OPT_USB_yes)
-STARTU_P(io_sock_t,__IO_SOCK_ID__) __IO_SOCK__ -m phy -m pci -m usb __NETDRIVER__ __IOSOCK_OPTIONS__
+STARTU_P(io_sock_t,__IO_SOCK_ID__) __IO_SOCK__ -m phy -m pci -m usb __NETDRIVER__ __IOSOCK_OPTIONS__ __IOSOCK_QVM_OPTIONS__
 #else
-STARTU_P(io_sock_t,__IO_SOCK_ID__) __IO_SOCK__ -m phy -m pci __NETDRIVER__ __IOSOCK_OPTIONS__
+STARTU_P(io_sock_t,__IO_SOCK_ID__) __IO_SOCK__ -m phy -m pci __NETDRIVER__ __IOSOCK_OPTIONS__ __IOSOCK_QVM_OPTIONS__
 #endif
 start_net.sh
 #if defined(OPT_IP_dhcp)
@@ -115,7 +115,7 @@ if [ ! -f /data/var/ssh/ssh_host_ed25519_key ]; then
     ssh-keygen -q -t ed25519 -N '' -f /data/var/ssh/ssh_host_ed25519_key
     chown __SSHD_ID__:__SSHD_ID__ /data/var/ssh/ssh_host_ed25519_key*
 fi
-STARTU_P(sshd_t,__SSHD_ID__) /system/xbin/sshd -f /system/etc/ssh/sshd_config
+STARTU_P(sshd_t,__SSHD_ID__) /system/bin/sshd -f /system/etc/ssh/sshd_config
 
 STARTU_P(qconn_t,__QCONN_ID__) qconn
 

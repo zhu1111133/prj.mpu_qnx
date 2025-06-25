@@ -8,10 +8,6 @@ setconf pamconf /system/etc/pam/
 
 #include "output/inc/_post_start.inc"
 
-#if ! defined(OPT_IP_dhcp)
-pinger
-#endif
-
 echo Process count:`pidin arg | wc -l`
 
 exit 0

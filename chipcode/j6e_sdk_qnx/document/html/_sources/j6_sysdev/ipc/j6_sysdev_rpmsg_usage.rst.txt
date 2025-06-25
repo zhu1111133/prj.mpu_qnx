@@ -67,7 +67,7 @@ statistic 调试节点
 .. code:: bash
 
 	#dcore0_rpmsg_bpu表示服务通道，可以选择5个服务通道中的任一个
-	/proc/rpmsg_server/dcore0_rpmsg_bpu/statistics
+	/proc/dcore0_rpmsg_bpu/statistics
 
 【节点作用】
 
@@ -91,6 +91,6 @@ statistic 调试节点
 
 .. code:: bash
 
-	echo 2048 > /proc/rpmsg_server/dcore0_rpmsg_bpu/statistics
-	cat /proc/rpmsg_server/dcore0_rpmsg_bpu/statistics
+	echo 2048 > /proc/dcore0_rpmsg_bpu/statistics
+	cat /proc/dcore0_rpmsg_bpu/statistics
 

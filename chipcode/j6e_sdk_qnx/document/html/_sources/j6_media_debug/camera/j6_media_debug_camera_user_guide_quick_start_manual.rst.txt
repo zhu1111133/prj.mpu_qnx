@@ -9,9 +9,8 @@ J6平台支持实现了不同的Sensor库，用于多颗模组的接入，可供
 
 - extra_mode
 
-在主架构中，只定义了该2个配置项可通过json解析获取，并直接传递给sensor库使用，此处std驱动库对其定义进行了约束。期望后续模组点亮可按标准化实现，以降低学习使用与沟通成本，详见 :ref:`统一Sensor库实现 <sensore_lib_realization>` 。
+在主架构中，只定义了以上两个配置项可通过json解析获取，并直接传递给sensor库使用，此处std驱动库对其定义进行了约束。期望后续模组点亮可按标准化实现，以降低学习使用与沟通成本，详见 :ref:`统一Sensor库实现 <sensore_lib_realization>` 。
 
----------------
 
 在系统测试目录内置了部分默认配置，用于camera接入测试直接使用，该配置可直接运行使用，供测试参考，详见: :doc:`camera sample <../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample>`。
 默认case参考
@@ -87,7 +86,7 @@ DUMMY
 
 注意事项:
 
-- 无serdes的loopback: J6上无对应场景，可忽略。
+- 无SerDes的loopback: J6上无对应场景，可忽略。
 
 - DTS回灌: 使用deserial为ds954(0x3d)/ds960(0x30)。
 

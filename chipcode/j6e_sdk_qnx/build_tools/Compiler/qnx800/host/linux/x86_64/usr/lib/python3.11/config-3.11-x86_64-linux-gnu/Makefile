@@ -31,8 +31,8 @@ MODLIBS=           $(LOCALMODLIBS) $(BASEMODLIBS)
 VERSION=	3.11
 srcdir=		../../dist
 VPATH=		../../dist
-abs_srcdir=	/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/../../dist
-abs_builddir=	/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux
+abs_srcdir=	/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux/../../dist
+abs_builddir=	/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux
 
 
 CC=		gcc -pthread
@@ -94,8 +94,8 @@ CONFIGURE_LDFLAGS_NODIST=
 # LDFLAGS_NOLTO is an extra flag to disable lto. It is used to speed up building
 # of _bootstrap_python and _freeze_module tools, which don't need LTO.
 CONFIGURE_LDFLAGS_NOLTO=
-CONFIGURE_CPPFLAGS=	-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include
-CONFIGURE_LDFLAGS=	-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib
+CONFIGURE_CPPFLAGS=	-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include
+CONFIGURE_LDFLAGS=	-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib
 # Avoid assigning CFLAGS, LDFLAGS, etc. so users can use them on the
 # command line to append to these values without stomping the pre-set
 # values.
@@ -201,7 +201,7 @@ LIPO_INTEL64_FLAGS=
 OTHER_LIBTOOL_OPT=
 
 # Environment to run shared python without installed libraries
-RUNSHARED=       LD_LIBRARY_PATH=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib:
+RUNSHARED=       LD_LIBRARY_PATH=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/code/build/linux:/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib:
 
 # ensurepip options
 ENSUREPIP=      upgrade
@@ -211,9 +211,9 @@ LIBMPDEC_A= Modules/_decimal/libmpdec/libmpdec.a
 LIBEXPAT_A= Modules/expat/libexpat.a
 
 # OpenSSL options for setup.py so sysconfig can pick up AC_SUBST() vars.
-OPENSSL_INCLUDES=-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include
+OPENSSL_INCLUDES=-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include
 OPENSSL_LIBS=-lssl -lcrypto
-OPENSSL_LDFLAGS=-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib
+OPENSSL_LDFLAGS=-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib
 OPENSSL_RPATH=
 
 # Module state, compiler flags and linker flags
@@ -341,7 +341,7 @@ EXEMODE=	755
 FILEMODE=	644
 
 # configure script arguments
-CONFIG_ARGS=	 '--with-openssl=/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local' '--prefix=/usr' '--enable-shared' 'LDFLAGS=-L/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib' 'CPPFLAGS=-I/builds/workspace/800-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include'
+CONFIG_ARGS=	 '--with-openssl=/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local' '--prefix=/usr' '--enable-shared' 'LDFLAGS=-L/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/lib' 'CPPFLAGS=-I/builds/workspace/800dev-Tools_Python_3.Y.Z_Host-Linux/support/usr/local/include'
 
 
 # Subdirectories with code
@@ -391,7 +391,7 @@ BUILDPYTHON=	python$(BUILDEXE)
 
 HOSTRUNNER= 
 
-PYTHON_FOR_REGEN?=python3.8
+PYTHON_FOR_REGEN?=python3.11
 UPDATE_FILE=$(PYTHON_FOR_REGEN) $(srcdir)/Tools/scripts/update_file.py
 PYTHON_FOR_BUILD=./$(BUILDPYTHON) -E
 # Single-platform builds depend on $(BUILDPYTHON). Cross builds use an

@@ -26,6 +26,17 @@ static void vio_check_rback_error(void __iomem *base_addr, const struct vio_reg_
 	if (vpf_dev->vstl != NULL && vpf_dev->vstl->stl_ops.stl_rback != NULL)
 		vpf_dev->vstl->stl_ops.stl_rback(base_addr, reg, val);
 }
+
+
+void vio_send_irq_missmatch_error(u32 id, u32 hw_id)
+{
+	struct hobot_vpf_dev *vpf_dev;
+
+	vpf_dev = vpf_get_drvdata();
+	if (vpf_dev->vstl != NULL && vpf_dev->vstl->stl_ops.stl_irq_mismatch != NULL)
+		vpf_dev->vstl->stl_ops.stl_irq_mismatch(id, hw_id);
+}
+EXPORT_SYMBOL(vio_send_irq_missmatch_error);/*PRQA S 0605,0307*/
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -254,9 +265,10 @@ void vio_hw_dump_regs(const void __iomem *base_addr,
 	for(i = 0; i < total_cnt; i++) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 #ifdef __QNX__
-		if (regs[i].sfr_offset == 0)
+		if (regs[i].sfr_offset == 0U)
 			continue;
 #endif
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		reg_value = readl(base_addr + regs[i].sfr_offset);/*PRQA S 0497*/
 		vio_info("[DUMP] reg:[%s][0x%04X], value:[0x%08X]\n",
 			regs[i].reg_name, regs[i].sfr_offset, reg_value);

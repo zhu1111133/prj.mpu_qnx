@@ -79,8 +79,8 @@ struct scmi_drv {
 #define BIT(nr)	(1UL << (nr))
 
 #define __bf_shf(x) (__builtin_ffsll(x) - 1)
-#define BITS_PER_HEADER 32
-#define GENMASK(h, l)       (((~0U) - (1U << (l)) + 1) & (~0U >> (BITS_PER_HEADER - 1 - (h))))
+#define BITS_PER_HEADER 32U
+#define GENMASK(h, l)       (((~0U) - (1U << (l)) + 1U) & (~0U >> (BITS_PER_HEADER - 1U - (h))))
 
 #define FIELD_PREP(_mask, _val)						\
 ({								\
@@ -92,16 +92,16 @@ struct scmi_drv {
 	(typeof(_mask))(((_reg) & (_mask)) >> __bf_shf(_mask));	\
 })
 
-#define MSG_ID_MASK		GENMASK(7, 0)
+#define MSG_ID_MASK		GENMASK(7U, 0U)
 #define MSG_XTRACT_ID(hdr)	FIELD_GET(MSG_ID_MASK, (hdr))
-#define MSG_TYPE_MASK		GENMASK(9, 8)
+#define MSG_TYPE_MASK		GENMASK(9U, 8U)
 #define MSG_XTRACT_TYPE(hdr)	FIELD_GET(MSG_TYPE_MASK, (hdr))
 #define MSG_TYPE_COMMAND	0
 #define MSG_TYPE_DELAYED_RESP	2
 #define MSG_TYPE_NOTIFICATION	3
-#define MSG_PROTOCOL_ID_MASK	GENMASK(17, 10)
+#define MSG_PROTOCOL_ID_MASK	GENMASK(17U, 10U)
 #define MSG_XTRACT_PROT_ID(hdr)	FIELD_GET(MSG_PROTOCOL_ID_MASK, (hdr))
-#define MSG_TOKEN_ID_MASK	GENMASK(27, 18)
+#define MSG_TOKEN_ID_MASK	GENMASK(27U, 18U)
 #define MSG_XTRACT_TOKEN(hdr)	FIELD_GET(MSG_TOKEN_ID_MASK, (hdr))
 #define MSG_TOKEN_MAX		(MSG_XTRACT_TOKEN(MSG_TOKEN_ID_MASK) + 1)
 
@@ -117,14 +117,19 @@ struct scmi_drv {
 
 static __inline__ void __attribute__((__unused__))
 out64(_Uintptrt __addr, _Uint64t __data) {
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	*(volatile _Uint64t *)__addr = __data;
 }
 
 static __inline__ _Uint64t __attribute__((__unused__))
 in64(_Uintptrt __addr) {
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	return *(volatile _Uint64t *)__addr;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static inline uint32_t pack_scmi_header(struct scmi_msg_hdr *hdr)
 {
 	return FIELD_PREP(MSG_ID_MASK, hdr->id) |
@@ -133,11 +138,12 @@ static inline uint32_t pack_scmi_header(struct scmi_msg_hdr *hdr)
 		FIELD_PREP(MSG_PROTOCOL_ID_MASK, hdr->protocol_id);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static inline void unpack_scmi_header(uint32_t msg_hdr, struct scmi_msg_hdr *hdr)
 {
-	hdr->id = MSG_XTRACT_ID(msg_hdr);
-	hdr->protocol_id = MSG_XTRACT_PROT_ID(msg_hdr);
-	hdr->type = MSG_XTRACT_TYPE(msg_hdr);
+	hdr->id = (uint8_t)MSG_XTRACT_ID(msg_hdr);
+	hdr->protocol_id = (uint8_t)MSG_XTRACT_PROT_ID(msg_hdr);
+	hdr->type = (uint8_t)MSG_XTRACT_TYPE(msg_hdr);
 }
 
 #endif

@@ -8,5 +8,10 @@
 
 
 int32_t hb_vpu_hw_reset(void);
+#ifdef __QNX__
+int32_t hb_vpu_register_client(int32_t tgid);
+int32_t hb_vpu_unregister_client(int32_t tgid);
+int32_t hb_vpu_set_all_client_exit(void);
+#endif
 
 #endif /*HOBOT_VPU_CTL_H*/

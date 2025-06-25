@@ -3,11 +3,11 @@
 ===============
 在sysfs中有CIM的调试节点，方便debug，具体目录为：
 
-- cim0：/sys/devices/platform/soc/37430000.cim/
+- cim0：/sys/devices/platform/soc/cim0/
 
-- cim1：/sys/devices/platform/soc/37630000.cim/
+- cim1：/sys/devices/platform/soc/cim1/
 
-- cim4：/sys/devices/platform/soc/37c30000.cim/
+- cim4：/sys/devices/platform/soc/cim4/
 
 主要节点cim_stat：
 

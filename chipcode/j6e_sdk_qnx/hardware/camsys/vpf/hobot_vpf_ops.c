@@ -458,6 +458,7 @@ static s32 vpf_unbind_vdev(struct vio_subdev *src_vdev, struct vio_subdev *dst_v
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_check_allow_bind(struct vio_subdev *src_vdev,
 	struct vio_subdev *dst_vdev, enum vio_bind_type btype)
 {
@@ -925,6 +926,7 @@ static s32 vpf_alloc_ctx_id(struct vio_video_ctx *vctx, s32 ctx_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_bind_context(struct vio_video_ctx *vctx, s32 ctx_id)
 {
 	s32 ret = 0;
@@ -1017,6 +1019,7 @@ static s32 vpf_prepare_buffers(struct vio_subdev *vdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_set_init_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -1187,6 +1190,7 @@ static s32 vpf_video_get_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_set_ichn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -1317,6 +1321,7 @@ static s32 vpf_video_get_ichn_attr(struct vio_video_ctx *vctx, unsigned long arg
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -1596,6 +1601,7 @@ static void vpf_update_plane_size(struct vbuf_info *vinfo)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void vpf_update_group_info(struct vio_subdev *vdev, struct vbuf_group_info *vgroup_info)
 {
 	u32 i;
@@ -1648,6 +1654,7 @@ static void vpf_update_group_info(struct vio_subdev *vdev, struct vbuf_group_inf
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_request_frames(struct vio_subdev *vdev, u32 buffer_num)
 {
 	s32 ret = 0;
@@ -1828,6 +1835,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_reqbufs(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -1962,6 +1970,7 @@ static void vpf_fdebug_save(struct vio_node *vnode)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_stop(struct vio_video_ctx *vctx)
 {
 	s32 ret = 0;
@@ -2073,6 +2082,7 @@ static void vpf_fdebug_init(struct vio_subdev *vdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_start(struct vio_video_ctx *vctx)
 {
 	s32 ret = 0;
@@ -2190,6 +2200,7 @@ static s32 vpf_chain_add_vnode(struct vio_video_ctx *vctx, u32 flow_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_chain_del_vnode(struct vio_video_ctx *vctx, u32 flow_id)
 {
 	s32 ret = 0;
@@ -2236,6 +2247,7 @@ static s32 vpf_chain_del_vnode(struct vio_video_ctx *vctx, u32 flow_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vpf_device_probe(struct vpf_device *vdevice)
 {
 	u32 i;
@@ -2367,6 +2379,7 @@ static s32 vpf_video_del_vnode(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_bind_context(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -2477,6 +2490,7 @@ static s32 vpf_video_qbuf(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_dqbuf(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -2641,6 +2655,7 @@ static s32 vpf_video_querybuf(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_s_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -2657,7 +2672,9 @@ static s32 vpf_video_s_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		ext_ctrl.arg = mmap_handle(NULL, ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		ext_ctrl.arg = mmap_handle(NULL, (size_t)ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (ext_ctrl.arg == MAP_FAILED) {
 			vio_err("[%s] %s: failed to mmap handle %ld\n", vctx->name, __func__, ext_ctrl.shm_buf.handle);
 			return -EFAULT;
@@ -2670,6 +2687,7 @@ static s32 vpf_video_s_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
 		ret = vdevice->vps_ops->video_s_ctrl(vctx, ext_ctrl.id, (unsigned long)ext_ctrl.arg);
 		if (ret < 0)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 	}
 	vio_dbg("[%s][C%d] %s: done\n", vctx->name, vctx->ctx_id, __func__);
@@ -2677,7 +2695,7 @@ static s32 vpf_video_s_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		munmap(ext_ctrl.arg, ext_ctrl.shm_buf.size);
+		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif
 	return ret;
@@ -2699,6 +2717,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_g_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -2715,7 +2734,9 @@ static s32 vpf_video_g_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		ext_ctrl.arg = mmap_handle(NULL, ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		ext_ctrl.arg = mmap_handle(NULL, (size_t)ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (ext_ctrl.arg == MAP_FAILED) {
 			vio_err("[%s] %s: failed to mmap handle %ld\n", vctx->name, __func__, ext_ctrl.shm_buf.handle);
 			return -EFAULT;
@@ -2728,13 +2749,14 @@ static s32 vpf_video_g_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
 		ret = vdevice->vps_ops->video_g_ctrl(vctx, ext_ctrl.id, (unsigned long)ext_ctrl.arg);
 		if (ret < 0)
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 	}
 	vio_dbg("[%s][C%d] %s: done\n", vctx->name, vctx->ctx_id, __func__);
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		munmap(ext_ctrl.arg, ext_ctrl.shm_buf.size);
+		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif
 	return ret;
@@ -2756,6 +2778,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_dbg_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -2767,11 +2790,14 @@ static s32 vpf_video_dbg_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 	if (copy_ret != 0u) {
 		vio_err("[%s] %s: failed to copy from user, ret = %ld\n", vctx->name, __func__, copy_ret);
 		ret = -EFAULT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		ext_ctrl.arg = mmap_handle(NULL, ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		ext_ctrl.arg = mmap_handle(NULL, (size_t)ext_ctrl.shm_buf.size, PROT_READ | PROT_WRITE, MAP_SHARED, ext_ctrl.shm_buf.handle, 0);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (ext_ctrl.arg == MAP_FAILED) {
 			vio_err("[%s] %s: failed to mmap handle %ld\n", vctx->name, __func__, ext_ctrl.shm_buf.handle);
 			return -EFAULT;
@@ -2785,7 +2811,7 @@ static s32 vpf_video_dbg_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
-		munmap(ext_ctrl.arg, ext_ctrl.shm_buf.size);
+		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif
 	return ret;
@@ -2807,6 +2833,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_bind_pipeline(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret;
@@ -2969,6 +2996,7 @@ static s32 vpf_video_check_hw_status(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_video_event_cb(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -3013,6 +3041,7 @@ static s32 vpf_video_event_cb(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_flush_com_frame(struct vio_video_ctx *vctx)
 {
 	s32 ret = 0;
@@ -3290,6 +3319,7 @@ s32 vpf_subdev_get_version(struct vio_version_info *version)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vpf_device_close(struct vio_video_ctx *vctx)
 {
     s32 ret = 0;
@@ -3335,6 +3365,7 @@ s32 vpf_device_close(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vpf_device_open(struct vio_video_ctx *vctx, struct vpf_device *vdevice)
 {
     s32 ret = 0;

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -562,6 +562,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -1388,8 +1395,14 @@ void<span class="w"> </span>*pym_gdc_data_worker_thread<span class="o">(</span>v
 <tr class="row-even"><td><p>14（AXI_OUTPUT_MODE_YUV422_RAW16）</p></td>
 <td><p>同时输出YUV422+RAW16数据</p></td>
 </tr>
-<tr class="row-odd"><td><p>15（AXI_OUTPUT_MODE_YUV422_RAW16）</p></td>
-<td><p>sensor pwl mode下经isp解压后的raw data</p></td>
+<tr class="row-odd"><td><p>15（AXI_OUTPUT_MODE_RAW16_LSB）</p></td>
+<td><p>RAW16输出，数据格式为高位补零，有效数据低位对齐</p></td>
+</tr>
+<tr class="row-even"><td><p>16（AXI_OUTPUT_MODE_YUV420_RAW16_LSB）</p></td>
+<td><p>同时输出YUV420和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐</p></td>
+</tr>
+<tr class="row-odd"><td><p>17（AXI_OUTPUT_MODE_YUV422_RAW16_LSB）</p></td>
+<td><p>同时输出YUV422和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐</p></td>
 </tr>
 </tbody>
 </table>
@@ -4078,9 +4091,9 @@ in_fps, uint32_t out_fps);</p>
 <span class="w">                </span>hb_vio_deinit<span class="o">()</span><span class="p">;</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
-<span class="w">        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hbn_camera_parse_emb<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>emb_raw,<span class="w"> </span><span class="p">&amp;</span>emb_info<span class="o">)</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_cam_parse_embed_data<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>emb_raw,<span class="w"> </span><span class="p">&amp;</span>emb_info<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="k">if</span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">){</span>
-<span class="w">                </span>printf<span class="o">(</span><span class="s2">"hbn_camera_parse_emb fail\n"</span><span class="o">)</span><span class="p">;</span>
+<span class="w">                </span>printf<span class="o">(</span><span class="s2">"hb_cam_parse_embed_data fail\n"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">                </span>hb_cam_stop<span class="o">(</span>port<span class="o">)</span><span class="p">;</span>
 <span class="w">                </span>hb_cam_deinit<span class="o">(</span>cam_index<span class="o">)</span><span class="p">;</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
@@ -4599,7 +4612,7 @@ EXPECT_EQ<span class="o">(</span>hb_isp_command<span class="o">(</span>pipeline_
 *ptx);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t ctx_id：表示要设置的软件数据通路，需要是对应使能的通路，取值范围0到4294967295。</p></li>
+<li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
 <li><p>[IN] isp_context_t *ptx：ISP上下文数据。</p></li>
 </ul>
 <p>【返回值】</p>
@@ -4821,6 +4834,7 @@ int32_t time_out);</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
 <li><p>[OUT] isp_info_t *isp_info：包括frame_id、timestamp、对应的isp寄存器地址空间、统计信息空间等。</p></li>
+<li><p>[IN] int32_t time_out：接口超时时间，范围：[0, 2147483647]， 默认值：3000。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -5192,7 +5206,7 @@ zoneinfo);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
-<li><p>[in] isp_hist_thresh_info_t* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。</p></li>
+<li><p>[IN] isp_hist_thresh_info_t* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -5212,7 +5226,7 @@ zoneinfo);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
-<li><p>[IN] isp_hist_thresh_info_t* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。</p></li>
+<li><p>[OUT] isp_hist_thresh_info_t* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -6531,9 +6545,9 @@ hb_videostitch_deinit<span class="o">()</span><span class="p">;</span>
 <span class="cp">#define HB_VPS_VIDEOSTITCH_INVALID_WORK_MODE (8007) </span><span class="c1">//工作模式非法</span>
 <span class="cp">#define HB_VPS_VIDEOSTITCH_SET_CFG_FAILD (8008) </span><span class="c1">//配置参数失败</span>
 <span class="cp">#define HB_VPS_VIDEOSTITCH_SEND_SRC_FRAME_FAILD (8009) </span><span class="c1">//回灌输入buf失败</span>
-<span class="cp">#define HB_VPS_VIDEOSTITCH_SEND_OUT_FRAME_FAILD (80010) </span><span class="c1">//回灌输出buf失败</span>
-<span class="cp">#define HB_VPS_VIDEOSTITCH_GET_RESULT_FAILD (80011) </span><span class="c1">//获取输出结果失败</span>
-<span class="cp">#define HB_VPS_VIDEOSTITCH_FREE_OUT_FRAME_FAILD (80012) </span><span class="c1">//释放buf失败</span>
+<span class="cp">#define HB_VPS_VIDEOSTITCH_SEND_OUT_FRAME_FAILD (8010) </span><span class="c1">//回灌输出buf失败</span>
+<span class="cp">#define HB_VPS_VIDEOSTITCH_GET_RESULT_FAILD (8011) </span><span class="c1">//获取输出结果失败</span>
+<span class="cp">#define HB_VPS_VIDEOSTITCH_FREE_OUT_FRAME_FAILD (8012) </span><span class="c1">//释放buf失败</span>
 <span class="cp">#define HB_VPS_VIDEOSTITCH_STOP_FAILD (8013) </span><span class="c1">//deinit 失败, stop ip失败</span>
 </pre></div>
 </div>
@@ -7046,7 +7060,7 @@ Module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、yuv data-&gt;pym-&gt;yuv data。</p>
 <p>2、yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image8" src="../../_images/image810.png"/></p>
+<p><img alt="image8" src="../../_images/image86.png"/></p>
 </section>
 <section id="id23">
 <h3 id="id23"><span class="section-number">2.1.5.2. </span>单路视频流模式<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
@@ -7054,7 +7068,7 @@ Module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image9" src="../../_images/image912.png"/></p>
+<p><img alt="image9" src="../../_images/image911.png"/></p>
 </section>
 <section id="id24">
 <h3 id="id24"><span class="section-number">2.1.5.3. </span>多路视频流模式<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
@@ -7062,7 +7076,7 @@ Module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image10" src="../../_images/image108.png"/></p>
+<p><img alt="image10" src="../../_images/image103.png"/></p>
 <p>更多软件通路的流程也和单路流程一样，用pipe_id区分相关的API调用。</p>
 </section>
 <section id="id25">
@@ -7072,7 +7086,7 @@ Module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data- -&gt;gdc-&gt;yuv data。</p>
 <p>3、sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image11" src="../../_images/image1115.png"/></p>
+<p><img alt="image11" src="../../_images/image113.png"/></p>
 </section>
 </section>
 </section>

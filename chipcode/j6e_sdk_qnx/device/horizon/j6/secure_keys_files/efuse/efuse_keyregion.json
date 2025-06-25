@@ -1,0 +1,135 @@
+{
+	"ChipType": "Fips",
+	"KeyRegion_Comment" : "For Index type, it will be written directly to the efuse bank as uint32. For Raw type, it will combine 4 bytes as uint32, and then convert it to little endian before writing",
+	"KeyRegion": [
+		{
+			"RegionName_Comment" : "secure_csight_auth_passwd, type must be KeyRaw, keylen 32bytes",
+			"RegionNum" : 0 ,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "normal_csight_auth_passwd, type must be KeyRaw, keylen 32bytes",
+			"RegionNum" : 1 ,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "KTK, type must be KeyRaw, keylen 32bytes" ,
+			"RegionNum" : 2,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x47, 0x65, 0x84, 0xde, 0x46, 0x39, 0x0d, 0x43, 0x6a, 0x33, 0x6b, 0xef, 0xce, 0xac, 0x65, 0x72",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "BDCD",
+			"RegionNum" : 3 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 4",
+			"RegionNum" : 4 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 5",
+			"RegionNum" : 5 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 6",
+			"RegionNum" : 6 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 7",
+			"RegionNum" : 7 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 8",
+			"RegionNum" : 8 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 9",
+			"RegionNum" : 9 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		}
+	],
+	"ConfRegion": [
+		{ "CustomerConfBank105" :"0x0", "lock" : false},
+		{ "CustomerConfBank106" :"0x0", "lock" : false},
+		{ "CustomerConfBank107" :"0x0", "lock" : false},
+		{ "CustomerCrcFillStatus" : "Disable", "lock" : false},
+		{ "CustomerCrcMaskStatus" : "Disable", "lock" : false}
+	],
+	"HUKRegion": [
+		{
+			"RegionName_Comment" : "Horizon unique key, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0xbe, 0x36, 0x61, 0xc8, 0xf2, 0xe7, 0x32, 0x55, 0xc2, 0x2b, 0x5b, 0x1e, 0x18, 0x9f, 0xdc, 0x07",
+			"Lock" : false
+		}
+	],
+	"FLAGRegion": [
+		{
+			"RegionName_Comment" : "HUK_unique_flag",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x0"
+		}
+	],
+	"HRKRegion": [
+		{
+			"RegionName_Comment" : "Hrk, type must be KeyRaw, keylen 32bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0",
+			"Lock" : false
+		}
+	],
+	"HCKRegion": [
+		{
+			"RegionName_Comment" : "Hck, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0",
+			"Lock" : false
+		}
+	]
+}

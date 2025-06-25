@@ -92,6 +92,7 @@ static inline void hobot_ynr_setreg(void __iomem *addr, uint32_t value)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void hobot_ynr_write_register(void __iomem *base_addr, struct ynr_register_abstraction const *child_register,
 			      uint32_t const value)
 {
@@ -1215,6 +1216,7 @@ static int32_t hobot_ynr_stl_inject_cb(void *dev, struct diag_cb_info *cb_info)
  * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_ynr_stl_clear_cb(void *dev, struct diag_cb_info *cb_info)
 {
 	struct hobot_ynr_stl *stl = g_stl;
@@ -1304,6 +1306,28 @@ static int32_t hobot_ynr_stl_clear_cb(void *dev, struct diag_cb_info *cb_info)
  * @callergraph
  * @design
  */
+static s32 ynr_fusa_check_mask(void __iomem *base_reg)
+{
+	u32 val = 0;
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FUSA_MISSION_INT_MASK2);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FUSA_MISSION_INT_MASK3);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FIFO_DMA_CMN_MISSION_INT_MASK0);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FIFO_DMA_CMN_MISSION_INT_MASK1);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FIFO_DMA_CMN_MISSION_INT_MASK2);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
+	val |= hobot_ynr_getreg(base_reg + YNR_FIFO_DMA_CH_MISSION_INT_MASK0);
+	if (val != 0u)
+		return -1;
+	return 0;
+}
+
+
 static int32_t hobot_ynr_stl_periodic_check_cb(void *dev, struct diag_cb_info *cb_info)
 {
 	uint32_t val;
@@ -1315,6 +1339,12 @@ static int32_t hobot_ynr_stl_periodic_check_cb(void *dev, struct diag_cb_info *c
 		val = hobot_ynr_getreg(stl->base_reg + YNR_FUSA_FUSA_PASSWORD);
 		if (DEFAULT_PASSWD_KEY != val) {
 			vio_err("%s %d check faild, val = 0x%x", __func__, __LINE__, val);
+			osal_mutex_unlock(&stl->ynr->mlock);
+			return -1;
+		}
+		if (ynr_fusa_check_mask(stl->base_reg) != 0) {
+			vio_warn("mask check faild\n");
+			diag_send_event_software((uint16_t)ModuleId_Ynr0, (uint16_t)EventId_MaskRegErr , (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
 			osal_mutex_unlock(&stl->ynr->mlock);
 			return -1;
 		}
@@ -1363,7 +1393,7 @@ static int32_t hobot_ynr_stl_selfcheck_cb(void *dev, struct diag_cb_info *cb_inf
 	hobot_ynr_write_register(stl->base_reg, &error_code14[0].register_table[error_code14[0].set_index], 1);
 	hobot_ynr_write_register(stl->base_reg, &error_code15[0].register_table[error_code15[0].set_index], 1);
 
-	osal_msleep(1000);
+	osal_msleep(100);
 	hobot_ynr_stl_fusa_config(stl, 0);
 
 	return 0;
@@ -1383,6 +1413,9 @@ static int32_t hobot_ynr_stl_selfcheck_cb(void *dev, struct diag_cb_info *cb_inf
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t __init hobot_ynr_stl_init(void)
 {
 	int32_t ret = 0;
@@ -1431,7 +1464,7 @@ free_resource:
 	stl = NULL;
 	return ret;
 }
-#ifndef __QNX__
+
 /**
  * @NO{S09E01C04}
  * @ASIL{B}
@@ -1446,7 +1479,9 @@ free_resource:
  * @callergraph
  * @design
  */
-static void __exit hobot_ynr_stl_exit(void)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+void __exit hobot_ynr_stl_exit(void)
 {
 	struct hobot_ynr_stl *stl = g_stl;
 
@@ -1456,7 +1491,7 @@ static void __exit hobot_ynr_stl_exit(void)
 	g_stl = NULL;
 	vio_dbg("%s %d hobot ynr stl exit", __func__, __LINE__);
 }
-
+#ifndef __QNX__
 late_initcall(hobot_ynr_stl_init);
 module_exit(hobot_ynr_stl_exit);
 

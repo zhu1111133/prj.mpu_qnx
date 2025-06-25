@@ -288,6 +288,7 @@ static int32_t ynr_nr2d_info_check(struct hobot_ynr_channel_config_data *data)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t ynr_nr3d_info_check(struct hobot_ynr_channel_config_data *data)
 {
 	int32_t i;
@@ -520,7 +521,7 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 	osal_atomic_set(&subdev->shd_updated, (int32_t)m_choose);
 	vio_x_barrier_irqr(subdev, flags);
 
-	ynr_dbg("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
+	ynr_info("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
 
 	show_channel_data(data);
 	return ret;
@@ -564,6 +565,7 @@ uint32_t ynr_get_status(uint32_t flow_id, uint32_t slave_mode)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static void show_channel_data(struct hobot_ynr_channel_config_data *data)
 {
 	uint32_t i;

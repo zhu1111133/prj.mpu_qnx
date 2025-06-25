@@ -196,6 +196,7 @@ static void handle_work_handler(struct work_struct *work)
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t lpwm_fusa_inject_cb(void *data, struct diag_cb_info *cb_info)
 {
 	uint32_t i_id;

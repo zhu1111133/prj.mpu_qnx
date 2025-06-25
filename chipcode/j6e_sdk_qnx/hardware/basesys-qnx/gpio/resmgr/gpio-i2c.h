@@ -20,8 +20,8 @@ struct i2c_dev {
 
 int gpio_i2c_init(struct i2c_dev *dev);
 int gpio_i2c_write(struct i2c_dev *dev, uint offset, const uint8_t *buffer,
-		 int len);
-int gpio_i2c_read(struct i2c_dev *dev, uint offset, uint8_t *buffer, int len);
+		 uint32_t len);
+int gpio_i2c_read(struct i2c_dev *dev, uint offset, uint8_t *buffer, uint32_t len);
 void gpio_i2c_release(struct i2c_dev *dev);
 
 #endif

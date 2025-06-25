@@ -12,11 +12,28 @@
 #include "hobot/hb_ucp.h"
 #include "hobot/hb_ucp_sys.h"
 
+#define vio_test_pr_fmt(fmt)                                                   \
+  "[SCENARIO BPU DNN]:[%s][%d]" fmt, __func__, __LINE__
+
 using namespace std;
 using namespace cv;
 
+#define ALIGN(value, alignment) (((value) + ((alignment)-1)) & ~((alignment)-1))
+#define ALIGN_32(value) ALIGN(value, 32)
+#define ALIGN_16(value) ALIGN(value, 16)
+
 hbDNNPackedHandle_t g_packed_dnn_handle;
 hbDNNHandle_t g_dnn_handle;
+
+#define HB_CHECK_SUCCESS(value, errmsg)             \
+  do {                                              \
+    /*value can be call of function*/               \
+    auto ret_code = value;                          \
+    if (ret_code != 0) {                            \
+      printf("{%s}, error code: {%d}", errmsg, ret_code); \
+      return ret_code;                              \
+    }                                               \
+  } while (0);
 
 std::vector<std::vector<std::vector<int>>> g_points_;
 
@@ -28,6 +45,7 @@ struct QATFcosConfig {
   int class_num;
   std::vector<std::string> class_names;
   std::string det_name_list;
+  std::vector<std::vector<int>> feat_size;
 
   std::string Str() {
     std::stringstream ss;
@@ -54,19 +72,20 @@ typedef struct {
 
 #define CLAMP(x, min, max) ((x) > (max) ? (max) : ((x) < (min) ? (min) : (x)))
 
-Bbox Distance2BBox(const std::vector<int> &point, const Filter2DData &box_info,
-                   const float *scale, int stride, int max_h, int max_w) {
+Bbox Distance2BBox(const std::vector<int> &point, const  int16_t *bbox,
+                   const float scale, int stride, int max_h, int max_w) {
   Bbox rect{};
-  float x1 = point[0] - box_info.bbox[0] * scale[0] * stride;
-  float y1 = point[1] - box_info.bbox[1] * scale[1] * stride;
-  float x2 = point[0] + box_info.bbox[2] * scale[2] * stride;
-  float y2 = point[1] + box_info.bbox[3] * scale[3] * stride;
+  float x1 = point[0] - bbox[0] * scale * stride;
+  float y1 = point[1] - bbox[1] * scale * stride;
+  float x2 = point[0] + bbox[2] * scale * stride;
+  float y2 = point[1] + bbox[3] * scale * stride;
   rect.xmin = CLAMP(x1, 0, max_w);
   rect.ymin = CLAMP(y1, 0, max_h);
   rect.xmax = CLAMP(x2, 0, max_w);
   rect.ymax = CLAMP(y2, 0, max_h);
   return rect;
 }
+
 
 void GetOriginImgInfo(std::unordered_map<std::string, std::vector<int>> &res,
                       std::string file_name) {
@@ -119,7 +138,10 @@ QATFcosConfig default_qat_fcos_config = {
      "refrigerator",  "book",         "clock",
      "vase",          "scissors",     "teddy bear",
      "hair drier",    "toothbrush"},
-    ""};
+     "",
+     {{64, 64}, {32, 32}, {16, 16}, {8, 8}, {4, 4}},
+    };
+
 
 struct ScoreId {
   float score;
@@ -138,6 +160,12 @@ template <typename T> struct Parsing_s {
   int32_t height = 0;
 };
 
+static uint8_t bgr_putpalette[] = {
+    128, 64,  128, 244, 35,  232, 70,  70,  70,  102, 102, 156, 190, 153, 153,
+    153, 153, 153, 250, 170, 30,  220, 220, 0,   107, 142, 35,  152, 251, 152,
+    0,   130, 180, 220, 20,  60,  255, 0,   0,   0,   0,   142, 0,   0,   70,
+    0,   60,  100, 0,   80,  100, 0,   0,   230, 119, 11,  32};
+
 #define BSWAP_32(x) static_cast<int32_t>(__builtin_bswap32(x))
 
 #define r_int32(x, big_endian)                                                 \
@@ -147,10 +175,12 @@ float DequantiScale(int32_t data, bool big_endian, float &scale_value) {
   return static_cast<float>(r_int32(data, big_endian)) * scale_value;
 }
 
-int32_t read_pym_yuv_data(hbDNNTensor *input_tensor,
+
+
+int32_t read_pym_y_data(hbDNNTensor *input_tensor,
                           char *address, uint16_t width, uint16_t height, int32_t copy) {
-  int stride = input_tensor->properties.validShape.dimensionSize[3];
-  vio_print_info("pym width=%d, height=%d, stride=%d \n", width, height,
+  int stride = input_tensor->properties.validShape.dimensionSize[2];
+  vio_print_dbg("pym width=%d, height=%d, stride=%d \n", width, height,
                  stride);
 
   if (width > stride || address == NULL) {
@@ -160,28 +190,52 @@ int32_t read_pym_yuv_data(hbDNNTensor *input_tensor,
 
   if (copy == 1) {
 	  uint8_t *data = (uint8_t *)address;
-
 	  // padding Y
 	  uint8_t *y_data =
-	      reinterpret_cast<uint8_t *>(input_tensor->sysMem[0].virAddr);
+	      reinterpret_cast<uint8_t *>(input_tensor->sysMem.virAddr);
 	  for (int32_t h = 0; h < height; ++h) {
 	    auto *raw = y_data + h * stride;
 	    memcpy(raw, data, width);
 	    data += width;
 	  }
+  } else {
+	 input_tensor->sysMem.virAddr = address;
+	 vio_print_dbg("no copy from pym buffer to bpu input, input viraddr =%p", address);
+  }
+  return 0;
+}
+
+
+int32_t read_pym_uv_data(hbDNNTensor *input_tensor,
+                          char *address, uint16_t width, uint16_t height, int32_t copy) {
+
+  int stride = ALIGN_16(width);
+  vio_print_dbg("pym uv width=%d, height=%d, stride=%d \n", width, height,
+                 stride);
+		  
+  if (address == NULL) {
+    vio_print_err("invaid pym paramter\n");
+    return -1;
+  }
+
+  if (copy == 1) {
+	  uint8_t *data = (uint8_t *)address;
 	  // padding uv
-	  uint8_t *uv_data = y_data + height * stride;
+	  uint8_t *uv_data =
+	      reinterpret_cast<uint8_t *>(input_tensor->sysMem.virAddr);
 	  for (int32_t h = 0; h < height / 2; ++h) {
 	    auto *raw = uv_data + h * stride;
 	    memcpy(raw, data, width);
 	    data += width;
 	  }
   } else {
-	 input_tensor->sysMem[0].virAddr = address;
-	 vio_print_info("not copy from pym buffer to bpu input, input viraddr =%p\n", address);
+	 input_tensor->sysMem.virAddr = address;
+	 vio_print_dbg("no copy from pym buffer to bpu input, input viraddr =%p", address);
   }
   return 0;
 }
+
+
 
 int32_t bpu_dnn_init(const char *bpu_hbm_file) {
 
@@ -189,7 +243,7 @@ int32_t bpu_dnn_init(const char *bpu_hbm_file) {
    * Step1: load model
    * ===============================================================*/
   std::cout << "[INFO] model is: " << bpu_hbm_file << std::endl;
-
+  
   // 第一步加载模型
   const char* model_file_name = bpu_hbm_file;
   hbDNNInitializeFromFiles(&g_packed_dnn_handle, &model_file_name, 1);
@@ -265,15 +319,15 @@ int Fcos_PostProcess(hbDNNTensor *tensors,
                      Perception *perception) {
   perception->type = Perception::DET;
   for (int i = 0; i < 5; i++) {
-    hbSysFlushMem(&(tensors[i].sysMem[0]), HB_SYS_MEM_CACHE_INVALIDATE);
+    hbUCPMemFlush(&(tensors[i].sysMem), HB_SYS_MEM_CACHE_INVALIDATE);
   }
 
   if (g_points_.empty()) {
     g_points_.resize(5);
     for (int i = 0; i < 5; i++) {
       // NHWC
-      int feature_height = tensors[i].properties.validShape.dimensionSize[1];
-      int feature_width = tensors[i].properties.validShape.dimensionSize[2];
+      int feature_height = fcos_config_.feat_size[i][0];
+      int feature_width =  fcos_config_.feat_size[i][1];
       int stride = fcos_config_.strides[i];
       std::vector<std::vector<int>> &ps = g_points_[i];
       int half_stride = stride / 2;
@@ -301,64 +355,116 @@ int Fcos_PostProcess(hbDNNTensor *tensors,
   h_scale = static_cast<float>(ori_h) / input_h;
 
   for (int i = 0; i < 5; i++) {
-    auto *data = reinterpret_cast<uint8_t *>(tensors[i].sysMem[0].virAddr);
     // NHWC
-    int feature_width = tensors[i].properties.validShape.dimensionSize[2];
-    auto box_num = reinterpret_cast<uint32_t *>(data);
-    auto scale = tensors[i].properties.scale.scaleData;
-    auto score_scale = scale + 8;
-    auto bbox_scale = score_scale + 80;
-    auto centerness_scale = bbox_scale + 4;
-    auto *fitler2d_data = reinterpret_cast<Filter2DData *>(data + 64);
-    for (int box_id = 0; box_id < (int)box_num[0]; box_id++) {
+    int feature_width = fcos_config_.feat_size[i][1];
+ 
+    auto box_num = tensors[i * 6].properties.validShape.dimensionSize[0];
+    auto max_value = reinterpret_cast<int16_t*>(tensors[i*6].sysMem.virAddr);
+    auto max_ids =  reinterpret_cast<int16_t*>(tensors[i*6 + 1].sysMem.virAddr);
 
-	  if(box_id > 300)
-	     continue;
+    auto coords = reinterpret_cast<int16_t*>(tensors[i*6 + 2].sysMem.virAddr);
 
-      auto &filter2d = fitler2d_data[box_id];
+    auto qscores = reinterpret_cast<int16_t*>(tensors[i*6 + 3].sysMem.virAddr);
+    auto score_scale = tensors[i* 6 + 3].properties.scale.scaleData[0];
+    auto score_stride = tensors[i* 6 + 3].properties.stride[0] / tensors[i* 6 + 3].properties.stride[1];
+
+    auto qbbox = reinterpret_cast<int16_t*>(tensors[i*6 + 4].sysMem.virAddr);
+    auto bbox_scale = tensors[i* 6 + 4].properties.scale.scaleData[0];
+    auto bbox_stride = tensors[i* 6 + 4].properties.stride[0] / tensors[i* 6 + 4].properties.stride[1];
+
+    auto qcenterness = reinterpret_cast<int16_t*>(tensors[i*6 + 5].sysMem.virAddr);
+    auto centerness_stride = tensors[i* 6 + 5].properties.stride[0] / tensors[i* 6 + 5].properties.stride[1];
+    auto centerness_scale = tensors[i* 6 + 5].properties.scale.scaleData[0];
+    for (int box_id = 0; box_id < box_num; box_id++) {
       float centerness =
-          1 / (1 + exp(-filter2d.centerness * centerness_scale[0]));
+          1 / (1 + exp(-(qcenterness[box_id * centerness_stride] * centerness_scale)));
       float score_threshold_middle =
           -std::log(centerness / (score_threshold_ * score_threshold_) - 1);
 
-      auto max_id = filter2d._max_id;
-	  if (max_id >= 80) {
-		printf("invalid max_id=%d\n", max_id);
-		continue;
-	  }
-
-      float score_max = filter2d.score[max_id] * score_scale[max_id];
+      auto max_id = max_ids[box_id];
+      float score_max = qscores[box_id * score_stride + max_id] * score_scale;
       if (score_max > score_threshold_middle) {
         Detection det;
-        int point_idx = filter2d.h_index * feature_width + filter2d.w_index;
-		if((int)g_points_[i].size() <= point_idx) {
-			vio_print_info("invalid gpoint size %ld\n", g_points_[i].size() );
-			continue;
-		}
-        det.bbox = Distance2BBox(g_points_[i][point_idx], filter2d, bbox_scale,
+        int point_idx = coords[box_id * 2] * feature_width + coords[box_id *2 + 1];
+        det.bbox = Distance2BBox(g_points_[i][point_idx], qbbox + box_id * bbox_stride, bbox_scale,
                                  fcos_config_.strides[i], 512, 512);
-        det.bbox.xmin *= w_scale;
-        det.bbox.xmax *= w_scale;
-        det.bbox.ymin *= h_scale;
-        det.bbox.ymax *= h_scale;
+ 
+		det.bbox.xmin *= w_scale;
+		det.bbox.xmax *= w_scale;
+		det.bbox.ymin *= h_scale;
+		det.bbox.ymax *= h_scale;
 
+		auto score = qscores + box_id * score_stride;
         for (int j = 0; j < 80; j++) {
-          float cls_score = filter2d.score[j] * score_scale[j];
+          float cls_score = score[j] * score_scale;
           if (cls_score > score_threshold_middle) {
             float score = 1 / (1 + exp(-cls_score));
             score = std::sqrt(score * centerness);
-
             det.score = score;
             det.class_name = fcos_config_.class_names[j].c_str();
             det.id = j;
             dets.push_back(det);
           }
         }
-      }
+      } 
     }
   }
+
   yolo5_nms(dets, 0.6, 100, perception->det, false);
 
+  return 0;
+}
+
+
+
+
+
+int prepare_tensor(hbDNNTensor *input_tensor, hbDNNTensor *output_tensor,
+                   hbDNNHandle_t dnn_handle) {
+  int input_count = 0;
+  int output_count = 0;
+  hbDNNGetInputCount(&input_count, dnn_handle);
+  hbDNNGetOutputCount(&output_count, dnn_handle);
+
+  /** Tips:
+   * For input memory size in most cases:
+   * *   input_memSize = input[i].properties.alignedByteSize
+   * but here for dynamic stride of y and uv，alignedByteSize is not fixed
+   * For output memory size:
+   * *   output_memSize = output[i].properties.alignedByteSize
+   */
+  hbDNNTensor *input = input_tensor;
+  for (int i = 0; i < input_count; i++) {
+        hbDNNGetInputTensorProperties(&input[i].properties, dnn_handle, i);
+
+    /** Tips:
+     * For input tensor, usually need to pad the input data according to stride obtained from properties.
+     * but here for dynamic stride of y and uv，user needs to specify a value which should be 32 bytes aligned for the -1 position in stride.
+     * */
+    auto dim_len = input[i].properties.validShape.numDimensions;
+    for (int32_t dim_i = dim_len - 1; dim_i >= 0; --dim_i) {
+      if (input[i].properties.stride[dim_i] == -1) {
+        auto cur_stride =
+            input[i].properties.stride[dim_i + 1] *
+            input[i].properties.validShape.dimensionSize[dim_i + 1];
+        input[i].properties.stride[dim_i] = ALIGN_32(cur_stride);
+      }
+    }
+
+    int input_memSize = input[i].properties.stride[0] *
+                        input[i].properties.validShape.dimensionSize[0];
+    hbUCPMallocCached(&input[i].sysMem, input_memSize, 0);
+
+
+  }
+
+  hbDNNTensor *output = output_tensor;
+  for (int i = 0; i < output_count; i++) {
+        hbDNNGetOutputTensorProperties(&output[i].properties, dnn_handle, i);
+    int output_memSize = output[i].properties.alignedByteSize;
+    hbUCPMallocCached(&output[i].sysMem, output_memSize, 0);
+
+  }
   return 0;
 }
 
@@ -366,48 +472,58 @@ int Fcos_PostProcess(hbDNNTensor *tensors,
 int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
                         uint16_t height) {
 	int32_t ret = 0;
-	vio_print_info("start pipe_id=%d\n", pipe_id);
-	int32_t copy_from_pym = 0;
-	void * tmp_input_address;
+	vio_print_dbg("start pipe_id=%d\n", pipe_id);
+    int32_t copy_from_pym = 0;
+    void * tmp_input_y_address;
+    void * tmp_input_uv_address;
+	char *uv_address;
+	int32_t stride;
+	int output_height;
+	int output_width;
 
-	// 第四步准备输入数据
-	hbDNNTensor input;
-	hbDNNTensorProperties input_properties;
-	hbDNNGetInputTensorProperties(&input_properties, g_dnn_handle, 0);
-	input.properties = input_properties;
-	auto &mem = input.sysMem[0];
+    std::vector<hbDNNTensor> input_tensors;
+    std::vector<hbDNNTensor> output_tensors;
+    int input_count = 0;
+    int output_count = 0;
+	
+    //第四步准备输入输出数据
+    hbDNNGetInputCount(&input_count, g_dnn_handle);
+    hbDNNGetOutputCount(&output_count, g_dnn_handle);
+	if (input_count != 2) {
+		vio_print_err("invalid input_count=%d\n", input_count);
+		return -1;
+	}
+	if (output_count < 1) {
+		vio_print_err("invalid output_count=%d\n", output_count);
+		return -1;
+	}
+    input_tensors.resize(input_count);
+    output_tensors.resize(output_count);
+    prepare_tensor(input_tensors.data(), output_tensors.data(), g_dnn_handle);
 
-	int yuv_length = 512 * 512 * 3 / 2;
-	hbUCPMallocCached(&mem, yuv_length, 0);
+	tmp_input_y_address = input_tensors[0].sysMem.virAddr;
+	tmp_input_uv_address = input_tensors[1].sysMem.virAddr;
 
-	// 这里默认yuv_data指向一块合法内存空间
-	// memcpy(mem.virAddr, yuv_data, yuv_length);
-	tmp_input_address = input.sysMem[0].virAddr;
-	ret = read_pym_yuv_data(&input, address, width, height, copy_from_pym);
+	ret = read_pym_y_data(&input_tensors[0], address, width, height, copy_from_pym);
 	if (ret < 0)
 		return ret;
 
-	
-	hbUCPMemFlush(&mem, HB_SYS_MEM_CACHE_CLEAN);
+	stride = ALIGN_16(width);
+	vio_print_dbg("pym stride =%d\n", stride);
+	uv_address = address + stride * height;
+	ret = read_pym_uv_data(&input_tensors[1], uv_address, width, height, copy_from_pym);
+	if (ret < 0)
+		return ret;
 
-	// 第五步准备模型输出数据的空间
-	int output_count = 0;
-	hbDNNGetOutputCount(&output_count, g_dnn_handle);
-	hbDNNTensor *outputs = new hbDNNTensor[output_count];
-	for (int i = 0; i < output_count; i++) {
-	  hbDNNTensorProperties &output_properties = outputs[i].properties;
-	  hbDNNGetOutputTensorProperties(&output_properties, g_dnn_handle, i);
-	  int out_aligned_size = output_properties.alignedByteSize;
-	  hbSysMem &mem = outputs[i].sysMem[0];
-	  hbUCPMallocCached(&mem, out_aligned_size, 0);
-	}
+	// 第五步清输入数据cache
+	//input_tensors[1].sysMem.virAddr = address + 512*512;
+	hbUCPMemFlush(&input_tensors[0].sysMem, HB_SYS_MEM_CACHE_CLEAN);
+	hbUCPMemFlush(&input_tensors[1].sysMem, HB_SYS_MEM_CACHE_CLEAN);
 
 	// 第六步创建异步推理任务
+	hbDNNTensor *output = output_tensors.data();
 	hbUCPTaskHandle_t task_handle{nullptr};
-	hbDNNInferV2(&task_handle,
-				 outputs,
-				 &input,
-				 g_dnn_handle);
+	hbDNNInferV2(&task_handle, output, input_tensors.data(), g_dnn_handle);
 
 	// 第七步提交任务
 	hbUCPSchedParam infer_sched_param;
@@ -417,25 +533,22 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	// 第八步等待任务结束
 	hbUCPWaitTaskDone(task_handle, 0);
 
-	// 第九步解析模型输出
+    //第九步获取输出处理size属性
+	for (int i = 0; i < output_count; i++) {
+	  hbUCPMemFlush(&(output_tensors[i].sysMem), HB_SYS_MEM_CACHE_INVALIDATE);
+	  hbDNNTensorProperties &output_properties = output_tensors[i].properties;
+	  hbDNNGetTaskOutputTensorProperties(&output_properties, task_handle, 0, i);
+	  output_height = output_properties.validShape.dimensionSize[1];
+	  output_width = output_properties.validShape.dimensionSize[2];
+	  vio_print_dbg("output_height=%d, output_width =%d", output_height, output_width);
+	}
 
-	int aligned_w = outputs[0].properties.alignedShape.dimensionSize[3];
-	int output_height = outputs[0].properties.validShape.dimensionSize[1];
-	int output_width = outputs[0].properties.validShape.dimensionSize[2];
-	auto quanti_type = outputs[0].properties.quantiType;
-
-	vio_print_info("outputs.size =%u, aligned_w =%d, output_height "
-	             "=%dx%d, quanti_type =%d\n",
-	             output_count, aligned_w, output_height, output_width,
-	             quanti_type);
-
+	// 第十步解析模型输出
 	std::vector<Detection> dets;
 	Perception *p_perception =  new Perception;
 	p_perception->type = Perception::DET;
-
-	Fcos_PostProcess(outputs, width, height, p_perception);
-	vio_print_info("pipe_id = %d, detection size =%lu\n", pipe_id, p_perception->det.size());
-
+	Fcos_PostProcess(output, width, height, p_perception);
+	vio_print_dbg("pipe_id = %d, detection size =%lu", pipe_id, p_perception->det.size());
 
 	//draw line
 	char *y_addr = address;
@@ -444,7 +557,7 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	int buf_h = height;
 	int plane_size = buf_w * buf_h;
 
-	vio_print_info("BPUCASE: y_addr %lx uv_addr %lx end buf %lx size %d x %d \n",
+	vio_print_dbg("BPUCASE: y_addr %lx uv_addr %lx end buf %lx size %d x %d \n",
 	             (uintptr_t)y_addr, (uintptr_t)uv_addr, ((uintptr_t)uv_addr + (uintptr_t)plane_size / 2), buf_w, buf_h);
 	stYuvBuffInfo yuvBuffInfo;
 	yuvBuffInfo.width = buf_w;
@@ -460,7 +573,7 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	Bbox bbox;
 	int div = 1;
 
-	for (unsigned int i = 0; i < p_perception->det.size(); i++) {
+	for (int i = 0; i < p_perception->det.size(); i++) {
 
 		if (strcmp(p_perception->det[i].class_name, "person") == 0 &&
 		    p_perception->det[i].score > score_threshold_) {
@@ -502,13 +615,14 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	hbUCPReleaseTask(task_handle);
 
 	// 释放内存
-	input.sysMem[0].virAddr = tmp_input_address;
-	hbUCPFree(&(input.sysMem[0]));
-
+	input_tensors[0].sysMem.virAddr = tmp_input_y_address;
+	hbUCPFree(&(input_tensors[0].sysMem));
+	input_tensors[1].sysMem.virAddr = tmp_input_uv_address;
+	hbUCPFree(&(input_tensors[1].sysMem));
 	for (int i = 0; i < output_count; i++) {
-		hbUCPFree(&(outputs[i].sysMem[0]));
+		hbUCPFree(&(output_tensors[i].sysMem));
 	}	
-	
+
 	return 0;
 }
 

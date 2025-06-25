@@ -39,7 +39,7 @@ static ssize_t dw_spi_show_regs(struct file *file, char __user *user_buf, size_t
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     buf = (char *)osal_malloc((size_t)SPI_REGS_BUFSIZE);
     if (buf == NULL) {
-        dev_err(&dws->master->dev, "kzalloc failed\n");
+        osal_pr_err("malloc failed\n");
         return -ENOMEM;
     }
 

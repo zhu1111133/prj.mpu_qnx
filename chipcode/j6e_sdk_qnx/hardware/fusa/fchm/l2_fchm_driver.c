@@ -221,11 +221,7 @@ static void l2_fchm_ctrl_disable(int16_t fchm_id)
     }
 
     __raw_writel(val, fchm_ncf_en);
-    if (val != __raw_readl(fchm_ncf_en)) {
-        osal_pr_warn("[%s, %d]l2 ncf have a starting err\n", __func__, __LINE__);
-        return;
-    }
-    osal_pr_info("[%s, %d]Disable magic1_id(%d) collect error succ\n", __func__, __LINE__, fchm_id);
+    // osal_pr_info("[%s, %d]Disable magic1_id(%d) collect error succ\n", __func__, __LINE__, fchm_id);
     return;
 }
 

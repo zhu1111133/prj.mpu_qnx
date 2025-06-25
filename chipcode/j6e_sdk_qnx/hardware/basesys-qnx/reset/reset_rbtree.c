@@ -91,7 +91,7 @@ j6x_reset_dev *j6x_rsdev_searchmap(struct rb_node *node, uint32_t regbase)
 		j6x_reset_dev *this = rb_entry(node, j6x_reset_dev, reg_node);
 
 		if (this == NULL) {
-			printf("failed to find j6x_reset_dev\n");
+			osal_pr_err("failed to find j6x_reset_dev\n");
 			break;
 		}
 
@@ -121,6 +121,7 @@ void j6x_rsdev_exit(struct j6x_reset_data *data)
 		rs_node = rb_entry(next, j6x_reset_dev, node);
 		next = rb_next(&rs_node->node);
 		rb_erase(&rs_node->node, data->rs_tree_ptr);
+		/*coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]##violation reason SYSSW_V_21.3_02 */
 		free(rs_node);
 	}
 
@@ -132,6 +133,7 @@ void j6x_rsdev_exit(struct j6x_reset_data *data)
 		rs_node = rb_entry(next, j6x_reset_dev, reg_node);
 		next = rb_next(&rs_node->reg_node);
 		rb_erase(&rs_node->reg_node, data->rs_reg_tree_ptr);
+		/*coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]##violation reason SYSSW_V_21.3_02 */
 		free(rs_node);
 	}
 }

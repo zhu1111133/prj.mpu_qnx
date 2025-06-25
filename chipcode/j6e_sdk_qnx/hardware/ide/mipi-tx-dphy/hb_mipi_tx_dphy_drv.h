@@ -36,5 +36,6 @@ extern int32_t hobot_mipi_tx_dphy_set_lanemode(int32_t type, int32_t port, int32
 extern int32_t hobot_mipi_tx_dphy_get_lanemode(int32_t type, int32_t port);
 extern int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port);
 extern int32_t hobot_mipi_tx_dphy_probe_os(struct platform_device *pdev);
+extern int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev);
 
 #endif //HB_MIPI_TX_DPHY_DRV_H

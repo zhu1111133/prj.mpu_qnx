@@ -1,6 +1,5 @@
 #include <stdint.h>
-#include <osal.h>
-#include "bootloader_log.c"
+#include "bootloader_log.h"
 
 #ifndef SZ_64K
 #define SZ_64K				0x00010000
@@ -51,9 +50,15 @@ static int bootloader_log_probe_qnx(struct platform_device *pdev)
 		ret = errno;
 		return ret;
 	}
-	map_flags = MAP_SHARED | MAP_BELOW;
-	map_prot = PROT_READ | PROT_WRITE | PROT_NOCACHE;
-	lmb->vaddr = (void *)mmap((void*)((uint64_t)1 << 32), lmb->size, map_prot, map_flags, common_fd, lmb->paddr);
+	uint32_t type_flags = (uint32_t)MAP_SHARED | (uint32_t)MAP_BELOW;
+	map_flags = (int32_t)type_flags;
+	uint32_t type_prot = (uint32_t)PROT_READ | (uint32_t)PROT_WRITE | (uint32_t)PROT_NOCACHE;
+	map_prot = (int32_t)type_prot;
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	lmb->vaddr = (void *)mmap((void*)((uint64_t)1 << 32), lmb->size, map_prot, map_flags, common_fd, (off_t)lmb->paddr);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
 	if (lmb->vaddr  == MAP_FAILED) {
 		ret = errno;
 		dev_err(dev, "mmap failed %d\n", ret);
@@ -74,6 +79,8 @@ static int bootloader_log_probe_qnx(struct platform_device *pdev)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_bootloader_log_probe_qnx(void)
 {
 	struct platform_device *pdev = NULL;
@@ -94,5 +101,6 @@ int main(int argc, char **argv)
 		osal_msleep(1000);
 	}
 
+	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return 0;
 }

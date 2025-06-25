@@ -257,6 +257,11 @@ static ssize_t isp_fops_read(struct file *file, char __user *buf, size_t count, 
 
 		/* Wait for the event */
 		LOG(LOG_DEBUG, "Input FIFO is empty, wait for data, timeout_in_jiffies: %ld, HZ: %d.", time_out_in_jiffies, HZ);
+		// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
+		// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_04
+		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+		// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 		rc = osal_wait_event_interruptible_timeout(p_ctx->kfifo_out_queue, !osal_fifo_is_empty(&p_ctx->isp_kfifo_out), time_out_in_jiffies);
 
 		LOG(LOG_DEBUG, "Data is coming or timeout, kfifo_out size: %u, rc: %d.", osal_fifo_len(&p_ctx->isp_kfifo_out), rc);
@@ -620,6 +625,11 @@ int system_chardev_read(char *data, int size)
 
 		/* Wait for the event. */
 		LOG(LOG_DEBUG, "Input FIFO is empty, wait for data, timeout_in_jiffies: %ld, HZ: %d.", time_out_in_jiffies, HZ);
+		// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
+		// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_04
+		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+		// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 		rc = osal_wait_event_interruptible_timeout(isp_dev_ctx.kfifo_in_queue, !osal_fifo_is_empty(&isp_dev_ctx.isp_kfifo_in), time_out_in_jiffies);
 
 		LOG(LOG_DEBUG, "Data is coming or timeout, osal_fifo_in size: %u, rc: %d.", osal_fifo_len(&isp_dev_ctx.isp_kfifo_in), rc);

@@ -2,7 +2,7 @@
  * //device/libs/cutils/logprint.c
  *
  * Copyright 2006, The Android Open Source Project
- * Copyright 2023, Horizon Robotics
+ * Copyright 2023, Horizon Robotics Modified it for log use
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -220,23 +220,23 @@ AndroidLogPrintFormat android_log_formatFromString(const char * formatString)
 {
 	static AndroidLogPrintFormat format;
 
-	if (strcmp(formatString, "brief") == 0) 
+	if (strcmp(formatString, "brief") == 0)
 		format = FORMAT_BRIEF;
-	else if (strcmp(formatString, "process") == 0) 
+	else if (strcmp(formatString, "process") == 0)
 		format = FORMAT_PROCESS;
-	else if (strcmp(formatString, "tag") == 0) 
+	else if (strcmp(formatString, "tag") == 0)
 		format = FORMAT_TAG;
-	else if (strcmp(formatString, "thread") == 0) 
+	else if (strcmp(formatString, "thread") == 0)
 		format = FORMAT_THREAD;
-	else if (strcmp(formatString, "raw") == 0) 
+	else if (strcmp(formatString, "raw") == 0)
 		format = FORMAT_RAW;
-	else if (strcmp(formatString, "time") == 0) 
+	else if (strcmp(formatString, "time") == 0)
 		format = FORMAT_TIME;
-	else if (strcmp(formatString, "threadtime") == 0) 
+	else if (strcmp(formatString, "threadtime") == 0)
 		format = FORMAT_THREADTIME;
-	else if (strcmp(formatString, "long") == 0) 
+	else if (strcmp(formatString, "long") == 0)
 		format = FORMAT_LONG;
-	else 
+	else
 		format = FORMAT_OFF;
 
 	return format;
@@ -283,7 +283,7 @@ int android_log_addFilterRule(AndroidLogFormat *p_format,
 
 		p_format->global_pri = pri;
 	} else {
-		/* 
+		/*
 		 * for filter expressions that don't refer to the global
 		 * filter, the default is verbose if the priority is unspecified
 		 */
@@ -392,7 +392,7 @@ int android_log_processLogBuffer(struct logger_entry *buf,
 	 * When that happens, we must null-terminate the message ourselves.
 	 */
 	if (buf->len < 3) {
-		/* 
+		/*
 		 * An well-formed entry must consist of at least a priority
 		 * and two null characters
 		 */

@@ -789,6 +789,64 @@ static int32_t bpu_stl_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 }
 
 /**
+ * @brief bpu stl check unmask 
+ *
+ * @param[in] stl: bpu stl struct
+ * @param[in] role: bpu event role
+ * @param[in] type: bpu fusa type
+ *
+ * @retval <0: failure
+ * @retval =0: success
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t bpu_check_stl_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fusa_type_t type, uint32_t *mask_val)
+{
+	uint32_t check_offset;
+	uint64_t base;
+	uint32_t tmp_val;
+
+	check_offset = BPU_FUSA_REG_MASK(role, type);
+	if ((check_offset == REG_BPU_SYS_INVALID_OFFSET)) {
+		return 0;
+	}
+
+	switch (role) {
+	case ROLE_0:
+		base = stl->role0_fusa_base + 0x1000u;
+		break;
+	case ROLE_1:
+		base = stl->role1_fusa_base + 0x1000u;
+		break;
+	case ROLE_HP:
+		base = stl->hp_fusa_base + 0x1000u;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	if (base == 0U) {
+		return 0;
+	}
+
+	bpu_stl_config_unlock(stl);
+	tmp_val = bpu_stl_readl(base, check_offset);
+	bpu_stl_config_lock(stl);
+	if ((tmp_val & g_fusa_reg_info[type].err_range[role].mask) != 0U) {
+		*mask_val = tmp_val;
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+/**
  * @brief Get bpu stl fusa error status
  *
  * @param[in] stl: bpu stl struct
@@ -959,7 +1017,65 @@ static int32_t bpu_excep_mask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_exc
 }
 
 /**
- * @brief unmask bpu stl exception event
+ * @brief bpu stl check unmask exception event
+ *
+ * @param[in] stl: bpu stl struct
+ * @param[in] role: bpu event role
+ * @param[in] type: bpu fusa type
+ *
+ * @retval <0: failure
+ * @retval =0: success
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t bpu_check_excep_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_excep_type_t type, uint32_t *mask_val)
+{
+	uint32_t check_offset;
+	uint64_t base;
+	uint32_t tmp_val;
+
+	check_offset = BPU_EXCEP_REG_MASK(role, type);
+	if ((check_offset == REG_BPU_SYS_INVALID_OFFSET)) {
+		return 0;
+	}
+
+	switch (role) {
+	case ROLE_0:
+		base = stl->role0_fusa_base;
+		break;
+	case ROLE_1:
+		base = stl->role1_fusa_base;
+		break;
+	case ROLE_HP:
+		base = stl->hp_fusa_base;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	if (base == 0U) {
+		return 0;
+	}
+
+	bpu_excep_config_unlock(stl);
+	tmp_val = bpu_stl_readl(base, check_offset);
+	bpu_excep_config_lock(stl);
+	if ((tmp_val & g_exception_reg_info[type].err_range[role].mask) != 0U) {
+		*mask_val = tmp_val;
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+/**
+ * @brief bpu stl exception event
  *
  * @param[in] stl: bpu stl struct
  * @param[in] role: bpu event role
@@ -1294,6 +1410,53 @@ static int32_t bpu_stl_enable(struct bpu_stl *stl)
 
 	return ret;
 }
+/**
+ * @brief BPU stl check unmask
+ *
+ * @param[in] stl: bpu stl struct
+ *
+ * @retval <0: failure
+ * @retval =0: success
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t bpu_stl_check_unmask(struct bpu_stl *stl, uint32_t *mask_val)
+{
+	int32_t ret, i, j;
+
+	if (stl == NULL) {
+		bpu_pr_err("NO Real BPU stl to be enable!!\n");
+		return -ENODEV;
+	}
+
+	for (i = 0; i < (int32_t)ROLE_NUM; i++) {
+		for (j = 0; j < (int32_t)FUSA_TYPE_NUM; j++) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			ret = bpu_check_stl_unmask(stl, i, j, mask_val);
+			if (ret < 0) {
+				bpu_pr_err("BPU stl check unmask fusa(%d, %d) failed ret %d\n", i, j, ret);
+				return ret;
+			}
+		}
+		for (j = 0; j < (int32_t)EXP_TYPE_NUM; j++) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			ret = bpu_check_excep_unmask(stl, i, j, mask_val);
+			if (ret < 0) {
+				bpu_pr_err("BPU stl check unmask excep(%d, %d) failed\n", i, j);
+				return ret;
+			}
+		}
+	}
+
+	return 0;
+}
+
 
 /**
  * @brief BPU stl stop work before bpu poweroff
@@ -1368,7 +1531,7 @@ static int32_t bpu_stl_init_use(struct device *dev)
 	if (dev == NULL) {
 		return -ENODEV;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	stl = (struct bpu_stl *)dev_get_drvdata(dev);
 	if (stl == NULL) {
 		return -ENODEV;
@@ -1389,7 +1552,7 @@ static int32_t bpu_stl_init_use(struct device *dev)
  * @param[in] dev: linux device struct
  * @param[in] info: report info
  * @param[in] data: report data
- * @param[in] error: report error level
+ * @param[in] bpu_error: report error level
  *
  * @retval <0: failure
  * @retval =0: success
@@ -1403,7 +1566,7 @@ static int32_t bpu_stl_init_use(struct device *dev)
  * @design
  */
 static int32_t bpu_stl_report(struct device *dev, uint32_t info,
-		uint64_t data, uint32_t error)
+		uint64_t data, uint32_t bpu_error)
 {
 	uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
 	struct bpu_stl *stl;
@@ -1412,7 +1575,7 @@ static int32_t bpu_stl_report(struct device *dev, uint32_t info,
 	if (dev == NULL) {
 		return -ENODEV;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	stl = (struct bpu_stl *)dev_get_drvdata(dev);
 	if (stl == NULL) {
 		return -ENODEV;
@@ -1466,7 +1629,7 @@ static void bpu_stl_deinit_use(struct device *dev)
 	if (dev == NULL) {
 		return;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	stl = (struct bpu_stl *)dev_get_drvdata(dev);
 	if (stl == NULL) {
 		return;
@@ -1827,6 +1990,7 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 	uint8_t err_bit_index = 0;
 	int32_t i;
 	const bpu_fusa_err_range_t *err_range;
+	static uint16_t bpu_fchmid[3] = {(uint16_t)FchmId_Bpu_Hpy, (uint16_t)FchmId_Bpu_Vm0, (uint16_t)FchmId_Bpu_Vm1};
 
 	if (stl == NULL) {
 		return 0;
@@ -1849,17 +2013,21 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 				continue;
 
 			selfcheck_errors[tmp_role][i] = err_range->errno_start;
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-			(void)bpu_stl_inject(stl, tmp_role, i, err_bit_index);
-			if (osal_complete_wait_interruptible_timeout(&stl->selfcheck_comp, (uint64_t)(HZ)) == 0u) {
-				bpu_pr_err("Selfcheck get inject(%d %d) timeout\n", tmp_role, err_range->errno_start);
-				return -EFAULT;
+
+			if ((bpu_fchmid[tmp_role] == stl->last_fchm_err.fchm_id)
+				&& (err_range->errno_start == (uint32_t)(stl->last_fchm_err.fchm_err_code))) {
+				continue;
 			}
 
-			if (selfcheck_errors[tmp_role][i] != 0U) {
-				bpu_pr_err("Selfcheck get not paired inject\n");
-				return -EFAULT;
-			}
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			(void)bpu_stl_inject(stl, tmp_role, i, err_bit_index);
+
+			do {
+				if (osal_complete_wait_interruptible_timeout(&stl->selfcheck_comp, HZ) == 0) {
+					bpu_pr_err("Selfcheck get inject(%d %d) timeout\n", bpu_fchmid[tmp_role], err_range->errno_start);
+					return -EFAULT;
+				}
+			} while(selfcheck_errors[tmp_role][i] != 0U);
 		}
 	}
 
@@ -1965,6 +2133,8 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 	return 0;
 }
 
+
+/** @Requirement ID {SYSSW-S61E04C01-0061} */
 /**
  * @brief BPU stl fusa period callback which register to diag
  *
@@ -1987,13 +2157,22 @@ static int32_t bpu_stl_periodic_check_cb(void *data, struct diag_cb_info* cb_inf
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	struct bpu_stl *stl = (struct bpu_stl *)data;
-
+	int32_t ret;
+	uint32_t mask_val;
+	uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
 	if (stl == NULL) {
 		return 0;
 	}
 
 	if (stl->inited == 0U) {
 		return 0;
+	}
+
+	ret = bpu_stl_check_unmask(stl, &mask_val);
+	if (ret < 0) {
+		*(uint32_t*)&payload[0] = mask_val;
+		(void)diag_send_event_software_payload(cb_info->module_id, (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+		return ret;
 	}
 
 	if (stl->hp_fusa_base != 0U) {
@@ -2042,6 +2221,7 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct diag_fusa_register *diag_info;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	stl = (struct bpu_stl *)osal_kzalloc(sizeof(struct bpu_stl), OSAL_KMALLOC_KERNEL);
 	if (stl == NULL) {
 		bpu_pr_err("bpu stl memory create failed!\n");
@@ -2111,7 +2291,7 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 	diag_info->clear_cb = bpu_stl_clear_cb;
 	diag_info->periodic_check_cb = bpu_stl_periodic_check_cb;
 	diag_info->data = (void*)stl;
-
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 	tasklet_init(&stl->tasklet, bpu_stl_delay_tasklet, (unsigned long)stl);
 	osal_complete_init(&stl->selfcheck_comp);
 
@@ -2173,6 +2353,7 @@ static struct platform_driver bpu_stl_driver = {
 	.remove			= bpu_stl_remove,
 };
 #endif
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct bpu_extra_ops bpu_stl_ops = {
 	// .driver = &bpu_stl_driver,
 	.init = bpu_stl_init_use,
@@ -2195,6 +2376,7 @@ static struct bpu_extra_ops bpu_stl_ops = {
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
 struct platform_device *bpu_stl_init(void)
 {
 	int32_t ret;

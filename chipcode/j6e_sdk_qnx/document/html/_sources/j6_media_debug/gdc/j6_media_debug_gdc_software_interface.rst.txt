@@ -489,7 +489,7 @@ GDC基本参数结构体。
 
 .. attention::
 
-    一般情况下diameter应保持与input height一致。
+    一般情况下diameter应与输入图像的高保持一致。
 
 rect_t
 ^^^^^^^^^^^^^^
@@ -943,15 +943,15 @@ VPM配置文件说明
 
 GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 :ref:`配置文件说明<config_file_introduct>` 章节，vpm_config.json详细说明见 :doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>`，其中GDC部分如下：
 
-.. code:: json
+.. code:: bash
 
     "gdc_node0": {
-        "input_width": 640,        -- GDC输入图像宽，需要16 bit对齐
-        "input_height": 480,       -- GDC输入图像宽
-        "output_width": 640,       -- GDC输出图像宽
-        "output_height": 480,      -- GDC输出图像宽
-        "buf_num": 8,              -- GDC输入buffer数量
-        "fb_buf_num": 8            -- GDC输出buffer数量
+        "input_width": 640,        #GDC输入图像宽，需要16 bit对齐
+        "input_height": 480,       #GDC输入图像宽
+        "output_width": 640,       #GDC输出图像宽
+        "output_height": 480,      #GDC输出图像宽
+        "buf_num": 8,              #GDC输入buffer数量
+        "fb_buf_num": 8            #GDC输出buffer数量
     }
 
 如果旋转90度或者270度：

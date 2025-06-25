@@ -64,6 +64,7 @@ struct vpf_device_os {
 	struct cdev *vpf_cdev;
 	struct module *owner;
 #elif defined(__QNX__)
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;
 #endif
 	u32 minor;

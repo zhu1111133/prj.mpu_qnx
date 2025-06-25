@@ -14,7 +14,7 @@ CCFLAGS += $(DEFINES)
 CCFLAGS += -mno-outline-atomics
 CCFLAGS += -g -O2
 
-LIBS += hbmem cache smmu
+LIBS += hbmem cache smmu miscfs alog
 NAME=libion-client
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib

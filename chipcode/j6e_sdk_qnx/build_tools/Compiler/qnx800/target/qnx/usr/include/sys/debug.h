@@ -94,18 +94,10 @@ typedef __CLOCKID_T clockid_t;
 #endif
 
 #if defined(__TIMER_INFO)
-struct _timer_info __TIMER_INFO;
+struct _timer_info   __TIMER_INFO;
+struct _timer_info32 __TIMER_INFO;
+struct _timer_info64 __TIMER_INFO;
 #undef __TIMER_INFO
-#endif
-
-#ifdef __TIMER_INFO32
-struct _timer_info32 __TIMER_INFO32;
-#undef __TIMER_INFO32
-#endif
-
-#ifdef __TIMER_INFO64
-struct _timer_info64 __TIMER_INFO64;
-#undef __TIMER_INFO64
 #endif
 
 __BEGIN_DECLS
@@ -128,7 +120,6 @@ __BEGIN_DECLS
 #define _DEBUG_FLAG_EXEC			0x00080000u	/* Stop on exec. */
 #define _DEBUG_FLAG_MASK			0x000f0000u	/* Flags that can be changed */
 #define _DEBUG_FLAG_THREAD_EV		0x00100000u	/* Stop on thread create/destroy */
-#define _DEBUG_FLAG_64BIT			0x00200000u	/* Thread is 64 bit */
 
 #define _DEBUG_STOP_REASON_FLAGS (_DEBUG_FLAG_SSTEP | _DEBUG_FLAG_TRACE_EXEC |\
                                   _DEBUG_FLAG_TRACE_RD | _DEBUG_FLAG_TRACE_WR |\
@@ -158,7 +149,7 @@ enum {
 #define _DEBUG_RUN_CLRSIG			0x00000001u	/* Clear pending signal */
 #define _DEBUG_RUN_CLRFLT			0x00000002u	/* Clear pending fault */
 #define _DEBUG_RUN_TRACE			0x00000004u	/* Trace mask flags interesting signals */
-#define _DEBUG_RUN_HOLD				0x00000008u	/* Hold mask flags interesting signals */
+#define _DEBUG_RUN_HOLD				0x00000008u	/* Deprecated: Hold mask flags interesting signals */
 #define _DEBUG_RUN_FAULT			0x00000010u	/* Fault mask flags interesting faults */
 #define _DEBUG_RUN_VADDR			0x00000020u	/* Change ip before running */
 #define _DEBUG_RUN_STEP				0x00000040u	/* Single step only one thread */
@@ -168,6 +159,7 @@ enum {
 #define _DEBUG_RUN_THREAD			0x00000400u	/* Debugger is interested in thread created/destroyed events */
 #define _DEBUG_RUN_CHILD			0x00000800u	/* Deliver event when process does spawn, fork vfork. */
 #define _DEBUG_RUN_EXEC				0x00001000u	/* Deliver event when process does exec. */
+#define _DEBUG_RUN_SETSIG			0x00002000u /* Send signals in debug_run_t setsig field to process */
 
 #define BLOCKED_CONNECT_FLAGS_SERVERMON	0x01u	/* Thread is waiting for server monitor to take action */
 
@@ -203,7 +195,7 @@ typedef struct _debug_process_info {
 	_Uint8t						priority;		/* process base priority */
 	_Uint8t						crit_proc;		/* non-zero if critical process */
 	_Uint8t						reserved2[6];
-	_Uint8t						extsched[8];
+	_Uint8t						extsched[8]; /* Deprecated & unused */
 	_Uint64t					pls;			/* Address of process local storage */
 	_Uint64t					sigstub;		/* Address of process signal trampoline */
 	_Uint64t					canstub;		/* Address of process thread cancellation trampoline */
@@ -212,72 +204,6 @@ typedef struct _debug_process_info {
 	_Uint32t					type_id;		/* Security type id */
 	_Uint64t					reserved[8];
 }							debug_process_t;
-
-typedef struct _debug_thread_info32 {
-	pid_t						pid;
-	pthread_t					tid;
-	_Uint32t					flags;
-	_Uint16t					why;
-	_Uint16t					what;
-	_Uint64t					ip;
-	_Uint64t					sp;
-	_Uint64t					stkbase;
-	_Uint64t					tls;
-	_Uint32t					stksize;
-	_Uint32t					tid_flags;
-	_Uint8t						priority;
-	_Uint8t						real_priority;
-	_Uint8t						policy;
-	_Uint8t						state;
-	_Int16t						syscall;
-	_Uint16t					last_cpu;
-	_Uint32t					timeout;
-	_Int32t						last_chid;
-	sigset_t					sig_blocked;
-	sigset_t					sig_pending;
-	siginfo_t					info;
-	union {
-		struct {
-			pthread_t					tid;
-		}							join;
-		struct {
-			_Int32t						id;
-			_Uintptr32t					sync;
-		}							sync;
-		struct {
-			_Uint32t					nd;
-			pid_t						pid;
-			_Int32t						coid;
-			_Int32t						chid;
-			_Int32t						scoid;
-			_Uint32t           flags; /* BLOCKED_CONNECT_FLAGS_* */
-		}							connect;
-		struct {
-			_Int32t						chid;
-		}							channel;
-		struct {
-			pid_t						pid;
-			_Uintptr32t					vaddr;
-			_Uint32t					flags;
-		}							waitpage;
-		struct {
-			_Uint32t					size;
-		}							stack;
-		struct {
-			pthread_t					tid;
-		}							thread_event;
-		struct {
-			pid_t						child;
-		}							fork_event;
-		_Uint64t						filler[4];
-	}							blocked;
-	_Uint64t					start_time;		/* thread start time in nsec */
-	_Uint64t					sutime;			/* thread system + user running time in nsec */
-	_Uint8t						extsched[8];
-	_Uint64t					nsec_since_block;	/*how long thread has been blocked. 0 for STATE_READY or STATE_RUNNING.
-										  in nsec, but ms resolution. */
-	_Uint64t					reserved2[4];
-}							debug_thread32_t;
 
 typedef struct _debug_thread_info64 {
 	pid_t						pid;
@@ -298,7 +224,7 @@ typedef struct _debug_thread_info64 {
 	_Int16t						syscall;
 	_Uint16t					last_cpu;
 	_Uint32t					timeout;
-	_Int32t						last_chid;
+	_Int32t						last_chid;	/* last_chid is deprecated */
 	sigset_t					sig_blocked;
 	sigset_t					sig_pending;
 	siginfo_t					__info32;
@@ -335,11 +261,18 @@ typedef struct _debug_thread_info64 {
 		struct {
 			pid_t						child;
 		}							fork_event;
+		struct {
+			_Int32t						id;
+			pid_t						notify_pid;
+		}							queue;
+		struct {
+			pthread_t					tid;
+		}							sigwait;
 		_Uint64t						filler[4];
 	}							blocked;
 	_Uint64t					start_time;		/* thread start time in nsec */
 	_Uint64t					sutime;			/* thread system + user running time in nsec */
-	_Uint8t						extsched[8];
+	_Uint8t						extsched[8]; /* Deprecated & unused */
 	_Uint64t					nsec_since_block;	/*how long thread has been blocked. 0 for STATE_READY or STATE_RUNNING.
 										  in nsec, but ms resolution. */
 	union {
@@ -356,7 +289,10 @@ typedef struct _debug_run32 {
 	_Uint32t					flags;
 	pthread_t					tid;
 	sigset_t					trace;
-	sigset_t					hold;
+	union {
+		sigset_t				hold;
+		sigset_t				setsig;
+	};
 	fltset_t					fault;
 	_Uintptr32t					ip;
 }							debug_run32_t;
@@ -365,7 +301,10 @@ typedef struct _debug_run64 {
 	_Uint32t					flags;
 	pthread_t					tid;
 	sigset_t					trace;
-	sigset_t					hold;
+	union {
+		sigset_t				hold;
+		sigset_t				setsig;
+	};
 	fltset_t					fault;
 	_Uintptr32t					__ip32;
 	_Uintptr64t					ip;
@@ -419,7 +358,7 @@ typedef struct _debug_irq64 {
 	unsigned				mask_count;
 	int						id;
 	unsigned				vector;
-	_Uint8t					__event[24];
+	_Uint8t					unused[24];
 	_Uintptr64t				handler; /* const struct sigevent *(*handler)(void *area, int id); */
 	_Uintptr64t				area;
 	struct sigevent			event;
@@ -428,14 +367,14 @@ typedef struct _debug_irq64 {
 typedef struct _debug_timer32 {
 	timer_t					id;
 	unsigned				spare;
-	struct _timer_info32	info;
+	struct _timer_info		info;
 }							debug_timer32_t;
 
 typedef struct _debug_timer64 {
 	timer_t					id;
 	unsigned				spare;
-	struct _timer_info32	__info32;
-	struct _timer_info64	info;
+	struct _timer_info		__info32;
+	struct _timer_info		info;
 }							debug_timer64_t;
 
 typedef struct _debug_channel {

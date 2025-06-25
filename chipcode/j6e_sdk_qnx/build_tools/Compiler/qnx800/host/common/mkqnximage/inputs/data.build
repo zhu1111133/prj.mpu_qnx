@@ -64,7 +64,7 @@ Delete to have /tmp cleaned on boot
 [type=dir acl=u:__SSHD_ID__:x] home/root/.ssh
 home/root/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 
 [uid=__USER1_UID__ gid=__USER1_GID__]
@@ -72,49 +72,49 @@ PATH=__IFS_PATH__:/system/xbin
 [type=dir acl=u:__SSHD_ID__:x] home/user1/.ssh
 home/user1/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__USER2_UID__ gid=__USER2_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/user2
 [type=dir acl=u:__SSHD_ID__:x] home/user2/.ssh
 home/user2/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__USER3_UID__ gid=__USER3_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/user3
 [type=dir acl=u:__SSHD_ID__:x] home/user3/.ssh
 home/user3/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__USER4_UID__ gid=__USER4_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/user4
 [type=dir acl=u:__SSHD_ID__:x] home/user4/.ssh
 home/user4/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__USER5_UID__ gid=__USER5_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/user5
 [type=dir acl=u:__SSHD_ID__:x] home/user5/.ssh
 home/user5/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__USER6_UID__ gid=__USER6_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/user6
 [type=dir acl=u:__SSHD_ID__:x] home/user6/.ssh
 home/user6/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 [uid=__QNXUSER_UID__ gid=__QNXUSER_GID__]
 [type=dir acl=u:__SSHD_ID__:x] home/qnxuser
 [type=dir acl=u:__SSHD_ID__:x] home/qnxuser/.ssh
 home/qnxuser/.ssh/environment = {
 TERM=qansi
-PATH=__IFS_PATH__:/system/xbin
+PATH=__IFS_PATH__:/system/bin
 }
 
 __DEFAULT_PERMISSIONS__

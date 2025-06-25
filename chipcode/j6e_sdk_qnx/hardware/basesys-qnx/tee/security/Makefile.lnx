@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Makefile for hsm driver
+#
+
+obj-$(CONFIG_HSM) += security_drv.o
+security_drv-y += hsm_drv.o optee_version.o
+
+all: FORCE
+	make -C ${OUTPUT_BUILD_DIR}/kernel M=$(PWD) modules
+
+clean:
+	make -C ${OUTPUT_BUILD_DIR}/kernel M=$(PWD) clean
+
+FORCE:

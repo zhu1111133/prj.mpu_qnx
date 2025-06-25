@@ -278,7 +278,7 @@
 #endif
 #if defined(__EXT_UNIX_MISC)
 #define NAME_MAX	511
-#define PATH_MAX	1024
+#define PATH_MAX	__PATH_MAX
 #endif
 
 #if defined(__EXT_POSIX1_199309)		/* Approved 1003.1d D14 */

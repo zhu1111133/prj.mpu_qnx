@@ -31,6 +31,10 @@ struct ratelimit_state {
 #endif
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #define list_for_each_entry(pos, head, member) osal_list_for_each_entry((pos), (head), member)
+#define INIT_LIST_HEAD(list) osal_list_head_init(list)
+#define list_del(entry) osal_list_del(entry)
+#define list_add_tail(_new, head) osal_list_add_tail((_new), (head))
+
 #define poll_wait(...)
 #define poll_table struct poll_table_struct
 
@@ -38,6 +42,7 @@ struct ratelimit_state {
 #define module_param_named(...)
 #define MODULE_PARM_DESC(name, desc)
 #define MODULE_VERSION(...)
+#define module_param_string(...)
 
 // log
 #define pr_debug osal_pr_debug
@@ -73,6 +78,7 @@ struct fifo_##name { union { osal_fifo_t fifo; }; type data[n]; } name
 #define kfifo_in(fifo, buf, n) osal_fifo_in((osal_fifo_t*)(fifo), buf, ((uint32_t)(n)) * sizeof((fifo)->data[0]))
 #define kfifo_is_empty(fifo) osal_fifo_is_empty((osal_fifo_t*)(fifo))
 #define kfifo_out(fifo, buf, n) (osal_fifo_out((osal_fifo_t*)(fifo), buf, ((uint32_t)(n)) * sizeof((fifo)->data[0])) / sizeof((fifo)->data[0]))
+#define kfifo_to_user(fifo, to, len, copied) (osal_fifo_copy_to_user((osal_fifo_t*)(fifo), (to), (len), (copied)))
 
 // pm
 struct dev_pm_ops {
@@ -226,6 +232,8 @@ struct hwspinlock* devm_hwspin_lock_request_specific(struct device *dev, uint32_
 	hwlock->timeout = 500; // unit: ms
 	hwlock->flags = 0;
 
+	hb_hwspinlock_reset(hwlock->lock_id);
+
 	return hwlock;
 }
 
@@ -365,7 +373,6 @@ static inline ssize_t kernel_write(struct file *fp, const void *buf, size_t coun
 #define DMA_BIT_MASK(n) (((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
 static inline int dma_set_coherent_mask(struct device *dev, u64 mask)
 {
-	pr_warn("%s:L%d is not implement\n", __func__, __LINE__);
 	return 0;
 }
 #endif
@@ -378,8 +385,12 @@ static inline int dma_set_coherent_mask(struct device *dev, u64 mask)
 #endif
 
 // public functions
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 extern long simple_strtol(const char *cp, char **endp, unsigned int base);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 extern int32_t rpmsg_chrdev_flush(struct file *file, ...);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 extern int32_t hobot_rpmsg_char_probe_wrap(struct platform_device *pdev);
+extern void memcpy_toio(volatile void __iomem *to, const void *from, long count);
 
 int hobot_mcu_remoteproc_probe_qnx(void);

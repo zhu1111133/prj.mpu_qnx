@@ -18,8 +18,6 @@
 
 #include "camera_mod_common.h"
 #include "camera_sys.h"
-#include "hb_camsys_osal.h"
-#include "hobot_deserial_uapi.h"
 
 #include "cam_config.h"
 
@@ -42,10 +40,8 @@ extern "C" {
 #define DES_LINK_MAP_VC(v, l)	(((uint32_t)(v) >> ((uint32_t)(l) * (uint32_t)4)) & (uint32_t)0x3)
 
 #define DES_LANE_MODE_CPHY_SET	(0x1U << 4U)
-#define DES_LANE_MODE_BYPASS(v)	(((v) >> 9U) & 0x1U)
-#define DES_LANE_MODE_CPHY2(v)	(((v) >> 8U) & 0x1U)
-#define DES_LANE_MODE_COPY(v)	(((v) >> 7U) & 0x1U)
-#define DES_LANE_MODE_MODE(v)	(((v) >> 5U) & 0x3U)
+#define DES_LANE_MODE_COPY(v)	(((v) >> 6U) & 0x1U)
+#define DES_LANE_MODE_MODE(v)	(((v) >> 5U) & 0x1U)
 #define DES_LANE_MODE_CPHY(v)	(((v) >> 4U) & 0x1U)
 #define DES_LANE_MODE_LANE(v)	(((v) >> 0U) & 0x3U)
 /* get phy lane num to use by lane_mode:
@@ -56,7 +52,7 @@ extern "C" {
 		((DES_LANE_MODE_CPHY(v) != 0U) ? \
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : (uint32_t)DES_CPHY_LANE_MAX) : \
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : \
-			 (DES_LANE_MODE_MODE(v) == 1U) ? 2U : 4U))
+			 (DES_LANE_MODE_MODE(v) != 0U) ? 2U : 4U))
 
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
 #define GPIO_NUMBER 6
@@ -70,6 +66,7 @@ extern "C" {
 typedef struct deserial_info_s {
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t index;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t bus_type;
 	uint32_t bus_num;
 	uint32_t deserial_addr;
@@ -97,11 +94,6 @@ typedef struct deserial_info_s {
 	void  *sensor_info[DES_LINK_NUM_MAX];
 	int32_t init_state;
 	camera_pthread_t init_thread_id;
-#ifdef __QNX__
-	camera_pthread_t poll_thread_id;
-	cam_waitqueue_t opu_wq;
-	deserial_op_info_t op;
-#endif
 	int32_t thread_created;
 	uint32_t bus_timeout;
 	uint8_t gmsl_speed[DES_LINK_NUM_MAX];

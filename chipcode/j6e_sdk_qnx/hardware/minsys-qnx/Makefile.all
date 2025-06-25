@@ -31,7 +31,8 @@ all: install
 subdirs:=$(subst /Makefile,,$(wildcard */[Mm]akefile))
 subdirs:=$(filter-out vdsp_fw, $(subdirs))
 clean:
-	$(foreach dir,$(subdirs), $(MAKE) -C$(dir) clean $(NEWLINE))
+	$(foreach dir,$(subdirs), \
+    $(if $(filter optee,$(notdir $(dir))),, $(MAKE) -C$(dir) clean) $(NEWLINE))
 	-$(RM_HOST) -r install/*
 
 install: $(if $(wildcard prebuilt/*),prebuilt)

@@ -37,6 +37,7 @@ struct nmea_parser {
 
 static void nmea_reset(struct nmea_parser *np);
 
+#ifdef __linux__
 static int open_serial_baud(const char *name, tcflag_t baud, int icrnl, int hwfc)
 {
 	struct termios nterm;
@@ -66,7 +67,7 @@ static int open_serial_baud(const char *name, tcflag_t baud, int icrnl, int hwfc
 	nterm.c_cflag |= CREAD;  /* Enable receiver */
 	if (hwfc) {
 		/* Enable RTS/CTS (hardware) flow control */
-		//nterm.c_cflag |= CRTSCTS;
+		nterm.c_cflag |= CRTSCTS;
 	}
 
 	/* Local Modes */
@@ -84,7 +85,7 @@ static int open_serial_baud(const char *name, tcflag_t baud, int icrnl, int hwfc
 int serial_open(const char *name, int bps, int icrnl, int hwfc)
 {
 	tcflag_t baud;
-#if 0
+
 	switch (bps) {
 	case 1200:
 		baud = B1200;
@@ -125,9 +126,10 @@ int serial_open(const char *name, int bps, int icrnl, int hwfc)
 	default:
 		return -1;
 	}
-#endif
+
 	return open_serial_baud(name, baud, icrnl, hwfc);
 }
+#endif
 
 static void nmea_accumulate(struct nmea_parser *np, char c)
 {
@@ -298,7 +300,12 @@ static int open_nmea_connection(const char *serialport, int baud)
 {
 	int fd;
 
+#ifdef __linux__
 	fd = serial_open(serialport, baud, 0, 0);
+#endif
+#ifdef __QNX__
+	fd = open(serialport, O_RDWR | O_NOCTTY);
+#endif
 	if (fd == -1) {
 		pr_err("GPS monitor: failed to open nmea source %s\n", serialport);
 	}
@@ -311,7 +318,12 @@ void *monitor_nmea_status(void *arg)
 	struct pollfd pfd = { -1, POLLIN | POLLPRI };
 	char input[256], *ptr;
 	struct gps_monitor *s = (struct gps_monitor *) arg;
+#ifdef __linux__
 	char uart[20] = "/dev/ttyS1";
+#endif
+#ifdef __QNX__
+	char uart[20] = "/dev/ser1";
+#endif
 	struct timespec rxtime;
 	int cnt, num, parsed, baud = 921600;
 	struct nmea_rmc rmc;
@@ -345,8 +357,11 @@ void *monitor_nmea_status(void *arg)
 		}
 	
 		cnt = read(pfd.fd, input, sizeof(input));
-		if (cnt <= 0) {
+		if (cnt < 0) {
 			pr_err("GPS monitor: failed to read from nmea source\n");
+			continue;
+		}
+		if (!cnt) {
 			continue;
 		}
 		ptr = input;

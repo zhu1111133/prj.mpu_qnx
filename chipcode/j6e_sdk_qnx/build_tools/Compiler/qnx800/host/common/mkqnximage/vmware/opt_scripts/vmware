@@ -10,7 +10,7 @@ function validate() {
 		echo "Don't support $OPT_ARCH on VMWare.  Use '--arch=x86_64'"
 		status=1
 	fi
-	if ! check_dependency lib/dll/pci/pci_hw-Intel_x86.so '--type=vmware requires the "PCI HW Module x86" package'; then
+	if ! check_dependency lib/dll/pci/pci_hw-Intel_x86.so '--type=vmware requires the "Connectivity - PCI HW Module x86" package'; then
 		status=1
 	fi
 	if [ "${OPT_GRAPHICS}" = yes ]; then

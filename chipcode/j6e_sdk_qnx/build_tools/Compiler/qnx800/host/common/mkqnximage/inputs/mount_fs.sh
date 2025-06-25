@@ -53,4 +53,4 @@ else # QNX6
 	mount -t qnx6 -o noatime __SYS_TRUST_OPT__ __SYSTEM_PART_QNX6__ /system __MOUNT_STDERR__
 fi
 
-/system/xbin/cleanup_tmp
+/system/bin/cleanup_tmp

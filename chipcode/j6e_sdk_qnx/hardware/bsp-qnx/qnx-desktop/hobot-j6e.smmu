@@ -82,8 +82,10 @@ device mem:0x35010000/0x10000  use med 3
 
 #MDMAC0
 #device mem:0x2a2e1000/0x10000 use med 5
+device mem:0x2a2e1000/0x10000 use med 0
 
 #MDMAC1
+#device mem:0x2a2f1000/0x10000 use med 0 
 #device mem:0x2a2f1000/0x10000 use med 6
 
 

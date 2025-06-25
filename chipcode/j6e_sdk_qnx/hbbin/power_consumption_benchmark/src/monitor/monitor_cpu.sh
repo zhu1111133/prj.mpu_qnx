@@ -30,7 +30,7 @@ function get_cpu_load () {
 }
 
 function kill_benchmark () {
-    ps | grep cpuloadgen | grep -v grep | awk '{print $1}' |sort -u | while read pid; do
+    pidin | grep cpuloadgen | grep -v grep | awk '{print $1}' |sort -u | while read pid; do
         kill -9 $pid
     done
 }

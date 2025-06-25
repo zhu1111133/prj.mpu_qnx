@@ -14,8 +14,19 @@
 
 #define WWDT_DISABLE					(0U)
 #define WWDT_ENABLE					(1U)
-#define WWDT_DISABLE_STR				("wdt_off")
+#define WWDT_DISABLE_STR				("$wdt_off")
 #define WWDT_ENABLE_STR					("wdt_on")
+
+enum hb_vdsp_notification_type {
+	HB_VDSP_NOTIFICATION_OFFLINE    = 0,
+	HB_VDSP_NOTIFICATION_RUNNING    = 2,
+};
+
+typedef struct hb_vdsp_notification {
+	enum hb_vdsp_notification_type type;
+} hb_vdsp_notification_t;
+
+typedef int32_t (*hb_vdsp_notifier)(int32_t dsp_id, struct hb_vdsp_notification *);
 
 /**
  * @NO{S05E05C01U}
@@ -256,5 +267,47 @@ struct rpmsg_handle *hb_get_rpmsg_handle(int32_t dsp_id);
  * @design
  */
 int32_t hobot_remoteproc_wwdt_enable(int32_t dsp_id, uint32_t enable);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp set notifier
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] notifier: notification handler
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_set_notifier(int32_t dsp_id, hb_vdsp_notifier notifier);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief get notification desc string
+ *
+ * @param[in] notification: notification struct
+ *
+ * @retval "<string>": notification string
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+const char* hobot_remoteproc_vdsp_notification_str(struct hb_vdsp_notification * notification);
 
 #endif /*HOBOT_VDSP_REMOTEPROC_H*/

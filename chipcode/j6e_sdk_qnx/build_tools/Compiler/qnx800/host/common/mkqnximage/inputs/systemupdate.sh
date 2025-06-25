@@ -6,11 +6,11 @@
 QTD_OFFSET=$1
 
 mount -uo exec /dev/shmem
-cp /system/xbin/shutdown /dev/shmem
-cp /system/xbin/slay /dev/shmem
-cp /system/xbin/sleep /dev/shmem
-cp /system/xbin/sync /dev/shmem
-cp /system/xbin/printf /dev/shmem
+cp /system/bin/shutdown /dev/shmem
+cp /system/bin/slay /dev/shmem
+cp /system/bin/sleep /dev/shmem
+cp /system/bin/sync /dev/shmem
+cp /system/bin/printf /dev/shmem
 
 PATH=/dev/shmem:$PATH
 

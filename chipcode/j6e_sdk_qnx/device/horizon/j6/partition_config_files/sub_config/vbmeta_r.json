@@ -1,12 +1,9 @@
 {
 	"vbmeta_recovery": {
 		"components":[],
-		"depends": ["boot"],
+		"depends": ["boot_r"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta_r"
-		],
-		"post_cmd":[
-			"python3 ${SRC_PARTITION_TOOLS_DIR}/kms_sign/script/create_signed_images.py --image_name vbmeta_r --pincode ${SMARTCARD_PINCODE} --oem ${RB_CUSTOMER_NAME} --deploy_path ${TARGET_DEPLOY_DIR} --image_path ${PRODUCT_IMAGE_DIR} --kms_sign ${PART_BUILD_WITH_KMS_KEYS}"
 		],
 		"fs_type": null,
 		"medium": "emmc",

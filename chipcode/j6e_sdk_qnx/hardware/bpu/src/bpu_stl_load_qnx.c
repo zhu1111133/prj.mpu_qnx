@@ -28,25 +28,35 @@
 #define BPU_STL_NAME "libbpu_stl.so.1"
 
 typedef struct platform_device * (*init_t)(void);
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static void* handle;
 struct device *bpu_stl_so_init(void)
 {
 
-    void* handle;
     init_t probe;
 
     struct platform_device *dev;
 
 	osal_pr_info("dlopen and dlsym start, so_file = %s\n", BPU_STL_NAME);
-    handle = dlopen(BPU_STL_NAME, RTLD_NOW );
-    if(handle == NULL)
+    handle = (void *)dlopen(BPU_STL_NAME, RTLD_NOW );
+    if(handle == NULL) {
         printf("find %s failed\n", BPU_STL_NAME);
-    probe = (init_t)dlsym( handle, "bpu_stl_init" );
+        return NULL;
+    }
+    // coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    probe = (init_t)dlsym(handle, "bpu_stl_init" );
 	if(probe == NULL) {
+        dlclose(handle);
 		printf("probe NULL\n");
 		return NULL;
 	}
     dev = (*probe)();
+    if (dev == NULL) {
+        printf("Device initialization failed\n");
+        dlclose(handle);
+        return NULL;
+    }
+
     return &dev->dev;
 
 }

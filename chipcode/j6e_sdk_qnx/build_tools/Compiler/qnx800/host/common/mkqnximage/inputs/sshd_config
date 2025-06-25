@@ -4,4 +4,4 @@ AuthorizedKeysFile	.ssh/authorized_keys
 UsePAM yes
 PermitUserEnvironment yes
 PidFile none
-Subsystem	sftp	/system/xbin/sftp-server
+Subsystem	sftp	/system/bin/sftp-server

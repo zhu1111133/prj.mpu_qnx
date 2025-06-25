@@ -17,6 +17,7 @@ static unsigned char buffer_md5dev[MD5_BUF_LEN] = { 0 };
 /* get dev's md5 hash */
 int MD5Dev(const char *filename, unsigned char hash[16], int32_t garbage)
 {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	int	    file = 0;
 	ssize_t	    len;
 	struct stat file_stat;
@@ -51,6 +52,7 @@ int MD5Dev(const char *filename, unsigned char hash[16], int32_t garbage)
 int MD5DevPart(const char *filename, long int offset, long int checklen,
 	       unsigned char hash[16])
 {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	int			file = 0;
 	long int	len;
 	long int	total_len = 0;

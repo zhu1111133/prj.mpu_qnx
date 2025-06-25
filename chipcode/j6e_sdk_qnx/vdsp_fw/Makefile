@@ -36,5 +36,6 @@ help:
 	@echo  '  VDSP_ID               - vdsp id, default:0'
 	@echo  '  VDSP_BTYPE            - build type: debug,release,releaseO3, default:release'
 	@echo  '  VDSP_TC               - build with testcase, default:yes'
+	@echo  '  VDSP_TC_PATH          - testcase path, default:$(TOP_PATH)/test'
 	@echo  '  VDSP_SW_VERSION       - sw version *.*.*'
 	@echo  '  VDSP_PLATFORM_INIT_BUILTIN_THREADS - builtin platform threads, default:yes'

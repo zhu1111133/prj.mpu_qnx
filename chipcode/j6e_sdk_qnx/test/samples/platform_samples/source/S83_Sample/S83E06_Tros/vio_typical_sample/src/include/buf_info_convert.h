@@ -15,7 +15,7 @@ extern "C" {
 int pym_img_hbplayer_show(void *event, const pym_buffer_v3_t *pym_buf, PYM_LAYER_TYPE enable_layer);
 int normal_img_hbplayer_show(void *event, const hb_vio_buffer_t *normal_buf);
 int pym_layer_img_info_attach(const pym_buffer_v3_t *pym_buf, PYM_LAYER_TYPE enable_layer, address_info_t *info);
-int get_img_info_from_pym(PYM_LAYER_TYPE pym_layer, pym_buffer_v3_t *pym_data, hb_vio_buffer_t *data);
+int get_img_info_from_pym(PYM_LAYER_TYPE pym_layer, const pym_buffer_v3_t *pym_data, hb_vio_buffer_t *data);
 
 #ifdef __cplusplus
 }

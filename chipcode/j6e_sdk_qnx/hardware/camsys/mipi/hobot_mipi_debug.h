@@ -25,7 +25,7 @@ typedef struct mipi_csidbg_call_s {
 	uint32_t count_all;
 	uint32_t error_all;
 	uint32_t count;
-	uint32_t error;
+	uint32_t error_id;
 	uint32_t dmin_ns;
 	uint32_t dmax_ns;
 	uint64_t in_ns;

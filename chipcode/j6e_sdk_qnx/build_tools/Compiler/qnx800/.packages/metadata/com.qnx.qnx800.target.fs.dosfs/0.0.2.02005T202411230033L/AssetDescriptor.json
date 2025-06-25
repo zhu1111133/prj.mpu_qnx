@@ -1,0 +1,161 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.dosfs/0.0.2.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1283",
+      "digestSHA512": "Mo+9uobCxHVfT4VKk3sOygH5WlSLrUTonLUF//kA8TS/xJP9hvlKIvDY+BBmoFGKiXCVaht/Z0cM8pseI1OShw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.dosfs/0.0.2.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "514",
+      "digestSHA512": "JIDYrG/yjsAuz6P/8ERaJYfbkan+9J8p2cQcryfNEFkeqpCjWNfadkhtR/CtHpy/LyNNIlF+7XyRU4cVdPWHNg=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fs_dos.h",
+      "f.subsystem": "Compatibility Filesystems",
+      "runtime": "false",
+      "size": "3601",
+      "digestSHA512": "Mg0/XnHJ+Y0kuRa2gVmfW5EkvI99oTTta36TZiLHMv6GcXa9wk+OKdp5HcErYtJIZZVeAwYBTyvv9cbqS4ugsg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-dos.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "554168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Yfn90XaioxiBXFAWc2P9+iSxBzstrSlgt2g/n2I95ZFjPpbWtWqtMnojgDAcMb0pWz/pHjpGECsscmhIW8szOA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-dos.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "112000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ow/dq4eLgkVFR+DgZL9bnTyZRKzOT3o77qGFSQ07LGHIN1CDQsoujs1v1Ww/Ml0MQOpxR457rQlBoL3IpROgVQ==",
+      "buildID": "d8a44881e49f673624a67f84758d2a45",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-dos.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "553128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4qMxujPEUzjBBTdl/PMY71HVa7KhgSEW1BHrbHjvDOUO7DCnoDLRjiwke+v7ly2vCYRoG6Zmk3OCeag39V+oDQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-dos.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "109608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HhQm6cwSsYggQsdwU2VEofy923Bf0E/YR0APhQJ/EHY6guP31tW4pMdfRN1Zk4nTy37YkZAvX9YhrLITCcgedA==",
+      "buildID": "ccf5ea1c684f7bfd6e622556d69ffb6d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/chkdosfs.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "134688",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PNZWVtPROID/HgUzchrBM2IPnzzUCsuoPBqkT4yRwm7CTy2puOAOx9jnkOBRfHTdoasWNqrFDfQW0nQWXO+blA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/chkdosfs",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "39416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "obq2Ook+tsHehteCqrwG8gBb6a47Qb7BpjkOE/njxW+o/Agbp75bMUiJVXsbjxHJJA3sPVI5NXTIyiW704SwYw==",
+      "buildID": "43a18e8186c6a61e31929daadc916a8b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/chkdosfs.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "135048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Tixl1UKMYOxStyfuC0ftHkIY7In51/0U4MNMve6iynM24ZSXAZ6WO+K0ZFehA9AFSqrkAPCJzfcKuN9/AoUvzQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/chkdosfs",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "40544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "L2ta7ry4witP8gouWGWY574wu57poVAigE+405YZOzcCT8dN5QG3iXe5q6NDIz6lK5WGltEcvua7CYXXd/iD7A==",
+      "buildID": "77a1567ed5a60d200d365ae87177fe14",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/mkdosfs.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "108200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IzEOMDe4mOG/LzkgTcOckVrfTi9xbry2XB6PVeE+7JNrxIEgLufxylgtYxxG9uMuJQ41Mk41EhwQpssZnRWqqA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/mkdosfs",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "31624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NuwA0k7WmPGhywmw/WkKIEM5O0W+YddvrIOSXcHfiAIfZ4JND/+2hrtEeWHlDKFMiCZeBzLCzEpKV9LmvUS6Xg==",
+      "buildID": "94999883e83aa15393c6f5d256eb89d7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/mkdosfs.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "105608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "d4+Kw6dmD9oDu3q+tbLuAIzEh/0KvSw4tTFElAwDLSg3pKJXwiymEwv7ddemQF0gTe6rMdMAOim+osscPgwbnQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/mkdosfs",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ayox0ACGa1qhEGGS1Y1+rqE3xMWsquMykFLx35FxCJ9zWc3DrQbvXvjNZHa4UyqhLZGcNBm4MuRYa22wNVb0NA==",
+      "buildID": "5c06d582fdd338a8010af1b2804a6c8d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.dosfs/0.0.2.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

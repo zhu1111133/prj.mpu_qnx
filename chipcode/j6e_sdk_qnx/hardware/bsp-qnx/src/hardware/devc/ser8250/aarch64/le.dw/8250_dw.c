@@ -19,17 +19,47 @@
 
 #include "proto.h"
 
+void dw8250_clear_fifos(const DEV_8250* const dev)
+{
+    const uintptr_t* const port = dev->port;
+
+    write_8250(port[REG_FC], 0x01);
+    write_8250(port[REG_FC], 0x01 | 0x02 | 0x04);
+    write_8250(port[REG_FC], 0);
+}
+
+void dw8250_reinit_fifos(const DEV_8250* const dev)
+{
+    const uintptr_t* const port = dev->port;
+
+    write_8250(port[REG_FC], dev->fcr);
+}
+
 /* The write to some of the LCR fields is ignored while the uart is busy. */
 static int dw8250_set_lc(const DEV_8250* const dev, unsigned mask, unsigned data)
 {
     const uintptr_t* const port = dev->port;
-    int retries = 500;
+    int retries = 500, busy = 0, wait = 0;
+
+    write_8250(port[REG_MC], read_8250(port[REG_MC]) | 0x10);
+    busy = read_8250(port[REG_USR]) & 0x01;
+    while (busy && wait < 10) {
+        usleep(1000);
+        dw8250_clear_fifos(dev);
+        dw8250_reinit_fifos(dev);
+        busy = read_8250(port[REG_USR]) & 0x01;
+        wait++;
+    }
 
     /* LCR[5] is reserved */
     mask &= ~(1 << 5);
     data &= ~(1 << 5);
 
+    set_port(port[REG_LC], mask, data);
     while(--retries && ((read_8250(port[REG_LC]) & mask) != data)) {
+        usleep(1000);
+        dw8250_clear_fifos(dev);
+        dw8250_reinit_fifos(dev);
         set_port(port[REG_LC], mask, data);
     }
 
@@ -43,6 +73,9 @@ static int dw8250_set_lc(const DEV_8250* const dev, unsigned mask, unsigned data
                 "ser8250: set LC register. Mask=0x%x data=0x%x %s", mask, data, dev->tty.name);
         }
     }
+
+    write_8250(port[REG_MC], read_8250(port[REG_MC]) & ~(0x10));
+
     return (EOK);
 }
 

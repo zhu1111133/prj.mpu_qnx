@@ -58,6 +58,7 @@ static int32_t dump_file_func(struct hobot_idu_dev *idu, struct dc_hw *hw, uint3
 	return ret;
 }
 
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t store_dump_file(void *data, u64 val)
 {
 
@@ -85,6 +86,7 @@ static int32_t store_dump_file(void *data, u64 val)
 	for (i = 0; i < (uint32_t)val; i++) {
 		idu->subnode.cap_end = 0;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01

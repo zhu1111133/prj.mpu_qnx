@@ -21,6 +21,7 @@
  */
 #ifdef __QNX__
 #include "hb_a78_stl_compat.h"
+#include "osal_log_ctx.h"
 #else
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -1576,6 +1577,65 @@ static int32_t a78_clear_cb(void *dev, struct diag_cb_info* cb_info)
 	return 1;
 }
 
+#ifdef __QNX__
+/** @Requirement ID {SYSSW-S61E04C01-0061} */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+static int32_t a78_periodic_check_cb(void *dev, struct diag_cb_info* cb_info) {
+/* Open enable and Close mask */
+	uint32_t mp24_mask;
+	uint32_t mp2_mask;
+	uint32_t i;
+    uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
+	for (i = 0; i < MP4_REG_CNT; i++) {
+		if ((i == MP4_REG_CNT - 1U) || (i == MP4_REG_CNT - 2U)) {
+			regmap_read(g_mp4_regmap, MP24_MASK_START + i * MP24_MASK_GAP, &mp24_mask);
+			if (mp24_mask != 0x200U) {
+				osal_pr_err("CPU mp24_mask STL MASK Wrong! mp24_mask = %d, i = %d\n", mp24_mask, i);
+				*(uint32_t*)&payload[0] = mp24_mask;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+				goto a78_periodic_check_failed;
+			}
+		} else {
+			regmap_read(g_mp4_regmap, MP24_MASK_START + i * MP24_MASK_GAP, &mp24_mask);
+			if (mp24_mask != 0U) {
+				osal_pr_err("CPU mp24_mask STL MASK Wrong! mp24_mask = %d, i = %d\n", mp24_mask, i);
+				*(uint32_t*)&payload[0] = mp24_mask;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+				goto a78_periodic_check_failed;
+			}
+		}
+	}
+
+	regmap_write(g_mp2_regmap, FUSA_PAWD_BASE, FUSA_PAWD_VALUE);
+	for (i = 0; i < MP2_REG_CNT; i++) {
+		if ((i == MP2_REG_CNT - 1U) || (i == MP2_REG_CNT - 2U)) {
+			regmap_read(g_mp2_regmap, MP24_MASK_START + i * MP24_MASK_GAP, &mp2_mask);
+			if (mp2_mask != 0x200U) {
+				osal_pr_err("CPU mp2_mask STL MASK Wrong! mp2_mask = %d, i = %d\n", mp2_mask, i);
+				*(uint32_t*)&payload[0] = mp2_mask;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+				goto a78_periodic_check_failed;
+			}
+		} else {
+			regmap_read(g_mp2_regmap, MP24_MASK_START + i * MP24_MASK_GAP, &mp2_mask);
+			if (mp2_mask != 0U) {
+				osal_pr_err("CPU mp2_mask STL MASK Wrong! mp2_mask = %d, i = %d\n", mp2_mask, i);
+				*(uint32_t*)&payload[0] = mp2_mask;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+				goto a78_periodic_check_failed;
+			}
+		}
+	}
+
+	return 0;
+
+a78_periodic_check_failed:
+	(void)diag_send_event_software_payload(cb_info->module_id, (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+	return DIAG_PERIODIC_CHECK_MASK_INVALID;
+}
+#endif
+
+
 /**
  * @NO{S17E02C01I}
  * @ASIL{B}
@@ -1646,6 +1706,7 @@ static int32_t a78_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	}
 
 	/* mp4 inject error: from top to bottom is for ce must before of */
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	pre_index = MP4_DSU_END;
 	for (index = ERRCODE_BASE + MP4_ERRCODE_SIZE; index > ERRCODE_BASE; index--) {
 		/* Step1: done need self check */
@@ -2028,6 +2089,8 @@ static int32_t hb_a78_stl_probe(struct platform_device *pdev)
 	int32_t ret;
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t index;
+	uint32_t count = 0U;
+	struct device_node *np;
 #ifndef  __QNX__
 	struct cpumask cpu_mask;
 #endif
@@ -2042,8 +2105,14 @@ static int32_t hb_a78_stl_probe(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto exit;
 
-	g_mp4_regmap = syscon_ipc_node_to_regmap(pdev->dev.of_node, 0);
-	g_mp2_regmap = syscon_ipc_node_to_regmap(pdev->dev.of_node, 1);
+
+	for_each_available_child_of_node(pdev->dev.of_node, np) {
+		if (count == 0U)
+			g_mp4_regmap = syscon_tee_node_to_regmap(np);
+		else
+			g_mp2_regmap = syscon_tee_node_to_regmap(np);
+		count++;
+	}
 
 	/* Call init for every core, notice: smp_call_function_many can not execute in local core */
 	a78_stl_init_common();
@@ -2091,7 +2160,11 @@ static int32_t hb_a78_stl_probe(struct platform_device *pdev)
 	register_info->inject_cb		= a78_inject_cb;
 	register_info->selfcheck_cb		= a78_selfcheck_cb;
 	register_info->clear_cb			= a78_clear_cb;
-	register_info->periodic_check_cb	= NULL;
+#ifdef __QNX__
+	register_info->periodic_check_cb	= a78_periodic_check_cb;
+#else
+ 	register_info->periodic_check_cb	= NULL;
+#endif
 	diag_set_stl_location(register_info->module_id, (int8_t)KERNEL_SPACE_STL);
 	DEBUG("diag_set_stl_location success");
 	ret = diag_fusa_func_register(register_info);

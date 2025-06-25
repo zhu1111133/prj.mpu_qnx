@@ -1,0 +1,111 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "vin_node0",
+                "src_out_channel": 0,
+                "destination": "isp_node0",
+                "dst_input_channel": 0
+            }
+        ],
+        "vin_node0": {
+            "cim": {
+                "input": {
+                    "mipi": {
+                        "enable": 1,
+                        "width": 1920,
+                        "height": 1536,
+                        "format": 44,
+                        "vc_index": 0,
+                        "rx_index": 0,
+                        "channels": 1,
+                        "function": {
+                            "enable_frame_id": 1,
+                            "set_init_frame_id": 1,
+                            "enable_pattern": 0
+                        }
+                    },
+                    "ddr_in": {
+                        "rdma_en": 0,
+                        "wstride": 4096,
+                        "buf_num": 6
+                    }
+                },
+                "output": {
+                    "cim_isp": {
+                        "cim_isp_flyby": 0,
+                        "ddr_enable": 1,
+                        "buf_num": 6,
+                        "format": 44,
+                        "pack_mode": 1,
+                        "wstride": 0,
+                        "roi": {
+                            "roi_en": 0,
+                            "roi_x": 0,
+                            "roi_y": 0,
+                            "roi_width": 1920,
+                            "roi_height": 1080
+                        },
+                        "rawds": {
+                            "rawds_en": 0,
+                            "weight_g0": 9,
+                            "weight_g1": 3,
+                            "weight_g2": 3,
+                            "weight_g3": 1
+                        }
+                    },
+                    "cim_pym": {
+                        "cim_pym_flyby": 0
+                    },
+                    "roi": {
+                        "roi_en": 0,
+                        "roi_x": 12,
+                        "roi_y": 12,
+                        "roi_width": 1280,
+                        "roi_height": 720,
+                        "format": 44,
+                        "wstride": 1280
+                    },
+                    "emb": {
+                        "roi": {
+                            "roi_en": 0,
+                            "roi_x": 0,
+                            "roi_y": 0,
+                            "roi_width": 1920,
+                            "roi_height": 1080
+                        },
+                        "emb_en": 0,
+                        "embeded_dependence": 1,
+                        "embeded_width": 1920,
+                        "embeded_height": 2,
+                        "format": 44,
+                        "wstride": 1920
+                    }
+                }
+            }
+        },
+        "isp_node0": {
+            "hw_id": 1,
+            "slot_id": 4,
+            "sched_mode": 1,
+            "hdr_mode": 1,
+            "width": 1920,
+            "height": 1536,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 0,
+            "isp_dma_output_format": 13,
+            "isp_algo_state": 1,
+            "buf_num": 8
+        }
+    }
+}

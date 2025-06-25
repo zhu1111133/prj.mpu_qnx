@@ -10,6 +10,6 @@
 #include <stdint.h>
 #include "hbn_vin_cfg.h"
 
-int32_t vin_node_parser_config(const void *root, void *vin_cfg);
+extern int32_t vin_node_parser_config(const void *root, void *vin_cfg);
 
 #endif //__HBN_VIN_CFG_INTERFACE_H__

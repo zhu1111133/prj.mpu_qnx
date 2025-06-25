@@ -13,8 +13,8 @@ LIBS += ffmedia multimedia
 LIBS += avcodec avformat avutil swresample
 # LIBS += camera vio vpf vpfhl alog
 
-CCFLAGS = -g -DIPC_QNX $(DEFINES)
-CXXFLAGS = -g -DIPC_QNX $(DEFINES)
+CCFLAGS = -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
+CXXFLAGS = -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
 # CFLAGS += -w -O0
 # CXXFLAGS += -w -O0
 
@@ -22,5 +22,12 @@ CXXFLAGS = -g -DIPC_QNX $(DEFINES)
    INSTALL_ROOT_nto = $(PROJECT_ROOT)/../../../../../../../install
    USE_INSTALL_ROOT=1
 ##############################################################
+
+SRC_FILE = $(PROJECT_ROOT)/codec_sample.sh
+DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/codec_sample/bin
+
+POST_INSTALL = \
+    @echo "Copying codec sample script to $(DEST_DIR)"; \
+    cp -r $(SRC_FILE) $(DEST_DIR); \
 
 include $(MKFILES_ROOT)/qtargets.mk
