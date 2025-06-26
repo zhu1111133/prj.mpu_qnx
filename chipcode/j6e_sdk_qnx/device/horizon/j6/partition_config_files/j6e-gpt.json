@@ -16,10 +16,10 @@
 	"HSM_FW": "HSM_FW_common",
 	"HSM_RCA": "HSM_RCA_common",
 	"keyimage": "keyimage_common",
-	"SBL": "SBL_common",
+	"SBL": "SBL_mpc4",
 	"scp": "scp_common",
 	"spl": "spl_common",
-	"MCU": "MCU_common",
+	"MCU": "MCU_mpc4",
 
 	"quickboot": "quickboot_common",
 	"veeprom": "veeprom_common",

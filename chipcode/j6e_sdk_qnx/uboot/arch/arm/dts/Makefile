@@ -1229,7 +1229,8 @@ dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-qemu.dtb \
 			hobot-j6e-starfish-sip.dtb \
 			hobot-j6e-galaxy.dtb \
 			hobot-j6e-brandy.dtb \
-			hobot-j6e-evm.dtb
+			hobot-j6e-evm.dtb \
+			hobot-j6e-mpc4A.dtb
 
 include $(srctree)/scripts/Makefile.dts
 

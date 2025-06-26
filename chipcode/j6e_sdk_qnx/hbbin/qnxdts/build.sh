@@ -58,6 +58,7 @@ function build_dtb () {
 }
 
 function build_dtb_all () {
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-mpc4A.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrixA.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrixB.dts
