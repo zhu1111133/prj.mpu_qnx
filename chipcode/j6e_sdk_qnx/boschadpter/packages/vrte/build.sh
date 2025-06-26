@@ -16,6 +16,8 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/ecu-cfg ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_gateway.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dia-diagnostic-manager ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/etc ${RB_INSTALL_PATH}/opt/vrte/.
