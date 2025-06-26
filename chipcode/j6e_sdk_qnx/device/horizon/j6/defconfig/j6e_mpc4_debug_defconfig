@@ -83,7 +83,7 @@ export COREUTILS_FUNCS="${SRC_CORE_SCRIPTS_DIR}/core-utils.sh"
 # board configuration
 #
 # export QEMU is not set
-export EVM=y
+export MPC4=y
 export HR_BASE_BOARD_TYPE="mpc4"
 export HR_SECURE_CHIP=y
 export HR_TARGET_BIT="64"
