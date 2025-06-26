@@ -13,7 +13,7 @@
         "magic": "HSBL",
         "size": "512k"
     },
-    "SBL_mpc4": {
+    "SBL_recovery_mpc4": {
         "components": [
           "${TARGET_DEPLOY_DIR}/sbl/mpc4_rpu_sbl.bin:512k"
         ],
