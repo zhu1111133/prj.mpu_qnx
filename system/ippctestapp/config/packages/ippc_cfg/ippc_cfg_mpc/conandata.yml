@@ -1,0 +1,5 @@
+# requires:
+#   - ippc/1.1.7@cweet/release
+
+# build_requires:
+#   - sca_configuration/1.1.0@acp/testing

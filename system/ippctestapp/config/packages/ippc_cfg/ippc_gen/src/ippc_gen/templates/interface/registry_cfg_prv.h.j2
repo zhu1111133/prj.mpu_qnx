@@ -1,0 +1,22 @@
+//=============================================================================
+//  C O P Y R I G H T
+//-----------------------------------------------------------------------------
+/// @copyright (c) 2024-{{ current_year }} by Robert Bosch GmbH. All rights reserved.
+//
+//  The reproduction, distribution and utilization of this file as
+//  well as the communication of its contents to others without express
+//  authorization is prohibited. Offenders will be held liable for the
+//  payment of damages. All rights reserved in the event of the grant
+//  of a patent, utility model or design.
+//=============================================================================
+
+//=============================================================================
+/// @file  ippc_cfg_{{config.registry.name|lower}}_prv.h
+//=============================================================================
+
+#ifndef IPPC_CFG_{{config.registry.name|upper}}_PRV_H
+#define IPPC_CFG_{{config.registry.name|upper}}_PRV_H
+
+#define IPPC_CFG_R{{config.registry.name|upper}}_ADDR ({{"0x%x" | format(config.registry.address)}}UL)
+
+#endif //IPPC_CFG_{{config.registry.name|upper}}_PRV_H

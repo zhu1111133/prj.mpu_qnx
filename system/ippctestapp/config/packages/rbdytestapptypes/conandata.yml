@@ -1,0 +1,4 @@
+# requires:
+#   - bit/1.27.1@bosch/stable
+# sources:
+#   url:
