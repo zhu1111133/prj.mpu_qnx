@@ -1061,6 +1061,74 @@ static long hb_wdt_compat_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	case HB_WDT_PROCEED:
 		ret = hb_wdt_proceed(hb_wdt_ptr);
 		break;
+	case WDIOC_KEEPALIVE:
+		pr_info("%s: IOCTL WDIOC_KEEPALIVE function call", hb_wdt_ptr->wdt_name);
+        hb_wdt_restart(hb_wdt_ptr);
+        break;
+    case WDIOC_SETTIMEOUT:
+		pr_info("%s: IOCTL WDIOC_SETTIMEOUT function call", hb_wdt_ptr->wdt_name);
+		if (copy_from_user(&val, userp, sizeof(val))) {
+			ret = -EFAULT;
+			break;
+		}
+		hb_wdt_set_timeout_ms(hb_wdt_ptr, val);
+		pr_info("%s: set timeout to %d ms", hb_wdt_ptr->wdt_name, val);
+        break;
+    case WDIOC_GETTIMEOUT:
+		pr_info("%s: IOCTL WDIOC_GETTIMEOUT function call", hb_wdt_ptr->wdt_name);
+		val = hb_wdt_ptr->hw.timeout;
+		pr_info("%s: get timeout %d ms", hb_wdt_ptr->wdt_name, val);
+		ret = copy_to_user(userp, &val, sizeof(val));
+		break;
+    case WDIOC_GETTIMELEFT:
+		pr_info("%s: IOCTL WDIOC_GETTIMELEFT function call", hb_wdt_ptr->wdt_name);
+		val = hb_wdt_get_timeleft_ms(hb_wdt_ptr);
+		pr_info("%s: get timeleft %d ms", hb_wdt_ptr->wdt_name, val);
+		ret = copy_to_user(userp, &val, sizeof(val));
+		break;
+    case WDIOC_SETOPTIONS:
+		if (copy_from_user(&val, userp, sizeof(val))) {
+			ret = -EFAULT;
+			break;
+		}
+		if (val == WDIOS_DISABLECARD)
+		{
+			pr_info("%s: IOCTL WDIOS_DISABLECARD function call", hb_wdt_ptr->wdt_name);
+			ret = hb_wdt_stop(hb_wdt_ptr);
+		}
+		else if (val == WDIOS_ENABLECARD)
+		{
+			pr_info("%s: IOCTL WDIOS_ENABLECARD function call", hb_wdt_ptr->wdt_name);
+			hb_wdt_set_mode(hb_wdt_ptr, HW_RESET);
+			ret = hb_wdt_start(hb_wdt_ptr);
+		}
+		else
+		{
+			pr_err("%s: IOCTL WDIOC_SETOPTIONS function with invalid flag %d", hb_wdt_ptr->wdt_name, val);
+			ret = -EINVAL;
+		}
+		break;
+    // TODO: For unsupported features, add a corresponding API function call
+	case WDIOC_GETSTATUS:
+		ret = -ENOSYS;
+		(void)pr_err("%s: WDIOC_GETSTATUS is not supported\n", hb_wdt_ptr->wdt_name);
+		break;
+	case WDIOC_GETBOOTSTATUS:
+		ret = -ENOSYS;
+		(void)pr_err("%s: WDIOC_GETBOOTSTATUS is not supported\n", hb_wdt_ptr->wdt_name);
+		break;
+	case WDIOC_GETTEMP:
+		ret = -ENOSYS;
+		(void)pr_err("%s: WDIOC_GETTEMP is not supported\n", hb_wdt_ptr->wdt_name);
+		break;
+	case WDIOC_SETPRETIMEOUT:
+		ret = -ENOSYS;
+		(void)pr_err("%s: WDIOC_SETPRETIMEOUT is not supported\n", hb_wdt_ptr->wdt_name);
+		break;
+	case WDIOC_GETPRETIMEOUT:
+		ret = -ENOSYS;
+		(void)pr_err("%s: WDIOC_GETPRETIMEOUT is not supported\n", hb_wdt_ptr->wdt_name);
+		break;
 	default:
 		ret = -EFAULT;
 		(void)pr_err("%s: %d error cmd\n", hb_wdt_ptr->wdt_name, cmd);

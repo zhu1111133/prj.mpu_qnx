@@ -50,6 +50,7 @@ source "hardware/basesys-qnx/bl31_log/Kconfig.qnx"
 source "hardware/basesys-qnx/ddr_monitor/Kconfig.qnx"
 source "hardware/basesys-qnx/testinitrc/Kconfig"
 source "hardware/basesys-qnx/watchdog/Kconfig.qnx"
+source "hardware/basesys-qnx/watchdog_test/Kconfig.qnx"
 endmenu
 
 
