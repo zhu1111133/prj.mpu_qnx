@@ -1,8 +1,9 @@
 [settings]
 os=Neutrino
+os.version=8.0
 os_build=Linux
 arch=armv8
 arch_build=x86_64
 compiler=qcc
 compiler.version=12.2
-compiler.libcxx=libstdc++11
+compiler.libcxx=cxx

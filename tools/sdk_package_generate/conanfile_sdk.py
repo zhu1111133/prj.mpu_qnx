@@ -20,14 +20,13 @@ class J6ESDKConanfile(ConanFile):
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
-        sdk_root_path = "../../chipcode/j6e_sdk/out/debug-gcc_12.2-64"
+        sdk_root_path = "../../chipcode/j6e_sdk_qnx/"
 
-        self.copy("*.h", dst="hbrootfs/include", src=os.path.join(sdk_root_path, "hbrootfs/include/"), excludes="stl_service.h")
-        self.copy("*.h", dst="hbre/include", src=os.path.join(sdk_root_path, "build/hbre/libipc/libipcfhal/libipcfhal-dev/usr/hobot/include/"))
+        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
         # Only debug build available. Exclude libs for other build_types
         if (self.settings.build_type == "Debug"):
-            self.copy("*.so*", dst="rootfs-dev/usr/lib", src=os.path.join(sdk_root_path, "target/deploy/rootfs-dev/usr/lib/aarch64-linux-gnu/"))
-            self.copy("*.so*", dst="basesystem/lib", src=os.path.join(sdk_root_path, "target/deploy/basesystem/lib/"))
+            self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(sdk_root_path, "out/debug-qnx-64/target/deploy/rootfs/lib/"))
+            self.copy("*.so*", dst="basesystem/lib", src=os.path.join(sdk_root_path, "out/debug-qnx-64/target/deploy/basesystem/lib/"))
         self.copy("conanfile_sdk.py", dst="conan", src=".")
         self.copy("make_sdk_package.sh", dst="conan", src=".")
         self.copy("*", dst="conan/conan_profiles", src="conan_profiles")
@@ -37,13 +36,12 @@ class J6ESDKConanfile(ConanFile):
         self.cpp_info.set_property("cmake_target_name", "j6e_sdk::j6e_sdk")
 
         self.cpp_info.includedirs = [
-            "hbrootfs/include",
-            "hbre/include",
+            "install/usr/include",
         ]
 
         if (self.settings.build_type == "Debug"):
             self.cpp_info.libdirs = [
-                "rootfs-dev/usr/lib",
+                "target/deploy/rootfs/lib",
                 "basesystem/lib"
             ]
 
