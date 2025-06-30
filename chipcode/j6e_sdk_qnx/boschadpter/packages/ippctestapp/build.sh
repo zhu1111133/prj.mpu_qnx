@@ -4,6 +4,9 @@ echo "Build ippctestapp package..."
 
 . core-utils.sh
 
+TARGET_COMP_NAME="ippctestapp"
+TARGET_COMP_DIR="/opt"
+
 function setup_env() {
 	echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
 
@@ -15,58 +18,87 @@ function setup_env() {
 	set_out_path
 }
 
+function clean() {
+	echo "Clean the build directory..."
+    rm -rf ${OUT_DIR}
+
+	if [ -d ./_log ];then
+        rm -rf ./_log
+    fi
+}
+
+# function make_deb() {
+# 	local DEB_TYPE=$1
+# 	local TARGET_DIR="${OUT_DIR}/${MODULE_NAME}-${DEB_TYPE}"
+
+#     if [ -d ${TARGET_DIR} ]; then
+#         rm -rf ${TARGET_DIR}
+#     fi
+
+#     if [ "${HB_PKG_IPPCTESTAPP}" == "y" ]; then
+
+#         mkdir -p ${TARGET_DIR}/lib/systemd/system/
+#         mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/lib/
+# 		mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/bin/
+# 		mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/etc/
+
+#         # cp -rf $SRC_DIR/DEBIAN $TARGET_DIR
+#         # cp $SRC_DIR/asw.service ${TARGET_DIR}/lib/systemd/system/.
+# 		# cp $SRC_DIR/asw.timer ${TARGET_DIR}/lib/systemd/system/.
+
+#         # cp asw_stop.sh ${TARGET_DIR}/opt/app/asw/etc/.
+#         # cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${TARGET_DIR}/opt/app/asw/etc/startup.sh
+
+# 	    mk_deb_package.py --name ${MODULE_NAME} \
+#                 --pkg_type ${DEB_TYPE} \
+#                 --control ${SRC_DIR}/DEBIAN/control \
+#                 --ori_dir ${TARGET_DIR} \
+#                 --out_dir ${PRODUCT_DEB_DIR}
+#     fi
+# }
+
 function make_deb() {
 	local DEB_TYPE=$1
-	local TARGET_DIR="${OUT_DIR}/${MODULE_NAME}-${DEB_TYPE}"
+	local TARGET_DIR="${OUT_DIR}/${TARGET_COMP_NAME}_${DEB_TYPE}"
 
-    if [ -d ${TARGET_DIR} ]; then
-        rm -rf ${TARGET_DIR}
-    fi
+	mkdir -p ${TARGET_DIR}${TARGET_COMP_DIR}
+	cp -rf ${OUT_DIR}/_bin_linux_ubuntu_${RB_TARGET_ARCHITECTURE}${TARGET_COMP_DIR}/* ${TARGET_DIR}${TARGET_COMP_DIR}
 
-    if [ "${HB_PKG_IPPCTESTAPP}" == "y" ]; then
-
-        mkdir -p ${TARGET_DIR}/lib/systemd/system/
-        mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/lib/
-		mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/bin/
-		mkdir -p ${TARGET_DIR}/opt/app/ippctestapp/etc/
-
-        # cp -rf $SRC_DIR/DEBIAN $TARGET_DIR
-        # cp $SRC_DIR/asw.service ${TARGET_DIR}/lib/systemd/system/.
-		# cp $SRC_DIR/asw.timer ${TARGET_DIR}/lib/systemd/system/.
-
-        # cp asw_stop.sh ${TARGET_DIR}/opt/app/asw/etc/.
-        # cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${TARGET_DIR}/opt/app/asw/etc/startup.sh
-
-	    mk_deb_package.py --name ${MODULE_NAME} \
+	mk_deb_package.py --name ${TARGET_COMP_NAME} \
                 --pkg_type ${DEB_TYPE} \
-                --control ${SRC_DIR}/DEBIAN/control \
+                --control ${OUT_DIR}/DEBIAN/control \
                 --ori_dir ${TARGET_DIR} \
                 --out_dir ${PRODUCT_DEB_DIR}
-    fi
 }
 
+function post_build() {
+	echo "Start install IPPCTESTAPP"
+	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/
 
-function install_service() {
-	echo "Install service files ..."
+	echo "TARGET_DEPLOY_DIR: ${TARGET_DEPLOY_DIR}"
 
-	SRC_DIR=`pwd`
+	cp -rf ${OUT_DIR}/_bin_qnx8_$RB_TARGET_ARCHITECTURE/bin/* ${RB_INSTALL_PATH}/opt/app/
 
-	echo "PRODUCT_DEB_DIR: ${PRODUCT_DEB_DIR}"
-	export MODULE_NAME="ippctestapp"
+	echo "RB_INSTALL_PATH: ${RB_INSTALL_PATH}"
 
-	make_deb "runtime"
-	make_deb "dev"
+	echo "RB_TARGET_ARCHITECTURE: ${RB_TARGET_ARCHITECTURE}"
+	echo "VRTEB_ARCH: ${VRTEB_ARCH}"
 }
+
+# function install_service() {
+# 	echo "Install service files ..."
+
+# 	SRC_DIR=`pwd`
+
+# 	echo "PRODUCT_DEB_DIR: ${PRODUCT_DEB_DIR}"
+# 	export MODULE_NAME="ippctestapp"
+
+# 	make_deb "runtime"
+# 	make_deb "dev"
+# }
 
 function build_all()
 {
-    # echo "Start building all ..."
-    # #env
-    # echo "ROOT_CUSTOMER_PATH=$ROOT_CUSTOMER_PATH"
-    # echo "OUT_DIR=$OUT_DIR"
-    # TARGET_ARCHITECTURE=$RB_TARGET_ARCHITECTURE
-
-	# vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a linux_ubuntu_$RB_TARGET_ARCHITECTURE --cb -DUSE_WOLFSSL_LIC_AVAILABLE=OFF
 
     echo "Start building all ..."
 
@@ -79,11 +111,11 @@ function build_all()
 	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
 }
 
-function clean()
-{
-	echo "Clean the build ..."
-    rm -rf $OUT_DIR
-}
+# function clean()
+# {
+# 	echo "Clean the build ..."
+#     rm -rf $OUT_DIR
+# }
 
 setup_env
 
@@ -94,7 +126,8 @@ if [ "$cmd" = "clean" ]; then
 elif [ "$cmd" = "all" ]; then
 	echo "Start to build"
 	build_all
-	install_service
+	# install_service
+	post_build
 else
 	echo "Nothing happended"
 fi
