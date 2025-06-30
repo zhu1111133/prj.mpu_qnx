@@ -53,6 +53,9 @@
 
 	secpolgenerate
 
+	on -w /dev/shmem /bin/pinctrl.sh &
+	waitfor /dev/shmem/ufs_pinmux.done
+
 	#######################################################################
 	## INITRC
 	#######################################################################
@@ -61,6 +64,11 @@
 	reopen /dev/ser2
 
 	waitfor /dev/service_ctl 10
+
+	eth_ip_cfg
+	start_sshd
+	prepare_dhcpcd &
+	defaultip.sh
 
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
@@ -293,6 +301,7 @@ fi
 [uid=0 gid=0 perms=755] /sbin/prepare_dhcpcd=../../../install/etc/eth/prepare_dhcpcd.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
 [uid=0 gid=0 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
+[uid=0 gid=0 perms=755] /usr/sbin/defaultip.sh = ../../../install/etc/eth/defaultip.sh
 
 [uid=0 gid=0 perms=755] /usr/sbin/ptpd2=../../../install/aarch64le/sbin/ptpd2
 
@@ -575,6 +584,7 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/testinitrc=../../../install/aarch64le/sbin/testinitrc
 [uid=0 gid=0 perms=755] /bin/bash=../../../install/aarch64le/bin/bash
+[uid=0 gid=0 perms=744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
 
 
 ## UFS
