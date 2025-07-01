@@ -104,14 +104,14 @@
 	};
 };
 
-&cam_port0{
-	status = "okay";
-	io-ext-reset-hog {
-		gpio-hog;
-		gpios = <7 GPIO_ACTIVE_HIGH>;
-		output-high;
-		line-name = "io-ext-reset";
-	};
+&peri_port1{
+    status = "okay";
+    io-ext-reset-hog {
+        gpio-hog;
+        gpios = <5 GPIO_ACTIVE_HIGH>;
+        output-high;
+        line-name = "io-ext-reset";
+    };
 };
 
 &hobot_pcie_rc0 {
@@ -136,43 +136,11 @@
 
 &i2c5 {
 	status = "okay";
-	gpio_exp_74: gpio@74 {
+	gpio_exp_77: gpio@77 {
 		compatible = "ti,tca9539";
-		reg = <0x74>;
+		reg = <0x77>;
 		gpio-controller;
 		#gpio-cells = <2>;
-		// interrupt-controller;
-		// interrupt-parent = <&peri_port1>;
-		// interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
-		io-gps-reset {
-			gpio-hog;
-			gpios = <13 GPIO_ACTIVE_HIGH>;
-			output-low;
-			line-name = "io-gps-reset";
-		};
-		io-sgmii1phy-reset {
-			gpio-hog;
-			gpios = <12 GPIO_ACTIVE_HIGH>;
-			output-low;
-			line-name = "io-sgmii1phy-reset";
-		};
-
-		io-ser-reset0 {
-			gpio-hog;
-			gpios = <7 GPIO_ACTIVE_HIGH>;
-			output-high;
-			line-name = "io-ser-reset0";
-		};
-	};
-	gpio_exp_20: gpio@20 {
-		compatible = "ti,tca6408";
-		reg = <0x20>;
-		gpio-controller;
-		#gpio-cells = <2>;
-		// interrupt-controller; /* mark the node as interrupt-controller */
-		interrupt-parent = <&cam_gpio0>;
-		// // #interrupt-cells=<2>; /* pin number and flags */
-		interrupts = <6 IRQ_TYPE_EDGE_FALLING>;
 	};
 };
 
