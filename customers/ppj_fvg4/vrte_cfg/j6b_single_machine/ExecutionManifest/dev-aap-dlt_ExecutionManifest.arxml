@@ -115,7 +115,7 @@
                       <ARGUMENT>-t</ARGUMENT>
                     </PROCESS-ARGUMENT>
                     <PROCESS-ARGUMENT>
-                      <ARGUMENT>/data</ARGUMENT>
+                      <ARGUMENT>/data/</ARGUMENT>
                     </PROCESS-ARGUMENT>
                   </PROCESS-ARGUMENTS>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
