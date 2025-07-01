@@ -59,17 +59,6 @@ function build_dtb () {
 
 function build_dtb_all () {
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-mpc4A.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrixA.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrixB.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix-sip.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix-sipA.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-starfish-sip.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix-sipB.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-evm.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-galaxy.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-matrix-galaxy.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-brandy.dts
 }
 
 function all()
