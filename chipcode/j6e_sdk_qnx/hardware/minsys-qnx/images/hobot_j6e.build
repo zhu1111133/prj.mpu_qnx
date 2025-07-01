@@ -858,7 +858,9 @@ export HOSTNAME=Neutrino
 export TMPDIR=/tmp
 export LOGNAME=root
 export BMEM_CACHEABLE=true
-export PS1='$(whoami)@hobot:$(pwd)# '
+export BOARDID=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/adc_boardid`
+export BOARDNAME=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/hw_name`
+export PS1='$(whoami)@$BOARDNAME:$(pwd)# '
 export LOGLEVEL=3
 export QH_LOG_CONFIG_CTX=all:slog2=info
 export QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"
