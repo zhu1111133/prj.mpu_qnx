@@ -76,6 +76,10 @@
                       <KEY>PROCESSIDENTIFIER</KEY>
                       <VALUE>rb_exmd</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>DLT_PIPE_DIR</KEY>
+                      <VALUE>/data/</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <TIMEOUT>
                     <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>

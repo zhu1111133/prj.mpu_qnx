@@ -105,6 +105,10 @@
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/ucm-pkgmanager/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <PROCESS-ARGUMENTS>
                         <PROCESS-ARGUMENT>
