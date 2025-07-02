@@ -86,6 +86,7 @@ stages:
               mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
               touch ~/.flexlmrc
               echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+              cat ~/.qnx/license/licenses
             displayName: 'Download QNX license'
 
           - script: |
