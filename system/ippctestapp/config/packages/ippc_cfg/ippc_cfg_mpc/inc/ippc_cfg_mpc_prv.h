@@ -17,7 +17,7 @@
 #ifndef IPPC_CFG_MPC_PRV_H
 #define IPPC_CFG_MPC_PRV_H
 
-#define IPPC_CFG_RMPC_ADDR (0x0C9A4000UL)
-//uint32_t Ippc_RegistryAddr_u32 __attribute__((section(".ippc_registryAddr")));
+#define IPPC_CFG_RMPC_ADDR (0xB8000000UL)
+
 
 #endif //IPPC_CFG_MPC_PRV_H
