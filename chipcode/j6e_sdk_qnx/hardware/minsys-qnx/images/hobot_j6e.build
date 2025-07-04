@@ -53,9 +53,6 @@
 
 	secpolgenerate
 
-	on -w /dev/shmem /bin/pinctrl.sh &
-	waitfor /dev/shmem/ufs_pinmux.done
-
 	#######################################################################
 	## INITRC
 	#######################################################################
@@ -73,6 +70,9 @@
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
 	pfctl -e
+
+	on -w /dev/shmem /bin/pinctrl.sh &
+	waitfor /dev/shmem/ufs_pinmux.done
 
 	[+session] ksh &
 
