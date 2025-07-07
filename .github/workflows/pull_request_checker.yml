@@ -1,0 +1,66 @@
+name: Check Docs or Markdown Changes
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'  # Trigger on changes in the docs folder
+      - '**/*.md'  # Trigger on any .md file changes
+      - 'doc/**'
+      - 'arch/doc/**'
+      - '.github/**'
+      - '.vscode/*'
+      - '.dockerignore'
+      - '.gitignore'
+      - 'CODEOWNERS'
+  workflow_dispatch:
+
+jobs:
+  check-docs-changes:
+    runs-on: cx-mpc4
+    steps:
+      # Checkout the repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Fetch all history for comparison
+
+      # Check changed files in the pull request
+      - name: Check changed files
+        id: check-files
+        run: |
+          # Get the list of changed files in the pull request
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}..origin/${{ github.head_ref }})
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          # Initialize flag
+          ONLY_DOCS_OR_MD=true
+
+          # Check each changed file
+          for FILE in $CHANGED_FILES; do
+            # Check if file is in docs/ or has .md extension
+            if [[ "$FILE" != docs/* && "$FILE" != *.md && "$FILE" != doc/* && "$FILE" != arch/doc/* && "$FILE" != .github/* && "$FILE" != .vscode/* && "$FILE" != .gitignore && "$FILE" != .dockerignore && "$FILE" != CODEOWNERS ]]; then
+              echo "Non-docs or non-.md file detected: $FILE"
+              ONLY_DOCS_OR_MD=false
+            fi
+          done
+
+          # Set output variable
+          echo "ONLY_DOCS_CHANGES=$ONLY_DOCS_OR_MD" >> $GITHUB_OUTPUT
+      # Set GitHub PR status for MPC4.prj.mcu_bsw.PR
+      - name: Set PR status
+        if: steps.check-files.outputs.ONLY_DOCS_CHANGES == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          curl -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://github.boschdevcloud.com/api/v3/repos/${{ github.repository }}/statuses/${{ github.event.pull_request.head.sha }} \
+            -d '{
+              "state": "success",
+              "context": "MPC4.prj.mcu_bsw.PR",
+              "description": "Only docs or .md files changed. No build required.",
+              "target_url": "https://github.boschdevcloud.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }'
