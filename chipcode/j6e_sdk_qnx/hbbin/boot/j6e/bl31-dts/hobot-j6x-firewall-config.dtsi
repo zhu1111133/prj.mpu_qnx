@@ -335,8 +335,8 @@
 				read-disable-ids = <MASTER_ID_MCU_ALL>;
 				write-disable-ids = <MASTER_ID_MCU_ALL>;
 			};
-			r52_disable_region4@b8000800 {
-				reg = <0x0 0xb8000800 0x0 0x16fff800>;
+			r52_disable_region4@b8001000 {
+				reg = <0x0 0xb8001000 0x0 0x16fff000>;
 				security_cfg = <0x0>;
 				/* disable all mcu masters */
 				read-disable-ids = <MASTER_ID_MCU_ALL>;
