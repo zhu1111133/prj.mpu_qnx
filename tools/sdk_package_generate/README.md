@@ -1,15 +1,13 @@
-Initial execution is also [documented in ticket](https://rb-tracker.bosch.com/tracker08/browse/MPCGIV-1282?focusedId=9270120&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-9270120)
-
 # How to build
-To generate SDK package run build as documented [here](https://rb-tracker.bosch.com/tracker08/browse/MPCGIV-598?focusedId=9166072&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-9166072).<br>
-1. Build is executed from terminal (not in DevContainer as not completely set up).<br>
---> absolute symbolic links are created based on local file system <br>
-2. Replace absolute symbolic links by relative links<br>
---> command executed from terminal in folder `chipcode/j6e_sdk/out/debug-gcc_12.2-64/hbrootfs/include`):<br>
---> command: `find . -type l -exec ln -sfr {} . \;`
+To generate SDK package run build for debug and release.<br>
+Build is executed from terminal (not in DevContainer as not completely set up).<br>
+1. Run debug build:<br>
+./build.sh -P jetour_qnx<br>
+2. Run release build:<br>
+./build.sh -P jetour_qnx -t release<br>
 # Generate and upload Conan packages
 To generate and upload Conan packages use Conan installation in MPU DevContainer
-1. Set new version number in conanfile_sdk.py
+1. Set new version number in conanfile_sdk.py (shall match version used for upload of packages)
 2. Execute: `./make_sdk_package.sh`
-3. Upload packages: `conan upload -r mpc4-conan-temp-local --all J6ESDK/9.3.0@horizon/release`
+3. Upload packages: `conan upload -r mpc4-conan-temp-local --all J6ESDK/12.3.0@horizon/release`
 
