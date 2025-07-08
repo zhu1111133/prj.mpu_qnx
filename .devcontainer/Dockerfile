@@ -13,6 +13,14 @@ ARG DockerGID=1984
 # needed because some base images run with a non privileged user
 USER root
 
+# setup time zone for ubuntu
+ENV \
+    # Configure machine encoding
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    # some packages need timezone information
+    TZ="Europe/Berlin"
+
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 

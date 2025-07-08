@@ -18,7 +18,7 @@ _THEME_OPTIONS = {
         # supports only sphinx<7 (as of 07/2023)
         "show_navbar_depth": 1,
         "collapse_navigation": True,
-        "repository_url": "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw",
+        "repository_url": "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx",
         "use_repository_button": True,
         "use_edit_page_button": True,
         "repository_branch": "main",
@@ -39,7 +39,7 @@ _THEME_OPTIONS = {
         "icon_links": [
             {
                 "name": "GitHub",
-                "url": "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw",
+                "url": "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx",
                 "icon": "fa-brands fa-square-github",
                 "type": "fontawesome",
             }

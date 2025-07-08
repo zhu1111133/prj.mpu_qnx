@@ -47,7 +47,7 @@ jobs:
 
           # Set output variable
           echo "ONLY_DOCS_CHANGES=$ONLY_DOCS_OR_MD" >> $GITHUB_OUTPUT
-      # Set GitHub PR status for MPC4.prj.mcu_bsw.PR
+      # Set GitHub PR status for MPC4.prj.mpu_qnx.PR
       - name: Set PR status
         if: steps.check-files.outputs.ONLY_DOCS_CHANGES == 'true'
         env:
@@ -60,7 +60,7 @@ jobs:
             https://github.boschdevcloud.com/api/v3/repos/${{ github.repository }}/statuses/${{ github.event.pull_request.head.sha }} \
             -d '{
               "state": "success",
-              "context": "MPC4.prj.mcu_bsw.PR",
+              "context": "MPC4.prj.mpu_qnx.PR",
               "description": "Only docs or .md files changed. No build required.",
               "target_url": "https://github.boschdevcloud.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             }'
