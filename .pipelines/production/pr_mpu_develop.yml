@@ -88,8 +88,7 @@ stages:
             displayName: "Docker registry login"
 
           - script: |
-              alias sde='.devcontainer/initialize-command.sh && docker compose build --pull dev-env && docker compose run --rm dev-env ".devcontainer/post-start-command.sh && \$0"'
-              sde
+              .devcontainer/initialize-command.sh && docker compose build --pull dev-env && docker compose run --rm dev-env ".devcontainer/post-start-command.sh && \$0"
             displayName: Start Docker container
             env:
               ARTIFACTORY_TOKEN: $(technical-user-token-bdc-artifactory)
