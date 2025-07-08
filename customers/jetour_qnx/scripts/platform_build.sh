@@ -10,10 +10,10 @@ platform_setup()
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6e_sdk_qnx
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    if [ "$BUILD_TYPE"=="$DEBUG" ]; then
+    if [ "$BUILD_TYPE" = "debug" ]; then
         make CHIP_DIR=j6 j6e_midtrim_debug_defconfig
-    elif [ "$BUILD_TYPE"=="$REL" ]; then
-        make CHIP_DIR=j6 j6e_release_defconfig
+    elif [ "$BUILD_TYPE" = "release" ]; then
+        make CHIP_DIR=j6 j6e_midtrim_release_defconfig
     fi
 
     if [ -n "${QTD_STATUS}" ] && [ "${QTD_STATUS}" = "enable" ]; then
