@@ -16,7 +16,7 @@ import os
 
 class J6ESDKConanfile(ConanFile):
     name = "J6ESDK"
-    version = "9.3.0"
+    version = "12.3.0"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
@@ -25,8 +25,13 @@ class J6ESDKConanfile(ConanFile):
         self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
         # Only debug build available. Exclude libs for other build_types
         if (self.settings.build_type == "Debug"):
-            self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(sdk_root_path, "out/debug-qnx-64/target/deploy/rootfs/lib/"))
-            self.copy("*.so*", dst="basesystem/lib", src=os.path.join(sdk_root_path, "out/debug-qnx-64/target/deploy/basesystem/lib/"))
+            libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
+        elif (self.settings.build_type == "Release"):
+            libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
+        else:
+            raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
+        self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"))
+        self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
         self.copy("conanfile_sdk.py", dst="conan", src=".")
         self.copy("make_sdk_package.sh", dst="conan", src=".")
         self.copy("*", dst="conan/conan_profiles", src="conan_profiles")
@@ -39,25 +44,24 @@ class J6ESDKConanfile(ConanFile):
             "install/usr/include",
         ]
 
-        if (self.settings.build_type == "Debug"):
-            self.cpp_info.libdirs = [
-                "target/deploy/rootfs/lib",
-                "basesystem/lib"
-            ]
+        self.cpp_info.libdirs = [
+            "target/deploy/rootfs/lib",
+            "basesystem/lib"
+        ]
 
-            # Syntax: "alog" -> "libalog.so"
-            #self.cpp_info.libs = tools.collect_libs(self)
-            self.cpp_info.libs = [
-                "alog",
-                "cam",
-                "hbmem",
-                "hbplayer",
-                "vio",
-                "vpf",
-                "cjson",
-                "gdcbin",
-                "hbipcfhal",
-                "jsoncpp"
-            ]
+        # Syntax: "alog" -> "libalog.so"
+        #self.cpp_info.libs = tools.collect_libs(self)
+        self.cpp_info.libs = [
+            "alog",
+            "cam",
+            "hbmem",
+            "hbplayer",
+            "vio",
+            "vpf",
+            "cjson",
+            "gdcbin",
+            "hbipcfhal",
+            "jsoncpp"
+        ]
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
