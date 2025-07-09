@@ -70,8 +70,3 @@ source "boschadpter/packages/secm/Kconfig"
 
 endmenu
 
-menu "rb_mt"
-
-source "boschadpter/packages/rb_mt/Kconfig"
-
-endmenu
