@@ -13,7 +13,6 @@
 	<project groups="platform" name="doc" path="doc" remote="platform-adcc-hr" revision="rb-platform-adcc-hr-common-maindev"/>
 	<project groups="platform" name="system/dvdiagcmd" path="system/dvdiagcmd" remote="platform-adcc" revision="rb-platform-adcc-hw_monitor-maindev"/>
 	<project groups="platform" name="system/prd" path="system/prd" remote="platform-adcc" revision="rb-platform-adcc-prd-maindev"/>
-	<project groups="platform" name="system/rb_mt" path="system/rb_mt" remote="platform-adcc" revision="rb-platform-adcc-bsw_middleware-maindev"/>
 	 <project groups="platform" name="tools" path="tools" remote="platform-adcc" revision="rb-platform-adcc-swupdate_tools-qnx-v0.3.0-maindev"/>
 	<project groups="platform-qnx" remote="platform-adcc" name="mcubin" path="mcubin_qnx" revision="rb-platform-adcc-common-qnx-v0.3.0-maindev"/>
 	<!--project groups="platform-linux" remote="platform-adcc" name="mcubin" path="mcubin" revision="rb-platform-adcc-common-v0.8.0-maindev"/-->

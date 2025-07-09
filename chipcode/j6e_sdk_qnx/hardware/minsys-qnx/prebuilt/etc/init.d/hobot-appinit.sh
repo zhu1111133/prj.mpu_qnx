@@ -20,7 +20,5 @@ fi
     bash -x $VRTE_SCRIPT
 ) &
 
-if [ -f /opt/rbmt/bin/Exe_rbMT ]; then
-    /opt/rbmt/bin/Exe_rbMT -g &
-fi
+
 
