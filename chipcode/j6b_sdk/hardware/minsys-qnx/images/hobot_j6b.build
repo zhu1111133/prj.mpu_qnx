@@ -772,6 +772,9 @@ libiconv.so.1
 [type=link] /usr/bin/xxd=/usr/bin/toybox
 [type=link] /usr/bin/yes=/usr/bin/toybox
 [type=link] /usr/bin/zcat=/usr/bin/toybox
+[type=link] /sbin/reboot=/sbin/shutdown
+[type=link] /data=/userdata/data
+[type=link] /run=/userdata/data
 
 
 
