@@ -894,6 +894,7 @@ libiconv.so.1
 [type=link] /usr/bin/zcat=/usr/bin/toybox
 [type=link] /sbin/reboot=/sbin/shutdown
 [type=link] /data=/userdata/data
+[type=link] /run=/userdata/data
 
 
 # Create a profile so telnet sessions will get environment variables
