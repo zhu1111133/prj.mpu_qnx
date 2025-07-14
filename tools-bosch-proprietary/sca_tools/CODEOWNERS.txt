@@ -12,7 +12,6 @@
 **/system/logServer/** @logServer
 **/system/prd/** @prd
 **/system/psis/** @psis
-**/system/rb_mt/** @rb_mt
 **/system/security/** @security
 **/system/swupdate/** @swupdate
 **/system/thermal/** @thermal

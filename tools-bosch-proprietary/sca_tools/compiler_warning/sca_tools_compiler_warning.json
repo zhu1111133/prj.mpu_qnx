@@ -33,7 +33,6 @@
         "system/lcm/platform/tests/",
         "system/lcm/platform/tools/",
         "system/logServer/test/",
-        "system/rb_mt/",
         "system/security/platform/Security_Manager/SecManagerClient",
         "system/swupdate/3rdparty/",
         "system/swupdate/prebuild/",

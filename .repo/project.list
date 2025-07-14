@@ -170,7 +170,6 @@ system/lcm/platform
 system/logServer
 system/prd
 system/psis
-system/rb_mt
 system/rtsp
 system/security/jetour
 system/security/platform
