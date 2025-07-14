@@ -123,23 +123,6 @@
                       <GRANT-REFS>
                         <GRANT-REF DEST="COM-FIND-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutIDSM_find_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOut_IDSM_field_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Controller_Skel_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Controller_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Agent_01_Skel_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Agent_01_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutController_Skel_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_StopUpdateSession_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor_OfferServiceGrant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor_initMonitor_MethodGrant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor_handleControlDtcStatusChanged_MethodGrant</GRANT-REF>
@@ -254,6 +237,23 @@
                         <GRANT-REF DEST="COM-METHOD-GRANT">/xAAP/diag/CommunicationDeployment/STM_PlatformFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor_handleControlDtcStatusChanged_MethodGrant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/xAAP/diag/CommunicationDeployment/STM_PlatformFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor_getMonitorFaultDetectionCounter_MethodGrant</GRANT-REF>
                         <GRANT-REF DEST="COM-EVENT-GRANT">/xAAP/diag/CommunicationDeployment/STM_PlatformFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor_m_monitorAction_FieldGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Controller_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Controller_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Agent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Agent_01_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutController_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_StopUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
                       </GRANT-REFS>
                       <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
                     </IAM-MODULE-INSTANTIATION>

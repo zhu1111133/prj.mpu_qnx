@@ -115,17 +115,13 @@
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                       <VALUE>/opt/vrte/usr/etc/ecy-cfg/processes/rb_stm_shutdown_os</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
-                    <TAG-WITH-OPTIONAL-VALUE>
-                      <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/data/</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <PROCESS-ARGUMENTS>
                     <PROCESS-ARGUMENT>
                       <ARGUMENT>-s</ARGUMENT>
                     </PROCESS-ARGUMENT>
                     <PROCESS-ARGUMENT>
-                      <ARGUMENT>-qnx</ARGUMENT>
+                      <ARGUMENT>-linux</ARGUMENT>
                     </PROCESS-ARGUMENT>
                   </PROCESS-ARGUMENTS>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
@@ -150,17 +146,13 @@
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                       <VALUE>/opt/vrte/usr/etc/ecy-cfg/processes/rb_stm_restart_os</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
-                    <TAG-WITH-OPTIONAL-VALUE>
-                      <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/data/</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <PROCESS-ARGUMENTS>
                     <PROCESS-ARGUMENT>
                       <ARGUMENT>-r</ARGUMENT>
                     </PROCESS-ARGUMENT>
                     <PROCESS-ARGUMENT>
-                      <ARGUMENT>-qnx</ARGUMENT>
+                      <ARGUMENT>-linux</ARGUMENT>
                     </PROCESS-ARGUMENT>
                   </PROCESS-ARGUMENTS>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
