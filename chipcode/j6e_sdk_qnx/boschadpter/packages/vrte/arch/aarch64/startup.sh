@@ -1,16 +1,6 @@
 #!/bin/sh
 echo "VRTE: user startup running"
 
-recoverlog(){
-    local LOGDIR=/log
-    [ -d "${LOGDIR}/ASW" ] || mkdir -p "${LOGDIR}/ASW"
-    [ -d "${LOGDIR}/BSW" ] || mkdir -p "${LOGDIR}/BSW"
-    [ -L "${LOGDIR}/ASW/tmp" ] || /bin/ln -s ${LOGDIR}/BSW ${LOGDIR}/ASW/tmp
-    [ -f "/opt/app/logServer/dlt_logstorage.conf" ] && cp "/opt/app/logServer/dlt_logstorage.conf" "${LOGDIR}/ASW"
-}
-
-recoverlog
-
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/vrte/lib:/opt/vrte/usr/lib:/opt/vrte/exm-aap-execution-manager/config
 export PROCESSIDENTIFIER=rb_exmd
 export ECUCFG_ENV_VAR_ROOTFOLDER="/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg"
@@ -42,8 +32,7 @@ if [ -f /opt/vrte/etc/startup_test.sh ]; then
 	/opt/vrte/etc/startup_test.sh
 else
     echo "VRTE: starting execution manager"
-    /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /tmp/exm.log &
+    /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /dev/null &
     # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/slog2/stdout 2> /dev/slog2/stderr
     # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/null 2> /dev/null
 fi
-

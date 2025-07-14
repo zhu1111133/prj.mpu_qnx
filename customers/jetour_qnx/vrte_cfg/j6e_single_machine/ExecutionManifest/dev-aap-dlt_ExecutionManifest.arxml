@@ -37,11 +37,8 @@
                     <PROCESS-TO-MACHINE-MAPPING>
                       <SHORT-NAME>dlt_daemon_FlexibleSafety_Mapping</SHORT-NAME>
                       <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
-                      <PERSISTENCY-CENTRAL-STORAGE-URI>/persist/metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
+                      <PERSISTENCY-CENTRAL-STORAGE-URI>/opt/vrte/usr/str-metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_daemon</PROCESS-REF>
-                      <SHALL-RUN-ON-REFS>
-                        <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/RB/VRTE/Machines/FlexibleSafety/Processor/ProcessorCore_0</SHALL-RUN-ON-REF>
-                      </SHALL-RUN-ON-REFS>
                     </PROCESS-TO-MACHINE-MAPPING>
                   </PROCESS-TO-MACHINE-MAPPINGS>
                 </PROCESS-TO-MACHINE-MAPPING-SET>
@@ -59,6 +56,10 @@
                   <STATE-DEPENDENT-STARTUP-CONFIGS>
                     <STATE-DEPENDENT-STARTUP-CONFIG>
                       <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
                         <FUNCTION-GROUP-STATE-IREF>
                           <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                           <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
@@ -81,7 +82,7 @@
                         </FUNCTION-GROUP-STATE-IREF>
                         <FUNCTION-GROUP-STATE-IREF>
                           <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
                         </FUNCTION-GROUP-STATE-IREF>
                       </FUNCTION-GROUP-STATE-IREFS>
                       <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigSets/dlt_daemon_StartupConfigSet_dlt_daemon_StartupConfig</STARTUP-CONFIG-REF>
@@ -98,27 +99,19 @@
                   <ENVIRONMENT-VARIABLES>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>PROCESSIDENTIFIER</KEY>
-                      <VALUE>dlt_daemon</VALUE>
+                      <VALUE>rb-dltd</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
-                      <VALUE>/opt/vrte/dev-aap-dlt/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                      <VALUE>/opt/vrte/lib:/lib:/usr/lib</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                       <VALUE>/opt/vrte/dev-aap-dlt/etc/ecu-cfg</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
-                  <PROCESS-ARGUMENTS>
-                    <PROCESS-ARGUMENT>
-                      <ARGUMENT>-t</ARGUMENT>
-                    </PROCESS-ARGUMENT>
-                    <PROCESS-ARGUMENT>
-                      <ARGUMENT>/data/</ARGUMENT>
-                    </PROCESS-ARGUMENT>
-                  </PROCESS-ARGUMENTS>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
-                  <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
+                  <SCHEDULING-PRIORITY>2</SCHEDULING-PRIORITY>
                   <TIMEOUT>
                     <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
                     <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>

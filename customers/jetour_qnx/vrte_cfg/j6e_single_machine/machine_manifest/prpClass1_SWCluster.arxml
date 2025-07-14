@@ -15,53 +15,37 @@
                   <CATEGORY>PLATFORM_CORE</CATEGORY>
                   <CLAIMED-FUNCTION-GROUP-REFS>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/DefaultFG</CLAIMED-FUNCTION-GROUP-REF>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF>
-                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/SysModeFG</CLAIMED-FUNCTION-GROUP-REF>
-                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/HLAppFG</CLAIMED-FUNCTION-GROUP-REF>
                   </CLAIMED-FUNCTION-GROUP-REFS>
                   <CONTAINED-PROCESS-REFS>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_daemon</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_qnx_system</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_system</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/idsm_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/ucm_pkgmanager</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/ucm_vpkgmanager</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_dummy_app</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_restart_os</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_os</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_exmd</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_EincServer</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_LogServer</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_MDiag</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_EvM</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_OTAClient</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_Timesync</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_esm</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_SecManager</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_VariantServer</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_VpkgManager</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PkgManager</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_FlashAdapter</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_UpdateGuard</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_HWMonitor</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_FdBus</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_Esme</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_ESME_IF</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_driveos</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_DvDiagService</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_nm</CONTAINED-PROCESS-REF>
+                    <!--<CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_Someip_Gateway</CONTAINED-PROCESS-REF> -->
                   </CONTAINED-PROCESS-REFS>
-                  <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostics/Common/DiaContributionSet</DIAGNOSTIC-EXTRACT-REF>
-                  <DIAGNOSTIC-PROPS>
-                    <VALIDATION-CONFIGURATION>
-                      <MANUFACTURER-VALIDATION-ORDER-REFS>
-                        <MANUFACTURER-VALIDATION-ORDER-REF DEST="DIAGNOSTIC-SERVICE-VALIDATION-MAPPING">/Diagnostics/Common/mapping/DiagnosticServiceValidationMapping_0</MANUFACTURER-VALIDATION-ORDER-REF>
-                      </MANUFACTURER-VALIDATION-ORDER-REFS>
-                    </VALIDATION-CONFIGURATION>
-                  </DIAGNOSTIC-PROPS>
+                  <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagnosticContributionSet</DIAGNOSTIC-EXTRACT-REF>
                   <MODULE-INSTANTIATION-REFS>
                     <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="IDSM-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/IdsmModuleInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="UCM-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/UcmModuleInstantiation</MODULE-INSTANTIATION-REF>
                   </MODULE-INSTANTIATION-REFS>
                   <VENDOR-ID>1</VENDOR-ID>
                   <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/SoftwareClusters/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
@@ -84,6 +68,12 @@
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Network</SHORT-NAME>
                   <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
@@ -96,6 +86,23 @@
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</SHORT-NAME>
                   <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
@@ -103,6 +110,18 @@
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</SHORT-NAME>
                   <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
@@ -117,6 +136,33 @@
                   <CONTEXT-DESCRIPTION>State Management - DefaultFG App</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>TEST</CONTEXT-ID>
                 </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>UCMS_DltContext</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>UCMS main logger</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>UCMS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_UCMM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>UCM Master</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>UCMM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>

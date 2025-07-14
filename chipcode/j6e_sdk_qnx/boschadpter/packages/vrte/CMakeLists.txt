@@ -53,5 +53,5 @@ endif()
 install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
 
 #comment out for VRTE only build
-#include(${RB_CFG_PATH}/j6e_single.cmake)
+include(${RB_CFG_PATH}/j6e_single.cmake)
 
