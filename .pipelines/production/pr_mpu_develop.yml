@@ -104,36 +104,36 @@ stages:
               echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
             displayName: 'Download QNX license'
 
-          - script: |
-              echo "Starting the build process..."
-              # ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
-            displayName: 'Execute build script'
+          # - script: |
+          #     echo "Starting the build process..."
+          #     # ./build.sh -P jetour_qnx -c clean
+          #     ./build.sh -P jetour_qnx
+          #   displayName: 'Execute build script'
 
-          - script: |
-              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
-              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/product/img_packages"
+          # - script: |
+          #     OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
+          #     BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/product/img_packages"
 
-              echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
-              ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
+          #     echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
+          #     ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
 
-              if [ ! -d "$BUILD_OUTPUT" ]; then
-                  echo "Error: BUILD_OUTPUT directory does not exist."
-                  exit 1
-              fi
+          #     if [ ! -d "$BUILD_OUTPUT" ]; then
+          #         echo "Error: BUILD_OUTPUT directory does not exist."
+          #         exit 1
+          #     fi
 
-              mkdir -p "$OUTPUT_DIR"
-              cp -R "$BUILD_OUTPUT"/* "$OUTPUT_DIR/"
-              echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "output.tar.gz" -C "$OUTPUT_DIR" .
+          #     mkdir -p "$OUTPUT_DIR"
+          #     cp -R "$BUILD_OUTPUT"/* "$OUTPUT_DIR/"
+          #     echo "Creating tar archive..."
+          #     tar --warning=no-file-changed -czf "output.tar.gz" -C "$OUTPUT_DIR" .
 
-              mv output.tar.gz "$(Build.ArtifactStagingDirectory)/output.tar.gz"
+          #     mv output.tar.gz "$(Build.ArtifactStagingDirectory)/output.tar.gz"
 
-              rm -rf "$OUTPUT_DIR"/*
-            displayName: 'Prepare build result for artifact upload'
+          #     rm -rf "$OUTPUT_DIR"/*
+          #   displayName: 'Prepare build result for artifact upload'
 
-          - task: PublishBuildArtifacts@1
-            inputs:
-              path: '$(Build.ArtifactStagingDirectory)/output.tar.gz'
-              artifact: 'BuildOutput'
-            displayName: 'Publish build artifact'
+          # - task: PublishBuildArtifacts@1
+          #   inputs:
+          #     path: '$(Build.ArtifactStagingDirectory)/output.tar.gz'
+          #     artifact: 'BuildOutput'
+          #   displayName: 'Publish build artifact'

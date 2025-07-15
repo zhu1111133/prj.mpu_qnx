@@ -33,5 +33,3 @@ fi
 # Setup pre-commit hooks
 pre-commit install
 pre-commit install --hook-type commit-msg
-
-${SCRIPTDIR}/setup_conan.sh
