@@ -66,7 +66,7 @@
                   <ENVIRONMENT-VARIABLES>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
-                      <VALUE>/opt/vrte/lib</VALUE>
+                      <VALUE>/opt/vrte/lib:/lib</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
@@ -75,6 +75,10 @@
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>PROCESSIDENTIFIER</KEY>
                       <VALUE>rb_exmd</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>DLT_PIPE_DIR</KEY>
+                      <VALUE>/data</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <TIMEOUT>

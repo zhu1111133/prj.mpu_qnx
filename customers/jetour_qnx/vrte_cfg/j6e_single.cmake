@@ -54,15 +54,15 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PRP_ARXML
         "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/idsm/*.arxml"
+        #"${VRTE_SDK_ROOT}/share/arxml_integration/idsm/*.arxml" # not used with ETAS delivery 20.1.0 
         "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/ucm-vpkgmanager/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/UCMS/*.arxml"
+        #"${VRTE_SDK_ROOT}/share/arxml_integration/ucm-vpkgmanager/*.arxml"  # not used with ETAS delivery 20.1.0 
+        #"${VRTE_SDK_ROOT}/share/arxml_integration/UCMS/*.arxml"   # not used with ETAS delivery 20.1.0 
         #"${EXECUTION_TARGET_PREFIX}/gen/*.arxml"
         )
 
