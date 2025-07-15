@@ -40,7 +40,6 @@
                           <SDG GID="VRTE">
                             <SDG GID="dependencies">
                               <SD GID="RUNNING">arapipcd</SD>
-                              <SD GID="RUNNING">dlt_daemon</SD>
                             </SDG>
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
@@ -122,17 +121,21 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
-                          <VALUE>/opt/vrte/lib:/lib:/usr/lib</VALUE>
+                          <VALUE>/opt/vrte/lib:/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
                       <TIMEOUT>
-                        <ENTER-TIMEOUT-VALUE>50.0</ENTER-TIMEOUT-VALUE>
+                        <ENTER-TIMEOUT-VALUE>45.0</ENTER-TIMEOUT-VALUE>
                         <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
                       </TIMEOUT>
                     </STARTUP-CONFIG>
@@ -148,7 +151,7 @@
               <ELEMENTS>
                 <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_SOMEIP</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>SOMEIP DltContext</CONTEXT-DESCRIPTION>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>pSOM</CONTEXT-ID>
                 </DLT-CONTEXT>
               </ELEMENTS>

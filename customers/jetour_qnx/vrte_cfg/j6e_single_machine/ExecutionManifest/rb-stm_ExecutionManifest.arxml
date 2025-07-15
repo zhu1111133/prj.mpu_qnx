@@ -100,14 +100,6 @@
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
                     </PROCESS-TO-MACHINE-MAPPING-SET>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>rb_stm_LogChannelMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_ALL</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-APPLICATION-TO-PROCESS-MAPPING>
                       <SHORT-NAME>DltApplication_STMTorb_stmMapping</SHORT-NAME>
                       <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_STM</DLT-APPLICATION-REF>
@@ -135,17 +127,21 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
-                          <VALUE>/opt/vrte/lib:/usr/lib:/lib:/opt/vrte/stm-generic/lib:/opt/vrte/stm-project/lib</VALUE>
+                          <VALUE>/opt/vrte/lib:/lib:/opt/vrte/stm-project/lib:/opt/vrte/stm-generic/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/stm-project/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>15</SCHEDULING-PRIORITY>
                       <TIMEOUT>
-                        <ENTER-TIMEOUT-VALUE>150.0</ENTER-TIMEOUT-VALUE>
+                        <ENTER-TIMEOUT-VALUE>50.0</ENTER-TIMEOUT-VALUE>
                         <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
                       </TIMEOUT>
                     </STARTUP-CONFIG>
@@ -155,31 +151,7 @@
                   <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
                   <ELEMENTS>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SM_rb_stm_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SM</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_CM_rb_stm_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_CM</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_EH_rb_stm_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_EH</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_FGM_rb_stm_dltMapping</SHORT-NAME>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_FGM</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_FGM</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
@@ -187,15 +159,15 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_OSM_rb_stm_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_OSM</DLT-CONTEXT-REF>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_SMM</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SMM</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SH_rb_stm_dltMapping</SHORT-NAME>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_SH</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SH</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
@@ -203,8 +175,32 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_PLG_rb_stm_dltMapping</SHORT-NAME>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_PLG</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_PLG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_EH</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_EH</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_CM</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_CM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_All</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_ALL</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
@@ -268,44 +264,39 @@
               <SHORT-NAME>DltContexts</SHORT-NAME>
               <ELEMENTS>
                 <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_ALL</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>ALL</CONTEXT-ID>
+                  <SHORT-NAME>DltContext_FGM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for FunctionGroupManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>FGM</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SM</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - State Management - Startup Manager</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>SM</CONTEXT-ID>
+                  <SHORT-NAME>DltContext_SMM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for StateMachineManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SMM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PLG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for PluginManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PLG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SH</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SupervisionHandler</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SH</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_CM</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Component Manager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-DESCRIPTION>DltContext for ComponentManager</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>CM</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_EH</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Event Handler</CONTEXT-DESCRIPTION>
+                  <CONTEXT-DESCRIPTION>DltContext for EventHandler</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>EH</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_FGM</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Function Group Manager</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>FGM</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_OSM</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Operational State Manager</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>OSM</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SH</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Supervision Handler</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>SH</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_PLG</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>State Management - Plugin Manager</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>PLG</CONTEXT-ID>
+                  <SHORT-NAME>DltContext_ALL</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for StateManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ALL</CONTEXT-ID>
                 </DLT-CONTEXT>
                 <DLT-CONTEXT>
                   <SHORT-NAME>DltContext_PER</SHORT-NAME>
