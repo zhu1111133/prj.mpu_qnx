@@ -7,6 +7,13 @@ initialize_parameters()
     MODULE_TYPE="all"
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
+    PART_BUILD_WITH_KMS_KEYS_IN="n"
+    BUILD_RECOVERY_IMG=true
+    BUILD_UFS_IMG=false
+    BUILD_WITH_DOCKER=false
+    BUILD_APPSDK_TAR=false
+    QTD_STATUS="diable"
+
 }
 
 init_early_variables()

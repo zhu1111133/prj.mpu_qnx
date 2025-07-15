@@ -23,6 +23,10 @@ ENV \
 
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
+
+
+
+
 # RUN \
 #     apt-get update && \
 #     apt-get install -y \
