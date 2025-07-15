@@ -1,8 +1,8 @@
 {
     "name": "ETAS PRJ13 ARMV8 QNX8_latest",
     "version": "latest",
-    "build-timestamp": "2025-06-20T07:09:11 CEST",
-    "build-hostname": "cloudia4-2-build-vmss000416",
+    "build-timestamp": "2025-07-08T17:39:56 CEST",
+    "build-hostname": "cloudia4-2-build-vmss0004GJ",
     "build-container": false,
     "build-id": null
 }

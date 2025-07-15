@@ -1,16 +1,16 @@
 //==============================================================================
 // C O P Y R I G H T
 //------------------------------------------------------------------------------
-// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// This file is property of Robert Bosch GmbH and ETAS GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
 // prosecuted under federal law. Its content is company confidential.
 //==============================================================================
 
-/// @file         ucm/ipc/ipc_server.h
+/// @file         tests/VRTE_UT/stdmocks/ucm/ipc/ipc_server/ucm/ipc/ipc_server.h
 /// @brief
-/// @copyright    Robert Bosch GmbH 2021
+/// @copyright    Robert Bosch GmbH and ETAS GmbH 2024
 /// @author       Vesselin Mladenov
 /// @version
 /// @remarks
@@ -20,9 +20,9 @@
 
 #include "ucm/ipc/pipc.h"
 
+#include <atomic>
 #include <utility>
 #include <functional>
-#include <system_error>
 #include <array>
 
 #if defined(UCMS_GTEST_SOURCES)
@@ -30,7 +30,9 @@
 #endif
 
 #include "ucm/ipc/message.h"
+#include "ucm/ipc/ipc_error.h"
 #include "ucm/ipc/pipc.h"
+#include "ucm/ipc/lib/fun/string.h"
 
 /// @addtogroup bosch_vrte_ucm_ipc
 /// @{
@@ -40,23 +42,24 @@ namespace vrte {
 namespace ucm {
 namespace ipc {
 
-/// @brief Wrapper around IPC server implementation
+/// @brief IPC server implementation
 class IPC_Server
 {
 public:
     /// @brief Call back function type
     using callback_type =
-        std::function<bool(const Message::Action, const Message::UpdateContext,
-                           const ucm::ipc::lib::fun::string&)>;
+        std::function<bool(const Message::Action, const Message::UpdateContext, const lib::fun::string&)>;
 
     /// @brief IPC Server constructor
     /// @param[in] name IPC name.
     /// @param[in] callback callback for the rpc
-    explicit IPC_Server(const ucm::ipc::lib::fun::string& name, callback_type&& callback,
+    explicit IPC_Server(const lib::fun::string&, callback_type&&,
                         mode_t socket_mode = SOCKET_MODE)
-    {}
+    {
+        (void)socket_mode;
+    }
 
-    IPC_Server(IPC_Server&&)                 = delete;
+	IPC_Server(IPC_Server&&)                 = delete;
     IPC_Server(IPC_Server const&)            = delete;
     IPC_Server& operator=(IPC_Server&&)      = delete;
     IPC_Server& operator=(IPC_Server const&) = delete;
@@ -65,15 +68,10 @@ public:
     virtual ~IPC_Server() = default;
 
     /// @brief IPC server listener function
-    void listen() noexcept {}
+    IPC_ErrorCode listen() noexcept { return pop<IPC_ErrorCode>(); }
 
     /// @brief Stop listening
     void stop_listen() noexcept {}
-
-    const char* error_str() noexcept { return ""; }
-
-private:
-    static constexpr mode_t SOCKET_MODE = 432U;  ///< mode for pipc socket 0660
 };
 
 }  // namespace ipc

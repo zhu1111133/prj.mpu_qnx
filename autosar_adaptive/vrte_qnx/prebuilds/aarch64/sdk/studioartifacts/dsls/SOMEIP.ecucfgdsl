@@ -235,9 +235,6 @@ structure(SOMEIP, 4.2, FBS) {
 }
 
 transform(SOMEIP, 4.2) {
-   // Enable unit tests
-   bool unitTests = true
-
    // Enable do log(...)
    bool dbg = false
 
@@ -823,216 +820,36 @@ transform(SOMEIP, 4.2) {
       return size(classes)
    }
 
-   function testNewObjectKV() : any {
-      var service_id = 0x63
-      var instance_id = 0x13
-      var major_version = 1
-      var minor_version = 0
-      var is_provided = true
-      // check KV constructor
-      var serviceKeyKV = newObjectKV(ZZ_cl_service_key, //
-      [ //
-      ZZ_at_service__service_id, service_id, //
-      ZZ_at_service__instance_id, instance_id, //
-      ZZ_at_service__major_version, major_version, //
-      ZZ_at_service__minor_version, minor_version, //
-      ZZ_at_service__is_provided, is_provided //
-      ])
-      assert getValue(serviceKeyKV, ZZ_at_service__service_id) is service_id
-      assert getValue(serviceKeyKV, ZZ_at_service__instance_id) is instance_id
-      assert getValue(serviceKeyKV, ZZ_at_service__major_version) is major_version
-      assert getValue(serviceKeyKV, ZZ_at_service__minor_version) is minor_version
-      assert getValue(serviceKeyKV, ZZ_at_service__is_provided) is is_provided
-
-      // check setters
-      serviceKeyKV = setValue(serviceKeyKV, ZZ_at_service__service_id, service_id + 1)
-      serviceKeyKV = setValues(serviceKeyKV, [ZZ_at_service__instance_id, instance_id + 1, ZZ_at_service__is_provided, ! is_provided])
-      assert getValue(serviceKeyKV, ZZ_at_service__service_id) is service_id + 1
-      assert getValue(serviceKeyKV, ZZ_at_service__instance_id) is instance_id + 1
-      assert getValue(serviceKeyKV, ZZ_at_service__is_provided) is ! is_provided
-   }
-
-   function testNewObject() : any {
-      var ip_address = "127.0.0.01"
-      var ip_address_priority = 1
-      var ip_ttl = 64
-      var ip_netmask = "255.255.255.0"
-      var ip = newObject(ZZ_cl_service__vlan__ip, //
-      [ //
-      ip_address, //
-      ip_address_priority, //
-      ip_ttl, //
-      ip_netmask //
-      ])
-      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_src_address) is ip_address
-      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl
-      ip = setValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl, ip_ttl + 1)
-      assert getValue(ip, ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl + 1
-
-      var tcp_port = 1337
-      var udp_port = 31337
-
-      var sd_ip = "244.220.221.224"
-      var sd_port = 30490
-      var sd_priority = 5
-      var sd_netmask = "255.255.0.0"
-      var service_discovery = newObject(ZZ_cl_service__vlan__service_discovery, //
-      [ //
-      sd_ip, //
-      sd_port, //
-      sd_priority, //
-      sd_netmask //
-      ])
-
-      var ka_interval = 1
-      var ka_probes = 2
-      var ka_time = 3
-      var ka_enable = true
-      var keepAlive = newObject(ZZ_cl_service__vlan__keep_alive, //
-      [ //
-      ka_interval, //
-      ka_probes, //
-      ka_time, //
-      ka_enable //
-      ])
-      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__interval) is ka_interval
-      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__probes_max) is ka_probes
-      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__time) is ka_time
-      assert getValue(keepAlive, ZZ_at_service__vlan__keep_alive__enable) is ka_enable
-
-      var udp_collection_buffer_size_threshold = 1090
-      var src_port = newObject(ZZ_cl_service__vlan__src_port, //
-      [1, 2, 3, 4] //
-      )
-      
-      // testing tls parameters
-      // key_exchange
-      var algorithm_family = "rsa"
-        var algorithm_mode  = "T1"
-        var algorithm_secondary_family = "AES"
-       var key_exchange = newObject(ZZ_cl_service__vlan_tls_secure_com_props_key_exchange, //
-       [ //
-          algorithm_family, //
-          algorithm_mode, //
-          algorithm_secondary_family //
-       ])
-      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
-      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
-      assert getValue(key_exchange, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
-
-      // authentication
-      var authentication = newObject(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
-       [ //
-          algorithm_family, //
-          algorithm_mode, //
-          algorithm_secondary_family //
-       ])
-      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
-      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
-      assert getValue(authentication, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
-
-      // encryption
-      var encryption = newObject(ZZ_cl_service__vlan_tls_secure_com_props_authentication, //
-       [ //
-          algorithm_family, //
-          algorithm_mode, //
-          algorithm_secondary_family //
-       ])
-      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_family) is algorithm_family
-      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_mode) is algorithm_mode
-      assert getValue(encryption, ZZ_at_service__vlan_tls_secure_com_props_key_exchange_alg_secondary_family) is algorithm_secondary_family
-
-      // psk_identity
-      var psk_identity_server = "PSKIdentityServer"
-        var key_slot_mapping_path = "/someip_domain_gateway/RootSwComponent_someip_app/RP_TLS_RSA_ServerSingle_port"
-      var psk_identity = newObject(ZZ_cl_service__vlan_tls_secure_com_props_psk_identity, //
-       [ //
-          psk_identity_server, //
-          key_slot_mapping_path //
-       ])
-      assert getValue(psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_server) is psk_identity_server
-      assert getValue(psk_identity, ZZ_at_service__vlan_tls_secure_com_props_psk_identity_mapping_path) is key_slot_mapping_path
-
-        var tls_secure_com_props = newEmptyTlsObject(ZZ_cl_service__vlan_tls_secure_com_props)
-      var vlan = newObject(ZZ_cl_service__vlan, //
-      [ //
-      ip, //
-      src_port, //
-      service_discovery, //
-      udp_collection_buffer_size_threshold, //
-      keepAlive, //
-      tls_secure_com_props //
-      ])
-      assert getValue( //
-      getValue(vlan, ZZ_at_service__vlan__service_discovery), //
-      ZZ_at_service__vlan__service_discovery__multicast_sd_ip_address) is sd_ip
-      assert getValue( //
-      getValue(vlan, ZZ_at_service__vlan__ip), //
-      ZZ_at_service__vlan__ip__ipv4_ttl) is ip_ttl + 1
-      var keepAliveChanged = setValue(keepAlive, ZZ_at_service__vlan__keep_alive__interval, ka_interval + 1)
-      vlan = setValue(vlan, ZZ_at_service__vlan__keep_alive, keepAliveChanged)
-      assert getValue( //
-      getValue(vlan, ZZ_at_service__vlan__keep_alive), ZZ_at_service__vlan__keep_alive__interval) is ka_interval + 1
-   }
-
-   function testMap() : any {
-      var m = []
-      m = mapPut(m, 1, "a")
-      assert size(m) is 1
-      assert mapGet(m, 1) is "a"
-      m = mapPut(m, 1, "b")
-      assert size(m) is 1
-      assert mapGet(m, 1) is "b"
-      m = mapPut(m, 2, "c")
-      assert size(m) is 2
-      assert mapGet(m, 1) is "b"
-      assert mapGet(m, 2) is "c"
-      assert mapPut(m, 3, "d") is [[1, "b"], [2, "c"], [3, "d"]]
-   }
-
-   function tests() : any {
-      do log("Running unit tests...")
-      do testMap()
-      do testNewObjectKV()
-      do testNewObject()
-      do log("Unit tests OK.")
-   }
-
    function init() : any {
       do initClasses()
-      if unitTests {
-         do tests()
-      }
    }
 
    uint dummyInit = init()
 
 
-   rootentrypoint SoftwareCluster {
+   rootentrypoint SoftwareCluster as swcl {
       foreach containedProcess {
-         file(filename(it.parent(), it)) {
-            referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance referredby SomeipServiceInstanceToMachineMapping with serviceInstances
-               on communicationConnector is EthernetCommunicationConnector {
-                  var machineDesign = container(it)
-                  on machineDesign {
-                      var machine = getMachine(it)
-                        do populateReceivedTPAndMachineSettings(machine)
-                        do populateThreadConfigs(machine)
-                        do populateSocketPolling(machine)
-                        do populateAdminData(machine)
-                        var services = getServices(machine)
-                    }
-                }            
+         list<Machine> machineList = []
+         referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance referredby SomeipServiceInstanceToMachineMapping with serviceInstances on communicationConnector is EthernetCommunicationConnector as ecc {
+            var<MachineDesign> machineDesign = container(ecc)
+            on machineDesign referredby Machine as machine with machineDesign machineList += machine
+         }
+         machineList = machineList.unique()
+
+         if(size(machineList)> 0) {
+            var fileName = filename(swcl, it)
+            info "Generating "+fileName
+            file(fileName) {
+               for machine in machineList {
+                  do populateReceivedTPAndMachineSettings(machine)
+                  do populateThreadConfigs(machine)
+                  do populateSocketPolling(machine)
+                  do populateAdminData(machine)
+                  var services = getServices(machine)
+               }
+            }
          }
       }
-   }
-   
-   function getMachine(MachineDesign machine) : any {
-      var machine_t = null
-      on machine referredby Machine with machineDesign {
-         machine_t = it
-      }
-      return machine_t
    }
 
    function isSet(any value) : bool {
@@ -1802,14 +1619,15 @@ transform(SOMEIP, 4.2) {
       var udp_collection_buffer_size_threshold = mapping.udpCollectionBufferSizeThreshold ?: UDP_COLLECTION_BUFFER_SIZE_THRESHOLD_DEFAULT
       var communicationConnector = mapping.communicationConnector
       on communicationConnector is EthernetCommunicationConnector {
-         on unicastNetworkEndpoint is NetworkEndpoint {
+         on unicastNetworkEndpoint {
             ip_config = getIpv4Address(it)
-            sd = getSd(it)
+            sd = getSd(communicationConnector)
          }
       }
       var serviceInstanceRefs = mapping.serviceInstances
       var keep_alive = getKeepAlive(mapping)
       foreach serviceInstanceRefs is ProvidedSomeipServiceInstance {
+         var<ProvidedSomeipServiceInstance> service_instance = it
          var service_id = null
          var instance_id = null
          var major_version = null
@@ -1825,19 +1643,30 @@ transform(SOMEIP, 4.2) {
          var request_response_max = null
          var cyclic_offer = null
          var offer_ttl = null
-         var cProps = []
          var events = []
          var event_groups = []
          var methods = []
+
+         var cProps = []
          foreach eventProps is SomeipEventProps {
             cProps = mapPut(cProps, it.event.eventId, it.collectionProps)
          }
-         var eventsAdded = []
-         foreach providedEventGroups is SomeipProvidedEventGroup {
-            //events
-            var eventgroup_events = []
-            var eventgroup_eventsAdded = []
-            on eventGroup is SomeipEventGroup {
+
+         var collectionPropsResponse = []
+         foreach methodResponseProps is SomeipMethodProps {
+            collectionPropsResponse = mapPut(collectionPropsResponse, it.method, it.collectionProps)
+         }
+
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            minor_version = serviceInterfaceVersion.minorVersion
+
+            var eventsAdded = []
+            foreach event_group in eventGroups {
+               //events
+               var eventgroup_events = []
+               var eventgroup_eventsAdded = []
                foreach evt in events is SomeipEventDeployment {
                   var<SomeipFieldDeployment> theContainer = container(evt)
                   var session_handling = SESSION_HANDLING_DEFAULT
@@ -1894,39 +1723,43 @@ transform(SOMEIP, 4.2) {
                      events += newEvent
                   }
                }
+
+               // configuration coming from SomeipProvidedEventGroup
+               var multicast_ip = "0"
+               var multicast_port = 0
+               var multicast_threshold = 0
+               list<SomeipProvidedEventGroup> provided_event_groups = service_instance.providedEventGroups
+               foreach provided_event_groups if eventGroup == event_group {
+                  multicast_ip = it.ipv4MulticastIpAddress ?: "0"
+                  multicast_port = it.eventMulticastUdpPort ?: 0
+                  multicast_threshold = it.multicastThreshold ?: 0
+                  break it
+               }
+
+               var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
+               [ //
+               ZZ_at_service__event_groups__multicast_ip, multicast_ip, //
+               ZZ_at_service__event_groups__multicast_port, multicast_port //
+               ])
+               var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
+               [ //
+               ZZ_at_service__event_groups__request_response_min, 0.0, //
+               ZZ_at_service__event_groups__request_response_max, 0.0 //
+               ])
+               var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
+               [ //
+               ZZ_at_service__event_groups__eventgroup_id, eventGroupId, //
+               ZZ_at_service__event_groups__multicast_threshhold, multicast_threshold, //
+               ZZ_at_service__event_groups__ttl, 0, //
+               ZZ_at_service__event_groups__subscribe_retry_delay, 0.0, //
+               ZZ_at_service__event_groups__subscribe_retry_max, 0, //
+               ZZ_at_service__event_groups_events, eventgroup_events, //
+               ZZ_at_service__event_groups_multicast, newMulticast, //
+               ZZ_at_service__event_groups_request_response, newRequestResponse //
+               ])
+               event_groups += newEventGrp
             }
-            var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
-            [ //
-            ZZ_at_service__event_groups__multicast_ip, it.ipv4MulticastIpAddress ?: "0", //
-            ZZ_at_service__event_groups__multicast_port, it.eventMulticastUdpPort ?: 0 //
-            ])
-            var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
-            [ //
-            ZZ_at_service__event_groups__request_response_min, 0.0, //
-            ZZ_at_service__event_groups__request_response_max, 0.0 //
-            ])
-            var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
-            [ //
-            ZZ_at_service__event_groups__eventgroup_id, it.eventGroup.eventGroupId, //
-            ZZ_at_service__event_groups__multicast_threshhold, it.multicastThreshold ?: 0, //
-            ZZ_at_service__event_groups__ttl, 0, //
-            ZZ_at_service__event_groups__subscribe_retry_delay, 0.0, //
-            ZZ_at_service__event_groups__subscribe_retry_max, 0, //
-            ZZ_at_service__event_groups_events, eventgroup_events, //
-            ZZ_at_service__event_groups_multicast, newMulticast, //
-            ZZ_at_service__event_groups_request_response, newRequestResponse //
-            ])
-            event_groups += newEventGrp
-         }
-         var sorted_events = sort(events)
-         var collectionPropsResponse = []
-         foreach methodResponseProps is SomeipMethodProps {
-            collectionPropsResponse = mapPut(collectionPropsResponse, it.method, it.collectionProps)
-         }
-         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
-            service_id = serviceInterfaceId
-            major_version = serviceInterfaceVersion.majorVersion
-            minor_version = serviceInterfaceVersion.minorVersion
+
             foreach fieldDeployments is SomeipFieldDeployment {
                on get {
                   var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
@@ -1934,11 +1767,11 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__method_id, it.methodId, //
                   ZZ_at_service__methods__is_field, true, //
                   ZZ_at_service__methods__is_reliable, false, //
-                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, // 
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                   ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
-                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //                        
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
@@ -1960,11 +1793,11 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__method_id, it.methodId, //
                   ZZ_at_service__methods__is_field, true, //
                   ZZ_at_service__methods__is_reliable, false, //
-                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, // 
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                   ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
-                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
@@ -2008,7 +1841,6 @@ transform(SOMEIP, 4.2) {
                methods += newMethod
             }
          }
-         var sorted_methods = sort(methods)
          on sdServerConfig is SomeipSdServerServiceInstanceConfig {
             initial_delay_min_value = initialOfferBehavior.initialDelayMinValue
             initial_delay_max_value = initialOfferBehavior.initialDelayMaxValue
@@ -2053,12 +1885,13 @@ transform(SOMEIP, 4.2) {
          ZZ_at_service__request_response__maximum, request_response_max ?: 0.0, //
          ZZ_at_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, true, false), //
          ZZ_at_service__so_rcv_buf, so_rcv_buf, //
-         ZZ_at_service__events, sorted_events, //
+         ZZ_at_service__events, sort(events), //
          ZZ_at_service__event_groups, event_groups, //
-         ZZ_at_service__methods, sorted_methods //
+         ZZ_at_service__methods, sort(methods) //
          ])
       }
       foreach serviceInstanceRefs is RequiredSomeipServiceInstance {
+         var<RequiredSomeipServiceInstance> service_instance = it
          var service_id = null
          var instance_id = null
          var major_version = null
@@ -2071,15 +1904,23 @@ transform(SOMEIP, 4.2) {
          var initial_repetition_max = null
          var find_ttl = null
          var events = []
-         var sorted_events = []
          var event_groups = []
          var methods = []
+
          var collectionPropsRequest = []
-         var eventsAdded = []
-         foreach requiredEventGroups is SomeipRequiredEventGroup {
-            var eventgroup_events = []
-            var eventgroup_eventsAdded = []
-            on eventGroup is SomeipEventGroup {
+         foreach methodRequestProps is SomeipMethodProps {
+            collectionPropsRequest = mapPut(collectionPropsRequest, it.method, it.collectionProps)
+         }
+
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            minor_version = getRequiredMinorVersion(service_instance.requiredMinorVersion)
+
+            var eventsAdded = []
+            foreach event_group in eventGroups {
+               var eventgroup_events = []
+               var eventgroup_eventsAdded = []
                foreach evt in events is SomeipEventDeployment {
                   if isEventAdded(it.eventId, eventgroup_eventsAdded) == false {
                      eventgroup_eventsAdded += it.eventId
@@ -2109,44 +1950,49 @@ transform(SOMEIP, 4.2) {
                      events += newEvent
                   }
                }
-            }
-            sorted_events = sort(events)
-            var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
-            [ //
-            ZZ_at_service__event_groups__multicast_ip, "", //
-            ZZ_at_service__event_groups__multicast_port, 0 //
-            ])
-            var eventGrpId = it.eventGroup.eventGroupId
-            var hasTimingConfig = false
-            on sdClientEventGroupTimingConfig is SomeipSdClientEventGroupTimingConfig {
-               hasTimingConfig = true
+
+               // configuration coming from SomeipRequiredEventGroup
+               var request_response_min = 0.0
+               var request_response_max = 0.0
+               var ttl = 0xFFFFFF
+               var subscribe_retry_delay = 0.0
+               var subscribe_retry_max = 0
+               list<SomeipRequiredEventGroup> required_event_groups = service_instance.requiredEventGroups
+               foreach required_event_groups if eventGroup == event_group {
+                  on sdClientEventGroupTimingConfig {
+                     request_response_min = it.requestResponseDelay.minValue ?: 0.0
+                     request_response_max = it.requestResponseDelay.maxValue ?: 0.0
+                     ttl = it.timeToLive ?: 0xFFFFFF
+                     subscribe_retry_delay = it.subscribeEventgroupRetryDelay ?: 0.0
+                     subscribe_retry_max = it.subscribeEventgroupRetryMax ?: 0
+                  }
+                  break it
+               }
+
+               var newMulticast = newObjectKV(ZZ_cl_service__event_groups_multicast, //
+               [ //
+               ZZ_at_service__event_groups__multicast_ip, "", //
+               ZZ_at_service__event_groups__multicast_port, 0 //
+               ])
                var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
                [ //
-               ZZ_at_service__event_groups__request_response_min, it.requestResponseDelay.minValue ?: 0.0, //
-               ZZ_at_service__event_groups__request_response_max, it.requestResponseDelay.maxValue ?: 0.0 //
+               ZZ_at_service__event_groups__request_response_min, request_response_min, //
+               ZZ_at_service__event_groups__request_response_max, request_response_max //
                ])
                var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
                [ //
-               ZZ_at_service__event_groups__eventgroup_id, eventGrpId, //
+               ZZ_at_service__event_groups__eventgroup_id, it.eventGroupId, //
                ZZ_at_service__event_groups__multicast_threshhold, 0, //
-               ZZ_at_service__event_groups__ttl, it.timeToLive, //
-               ZZ_at_service__event_groups__subscribe_retry_delay, it.subscribeEventgroupRetryDelay ?: 0.0, //
-               ZZ_at_service__event_groups__subscribe_retry_max, it.subscribeEventgroupRetryMax ?: 0, //
+               ZZ_at_service__event_groups__ttl, ttl, //
+               ZZ_at_service__event_groups__subscribe_retry_delay, subscribe_retry_delay, //
+               ZZ_at_service__event_groups__subscribe_retry_max, subscribe_retry_max, //
                ZZ_at_service__event_groups_events, eventgroup_events, //
                ZZ_at_service__event_groups_multicast, newMulticast, //
                ZZ_at_service__event_groups_request_response, newRequestResponse //
                ])
                event_groups += newEventGrp
             }
-            do assertIt(hasTimingConfig, "The Attribute <sdClientEventGroupTimingConfig> of <Someip Required Event Group> is missing from <SomeipRequiredEventGroup " + it.shortName + "> but declared mandatory in the Adaptive AUTOSAR meta-model.")
-         }
-         foreach methodRequestProps is SomeipMethodProps {
-            collectionPropsRequest = mapPut(collectionPropsRequest, it.method, it.collectionProps)
-         }
-         minor_version = getRequiredMinorVersion(it.requiredMinorVersion)
-         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
-            service_id = serviceInterfaceId
-            major_version = serviceInterfaceVersion.majorVersion
+
             foreach fieldDeployments is SomeipFieldDeployment {
                on get {
                   var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
@@ -2158,7 +2004,7 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                   ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
-                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
@@ -2184,7 +2030,7 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                   ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
-                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
@@ -2211,7 +2057,7 @@ transform(SOMEIP, 4.2) {
                ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthRequest ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                ZZ_at_service__methods__udp_collection_trigger, 0, //
-               ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //            
+               ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
                ])
                if(it.transportProtocol == "TCP") {
                   newMethod = setValue(newMethod, ZZ_at_service__methods__is_reliable, true)
@@ -2228,7 +2074,6 @@ transform(SOMEIP, 4.2) {
                methods += newMethod
             }
          }
-         var sorted_methods = sort(methods)
          on sdClientConfig is SomeipSdClientServiceInstanceConfig {
             initial_delay_min_value = initialFindBehavior.initialDelayMinValue
             initial_delay_max_value = initialFindBehavior.initialDelayMaxValue
@@ -2251,7 +2096,7 @@ transform(SOMEIP, 4.2) {
          initial_delay_min_value ?: 0.0, //
          initial_delay_max_value ?: 0.0, //
          initial_repetition_base_delay ?: 0.0, //
-         initial_repetition_max ?: 0 //   
+         initial_repetition_max ?: 0 //
          ])
          services += newObjectKV(ZZ_cl_raw_required_service, //
          [ //
@@ -2270,9 +2115,9 @@ transform(SOMEIP, 4.2) {
          ZZ_at_service__ttl, find_ttl ?: TTL_DEFAULT, //
          ZZ_at_required_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, false, false), //
          ZZ_at_service__so_rcv_buf, so_rcv_buf, //
-         ZZ_at_service__events, sorted_events, //
+         ZZ_at_service__events, sort(events), //
          ZZ_at_service__event_groups, event_groups, //
-         ZZ_at_service__methods, sorted_methods //
+         ZZ_at_service__methods, sort(methods) //
          ])
       }
       return services
@@ -2352,10 +2197,8 @@ transform(SOMEIP, 4.2) {
                }
             }
             if ! enableProvidingOnMultipleVLANs {
-               var c = vlans.size()> 1
-               if c {
+               if vlans.size() > 1 {
                   error "SomeipServiceInstance must not be mapped multiple times until multiple VLANs feature is supported! " + " service_id: " + getValue(serviceKey, ZZ_at_service__service_id) + " instance_id: " + getValue(serviceKey, ZZ_at_service__instance_id) + " major_version: " + getValue(serviceKey, ZZ_at_service__major_version) + " is_provided: " + getValue(serviceKey, ZZ_at_service__is_provided)
-                  assert c is false
                }
             }
             //            do log("vlans: " + vlans)
@@ -2637,25 +2480,28 @@ transform(SOMEIP, 4.2) {
       return result
    }
 
-   function getSd(NetworkEndpoint endpoint) : list<any> {
-      var channel = container(endpoint)
+   function getSd(EthernetCommunicationConnector connector) : list<any> {
       var service_discoveries = []
-      on channel is EthernetPhysicalChannel {
-         foreach networkEndpoints is NetworkEndpoint referredby SomeipServiceDiscovery with multicastSdIpAddress {
-            var ip_config = getIpv4Address(it.multicastSdIpAddress)
-            var ip_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
-            var net_mask = getValue(ip_config, ZZ_at_service__vlan__ip__network_mask)
-            on someipServiceDiscoveryPort {
-               service_discoveries += newObject(ZZ_cl_service__vlan__service_discovery, [ip_address, it, ZZ_null_value_Long, net_mask])
+      var<MachineDesign> machine = container(connector)
+      on machine {
+         foreach serviceDiscoveryConfigs is SomeipServiceDiscovery {
+            if it.multicastSdIpAddress.ethernetPhysicalChannel == connector.unicastNetworkEndpoint.ethernetPhysicalChannel {
+               var ip_config = getIpv4Address(it.multicastSdIpAddress)
+               var ip_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
+               var net_mask = getValue(ip_config, ZZ_at_service__vlan__ip__network_mask)
+               on someipServiceDiscoveryPort {
+                  service_discoveries += newObject(ZZ_cl_service__vlan__service_discovery, [ip_address, it, ZZ_null_value_Long, net_mask])
+               }
             }
          }
-         var c = size(service_discoveries) != 1
-         if c {
-            error "Only one SomeipServiceDiscovery configuration per VLAN is allowed " + service_discoveries
-            assert c is false
-         }
-         return service_discoveries[0]
       }
+
+      if size(service_discoveries) > 1 {
+         error "[constr_5045] Only one SomeipServiceDiscovery configuration per VLAN is allowed " + service_discoveries
+      } else if size(service_discoveries) < 1 {
+         error "No matching SomeipServiceDiscovery configuration found for " + connector.arpath()
+      }
+      return service_discoveries[0]
    }
 
    function getIpv4Address(NetworkEndpoint endpoint) : list<any> {
@@ -3473,7 +3319,9 @@ transform(SOMEIP, 4.2) {
    function getAttributeType(any attribute) : string {
       if type(attribute) == ListType {
          var atType = attribute[1]
-         assert type(atType) is StringType
+         if type(atType) != StringType {
+            fatal "Expected the attribute type to be a string, but found: " + type(atType)
+         }
          return atType
       }
 
@@ -3490,7 +3338,6 @@ transform(SOMEIP, 4.2) {
          else {
             error message
          }
-         assert cond is true
       }
    }
 
@@ -3531,13 +3378,14 @@ transform(SOMEIP, 4.2) {
    function newObjectKV(uint className, list<any> attributeValuePairs) : list<any> {
       var object = [className]
       var pairsSize = size(attributeValuePairs)
-      assert pairsSize % 2 is 0
+      if pairsSize % 2 != 0 {
+         fatal "The number of elements in attributeValuePairs must be even, as they represent key-value pairs."
+      }
       var defaultObjectFields = newList(pairsSize / 2)
       foreach defaultObjectFields {
          object += it
       }
       var clz = getClassAttributes(className)
-      assert 2 * size(clz) is size(attributeValuePairs)
       return setValues(object, attributeValuePairs)
    }
 
@@ -3577,10 +3425,8 @@ transform(SOMEIP, 4.2) {
    }
 
    function setValue(list<any> object, any attribute, any value) : list<any> {
-      var c = ! exists(value)
-      if c {
+      if !exists(value) {
          error "Cannot set value of object: " + object + " field: " + attribute + " to null as they have to be kept in a list and the language strips null values from lists."
-         assert c is false
       }
       return setValues(object, [attribute, value])
    }
@@ -3630,7 +3476,6 @@ transform(SOMEIP, 4.2) {
             if exists(atType) {
                var split = atType.split("<")
                if size(split) == 2 {
-                  assert type(value) is split[0]
                   foreach value {
                      do assertIt(getValueType(it) == split[1], "getIndicesValues: for attribute: " + attribute + ", type of value: " + value + " is: " + getValueType(value) + " but expected was: " + split[1])
                   }
@@ -3648,7 +3493,9 @@ transform(SOMEIP, 4.2) {
    function defineClass(uint classId, list<any> ancestors, list<any> ownFields) : list<any> {
       var fields = []
       var shouldNotExist = getClassAttributes(classId)
-      assert exists(shouldNotExist) is false
+      if exists(shouldNotExist) {
+         fatal "Class with ID " + classId + " is already defined. Duplicate class definitions are not allowed."
+      }
       if ancestors == [] {
          ancestors = [ZZ_cl_object]
       }
@@ -3666,7 +3513,9 @@ transform(SOMEIP, 4.2) {
          for i in 0 .. fields_size - 2 {
             var currentField = fields[i]
             for j in i + 1 .. fields_size - 1 {
-               assert currentField == fields[j] is false
+               if currentField == fields[j] {
+                  fatal "Duplicate field detected: " + currentField
+               }
             }
          }
       }
@@ -3675,7 +3524,9 @@ transform(SOMEIP, 4.2) {
       return clz
    }
 
-   validate Referrable with 
+   validate Referrable with
+      "com.bosch.vrte.adaptive.com.core.dsomeip.constraint",
+      "com.bosch.vrte.adaptive.constraints.com",
       "com.bosch.vrte.adaptive.constraints.serviceinterface",
       "com.bosch.vrte.adaptive.constraints.serviceinstance",
       "com.bosch.vrte.adaptive.constraints.serviceinterfacedeployment" {
