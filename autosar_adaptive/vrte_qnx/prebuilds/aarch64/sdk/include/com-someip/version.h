@@ -21,6 +21,7 @@
 #define COM_SOMEIP_VERSION_MAJOR 12
 #define COM_SOMEIP_VERSION_MINOR 2
 <<<<<<< HEAD
+<<<<<<< HEAD
 #define COM_SOMEIP_VERSION_PATCH 3
 #define COM_SOMEIP_VERSION_STRING "12.2.3"
 #define COM_SOMEIP_VERSION_CONTROL_ID "d3ca9675ceeeeb22c67e6def27db6ef6795b861c"
@@ -29,6 +30,11 @@
 #define COM_SOMEIP_VERSION_STRING "12.2.2"
 #define COM_SOMEIP_VERSION_CONTROL_ID "6ebd210d23b533dbaabc1f3b651ffbb7f3668d18"
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+#define COM_SOMEIP_VERSION_PATCH 3
+#define COM_SOMEIP_VERSION_STRING "12.2.3"
+#define COM_SOMEIP_VERSION_CONTROL_ID "b36ece02ae47823bc0cef0c20ced99e34d85cde6"
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
 // clang-format on
 
 #include <ara/core/extension/version_info.h>

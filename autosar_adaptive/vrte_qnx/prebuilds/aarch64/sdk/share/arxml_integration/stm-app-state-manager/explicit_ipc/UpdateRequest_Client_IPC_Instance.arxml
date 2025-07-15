@@ -24,6 +24,7 @@
               </ELEMENTS>
             </AR-PACKAGE>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             <AR-PACKAGE>
               <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
@@ -41,6 +42,8 @@
               </ELEMENTS>
             </AR-PACKAGE>
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

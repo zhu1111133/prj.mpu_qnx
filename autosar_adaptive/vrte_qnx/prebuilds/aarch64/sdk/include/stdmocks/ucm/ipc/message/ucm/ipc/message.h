@@ -1,16 +1,16 @@
 //==============================================================================
 // C O P Y R I G H T
 //------------------------------------------------------------------------------
-// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2024 by ETAS GmbH. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// This file is property of ETAS GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
 // prosecuted under federal law. Its content is company confidential.
 //==============================================================================
 
-/// @file         exm/ucm/ipc/exm_message.h
+/// @file         tests/VRTE_UT/stdmocks/ucm/ipc/message/ucm/ipc/message.h
 /// @brief
-/// @copyright    Robert Bosch GmbH 2023
+/// @copyright    ETAS GmbH 2024
 /// @author       Arthur Pichlkostner
 /// @version
 /// @remarks
@@ -33,9 +33,10 @@ namespace vrte {
 namespace ucm {
 namespace ipc {
 
-/// @brief Message for IPC
-struct alignas(8) Message
+/// @brief IPC message implementation
+class alignas(8) Message final
 {
+public:
     static constexpr size_t UCM_MSG_DATA_SIZE = 256U;
 
     enum class Action : uint32_t  ///< Update action
@@ -108,20 +109,19 @@ struct alignas(8) Message
     /// @param[in] ref    Referenace to UCM IPC message format structure.
     explicit Message() noexcept {}
 
-    /// @brief Copy Semantics
-    Message(Message&&)      = default;
-    Message(Message const&) = default;
-
-    /// @brief Move Semantics
-    Message& operator=(Message&&)      = default;
+    /// @brief move
+    Message(Message&&)                 = delete;
+    Message& operator=(Message&&)      = delete;
+    /// @brief copy
+    Message(Message const&)            = default;
     Message& operator=(Message const&) = default;
 
-    /// @brief Destructor
-    ~Message() = default;
+    ~Message()                         = default;
 
     Action action{};
+    UpdateContext update_context{};
     Result result{};
-    char data[UCM_MSG_DATA_SIZE];
+    char data[UCM_MSG_DATA_SIZE]{};
 };
 
 }  // namespace ipc

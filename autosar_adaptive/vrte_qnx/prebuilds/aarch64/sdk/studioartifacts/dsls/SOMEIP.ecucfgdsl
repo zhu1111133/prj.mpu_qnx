@@ -236,11 +236,14 @@ structure(SOMEIP, 4.2, FBS) {
 
 transform(SOMEIP, 4.2) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
    // Enable unit tests
    bool unitTests = true
 
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
    // Enable do log(...)
    bool dbg = false
 
@@ -827,6 +830,7 @@ transform(SOMEIP, 4.2) {
    }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
    function init() : any {
       do initClasses()
 =======
@@ -1011,11 +1015,16 @@ transform(SOMEIP, 4.2) {
          do tests()
       }
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+   function init() : any {
+      do initClasses()
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
    }
 
    uint dummyInit = init()
 
 
+<<<<<<< HEAD
 <<<<<<< HEAD
    rootentrypoint SoftwareCluster as swcl {
       foreach containedProcess {
@@ -1043,23 +1052,33 @@ transform(SOMEIP, 4.2) {
    }
 =======
    rootentrypoint SoftwareCluster {
+=======
+   rootentrypoint SoftwareCluster as swcl {
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       foreach containedProcess {
-         file(filename(it.parent(), it)) {
-            referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance referredby SomeipServiceInstanceToMachineMapping with serviceInstances
-               on communicationConnector is EthernetCommunicationConnector {
-                  var machineDesign = container(it)
-                  on machineDesign {
-                      var machine = getMachine(it)
-                        do populateReceivedTPAndMachineSettings(machine)
-                        do populateThreadConfigs(machine)
-                        do populateSocketPolling(machine)
-                        do populateAdminData(machine)
-                        var services = getServices(machine)
-                    }
-                }            
+         list<Machine> machineList = []
+         referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance referredby SomeipServiceInstanceToMachineMapping with serviceInstances on communicationConnector is EthernetCommunicationConnector as ecc {
+            var<MachineDesign> machineDesign = container(ecc)
+            on machineDesign referredby Machine as machine with machineDesign machineList += machine
+         }
+         machineList = machineList.unique()
+
+         if(size(machineList)> 0) {
+            var fileName = filename(swcl, it)
+            info "Generating "+fileName
+            file(fileName) {
+               for machine in machineList {
+                  do populateReceivedTPAndMachineSettings(machine)
+                  do populateThreadConfigs(machine)
+                  do populateSocketPolling(machine)
+                  do populateAdminData(machine)
+                  var services = getServices(machine)
+               }
+            }
          }
       }
    }
+<<<<<<< HEAD
    
    function getMachine(MachineDesign machine) : any {
       var machine_t = null
@@ -1069,6 +1088,8 @@ transform(SOMEIP, 4.2) {
       return machine_t
    }
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
 
    function isSet(any value) : bool {
       var null_long =(type(value) == "Long") &&(value == ZZ_null_value_Long)
@@ -1838,6 +1859,7 @@ transform(SOMEIP, 4.2) {
       var communicationConnector = mapping.communicationConnector
       on communicationConnector is EthernetCommunicationConnector {
 <<<<<<< HEAD
+<<<<<<< HEAD
          on unicastNetworkEndpoint {
             ip_config = getIpv4Address(it)
             sd = getSd(communicationConnector)
@@ -1846,15 +1868,24 @@ transform(SOMEIP, 4.2) {
             ip_config = getIpv4Address(it)
             sd = getSd(it)
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         on unicastNetworkEndpoint {
+            ip_config = getIpv4Address(it)
+            sd = getSd(communicationConnector)
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          }
       }
       var serviceInstanceRefs = mapping.serviceInstances
       var keep_alive = getKeepAlive(mapping)
       foreach serviceInstanceRefs is ProvidedSomeipServiceInstance {
 <<<<<<< HEAD
+<<<<<<< HEAD
          var<ProvidedSomeipServiceInstance> service_instance = it
 =======
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         var<ProvidedSomeipServiceInstance> service_instance = it
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          var service_id = null
          var instance_id = null
          var major_version = null
@@ -1870,6 +1901,7 @@ transform(SOMEIP, 4.2) {
          var request_response_max = null
          var cyclic_offer = null
          var offer_ttl = null
+<<<<<<< HEAD
 <<<<<<< HEAD
          var events = []
          var event_groups = []
@@ -1897,12 +1929,17 @@ transform(SOMEIP, 4.2) {
                var eventgroup_eventsAdded = []
 =======
          var cProps = []
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          var events = []
          var event_groups = []
          var methods = []
+
+         var cProps = []
          foreach eventProps is SomeipEventProps {
             cProps = mapPut(cProps, it.event.eventId, it.collectionProps)
          }
+<<<<<<< HEAD
          var eventsAdded = []
          foreach providedEventGroups is SomeipProvidedEventGroup {
             //events
@@ -1910,6 +1947,24 @@ transform(SOMEIP, 4.2) {
             var eventgroup_eventsAdded = []
             on eventGroup is SomeipEventGroup {
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+
+         var collectionPropsResponse = []
+         foreach methodResponseProps is SomeipMethodProps {
+            collectionPropsResponse = mapPut(collectionPropsResponse, it.method, it.collectionProps)
+         }
+
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            minor_version = serviceInterfaceVersion.minorVersion
+
+            var eventsAdded = []
+            foreach event_group in eventGroups {
+               //events
+               var eventgroup_events = []
+               var eventgroup_eventsAdded = []
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                foreach evt in events is SomeipEventDeployment {
                   var<SomeipFieldDeployment> theContainer = container(evt)
                   var session_handling = SESSION_HANDLING_DEFAULT
@@ -1967,6 +2022,9 @@ transform(SOMEIP, 4.2) {
                   }
                }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
 
                // configuration coming from SomeipProvidedEventGroup
                var multicast_ip = "0"
@@ -2002,6 +2060,7 @@ transform(SOMEIP, 4.2) {
                ZZ_at_service__event_groups_request_response, newRequestResponse //
                ])
                event_groups += newEventGrp
+<<<<<<< HEAD
             }
 
 =======
@@ -2039,6 +2098,10 @@ transform(SOMEIP, 4.2) {
             major_version = serviceInterfaceVersion.majorVersion
             minor_version = serviceInterfaceVersion.minorVersion
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+            }
+
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
             foreach fieldDeployments is SomeipFieldDeployment {
                on get {
                   var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
@@ -2046,6 +2109,7 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__method_id, it.methodId, //
                   ZZ_at_service__methods__is_field, true, //
                   ZZ_at_service__methods__is_reliable, false, //
+<<<<<<< HEAD
 <<<<<<< HEAD
                   ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
@@ -2059,6 +2123,13 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //                        
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
@@ -2081,6 +2152,7 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__is_field, true, //
                   ZZ_at_service__methods__is_reliable, false, //
 <<<<<<< HEAD
+<<<<<<< HEAD
                   ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
                   ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
                   ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
@@ -2093,6 +2165,13 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+                  ZZ_at_service__methods__burstSize, it.burstSizeResponse ?: 1, //
+                  ZZ_at_service__methods__maximum_segment_length, it.maximumSegmentLengthResponse ?: MAXIMUM_SEGMENT_LENGTH_DEFAULT, //
+                  ZZ_at_service__methods__separation_time, it.separationTimeResponse ?: 0.0, //
+                  ZZ_at_service__methods__udp_collection_trigger, 0, //
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
@@ -2137,9 +2216,12 @@ transform(SOMEIP, 4.2) {
             }
          }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
          var sorted_methods = sort(methods)
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          on sdServerConfig is SomeipSdServerServiceInstanceConfig {
             initial_delay_min_value = initialOfferBehavior.initialDelayMinValue
             initial_delay_max_value = initialOfferBehavior.initialDelayMaxValue
@@ -2185,6 +2267,7 @@ transform(SOMEIP, 4.2) {
          ZZ_at_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, true, false), //
          ZZ_at_service__so_rcv_buf, so_rcv_buf, //
 <<<<<<< HEAD
+<<<<<<< HEAD
          ZZ_at_service__events, sort(events), //
          ZZ_at_service__event_groups, event_groups, //
          ZZ_at_service__methods, sort(methods) //
@@ -2194,12 +2277,19 @@ transform(SOMEIP, 4.2) {
          var<RequiredSomeipServiceInstance> service_instance = it
 =======
          ZZ_at_service__events, sorted_events, //
+=======
+         ZZ_at_service__events, sort(events), //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          ZZ_at_service__event_groups, event_groups, //
-         ZZ_at_service__methods, sorted_methods //
+         ZZ_at_service__methods, sort(methods) //
          ])
       }
       foreach serviceInstanceRefs is RequiredSomeipServiceInstance {
+<<<<<<< HEAD
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         var<RequiredSomeipServiceInstance> service_instance = it
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          var service_id = null
          var instance_id = null
          var major_version = null
@@ -2212,6 +2302,7 @@ transform(SOMEIP, 4.2) {
          var initial_repetition_max = null
          var find_ttl = null
          var events = []
+<<<<<<< HEAD
 <<<<<<< HEAD
          var event_groups = []
          var methods = []
@@ -2232,15 +2323,34 @@ transform(SOMEIP, 4.2) {
                var eventgroup_eventsAdded = []
 =======
          var sorted_events = []
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          var event_groups = []
          var methods = []
+
          var collectionPropsRequest = []
+<<<<<<< HEAD
          var eventsAdded = []
          foreach requiredEventGroups is SomeipRequiredEventGroup {
             var eventgroup_events = []
             var eventgroup_eventsAdded = []
             on eventGroup is SomeipEventGroup {
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         foreach methodRequestProps is SomeipMethodProps {
+            collectionPropsRequest = mapPut(collectionPropsRequest, it.method, it.collectionProps)
+         }
+
+         on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+            service_id = serviceInterfaceId
+            major_version = serviceInterfaceVersion.majorVersion
+            minor_version = getRequiredMinorVersion(service_instance.requiredMinorVersion)
+
+            var eventsAdded = []
+            foreach event_group in eventGroups {
+               var eventgroup_events = []
+               var eventgroup_eventsAdded = []
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                foreach evt in events is SomeipEventDeployment {
                   if isEventAdded(it.eventId, eventgroup_eventsAdded) == false {
                      eventgroup_eventsAdded += it.eventId
@@ -2271,6 +2381,9 @@ transform(SOMEIP, 4.2) {
                   }
                }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
 
                // configuration coming from SomeipRequiredEventGroup
                var request_response_min = 0.0
@@ -2295,6 +2408,7 @@ transform(SOMEIP, 4.2) {
                ZZ_at_service__event_groups__multicast_ip, "", //
                ZZ_at_service__event_groups__multicast_port, 0 //
                ])
+<<<<<<< HEAD
                var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
                [ //
                ZZ_at_service__event_groups__request_response_min, request_response_min, //
@@ -2319,25 +2433,34 @@ transform(SOMEIP, 4.2) {
             var hasTimingConfig = false
             on sdClientEventGroupTimingConfig is SomeipSdClientEventGroupTimingConfig {
                hasTimingConfig = true
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                var newRequestResponse = newObjectKV(ZZ_cl_service__event_groups_request_response, //
                [ //
-               ZZ_at_service__event_groups__request_response_min, it.requestResponseDelay.minValue ?: 0.0, //
-               ZZ_at_service__event_groups__request_response_max, it.requestResponseDelay.maxValue ?: 0.0 //
+               ZZ_at_service__event_groups__request_response_min, request_response_min, //
+               ZZ_at_service__event_groups__request_response_max, request_response_max //
                ])
                var newEventGrp = newObjectKV(ZZ_cl_service__event_groups, //
                [ //
-               ZZ_at_service__event_groups__eventgroup_id, eventGrpId, //
+               ZZ_at_service__event_groups__eventgroup_id, it.eventGroupId, //
                ZZ_at_service__event_groups__multicast_threshhold, 0, //
+<<<<<<< HEAD
                ZZ_at_service__event_groups__ttl, it.timeToLive, //
                ZZ_at_service__event_groups__subscribe_retry_delay, it.subscribeEventgroupRetryDelay ?: 0.0, //
                ZZ_at_service__event_groups__subscribe_retry_max, it.subscribeEventgroupRetryMax ?: 0, //
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+               ZZ_at_service__event_groups__ttl, ttl, //
+               ZZ_at_service__event_groups__subscribe_retry_delay, subscribe_retry_delay, //
+               ZZ_at_service__event_groups__subscribe_retry_max, subscribe_retry_max, //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                ZZ_at_service__event_groups_events, eventgroup_events, //
                ZZ_at_service__event_groups_multicast, newMulticast, //
                ZZ_at_service__event_groups_request_response, newRequestResponse //
                ])
                event_groups += newEventGrp
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 =======
@@ -2351,6 +2474,9 @@ transform(SOMEIP, 4.2) {
             service_id = serviceInterfaceId
             major_version = serviceInterfaceVersion.majorVersion
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
             foreach fieldDeployments is SomeipFieldDeployment {
                on get {
                   var newMethod_get = newObjectKV(ZZ_cl_service__methods, //
@@ -2363,10 +2489,14 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
 <<<<<<< HEAD
+<<<<<<< HEAD
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
 =======
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_get = setValue(newMethod_get, ZZ_at_service__methods__is_reliable, true)
@@ -2393,10 +2523,14 @@ transform(SOMEIP, 4.2) {
                   ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                   ZZ_at_service__methods__udp_collection_trigger, 0, //
 <<<<<<< HEAD
+<<<<<<< HEAD
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
 =======
                   ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //               
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+                  ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                   ])
                   if(it.transportProtocol == "TCP") {
                      newMethod_set = setValue(newMethod_set, ZZ_at_service__methods__is_reliable, true)
@@ -2424,10 +2558,14 @@ transform(SOMEIP, 4.2) {
                ZZ_at_service__methods__separation_time, it.separationTimeRequest ?: 0.0, //
                ZZ_at_service__methods__udp_collection_trigger, 0, //
 <<<<<<< HEAD
+<<<<<<< HEAD
                ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
 =======
                ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //            
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+               ZZ_at_service__methods__udp_collection_buffer_timeout, 0.0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                ])
                if(it.transportProtocol == "TCP") {
                   newMethod = setValue(newMethod, ZZ_at_service__methods__is_reliable, true)
@@ -2445,9 +2583,12 @@ transform(SOMEIP, 4.2) {
             }
          }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
          var sorted_methods = sort(methods)
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          on sdClientConfig is SomeipSdClientServiceInstanceConfig {
             initial_delay_min_value = initialFindBehavior.initialDelayMinValue
             initial_delay_max_value = initialFindBehavior.initialDelayMaxValue
@@ -2471,10 +2612,14 @@ transform(SOMEIP, 4.2) {
          initial_delay_max_value ?: 0.0, //
          initial_repetition_base_delay ?: 0.0, //
 <<<<<<< HEAD
+<<<<<<< HEAD
          initial_repetition_max ?: 0 //
 =======
          initial_repetition_max ?: 0 //   
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         initial_repetition_max ?: 0 //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          ])
          services += newObjectKV(ZZ_cl_raw_required_service, //
          [ //
@@ -2494,6 +2639,7 @@ transform(SOMEIP, 4.2) {
          ZZ_at_required_service__static_configuration, static_configuration ?: get_static_sd_config(null, null, null, null, false, false), //
          ZZ_at_service__so_rcv_buf, so_rcv_buf, //
 <<<<<<< HEAD
+<<<<<<< HEAD
          ZZ_at_service__events, sort(events), //
          ZZ_at_service__event_groups, event_groups, //
          ZZ_at_service__methods, sort(methods) //
@@ -2502,6 +2648,11 @@ transform(SOMEIP, 4.2) {
          ZZ_at_service__event_groups, event_groups, //
          ZZ_at_service__methods, sorted_methods //
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         ZZ_at_service__events, sort(events), //
+         ZZ_at_service__event_groups, event_groups, //
+         ZZ_at_service__methods, sort(methods) //
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          ])
       }
       return services
@@ -2582,6 +2733,7 @@ transform(SOMEIP, 4.2) {
             }
             if ! enableProvidingOnMultipleVLANs {
 <<<<<<< HEAD
+<<<<<<< HEAD
                if vlans.size() > 1 {
                   error "SomeipServiceInstance must not be mapped multiple times until multiple VLANs feature is supported! " + " service_id: " + getValue(serviceKey, ZZ_at_service__service_id) + " instance_id: " + getValue(serviceKey, ZZ_at_service__instance_id) + " major_version: " + getValue(serviceKey, ZZ_at_service__major_version) + " is_provided: " + getValue(serviceKey, ZZ_at_service__is_provided)
 =======
@@ -2590,6 +2742,10 @@ transform(SOMEIP, 4.2) {
                   error "SomeipServiceInstance must not be mapped multiple times until multiple VLANs feature is supported! " + " service_id: " + getValue(serviceKey, ZZ_at_service__service_id) + " instance_id: " + getValue(serviceKey, ZZ_at_service__instance_id) + " major_version: " + getValue(serviceKey, ZZ_at_service__major_version) + " is_provided: " + getValue(serviceKey, ZZ_at_service__is_provided)
                   assert c is false
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+               if vlans.size() > 1 {
+                  error "SomeipServiceInstance must not be mapped multiple times until multiple VLANs feature is supported! " + " service_id: " + getValue(serviceKey, ZZ_at_service__service_id) + " instance_id: " + getValue(serviceKey, ZZ_at_service__instance_id) + " major_version: " + getValue(serviceKey, ZZ_at_service__major_version) + " is_provided: " + getValue(serviceKey, ZZ_at_service__is_provided)
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                }
             }
             //            do log("vlans: " + vlans)
@@ -2872,6 +3028,7 @@ transform(SOMEIP, 4.2) {
    }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
    function getSd(EthernetCommunicationConnector connector) : list<any> {
       var service_discoveries = []
       var<MachineDesign> machine = container(connector)
@@ -2897,24 +3054,34 @@ transform(SOMEIP, 4.2) {
 =======
    function getSd(NetworkEndpoint endpoint) : list<any> {
       var channel = container(endpoint)
+=======
+   function getSd(EthernetCommunicationConnector connector) : list<any> {
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       var service_discoveries = []
-      on channel is EthernetPhysicalChannel {
-         foreach networkEndpoints is NetworkEndpoint referredby SomeipServiceDiscovery with multicastSdIpAddress {
-            var ip_config = getIpv4Address(it.multicastSdIpAddress)
-            var ip_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
-            var net_mask = getValue(ip_config, ZZ_at_service__vlan__ip__network_mask)
-            on someipServiceDiscoveryPort {
-               service_discoveries += newObject(ZZ_cl_service__vlan__service_discovery, [ip_address, it, ZZ_null_value_Long, net_mask])
+      var<MachineDesign> machine = container(connector)
+      on machine {
+         foreach serviceDiscoveryConfigs is SomeipServiceDiscovery {
+            if it.multicastSdIpAddress.ethernetPhysicalChannel == connector.unicastNetworkEndpoint.ethernetPhysicalChannel {
+               var ip_config = getIpv4Address(it.multicastSdIpAddress)
+               var ip_address = getValue(ip_config, ZZ_at_service__vlan__ip__ipv4_src_address)
+               var net_mask = getValue(ip_config, ZZ_at_service__vlan__ip__network_mask)
+               on someipServiceDiscoveryPort {
+                  service_discoveries += newObject(ZZ_cl_service__vlan__service_discovery, [ip_address, it, ZZ_null_value_Long, net_mask])
+               }
             }
          }
-         var c = size(service_discoveries) != 1
-         if c {
-            error "Only one SomeipServiceDiscovery configuration per VLAN is allowed " + service_discoveries
-            assert c is false
-         }
-         return service_discoveries[0]
       }
+<<<<<<< HEAD
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+
+      if size(service_discoveries) > 1 {
+         error "[constr_5045] Only one SomeipServiceDiscovery configuration per VLAN is allowed " + service_discoveries
+      } else if size(service_discoveries) < 1 {
+         error "No matching SomeipServiceDiscovery configuration found for " + connector.arpath()
+      }
+      return service_discoveries[0]
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
    }
 
    function getIpv4Address(NetworkEndpoint endpoint) : list<any> {
@@ -3733,12 +3900,18 @@ transform(SOMEIP, 4.2) {
       if type(attribute) == ListType {
          var atType = attribute[1]
 <<<<<<< HEAD
+<<<<<<< HEAD
          if type(atType) != StringType {
             fatal "Expected the attribute type to be a string, but found: " + type(atType)
          }
 =======
          assert type(atType) is StringType
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+         if type(atType) != StringType {
+            fatal "Expected the attribute type to be a string, but found: " + type(atType)
+         }
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
          return atType
       }
 
@@ -3756,9 +3929,12 @@ transform(SOMEIP, 4.2) {
             error message
          }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
          assert cond is true
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       }
    }
 
@@ -3800,21 +3976,30 @@ transform(SOMEIP, 4.2) {
       var object = [className]
       var pairsSize = size(attributeValuePairs)
 <<<<<<< HEAD
+<<<<<<< HEAD
       if pairsSize % 2 != 0 {
          fatal "The number of elements in attributeValuePairs must be even, as they represent key-value pairs."
       }
 =======
       assert pairsSize % 2 is 0
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+      if pairsSize % 2 != 0 {
+         fatal "The number of elements in attributeValuePairs must be even, as they represent key-value pairs."
+      }
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       var defaultObjectFields = newList(pairsSize / 2)
       foreach defaultObjectFields {
          object += it
       }
       var clz = getClassAttributes(className)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       assert 2 * size(clz) is size(attributeValuePairs)
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       return setValues(object, attributeValuePairs)
    }
 
@@ -3855,6 +4040,7 @@ transform(SOMEIP, 4.2) {
 
    function setValue(list<any> object, any attribute, any value) : list<any> {
 <<<<<<< HEAD
+<<<<<<< HEAD
       if !exists(value) {
          error "Cannot set value of object: " + object + " field: " + attribute + " to null as they have to be kept in a list and the language strips null values from lists."
 =======
@@ -3863,6 +4049,10 @@ transform(SOMEIP, 4.2) {
          error "Cannot set value of object: " + object + " field: " + attribute + " to null as they have to be kept in a list and the language strips null values from lists."
          assert c is false
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+      if !exists(value) {
+         error "Cannot set value of object: " + object + " field: " + attribute + " to null as they have to be kept in a list and the language strips null values from lists."
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       }
       return setValues(object, [attribute, value])
    }
@@ -3913,9 +4103,12 @@ transform(SOMEIP, 4.2) {
                var split = atType.split("<")
                if size(split) == 2 {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                   assert type(value) is split[0]
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
                   foreach value {
                      do assertIt(getValueType(it) == split[1], "getIndicesValues: for attribute: " + attribute + ", type of value: " + value + " is: " + getValueType(value) + " but expected was: " + split[1])
                   }
@@ -3934,12 +4127,18 @@ transform(SOMEIP, 4.2) {
       var fields = []
       var shouldNotExist = getClassAttributes(classId)
 <<<<<<< HEAD
+<<<<<<< HEAD
       if exists(shouldNotExist) {
          fatal "Class with ID " + classId + " is already defined. Duplicate class definitions are not allowed."
       }
 =======
       assert exists(shouldNotExist) is false
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+      if exists(shouldNotExist) {
+         fatal "Class with ID " + classId + " is already defined. Duplicate class definitions are not allowed."
+      }
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       if ancestors == [] {
          ancestors = [ZZ_cl_object]
       }
@@ -3958,12 +4157,18 @@ transform(SOMEIP, 4.2) {
             var currentField = fields[i]
             for j in i + 1 .. fields_size - 1 {
 <<<<<<< HEAD
+<<<<<<< HEAD
                if currentField == fields[j] {
                   fatal "Duplicate field detected: " + currentField
                }
 =======
                assert currentField == fields[j] is false
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+               if currentField == fields[j] {
+                  fatal "Duplicate field detected: " + currentField
+               }
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
             }
          }
       }
@@ -3973,12 +4178,18 @@ transform(SOMEIP, 4.2) {
    }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
    validate Referrable with
       "com.bosch.vrte.adaptive.com.core.dsomeip.constraint",
       "com.bosch.vrte.adaptive.constraints.com",
 =======
    validate Referrable with 
 >>>>>>> b736d092a (MPCGIV-2908 Integrate VRTEB and QNX prebuild files from VRTE 25_04)
+=======
+   validate Referrable with
+      "com.bosch.vrte.adaptive.com.core.dsomeip.constraint",
+      "com.bosch.vrte.adaptive.constraints.com",
+>>>>>>> 8ea022cf3 (MPCGIV-2908 integrate vrte 20.1.0 from etas)
       "com.bosch.vrte.adaptive.constraints.serviceinterface",
       "com.bosch.vrte.adaptive.constraints.serviceinstance",
       "com.bosch.vrte.adaptive.constraints.serviceinterfacedeployment" {
