@@ -31,5 +31,5 @@ fi
 # xpra start :102
 
 # Setup pre-commit hooks
-pre-commit install
-pre-commit install --hook-type commit-msg
+# pre-commit install
+# pre-commit install --hook-type commit-msg
