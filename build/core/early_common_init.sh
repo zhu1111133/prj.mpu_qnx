@@ -15,7 +15,7 @@ initialize_parameters()
     PART_BUILD_WITH_KMS_KEYS_IN="n"
     BUILD_RECOVERY_IMG=true
     BUILD_UFS_IMG=false
-    BUILD_WITH_DOCKER=true
+    BUILD_WITH_DOCKER=false
     BUILD_APPSDK_TAR=false
     QTD_STATUS="diable"
 }
