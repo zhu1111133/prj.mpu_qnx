@@ -11,6 +11,8 @@
 #include "hb_i2c.h"
 #include "./max96722_setting.h"
 #include "./max_common.h"
+#include "../bosch_power_switch/bosch_power_switch.h"
+#include "./max96722_bosch_diag.h"
 
 #define INIT_STATE 1
 #define DEINIT_STATE 2
@@ -55,6 +57,8 @@ typedef struct node_info_s {
 	void *cb_data;
 } node_info_t;
 #endif
+
+static InitPhaseFailureTypeMAX96722 MAX96722InitError[MAX96722_MAX_INIT_FAILURE_TYPES];
 
 static uint32_t is_bosch_bypass(deserial_info_t *deserial_if);
 
@@ -490,7 +494,6 @@ static int32_t max96722_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr
 	}
 	return ret;
 }
-
 int32_t max96722_remote_control(deserial_info_t *deserial_if,
 				uint8_t link_mask)
 {
@@ -1064,6 +1067,7 @@ static int32_t hr_max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t
 				}
 				pdata_vc1[3] = PIPE_MAP_TO_CSI0;
 			}
+			// setting_size_vc1 = sizeof(max96722_raw_pipe_vc1_to_mipi_config[0])/sizeof(uint32_t)/2;
 			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
 				      REG16_VAL8, setting_size_vc1, pdata_vc1);
 			if (ret < 0) {
@@ -1133,7 +1137,6 @@ static int32_t bosch_max96722_pipe_config(deserial_info_t *deserial_if, pipe_inf
 
 	vin_info("deserial%d %s success to config bypass pipe2phy routing",
 				deserial_if->index, deserial_if->deserial_name);
-    return ret;
 }
 
 static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
@@ -1146,7 +1149,7 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 	} else {
 		hr_max96722_pipe_config(deserial_if, pipe_info);
 	}
-    return RET_OK;
+
 }
 
 static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)
@@ -2542,6 +2545,225 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96722_info)
 }
 #endif
 
+static int32_t deserializer_get_lock_status(deserial_info_t *const max96722_info, void *const lock_status)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	uint32_t bus, deserial_addr;
+	uint16_t lock_status_reg[LINK_MAX] = {LINKA_LOCK_REG, LINKB_LOCK_REG, LINKC_LOCK_REG, LINKD_LOCK_REG};
+	uint16_t video_lock_status_reg[LINK_MAX] = {LINKA_VIDEO_LOCK_REG, LINKB_VIDEO_LOCK_REG, LINKC_VIDEO_LOCK_REG, LINKD_VIDEO_LOCK_REG};
+	DeserializerLockStatus *status = (DeserializerLockStatus*)lock_status;
+	uint16_t tmp = 0;
+
+	if (max96722_info == NULL) {
+		vin_err("no deserial here error\n");
+		return -1;
+	}
+
+	bus = max96722_info->bus_num;
+	deserial_addr = max96722_info->deserial_addr;
+	for(int i = 0; i < LINK_MAX; i++) {
+		ret = bosch_deserial_read_register(bus, deserial_addr, lock_status_reg[i]);
+		if (ret < 0) {
+			vin_err("deserial%d %s read reg %d fail\n",
+				max96722_info->index, max96722_info->deserial_name);
+			return ret;
+		}
+		tmp = tmp | (((ret & LINK_LOCK_MASK)?1:0) << i);
+		vin_dbg("bus:%d reg 0x%x : 0x%x\n", bus, lock_status_reg[i], ret);
+		ret = bosch_deserial_read_register(bus, deserial_addr, video_lock_status_reg[i]);
+		if (ret < 0) {
+			vin_err("deserial%d %s read reg %d fail\n",
+				max96722_info->index, max96722_info->deserial_name);
+			return ret;
+		}
+		tmp = (tmp | (((ret & LINK_VIDEO_LOCK_MASK)?1:0) << (i+4)));
+		vin_dbg("bus:%d reg 0x%x : 0x%x\n", bus, video_lock_status_reg[i], ret);
+	}
+	status->lockStatus = tmp;
+	//lock pin status
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x1A);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->isLockPinAsserted = ((ret & 0x01)?1:0);
+	//lock enable mask
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x06);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->linkEnableMask = ret & 0x0F;
+	return 0;
+}
+
+static int32_t deserializer_do_poc_command(deserial_info_t *const max96722_info, int32_t const link, uint8_t const cmd_type, void *const data)
+{
+	int ret = 0;
+	ret = bosch_do_poc_command(max96722_info, link, cmd_type, data);
+	return ret;
+}
+
+static int32_t deserializer_get_errb_status(deserial_info_t *const max96722_info, void *const DesErrbStatus)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	uint32_t bus, deserial_addr;
+	DeserializerErrbStatus *status = (DeserializerErrbStatus*)DesErrbStatus;
+	uint16_t tmp = 0;
+
+	memset(status, 0, sizeof(DeserializerErrbStatus));
+	if (max96722_info == NULL) {
+		vin_err("no deserial here error\n");
+		return -1;
+	}
+
+	bus = max96722_info->bus_num;
+	deserial_addr = max96722_info->deserial_addr;
+
+	//Deserilizer Errb Pin Asserted
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x1A);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->isErrbAsserted = ((ret & 0x04)?1:0);
+
+	//Remote ErrB
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x2A);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->isRemoteError = ((ret & 0x02)?1:0);
+
+	/***************Link Error Mask*********/
+	status->linkErrorMask = 0;
+	//link A ERRB Rx
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x30);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->linkErrorMask |= ((!((ret & 0x40)?1:0)) << 0);
+	//link B ERRB Rx
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x31);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->linkErrorMask |= ((!((ret & 0x40)?1:0)) << 1);
+	//link C ERRB Rx
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x32);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->linkErrorMask |= ((!((ret & 0x40)?1:0)) << 2);
+	//link D ERRB Rx
+	ret = bosch_deserial_read_register(bus, deserial_addr, 0x33);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg %d fail\n",
+			max96722_info->index, max96722_info->deserial_name);
+		return ret;
+	}
+	status->linkErrorMask |= ((!((ret & 0x40)?1:0)) << 3);
+	return 0;
+}
+
+static int32_t deserializer_get_error_info(deserial_info_t *const max96722_info, void *const deserializerErrorInfo,
+                                 void *const isRemoteError, void *const linkErrorMask)
+{
+	int ret = 0;
+	ErrorStatusDeserializer *p = (ErrorStatusDeserializer*)deserializerErrorInfo;
+	memset(deserializerErrorInfo, 0, sizeof(ErrorStatusDeserializer));
+
+	ret |= get_rt_error(max96722_info, deserializerErrorInfo);
+	ret |= get_video_line_crc_error(max96722_info, deserializerErrorInfo);
+	ret |= get_video_seq_error(max96722_info, deserializerErrorInfo);
+	ret |= get_decode_error(max96722_info, deserializerErrorInfo);
+	ret |= get_ov_uv_voltage_flag(max96722_info, deserializerErrorInfo);
+	ret |= get_line_fault(max96722_info, deserializerErrorInfo);
+	ret |= get_idle_error(max96722_info, deserializerErrorInfo);
+	ret |= get_dpll_lock_state(max96722_info, deserializerErrorInfo);
+	ret |= get_lm_cmd_overflow_error(max96722_info, deserializerErrorInfo);
+	ret |= get_sram_line_crc_error(max96722_info, deserializerErrorInfo);
+	ret |= get_errb_state(max96722_info, deserializerErrorInfo);
+	ret |= get_i2c_comms_error(max96722_info, deserializerErrorInfo);
+
+	ret |= get_unlock_state(max96722_info, deserializerErrorInfo);
+	ret |= get_remote_error(max96722_info, isRemoteError);
+	ret |= get_link_error_mask(max96722_info, linkErrorMask);
+
+	for(int i = 0; i < MAX96722_MAX_INIT_FAILURE_TYPES; i++)
+	{
+		p->InitPhaseFailureType[i] = MAX96722InitError[i];
+	}
+
+	return ret;
+}
+
+static int32_t
+MAX96722ReadRegisters(deserial_info_t *const desInfo,
+                      uint16_t const registerAddr,
+                      uint16_t const dataLength,
+                      uint8_t *const dataBuffer)
+{
+	int32_t status = HBN_STATUS_SUCESS;
+
+	if (NULL == desInfo || NULL == dataBuffer) {
+		return -HBN_STATUS_INVALID_NULL_PTR;
+	}
+
+	status = camera_i2c_read_block_reg16(desInfo->bus_num,
+	                                     desInfo->deserial_addr,
+	                                     registerAddr,
+	                                     dataBuffer,
+	                                     dataLength);
+	if (status < 0) {
+		vin_info("%s: %d ReadRegisters failed %d\n",
+				desInfo->deserial_name, desInfo->bus_num, status);
+		return status;
+	}
+
+	return HBN_STATUS_SUCESS;
+}
+
+static int32_t
+MAX96722WriteRegisters(deserial_info_t *const desInfo,
+                       uint16_t const registerAddr,
+                       uint16_t const dataLength,
+                       uint8_t *const dataBuffer)
+{
+	int32_t status = HBN_STATUS_SUCESS;
+
+	if (NULL == desInfo || NULL == dataBuffer) {
+		return -HBN_STATUS_INVALID_NULL_PTR;
+	}
+
+	status = camera_i2c_write_block_reg16(desInfo->bus_num,
+	                                      desInfo->deserial_addr,
+	                                      registerAddr,
+	                                      dataBuffer,
+	                                      dataLength);
+
+	if (status < 0) {
+		vin_info("%s: %d WriteRegisters failed %d\n",
+				desInfo->deserial_name, desInfo->bus_num, status);
+		return status;
+	}
+
+	return HBN_STATUS_SUCESS;
+}
+
 DESERIAL_MAX_MODULE(max96722, max96722_link_enable, max96722_remote_control, max96722_mfp_cfg, max96722_get_pipe_info);
 deserial_module_t max96722 = {
 	.module = DESERIAL_MNAME(max96722),
@@ -2554,6 +2776,12 @@ deserial_module_t max96722 = {
 #ifdef CAM_DIAG
 	.diag_nodes_init = deserializer_diag_nodes_init,
 #endif
+	.get_lock_status = deserializer_get_lock_status,
+	.do_poc_command = deserializer_do_poc_command,
+	.des_get_errb_status = deserializer_get_errb_status,
+	.des_get_error_info = deserializer_get_error_info,
+	.read_register = MAX96722ReadRegisters,
+	.write_register = MAX96722WriteRegisters,
 };
 
 // PRQA S --

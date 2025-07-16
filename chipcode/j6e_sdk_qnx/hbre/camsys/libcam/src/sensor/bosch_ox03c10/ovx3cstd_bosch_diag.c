@@ -251,6 +251,9 @@ static int32_t get_sensor_temperature_from_emb(char* raw_data, SensorErrorInfo *
 	if(ErrorInfo->AnalogData.sensor_temperature > 125 || ErrorInfo->AnalogData.sensor_temperature < -45)
 	{
 		ErrorInfo->SensError[SENSOR_TEMPERATURE_OVER_ERROR] = 1;
+		vin_info("Sensor temperature over %d\n", ErrorInfo->AnalogData.sensor_temperature);
+	}else {
+		ErrorInfo->SensError[SENSOR_TEMPERATURE_OVER_ERROR] = 0;
 	}
 
 	return HBN_STATUS_SUCESS;
@@ -263,19 +266,19 @@ static int32_t get_sensor_voltage_from_emb(char* raw_data, SensorErrorInfo *cons
 	vol_hi = raw_data[839];
 	vol_lo = raw_data[847];
 
-	ErrorInfo->AnalogData.dvdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[0] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 
 	//DOVDD
 	vol_hi = raw_data[823];
 	vol_lo = raw_data[831];
 
-	ErrorInfo->AnalogData.dovdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[1] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 
 	//AVDD
 	vol_hi = raw_data[807];
 	vol_lo = raw_data[815];
 
-	ErrorInfo->AnalogData.avdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[2] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 
 	return HBN_STATUS_SUCESS;
 }
@@ -289,7 +292,7 @@ static int32_t camera_read_retry(uint32_t bus, uint32_t i2c_addr, int32_t reg_wi
 	i2c_cfg.reg_size = reg_width;
 	i2c_cfg.reg = reg_addr;
 
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		if (i2c_cfg.reg_size == REG16_VAL16) {
 			ret = hb_vin_i2c_read_reg16_data16(bus, i2c_cfg.i2c_addr, i2c_cfg.reg);
@@ -303,7 +306,7 @@ static int32_t camera_read_retry(uint32_t bus, uint32_t i2c_addr, int32_t reg_wi
 			break;
 		} else {
 			vin_warn("camera read reg 0x%2x ret %d for the %d time\n",
-				i2c_cfg.reg, ret, CAM_I2C_RETRY_MAX + 1 - k);
+				i2c_cfg.reg, ret, I2C_RETRY_MAX + 1 - k);
 		}
 		usleep(20 * 1000);
 	} while (k--); /* bad case: read 10 time in case of fail */
@@ -391,8 +394,8 @@ static void dump_error_info(sensor_info_t *const info, SensorErrorInfo *const Er
 		vin_info("SensError dump port_%d: index[%d]=%d\n", info->port, i, ErrorInfo->SensError[i]);
 	}
 
-	vin_info("port_%d voltage:%f %f %f\n", info->port, ErrorInfo->AnalogData.dvdd_voltage,
-									ErrorInfo->AnalogData.dovdd_voltage, ErrorInfo->AnalogData.avdd_voltage);
+	vin_info("port_%d voltage:%f %f %f\n", info->port, ErrorInfo->AnalogData.voltage[0],
+									ErrorInfo->AnalogData.voltage[1], ErrorInfo->AnalogData.voltage[2]);
 
 	vin_info("port_%d temperature:%d\n", info->port, ErrorInfo->AnalogData.sensor_temperature);
 }
@@ -577,14 +580,14 @@ static int32_t sensor_read(uint32_t bus, uint8_t i2c_addr,
 {
 	int32_t ret = RET_OK, k;
 
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		ret = hb_vin_i2c_read_reg16_data8(bus, i2c_addr, reg_addr);
 		if (ret >= RET_OK) {
 			break;
 		} else {
 			vin_warn("sensor read reg 0x%2x ret %d for the %d time\n",
-				reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+				reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 		}
 	} while (k--); /* bad case: read 10 time in case of fail */
 
@@ -602,14 +605,14 @@ static int32_t sensor_read16(uint32_t bus, uint8_t i2c_addr,
 {
 	int32_t ret = RET_OK, k;
 
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		ret = hb_vin_i2c_read_reg16_data16(bus, i2c_addr, reg_addr);
 		if (ret >= RET_OK) {
 			break;
 		} else {
 			vin_warn("sensor read reg 0x%2x ret %d for the %d time\n",
-				reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+				reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 		}
 	} while (k--); /* bad case: read 10 time in case of fail */
 
@@ -731,7 +734,7 @@ static int32_t sensor_read_block(uint32_t bus,  int32_t reg_width, uint8_t i2c_a
 {
 	int32_t ret = RET_OK, k;
 
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		ret = hb_vin_i2c_read_block_reg16(bus, i2c_addr, reg_addr, reg_val, size);
 
@@ -739,7 +742,7 @@ static int32_t sensor_read_block(uint32_t bus,  int32_t reg_width, uint8_t i2c_a
 			break;
 		} else {
 			vin_warn("camera write %d for the %d time\n",
-				ret, CAM_I2C_RETRY_MAX + 1 - k);
+				ret, I2C_RETRY_MAX + 1 - k);
 		}
 	} while (k--); /* bad case: read 10 time in case of fail */
 
@@ -809,14 +812,14 @@ int32_t bosch_sensor_write(uint32_t bus, uint8_t i2c_addr,
 	}
 
 	if(i2c_crc == 1){
-		int32_t k = CAM_I2C_RETRY_MAX;
+		int32_t k = I2C_RETRY_MAX;
 		do {
 			ret = sensor_write(bus, i2c_addr, reg_addr, data);
 			if (ret >= RET_OK) {
 				break;
 			} else {
 				vin_warn("camera write reg 0x%2x ret %d for the %d time\n",
-					reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+					reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 			}
 		} while (k--);
 	} else {
@@ -893,14 +896,14 @@ int32_t bosch_sensor_write16(uint32_t bus, uint8_t i2c_addr,
 	}
 
 	if(i2c_crc == 1){
-		int32_t k = CAM_I2C_RETRY_MAX;
+		int32_t k = I2C_RETRY_MAX;
 		do {
 			ret = sensor_write16(bus, i2c_addr, reg_addr, reg_val);
 			if (ret >= RET_OK) {
 				break;
 			} else {
 				vin_warn("camera write reg 0x%2x ret %d for the %d time\n",
-					reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+					reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 			}
 		} while (k--);
 	} else {
@@ -941,14 +944,14 @@ int32_t bosch_sensor_write_array(uint32_t bus, uint8_t i2c_addr, int32_t reg_wid
 	}
 
 	if(i2c_crc == 1){
-		int32_t k = CAM_I2C_RETRY_MAX;
+		int32_t k = I2C_RETRY_MAX;
 		do {
 			ret = sensor_write_array(bus, i2c_addr, reg_width, psize, pdata);
 			if (ret >= RET_OK) {
 				break;
 			} else {
 				vin_warn("camera write reg ret %d for the %d time\n",
-					ret, CAM_I2C_RETRY_MAX + 1 - k);
+					ret, I2C_RETRY_MAX + 1 - k);
 			}
 		} while (k--);
 	} else {
@@ -989,14 +992,14 @@ int32_t bosch_sensor_write_block(uint32_t bus,  int32_t reg_width, uint8_t i2c_a
 	}
 
 	if(i2c_crc == 1){
-		int32_t k = CAM_I2C_RETRY_MAX;
+		int32_t k = I2C_RETRY_MAX;
 		do {
 			ret = sensor_write_block(bus, reg_width, i2c_addr, reg_addr, buf, size);
 			if (ret >= RET_OK) {
 				break;
 			} else {
 				vin_warn("camera write reg 0x%2x ret %d for the %d time\n",
-					reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+					reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 			}
 		} while (k--);
 	} else {
@@ -1102,6 +1105,9 @@ static int32_t get_sensor_temperature(sensor_info_t *const sensorInfo, SensorErr
 	if(ErrorInfo->AnalogData.sensor_temperature > 125 || ErrorInfo->AnalogData.sensor_temperature < -45)
 	{
 		ErrorInfo->SensError[SENSOR_TEMPERATURE_OVER_ERROR] = 1;
+		vin_info("Sensor temperature over %d\n", ErrorInfo->AnalogData.sensor_temperature);
+	}else {
+		ErrorInfo->SensError[SENSOR_TEMPERATURE_OVER_ERROR] = 0;
 	}
 
 	return HBN_STATUS_SUCESS;
@@ -1127,7 +1133,7 @@ static int32_t get_sensor_voltage(sensor_info_t *const sensorInfo, SensorErrorIn
 	}
 	vol_lo = (ret & 0xFF);
 
-	ErrorInfo->AnalogData.dvdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[0] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 
 	//DOVDD
 	ret = bosch_sensor_read(sensorInfo->bus_num, sensorInfo->sensor_addr, 0x45A2);
@@ -1145,7 +1151,7 @@ static int32_t get_sensor_voltage(sensor_info_t *const sensorInfo, SensorErrorIn
 	}
 	vol_lo = (ret & 0xFF);
 
-	ErrorInfo->AnalogData.dovdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[1] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 
 	//AVDD
 	ret = bosch_sensor_read(sensorInfo->bus_num, sensorInfo->sensor_addr, 0x45A0);
@@ -1163,7 +1169,7 @@ static int32_t get_sensor_voltage(sensor_info_t *const sensorInfo, SensorErrorIn
 	}
 	vol_lo = (ret & 0xFF);
 
-	ErrorInfo->AnalogData.avdd_voltage = ((float)((vol_hi << 8) + vol_lo))/4096*6;
+	ErrorInfo->AnalogData.voltage[2] = ((float)((vol_hi << 8) + vol_lo))/4096*6;
 	return HBN_STATUS_SUCESS;
 }
 

@@ -199,7 +199,11 @@ static uint32_t gbgain_tmp_buf[CAM_MAX_NUM];
 static int32_t ae_reg_state[CAM_MAX_NUM] = {0};
 static int32_t awb_reg_state[CAM_MAX_NUM] = {0};
 
+extern unsigned int spi_flash_init(sensor_info_t *sensor_info);
+extern int write_data_to_device(sensor_info_t *sensor_info, unsigned char *pBuf, unsigned int data_start, unsigned int data_size, unsigned char mode);
+extern void read_data_from_device(sensor_info_t *sensor_info, unsigned char *pBuf, unsigned int data_start, unsigned int data_size, unsigned char mode);
 extern unsigned int get_eeprom_chip(sensor_info_t *sensor_info, unsigned int nSect, unsigned int nFWoffset, unsigned char *pBuf);
+extern unsigned int flash_data_check(sensor_info_t *sensor_info, uint32_t const length, uint8_t *const buffer);
 
 static int32_t ovx3j_vin_write_array(uint32_t bus, uint32_t i2c_addr,
 		int reg_width, int setting_size, uint32_t *cam_setting)
@@ -1353,10 +1357,12 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	}
 	vin_info("port:%d ovx3j check emb mode!\n");
 	if (sensor_info->config_index & EMBEDDED_MODE) {
-		ret = sensor_emb_enable(sensor_info);
-		if (ret < 0) {
-			vin_err("%d : enable sensor emb %s fail\n", __LINE__, sensor_info->sensor_name);
-			return ret;
+		if(sensor_info->extra_mode != DESAY_M24F200D4_S2R7T8E3) {
+			ret = sensor_emb_enable(sensor_info);
+			if (ret < 0) {
+				vin_err("%d : enable sensor emb %s fail\n", __LINE__, sensor_info->sensor_name);
+				return ret;
+			}
 		}
 	} else {
 		ret = sensor_emb_disable(sensor_info);
@@ -1365,9 +1371,8 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			return ret;
 		}
 	}
-
 	return ret;
-}
+	}
 
 static int32_t sensor_update_fps_notify_driver(sensor_info_t *sensor_info)
 {
@@ -1536,40 +1541,16 @@ static int32_t sensor_emb_enable(sensor_info_t *sensor_info)
 
 	/* embedded data enable */
 	if (sensor_info->config_index & EMBEDDED_DATA) {
-		setting_size = sizeof(emb_data_front_2rows_setting) /
-			sizeof(uint32_t) / 2;
+		setting_size = sizeof(ovx3j_emb_control) / sizeof(uint32_t) / 2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
-			SENSOR_REG_WIDTH, setting_size, emb_data_front_2rows_setting);
+				SENSOR_REG_WIDTH, setting_size, ovx3j_emb_control);
 		if (ret < 0) {
-			vin_err("sensor %s write embedded data mode 0 setting error\n",
-				sensor_info->sensor_name);
+			vin_err("sensor %s write embedded data mode %d EmbCtrl error\n",
+					sensor_info->sensor_name, EMBEDDED_MODE);
 			return ret;
 		}
-	} else {
-		setting_size = sizeof(emb_data_front_2rows_setting) /
-			sizeof(uint32_t) / 2;
-		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
-			SENSOR_REG_WIDTH, setting_size, emb_data_front_2rows_setting);
-		if (ret < 0) {
-			vin_err("sensor %s write embedded data mode %d setting error\n",
-				sensor_info->sensor_name, EMBEDDED_MODE);
-			return ret;
-		}
-		ret = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
-			sensor_info->sensor_addr, OV_Y_OUTPUT);
-		if (ret < 0) {
-			vin_err("sensor %s read output size error\n", sensor_info->sensor_name);
-			return ret;
-		}
-		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num,
-			sensor_info->sensor_addr, OV_Y_OUTPUT, ret - 2);
-		if (ret < 0) {
-			vin_err("sensor %s write output size error\n", sensor_info->sensor_name);
-			return ret;
-		}
+		vin_info("write ovx3j emb enable setting success...\n");
 	}
-	vin_info("write ovx3j emb enable setting success...\n");
-
 	return ret;
 }
 
@@ -1582,7 +1563,7 @@ static int32_t sensor_init(sensor_info_t *const sensor_info)
 	ret = sensor_awb_info_set(sensor_info);
 	if (ret < 0) {
 		vin_err("sensor extra_mode config is invalid\n");
-		return ret;
+		goto error;
 	}
 	sensor_config_debug_mask(sensor_info);
 	ae_enable[sensor_info->dev_port] = HAL_AE_LINE_GAIN_CONTROL;
@@ -1593,14 +1574,14 @@ static int32_t sensor_init(sensor_info_t *const sensor_info)
 	ret = sensor_poweron(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 	vin_info("x3j port %d sensor_poweron done\n", sensor_info->port);
 
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
 		vin_err("max serial init error\n");
-		return ret;
+		goto error;
 	}
 
 	vin_info("x3j port %d serializer init done\n", sensor_info->port);
@@ -1609,11 +1590,16 @@ static int32_t sensor_init(sensor_info_t *const sensor_info)
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
+		goto error;
 	}
 	vin_info("x3j port %d sensor mode init done\n", sensor_info->port);
 
 	/* 5. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+	if (ret < 0) {
+		vin_err("sensor do config funcs %s fail\n", sensor_info->sensor_name);
+		goto error;
+	}
 	vin_info("x3j config index init done\n");
 #ifdef CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
@@ -1624,11 +1610,19 @@ static int32_t sensor_init(sensor_info_t *const sensor_info)
 			ret = 0;
 		} else {
 			vin_err("port:%d sensor errb map fail\n", sensor_info->port);
+			goto error;
 		}
 	}
-	vin_info("x3j serial errb map done\n");
+	vin_info("x3j port %d serial errb map done\n", sensor_info->port);
 #endif
 	vin_info("x3j %d sensor init done\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	return ret;
+
+error:
+	vin_info("sensor%d init failed, poc off\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	sensor_poc_off(sensor_info);
 	return ret;
 }
 
@@ -1718,6 +1712,9 @@ static int32_t sensor_deinit(sensor_info_t *sensor_info)
 {
 	int32_t gpio, ret = RET_OK;
 
+	vin_info("sensor%d deinit\n", sensor_info->port);
+	sensor_poc_off(sensor_info);
+
 	if(sensor_info->power_mode) {
 		for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {
 			if(sensor_info->gpio_pin[gpio] != -1) {
@@ -1761,7 +1758,7 @@ static int32_t get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
 	sp->width = tuning_data[si->dev_port].sensor_data.active_width;
 	sp->height = tuning_data[si->dev_port].sensor_data.active_height;
 
-	//strncpy(sp->version, VERSION_OF_OVX3J, sizeof(sp->version));
+	strncpy(sp->version, VERSION_OF_OVX3J, sizeof(sp->version));
 
 	sp->pclk = sensor_pll_data.sclk;
 	sp->fps = sensor_pll_data.fps;
@@ -2133,7 +2130,6 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	int32_t dcg_line_min_cfg = tuning_data[info->port].sensor_data.exposure_time_min;
 	char tname[16] = {0};
 	uint32_t line_tmp = 0;
-
 	if (name_2a_thread_once[port]) {
 		snprintf(tname, sizeof(tname), "ovx3j_ae_%d", port);
 		pthread_setname_np(0, tname);
@@ -3226,7 +3222,35 @@ static int32_t sensor_read_eeprom_data(sensor_info_t *const sensor_info, uint32_
     return RET_OK;
 }
 
-#if 0
+static int32_t ReadRegisters(sensor_info_t *const sensorInfo, uint16_t const componentId, uint16_t const registerAddr,
+                             uint16_t const dataLength, uint8_t *const dataBuffer)
+{
+    int32_t status = HBN_STATUS_SUCESS;
+
+    if (NULL == sensorInfo || NULL == dataBuffer) {
+        return -HBN_STATUS_INVALID_NULL_PTR;
+    }
+
+    if (componentId == 0) { // MODULE_COMPONENT_SENSOR
+        status = camera_i2c_read_block_reg16(sensorInfo->bus_num, sensorInfo->sensor_addr,
+                                             registerAddr, dataBuffer, dataLength);
+    } else if (componentId == 1) { // MODULE_COMPONENT_SERIALIZER
+        status = camera_i2c_read_block_reg16(sensorInfo->bus_num, sensorInfo->serial_addr,
+                                             registerAddr, dataBuffer, dataLength);
+    } else {
+        status = -HBN_STATUS_CAM_NOT_SUPPORT;
+    }
+
+    if (status < 0) {
+        vin_info("%s: %d ReadRegisters failed %d\n",
+                 sensorInfo->sensor_name, sensorInfo->port, status);
+        return status;
+    }
+
+    return HBN_STATUS_SUCESS;
+}
+
+
 int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_data,
 	struct embed_data_info_s* embed_data)
 {
@@ -3234,27 +3258,112 @@ int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_data,
 		vin_err("%s input para is null\n", __func__);
 		return -1;
 	}
-	embed_data->frame_count = (raw_data[10]) | (raw_data[7] << 8) |
-		(raw_data[4] << 16);
-	embed_data->line[0] = (raw_data[16]) | (raw_data[13] << 8);
-	embed_data->line[2] = (raw_data[22]) | (raw_data[19] << 8);
-	embed_data->line[3] = (raw_data[28]) | (raw_data[25] << 8);
-	embed_data->exposure =
-		(embed_data->line[0] + embed_data->line[3]) * 1000000 /
-		tuning_data[sensor_info->dev_port].sensor_data.lines_per_second;
-	embed_data->temperature = (raw_data[34]) | (raw_data[31] << 8);
-	embed_data->temperature =
-		(embed_data->temperature <= 0xC000) ?
-		embed_data->temperature : (-1) * (embed_data->temperature - 0xC000);
-	embed_data->temperature = embed_data->temperature * 100 / 256;
-	vin_info("%s sensor_%d frame_count = %d, dcg_line = %d, spd_line = %d,"
-		" vs_line = %d, exposure = %d us, temper = %f\n",
-		__func__, sensor_info->port,
-		embed_data->frame_count, embed_data->line[0],
-		embed_data->line[2], embed_data->line[3], embed_data->exposure,
-		embed_data->temperature / 100.0);
-}
+#if 0
+	if(sensor_info->config_index & CAMERA_FUSA_EN) {
+		if(verify_and_parse_emb_error_info(sensor_info, raw_data, embed_data) != 0)
+		{
+			vin_err("emb data verify failed\n");
+			return -1;
+		}
+	}
 #endif
+if(sensor_info->extra_mode == DESAY_M24F200D4_S2R7T8E3)
+{
+	/* sensor frame sequence number */
+	embed_data->frame_count =
+			(raw_data[3] << 24u) | (raw_data[2] << 16u) | (raw_data[1] << 8u) | (raw_data[0] << 0u);
+	/* sensor temperature info */
+	embed_data->num_temp = 1u;
+	embed_data->temperatures[0] =
+			raw_data[25] + (raw_data[26] / 256.0f);
+	if (embed_data->temperatures[0] > 192.0f) embed_data->temperatures[0] -= 192.0f;
+
+	/*
+	 * exposures[0] -> HCG
+	 * exposures[1] -> lCG
+	 * exposures[2] -> VS
+	 * exposures[3] -> SPD
+	*/
+	embed_data->exposures[0] = ((raw_data[35] << 8u) + raw_data[36]) * 19.5f;
+	embed_data->exposures[1] = ((raw_data[35] << 8u) + raw_data[36]) * 19.5f;
+	embed_data->exposures[2] = ((raw_data[37] << 8u) + raw_data[38]) * 19.5f;
+	embed_data->exposures[3] = ((raw_data[39] << 8u) + raw_data[40]) * 19.5f;
+
+	embed_data->exposure = embed_data->exposures[0];
+
+} else {
+	/* sensor frame sequence number */
+	embed_data->frame_count =
+			(raw_data[7] << 24u) | (raw_data[5] << 16u) | (raw_data[3] << 8u) | (raw_data[1] << 0u);
+	/* sensor temperature info */
+	embed_data->num_temp = 1u;
+	embed_data->temperatures[0] =
+			raw_data[133] + (raw_data[135] / 256.0f);
+	if (embed_data->temperatures[0] > 192.0f) embed_data->temperatures[0] -= 192.0f;
+
+	/*
+	 * exposures[0] -> HCG
+	 * exposures[1] -> lCG
+	 * exposures[2] -> VS
+	 * exposures[3] -> SPD
+	*/
+	embed_data->exposures[0] = ((raw_data[33] << 8u) + raw_data[35]) * 19.5f;
+	embed_data->exposures[1] = ((raw_data[33] << 8u) + raw_data[35]) * 19.5f;
+	embed_data->exposures[2] = ((raw_data[37] << 8u) + raw_data[39]) * 19.5f;
+	embed_data->exposures[3] = ((raw_data[41] << 8u) + raw_data[43]) * 19.5f;
+
+	embed_data->exposure = embed_data->exposures[0];
+}
+
+	vin_dbg("[Frame] Counter: %d, Celsius: %d\n",
+		embed_data->frame_count,
+		embed_data->temperatures[0]);
+
+	vin_dbg("[Exposure] HCG: %dus LCG: %dus, VS: %dus, SPD: %dus\n",
+			embed_data->exposures[0],
+			embed_data->exposures[1],
+			embed_data->exposures[2],
+			embed_data->exposures[3]);
+
+	return 0;
+}
+
+
+int sensor_fw_update(sensor_info_t *sensor_info, uint32_t const length, uint8_t *const buffer)
+{
+    int ret = RET_ERROR;
+
+    if ((buffer == NULL) || (length == 0)) {
+        cam_err("buf data NULL!\r\n");
+        return RET_ERROR;
+    }
+
+    /* step1: Init SPI Flash */
+    ret = spi_flash_init(sensor_info);
+    if (ret != RET_OK) {
+        cam_err("Init SPI flash fail.");
+        return RET_ERROR;
+    }
+
+    /* step2: download bin file data to spi flash */
+    ret = write_data_to_device(sensor_info, buffer, 0, length, 0x1); //download small burn FW into pram, 0x1: MODE_RAM_SPI
+    if (ret > 0) {
+        cam_err("Failed to burn bin file.");
+        return RET_ERROR;
+    }
+
+    /* step3: check update data from spi flash */
+    ret = flash_data_check(sensor_info, length, buffer);
+    if (ret == RET_OK) {
+        hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, 0x107, 0x01); //reboot
+        cam_info("Download succeeds.");
+    } else {
+        cam_err("Failed to update firmware.");
+        return RET_ERROR;
+    }
+
+    return RET_OK;
+}
 
 SENSOR_MODULE_ECF(ovx3jstd, sensor_emode, sensor_config_index_funcs, CAM_MODULE_FLAG_A16D8);
 sensor_module_t ovx3jstd = {
@@ -3278,4 +3387,7 @@ sensor_module_t ovx3jstd = {
 	.diag_nodes_init = sensor_diag_nodes_init,
 #endif
     .read_eeprom_data = sensor_read_eeprom_data,
+    .fw_update = sensor_fw_update,
+    .read_register = ReadRegisters,
+	.parse_embed_data = sensor_parse_embed_data,
 };

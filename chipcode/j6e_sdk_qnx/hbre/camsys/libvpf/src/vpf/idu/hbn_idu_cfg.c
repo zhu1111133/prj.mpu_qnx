@@ -12,6 +12,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <math.h>
+#include <dlfcn.h>
 
 #include <sys/stat.h>
 #include <unistd.h>
@@ -30,6 +31,7 @@
 int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg);
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t disp_channel_cfg_log(channel_base_cfg_t *channel)
 {
 	if (channel->channel >= (uint32_t)IDU_ICHN_NUM) {
@@ -163,7 +165,8 @@ void disp_output_cfg_log(struct output_cfg_s *cfg)
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-static void disp_board_cfg_log(struct board_info_s *cfg)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+void disp_board_cfg_log(struct board_info_s *cfg)
 {
 	vpf_log("board config\n");
 	vpf_log("\t board type: %d\n", cfg->type);
@@ -342,7 +345,7 @@ static int32_t idu_htoi(char s[])
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_0.0
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-			n = 16 * n + (10 + tolower((unsigned char)s[i]) - (int32_t)'a');
+			n = 16 * n + ((int32_t)((int32_t)10 + tolower((unsigned char)s[i])) - (int32_t)'a');
 		} else {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_0.0
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -379,8 +382,6 @@ static int32_t board_get_pin_ctrl(cJSON *pin_node, struct pin_ctrl_info_s *pin_c
 			pin_ctrl_info->pin_ctrl[array_index].gpio_pin = vpf_get_json_value(arrayitem, "gpio_pin");
 			pin_ctrl_info->pin_ctrl[array_index].gpio_level = vpf_get_json_value(arrayitem, "gpio_level");
 			pin_ctrl_info->pin_ctrl[array_index].power_delay = vpf_get_json_value(arrayitem, "power_delay");
-			vpf_err("pin_ctrl%d gpio_pin%d gpio_level%d\n", array_index,
-					pin_ctrl_info->pin_ctrl[array_index].gpio_pin, pin_ctrl_info->pin_ctrl[array_index].gpio_level);
 		}
 	}
 
@@ -490,9 +491,29 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 static int32_t parse_output_board_cfg(const cJSON *board_node, disp_cfg_t *disp_cfg)
 {
 	int32_t ret = 0;
+	void *txser_fd = NULL;
+	// static int32_t (*fn)(uint32_t port) = NULL;
 
 	disp_cfg->board_info.dsi_id = (int32_t)disp_cfg->disp_id;
-	ret = parse_output_serial_cfg(board_node, disp_cfg);
+	if (disp_cfg->board_info.type == TXSER) {
+		txser_fd = dlopen("libtxser_adapter.so", RTLD_LAZY);
+		if (txser_fd == NULL) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			vpf_err("dlopen %s  error %s\n", "libtxser_adapter.so", dlerror());
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			return -HB_DISP_FAILED;
+		}
+
+		disp_cfg->board_info.txser_info.txser_fd = txser_fd;
+		// dlsym txser json init
+
+		ret = hbn_disp_txser_parse_cfg(disp_cfg, board_node);
+
+	} else {
+		ret = parse_output_serial_cfg(board_node, disp_cfg);
+	}
+
 
 	return ret;
 }
@@ -651,7 +672,6 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 				vpf_warn("failed to parse %s!\n", board_file);
 				return ret;
 			}
-			disp_board_cfg_log(&disp_cfg->board_info);
 			board_info_binding(&disp_cfg->board_info, &disp_cfg->output_cfg.dsi_cfg);
 		}
 	}
@@ -910,10 +930,10 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	char *cfgbuf = NULL;
 	struct stat statbuf;
 	cJSON *root;
-	FILE *file = NULL;
+	FILE *f_file = NULL;
 
-	file = fopen(cfg_file, "r");
-	if (NULL == file) {
+	f_file = fopen(cfg_file, "r");
+	if (NULL == f_file) {
 		vpf_err("%s file open filed.\n", cfg_file);
 		return -HB_DISP_OPEN_CFG_FILE_FAIL;
 	}
@@ -921,7 +941,7 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	(void)stat(cfg_file, &statbuf);
 	if (0 == statbuf.st_size) {
 		vpf_err("cfgfile size is zero.\n");
-		fclose(file);
+		fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
@@ -930,18 +950,18 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	cfgbuf = (char *)malloc((size_t)statbuf.st_size);
 	if (NULL == cfgbuf) {
 		vpf_err("Filed to malloc cfgbuf.\n");
-		fclose(file);
+		fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 
 	memset(cfgbuf, 0, (size_t)statbuf.st_size);
-	ret = (int32_t)fread(cfgbuf, (size_t)statbuf.st_size, 1, file);
+	ret = (int32_t)fread(cfgbuf, (size_t)statbuf.st_size, 1, f_file);
 	vpf_dbg("cfgbuf read size: %d\n", ret);
 
 	root = cJSON_Parse((const char *)cfgbuf);
 	if (NULL == root) {
 		vpf_err("Parse config file root filed.\n");
-		fclose(file);
+		fclose(f_file);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(cfgbuf);
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
@@ -951,7 +971,7 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	if (0 != ret) {
 		vpf_err("Parse config to disp_cfg filed.\n");
 	}
-	fclose(file);
+	fclose(f_file);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(cfgbuf);
 	cJSON_Delete(root);
@@ -967,10 +987,10 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	char *buf = NULL;
 	struct stat statbuf;
 	cJSON *root;
-	FILE *file = NULL;
+	FILE *f_file = NULL;
 
-	file = fopen(cfg_file, "r");
-	if (NULL == file) {
+	f_file = fopen(cfg_file, "r");
+	if (NULL == f_file) {
 		vpf_err("%s file open filed.\n", cfg_file);
 		return -HB_DISP_OPEN_CFG_FILE_FAIL;
 	}
@@ -978,7 +998,7 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	(void)stat(cfg_file, &statbuf);
 	if (0 == statbuf.st_size) {
 		vpf_err("cfgfile size is zero.\n");
-		fclose(file);
+		fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
@@ -987,18 +1007,18 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	buf = (char *)malloc((size_t)(statbuf.st_size) + 1u);
 	if (NULL == buf) {
 		vpf_err("Filed to malloc cfgbuf.\n");
-		fclose(file);
+		fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 
 	memset((void *)buf, 0, (size_t)(statbuf.st_size) + 1u);
-	ret = (int32_t)fread(buf, (size_t)statbuf.st_size, 1, file);
+	ret = (int32_t)fread(buf, (size_t)statbuf.st_size, 1, f_file);
 	vpf_dbg("cfgbuf size: %ld read size: %d\n", statbuf.st_size, ret);
 
 	root = cJSON_Parse((const char *)buf);
 	if (NULL == root) {
 		vpf_err("Parse config file root filed.\n");
-		fclose(file);
+		fclose(f_file);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(buf);
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
@@ -1008,7 +1028,7 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	if (0 != ret) {
 		vpf_err("Parse config to disp_cfg filed.\n");
 	}
-	fclose(file);
+	fclose(f_file);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(buf);
 	cJSON_Delete(root);
@@ -1112,7 +1132,7 @@ int32_t disp_parser_configfile_id(cJSON *root, uint32_t disp_id, disp_cfg_t *dis
 		vpf_err("open fail, invalid display id\n");
 		return -HB_DISP_INVALID_DISP_ID;
 	}
-
+	disp_cfg->disp_id = disp_id;
 	snprintf(node, sizeof(node), "idu%d", disp_id);
 	disp_node = cJSON_GetObjectItem(root, node);
 	if (disp_node != NULL) {
@@ -1404,4 +1424,80 @@ int32_t hbn_disp_board_deinit(board_info_t *board_info)
 	}
 
 	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+int32_t hbn_disp_txser_parse_cfg(disp_cfg_t *disp_cfg, const cJSON *board_node)
+{
+	int32_t ret = 0;
+	int32_t (*parse_cfg)(uint32_t port, const cJSON *board_node) = NULL;
+
+	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
+		return -HB_DISP_FAILED;
+	}
+
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	parse_cfg = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_cfg_init");
+	if (parse_cfg == NULL) {
+		vpf_err("get txser cfg interface failed\n");
+		return -HB_DISP_FAILED;
+	}
+
+	ret = parse_cfg(disp_cfg->disp_id, board_node);
+	if (ret) {
+		vpf_err("parse txser config failed\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+int32_t hbn_disp_txser_init(disp_cfg_t *disp_cfg)
+{
+	int32_t ret = 0;
+	int32_t (*init)(uint32_t port) = NULL;
+
+	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
+		return -HB_DISP_FAILED;
+	}
+
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	init = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_init");
+	if (init == NULL) {
+		vpf_err("get txser init interface failed\n");
+		return -HB_DISP_FAILED;
+	}
+
+	ret = init(disp_cfg->disp_id);
+	if (ret) {
+		vpf_err("init txser failed\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+int32_t hbn_disp_txser_deinit(disp_cfg_t *disp_cfg)
+{
+	int32_t ret = 0;
+	int32_t (*deinit)(uint32_t port) = NULL;
+
+	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
+		return -HB_DISP_FAILED;
+	}
+
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	deinit = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_deinit");
+	if (deinit == NULL) {
+		vpf_err("get txser deinit interface failed\n");
+		return -HB_DISP_FAILED;
+	}
+
+	ret = deinit(disp_cfg->disp_id);
+	if (ret) {
+		vpf_err("init txser failed\n");
+		return ret;
+	}
+
+	return 0;
 }

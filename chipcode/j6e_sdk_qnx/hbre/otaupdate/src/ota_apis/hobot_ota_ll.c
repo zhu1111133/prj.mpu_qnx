@@ -106,10 +106,13 @@ int32_t ota_back_slot_stat(uint8_t *value)
 	}
 	//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
 	bootcount = atoi(p);
+	OTA_LOGINFO("bootcount %d\n", bootcount);
 	if (bootcount >= 4) {
+		OTA_LOGINFO("booting from bak\n");
 		*value = 1;
 	} else {
 		*value = 0;
+		OTA_LOGINFO("booting from main\n");
 	}
 
 	return 0;
@@ -132,29 +135,30 @@ int32_t ota_back_slot_stat(uint8_t *value)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t ota_sync_back_part(const char *direction)
 {
 	int32_t		  ret;
 	char		  pri_part[ARRAY_128] = { 0 };
 	char		  bak_part[ARRAY_128] = { 0 };
-	size_t		  len = 0;
+	long		  len = 0;
 	unsigned char part1_md5[16] = { 0 };
 	unsigned char part2_md5[16] = { 0 };
 	const char	    ota_bak_part[bak_count][18] = { HSMFW_PART_NAME, HSMRCA_PART_NAME, KEYIMAGE_PART_NAME, SBL_PART_NAME };
 	const uint32_t bak_size[bak_count] = {512U * 1024U, 256U * 1024U, 256U * 1024U, 512U * 1024U};
+	int32_t bak_main_not_equal = 0;
+	/* get boot count, check MD5 first */
+	uint8_t		  bakslot;
 
-	ret = ota_write_flashcmd(direction, NULL, 0, 0);
-	if (ret < 0) {
-		OTA_LOGERR("%s with direction %s failed\n", __FUNCTION__, direction);
-		return ret;
-	}
 	/* partition MD5 check */
-	for (int i = 0; i < bak_count; i++) {
+	for (int i = 0; i < (int)bak_count; i++) {
 		snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 	ota_bak_part[i]);
 		snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
 		 	ota_bak_part[i], "_bak");
-		len = bak_size[i];
+		len = (long)bak_size[i];
 		if (MD5DevPart(pri_part,  0, len, part1_md5)) {
 			OTA_LOGERR("md5 %s fail\n", pri_part);
 			return -1;
@@ -163,8 +167,80 @@ int32_t ota_sync_back_part(const char *direction)
 			OTA_LOGERR("md5 %s fail\n", bak_part);
 			return -1;
 		}
-		for (int i = 0; i < (int)sizeof(part1_md5); i++) {
-			if (part1_md5[i] != part2_md5[i]) {
+		OTA_LOGINFO("main_md5: "
+			"%02x%02x%02x%02x%02x%02x%02x%02x"
+			"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+			part1_md5[0], part1_md5[1], part1_md5[2], part1_md5[3], part1_md5[4],
+			part1_md5[5], part1_md5[6], part1_md5[7], part1_md5[8], part1_md5[9],
+			part1_md5[10], part1_md5[11], part1_md5[12], part1_md5[13],
+			part1_md5[14], part1_md5[15]);
+
+		OTA_LOGINFO("bak_md5: "
+			"%02x%02x%02x%02x%02x%02x%02x%02x"
+			"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+			part2_md5[0], part2_md5[1], part2_md5[2], part2_md5[3],
+			part2_md5[4], part2_md5[5], part2_md5[6], part2_md5[7],
+			part2_md5[8], part2_md5[9], part2_md5[10], part2_md5[11],
+			part2_md5[12], part2_md5[13], part2_md5[14], part2_md5[15]);
+		for (int j = 0; j < (int)sizeof(part1_md5); j++) {
+			if (part1_md5[j] != part2_md5[j]) {
+				bak_main_not_equal = 1;
+			}
+		}
+	}
+	if (0 == bak_main_not_equal) {
+		OTA_LOGINFO("back partition is equal to main partition, no need to sync\n");
+		return 0;
+	}
+
+	if (ota_back_slot_stat(&bakslot) < 0) {
+		OTA_LOGERR("Get bak slot failed\n");
+		return -(int32_t)OTAERR_IO;
+	}
+	if (bakslot == 0U) {
+		OTA_LOGINFO("booting from main, sync %s\n", direction);
+	} else {
+		OTA_LOGINFO("booting from bak, sync %s\n", direction);
+	}
+
+	ret = ota_write_flashcmd(direction, NULL, 0, 0);
+	if (ret < 0) {
+		OTA_LOGERR("%s with direction %s failed\n", __FUNCTION__, direction);
+		return ret;
+	}
+
+	/* partition MD5 check after sync */
+	for (int i = 0; i < (int)bak_count; i++) {
+		snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		 	ota_bak_part[i]);
+		snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
+		 	ota_bak_part[i], "_bak");
+		len = (long)bak_size[i];
+		if (MD5DevPart(pri_part,  0, len, part1_md5)) {
+			OTA_LOGERR("md5 %s fail\n", pri_part);
+			return -1;
+		}
+		if (MD5DevPart(bak_part, 0, len, part2_md5)) {
+			OTA_LOGERR("md5 %s fail\n", bak_part);
+			return -1;
+		}
+		OTA_LOGINFO("main_md5: "
+			"%02x%02x%02x%02x%02x%02x%02x%02x"
+			"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+			part1_md5[0], part1_md5[1], part1_md5[2], part1_md5[3], part1_md5[4],
+			part1_md5[5], part1_md5[6], part1_md5[7], part1_md5[8], part1_md5[9],
+			part1_md5[10], part1_md5[11], part1_md5[12], part1_md5[13],
+			part1_md5[14], part1_md5[15]);
+
+		OTA_LOGINFO("bak_md5: "
+			"%02x%02x%02x%02x%02x%02x%02x%02x"
+			"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+			part2_md5[0], part2_md5[1], part2_md5[2], part2_md5[3],
+			part2_md5[4], part2_md5[5], part2_md5[6], part2_md5[7],
+			part2_md5[8], part2_md5[9], part2_md5[10], part2_md5[11],
+			part2_md5[12], part2_md5[13], part2_md5[14], part2_md5[15]);
+		for (int j = 0; j < (int)sizeof(part1_md5); j++) {
+			if (part1_md5[j] != part2_md5[j]) {
 				OTA_LOGERR("dev:%s md5 not equal dev:%s\n",
 					pri_part, bak_part);
 				return -1;

@@ -1,0 +1,14 @@
+menu "stressapptest"
+
+config HB_PKG_STRESSAPPTEST
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build stressapptest"
+    default y
+
+config HB_PKG_STRESSAPPTEST_PATH
+    depends on HB_PKG_STRESSAPPTEST
+    string "Path to stressapptest app"
+    default "hbre/hbutils/stressapptest"
+
+endmenu

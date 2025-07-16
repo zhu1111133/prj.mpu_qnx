@@ -1620,7 +1620,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = sensor_awb_info_set(sensor_info);
 	if (ret < 0) {
 		vin_err("sensor extra_mode config is invalid\n");
-		return ret;
+		goto error;
 	}
 	config_index[sensor_info->port] = sensor_info->config_index;
 	sensor_config_debug_mask(sensor_info);
@@ -1628,13 +1628,13 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = sensor_poweron(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 
 #ifdef CAM_DIAG
@@ -1646,9 +1646,18 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			ret = 0;
 		} else {
 			vin_err("port:%d sensor errb map fail\n", sensor_info->port);
+			goto error;
 		}
 	}
 #endif
+    read_poc_current_voltage(sensor_info);
+	return ret;
+
+
+error:
+	vin_info("sensor%d init failed, poc off\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	sensor_poc_off(sensor_info);
 	return ret;
 }
 
@@ -1705,6 +1714,9 @@ static int32_t sensor_deinit(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK;
 	int32_t gpio;
+
+	vin_info("sensor%d deinit\n", sensor_info->port);
+	sensor_poc_off(sensor_info);
 
 	if(sensor_info->power_mode) {
 		for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {

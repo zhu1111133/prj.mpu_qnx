@@ -45,6 +45,8 @@ extern "C" {
  */
 extern int32_t hbn_cam_eeprom_read(camera_handle_t const cam_fd, uint32_t const address, uint32_t const length, uint8_t *const buffer);
 
+extern int32_t hbn_cam_fw_update(camera_handle_t const cam_fd, uint32_t const length, uint8_t *const buffer);
+
 /**
  * @NO{S09E06C01I}
  * @ASIL{B}

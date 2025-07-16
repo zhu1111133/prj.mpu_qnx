@@ -28,6 +28,8 @@ int32_t hb_vin_get_des_errors(uint8_t const deserial_index, void *const DesError
 
 int32_t hb_vin_cam_errb_status(uint32_t const port, void *const CamErrbStatus);
 
+int32_t hb_vin_fw_update(uint32_t const port, uint32_t const length, uint8_t *const buffer);
+
 /**
  * @brief Write the data to a register.
  *

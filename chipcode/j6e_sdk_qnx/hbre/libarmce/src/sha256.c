@@ -9,9 +9,25 @@
 #include "crypto_accel.h"
 #include "sha256.h"
 
-/*
- * SHA-256 context setup
- */
+ /**
+  * @NO{S06E01C04U}
+  * @ASIL{B}
+  * @brief  SHA-256 context setup
+  * 
+  * @param[in/out] ctx: aes context
+  * @param[in/out] is224: is 224
+  * 
+  * @retval =0: success
+  * @retval <0: failure
+  * 
+  * @data_read None
+  * @data_updated None
+  * @compatibility None
+  *  
+  * @callgraph
+  * @callergraph
+  * @design
+  */
 static int armce_sha256_starts_ret(armce_sha256_context *ctx, int is224)
 {
     if (NULL == ctx)
@@ -75,9 +91,26 @@ static int armce_internal_sha256_process(armce_sha256_context *ctx,
 	return 0;
 }
 
-/*
- * SHA-256 process buffer
- */
+ /**
+  * @NO{S06E01C04U}
+  * @ASIL{B}
+  * @brief SHA-256 process buffer
+  * 
+  * @param[in/out] ctx: aes context
+  * @param[in/out] input: The input data
+  * @param[in/out] ilen: The input length
+  * 
+  * @retval =0: success
+  * @retval <0: failure
+  * 
+  * @data_read None
+  * @data_updated None
+  * @compatibility None
+  *  
+  * @callgraph
+  * @callergraph
+  * @design
+  */
 static int armce_sha256_update_ret(armce_sha256_context *ctx,
                                const unsigned char *input,
                                size_t ilen)
@@ -151,6 +184,25 @@ int armce_sha256_update(armce_sha256_context *ctx,
 
 /*
  * SHA-256 final digest
+ */
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief SHA-256 final digest
+ * 
+ * @param[in/out] ctx: aes context
+ * @param[in/out] output: the output data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int armce_sha256_finish_ret(armce_sha256_context *ctx,

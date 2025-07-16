@@ -1,11 +1,7 @@
 #ifndef MAX96724_CUSTOMDATA_H
 #define MAX96724_CUSTOMDATA_H
 
-/** Maximum number of supported links */
-#define MAX96724_MAX_NUM_LINK                 4U
-/** Maximum number of supported video pipelines */
-#define MAX96724_NUM_VIDEO_PIPELINES          4U
-
+#include "Deserializer_Common_CustomData.h"
 
 /** @brief enumerations of deserializer Global Failure types GMSL non-link based global errors*/
 typedef enum {
@@ -36,8 +32,8 @@ typedef enum {
     MAX96724_GLOBAL_VDD18_UV,           /*!< VDD18 Under Voltage */
     MAX96724_GLOBAL_VDD18_OV,           /*!< VDD18 Over Voltage */
     MAX96724_GLOBAL_I2C_COMMS_ERROR,    /*!< Max96724 I2C Communication failed*/
-
-    MAX96724_MAX_GLOBAL_FAILURE_TYPES   /*!< number of global failure errors */
+   /*!< number of global failure errors */
+    MAX96724_MAX_GLOBAL_FAILURE_TYPES = DESERIALIZER_GOBAL_FAILURE_MAX
 } GlobalFailureTypeMAX96724;
 
 /** @brief enumerations of deserializer Link Failure types */
@@ -54,8 +50,8 @@ typedef enum {
     MAX96724_GMSL2_LINK_MAX_RETRANS_ERR,        /*!< GMSL2 Link Max Retransmission error */
     MAX96724_GMSL2_LINK_VIDEO_PXL_CRC_ERR,      /*!< GMSL2 Video Pixel CRC error */
     MAX96724_GMSL2_LINK_LINE_FAULT,             /*!< GMSL2 Link Line Fault*/
-
-    MAX96724_MAX_LINK_BASED_FAILURE_TYPES   /*!< number of link based errors */
+   /*!< number of link based errors */
+    MAX96724_MAX_LINK_BASED_FAILURE_TYPES = DESERIALIZER_LINK_FAILURE_MAX
 } LinkFailureTypeMAX96724;
 
 /** @brief enumerations of deserializer Line Failure types */
@@ -69,8 +65,8 @@ typedef enum {
     MAX96724_PIPELINE_VID_SEQ_ERR,              /*!< Video Pipeline Sequence Error */
     MAX96724_PIPELINE_LCRC_ERR,                 /*!< Video line CRC Error */
     MAX96724_PIPELINE_SEQ_ERR,                  /*!< Video Rx Error */
-
-    MAX96724_MAX_PIPELINE_FAILURE_TYPES         /*!< number of pipeline errors */
+    /*!< number of pipeline errors */
+    MAX96724_MAX_PIPELINE_FAILURE_TYPES = DESERIALIZER_PIPE_FAILURE_MAX
 } PipelineFailureTypeMAX96724;
 
 /** @brief enumerations of deserializer Initialization phase Failure types */
@@ -107,22 +103,14 @@ typedef enum {
     MAX96724_GMSL2_LINKC_IDLE_ERR,               /*!< GMSL2 LINKC Idle error */
     MAX96724_GMSL2_LINKD_IDLE_ERR,               /*!< GMSL2 LINKD Idle error */
 
-    MAX96724_MAX_INIT_FAILURE_TYPES            /*!< number of Initialization phase errors */
+    MAX96724_GMSL2_LINKA_MAX_RETRANS_ERR,        /*!< GMSL2 LinkA Max Retransmission error */
+    MAX96724_GMSL2_LINKB_MAX_RETRANS_ERR,        /*!< GMSL2 LinkB Max Retransmission error */
+    MAX96724_GMSL2_LINKC_MAX_RETRANS_ERR,        /*!< GMSL2 LinkC Max Retransmission error */
+    MAX96724_GMSL2_LINKD_MAX_RETRANS_ERR,        /*!< GMSL2 LinkD Max Retransmission error */
+
+    MAX96724_FSYNC_PIN_OPEN_DETECT_ERR,         /*!< Fsync pin open detect error */
+    /*!< number of Initialization phase errors */
+    MAX96724_MAX_INIT_FAILURE_TYPES = DESERIALIZER_INIT_FAILURE_MAX
 } InitPhaseFailureTypeMAX96724;
-
-/** @brief Parameter type used for GetErrorInformation() */
-typedef struct {
-    /** hold global failure types */
-    GlobalFailureTypeMAX96724 globalFailureType[MAX96724_MAX_GLOBAL_FAILURE_TYPES];
-
-    /** Output param, hold pipeline failure types */
-    PipelineFailureTypeMAX96724 pipelineFailureType[MAX96724_NUM_VIDEO_PIPELINES][MAX96724_MAX_PIPELINE_FAILURE_TYPES];
-
-    /** Output param, hold link failure types */
-    LinkFailureTypeMAX96724 linkFailureType[MAX96724_MAX_NUM_LINK][MAX96724_MAX_LINK_BASED_FAILURE_TYPES];
-
-    /** Output param, hold deserializer Initialization phase **/
-    InitPhaseFailureTypeMAX96724 InitPhaseFailureType[MAX96724_MAX_INIT_FAILURE_TYPES];
-} ErrorStatusMAX96724;
 
 #endif /* end of MAX96724_CUSTOMDATA_H */

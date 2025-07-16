@@ -21,7 +21,7 @@
 #include "mqp5864.h"
 
 static power_switch_ops *poc_ops = &mpq5864_ops;
-#if 0
+
 static int32_t link_power_on(deserial_info_t *const deserial_if, uint32_t bus, uint8_t i2c_addr, uint8_t link_mask)
 {
     int ret = 0;
@@ -32,7 +32,7 @@ static int32_t link_power_on(deserial_info_t *const deserial_if, uint32_t bus, u
         return -1;
     }
     poc_ops->link_power_on(deserial_if, bus, i2c_addr, link_mask);
-    vin_info("link_power_on deserial_info: %u %u, addr:%u\n", deserial_if->index, link, i2c_addr);
+    vin_info("link_power_on deserial_info: %u %u, mask:0x%x\n", deserial_if->index, i2c_addr, link_mask);
 
     return ret;
 }
@@ -48,11 +48,10 @@ static int32_t link_power_off(deserial_info_t *const deserial_if, uint32_t bus, 
         return -1;
     }
     poc_ops->link_power_off(deserial_if, bus, i2c_addr, link_mask);
-    vin_info("link_power_off deserial_info: %u %u, addr:%u\n", deserial_if->index, link, i2c_addr);
+    vin_info("link_power_off deserial_info: %u %u, mask:0x%x\n", deserial_if->index, i2c_addr, link_mask);
 
     return ret;
 }
-#endif
 
 static int read_channel_poc_state(deserial_info_t *const deserial_if, PSChannelState *const state, uint32_t bus,
                                 uint8_t i2c_addr)
@@ -165,6 +164,9 @@ int32_t bosch_do_poc_command(deserial_info_t *const des_if, int32_t const link, 
     switch (cmd_type) {
         case CMD_GET_VOLTAGE_CURRENT:
         {
+            if(data == NULL) {
+                return -1;
+            }
             ChannelVoltageCurrentValue *p = (ChannelVoltageCurrentValue*)data;
             ret = read_channel_poc_voltage(des_if, p, bus, poc_addr, poc_mask);
             ret |= read_link_poc_current(des_if, &(p->outch_values.link_current), bus, poc_addr, poc_mask);
@@ -172,20 +174,39 @@ int32_t bosch_do_poc_command(deserial_info_t *const des_if, int32_t const link, 
         }
         case CMD_GET_CHANNEL_STATE:
         {
+            if(data == NULL) {
+                return -1;
+            }
             PSChannelState *P = (PSChannelState *)data;
             ret = read_channel_poc_state(des_if, P, bus, poc_addr);
             break;
         }
         case CMD_GET_POC_REGISTER:
         {
+            if(data == NULL) {
+                return -1;
+            }
             PocAccessControl *P = (PocAccessControl *)data;
             ret = read_poc_register(des_if, P->registerAddr, P->dataLength, P->dataBuffer);
             break;
         }
         case CMD_SET_POC_REGISTER:
         {
+            if(data == NULL) {
+                return -1;
+            }
             PocAccessControl *P = (PocAccessControl *)data;
             ret = write_poc_register(des_if, P->registerAddr, P->dataLength, P->dataBuffer);
+            break;
+        }
+        case CMD_SET_CAMERA_POC_ON:
+        {
+            ret = link_power_on(des_if, bus, poc_addr, poc_mask);
+            break;
+        }
+        case CMD_SET_CAMERA_POC_OFF:
+        {
+            ret = link_power_off(des_if, bus, poc_addr, poc_mask);
             break;
         }
         default:

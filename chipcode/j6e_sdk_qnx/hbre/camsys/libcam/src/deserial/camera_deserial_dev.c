@@ -18,7 +18,6 @@
 #include <string.h>
 #include <fcntl.h>
 #include <errno.h>
-#include <sys/poll.h>
 
 #include "hb_camera_error.h"
 
@@ -31,7 +30,6 @@
 #include "cam_vpf.h"
 
 #include "camera_i2c.h"
-#include "hb_camsys_osal.h"
 
 #define DERERIAL_STREAM_FLAG_ADDR   (0x108)
 #define DERERIAL_STREAM_ON_FLAG     (BIT(5) | BIT(6))
@@ -694,51 +692,6 @@ int32_t camera_deserial_dev_stream_get(deserial_info_t *des_if, deserial_op_info
 				camera_deserial_dev_ioc_name(DESERIAL_STREAM_GET), ret);
 	}
 
-	return ret;
-}
-
-int32_t camera_deserial_dev_stream_is_onging(deserial_info_t *des_if, int32_t *allow_start)
-{
-	int32_t ret;
-
-	if ((des_if == NULL))
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	ret = camera_deserial_dev_ioctl(des_if, DESERIAL_STREAM_ONGOING, allow_start ,sizeof(*allow_start));
-	if (ret < 0) {
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			cam_err("deserial%d %s %s error %d\n", des_if->index, des_if->deserial_name,
-				camera_deserial_dev_ioc_name(DESERIAL_STREAM_ONGOING), ret);
-	}
-
-	return ret;
-}
-
-int32_t camera_deserial_dev_poll_wait(deserial_info_t *des_if)
-{
-	int32_t ret = 0;
-	if (des_if == NULL)
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
-
-	struct pollfd pfds = { 0 };
-
-	pfds.fd = des_if->des_devfd;
-	pfds.events = (short)((uint16_t)POLLIN | (uint16_t)POLLERR);
-	pfds.revents = 0;
-
-	ret = poll(&pfds, 1, -1);
-	if (ret < 0) {
-		ret = -EAGAIN;
-	}
-	if (((uint16_t)pfds.revents & (uint16_t)POLLIN) != 0u) {
-		ret = 1;
-	} else if (((uint16_t)pfds.revents & (uint16_t)POLLERR) != 0u) {
-		ret = -EAGAIN;
-	} else if (((uint16_t)pfds.revents & (uint16_t)POLLHUP) != 0u) {
-		ret = -ENODATA;
-	} else {
-		ret = -EAGAIN;
-	}
 	return ret;
 }
 

@@ -19,10 +19,15 @@ static int32_t mpq5864_link_power_on(deserial_info_t *const deserial_if, uint32_
     int ret = 0;
     uint8_t val;
 
+    ret = hb_vin_i2c_lock(bus);
+    if (ret < 0)
+        return -1;
+
     val = hb_vin_i2c_read_reg8_data8(bus, i2c_addr, (uint8_t)POC_CH_CONTROL_REG);
     if(val < 0)
     {
         vin_err("read %d@0x%x reg 0x%x fail!!!\n", bus, i2c_addr, POC_CH_CONTROL_REG);
+        hb_vin_i2c_unlock(bus);
         return -1;
     }
     val = val | link_mask;
@@ -31,6 +36,7 @@ static int32_t mpq5864_link_power_on(deserial_info_t *const deserial_if, uint32_
     {
         vin_err("read %d@0x%x reg 0x%x fail!!!\n", bus, i2c_addr, POC_CH_CONTROL_REG);
     }
+    hb_vin_i2c_unlock(bus);
     return ret;
 }
 
@@ -41,10 +47,15 @@ static int32_t mpq5864_link_power_off(deserial_info_t *const deserial_if, uint32
     int ret = 0;
     uint8_t val;
 
+    ret = hb_vin_i2c_lock(bus);
+    if (ret < 0)
+        return -1;
+
     val = hb_vin_i2c_read_reg8_data8(bus, i2c_addr, (uint8_t)POC_CH_CONTROL_REG);
     if(val < 0)
     {
         vin_err("read %d@0x%x reg 0x%x fail!!!\n", bus, i2c_addr, POC_CH_CONTROL_REG);
+        hb_vin_i2c_unlock(bus);
         return -1;
     }
     val &= (~link_mask);
@@ -53,7 +64,7 @@ static int32_t mpq5864_link_power_off(deserial_info_t *const deserial_if, uint32
     {
         vin_err("read %d@0x%x reg 0x%x fail!!!\n", bus, i2c_addr, POC_CH_CONTROL_REG);
     }
-
+    hb_vin_i2c_unlock(bus);
     return ret;
 }
 

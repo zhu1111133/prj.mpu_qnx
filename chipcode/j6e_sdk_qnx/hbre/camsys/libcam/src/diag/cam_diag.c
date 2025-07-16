@@ -30,6 +30,7 @@
 #include <fcntl.h>
 #include <netinet/in.h>
 
+
 #if 0
 #include "inc/vin_log.h"
 #include "inc/cam_common.h"
@@ -44,8 +45,10 @@
 #include "diag/mon/gpio.h"
 #include "diag/mon/reg.h"
 
+
 static cam_diag_mgr_t *g_cam_diag_mgr = NULL;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9.01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3.01
 static const char *cam_dev_name[CAM_MAX_DEV] = {
 	"INVALID",
 	"CAM_DES",
@@ -116,7 +119,7 @@ uint32_t cam_diag_get_port_mask(void)
 
 int32_t cam_diag_set_port_mask(uint32_t port_mask, int32_t enable)
 {
-	if (g_cam_diag_mgr == NULL) {
+	if (g_cam_diag_mgr == NULL || g_cam_diag_mgr->diag_run == 0) {
 		return -HBN_STATUS_CAM_INVALID_PARAMETER;
 	}
 	pthread_mutex_lock(&g_cam_diag_mgr->lock);
@@ -601,11 +604,17 @@ int32_t cam_diag_create(void)
 	diag_des_link_dummy_t *link_dummy;
 	camera_global_config_t *gcfg = camera_g_cfg();
 
-	g_cam_diag_mgr = camera_g_diag();
 	if (g_cam_diag_mgr == NULL) {
-		vin_err("cam_diag_mgr is null\n");
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+		g_cam_diag_mgr = camera_g_diag();
+		if (g_cam_diag_mgr == NULL) {
+			vin_err("cam_diag_mgr is null\n");
+			return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+		}
+	} else {
+		vin_info("cam_diag_mgr already create\n");
+		return 0;
 	}
+
 	memset(g_cam_diag_mgr, 0x0, sizeof(cam_diag_mgr_t));
 	g_cam_diag_mgr->diag_polling_ms = (gcfg->diag_polling_ms == 0u) ?
 		(int32_t)CAM_DIAG_DEFAULT_POLLING_MS : (int32_t)gcfg->diag_polling_ms;
@@ -678,6 +687,7 @@ int32_t cam_diag_init(void)
 	}
 	if ((camera_run_cam_get_good_mask() | camera_run_des_get_good_mask() |
 		camera_run_txs_get_good_mask()) == 0U) {
+		vin_err("camera not good\n");
 		pthread_mutex_unlock(&g_cam_diag_mgr->lock);
 		return RET_OK;
 	}
@@ -687,7 +697,7 @@ int32_t cam_diag_init(void)
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	g_cam_diag_mgr->port_mask = DIAG_SNR_PORT_MASK;
 
-	vin_dbg("%s run %d\n", __func__, g_cam_diag_mgr->diag_run);
+	vin_info("%s run %d\n", __func__, g_cam_diag_mgr->diag_run);
 	ret = diag_report_init(&g_cam_diag_mgr->cam_diag_report);
 	if (ret < 0) {
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
@@ -717,10 +727,10 @@ int32_t cam_diag_init(void)
 	pthread_mutex_unlock(&g_cam_diag_mgr->lock);
 	return RET_OK;
 err:
+	pthread_mutex_unlock(&g_cam_diag_mgr->lock);
 	cam_diag_deinit();
 	vin_err("cam_diag_init failed %d\n", ret);
 	g_cam_diag_mgr->diag_run = 0;
-	pthread_mutex_unlock(&g_cam_diag_mgr->lock);
 	return RET_OK;
 }
 
@@ -746,8 +756,8 @@ int32_t cam_diag_deinit(void)
 	uint32_t i;
 
 	if (g_cam_diag_mgr == NULL) {
-		vin_err("cam diag is not create\n");
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+		vin_info("cam_diag_mgr already deinit\n");
+		return RET_OK;
 	}
 	if ((camera_run_cam_get_good_mask() | camera_run_des_get_good_mask() |
 		camera_run_txs_get_good_mask()) != 0U)
@@ -787,8 +797,8 @@ int32_t cam_diag_destroy(void)
 	uint32_t i;
 
 	if (g_cam_diag_mgr == NULL) {
-		vin_err("g_cam_diag_mgr is NULL\n");
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+		vin_info("cam_diag_mgr already destroy\n");
+		return RET_OK;
 	}
 	diag_reg_destroy(&g_cam_diag_mgr->mon_reg[0], (int32_t)CAM_IIC_BUS_NUM);
 	for (i = 0; i < (uint32_t)CAM_DIAG_ATTR_MAX; i++) {
@@ -947,6 +957,12 @@ static int32_t invalid_diag_node(diag_node_info_t *diag_node)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
 	case CAM_SNR:
 		if (DIAG_SUBTYPE(diag_node->diag_id) < (uint32_t)SNR_SUBTYPE_MAX) {
+			invalid = 0;
+		}
+		break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+	case CAM_TXS:
+		if (DIAG_SUBTYPE(diag_node->diag_id) < (uint32_t)TXS_SUBTYPE_MAX) {
 			invalid = 0;
 		}
 		break;
@@ -1254,7 +1270,7 @@ int32_t cam_diag_node_register(diag_node_info_t *diag_node)
 	}
 	if (diag_node->diag_type == (uint32_t)CAM_DIAG_GPIO) {
 		diag_node_type = diag_node->diag_id >> _DIAG_DEVTYPE_SHIFT & 0xfu;
-		if (diag_node_type == (uint32_t)CAM_DES || diag_node_type == (uint32_t)CAM_POC) {
+		if (diag_node_type == (uint32_t)CAM_DES || diag_node_type == (uint32_t)CAM_POC || diag_node_type == (uint32_t)CAM_TXS) {
 			diag_mon = &g_cam_diag_mgr->mon_gpio[CAM_DIAG_LOCAL];
 		} else if (diag_node_type == (uint32_t)CAM_SNR || diag_node_type == (uint32_t)CAM_SER) {
 			diag_mon = &g_cam_diag_mgr->mon_gpio[CAM_DIAG_REMOTE];
@@ -1264,7 +1280,7 @@ int32_t cam_diag_node_register(diag_node_info_t *diag_node)
 		}
 	} else if (diag_node->diag_type == (uint32_t)CAM_DIAG_EGPIO) {
 		diag_node_type = diag_node->diag_id >> _DIAG_DEVTYPE_SHIFT & 0xfu;
-		if (diag_node_type == (uint32_t)CAM_DES || diag_node_type == (uint32_t)CAM_POC) {
+		if (diag_node_type == (uint32_t)CAM_DES || diag_node_type == (uint32_t)CAM_POC || diag_node_type == (uint32_t)CAM_TXS) {
 			diag_mon = &g_cam_diag_mgr->mon_egpio[CAM_DIAG_LOCAL];
 		} else if (diag_node_type == (uint32_t)CAM_SNR || diag_node_type == (uint32_t)CAM_SER) {
 			diag_mon = &g_cam_diag_mgr->mon_egpio[CAM_DIAG_REMOTE];
@@ -1338,6 +1354,8 @@ static int32_t diag_subnode_unregister(diag_node_info_t *sub_list)
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t cam_diag_desnode_unregister_with_busnum(int32_t deserial_index, uint32_t bus_num)
 {
 	int32_t ret = RET_OK;
@@ -1408,6 +1426,13 @@ int32_t cam_diag_desnode_unregister_with_busnum(int32_t deserial_index, uint32_t
 				gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
 				if (gpio_fd > 0) {
 					mon_close_gpio_file(dnode->diag_info.t.gpio.gpio_index, dnode->diag_info.t.gpio.gpio_fd);
+				#ifdef __QNX__
+					vin_dbg("gpio %d irq index %d unregister\n", dnode->diag_info.t.gpio.gpio_index,
+							dnode->diag_info.t.gpio.irq_index);
+					gpio_irq_unregister(dnode->diag_info.t.gpio.gpio_index,
+								dnode->diag_info.t.gpio.irq_index);
+					dnode->diag_info.t.gpio.gpio_fd = -1;
+				#endif
 				}
 				ret = cam_diag_put_nodes(dnode);
 				if (ret < 0) {
@@ -1473,6 +1498,8 @@ err_del:
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deserial_index, uint32_t bus_num)
 {
 	int32_t ret = RET_OK;
@@ -1543,6 +1570,13 @@ int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deser
 				gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
 				if (gpio_fd > 0) {
 					mon_close_gpio_file(dnode->diag_info.t.gpio.gpio_index, dnode->diag_info.t.gpio.gpio_fd);
+				#ifdef __QNX__
+					vin_dbg("gpio %d irq index %d unregister\n", dnode->diag_info.t.gpio.gpio_index,
+							dnode->diag_info.t.gpio.irq_index);
+					gpio_irq_unregister(dnode->diag_info.t.gpio.gpio_index,
+								dnode->diag_info.t.gpio.irq_index);
+					dnode->diag_info.t.gpio.gpio_fd = -1;
+				#endif
 				}
 				ret = cam_diag_put_nodes(dnode);
 				if (ret < 0) {
@@ -1573,6 +1607,158 @@ int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deser
 			dnode = (diag_node_info_t *) node;
 			if (((dnode->diag_id >> _DIAG_DEVINDEX_SHIFT) & 0xfu) == ((uint32_t)cam_index + 1u)
 				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR){
+				vin_dbg("index %d bus %d dev 0x%x addr 0x%x\n",
+					mon_reg->index, dnode->diag_info.t.reg.reg_bus,
+					dnode->diag_info.t.reg.reg_dev,
+					dnode->diag_info.t.reg.reg_addr);
+				diag_subnode_unregister(dnode->diag_sub_list);
+				if (ret < 0) {
+					vin_err("diag_subnode_unregister fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+				diag_list_del((struct list_node *)dnode);
+				ret = cam_diag_put_nodes(dnode);
+				if (ret < 0) {
+					vin_err("cam_diag_put_nodes fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+			}
+			if (node_n == NULL) {
+				break;
+			}
+		}
+		//destroy nodes
+		pthread_mutex_unlock(&dlist_nodes->list_lock);
+	}
+err_del:
+	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7.01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+int32_t cam_diag_txsnode_unregister_with_busnum(int32_t txs_index, uint32_t bus_num)
+{
+	int32_t ret = RET_OK;
+	if (g_cam_diag_mgr == NULL)
+		return ret;
+	struct list_node *node, *node_n;
+	diag_node_info_t *dnode = NULL;
+	int32_t gpio_fd;
+	struct cam_diag_mon *mon_reg = NULL;
+	struct cam_diag_mon *mon_gpio = &g_cam_diag_mgr->mon_gpio[CAM_DIAG_LOCAL];
+	struct cam_diag_mon *mon_egpio = &g_cam_diag_mgr->mon_egpio[CAM_DIAG_LOCAL];
+//destroy gpio node
+	struct diag_mon_list *dlist_nodes = &mon_gpio->dlist_nodes;
+	if (mon_gpio->mgr->diag_run) {
+		pthread_mutex_lock(&dlist_nodes->list_lock);
+		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
+			dnode = (diag_node_info_t *) node;
+			if (((dnode->diag_id >> (_DIAG_DEVINDEX_SHIFT + _DIAG_DEV_RX_SHIFT)) & 0xfu) == (uint32_t)txs_index
+				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT & 0xfu) == (uint32_t)CAM_TXS)){
+				vin_dbg("index %d pin %d\n", mon_gpio->index, dnode->diag_info.t.gpio.gpio_index);
+				ret = diag_subnode_unregister(dnode->diag_sub_list);
+				if (ret < 0) {
+					vin_err("diag_subnode_unregister fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+				diag_list_del((struct list_node *)dnode);
+				gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
+				if (gpio_fd > 0) {
+					mon_close_gpio_file(dnode->diag_info.t.gpio.gpio_index, dnode->diag_info.t.gpio.gpio_fd);
+				#ifdef __QNX__
+					vin_dbg("gpio %d irq index %d unregister\n", dnode->diag_info.t.gpio.gpio_index,
+							dnode->diag_info.t.gpio.irq_index);
+					gpio_irq_unregister(dnode->diag_info.t.gpio.gpio_index,
+								dnode->diag_info.t.gpio.irq_index);
+					dnode->diag_info.t.gpio.gpio_fd = -1;
+				#endif
+				}
+				ret = cam_diag_put_nodes(dnode);
+				if (ret < 0) {
+					vin_err("cam_diag_put_nodes fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+			}
+			if (node_n == NULL) {
+				break;
+			}
+		}
+		//destroy nodes
+		pthread_mutex_unlock(&dlist_nodes->list_lock);
+	}
+//destroy egpio node
+	dlist_nodes = &mon_egpio->dlist_nodes;
+	if (mon_egpio->mgr->diag_run) {
+		pthread_mutex_lock(&dlist_nodes->list_lock);
+		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
+			dnode = (diag_node_info_t *) node;
+			if (((dnode->diag_id >> (_DIAG_DEVINDEX_SHIFT + _DIAG_DEV_RX_SHIFT)) & 0xfu) == (uint32_t)txs_index
+				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT & 0xfu) == (uint32_t)CAM_TXS)){
+				vin_dbg("index %d pin %d\n", mon_egpio->index, dnode->diag_info.t.gpio.gpio_index);
+				ret = diag_subnode_unregister(dnode->diag_sub_list);
+				if (ret < 0) {
+					vin_err("diag_subnode_unregister fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+				diag_list_del((struct list_node *)dnode);
+				gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
+				if (gpio_fd > 0) {
+					mon_close_gpio_file(dnode->diag_info.t.gpio.gpio_index, dnode->diag_info.t.gpio.gpio_fd);
+				#ifdef __QNX__
+					vin_dbg("gpio %d irq index %d unregister\n", dnode->diag_info.t.gpio.gpio_index,
+							dnode->diag_info.t.gpio.irq_index);
+					gpio_irq_unregister(dnode->diag_info.t.gpio.gpio_index,
+								dnode->diag_info.t.gpio.irq_index);
+					dnode->diag_info.t.gpio.gpio_fd = -1;
+				#endif
+				}
+				ret = cam_diag_put_nodes(dnode);
+				if (ret < 0) {
+					vin_err("cam_diag_put_nodes fail\n");
+					pthread_mutex_unlock(&dlist_nodes->list_lock);
+					ret = -HBN_STATUS_CAM_INVALID_NODE;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err_del;
+				}
+			}
+			if (node_n == NULL) {
+				break;
+			}
+		}
+		//destroy nodes
+		pthread_mutex_unlock(&dlist_nodes->list_lock);
+	}
+//destroy reg node
+	if (bus_num >= CAM_IIC_BUS_NUM) {
+		vin_err("bus%d is wrong\n", bus_num);
+		return -HBN_STATUS_CAM_INVALID_NODE;
+	}
+	mon_reg = &g_cam_diag_mgr->mon_reg[bus_num];
+	dlist_nodes = &mon_reg->dlist_nodes;
+	if (mon_reg->mgr->diag_run) {
+		pthread_mutex_lock(&dlist_nodes->list_lock);
+		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
+			dnode = (diag_node_info_t *) node;
+			if (((dnode->diag_id >> (_DIAG_DEVINDEX_SHIFT + _DIAG_DEV_RX_SHIFT)) & 0xfu) == (uint32_t)txs_index
+				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT & 0xfu) == (uint32_t)CAM_TXS)){
 				vin_dbg("index %d bus %d dev 0x%x addr 0x%x\n",
 					mon_reg->index, dnode->diag_info.t.reg.reg_bus,
 					dnode->diag_info.t.reg.reg_dev,

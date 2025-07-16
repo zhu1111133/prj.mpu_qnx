@@ -68,7 +68,7 @@ void logging(int32_t level, const char *format, ...) {
 	if (level > max_log_level)
 		return;
 
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
+	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
 		(double)mm_gettime_us()/1000000.0, getpid(), gettid());
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01

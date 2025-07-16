@@ -84,6 +84,8 @@ camera_global_runtime_t *camera_global_runtime(void)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t camera_global_config_init(camera_global_config_t *gconfig)
 {
 	camera_global_config_t *cfg = camera_g_cfg();
@@ -101,8 +103,13 @@ int32_t camera_global_config_init(camera_global_config_t *gconfig)
 	if (gconfig == NULL)
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 
-	if ((camera_run_cam_get_good_mask() | camera_run_des_get_good_mask() |
-		camera_run_txs_get_good_mask()) != 0U) {
+	if (camera_run_txs_get_good_mask() != 0U &&
+		(camera_run_cam_get_good_mask() | camera_run_des_get_good_mask()) == 0U) {
+		cam_info("camera txser already init global config\n");
+		return RET_OK;
+	}
+
+	if (camera_run_cam_get_good_mask() | camera_run_des_get_good_mask()) {
 		cam_err("camera is runing can not init global config\n");
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
@@ -3066,12 +3073,10 @@ int32_t camera_detach_deserial_from_vin(deserial_handle_st *hdes, camera_des_lin
 			camera_index, cname, ret);
 	} else {
 #ifdef CAM_DIAG
-		#ifdef __linux__
 		ret = cam_diag_camnode_unregister_with_busnum(hcam->camera_index, hdes->deserial_index, sen_if->bus_num);
 		if (ret < 0) {
 			cam_err("camera%d in rx%d diag node unregister fail\n", hcam->camera_index, hdes->deserial_index);
 		}
-		#endif
 #endif
 		ret = camera_sensor_deinit(sen_if);
 		if (ret < 0)
@@ -3100,12 +3105,10 @@ int32_t camera_detach_deserial_from_vin(deserial_handle_st *hdes, camera_des_lin
 				deserial_index, dname, ret);
 		} else {
 #ifdef CAM_DIAG
-			#ifdef __linux__
 			ret = cam_diag_desnode_unregister_with_busnum(hdes->deserial_index, des_if->bus_num);
 			if (ret < 0) {
 				cam_err("deserial%d diag node unregister fail\n", hdes->deserial_index);
 			}
-			#endif
 #endif
 			ret = camera_deserial_deinit(des_if);
 			if (ret < 0)
@@ -3492,14 +3495,29 @@ int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, 
 		/* manual set tx_index if mipi bypass config */
 		if ((htxs->txs_config.mipi_cfg != NULL) && (htxs->txs_config.mipi_cfg->bypass != NULL))
 			tx_index = htxs->txs_config.mipi_cfg->bypass->tx_index;
-		/* get vin attr for flow/rx/bus info */
-		ret = camera_vpf_get_vin_attr_tx(vin_fd, tx_index, &htxs->vin_attr);
-		if (ret < 0) {
-			cam_err("vin 0x%llx get attr tx error %d\n", vin_fd, ret);
+		/* bus_select: 0-main bus should tx bypass, !0-second bus maybe des bypass:1-first,2-second */
+		if ((tx_index >= 0) || ((int32_t)htxs->txs_config.bus_select == 0)) {
+			/* get vin attr for flow/rx/bus info */
+			ret = camera_vpf_get_vin_attr_tx(vin_fd, tx_index, &htxs->vin_attr);
+			if (ret < 0) {
+				cam_err("vin 0x%llx get attr tx error %d\n", vin_fd, ret);
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err_attach_txs_vin_unlock;
+				goto err_attach_txs_vin_unlock;
+			}
+		} else {
+			/* get vin attr for flow/rx/bus info */
+			ret = camera_vpf_get_vin_attr(vin_fd, &htxs->vin_attr);
+			if (ret < 0) {
+				cam_err("vin 0x%llx get attr rx error %d\n", vin_fd, ret);
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err_attach_txs_vin_unlock;
+			}
 		}
-		txser_index = VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr);
+
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		txser_index = (int32_t)VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr, htxs->txs_config.bus_select);
 		/* prepare plug in runtime get sensor_info to run */
 		ret = camera_run_txs_in(txser_index, htxs, &txs_if);
 		if ((ret < 0) || (txs_if == NULL)) {

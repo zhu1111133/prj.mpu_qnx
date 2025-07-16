@@ -53,6 +53,10 @@ typedef enum {
     MAX_TEST_GPIO_ID,
 }DESERIAL_GPIO_ID;
 
+static int32_t deserial_test_gpio[MAX_TEST_GPIO_ID] = { 451, 448, 441, 498, 449, 450,
+                                         455, 452, 477, 475, 453, 454,
+                                         445, 463, 462, 446, 447,
+                                         485, 486};
 typedef struct {
     bool isLockPinAsserted; // Bool value. Set to true if deserializer lock pin asserted.
     uint8_t linkEnableMask; // Mask for link enable state. bit [0:3] means link enable status.1: link enable, 0:link disable.

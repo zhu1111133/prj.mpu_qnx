@@ -22,7 +22,7 @@
 
 static int32_t dsi2hdmi_hardware_reset(struct port_info_s *port_info, enum pin_ctrl_purpose_e purpose)
 {
-	uint32_t i = 0;
+	int32_t i = 0;
 	int32_t ret = HB_DISP_SUCCESS;
 	uint32_t gpio_pin = 0;
 	int32_t gpio_level, power_delay = 0;
@@ -130,6 +130,8 @@ static int32_t dsi2hdmi_stop(struct port_info_s *port_info)
 	return HB_DISP_SUCCESS;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 struct adapter_ctrl_ops_t lt9611 = {
 	.adapter = "lt9611",
 	.init = dsi2hdmi_init,

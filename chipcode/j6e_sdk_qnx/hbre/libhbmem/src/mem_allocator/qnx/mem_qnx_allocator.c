@@ -46,6 +46,9 @@ struct hbmem_cmd_data {
 
 #define DMA_MAX_SIZE 0x1000000u		/**< dma max size.*/
 
+#define MEM_READ_FLAG	0x4U
+#define MEM_WRITE_FLAG	0x2U
+
 //move MACROS to hb_mem_mgr.h
 #if 0
 #define DEFAULT_ION_ALIGNMENT       0x10	/**< ion default aligment.*/
@@ -89,7 +92,7 @@ typedef enum ion_mem_type {
 }ion_mem_type;
 #endif
 
-#define ION_DRIVER_ALLOC_FLAG_MASK 0xFFFF	/**< ion driver alloc flag mask.*/
+#define ION_DRIVER_ALLOC_FLAG_MASK 0xFFE7	/**< ion driver alloc flag mask.*/
 
 /**
  * @struct mem_ion_handle_t
@@ -152,16 +155,22 @@ static int32_t mem_map_vaddr_priv(uint64_t paddr, size_t len, uint64_t *p_vaddr,
 	}
 
 	//依据flags判断虚拟地址范围.BPU地址线36bit,PCIE没有限制,其余IP都是32bit
-	if (HB_MEM_USAGE_HW_BPU == user_flags) {
+	if ((uint64_t)HB_MEM_USAGE_HW_BPU == user_flags) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 		vaddr_up_limit = (void*)((uint64_t)1 << 36);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		map_flags = MAP_SHARED | MAP_BELOW;
-	} else if (HB_MEM_USAGE_HW_PCIE == user_flags) {
+	} else if ((uint64_t)HB_MEM_USAGE_HW_PCIE == user_flags) {
 		map_flags = MAP_SHARED;
 	} else {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 		vaddr_up_limit = (void*)((uint64_t)1 << 32);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		map_flags = MAP_SHARED | MAP_BELOW;
 	}
-	tmp_vaddr = (void *)mmap(vaddr_up_limit, len, map_prot, map_flags, common_fd, paddr);
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	tmp_vaddr = (void *)mmap(vaddr_up_limit, len, map_prot, map_flags, common_fd, (long)paddr);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if (tmp_vaddr == MAP_FAILED) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to mmap physical address 0x%llx(%s).\n", MEM_TAG, __FUNCTION__, __LINE__, paddr, strerror(errno));
 		(void)close(common_fd);
@@ -169,25 +178,74 @@ static int32_t mem_map_vaddr_priv(uint64_t paddr, size_t len, uint64_t *p_vaddr,
 	}
 
 	//PCIE不必限定虚拟地址范围
-	if (HB_MEM_USAGE_HW_PCIE != user_flags) {
+	if ((uint64_t)HB_MEM_USAGE_HW_PCIE != user_flags) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 		if ((uint64_t)tmp_vaddr >= (uint64_t)vaddr_up_limit) {
 			MEMLOG(ERR, "%s <%s:%d> mmap ion memory illegal vaddr is 0x%lx, larger than 0x%lx.\n",
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 				MEM_TAG, __FUNCTION__, __LINE__, (uint64_t)tmp_vaddr, (uint64_t)vaddr_up_limit);
+			(void)munmap(tmp_vaddr, len);
 			(void)close(common_fd);
 			return HB_MEM_ERR_INVALID_PARAMS;
 		}
 	}
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	*p_vaddr = (uint64_t)tmp_vaddr;
 
 	return common_fd;
+}
+
+static int32_t mem_map_vaddr_priv_with_fd(int32_t fd, size_t len, uint64_t *p_vaddr,
+			int32_t map_prot, int64_t flags)
+{
+	void *vaddr_up_limit = NULL;
+	void *tmp_vaddr;
+	int ret = 0;
+	int32_t map_flags = 0;
+	uint64_t user_flags = ((uint64_t)flags & (uint64_t)HB_MEM_USAGE_HW_MASK);
+
+	if ((uint64_t)HB_MEM_USAGE_HW_BPU == user_flags) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		vaddr_up_limit = (void*)((uint64_t)1 << 36);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		map_flags = MAP_SHARED | MAP_BELOW;
+	} else if ((uint64_t)HB_MEM_USAGE_HW_PCIE == user_flags) {
+		map_flags = MAP_SHARED;
+	} else {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		vaddr_up_limit = (void*)((uint64_t)1 << 32);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		map_flags = MAP_SHARED | MAP_BELOW;
+	}
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	tmp_vaddr = (void *)mmap(vaddr_up_limit, len, map_prot, map_flags, fd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	if (tmp_vaddr == MAP_FAILED) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to mmap physical address (%s).\n", MEM_TAG, __FUNCTION__, __LINE__, strerror(errno));
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if ((uint64_t)HB_MEM_USAGE_HW_PCIE != user_flags) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		if ((uint64_t)tmp_vaddr >= (uint64_t)vaddr_up_limit) {
+			MEMLOG(ERR, "%s <%s:%d> mmap ion memory illegal vaddr is 0x%lx, larger than 0x%lx.\n",
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+				MEM_TAG, __FUNCTION__, __LINE__, (uint64_t)tmp_vaddr, (uint64_t)vaddr_up_limit);
+			(void)munmap(tmp_vaddr, len);
+			return HB_MEM_ERR_INVALID_PARAMS;
+		}
+	}
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	*p_vaddr = (uint64_t)tmp_vaddr;
+
+	return ret;
 }
 
 static int32_t ion_free(int32_t fd, ion_user_handle_t handle)
 {
 	struct ion_handle_data data = {
 		.handle = handle,
-		.user_pid[0] = getpid(),
-		.user_pid[1] = gettid(),
+		.user_pid = {getpid(), gettid()}
 	};
     return ioctl(fd, ION_IOC_FREE, (void *)&data);
 }
@@ -195,7 +253,8 @@ static int32_t ion_free(int32_t fd, ion_user_handle_t handle)
 static int32_t ion_share_and_phys(int32_t fd, ion_user_handle_t handle,
 		int32_t *share_fd, void **paddr, size_t *len)
 {
-	int32_t ret;
+	int32_t ret, flags;
+	uint64_t permission_flags;
 
 	if (share_fd == NULL) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid share_fd!\n",
@@ -223,16 +282,35 @@ static int32_t ion_share_and_phys(int32_t fd, ion_user_handle_t handle,
 			MEM_TAG, __FUNCTION__, __LINE__, ret);
 		return ret;
 	}
-#if 1
+#ifdef __QNX__
+	permission_flags = data.reserved;
+	MEMLOG(TRACE, "%s <%s:%d> permission_flags(0x%lx)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, permission_flags);
+	if (((permission_flags & ION_PERMISSION_WRITE) != 0U) &&
+		((permission_flags & ION_PERMISSION_READ) != 0U)) {
+		flags = O_RDWR;
+	} else if ((permission_flags & ION_PERMISSION_READ) != 0U) {
+		flags = O_RDONLY;
+	} else if ((permission_flags & ION_PERMISSION_WRITE) != 0U) {
+		flags = O_RDWR;
+	} else {
+		flags = 0;
+	}
+	MEMLOG(TRACE, "%s <%s:%d> flags(0x%x), shm_handle 0x%lx, pid:%d!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, flags, data.shm_handle, data.hb_pid);
+	*share_fd = shm_open_handle_pid(data.shm_handle, flags, data.hb_pid);
+#endif
+/* #if 1
 	*share_fd = data.fd; //注意，从server回传的data.fd仅供用户程序挂链，无法使用其进行mmap动作
 	MEMLOG(TRACE, "%s <%s:%d> data.fd is (%d)!\n", MEM_TAG, __FUNCTION__, __LINE__, *share_fd);
 #else
 	*share_fd = posix_typed_mem_open("/memory", O_RDWR, POSIX_TYPED_MEM_MAP_ALLOCATABLE);
-#endif
+#endif */
 	if (*share_fd < 0) {
-		MEMLOG(ERR, "%s <%s:%d> share ioctl returned negative fd(%d)!\n",
-			MEM_TAG, __FUNCTION__, __LINE__, *share_fd);
-		return HB_MEM_ERR_INVALID_PARAMS;
+		MEMLOG(ERR, "%s <%s:%d> share ioctl returned negative fd(%d)(%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, *share_fd, strerror(errno));
+		ret = -errno;
+		return ret;
 	}
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	*paddr = (void *)data.paddr;
@@ -505,6 +583,17 @@ static uint32_t mem_get_ion_flag(int64_t flags)
 {
 	uint32_t alloc_flags = 0;
 	uint64_t user_flags = ((uint64_t)flags & (uint64_t)HB_MEM_USAGE_TRIVIAL_MASK);
+	uint64_t user_rw_flags = ((uint64_t)flags & (uint64_t)HB_MEM_USAGE_CPU_READ_MASK) |
+		((uint64_t)flags & (uint64_t)HB_MEM_USAGE_CPU_WRITE_MASK);
+
+	if (((user_rw_flags & (uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN) != 0ULL)) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		alloc_flags = alloc_flags | (uint32_t)ION_FLAG_READ_PORT;
+	}
+	if ((user_rw_flags & (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN) != 0ULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		alloc_flags = alloc_flags | (uint32_t)ION_FLAG_WRITE_PORT;
+	}
 
 	if ((user_flags & (uint64_t)HB_MEM_USAGE_CACHED) != 0ULL) {
 		alloc_flags |= ((uint32_t)ION_FLAG_CACHED | (uint32_t)ION_FLAG_CACHED_NEEDS_SYNC);
@@ -635,6 +724,11 @@ static int32_t mem_get_map_flag(int64_t flags)
 	if ((user_flags & (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN) != 0ULL) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		map_prot = (uint32_t)map_prot | (uint32_t)PROT_WRITE;
+	}
+
+	if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_CACHED) == 0ULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		map_prot = (uint32_t)map_prot | (uint32_t)PROT_NOCACHE;
 	}
 
 	return map_prot;
@@ -808,6 +902,64 @@ static int32_t mem_alloc_from_pc(uint64_t size, mem_ion_handle_t *new_handle,
 }
 #endif
 
+static void mem_get_permission_flags(uint32_t flags, int64_t *permission_flags)
+{
+	uint64_t per_flags = 0ULL;
+
+	if ((flags & MEM_READ_FLAG) != 0U) {
+		per_flags |= (uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN;
+	}
+
+	if ((flags & MEM_WRITE_FLAG) != 0U) {
+		per_flags |= (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN;
+		per_flags |= (uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN;
+	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	*permission_flags = per_flags;
+}
+
+static int32_t mem_osal_get_permission(int32_t fd, int32_t share_id, int64_t *permission_flags)
+{
+	int32_t ret = 0;
+	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+	uint32_t ion_pid_flags = 0;
+
+	struct ion_permission_data data = {
+		.share_id = share_id,
+	};
+
+	ret = ioctl(fd, ION_IOC_PERMISSION_GET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		return ret;
+	}
+
+	ion_pid_flags = data.pid_flags;
+	ion_owner_flags = data.owner_flags;
+	ion_group_flags = data.group_flags;
+	ion_other_flags = data.other_flags;
+
+	MEMLOG(TRACE, "%s <%s:%d> owner_flags:0x%x, group_flags:0x%x, other_flags:0x%x!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ion_owner_flags, ion_group_flags, ion_other_flags);
+
+	if (ion_pid_flags != 0U) {
+		mem_get_permission_flags(ion_pid_flags, permission_flags);
+	} else if (ion_owner_flags != 0U) {
+		mem_get_permission_flags(ion_owner_flags, permission_flags);
+	} else if (ion_group_flags != 0U) {
+		mem_get_permission_flags(ion_group_flags, permission_flags);
+	} else if (ion_other_flags != 0U) {
+		mem_get_permission_flags(ion_other_flags, permission_flags);
+	} else {
+		MEMLOG(ERR, "%s <%s:%d> invalid permission_flags, owner_flags:0x%x, group_flags:0x%x, other_flags:0x%x!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ion_owner_flags, ion_group_flags, ion_other_flags);
+		return ret;
+	}
+
+	return ret;
+}
+
 /**
  * @NO{S21E04C02U}
  * @ASIL{B}
@@ -838,8 +990,9 @@ static int32_t mem_alloc_handle_and_buf(int32_t fd, uint64_t size, int64_t flags
 	uint32_t heap_mask;
 	uint32_t data_align;
 	mem_ion_handle_t * new_handle;
-	size_t size_phy;
-	int32_t common_fd;
+	size_t size_phy = 0UL;
+	int64_t permission_flags;
+
 #ifdef CONFIG_HOBOT_HBMEM_PAC
 	if (((uint64_t)flags & HB_MEM_USAGE_CACHED) == 0) {
 		MEMLOG(ERR, "%s <%s:%d> Can only alloc cacheable memory!!.\n",
@@ -889,6 +1042,9 @@ static int32_t mem_alloc_handle_and_buf(int32_t fd, uint64_t size, int64_t flags
 		(void)mem_free_handle_and_buf(fd, new_handle);
 		MEMLOG(ERR, "%s <%s:%d> Fail to share ion memory or get ion memory physical(%s).\n",
 			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		if (ret == -EMFILE) {
+			return HB_MEM_ERR_TOO_MANY_FD;
+		}
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
 
@@ -902,14 +1058,25 @@ static int32_t mem_alloc_handle_and_buf(int32_t fd, uint64_t size, int64_t flags
     if (size != size_phy) {
         MEMLOG(TRACE, "%s <%s:%d> size is 0x%lx, but size_phy is 0x%lx.\n", MEM_TAG, __FUNCTION__, __LINE__, size, size_phy);
     }
-	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
-	common_fd = mem_map_vaddr_priv(new_handle->paddr, size, &new_handle->vaddr, map_prot, flags);
-	if (common_fd < 0) {
+
+	new_handle->common_fd = new_handle->share_fd;
+	ret = mem_osal_get_permission(fd, new_handle->share_hd, &permission_flags);
+	if (ret != 0) {
+		MEMLOG(TRACE, "%s <%s:%d> mem_osal_get_permission failed.\n", MEM_TAG, __FUNCTION__, __LINE__);
 		(void)mem_free_handle_and_buf(fd, new_handle);
-		return HB_MEM_ERR_INVALID_PARAMS;
+		return ret;
 	}
 
-	new_handle->common_fd = common_fd;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	map_prot = mem_get_map_flag(((uint64_t)permission_flags | ((uint64_t)flags & (uint64_t)HB_MEM_USAGE_CACHED)));
+	MEMLOG(TRACE, "mem_get_map_flag, map_port:0x%x, permission_flags:0x%lx\n", map_prot, permission_flags);
+	ret = mem_map_vaddr_priv_with_fd(new_handle->share_fd, size, &new_handle->vaddr, map_prot, flags);
+	if (ret != 0) {
+		MEMLOG(TRACE, "%s <%s:%d> mem_map_vaddr_priv_with_fd failed ret(%d).\n",
+				MEM_TAG, __FUNCTION__, __LINE__, ret);
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		return ret;
+	}
 #endif
 #ifdef CONFIG_HOBOT_HBMEM_PAC
 	ret = mem_alloc_from_pc(size, new_handle, map_prot, MAP_SHARED, 0);
@@ -961,7 +1128,7 @@ static int32_t mem_free_handle_and_buf(int32_t fd,
 		}
 	}
 
-	if (handle->share_fd > 0) {
+	if (handle->common_fd > 0) {
 		//ret = close(handle->share_fd);
 		ret = close(handle->common_fd);
 		if (ret != 0) {
@@ -2067,8 +2234,7 @@ static int32_t mem_ion_import_internal(int32_t fd, int32_t share_hd, uint64_t ph
 		.sh_handle = share_hd,
 		.phys_addr = phys_addr,
 		.size = size,
-		.user_pid[0] = getpid(),
-		.user_pid[1] = gettid(),
+		.user_pid = {getpid(), gettid()}
 	};
 	if (handle == NULL) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid handle.\n", MEM_TAG, __FUNCTION__, __LINE__);
@@ -2119,10 +2285,12 @@ static int32_t mem_ion_import_internal(int32_t fd, int32_t share_hd, uint64_t ph
  * @design
  */
 static int32_t mem_share_ion_handle(int32_t fd, mem_ion_handle_t * new_handle,
-				uint64_t size, int32_t map_prot, size_t *size_phy)
+				uint64_t size, int32_t map_prot, size_t *size_phy, int64_t flags)
 {
 	int32_t ret = 0;
-	int32_t common_fd = 0;
+	int64_t permission_flags;
+	uint64_t input_rw_permission = 0ULL;
+	uint64_t avail_rw_permission = 0ULL;
 
 	ret = ion_share_and_phys(fd, new_handle->hb_ion_handle, &new_handle->share_fd, (void **)&new_handle->paddr, size_phy);
 	if ((ret != 0) || (size > *size_phy)) {
@@ -2153,15 +2321,41 @@ static int32_t mem_share_ion_handle(int32_t fd, mem_ion_handle_t * new_handle,
 	}
 #else
 	// TODO can we only map the region?
-	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
-    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	common_fd = mem_map_vaddr_priv(new_handle->paddr, *size_phy, &new_handle->vaddr, map_prot, 0);
-	if (common_fd < 0) {
+	new_handle->common_fd = new_handle->share_fd;
+	ret = mem_osal_get_permission(fd, new_handle->share_hd, &permission_flags);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> mem_osal_get_permission failed.\n", MEM_TAG, __FUNCTION__, __LINE__);
 		(void)mem_free_handle_and_buf(fd, new_handle);
-		return HB_MEM_ERR_INVALID_PARAMS;
+		return ret;
 	}
 
-	new_handle->common_fd = common_fd;
+	avail_rw_permission = (uint64_t)permission_flags & ((uint64_t)HB_MEM_USAGE_CPU_READ_MASK | (uint64_t)HB_MEM_USAGE_CPU_WRITE_MASK);
+	input_rw_permission = (uint64_t)flags & ((uint64_t)HB_MEM_USAGE_CPU_READ_MASK | (uint64_t)HB_MEM_USAGE_CPU_WRITE_MASK);
+	if (((uint64_t)input_rw_permission & (uint64_t)HB_MEM_USAGE_CPU_WRITE_MASK) != 0ULL) {
+		input_rw_permission = (uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN;
+	}
+
+	if (avail_rw_permission < input_rw_permission) {
+		MEMLOG(WARN, "%s <%s:%d> Import permissions are greater than available permissions, \
+				import permissions:0x%lx, available permissions:0x%lx.\n", MEM_TAG, __FUNCTION__, __LINE__,
+				((uint64_t)flags & ((uint64_t)HB_MEM_USAGE_CPU_READ_MASK | (uint64_t)HB_MEM_USAGE_CPU_WRITE_MASK)),
+				avail_rw_permission);
+		if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_STRICT_RW_PERMISSION) != 0ULL) {
+			MEMLOG(ERR, "%s <%s:%d> Can't change permission when HB_MEM_USAGE_STRICT_RW_PERMISSION flags set.\n",
+					MEM_TAG, __FUNCTION__, __LINE__);
+			(void)mem_free_handle_and_buf(fd, new_handle);
+			return HB_MEM_ERR_PERMISSION_ERR;
+		}
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	map_prot = mem_get_map_flag(((uint64_t)permission_flags | ((uint64_t)flags & (uint64_t)HB_MEM_USAGE_CACHED)) & (uint64_t)flags);
+	ret = mem_map_vaddr_priv_with_fd(new_handle->share_fd, *size_phy, &new_handle->vaddr, map_prot, flags);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> mem_map_vaddr_priv_with_fd failed.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		return ret;
+	}
 #endif
 	new_handle->size = *size_phy;
 
@@ -2229,12 +2423,13 @@ static int32_t mem_alloc_handle_and_import_buf(int32_t fd, int32_t share_id,
 	// due to ion driver, we should only compare the low 16bit
 	if (((uint64_t)alloc_flags & (uint64_t)ION_DRIVER_ALLOC_FLAG_MASK) != ((uint64_t)new_handle->flag & (uint64_t)ION_DRIVER_ALLOC_FLAG_MASK)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid allocation flags 0x%llx. Should be 0x%llx.\n",
-			MEM_TAG, __FUNCTION__, __LINE__, flags, (int64_t)mem_get_user_flag(flags, (uint32_t)new_handle->flag));
+			MEM_TAG, __FUNCTION__, __LINE__, alloc_flags, (int64_t)mem_get_user_flag(flags, (uint32_t)new_handle->flag));
 		(void)mem_free_handle_and_buf(fd, new_handle);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
 
-	ret = mem_share_ion_handle(fd, new_handle, size, map_prot, size_phy);
+	new_handle->share_hd = share_id;
+	ret = mem_share_ion_handle(fd, new_handle, size, map_prot, size_phy, flags);
 	if (ret != 0) {
 		return ret;
 	}
@@ -2244,7 +2439,6 @@ static int32_t mem_alloc_handle_and_import_buf(int32_t fd, int32_t share_id,
 	if ((alloc_flags & (uint32_t)ION_FLAG_CACHED) != 0U) {
 		new_handle->cached = 1;
 	}
-	new_handle->share_hd = share_id;
 	__sync_fetch_and_add(&new_handle->ref_cnt, 1);
 	*handle = new_handle;
 
@@ -2686,10 +2880,10 @@ static int32_t mem_check_paddr(uint64_t paddr)
 {
 #ifdef ENABLE_QNX_SMMU
 	#define J6E_RESERVED_ADDR   0x400000000
-	#define J6E_RESERVED_SIZE   0x80000000
-	#define J6E_CARVEOUT_ADDR   0x800000000
-	#define J6E_CARVEOUT_SIZE   0x30000000
-	#define J6E_CMA_ADDR        0xC80000000
+	#define J6E_RESERVED_SIZE   0x68000000
+	#define J6E_CARVEOUT_ADDR   0x468000000
+	#define J6E_CARVEOUT_SIZE   0x50000000
+	#define J6E_CMA_ADDR        0x800000000
 	#define J6E_CMA_SIZE        0x20000000
 #else
 	#define J6E_RESERVED_ADDR   0xAB400000
@@ -2743,11 +2937,11 @@ static int32_t mem_map_mem_with_paddr(uint64_t paddr, uint64_t len, int64_t flag
 	//const char *dev_name = HB_MEM_DEVICE;  /* "/dev/mem";  */
 	int32_t fd, map_prot;
 	uint64_t tmp_vaddr;
-	uint32_t page_size = 4* 1024;
+	uint32_t page_size = 4U* 1024U;
 	//uint32_t alloc_flags;
 
 	map_prot = mem_get_map_flag(flags);
-	if ((paddr & (uint64_t)(page_size - 1)) != 0) {
+	if ((paddr & ((uint64_t)page_size - 1UL)) != 0UL) {
         MEMLOG(ERR, "%s <%s:%d> paddr(0x%lx) is not page aligned.\n",
 			MEM_TAG, __FUNCTION__, __LINE__, paddr);
 		return HB_MEM_ERR_INVALID_PARAMS;
@@ -2761,7 +2955,7 @@ static int32_t mem_map_mem_with_paddr(uint64_t paddr, uint64_t len, int64_t flag
 
 	fd = mem_map_vaddr_priv(paddr, len, &tmp_vaddr, map_prot, flags);
 	if (fd < 0) {
-		return HB_MEM_ERR_INVALID_PARAMS;
+		return fd;
 	}
 
 	*vaddr = tmp_vaddr;
@@ -3189,8 +3383,7 @@ static int32_t mem_ion_wait_share_internal(int32_t fd, ion_user_handle_t handle,
 		.timeout = timeout,
 		.target_client_cnt = share_client_cnt,
 		.cur_client_cnt = 0,
-		.user_pid[0] = getpid(),
-		.user_pid[1] = gettid(),
+		.user_pid = {getpid(), gettid()}
 	};
 
 	ret = ioctl(fd, ION_IOC_WAIT_SHARE_ID, (void *)&data);/* PRQA S 4513 */
@@ -3548,8 +3741,7 @@ static int32_t mem_ion_monitor_ref_cnt_internal(int32_t fd,
 	int32_t ret = 0;
 
 	struct ion_share_pool_data data = {
-		.user_pid[0] = getpid(),
-		.user_pid[1] = gettid(),
+		.user_pid = {getpid(), gettid()}
 	};
 
 	ret = ioctl(fd, ION_IOC_SHARE_POOL_MONITOR_REF_CNT, (void *)&data);/* PRQA S 4513 */
@@ -3951,8 +4143,7 @@ static int32_t mem_ion_wait_consume_internal(int32_t fd, ion_user_handle_t handl
 		.timeout = timeout,
 		.target_consume_cnt = share_consume_cnt,
 		.cur_consume_cnt = 0,
-		.user_pid[0] = getpid(),
-		.user_pid[1] = gettid(),
+		.user_pid = {getpid(), gettid()}
 	};
 
 	ret = ioctl(fd, ION_IOC_WAIT_CONSUME_STATUS, (void *)&data);/* PRQA S 4513 */
@@ -4407,7 +4598,7 @@ int32_t mem_osal_check_in_heap_carveout(int32_t fd, uint64_t phy_addr, uint64_t 
 	struct ion_phy_data phy_data = {0};
 	int32_t ret;
 
-	if (phy_addr == 0) {
+	if (phy_addr == 0U) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid paddr!\n", MEM_TAG, __FUNCTION__, __LINE__);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
@@ -4432,17 +4623,21 @@ int32_t mem_osal_import_dma_buf_with_share_id(int32_t fd, int32_t share_id,
     hb_mem_common_buf_t * buf, mem_osal_alloc_handle_t *handle)
 {
 	int32_t ret;
-	int32_t common_fd;
-	uint64_t tmp_vaddr;
 	struct ion_import_share_id_data data;
     mem_ion_handle_t * new_handle;
+	size_t size_phy = 0UL;
+	int32_t map_prot;
 	
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	new_handle = (mem_ion_handle_t *)malloc(sizeof(mem_ion_handle_t));/* PRQA S 5118,2707 */
 	if (new_handle == NULL) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to allocate ion handle.\n",
 			MEM_TAG, __FUNCTION__, __LINE__);
 		return HB_MEM_ERR_INSUFFICIENT_MEM;
 	}
+	(void)memset(new_handle, 0x00, sizeof(*new_handle));
 
 	data.sh_handle = share_id;
 	ret = ioctl(fd, ION_IOC_IMPROT_DMA_BUF_SHARE_ID, (void *)&data);/* PRQA S 4513 */
@@ -4452,31 +4647,87 @@ int32_t mem_osal_import_dma_buf_with_share_id(int32_t fd, int32_t share_id,
 			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
 		return ret;
 	}
-	
-	(void)memset(new_handle, 0x00, sizeof(*new_handle));
-	common_fd = mem_map_vaddr_priv(data.paddr, data.len, &tmp_vaddr, PROT_READ|PROT_WRITE, 0);
-	if (common_fd < 0) {
-	    (void)mem_free_handle_and_buf(fd, new_handle);
-		return HB_MEM_ERR_INVALID_PARAMS;
-	}
-	
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	map_prot = mem_get_map_flag(data.flags);
+
 	new_handle->hb_ion_handle = data.handle;
 	new_handle->share_hd = data.sh_handle;
-	new_handle->size = data.len;
-	new_handle->share_fd = data.share_fd;
-	new_handle->paddr = data.paddr;
-	new_handle->common_fd = common_fd;
-	new_handle->vaddr = tmp_vaddr;
+	ret = mem_share_ion_handle(fd, new_handle, data.len, map_prot, &size_phy, (int64_t)data.flags);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to do mem_share_ion_handle(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		return ret;
+	}
+
 	new_handle->flag = (int64_t)data.flags;
 	__sync_fetch_and_add(&new_handle->ref_cnt, 1);
-	
+
 	buf->size = new_handle->size;
 	buf->fd = new_handle->share_fd;
 	buf->share_id = new_handle->share_hd;
 	buf->flags = new_handle->flag;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	buf->virt_addr = (uint8_t *)new_handle->vaddr;
 	buf->phys_addr = new_handle->paddr;
 
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	*handle = (mem_osal_alloc_handle_t)new_handle;
+	return ret;
+}
+
+int32_t mem_osal_set_permission(int32_t fd, int32_t share_id,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+
+	ion_owner_flags = mem_get_ion_flag(owner_flags);
+	ion_group_flags = mem_get_ion_flag(group_flags);
+	ion_other_flags = mem_get_ion_flag(other_flags);
+
+	struct ion_permission_data data = {
+		.share_id = share_id,
+		.owner_flags = ion_owner_flags,
+		.group_flags = ion_group_flags,
+		.other_flags = ion_other_flags,
+	};
+
+	ret = ioctl(fd, ION_IOC_PERMISSION_SET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		ret = -errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%d, %s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret, strerror(-ret));
+		if (ret == -EINVAL) {
+			return HB_MEM_ERR_INVALID_PARAMS;
+		} else {
+			return HB_MEM_ERR_NOT_ALLOW;
+		}
+	}
+
+	return ret;
+}
+
+int32_t mem_osal_set_gid(int32_t fd, int32_t share_id, gid_t hb_gid)
+{
+	int32_t ret = 0;
+
+	struct ion_gid_data data = {
+		.share_id = share_id,
+		.hb_gid = hb_gid,
+	};
+
+	ret = ioctl(fd, ION_IOC_GID_SET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		ret = -errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%d, %s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret, strerror(-ret));
+		if (ret == -EINVAL) {
+			return HB_MEM_ERR_INVALID_PARAMS;
+		} else {
+			return HB_MEM_ERR_NOT_ALLOW;
+		}
+	}
+
 	return ret;
 }

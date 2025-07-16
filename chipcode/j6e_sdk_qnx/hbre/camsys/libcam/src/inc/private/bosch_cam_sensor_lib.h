@@ -37,7 +37,7 @@ typedef enum {
 } CameraModuleComponent;
 
 extern int32_t camera_sensor_get_eeprom_data(sensor_info_t *const sen_if, uint32_t const address, uint32_t const length, uint8_t *const buffer);
-
+extern int32_t camera_sensor_fw_update(sensor_info_t *const sen_if, uint32_t const length, uint8_t *const buffer);
 extern int32_t camera_sensor_get_errb_status(sensor_info_t *const sen_if, void *const CamErrbStatus);
 
 extern int32_t camera_sensor_get_module_error_info(sensor_info_t *const sen_if,

@@ -14,6 +14,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <sys/neutrino.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -150,6 +151,7 @@ typedef enum mem_usage_t {
 	HB_MEM_USAGE_MEM_POOL				 = 0x10000000LL,	/**< It only indicates the buffer is a memory pool. Don't use this flag */
 	HB_MEM_USAGE_MEM_SHARE_POOL			 = 0x20000000LL,	/* It only indicates the buffer is a share pool. Don't use this flag
 															 * to allocate buffer. It's useless.*/
+	HB_MEM_USAGE_STRICT_RW_PERMISSION	 = 0x40000000LL,	/* Only lower permission can input when import buffer with this flags*/
 	HB_MEM_USAGE_TRIVIAL_MASK            = 0xFF000000LL,	/**< mask for the trivial flag.*/
 
 	HB_MEM_USAGE_PRIV_HEAP_DMA           = 0x000000000LL,	/**< buffer will be allocated from CMA heap in linux system */
@@ -315,7 +317,7 @@ typedef struct hb_mem_share_pool_t {
  *
  * @param[out] major: major version number
  * @param[out] minor: minor version number
- * @param[out] patch: patch version number
+ * @param[out] patch_version: patch version number
  *
  * @retval "0": succeed
  * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
@@ -329,7 +331,7 @@ typedef struct hb_mem_share_pool_t {
  * @callergraph
  * @design
  */
-int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
+int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version);
 
 /**
  * @NO{S21E04C02I}
@@ -1997,6 +1999,10 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
  * @design
 */
 int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
+
+int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags);
+int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
+
 int32_t hb_mem_check_in_heap_carveout(uint64_t phy_addr, uint64_t len, int32_t *ion_ret);
 int32_t hb_mem_import_dma_buf_with_shareid(int32_t share_id, hb_mem_common_buf_t * buf);
 #ifdef __cplusplus

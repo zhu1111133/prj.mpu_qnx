@@ -122,6 +122,9 @@ extern "C" {
     int32_t mem_osal_check_in_heap_carveout(int32_t fd, uint64_t phy_addr, uint64_t len, int32_t *p_ret);
 	int32_t mem_osal_import_dma_buf_with_share_id(int32_t fd, int32_t share_id, 
             hb_mem_common_buf_t * buf, mem_osal_alloc_handle_t *handle);
+	int32_t mem_osal_set_permission(int32_t fd, int32_t share_id,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags);
+	int32_t mem_osal_set_gid(int32_t fd, int32_t share_id, gid_t hb_gid);
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

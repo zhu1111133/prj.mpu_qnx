@@ -20,7 +20,7 @@
 #define MAX_SER_PER_BUS 11
 #define MAX_MSG_CNT 0x8FF0
 
-static InitPhaseFailureTypeMAX96717F MAX96717SerInitErr[MAX96717F_MAX_INIT_FAILURE_TYPES] = {0};
+static SerializerInitPhaseFailureType MAX96717SerInitErr[SERIALIZER_MAX_INIT_FAILURE_TYPES] = {0};
 
 static uint16_t msg_cnt[MAX_BUS_NUM][MAX_SER_PER_BUS] = {0};
 static uint8_t enable_i2c_crc_addr[MAX_BUS_NUM][MAX_SER_PER_BUS] = {0};
@@ -122,14 +122,14 @@ static int32_t serial_read_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg_
 	uint8_t crc_cal;
 	uint16_t cnt = 0;
 
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		ret = camera_i2c_read_block_reg16(bus, i2c_addr, reg_addr, data, 4);
 		if (ret >= RET_OK) {
 			break;
 		} else {
 			vin_warn("camera read reg 0x%2x ret %d for the %d time\n",
-				reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+				reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 			msg_cnt[bus][idx] = msg_cnt[bus][idx] + 2;
 		}
 	} while (k--); /* bad case: read 10 time in case of fail */
@@ -197,7 +197,7 @@ static int32_t serial_write_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg
 
 	/*vin_dbg("bus 0x%x, i2c_addr 0x%x idx 0x%x, reg 0x%x, cnt:0x%x crc: 0x%x\n", bus, i2c_addr, idx,
 											reg_addr, msg_cnt[bus][idx], send_data[3]);*/
-	k = CAM_I2C_RETRY_MAX;
+	k = I2C_RETRY_MAX;
 	do {
 		ret = camera_i2c_write_block_reg16(bus, i2c_addr, reg_addr, send_data, 4);
 
@@ -205,7 +205,7 @@ static int32_t serial_write_with_crc(uint32_t bus, uint8_t i2c_addr, int32_t reg
 			break;
 		} else {
 			vin_warn("camera write reg 0x%2x ret %d for the %d time\n",
-				reg_addr, ret, CAM_I2C_RETRY_MAX + 1 - k);
+				reg_addr, ret, I2C_RETRY_MAX + 1 - k);
 			//sync msg cnt, if i2c write failed
 			serial_read_with_crc(bus, i2c_addr, reg_width, 0x1D0B, idx);
 		}
@@ -534,7 +534,7 @@ static int mfp_open_detect(sensor_info_t *sensor_info, int32_t mfp)
 }
 
 static int32_t gpio_open_detect(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t ret = RET_OK;
 	vin_info("gpio_open_detect, sensor_name:%s\n", sensor_info->sensor_name);
@@ -571,6 +571,56 @@ static int32_t gpio_open_detect(sensor_info_t *sensor_info,
 		if(ret != 0) {
 			SerInitErr[MAX96717F_PMIC_RESET_PIN_OPEN_DETECT_ERR] = 1;
 		}
+	} else if(strcmp(sensor_info->sensor_name, "boschimx728") == 0){
+		vin_info("gpio_open_detect, is imx728\n");
+		//VMERRB--MFP0
+		ret = mfp_open_detect(sensor_info, 7);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_VMERRB_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//XERROR--MFP3
+		ret = mfp_open_detect(sensor_info, 5);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_ERRB_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//PMIC_RESET--MFP7
+		ret = mfp_open_detect(sensor_info, 6);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_PMIC_RESET_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//FSYNC--MFP4
+		ret = mfp_open_detect(sensor_info, 4);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_FSYNC_PIN_OPEN_DETECT_ERR] = 1;
+		}
+	} else if(strcmp(sensor_info->sensor_name, "boschovx3j10") == 0){
+		vin_info("gpio_open_detect, is x3j\n");
+		//VMERRB--MFP0
+		ret = mfp_open_detect(sensor_info, 0);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_VMERRB_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//XERROR--MFP3
+		ret = mfp_open_detect(sensor_info, 3);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_ERRB_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//PMIC_RESET--MFP7
+		ret = mfp_open_detect(sensor_info, 5);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_PMIC_RESET_PIN_OPEN_DETECT_ERR] = 1;
+		}
+
+		//FSYNC--MFP4
+		ret = mfp_open_detect(sensor_info, 8);
+		if(ret != 0) {
+			SerInitErr[MAX96717F_FSYNC_PIN_OPEN_DETECT_ERR] = 1;
+		}
 	}
 
 	return HBN_STATUS_SUCESS;
@@ -578,7 +628,7 @@ static int32_t gpio_open_detect(sensor_info_t *sensor_info,
 
 //SM18、SM19
 static int32_t get_BIST_status(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -608,7 +658,7 @@ static int32_t get_BIST_status(sensor_info_t *sensor_info,
 
 //SM28
 static int get_temperature_sensor_selftest(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -629,7 +679,7 @@ static int get_temperature_sensor_selftest(sensor_info_t *sensor_info,
 
 //SM29
 static int get_efuse_crc_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -650,7 +700,7 @@ static int get_efuse_crc_error(sensor_info_t *sensor_info,
 
 //SM24
 static int get_over_temperature_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int ret = 0;
 	int32_t t_est_out = 0, alt_t_est_out = 0, tmp = 0;
@@ -714,7 +764,7 @@ static int get_over_temperature_error(sensor_info_t *sensor_info,
 }
 
 static int get_junction_temperature(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int ret = 0;
 	int32_t t_est_out = 0, alt_t_est_out = 0, tmp = 0;
@@ -829,7 +879,7 @@ static int get_junction_temperature(sensor_info_t *sensor_info,
 
 //SM3、SM5
 static int32_t get_cc_rt_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -888,9 +938,29 @@ static int32_t get_cc_rt_error(sensor_info_t *sensor_info,
 	return HBN_STATUS_SUCESS;
 }
 
+static int32_t get_InitPhase_cc_rt_error(sensor_info_t *sensor_info,
+						SerializerInitPhaseFailureType *const SerInitErr)
+{
+	int32_t val = 0;
+	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	uint32_t bus = sensor_info->bus_num;
+	uint16_t address = 0x1D;
+
+	val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+	if (val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, address);
+		return val;
+	}
+	//MAX_RT_FLAG
+	SerInitErr[MAX96717F_CRC_FOR_CONTROL_CHANNEL] = ((val & BIT(3))?1:0);
+
+	return HBN_STATUS_SUCESS;
+}
+
 //SM15、SM16
 static int32_t parse_reg0x1F_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -951,7 +1021,7 @@ static int32_t parse_reg0x1F_error(sensor_info_t *sensor_info,
 }
 
 static int32_t get_InitPhase_voltage_monitor_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -975,7 +1045,7 @@ static int32_t get_InitPhase_voltage_monitor_error(sensor_info_t *sensor_info,
 
 //SM17
 static int32_t get_overflow_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1199,7 +1269,7 @@ static int32_t test_ADC_BIST(sensor_info_t *sensor_info, uint8_t adc_channel)
 
 //SM25
 static int32_t get_ADC_BIST_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t ret = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1450,7 +1520,7 @@ static int set_temperature_threshold(sensor_info_t *sensor_info)
 
 //SM26
 static int32_t get_mem_ecc_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1498,7 +1568,7 @@ static int32_t get_mem_ecc_error(sensor_info_t *sensor_info,
 
 //SM27
 static int32_t get_cfg_register_ecc_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1537,7 +1607,7 @@ static int32_t get_cfg_register_ecc_error(sensor_info_t *sensor_info,
 
 //SM27
 static int32_t get_InitPhase_cfg_register_ecc_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1557,7 +1627,7 @@ static int32_t get_InitPhase_cfg_register_ecc_error(sensor_info_t *sensor_info,
 
 //SM36、SM33
 static int32_t get_decode_idle_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1601,7 +1671,7 @@ static int32_t get_decode_idle_error(sensor_info_t *sensor_info,
 }
 
 static int32_t get_InitPhase_decode_idle_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1623,7 +1693,7 @@ static int32_t get_InitPhase_decode_idle_error(sensor_info_t *sensor_info,
 
 //SM31
 static int32_t get_DPLL_unlock_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1646,7 +1716,7 @@ static int32_t get_DPLL_unlock_error(sensor_info_t *sensor_info,
 }
 
 static int32_t get_InitPhase_DPLL_unlock_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						SerializerInitPhaseFailureType *const SerInitErr)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1669,7 +1739,7 @@ static int32_t get_InitPhase_DPLL_unlock_error(sensor_info_t *sensor_info,
 }
 //SM21、SM22
 static int32_t get_i2c_crc_error(sensor_info_t *sensor_info,
-						MAX96717FErrorInfo *const serializerErrorInfo)
+						SerializerErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1684,10 +1754,10 @@ static int32_t get_i2c_crc_error(sensor_info_t *sensor_info,
 	}
 
 	serializerErrorInfo->SerErrIndex[SM22_MESSAGE_COUNTER] = ((val & BIT(7))?1:0) ||
-															get_MsgCnt_error(slave_addr, bus);
+															get_MsgCnt_error(bus, slave_addr);
 
 	serializerErrorInfo->SerErrIndex[SM21_CRC_ON_I2C_UART_TRANSACTIONS] = ((val & BIT(6))?1:0) ||
-															get_i2c_transaction_crc_error(slave_addr, bus);
+															get_i2c_transaction_crc_error(bus, slave_addr);
 
 	if(serializerErrorInfo->SerErrIndex[SM22_MESSAGE_COUNTER] ||
 		serializerErrorInfo->SerErrIndex[SM21_CRC_ON_I2C_UART_TRANSACTIONS])
@@ -1726,6 +1796,7 @@ int32_t max96717_InitPhase_error_detect(sensor_info_t *sensor_info)
 
 	memset(MAX96717SerInitErr, 0, sizeof(MAX96717SerInitErr));
 
+	ret |= get_InitPhase_cc_rt_error(sensor_info, MAX96717SerInitErr);
 	ret |= get_temperature_sensor_selftest(sensor_info, MAX96717SerInitErr);
 	ret |= get_BIST_status(sensor_info, MAX96717SerInitErr);
 	ret |= get_efuse_crc_error(sensor_info, MAX96717SerInitErr);
@@ -1740,9 +1811,9 @@ int32_t serial_get_error_info(sensor_info_t *const sensorInfo,
 								void *const serializerErrorInfo)
 {
 	int32_t ret = HBN_STATUS_SUCESS;
-	MAX96717FErrorInfo *p = (MAX96717FErrorInfo*)serializerErrorInfo;
+	SerializerErrorInfo *p = (SerializerErrorInfo*)serializerErrorInfo;
 
-	memset(serializerErrorInfo, 0, sizeof(MAX96717FErrorInfo));
+	memset(serializerErrorInfo, 0, sizeof(SerializerErrorInfo));
 
 	ret |= parse_reg0x1F_error(sensorInfo, serializerErrorInfo);
 	ret |= get_over_temperature_error(sensorInfo, serializerErrorInfo);
@@ -1755,7 +1826,7 @@ int32_t serial_get_error_info(sensor_info_t *const sensorInfo,
 	ret |= get_DPLL_unlock_error(sensorInfo, serializerErrorInfo);
 	ret |= get_i2c_crc_error(sensorInfo, serializerErrorInfo);
 
-	for(int i =  0; i < MAX96717F_MAX_INIT_FAILURE_TYPES; i++)
+	for(int i =  0; i < SERIALIZER_MAX_INIT_FAILURE_TYPES; i++)
 	{
 		p->SerInitErr[i] = MAX96717SerInitErr[i];
 	}

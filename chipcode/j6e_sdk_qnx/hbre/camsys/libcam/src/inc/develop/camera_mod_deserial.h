@@ -40,6 +40,7 @@ extern "C" {
  * @NO{S10E02C05}
  */
 typedef struct deserial_module_s {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	CAMERA_MODULE_HEADER;
 	int32_t (*init)(deserial_info_t *deserial_info);
 	int32_t (*stream_on)(deserial_info_t *deserial_info, uint32_t port);

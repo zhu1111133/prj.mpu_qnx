@@ -18,6 +18,8 @@
 #include "./serial/max_serial.h"
 #include "sensor_effect_common.h"
 #include "hb_i2c.h"
+#include "./serial/max96717_bosch_diag.h"
+#include "./isx031std_bosch_diag.h"
 
 #define REG_ADDRESS_BYTES       2
 #define REG_DATA_BYTES          1
@@ -744,12 +746,12 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
 		vin_err("max serial init fail!\n");
-		return ret;
+		goto error;
 	}
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 #ifdef CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
@@ -760,7 +762,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			ret = 0;
 		} else {
 			vin_err("port:%d sensor errb map fail\n", sensor_info->port);
-			return ret;
+			goto error;
 		}
 	}
 	int32_t setting_size = sizeof(fault_notification_mode_setting) / sizeof(uint32_t) / 2;
@@ -769,9 +771,16 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	if (ret < 0) {
 		vin_err("sen_errb %d %s fault_notification_mode_setting write error\n",
 			sensor_info->port, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 #endif
+    read_poc_current_voltage(sensor_info);
+	return ret;
+
+error:
+	vin_info("sensor%d init failed, poc off\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	sensor_poc_off(sensor_info);
 	return ret;
 }
 
@@ -821,6 +830,10 @@ static int32_t sensor_stop(sensor_info_t *sensor_info)
 static int32_t sensor_deinit(sensor_info_t *sensor_info)
 {
 	int ret = RET_OK;
+
+	vin_info("sensor%d deinit\n", sensor_info->port);
+	sensor_poc_off(sensor_info);
+
 	return ret;
 }
 
@@ -1384,16 +1397,6 @@ static double double_trans_from_char(uint8_t *raw_data, uint8_t base)
 	return temp.dEeepromDouble;
 }
 
-static double double_trans_from_char_last(uint8_t *raw_data, uint8_t base, uint8_t len)
-{
-	eepromtrans_d temp;
-
-	memset(temp.lEeepromLong, 0, sizeof(double));
-	memcpy(temp.lEeepromLong, raw_data + base, len);
-
-	return temp.dEeepromDouble;
-}
-
 int32_t sensor_intrinsic_params_from_flash_addr0(sensor_info_t *si,
 			sensor_intrinsic_parameter_t *sip)
 {
@@ -1494,8 +1497,7 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 	sip->k3 = double_trans_from_char(&intrin_raw_data[0 + 8 * 4], 0);
 	sip->k4 = double_trans_from_char(&intrin_raw_data[0 + 8 * 5], 0);
 	sip->k5 = double_trans_from_char(&intrin_raw_data[0 + 8 * 6], 0);
-	//sip->k6 = double_trans_from_char(&intrin_raw_data[0 + 8 * 7], 0);
-	sip->k6 = double_trans_from_char_last(&intrin_raw_data[0 + 8 * 7], 0, INTRIN_DATA_SIZE - (8 * 7));
+	sip->k6 = double_trans_from_char(&intrin_raw_data[0 + 8 * 7], 0);
 
 	return RET_OK;
 ret_clear:

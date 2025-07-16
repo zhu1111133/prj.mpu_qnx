@@ -87,7 +87,9 @@ typedef void * osal_file_t;
 
 #endif
 
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void*   osal_thread_t;
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void*   osal_mutex_t;
 typedef void*   osal_mutex_attr_t;
 
@@ -184,6 +186,7 @@ BOOL osal_mutex_unlock(osal_mutex_t mutex);
 /********************************************************************************
  * SEMAPHORE                                                                    *
  ********************************************************************************/
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void* osal_sem_t;
 
 /* @param   count   The number of semaphores.

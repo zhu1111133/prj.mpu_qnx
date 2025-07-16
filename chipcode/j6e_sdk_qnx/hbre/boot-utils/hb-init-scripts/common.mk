@@ -12,4 +12,4 @@ clean:
 all: install
 
 install:
-	cp $(SRC_BIN_DIR)/hobot-log $(SRC_BIN_DIR)/hobot-log-start $(SRC_BIN_DIR)/hobot-init-hb_hsm_log_server.sh $(DEST_DIR)
+	cp $(SRC_BIN_DIR)/hobot-log $(SRC_BIN_DIR)/hobot-log-start $(SRC_BIN_DIR)/hobot-qnx-log.sh $(SRC_BIN_DIR)/hobot-init-hb_hsm_log_server.sh $(SRC_BIN_DIR)/dumpstat $(DEST_DIR)

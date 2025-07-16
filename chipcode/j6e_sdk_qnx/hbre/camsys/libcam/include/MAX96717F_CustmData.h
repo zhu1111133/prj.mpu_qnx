@@ -2,11 +2,7 @@
 #define MAX96717F_CUSTOMDATA_H
 
 #include <stdint.h>
-
-/** Maximum number of supported errors */
-#define MAX96717F_MAX_ERROR_NUM       24U
-/** Maximum number of supported link errors */
-#define MAX96717F_MAX_SM_NUM          40U
+#include "Serializer_Common_CustomData.h"
 
 /** @brief enumerations of serializer Initialization phase Failure types */
 typedef enum {
@@ -34,8 +30,12 @@ typedef enum {
     MAX96717F_DECODE_ERROR,
     /* MAX96717F SM36 Info frame sent periodically */
     MAX96717F_IDLE_ERROR,
-
-    MAX96717F_MAX_INIT_FAILURE_TYPES             /*!< number of Initialization phase errors */
+    /*!< FSYNC pin open detect error */
+    MAX96717F_FSYNC_PIN_OPEN_DETECT_ERR,
+    /*!< Max Retransmission error */
+    MAX96717F_CRC_FOR_CONTROL_CHANNEL,
+    /*!< number of Initialization phase errors */
+    MAX96717F_MAX_INIT_FAILURE_TYPES = SERIALIZER_MAX_INIT_FAILURE_TYPES
 } InitPhaseFailureTypeMAX96717F;
 
 /**
@@ -120,21 +120,7 @@ typedef enum {
     /* MAX96717F SM40 GPIO open detection */
     SM40_GPIO_OPEN_DETECTION,
     /* MAX96717F Max SM number */
-    SM_LIST_MAX_NUM,
+    SM_LIST_MAX_NUM = SERIALIZER_MAX_ERROR_TYPE,
 } MAX96717FSMErrIndex;
-
-typedef struct {
-    int32_t junction_temperature;
-}MAX96717FAnalogData;
-
-/** @brief Parameter type used for GetErrorInformation() */
-typedef struct {
-    InitPhaseFailureTypeMAX96717F SerInitErr[MAX96717F_MAX_INIT_FAILURE_TYPES];
-    /** hold Serializer error index */
-    MAX96717FSMErrIndex SerErrIndex[SM_LIST_MAX_NUM];
-    /* hold serializer analog data*/
-    MAX96717FAnalogData AnalogData;
-} MAX96717FErrorInfo;
-
 
 #endif /* end of MAX96717F_CUSTOMDATA_H */

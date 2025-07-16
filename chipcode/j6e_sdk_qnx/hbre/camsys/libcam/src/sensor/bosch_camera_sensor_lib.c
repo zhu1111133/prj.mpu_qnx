@@ -167,3 +167,24 @@ int32_t camera_sensor_get_module_error_info(sensor_info_t *const sen_if,
 
 	return status;
 }
+
+int32_t camera_sensor_fw_update(sensor_info_t *const sen_if, uint32_t const length, uint8_t *const buffer)
+{
+    int32_t status = HBN_STATUS_SUCESS;
+    sensor_module_t *sensor_module = NULL;
+
+    if (sen_if->sensor_ops == NULL) {
+        return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+    }
+
+    sensor_module = SENSOR_MODULE_T(sen_if->sensor_ops);
+    if (sensor_module->fw_update == NULL) {
+        cam_err("sensor%d %s call no fw_update error\n",
+                sen_if->port, sen_if->sensor_name);
+        return -HBN_STATUS_CAM_NOT_SUPPORT;
+    }
+
+    status = sensor_module->fw_update(sen_if, length, buffer);
+
+    return status;
+}

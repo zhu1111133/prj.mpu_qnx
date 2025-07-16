@@ -3,7 +3,7 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-LIBS += camera cjson alog vpf
+LIBS += camera cjson alog vpf bosch_power_switch
 WARNING_SET= -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function \
 			 -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess \
 			 -Werror-implicit-function-declaration

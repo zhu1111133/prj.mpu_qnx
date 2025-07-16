@@ -16,6 +16,7 @@
 #include "cam_common.h"
 #include "./max_serial.h"
 #include "./max96717_bosch_diag.h"
+#include "../../deserial/bosch_power_switch/bosch_power_switch.h"
 
 #define INVALID_POC_ADDR		(0xFF)
 #define DEFAULT_POC_ADDR		(0x28)
@@ -92,6 +93,13 @@ uint32_t max96717_pipeline_yuv_setting[] = {
 
 	0x0318u, 0x5eu,    // Enalbe datatype routing, and set datatype raw
 	0x0383u, 0x00u,    // Default Pixel mode
+};
+
+uint32_t max96717_pipeline_tunnel_setting[] = {
+	0x0002u, 0x43u,    // Enable pipe Z
+	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
+	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
+	0x0383u, 0x80u,    // Enable Tunnel mode
 };
 
 uint32_t max9296_dual_patch[] = {
@@ -211,6 +219,91 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
 	hb_vin_i2c_unlock(bus);
 	usleep(100 *1000);
+	return ret;
+}
+
+int32_t sensor_poc_off(sensor_info_t *sensor_info)
+{
+	deserial_info_t *des_if = sensor_info->deserial_info;
+	deserial_module_t *m;
+	int32_t ret = RET_OK;
+	int32_t dindex;
+	char *dname;
+
+	if((des_if == NULL) || (des_if->deserial_ops == NULL))
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+
+	dindex = (int32_t)des_if->index;
+	dname = des_if->deserial_name;
+	m = DESERIAL_MODULE_T(des_if->deserial_ops);
+	if ((m->do_poc_command == NULL))
+	{
+		cam_err("deserial%d %s %s do_poc_command %s\n",
+			dindex, dname, (m->do_poc_command != NULL) ? "has" : "no");
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	ret = m->do_poc_command(des_if, sensor_info->deserial_port, 5, NULL);
+	vin_info("sensor%d poc off, ret %d\n", sensor_info->port, ret);
+	return ret;
+}
+
+int32_t sensor_poc_on(sensor_info_t *sensor_info)
+{
+	deserial_info_t *des_if = sensor_info->deserial_info;
+	deserial_module_t *m;
+	int32_t ret = RET_OK;
+	int32_t dindex;
+	char *dname;
+
+	if((des_if == NULL) || (des_if->deserial_ops == NULL)) {
+		vin_err("des_if or deserial_ops is null ptr\n");
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+
+	dindex = (int32_t)des_if->index;
+	dname = des_if->deserial_name;
+	m = DESERIAL_MODULE_T(des_if->deserial_ops);
+	if ((m->do_poc_command == NULL))
+	{
+		cam_err("deserial%d %s %s do_poc_command %s\n",
+			dindex, dname, (m->do_poc_command != NULL) ? "has" : "no");
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	ret = m->do_poc_command(des_if, sensor_info->deserial_port, 4, NULL);
+	vin_info("sensor%d poc on, ret %d\n", sensor_info->port, ret);
+	return ret;
+}
+
+int32_t read_poc_current_voltage(sensor_info_t *sensor_info)
+{
+	int ret = 0;
+	uint8_t cmd_type = CMD_GET_VOLTAGE_CURRENT;
+	ChannelVoltageCurrentValue ch_data;
+	deserial_info_t *des_if = sensor_info->deserial_info;
+	deserial_module_t *m;
+	int32_t dindex;
+	char *dname;
+
+	if((des_if == NULL) || (des_if->deserial_ops == NULL))
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+
+	dindex = (int32_t)des_if->index;
+	dname = des_if->deserial_name;
+	m = DESERIAL_MODULE_T(des_if->deserial_ops);
+	if ((m->do_poc_command == NULL))
+	{
+		cam_err("deserial%d %s %s do_poc_command %s\n",
+			dindex, dname, (m->do_poc_command != NULL) ? "has" : "no");
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	ret = m->do_poc_command(des_if, sensor_info->deserial_port, cmd_type, &ch_data);
+	if(ret < 0) {
+		vin_err("get link voltage and current failed\n");
+		return ret;
+	}
+	vin_info("des_%d port_%d, voltage:%f, current:%f\n", des_if->index, 
+								sensor_info->deserial_port, ch_data.outch_values.link_voltage,
+								ch_data.outch_values.link_current);
 	return ret;
 }
 
@@ -345,6 +438,19 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 		vin_err("serial %d@0x%02x pipeline init fail\n", bus, slave_addr);
 	return ret;
 }
+int32_t max96717_pipe_tunnel_init(uint32_t bus, uint8_t slave_addr)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	int32_t setting_size = 0;
+
+	pdata = max96717_pipeline_tunnel_setting;
+	setting_size = sizeof(max96717_pipeline_tunnel_setting)/sizeof(uint32_t)/2;
+	ret = bosch_serial_write_arry_with_crc(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0)
+		vin_err("serial %d@0x%02x pipe tunnel init fail\n", bus, slave_addr);
+	return ret;
+}
 
 int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_num)
 {
@@ -386,26 +492,43 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 	uint32_t bus = sensor_info->bus_num;
 	int32_t datatype, ser_model, lane_num;
 	uint32_t emb_flag = 0;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
 
 	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
 	datatype = vin_sensor_emode_parse(sensor_info, 'D');
 	ser_model = vin_sensor_emode_parse(sensor_info, 'S');
 	switch (ser_model) {
 		case MAX9295A:
+			if (deserial_if->deserial_attr & BIT(0)) {
+				vin_err("sensor%d %s S%d max9295 not support tunnel mode\n",
+					sensor_info->port, sensor_info->sensor_name, ser_model);
+				return -1;
+			} else {
 			ret = max9295_pipeline_init(bus, slave_addr, datatype, emb_flag);
-			if (ret < 0) {
-				vin_err("sensor%d %s max9295_pipeline_init fail\n",
-					sensor_info->port, sensor_info->sensor_name);
-				return ret;
+				if (ret < 0) {
+					vin_err("sensor%d %s max9295_pipeline_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
 			}
 			break;
 		case MAX96717:
 		case MAX96717F:
-			ret = max96717_pipeline_init(bus, slave_addr, datatype, sensor_info);
-			if (ret < 0) {
-				vin_err("sensor%d %s max96717_pipeline_init fail\n",
-					sensor_info->port, sensor_info->sensor_name);
-				return ret;
+		case MAX96793:
+			if (deserial_if->deserial_attr & BIT(0)) {
+				ret = max96717_pipe_tunnel_init(bus, slave_addr);
+				if (ret < 0) {
+					vin_err("sensor%d %s max96717_pipe_tunnel_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
+			} else {
+				ret = max96717_pipeline_init(bus, slave_addr, datatype, sensor_info);
+				if (ret < 0) {
+					vin_err("sensor%d %s max96717_pipeline_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
 			}
 			break;
 		default:
@@ -483,7 +606,6 @@ int32_t eeprom_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 				serial_addr, EEPROM_I2C_DST_REG, val);
 	return ret;
 }
-
 
 int32_t serial_pipe_stream_id_config(uint32_t bus, uint8_t slave_addr,
 		uint8_t stream_id)
@@ -572,7 +694,7 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 	return ret;
 }
 
-static uint8_t is_rclk_mfp(uint8_t rclk_to_mfp)
+static is_rclk_mfp(uint8_t rclk_to_mfp)
 {
 	return ((2 == rclk_to_mfp) || (4 == rclk_to_mfp));
 }
@@ -915,7 +1037,8 @@ static int32_t i2c_addr_map(sensor_info_t *sensor_info)
 
 	/* map serial i2c addr */
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
-	    !strcmp(deserial_if->deserial_name, "max96718")) {
+	    !strcmp(deserial_if->deserial_name, "max96718") ||
+	    !strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = dual_serial_i2c_addr_map(sensor_info, maxops);
 	} else if (!strcmp(deserial_if->deserial_name, "max96712") ||
 		   !strcmp(deserial_if->deserial_name, "max96722") ||
@@ -1085,7 +1208,8 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 	}
 
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
-		!strcmp(deserial_if->deserial_name, "max96718")) {
+		!strcmp(deserial_if->deserial_name, "max96718") ||
+		!strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = serial_pipe_stream_id_config(bus, serial_addr, (uint8_t)(sensor_info->deserial_port + 1));
 		if (ret < 0) {
 			vin_err("sensor%d %s serial_pipe_stream_id_config fail\n",
@@ -1120,6 +1244,8 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		vin_err("port:%02d serial local control disable fail\n", sensor_info->port);
 		return ret;
 	}
+	//Init error detect
+	max96717_InitPhase_error_detect(sensor_info);
 	ret = max_serial_mfp_config(bus, serial_addr,
 				(uint8_t)rst_mfp, GPIO_OUT_HIGH, 0);
 	if (ret < 0) {
@@ -1127,14 +1253,12 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 			sensor_info->port, sensor_info->sensor_name, rst_mfp);
 		return ret;
 	}
-	usleep(10 *1000);
+	usleep(100 *1000);
 	ret = max_serial_local_control_config(sensor_info, 1);
 	if (ret < 0) {
 		vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
 		return ret;
 	}
-	//Init error detect
-	max96717_InitPhase_error_detect(sensor_info);
 	//clear error status
 	max96717_clear_error_status(sensor_info);
 	return ret;

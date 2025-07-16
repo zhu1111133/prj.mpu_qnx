@@ -1551,16 +1551,36 @@ err:
 	return ret;
 }
 #if defined __QNX__
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief Set attribute to driver by useing share mem buferr;
+ *
+ * @param[in] vnode_fd: vnode fd
+ * @param[in] ext_ctrl: ctrl command pointer
+ * @param[out] None
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 osal_static hobot_status vnode_set_ctrl(vnode_entity_t *vnode, vpf_ext_ctrl_t *ext_ctrl)
 {
 	int32_t ret = 0;
-	ret = vpf_node_get_shm_buffer(vnode->ichn_fd[0], &ext_ctrl->shm_buf, ext_ctrl->data_size);
+	ret = vpf_node_get_shm_buffer(vnode->ichn_fd[0], &ext_ctrl->shm_buf, (uint32_t)ext_ctrl->data_size);
 	if(ret != 0 ) {
 		vpf_err("%s ctx %d hbn_vnode_get_shm_buffer error, %d\n", vnode->name, vnode->ctx_id, ret);
 		return -HBN_STATUS_NOMEM;
 	}
 	if (ext_ctrl->data_size > 0)
-		memcpy(ext_ctrl->shm_buf.buf, ext_ctrl->arg, ext_ctrl->data_size);
+		memcpy((void *)ext_ctrl->shm_buf.buf, ext_ctrl->arg, (size_t)ext_ctrl->data_size);
 
 	ret = vpf_ioc_set_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(*ext_ctrl));
 	if (ret < 0) {
@@ -1572,24 +1592,44 @@ osal_static hobot_status vnode_set_ctrl(vnode_entity_t *vnode, vpf_ext_ctrl_t *e
 	}
 
 	if (ext_ctrl->need_return) {
-		memcpy(ext_ctrl->arg, ext_ctrl->shm_buf.buf, ext_ctrl->data_size);
+		memcpy(ext_ctrl->arg, (void *)ext_ctrl->shm_buf.buf, (size_t)ext_ctrl->data_size);
 	}
 err:
 	vpf_node_put_shm_buffer(&ext_ctrl->shm_buf);
 	return ret;
 }
 
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief Get attribute from driver by useing share mem buferr;
+ *
+ * @param[in] vnode_fd: vnode fd
+ * @param[in] ext_ctrl: ctrl command pointer
+ * @param[out] None
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 osal_static hobot_status vnode_get_ctrl(vnode_entity_t *vnode, vpf_ext_ctrl_t *ext_ctrl)
 {
 	int32_t ret = 0;
-	ret = vpf_node_get_shm_buffer(vnode->ichn_fd[0], &ext_ctrl->shm_buf, ext_ctrl->data_size);
+	ret = vpf_node_get_shm_buffer(vnode->ichn_fd[0], &ext_ctrl->shm_buf, (uint32_t)ext_ctrl->data_size);
 	if(ret != 0 ) {
 		ret = -HBN_STATUS_NOMEM;
 		vpf_err("%s ctx %d hbn_vnode_get_shm_buffer error, %d\n", vnode->name, vnode->ctx_id, ret);
 		return ret;
 	}
 	if (ext_ctrl->data_size > 0)
-		memcpy(ext_ctrl->shm_buf.buf, ext_ctrl->arg, ext_ctrl->data_size);
+		memcpy((void *)ext_ctrl->shm_buf.buf, ext_ctrl->arg, (size_t)ext_ctrl->data_size);
 
 	ret = vpf_ioc_get_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(*ext_ctrl));
 	if (ret < 0) {
@@ -1601,7 +1641,7 @@ osal_static hobot_status vnode_get_ctrl(vnode_entity_t *vnode, vpf_ext_ctrl_t *e
 	}
 
 	if (ext_ctrl->data_size > 0)
-		memcpy(ext_ctrl->arg, ext_ctrl->shm_buf.buf, ext_ctrl->data_size);
+		memcpy(ext_ctrl->arg, (void *)ext_ctrl->shm_buf.buf, (size_t)ext_ctrl->data_size);
 err:
 	vpf_node_put_shm_buffer(&ext_ctrl->shm_buf);
 	return ret;
@@ -1938,9 +1978,14 @@ osal_static void frame_desc_cov_info(hbn_frame_info_t *info, frame_desc_t *frame
 	info->frame_id = frame_desc->frameid.frame_id;
 	info->timestamps = frame_desc->frameid.timestamps;
 	info->tv.tv_sec = (int64_t)frame_desc->frameid.tv_sec;
-	info->tv.tv_usec = (int64_t)frame_desc->frameid.tv_usec;
 	info->trig_tv.tv_sec = (int64_t)frame_desc->frameid.trig_tv_sec;
+#if defined(__linux__)
+	info->tv.tv_usec = (int64_t)frame_desc->frameid.tv_usec;
 	info->trig_tv.tv_usec = (int64_t)frame_desc->frameid.trig_tv_usec;
+#elif __QNX__
+	info->tv.tv_usec = (signed)frame_desc->frameid.tv_usec;
+	info->trig_tv.tv_usec = (signed)frame_desc->frameid.trig_tv_usec;
+#endif
 	info->frame_done = frame_desc->frame_done;
 	info->bufferindex = frame_desc->bufferindex;
 }
@@ -3911,7 +3956,7 @@ hobot_status hbn_vflow_pause(hbn_vflow_handle_t vflow_fd)
 
 	ext_ctrl.id = 0;
 	ext_ctrl.arg = (void *)&vflow_pause;
-	ext_ctrl.data_size = sizeof(vflow_pause);
+	ext_ctrl.data_size = (int32_t)sizeof(vflow_pause);
 
 	ret = hbn_vnode_set_ctrl(vnode->magic_id, &ext_ctrl);
 
@@ -3965,7 +4010,7 @@ hobot_status hbn_vflow_resume(hbn_vflow_handle_t vflow_fd)
 	ext_ctrl.id = 0;
 	ext_ctrl.arg = (void *)&vflow_pause;
 
-	ext_ctrl.data_size = sizeof(vflow_pause);
+	ext_ctrl.data_size = (int32_t)sizeof(vflow_pause);
 	ret = hbn_vnode_set_ctrl(vnode->magic_id, &ext_ctrl);
 
 	return ret;

@@ -70,6 +70,9 @@ extern "C" {
                                    void *const sensorErrorInfo);            \
     int32_t (*cam_get_serial_error_info)(sensor_info_t *const sensorInfo,   \
                                    void *const serializerErrorInfo);        \
+    int32_t (*fw_update)(sensor_info_t *sensor_info,                    \
+                         uint32_t const length,                         \
+                         uint8_t *const buffer);                        \
 
 #ifdef __cplusplus
 }

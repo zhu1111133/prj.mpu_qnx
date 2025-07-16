@@ -9,6 +9,8 @@
 #if defined(__linux__)
 #include <sys/prctl.h>
 #include <sys/eventfd.h>
+#else
+#include <fcntl.h>
 #endif
 #include "hb_media_error.h"
 #include "media_codec_app.h"
@@ -104,7 +106,29 @@ static Int32 CreateEventFd(ComponentImpl * com)
 	com->eventFd = eventfd(0, EFD_CLOEXEC);
 	return (com->eventFd > 0)? 0:-1;
 #else
-	return pipe(com->eventFd);
+	Int32 ret = 0;
+	Int32 i, fd, flags;
+	ret = pipe(com->eventFd);
+	if (ret < 0) {
+		VLOG(ERR, "%s%02d %s create pipe fail\n", FILE_TAG, com->instIdx);
+		return ret;
+	}
+
+	for (i = 0; i < 2; i++) {
+		fd = com->eventFd[i];
+		flags = fcntl(fd, F_GETFL);
+		if ((flags < 0) || (fcntl(fd, F_SETFL, (Uint32)flags | (Uint32)O_NONBLOCK) < 0)) {
+			ret = -1;
+			break;
+		}
+	}
+	if (ret < 0) {
+		close(com->eventFd[0]);
+		close(com->eventFd[1]);
+		com->eventFd[0] = com->eventFd[1] = 0;
+		VLOG(ERR, "%s%02d Failed to set pipe flags to O_NONBLOCK!\n", FILE_TAG, com->instIdx);
+	}
+	return ret;
 #endif
 }
 
@@ -125,14 +149,32 @@ static void WriteEventFd(ComponentImpl * com)
 
 #if defined(__linux__)
 	pollfd = com->eventFd;
-#else
-	pollfd = com->eventFd[1];	// write fd.
-#endif
 	if (pollfd > 0) {
 		if (write(pollfd, &count, sizeof(count)) < 0) {
 			VLOG(WARN, "%s%02d Failed to set eventFd, com:%s.\n", FILE_TAG, com->instIdx, com->name);
 		}
 	}
+#else
+	pollfd = com->eventFd[1];	// write fd.
+	if (pollfd > 0) {
+		// VLOG(WARN, "%s%02d com:%s write +++++++++.\n", FILE_TAG, com->instIdx, com->name);
+		if (write(pollfd, &count, sizeof(count)) == -1) {
+			if (errno == EAGAIN || errno == EWOULDBLOCK) {
+				char buffer[1024];
+				//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+				(void)read(com->eventFd[0], buffer, sizeof(buffer));
+				if (write(pollfd, &count, sizeof(count)) == -1) {	// write again after clear fifo.
+					VLOG(ERR, "%s%02d Failed to set eventFd, com:%s.\n", FILE_TAG, com->instIdx, com->name);
+					return ;
+				}
+			} else {
+				VLOG(ERR, "%s%02d Failed to set eventFd, com:%s.\n", FILE_TAG, com->instIdx, com->name);
+				return ;
+			}
+		}
+		// VLOG(WARN, "%s%02d com:%s write --------.\n", FILE_TAG, com->instIdx, com->name);
+	}
+#endif
 }
 
 static void DestroyEventFd(ComponentImpl * com)
@@ -287,17 +329,17 @@ ComponentImpl *ComponentCreate(const char *componentName,
 	instance->type = CNM_COMPONENT_TYPE_ISOLATION;
 	if (instance->Hz != 0U) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-		ClockData *clk = (ClockData *)osal_malloc(sizeof(ClockData));
-		if (clk == NULL) {
+		ClockData *component_clk = (ClockData *)osal_malloc(sizeof(ClockData));
+		if (component_clk == NULL) {
 			ComponentPortDestroy(port);
 			instance->Destroy(instance);
 			osal_free(instance);
 			instance = NULL;
 			return instance;
 		}
-		clk->start = FALSE;
-		clk->lastClock = 0ULL;
-		instance->internalData = (void *)clk;
+		component_clk->start = FALSE;
+		component_clk->lastClock = 0ULL;
+		instance->internalData = (void *)component_clk;
 	}
 	env = osal_getenv(ENV_HB_MM_COM_WORK_MODE);
 	if (strlen(env) != 0U) {
@@ -682,16 +724,16 @@ static void SendClockSignal(ComponentImpl * com)
 	if (com->Hz) {
 		PortContainerClock data;
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		ClockData *clk = (ClockData *) com->internalData;
+		ClockData *com_clk = (ClockData *) com->internalData;
 		//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 		BOOL send = FALSE;
 
-		if (clk->start == FALSE) {
-			clk->start = TRUE;
-			clk->lastClock = osal_gettime();
+		if (com_clk->start == FALSE) {
+			com_clk->start = TRUE;
+			com_clk->lastClock = osal_gettime();
 			send = TRUE;
 		} else {
-			Uint32 diff = (Uint32)osal_gettime() - (Uint32)clk->lastClock;
+			Uint32 diff = (Uint32)osal_gettime() - (Uint32)com_clk->lastClock;
 			send = (diff >= com->Hz);
 		}
 

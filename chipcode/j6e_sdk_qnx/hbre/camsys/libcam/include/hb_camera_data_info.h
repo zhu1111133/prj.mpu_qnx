@@ -16,6 +16,7 @@
 
 #include <stdint.h>
 #include "OmniviIsion_Sensor_CustomData.h"
+#include "Sony_Sensor_CustomData.h"
 
 #ifdef __cplusplus
 extern "C" {

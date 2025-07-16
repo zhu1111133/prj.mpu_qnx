@@ -295,3 +295,37 @@ int32_t hb_des_get_pin_state(void *const deserializerPinState)
     status = hb_vin_get_des_pin_state((void*)deserializerPinState);
     return status;
 }
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief camera module firmware update
+ *
+ * @param[in] port      The port number (of type uint32_t) defined in the configuration file.
+ * @param[in] buffer	A buffer pointer (of type uint8_t) of at least 'length' bytes. Valid range : [non-NULL].
+ * @param[in] length    The length (of type uint32_t) of the buffer, in bytes. Valid ranges  are device specific.
+ *
+ * @retval E_OK      On success
+ * @retval E_NOT_OK  Error codes returned by driver implementations. (Failure)
+ *
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_cam_fw_update(uint32_t const port, uint32_t const length, uint8_t *const buffer)
+{
+	int32_t status = HB_VIO_NO_ERR;
+
+	if (port > HB_VIO_PIPELINE_MAX_ID) {
+		vcs_err("Port:%u Wrong port was set. Max allow %d\n", port, HB_VIO_PIPELINE_MAX_ID);
+		return -HB_VIO_CAM_PORT_ID_INVALID;
+	}
+
+	status = hb_vin_fw_update(port, length, buffer);
+
+	return status;
+}

@@ -60,7 +60,7 @@ int32_t ide_power_ctrl(uint32_t gpio, int32_t on_off, int32_t power_delay)
 		vpf_err("gpio-%d export fail, ret= %d\n", gpio, ret);
 		return ret;
 	}
-	usleep(power_delay * 1000u);
+	usleep((uint32_t)power_delay * 1000u);
 
 	ret = ide_gpio_set_dir(gpio, 1);
 	if(ret < 0) {
@@ -75,12 +75,13 @@ int32_t ide_power_ctrl(uint32_t gpio, int32_t on_off, int32_t power_delay)
 	} else {
 		ide_gpio_set_value(gpio, 0);
 	}
-	usleep(power_delay * 1000u);
+	usleep((uint32_t)power_delay * 1000u);
 	ide_gpio_unexport(gpio);
 
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t ide_write_array(int32_t bus, uint32_t i2c_addr, int32_t reg_width, int32_t setting_size, uint32_t *ide_setting)
 {
 	struct ide_i2c_t i2c_cfg;

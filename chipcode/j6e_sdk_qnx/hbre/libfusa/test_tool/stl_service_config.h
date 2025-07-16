@@ -1,1 +1,0 @@
-#define STL_SERVICE_FILE    "/dev/stl_service"

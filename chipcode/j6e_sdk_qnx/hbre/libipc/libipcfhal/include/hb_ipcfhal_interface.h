@@ -243,9 +243,9 @@ int32_t hb_ipcfhal_trans_err(int32_t err_code, char **err_str);
  * @ASIL{B}
  * @brief get the version of ipcfhal library.
  *
- * @param[in] major: major version number
- * @param[in] minor: minor version number
- * @param[in] patch: patch version number
+ * @param[out] major: major version number
+ * @param[out] minor: minor version number
+ * @param[out] patch: patch version number
  *
  * @retval "0": success
  * @retval "!0": failure

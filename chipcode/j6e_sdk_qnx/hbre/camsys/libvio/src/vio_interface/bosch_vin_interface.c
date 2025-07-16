@@ -219,3 +219,23 @@ int32_t hb_vin_get_des_pin_state(void *const deserializerPinState)
 	status = hbn_des_get_pin_state(deserializerPinState);
 	return status;
 }
+
+int32_t hb_vin_fw_update(uint32_t const port, uint32_t const length, uint8_t *const buffer)
+{
+	int32_t status = HB_VIO_NO_ERR;
+
+	if (buffer == NULL) {
+		vio_err("buffer is null\n");
+		return -HB_VIO_NULL_POINTER;
+	}
+
+	camera_handle_t cam_fd = hbn_camera_get_handle(0, (int32_t)port);
+	if (cam_fd <= 0) {
+		vio_err("hbn_camera_get_handle failed!\n");
+		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
+	}
+
+	status = hbn_cam_fw_update(cam_fd, length, buffer);
+
+	return status;
+}

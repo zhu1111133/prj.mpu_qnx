@@ -42,7 +42,6 @@
 #define IOCS_GET_SELFCHECK_RESULT                   _IOWR(FUSA_DEV_MAGIC, 0x61, int)
 // #define IOCS_SET_ACORE_PWM                          _IOWR(FUSA_DEV_MAGIC, 0x13, int)
 #define IOCS_INFORM_CHECK_STL_RESULT                _IOWR(FUSA_DEV_MAGIC, 0x49, int)
-#define IOCS_GET_STL_RUN                            _IOWR(FUSA_DEV_MAGIC, 0x58, int)
 
 #define DIAG_DEFAULT_PERIOD_CHECK_TIME 100 //ms
 #define DIAG_DEFAULT_TIME 2000000 //ms

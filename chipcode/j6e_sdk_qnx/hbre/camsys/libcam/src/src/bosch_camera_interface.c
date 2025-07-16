@@ -272,3 +272,29 @@ int32_t hbn_des_get_pin_state(void *const deserializerPinState)
 
 	return status;
 }
+
+int32_t hbn_cam_fw_update(camera_handle_t const cam_fd, uint32_t const length, uint8_t *const buffer)
+{
+    int32_t status = HBN_STATUS_SUCESS;
+    sensor_info_t *sen_if = NULL;
+
+    camera_handle_st *hcam = camera_handle_st_by_fd(cam_fd, __func__);
+    if (hcam == NULL) {
+        cam_err("camera handle is NULL\n");
+        return -HBN_STATUS_INVALID_PARAMETER;
+    }
+    if (hcam->camera_index < 0) {
+        cam_err("camera %s fw_update not attach error\n", hcam->cam_config.name);
+        return -HBN_STATUS_CAM_NOT_BINDED;
+    }
+
+    status = camera_run_cam_get(hcam->camera_index, NULL, NULL, &sen_if, NULL);
+    if (status < 0 || sen_if == NULL) {
+        cam_err("camera%d %s get runtime error\n", hcam->camera_index, hcam->cam_config.name);
+        return -HBN_STATUS_CAM_NOT_INITIALIZED;
+    }
+
+    status = camera_sensor_fw_update(sen_if, length, buffer);
+
+    return status;
+}

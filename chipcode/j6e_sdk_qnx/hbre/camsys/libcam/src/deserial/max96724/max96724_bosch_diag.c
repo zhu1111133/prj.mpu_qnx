@@ -20,7 +20,7 @@ static void set_i2c_comms_error(uint32_t bus, bool flag)
 }
 
 int get_i2c_comms_error(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	uint32_t bus = max96724_info->bus_num;
 	deserializerErrorInfo->globalFailureType[MAX96724_GLOBAL_I2C_COMMS_ERROR] = i2c_comms_failed[bus];
@@ -142,13 +142,13 @@ static int clear_rt_fault(deserial_info_t *const max96724_info)
 {
 	uint8_t ret = 0;
 	uint32_t bus, deserial_addr;
-	uint16_t rt_gpio_addr[MAX96724_MAX_NUM_LINK] = {0xA7, 0xAF, 0xB7, 0xBF};
-	uint16_t rt_cc_addr[MAX96724_MAX_NUM_LINK] = {0x507, 0x517, 0x527, 0x536};
+	uint16_t rt_gpio_addr[DESERIALIZER_MAX_NUM_LINK] = {0xA7, 0xAF, 0xB7, 0xBF};
+	uint16_t rt_cc_addr[DESERIALIZER_MAX_NUM_LINK] = {0x507, 0x517, 0x527, 0x536};
 
 	bus = max96724_info->bus_num;
 	deserial_addr = max96724_info->deserial_addr;
 
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++)
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++)
 	{
 		//read for clear
 		ret = bosch_deserial_read_register(bus, deserial_addr, rt_gpio_addr[i]);
@@ -167,7 +167,7 @@ static int clear_rt_fault(deserial_info_t *const max96724_info)
 	return HBN_STATUS_SUCESS;
 }
 int get_rt_error(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -182,7 +182,7 @@ int get_rt_error(deserial_info_t *const max96724_info,
 			max96724_info->index, max96724_info->deserial_name, address);
 		return ret;
 	}
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++) {
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++) {
 		deserializerErrorInfo->linkFailureType[i][MAX96724_GMSL2_LINK_ARQ_RETRANS_ERR] = ((ret & BIT(4+i))?1:0);
 		deserializerErrorInfo->linkFailureType[i][MAX96724_GMSL2_LINK_MAX_RETRANS_ERR] = ((ret & BIT(i))?1:0);
 	}
@@ -198,9 +198,32 @@ int get_rt_error(deserial_info_t *const max96724_info,
 
 	return HBN_STATUS_SUCESS;
 }
+
+int get_InitPhase_rt_error(deserial_info_t *const max96724_info,
+						InitPhaseFailureTypeMAX96724 *const InitPhaseFailureType)
+{
+	int ret = 0;
+	uint32_t bus, deserial_addr;
+	uint16_t address = 0x2E;
+
+	bus = max96724_info->bus_num;
+	deserial_addr = max96724_info->deserial_addr;
+
+	ret = bosch_deserial_read_register(bus, deserial_addr, address);
+	if (ret < 0) {
+		vin_err("deserial%d %s read reg 0x%x fail\n",
+			max96724_info->index, max96724_info->deserial_name, address);
+		return ret;
+	}
+	InitPhaseFailureType[MAX96724_GMSL2_LINKA_MAX_RETRANS_ERR] = ((ret & BIT(0))?1:0);
+	InitPhaseFailureType[MAX96724_GMSL2_LINKB_MAX_RETRANS_ERR] = ((ret & BIT(1))?1:0);
+	InitPhaseFailureType[MAX96724_GMSL2_LINKC_MAX_RETRANS_ERR] = ((ret & BIT(2))?1:0);
+	InitPhaseFailureType[MAX96724_GMSL2_LINKD_MAX_RETRANS_ERR] = ((ret & BIT(3))?1:0);
+	return HBN_STATUS_SUCESS;
+}
 //SM2
 int get_video_line_crc_error(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -261,7 +284,7 @@ int get_video_line_crc_error(deserial_info_t *const max96724_info,
 }
 
 int get_video_seq_error(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -315,12 +338,12 @@ int get_video_seq_error(deserial_info_t *const max96724_info,
 
 //SM5
 int get_decode_error(deserial_info_t *const max96724_info,
-						 ErrorStatusMAX96724 *const deserializerErrorInfo)
+						 ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
 	uint16_t address = 0x26;
-	uint16_t decode_errCnt_addr[MAX96724_MAX_NUM_LINK] = {0x35, 0x36, 0x37, 0x38};
+	uint16_t decode_errCnt_addr[DESERIALIZER_MAX_NUM_LINK] = {0x35, 0x36, 0x37, 0x38};
 
 	bus = max96724_info->bus_num;
 	deserial_addr = max96724_info->deserial_addr;
@@ -331,12 +354,12 @@ int get_decode_error(deserial_info_t *const max96724_info,
 			max96724_info->index, max96724_info->deserial_name, address);
 		return ret;
 	}
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++) {
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++) {
 		deserializerErrorInfo->linkFailureType[i][MAX96724_GMSL2_LINK_DEC_ERR] = ((ret & BIT(i))?1:0);
 	}
 
 	//read for clear
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++)
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++)
 	{
 		ret = bosch_deserial_read_register(bus, deserial_addr, decode_errCnt_addr[i]);
 		if (ret < 0) {
@@ -356,7 +379,7 @@ static int get_InitPhase_decode_error(deserial_info_t *const max96724_info,
 	int ret = 0;
 	uint32_t bus, deserial_addr;
 	uint16_t address = 0x26;
-	uint16_t decode_errCnt_addr[MAX96724_MAX_NUM_LINK] = {0x35, 0x36, 0x37, 0x38};
+	uint16_t decode_errCnt_addr[DESERIALIZER_MAX_NUM_LINK] = {0x35, 0x36, 0x37, 0x38};
 
 	bus = max96724_info->bus_num;
 	deserial_addr = max96724_info->deserial_addr;
@@ -373,7 +396,7 @@ static int get_InitPhase_decode_error(deserial_info_t *const max96724_info,
 	InitPhaseFailureType[MAX96724_GMSL2_LINKD_DEC_ERR] = ((ret & BIT(3))?1:0);
 
 	//read for clear
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++)
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++)
 	{
 		ret = bosch_deserial_read_register(bus, deserial_addr, decode_errCnt_addr[i]);
 		if (ret < 0) {
@@ -388,7 +411,7 @@ static int get_InitPhase_decode_error(deserial_info_t *const max96724_info,
 
 //SM7
 int get_ov_uv_voltage_flag(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -493,7 +516,7 @@ static int get_InitPhase_ov_uv_voltage_flag(deserial_info_t *const max96724_info
 
 //SM8
 int get_line_fault(deserial_info_t *const max96724_info,
-						ErrorStatusMAX96724 *const deserializerErrorInfo)
+						ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -541,12 +564,12 @@ int get_line_fault(deserial_info_t *const max96724_info,
 
 //SM9
 int get_idle_error(deserial_info_t *const max96724_info,
-						 ErrorStatusMAX96724 *const deserializerErrorInfo)
+						 ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
 	uint16_t address = 0x2C;
-	uint16_t idle_errCnt_addr[MAX96724_MAX_NUM_LINK] = {0x39, 0x3A, 0x3B, 0x3C};
+	uint16_t idle_errCnt_addr[DESERIALIZER_MAX_NUM_LINK] = {0x39, 0x3A, 0x3B, 0x3C};
 
 	bus = max96724_info->bus_num;
 	deserial_addr = max96724_info->deserial_addr;
@@ -557,12 +580,12 @@ int get_idle_error(deserial_info_t *const max96724_info,
 			max96724_info->index, max96724_info->deserial_name, address);
 		return ret;
 	}
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++) {
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++) {
 		deserializerErrorInfo->linkFailureType[i][MAX96724_GMSL2_LINK_IDLE_ERR] = ((ret & BIT(i))?1:0);
 	}
 
 	//read for clear
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++)
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++)
 	{
 		ret = bosch_deserial_read_register(bus, deserial_addr, idle_errCnt_addr[i]);
 		if (ret < 0) {
@@ -581,7 +604,7 @@ static int get_InitPhase_idle_error(deserial_info_t *const max96724_info,
 	int ret = 0;
 	uint32_t bus, deserial_addr;
 	uint16_t address = 0x2C;
-	uint16_t idle_errCnt_addr[MAX96724_MAX_NUM_LINK] = {0x39, 0x3A, 0x3B, 0x3C};
+	uint16_t idle_errCnt_addr[DESERIALIZER_MAX_NUM_LINK] = {0x39, 0x3A, 0x3B, 0x3C};
 
 	bus = max96724_info->bus_num;
 	deserial_addr = max96724_info->deserial_addr;
@@ -598,7 +621,7 @@ static int get_InitPhase_idle_error(deserial_info_t *const max96724_info,
 	InitPhaseFailureType[MAX96724_GMSL2_LINKD_IDLE_ERR] = ((ret & BIT(3))?1:0);
 
 	//read for clear
-	for(int i = 0; i < MAX96724_MAX_NUM_LINK; i++)
+	for(int i = 0; i < DESERIALIZER_MAX_NUM_LINK; i++)
 	{
 		ret = bosch_deserial_read_register(bus, deserial_addr, idle_errCnt_addr[i]);
 		if (ret < 0) {
@@ -616,7 +639,7 @@ static int get_InitPhase_idle_error(deserial_info_t *const max96724_info,
 #define PHY_2X4_MODE 0x04
 #define PHY_4X2_MODE 0x01
 int get_dpll_lock_state(deserial_info_t *const max96724_info,
-						 ErrorStatusMAX96724 *const deserializerErrorInfo)
+						 ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint8_t phy_mode = 0;
@@ -666,7 +689,7 @@ int get_dpll_lock_state(deserial_info_t *const max96724_info,
 }
 //SM12、SM14
 int get_lm_cmd_overflow_error(deserial_info_t *const max96724_info,
-						 ErrorStatusMAX96724 *const deserializerErrorInfo)
+						 ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -880,7 +903,7 @@ static int get_efuse_error(deserial_info_t *const max96724_info,
 
 //SM22
 int get_sram_line_crc_error(deserial_info_t *const max96724_info,
-					ErrorStatusMAX96724 *const deserializerErrorInfo)
+					ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -904,7 +927,7 @@ int get_sram_line_crc_error(deserial_info_t *const max96724_info,
 
 //errb state
 int get_errb_state(deserial_info_t *const max96724_info,
-					ErrorStatusMAX96724 *const deserializerErrorInfo)
+					ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint32_t bus, deserial_addr;
@@ -947,7 +970,7 @@ int get_remote_error(deserial_info_t *const max96724_info, uint8_t *const isRemo
 
 //SM18
 int get_unlock_state(deserial_info_t *const max96724_info,
-						 ErrorStatusMAX96724 *const deserializerErrorInfo)
+						 ErrorStatusDeserializer *const deserializerErrorInfo)
 {
 	int ret = 0;
 	uint8_t lock_en = 0;

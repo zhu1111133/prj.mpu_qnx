@@ -4,10 +4,7 @@
 #include <stdint.h>
 #include "MAX96717F_CustmData.h"
 
-/** Maximum number of supported errors */
-#define MAX96717F_MAX_ERROR_NUM       24U
-/** Maximum number of supported link errors */
-#define MAX96717F_MAX_SM_NUM          40U
+#define I2C_RETRY_MAX 3
 
 static uint32_t max96717_diag_setting[] = {
 	0x001Cu, 0x08u,    // Enable MAX_RT_OEN

@@ -23,6 +23,8 @@ typedef enum {
     CMD_GET_CHANNEL_STATE,      // Retrieves the power switch channel state
     CMD_GET_POC_REGISTER,       // Get poc register
     CMD_SET_POC_REGISTER,       // Set poc register
+    CMD_SET_CAMERA_POC_ON,     //Set camera power on
+    CMD_SET_CAMERA_POC_OFF,     //Set camera power off
 } POCCommandType;
 
 typedef struct{

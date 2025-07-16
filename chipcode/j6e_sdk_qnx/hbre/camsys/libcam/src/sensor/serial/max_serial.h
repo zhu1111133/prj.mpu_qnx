@@ -184,4 +184,8 @@ int32_t serializer_write_register(sensor_info_t *const sensorInfo,
 */
 void bosch_set_i2c_crc_enable_flag(sensor_info_t *const sensor_info);
 
+int32_t sensor_poc_off(sensor_info_t *sensor_info);
+int32_t sensor_poc_on(sensor_info_t *sensor_info);
+int32_t read_poc_current_voltage(sensor_info_t *sensor_info);
+
 #endif    // UTILITY_SERIAL_MAX_SERIAL_H_

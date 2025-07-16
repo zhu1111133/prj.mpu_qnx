@@ -52,14 +52,14 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	[LCE_M24B0F120D12_S1R0T4E5] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x1a,		// sensor i2c addr
-		.eeprom_addr = 0, //0x50,		// eeprom i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
 	[LCE_M24B0F30D12_S1R0T4E5] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x1a,		// sensor i2c addr
-		.eeprom_addr = 0, //0x50,		// eeprom i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
@@ -129,8 +129,8 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
-	SENSOR_EMADD(LCE_M24B0F120D12_S1R0T4E5, "0.0.1", "lib_CL_S72GB_L121_055_L_01.so", "0.23.07.19", &emode_data[LCE_M24B0F120D12_S1R0T4E5]),
-	SENSOR_EMADD(LCE_M24B0F30D12_S1R0T4E5, "0.0.1", "lib_CL_S72GB_L121_055_L_01.so", "0.23.07.19", &emode_data[LCE_M24B0F30D12_S1R0T4E5]),
+	SENSOR_EMADD(LCE_M24B0F120D12_S1R0T4E5, "0.0.1", "lib_CL-S28GB-L121+067-L.so", "0.23.07.19", &emode_data[LCE_M24B0F120D12_S1R0T4E5]),
+	SENSOR_EMADD(LCE_M24B0F30D12_S1R0T4E5, "0.0.1", "lib_CL-S28GB-L030+017-L.so", "0.23.07.19", &emode_data[LCE_M24B0F30D12_S1R0T4E5]),
 	SENSOR_EMADD(SENSING_M24B3F120D12_S0R0T4E5, "0.0.1", "lib_CL_S28CG_L121_067_L.so", "0.24.7.18", &emode_data[SENSING_M24B3F120D12_S0R0T4E5]),
 	SENSOR_EMADD(LCE_M24B3F120D12_S1R0T4E5, "0.0.1", "lib_CL_S72CG_L121_055_L.so", "0.24.7.18", &emode_data[LCE_M24B3F120D12_S1R0T4E5]),
 	SENSOR_EMADD(STARFISH_M24B0F121D12_S1R0T2E3, "0.0.1", "lib_CL_S28GB_L121_067_L.so", "0.23.07.19", &emode_data[STARFISH_M24B0F121D12_S1R0T2E3]),
@@ -162,7 +162,9 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	// [B_MIRROR] = sensor_config_index_mirror_setting,
 	[B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,  // Sync Exposure
 	[B_TRIG_EXTERNAL] = sensor_config_index_trig_external_mode,  // Sync Readout
-	[B_PWL_24BIT] = sensor_config_index_bit_valid
+	[B_PWL_24BIT] = sensor_config_index_bit_valid,
+	[B_EMBEDDED_MODE] = sensor_config_index_bit_valid,
+	[B_EMBEDDED_DATA] = sensor_config_index_bit_valid
 };
 
 static uint32_t ae_enable[CAM_MAX_NUM];
@@ -747,6 +749,16 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 				vin_err("write imx728_zeekr_desay_front_30fps_init_setting error\n");
 				return ret;
 			}
+
+			setting_size = sizeof(imx728_2a_setting) / sizeof(uint32_t)/2;
+			vin_info("port:%d imx728_2a_setting = %d\n",
+					sensor_info->port, setting_size);
+			ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+					setting_size, imx728_2a_setting);
+			if (ret < 0) {
+				vin_err("write imx728_2a_setting error\n");
+				return ret;
+			}
 		} else {
 			setting_size = sizeof(imx728_hdr_4exp_30fps_init_setting) / sizeof(uint32_t)/2;
 			vin_info("port:%d imx728_hdr_4exp_30fps_init_setting = %d\n",
@@ -922,27 +934,45 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = sensor_poweron(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
 		vin_err("max serial init error\n");
-		return ret;
+		goto error;
 	}
 	/* 3. sensor mode config */
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 	/* 4. sensor emb disable */
 	ret = sensor_emb_disable(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : disable sensor emb disable %s fail\n", __LINE__, sensor_info->sensor_name);
+		goto error;
 	}
 	/* 5. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+	if (ret < 0) {
+		vin_err("sensor do config funcs %s fail\n", sensor_info->sensor_name);
+		goto error;
+	}
+	/* 6. emb enable*/
+	if (((sensor_info->config_index & EMBEDDED_MODE) &&
+		(sensor_info->config_index & EMBEDDED_DATA))) {
+		vin_info("sensor%d enable embeddata\n", sensor_info->port);
+		setting_size = sizeof(imx728_embeddata_ctrl) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				REG16_VAL8, setting_size, imx728_embeddata_ctrl);
+		if (ret < 0) {
+			vin_err("sensor %s write embedded data mode %d setting error\n",
+					sensor_info->sensor_name, EMBEDDED_MODE);
+			return ret;
+		}
+	}
  #if 0//def CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
 	ret = max_serial_errb_mfp_map(sensor_info);
@@ -955,7 +985,13 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		}
 	}
 #endif
+    read_poc_current_voltage(sensor_info);
+	return ret;
 
+error:
+	vin_info("sensor%d init failed, poc off\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	sensor_poc_off(sensor_info);
 	return ret;
 }
 
@@ -1040,6 +1076,9 @@ static int32_t sensor_stop(sensor_info_t *sensor_info)
 static int32_t sensor_deinit(sensor_info_t *sensor_info)
 {
 	int32_t gpio, ret = RET_OK;
+
+	vin_info("sensor%d deinit\n", sensor_info->port);
+	sensor_poc_off(sensor_info);
 
 	if(sensor_info->power_mode) {
 		for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {
@@ -1902,6 +1941,87 @@ static int32_t sensor_userspace_control(uint32_t port, uint32_t *enable)
 	return 0;
 }
 
+int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_data,
+	struct embed_data_info_s* embed_data)
+{
+	uint32_t frame_length = 0;
+	uint32_t addtion_line = 0;
+
+	if (sensor_info == NULL || raw_data == NULL || embed_data == NULL) {
+		vin_err("%s input para is null\n", __func__);
+		return -1;
+	}
+
+	/* sensor frame counter information */
+	embed_data->frame_count = ((raw_data[80] >> 4u) | ((raw_data[81] & 0x0F) << 4u))
+			| (((raw_data[82] >> 4u) | ((raw_data[83] & 0x0F) << 4u)) << 8u)
+			| (((raw_data[84] >> 4u) | ((raw_data[85] & 0x0F) << 4u)) << 16u)
+			| (((raw_data[86] >> 4u) | ((raw_data[87] & 0x0F) << 4u)) << 24u);
+
+	embed_data->temperatures[0] = ((raw_data[136] >> 4u) | ((raw_data[137] & 0x0F) << 4u)
+									| (((raw_data[138] >> 4u) | ((raw_data[139] & 0x0F) << 4u)) << 8u)) & 0x0FFF;
+	embed_data->temperatures[0] -= 50u;
+	embed_data->temperatures[0] = (int32_t)(((float)embed_data->temperatures[0])*0.0625f);
+	embed_data->temperatures[1] = (((raw_data[140] >> 4u) | ((raw_data[141] & 0x0F) << 4u))
+									| (((raw_data[142] >> 4u) | ((raw_data[143] & 0x0F) << 4u)) << 8u)) & 0x0FFF;
+	embed_data->temperatures[1] -= 50u;
+	embed_data->temperatures[1] = (int32_t)(((float)embed_data->temperatures[1])*0.0625f);
+	embed_data->num_temp = 2u;
+
+	vin_dbg("[Frame] Counter: %d, Celsius[0]: %d, Celsius[1]: %d\n",
+			embed_data->frame_count,
+			embed_data->temperatures[0],
+			embed_data->temperatures[1]);
+
+
+	frame_length = ((raw_data[40] >> 4u) | ((raw_data[41] & 0x0F) << 4u))
+			| (((raw_data[42] >> 4u) | ((raw_data[43] & 0x0F) << 4u)) << 8u)
+			| (((raw_data[44] >> 4u) | ((raw_data[45] & 0x0F) << 4u)) << 16u);
+
+	addtion_line = ((raw_data[46] >> 4u) | ((raw_data[47] & 0x0F) << 4u))
+				| (((raw_data[48] >> 4u) | ((raw_data[49] & 0x0F) << 4u)) << 8u)
+				| (((raw_data[50] >> 4u) | ((raw_data[51] & 0x0F) << 4u)) << 16u);
+	/*
+	 * exposures[0] -> SP1H
+	 * exposures[1] -> SP1L
+	 * exposures[2] -> SP2
+	 * exposures[3] -> SP1VS
+	*/
+	embed_data->exposures[0] = ((raw_data[264] >> 4u) | ((raw_data[265] & 0x0F) << 4u))
+									| (((raw_data[266] >> 4u) | ((raw_data[267] & 0x0F) << 4u)) << 8u)
+									| ((((raw_data[268] >> 4u) | ((raw_data[269] & 0x0F) << 4u)) & 0x03) << 16u);
+	embed_data->exposures[1] = ((raw_data[264] >> 4u) | ((raw_data[265] & 0x0F) << 4u))
+									| (((raw_data[266] >> 4u) | ((raw_data[267] & 0x0F) << 4u)) << 8u)
+									| ((((raw_data[268] >> 4u) | ((raw_data[269] & 0x0F) << 4u)) & 0x03) << 16u);
+	embed_data->exposures[2] = ((raw_data[272] >> 4u) | ((raw_data[273] & 0x0F) << 4u))
+									| (((raw_data[274] >> 4u) | ((raw_data[275] & 0x0F) << 4u)) << 8u)
+									| ((((raw_data[276] >> 4u) | ((raw_data[277] & 0x0F) << 4u)) & 0x03) << 16u);
+	embed_data->exposures[3] = ((raw_data[280] >> 4u) | ((raw_data[281] & 0x0F) << 4u));
+
+	vin_dbg("[Exposure] SP1H/SP1L 0x%x 0x%x, SP1VS 0x%x, SP2 0x%x\n",
+		embed_data->exposures[0],
+		embed_data->exposures[1],
+		embed_data->exposures[2],
+		embed_data->exposures[3]);
+
+
+	embed_data->exposures[0] = (uint32_t)((float)embed_data->exposures[0]*((1/30.f)/(float)(frame_length + addtion_line)) * 1e6);
+	embed_data->exposures[1] = (uint32_t)((float)embed_data->exposures[1]*((1/30.f)/(float)(frame_length + addtion_line)) * 1e6);
+	embed_data->exposures[2] = (uint32_t)((float)embed_data->exposures[2]*((1/30.f)/(float)(frame_length + addtion_line)) * 1e6);
+	embed_data->exposures[3] = (uint32_t)((float)embed_data->exposures[3]*((1/30.f)/(float)(frame_length + addtion_line)) * 1e6);
+	embed_data->exposure = embed_data->exposures[0];
+
+	vin_dbg("[Exposure] frame_length 0x%x 0x%x\n",frame_length, addtion_line);
+	vin_dbg("[Exposure] SP1H/SP1L %d %d, SP1VS %d, SP2 %d us\n",
+			embed_data->exposures[0],
+			embed_data->exposures[1],
+			embed_data->exposures[2],
+			embed_data->exposures[3]);
+
+	return 0;
+}
+
+
 SENSOR_MODULE_ECF(imx728std, sensor_emode, sensor_config_index_funcs, CAM_MODULE_FLAG_A16D8);
 sensor_module_t imx728std = {
 	.module = SENSOR_MNAME(imx728std),
@@ -1921,5 +2041,6 @@ sensor_module_t imx728std = {
 #ifdef CAM_DIAG
 	//.diag_nodes_init = sensor_diag_nodes_init,
 #endif
-    .read_eeprom_data = sensor_read_eeprom_data,
+	.read_eeprom_data = sensor_read_eeprom_data,
+	.parse_embed_data = sensor_parse_embed_data,
 };

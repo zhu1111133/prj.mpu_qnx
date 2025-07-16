@@ -16,9 +16,7 @@ extern "C" {
 #include "hb_vpm_data_info.h"
 #include "bosch_camera_interface.h"
 #include "bosch_def.h"
-#include "MAX96717F_CustmData.h"
-#include "MAX96724_CustomData.h"
-#include "OmniviIsion_Sensor_CustomData.h"
+
 /**
  * @NO{S09E06C01I}
  * @ASIL{B}
@@ -253,6 +251,29 @@ int32_t hb_des_get_error_info(uint32_t const index,
  * @param[out] deserializerPinState     Buffer to populate with deserializer Pin level
  */
 int32_t hb_des_get_pin_state(void *const deserializerPinState);
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief camera module firmware update
+ *
+ * @param[in] port      The port number (of type uint32_t) defined in the configuration file.
+ * @param[in] buffer	A buffer pointer (of type uint8_t) of at least 'length' bytes. Valid range : [non-NULL].
+ * @param[in] length    The length (of type uint32_t) of the buffer, in bytes. Valid ranges  are device specific.
+ *
+ * @retval E_OK      On success
+ * @retval E_NOT_OK  Error codes returned by driver implementations. (Failure)
+ *
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_cam_fw_update(uint32_t const port, uint32_t const length, uint8_t *const buffer);
+
 #ifdef __cplusplus
 }
 #endif

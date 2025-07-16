@@ -81,11 +81,14 @@ err_reconnect:
         //coverity[misra_c_2012_rule_15_2_violation:SUPPRESS], ## violation reason SYSSW_V_15.2.01
         goto err_reconnect;
     }
+
+#ifdef __linux__
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
     chandle->socket_event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLRDHUP;
 #else
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     chandle->socket_event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLHUP;
 #endif
     chandle->socket_event.data.ptr = chandle;
@@ -98,11 +101,13 @@ err_reconnect:
         close(epoll_fd);
         return NULL;
     }
+#ifdef __linux
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux
     chandle->cevent.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLRDHUP;
 #else
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	chandle->cevent.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLHUP;
 #endif
     chandle->cevent.data.fd = chandle->cpipe[0];
@@ -120,11 +125,13 @@ err_reconnect:
         for (i = 0; i < event_count; i++) {
             //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
             pwr_log(LOG_INFO, "events[%d].events: 0x%x\n", i, events[i].events);
+#ifdef __linux__
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
             if (events[i].events & (EPOLLHUP | EPOLLERR | EPOLLRDHUP)) {
 #else
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
             if (events[i].events & (EPOLLHUP | EPOLLERR | EPOLLHUP)) {
 #endif
                 close(epoll_fd);

@@ -54,37 +54,37 @@
  */
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static int32_t camera_deserial_ko_version_check(const camera_module_t *module)
+static int32_t camera_deserial_ko_version_check(const camera_module_t *module_ptr)
 {
 	int32_t ret = 0;
 	const char *so_ver;
 	camera_ko_version_t *ko_ver;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module);
+	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module_ptr);
 	if (ko_ver == NULL)
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	so_ver = CAMERA_MODULE_GET_VERSION(module);
+	so_ver = CAMERA_MODULE_GET_VERSION(module_ptr);
 	if (so_ver == NULL)
 		so_ver = "unknown";
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (camera_env_get_bool(CAMENV_DRIVER_NOVERSION, FALSE) == FALSE) {
 		/* ko(of lib) version is valid? */
 		if ((ko_ver->major == 0U) && (ko_ver->minor == 0U)) {
-			cam_dbg("deserial %s v%s ko_ver skip check\n", module->name, so_ver);
+			cam_dbg("deserial %s v%s ko_ver skip check\n", module_ptr->name, so_ver);
 			return RET_OK;
 		}
 		/* lib driver version should >= ko(of lib) version */
 		if ((DESERIAL_VER_MAJOR < ko_ver->major) ||
 			((DESERIAL_VER_MAJOR == ko_ver->major) && (DESERIAL_VER_MINOR < ko_ver->minor))) {
-			cam_err("deserial %s v%s check ko v%u.%u > v%u.%u error\n", module->name, so_ver,
+			cam_err("deserial %s v%s check ko v%u.%u > v%u.%u error\n", module_ptr->name, so_ver,
 				ko_ver->major, ko_ver->minor, DESERIAL_VER_MAJOR, DESERIAL_VER_MINOR);
 			ret = -HBN_STATUS_CAM_MOD_VERSION_ERROR;
 		} else {
-			cam_dbg("deserial %s v%s ko v%u.%u\n", module->name, so_ver,
+			cam_dbg("deserial %s v%s ko v%u.%u\n", module_ptr->name, so_ver,
 				ko_ver->major, ko_ver->minor);
 		}
 	}
@@ -856,7 +856,7 @@ static int32_t camera_deserial_devop_do(deserial_info_t *des_if, deserial_op_inf
 
 	return ret;
 }
-#ifdef __linux__
+
 /**
  * @NO{S10E02C05}
  * @ASIL{B}
@@ -931,132 +931,6 @@ static void *camera_deserial_devop_func(void *arg)
 
 	return NULL;
 }
-#elif defined(__QNX__)
-/**
- * @NO{S10E02C05}
- * @ASIL{B}
- * @brief the device operation func for devop thread
- *
- * @param[in] arg: the deserial info struct
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-static void *camera_deserial_devop_func(void *arg)
-{
-	int32_t ret;
-	deserial_info_t *des_if;
-	deserial_module_t *m;
-	deserial_op_info_t *op;
-	int32_t allow_start = 0;
-	int32_t dindex;
-	char *dname;
-	char tname[32];
-
-	if (arg == NULL) {
-		return NULL;
-	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	des_if = (deserial_info_t *)(arg);
-	dindex = (int32_t)des_if->index;
-	dname = des_if->deserial_name;
-	op = &des_if->op;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	m = DESERIAL_MODULE_T(des_if->deserial_ops);
-	if (m == NULL)
-		return NULL;
-	if ((m->stream_on == NULL) || (m->stream_off == NULL)) {
-		cam_err("deserial%d %s %s stream_on %s stream_off for thread error\n",
-			dindex, dname, (m->stream_on != NULL) ? "has" : "no",
-			(m->stream_off != NULL) ? "has" : "no");
-		return NULL;
-	}
-
-	snprintf(tname, sizeof(tname), "des%d:%s", dindex, dname);
-	camera_prctl(PR_SET_NAME, tname);
-
-	des_if->thread_created = 1;
-	cam_info("thread %s work\n", tname);
-	while (des_if->thread_created <= 1) {
-		camera_debug_loop_desi((uint32_t)dindex, 0U, "op_thread");
-		ret = camera_deserial_dev_stream_get(des_if, op);
-		if(ret >= 0) {
-			ret = cam_wait_event_interruptible(des_if->opu_wq,
-			((op->op_state == (uint32_t)DES_OP_STATE_CANCEL) ||
-			 (op->op_state == (uint32_t)DES_OP_STATE_NOP_WAKE) ||
-			 (((op->op_state == (uint32_t)DES_OP_STATE_DOING) ||
-			   (op->op_state == (uint32_t)DES_OP_STATE_DOING_NOWAIT)) &&
-			  (op->op_info != NULL))));
-			if (ret < 0) {
-				/*log err*/
-				continue;
-			}
-			if (op->op_state == (uint32_t)DES_OP_STATE_CANCEL)
-				ret = -ESRCH;
-			if (op->op_state == (uint32_t)DES_OP_STATE_NOP_WAKE)
-				ret = -EAGAIN;
-			if (op->op_info == NULL)
-				ret = -EFAULT;
-		}
-		if (ret < 0) {
-			if (des_if->thread_created <= 1) {
-				if (ret == -EAGAIN)
-					camera_sys_msleep(10U);
-				else
-					camera_sys_msleep(100U);
-			}
-			camera_debug_loop_deso((uint32_t)dindex, 0U, "op_thread");
-			continue;
-		}
-
-		if (camera_deserial_dev_stream_is_onging(des_if, &allow_start) != 0) {
-			cam_err("deserial%d %s deserial_dev_stream_request_onging error\n",
-				dindex, dname);
-			continue;
-		}
-		if (allow_start == 1) {
-			ret = camera_deserial_devop_do(des_if, op);
-			camera_deserial_dev_stream_put(des_if, ret);
-			if (ret < 0)
-				camera_sys_msleep(50U);
-		} else {
-			camera_sys_msleep(10U);
-		}
-		camera_debug_loop_deso((uint32_t)dindex, 0U, "op_thread");
-	}
-
-	des_if->thread_created = 0;
-	cam_info("thread %s exit\n", tname);
-
-	return NULL;
-}
-
-static void *camera_deserial_poll_func(void *arg)
-{
-	int32_t ret;
-	deserial_info_t *des_if;
-	deserial_op_info_t *op;
-
-	des_if = (deserial_info_t *)(arg);
-	op = &des_if->op;
-
-	while (des_if->thread_created <= 1) {
-		ret = camera_deserial_dev_poll_wait(des_if);
-		if(ret > 0) {
-			ret = camera_deserial_dev_stream_get(des_if, op);
-			if(ret >= 0 ) {
-				cam_wake_up(&des_if->opu_wq);
-			}
-		}
-	}
-	return NULL;
-}
-#endif
 
 /**
  * @NO{S10E02C05}
@@ -1083,20 +957,9 @@ static int32_t camera_deserial_devop_thread(deserial_info_t *des_if, int32_t wor
 
 	if (camera_deserial_dev_nodrv(des_if))
 		return RET_OK;
-#ifdef __QNX__
-	cam_waitqueue_init(&des_if->opu_wq);
-#endif
+
 	camera_debug_call_desi(des_if->index);
 	if (work == 1) {
-#ifdef __QNX__
-		ret = camera_pthread_create(&des_if->poll_thread_id, NULL,
-				camera_deserial_poll_func, des_if);
-		if (ret < 0) {
-			cam_err("deserial%d %s op poll thread create error %d\n",
-				des_if->index, des_if->deserial_name, ret);
-			return ret;
-		}
-#endif
 		ret = camera_pthread_create(&des_if->init_thread_id, NULL,
 				camera_deserial_devop_func, des_if);
 		if (ret < 0) {
@@ -1815,7 +1678,7 @@ int32_t camera_deserial_get_csi_attr(deserial_info_t *des_if, csi_attr_t *csi_at
 			csi_attr->width = (csi_attr->width > csi_sen.width) ? csi_attr->width : csi_sen.width;
 			csi_attr->height = (csi_attr->height > csi_sen.height) ? csi_attr->height : csi_sen.height;
 			vc = DES_LINK_MAP_VC(link_map, i);
-			if ((vc > 0U && pipeattr[(vc - 1U) % 4] == 1) || (vc > 1U && pipeattr[(vc - 2U) % 4] == 1)) {
+			if ((vc > 0U && pipeattr[(vc - 1U) % 4U] == 1) || (vc > 1U && pipeattr[(vc - 2U) % 4U] == 1)) {
 				if (vc == 3U){
 					cam_err("vc num is more than max\n");
 					return -HBN_STATUS_CAM_NOT_SUPPORT;
@@ -1837,7 +1700,7 @@ int32_t camera_deserial_get_csi_attr(deserial_info_t *des_if, csi_attr_t *csi_at
 			emode_sen_dt = camera_sensor_string_datatype_parse(des_if->port_desp[i]);
 			if (emode_sen_dt > 0) {
 				vc = DES_LINK_MAP_VC(link_map, i);
-				if ((vc > 0U && pipeattr[(vc - 1U) % 4] == 1) || (vc > 1U && pipeattr[(vc - 2U) % 4] == 1)) {
+				if ((vc > 0U && pipeattr[(vc - 1U) % 4U] == 1) || (vc > 1U && pipeattr[(vc - 2U) % 4U] == 1)) {
 					if (vc == 3U){
 						cam_err("vc num is more than max\n");
 						return -HBN_STATUS_CAM_NOT_SUPPORT;
@@ -1954,41 +1817,6 @@ int32_t camera_deserial_get_version(deserial_info_t *des_if, char *name, char *v
 int32_t camera_deserial_dump(deserial_info_t *des_if, int32_t link_mask)
 {
 	int32_t ret = RET_OK;
-
-	return ret;
-}
-
-/**
- * @NO{S10E02C05I}
- * @ASIL{B}
- * @brief deserial module dump regs for debug with link_mask
- *
- * @param[in] des_if: deserial info struct
- * @param[in] dev_addr: the device addr to add for debug
- *
- * @return 0:Success, <0:Failure
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
- //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
-int32_t camera_deserial_debug_add(deserial_info_t *des_if, uint8_t dev_addr)
-{
-	int32_t ret = RET_OK;
-	deserial_handle_st *hdes = NULL;
-
-	if (des_if == NULL)
-		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
-	ret = camera_run_des_get((int32_t)des_if->index, NULL, &hdes, NULL, NULL);
-	if ((ret < 0) && (hdes == NULL))
-		return -HBN_STATUS_CAM_NOT_INITIALIZED;
-
-	camera_debug_devadd(hdes, des_if->bus_num, dev_addr);
 
 	return ret;
 }

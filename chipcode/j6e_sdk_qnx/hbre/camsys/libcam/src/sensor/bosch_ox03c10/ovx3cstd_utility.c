@@ -1611,7 +1611,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = sensor_awb_info_set(sensor_info);
 	if (ret < 0) {
 		vin_err("sensor extra_mode config is invalid\n");
-		return ret;
+		goto error;
 	}
 	sensor_config_debug_mask(sensor_info);
 	ae_enable[sensor_info->dev_port] = HAL_AE_LINE_GAIN_CONTROL;
@@ -1622,7 +1622,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = sensor_poweron(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+		goto error;
 	}
 
 	if (sensor_info->config_index & CAMERA_FUSA_EN) {
@@ -1632,7 +1632,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
 		vin_err("max serial init error\n");
-		return ret;
+		goto error;
 	}
 	vin_info("x3c serializer init done\n");
 
@@ -1640,18 +1640,22 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		ret = sensor_sccb_with_crc_enable(sensor_info);
 		if (ret < 0) {
 			vin_err("x3c sccb with crc enable failed\n");
-			return ret;
+			goto error;
 		}
 	}
-
 	/* 4. sensor mode config */
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
+		goto error;
 	}
 
 	/* 5. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+	if (ret < 0) {
+		vin_err("%d : sensor do config funcs %s fail\n", __LINE__, sensor_info->sensor_name);
+		goto error;
+	}
 
 #ifdef CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
@@ -1662,9 +1666,18 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			ret = 0;
 		} else {
 			vin_err("port:%d sensor errb map fail\n", sensor_info->port);
+			goto error;
 		}
 	}
 #endif
+    read_poc_current_voltage(sensor_info);
+	return ret;
+
+
+error:
+	vin_info("sensor%d init failed, poc off\n", sensor_info->port);
+	read_poc_current_voltage(sensor_info);
+	sensor_poc_off(sensor_info);
 	return ret;
 }
 
@@ -1754,6 +1767,9 @@ static int32_t sensor_deinit(sensor_info_t *sensor_info)
 {
 	int32_t gpio, ret = RET_OK;
 
+	vin_info("sensor%d deinit\n", sensor_info->port);
+	sensor_poc_off(sensor_info);
+
 	if(sensor_info->power_mode) {
 		for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {
 			if(sensor_info->gpio_pin[gpio] != -1) {
@@ -1766,7 +1782,6 @@ static int32_t sensor_deinit(sensor_info_t *sensor_info)
 			}
 		}
 	}
-
 	return ret;
 }
 

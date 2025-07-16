@@ -33,11 +33,6 @@
 #include "camera_i2c.h"
 #include "../legacy/camera_legacy.h"
 
-static int32_t deserial_test_gpio[MAX_TEST_GPIO_ID] = { 451, 448, 441, 498, 449, 450,
-                                         455, 452, 477, 475, 453, 454,
-                                         445, 463, 462, 446, 447,
-                                         485, 486};
-
 /**
  * @NO{S09E06C01I}
  * @ASIL{B}

@@ -36,6 +36,7 @@
 typedef struct pipe_info_s {
 	uint32_t pipe_num;
 	uint32_t pipe_config_index;
+	uint32_t pipe_embflag[DES_LINK_NUM_MAX];
 	uint32_t pipe_datatype[DES_LINK_NUM_MAX];
 	uint32_t pipe_to_csi[DES_LINK_NUM_MAX];
 	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
@@ -72,13 +73,14 @@ static int32_t max96724_reset(deserial_info_t *deserial_if)
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = deserial_if->deserial_addr;
 
-	ret = bosch_deserial_write_register(bus, slave_addr,
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr,
 					   RESET_REG, RESET_VAL);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x%x val 0x%x\n", bus, slave_addr,
 			RESET_REG, RESET_VAL);
 		return ret;
 	}
+	vin_info("deserial%d max96724 reset done\n", deserial_if->index);
 	usleep(100*1000);
 	return 0;
 }
@@ -109,6 +111,11 @@ static uint32_t max96724_get_deserial_link_info(deserial_info_t *deserial_if,
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
 			}
+			if (SENSOR_INFO(i)->config_index & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA))) {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
+			} else {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
+			}
 			pipe_info->pipe_num++;
 		} else if (deserial_if->port_desp[i] != NULL) {
 			if (strlen(deserial_if->port_desp[i]) == 0)
@@ -128,6 +135,12 @@ static uint32_t max96724_get_deserial_link_info(deserial_info_t *deserial_if,
 				return -1;
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
+			}
+			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
+			if ((ret > 0) && (ret & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA))))  {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
+			} else {
+				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
 			}
 			pipe_info->pipe_num++;
 		}
@@ -774,7 +787,6 @@ static int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_in
 	return ret;
 }
 
-
 static int32_t max96724_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
 {
 	int32_t ret = RET_OK, i;
@@ -791,6 +803,7 @@ static int32_t max96724_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
+
 	max96724_get_pipe_vc(deserial_if, pipe_info, max96724_pipe_map[pipe_config_index]);
 	/* Pipe-mipi config */
 	for(i = 0; i < pipe_info->pipe_num; i++) {
@@ -878,6 +891,7 @@ static int32_t max96724_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 				}
 			}
 		}
+
 		val |= (1 << i);
 	}
 	/* Pipe enable */
@@ -947,7 +961,9 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 		setting_size = sizeof(max96724_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max96724_stream_on_setting;
 	} else {
-		if (max96724_info->deserial_attr & BIT(5)) {
+		//Avoid mutiprocess stream on fail in feat-qnx
+		//if (max96724_info->deserial_attr & BIT(5)) {
+		if (1) {
 			stream_ctrl_data = max96724_force_stream_off_on_setting;
 			ret = bosch_deserial_write_register(max96724_info->bus_num, max96724_info->deserial_addr,
 						stream_ctrl_data[0], stream_ctrl_data[1]);
@@ -1172,7 +1188,6 @@ static int32_t deserializer_reset(const deserial_info_t *max96724_info)
 {
 	int32_t ret = RET_OK;
 	uint32_t gpio;
-
 	if(max96724_info->power_mode == 1u) {
 		for(gpio = 0; gpio < max96724_info->gpio_num; gpio++) {
 			if(max96724_info->gpio_pin[gpio] >=0) {
@@ -2257,8 +2272,8 @@ static int32_t deserializer_get_error_info(deserial_info_t *const max96724_info,
                                  void *const isRemoteError, void *const linkErrorMask)
 {
 	int ret = 0;
-	ErrorStatusMAX96724 *p = (ErrorStatusMAX96724*)deserializerErrorInfo;
-	memset(deserializerErrorInfo, 0, sizeof(ErrorStatusMAX96724));
+	ErrorStatusDeserializer *p = (ErrorStatusDeserializer*)deserializerErrorInfo;
+	memset(deserializerErrorInfo, 0, sizeof(ErrorStatusDeserializer));
 
 	ret |= get_rt_error(max96724_info, deserializerErrorInfo);
 	ret |= get_video_line_crc_error(max96724_info, deserializerErrorInfo);

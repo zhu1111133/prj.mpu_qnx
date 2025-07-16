@@ -25,6 +25,11 @@
 #define LINK_MAP_REG4      0xF3
 #define LINK_NUM       4
 
+#define LINKA_VIDEO_LOCK_REG		0x1DC
+#define LINKB_VIDEO_LOCK_REG		0x1FC
+#define LINKC_VIDEO_LOCK_REG		0x21C
+#define LINKD_VIDEO_LOCK_REG		0x23C
+#define LINK_VIDEO_LOCK_MASK		BIT(0)
 #define LINKA_LOCK_REG		0x1a
 #define LINKB_LOCK_REG		0xa
 #define LINKC_LOCK_REG		0xb

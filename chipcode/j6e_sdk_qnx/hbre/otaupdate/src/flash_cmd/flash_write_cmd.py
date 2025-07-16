@@ -12,6 +12,19 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key
 from cryptography.hazmat.primitives.asymmetric import ec, utils
 from cryptography.hazmat.backends import default_backend
 
+is_kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS')
+if is_kms_enabled == "y":
+    current_file_path = os.path.abspath(__file__)
+    for _ in range(7):
+        current_file_path = os.path.dirname(current_file_path)
+    prj_root_dir=current_file_path
+    print("flash cmd linux_prj_root_dir:", prj_root_dir)
+    target_directory = os.path.join(prj_root_dir, 'system/security/platform/kms_sign/script/')
+    target_directory = os.path.realpath(target_directory)
+    sys.path.append(target_directory)
+    from kms_sign_mcu import do_ecdsa_sign_kms
+
+
 
 def part_file_parse(partition_file):
     if not os.path.isfile(partition_file):
@@ -135,20 +148,23 @@ class flash_cmd(object):
         cmd_body_size = struct.calcsize(format)
         cmd_body_with_magic = struct.pack(f'<I{cmd_body_size}s',
                                           0x46434d44, cmd_body)
-
-        with open(self.key_file, "rb") as key_file:
-            self.private_key = load_pem_private_key(
-                key_file.read(), password=None, backend=default_backend())
-        hashed_data = hashlib.sha256(cmd_body_with_magic).digest()
-        sign = self.private_key.sign(
-            hashed_data,
-            ec.ECDSA(utils.Prehashed(hashes.SHA256()))
-        )
-
-        r, s = utils.decode_dss_signature(sign)
+        if is_kms_enabled == "y":
+            print(f"start Flash CMD kms sig")
+            signed_bytes = do_ecdsa_sign_kms(cmd_body_with_magic,"sha256","ota_sign")
+            print(f"end of Flash CMD kms sig")
+        else:            
+            with open(self.key_file, "rb") as key_file:
+                self.private_key = load_pem_private_key(
+                    key_file.read(), password=None, backend=default_backend())
+            hashed_data = hashlib.sha256(cmd_body_with_magic).digest()
+            sign = self.private_key.sign(
+                hashed_data,
+                ec.ECDSA(utils.Prehashed(hashes.SHA256()))
+            )
+            r, s = utils.decode_dss_signature(sign)        
+            signed_bytes = r.to_bytes(32, byteorder='big', signed=False) \
+                + s.to_bytes(32, byteorder='big', signed=False)
         cmd_body_size = 4 + struct.calcsize(format)
-        signed_bytes = r.to_bytes(32, byteorder='big', signed=False) \
-            + s.to_bytes(32, byteorder='big', signed=False)
         cmd = struct.pack(f'{cmd_body_size}s2048s', cmd_body_with_magic,
                           signed_bytes)
         with open(out_file, 'wb') as f:

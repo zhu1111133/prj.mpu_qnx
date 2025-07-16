@@ -32,9 +32,6 @@
 
 #include "cam_config.h"
 #include "cam_debug.h"
-#ifdef __QNX__
-#include "libgpio.h"
-#endif
 
 /**
  * @def CAMERA_SYSFS_GPIO_DIR
@@ -204,10 +201,10 @@ int32_t camera_gpio_export(uint32_t gpio)
 	ret = gpio_request(gpio);
 	// -EBUSY: gpio has request; 0: not error
 	if (ret != -EBUSY && ret != 0) {
-		cam_warn("t%lx gpio %d  requeset error ret %d\n", camera_sys_gettid(), gpio, ret);
+		cam_warn("t%lx gpio %d  requeset error ret %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
-	cam_info("t%lx gpio/export %d do\n", camera_sys_gettid(), gpio);/* PRQA S ALL */ /* print api */
+	cam_info("t%lx gpio/export %d do\n", (uint64_t)camera_sys_gettid(), gpio);/* PRQA S ALL */ /* print api */
 	return RET_OK;
 }
 
@@ -235,11 +232,11 @@ int32_t camera_gpio_unexport(uint32_t gpio)
 	ret = gpio_free(gpio);
 	// -ENODEV: gpio has been free; 0:free success
 	if (ret != -ENODEV && ret != 0) {
-		cam_warn("t%lx gpio %d free error ret %d\n", camera_sys_gettid(), gpio, ret);
+		cam_warn("t%lx gpio %d free error ret %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
-	cam_info("t%lx gpio/unexport %d do\n", camera_sys_gettid(), gpio);/* PRQA S ALL */ /* print api */
+	cam_info("t%lx gpio/unexport %d do\n", (uint64_t)camera_sys_gettid(), gpio);/* PRQA S ALL */ /* print api */
 	return RET_OK;
 }
 
@@ -266,6 +263,7 @@ int32_t camera_gpio_set_dir(uint32_t gpio, uint32_t out_flag)
 	int32_t ret;
 
 	if (out_flag == 1u) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = gpio_direction_output(gpio, GPIO_LOW);
 		if (ret) {
 			cam_err("gpio%d/direction out write failed %d\n", gpio, ret);/* PRQA S ALL */ /* print api */
@@ -308,15 +306,15 @@ static int32_t camera_gpio_get_dir(uint32_t gpio, uint32_t *out_flag)
 
 	ret = gpio_get_direction(gpio);
 	if (ret < 0) {
-		cam_warn("t%lx gpio%d/direction read %d ret %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio%d/direction read ret %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = gpio_get_direction(gpio);
 		if (ret < 0) {
-			cam_err("t%lx gpio%d/direction read failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/direction read failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
 	}
-	*out_flag = ret;
+	*out_flag = (uint32_t)ret;
 
 	return RET_OK;
 }
@@ -345,15 +343,17 @@ int32_t camera_gpio_set_value(uint32_t gpio, uint32_t value)
 	int32_t ret;
 
 	if (value == 1u) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = gpio_set_value(gpio, GPIO_HIGH);
 		if (ret) {    /* PRQA S ALL */
-			cam_err("t%lx gpio%d/value 1 write failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value 1 write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
 	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = gpio_set_value(gpio, GPIO_LOW);
 		if (ret) {    /* PRQA S ALL */
-			cam_err("t%lx gpio%d/value 0 write failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value 0 write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
 	}
@@ -391,16 +391,16 @@ int32_t camera_gpio_get_value(uint32_t gpio, uint32_t *value)    /* PRQA S 1503 
 
 	ret = gpio_get_value(gpio);
 	if (ret < 0) {
-		cam_warn("t%lx gpio%d/value read error ret %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio%d/value read error ret %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = gpio_get_value(gpio);
 		if (ret < 0) {
-			cam_err("t%lx gpio%d/value read failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value read failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
 	}
 
-	*value = ret;
+	*value = (uint32_t)ret;
 
 	return RET_OK;
 }
@@ -431,17 +431,19 @@ int32_t camera_gpio_set_edge(uint32_t gpio, const char *edge)    /* PRQA S 1503 
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 
 	if (strcasecmp(edge, "both") == 0)
-		value = IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		value = (int32_t)(IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING);
 	else if (strcasecmp(edge, "rising") == 0)
-		value = IRQF_TRIGGER_RISING;
+		value = (int32_t)IRQF_TRIGGER_RISING;
 	else if (strcasecmp(edge, "falling") == 0)
-		value = IRQF_TRIGGER_FALLING;
+		value = (int32_t)IRQF_TRIGGER_FALLING;
 	else
 		value = 0;
 
 	ret = gpio_config_intr_trigger_mode(gpio, value);
 	if (ret) {    /* PRQA S 1823 */
-		cam_err("t%lx gpio%d/edge %s write failed %d\n", camera_sys_gettid(), gpio, edge, ret);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/edge %s write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, edge, ret);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 	return RET_OK;
@@ -528,7 +530,7 @@ int32_t camera_gpio_power_ctrl(uint32_t gpio, int32_t on_off)
 	}
 
 	if (ret == RET_OK) {
-		cam_dbg("t%lx gpio%d %s%sout %s%d\n", camera_sys_gettid(), gpio, dexp, dout, dset, v_set);
+		cam_dbg("t%lx gpio%d %s%sout %s%d\n", (uint64_t)camera_sys_gettid(), gpio, dexp, dout, dset, v_set);
 		if (do_set != (uint32_t)0)
 			camera_sys_msleep(5);
 	}
@@ -604,14 +606,14 @@ int32_t camera_gpio_export(uint32_t gpio)
 
 	fd = open(CAMERA_SYSFS_GPIO_DIR "/export", O_WRONLY); /* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_err("t%lx gpio/export %d open failed %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio/export %d open failed %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	len = snprintf(bufv, sizeof(bufv), "%d", gpio);
 	ret = (int32_t)write(fd, bufv, (size_t)len);    /* PRQA S ALL */
 	if (ret != len) {
-		cam_err("t%lx gpio/export %d write failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio/export %d write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 		(void)close(fd);
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
@@ -621,14 +623,14 @@ int32_t camera_gpio_export(uint32_t gpio)
 	do {
 		ret = access(buf, F_OK);
 		if (ret == 0) {
-			cam_dbg("t%lx gpio/export %d w%d done\n", camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
+			cam_dbg("t%lx gpio/export %d w%d done\n", (uint64_t)camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
 			return RET_OK;
 		}
 		camera_sys_usleep(10);
 		wait += 10;
 	} while (wait <= 1000);
 
-	cam_info("t%lx gpio/export %d w%d do\n", camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
+	cam_info("t%lx gpio/export %d w%d do\n", (uint64_t)camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
 	return RET_OK;
 }
 
@@ -665,14 +667,14 @@ int32_t camera_gpio_unexport(uint32_t gpio)
 
 	fd = open(CAMERA_SYSFS_GPIO_DIR "/unexport", O_WRONLY);/* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_warn("t%lx gpio/unexport %d open ret %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio/unexport %d open ret %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	len = snprintf(bufv, sizeof(bufv), "%d", gpio);
 	ret = (int32_t)write(fd, bufv, (size_t)len);    /* PRQA S ALL */
 	if (ret != len) {
-		cam_warn("t%lx gpio/unexport %d write ret %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio/unexport %d write ret %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 		(void)close(fd);
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
@@ -682,14 +684,14 @@ int32_t camera_gpio_unexport(uint32_t gpio)
 	do {
 		ret = access(buf, F_OK);
 		if (ret != 0) {
-			cam_dbg("t%lx gpio/unexport %d w%d done\n", camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
+			cam_dbg("t%lx gpio/unexport %d w%d done\n", (uint64_t)camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
 			return RET_OK;
 		}
 		camera_sys_usleep(10);
 		wait += 10;
 	} while (wait <= 1000);
 
-	cam_info("t%lx gpio/unexport %d w%d do\n", camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
+	cam_info("t%lx gpio/unexport %d w%d do\n", (uint64_t)camera_sys_gettid(), gpio, wait);/* PRQA S ALL */ /* print api */
 	return RET_OK;
 }
 
@@ -777,17 +779,17 @@ static int32_t camera_gpio_get_dir(uint32_t gpio, uint32_t *out_flag)
 
 	fd = open(buf, O_RDONLY);/* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_err("t%lx gpio%d/direction open failed %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/direction open failed %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	ret = (int32_t)read(fd, str, CAMERA_GPIO_WRITE_TO_OUT_SIZE - 1);    /* PRQA S ALL */
 	if (ret < 0) {
-		cam_warn("t%lx gpio%d/direction read %d ret %d\n", camera_sys_gettid(), gpio, fd, ret);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio%d/direction read %d ret %d\n", (uint64_t)camera_sys_gettid(), gpio, fd, ret);/* PRQA S ALL */ /* print api */
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = read(fd, str, CAMERA_GPIO_WRITE_TO_OUT_SIZE - 1);    /* PRQA S ALL */
 		if (ret < 0) {
-			cam_err("t%lx gpio%d/direction read failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/direction read failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			(void)close(fd);
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
@@ -832,21 +834,21 @@ int32_t camera_gpio_set_value(uint32_t gpio, uint32_t value)
 
 	fd = open(buf, O_WRONLY);/* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_err("t%lx gpio%d/value set open failed %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/value set open failed %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	if (value == 1u) {
 		ret = (int32_t)write(fd, "1", CAMERA_GPIO_WRITE_LEVEL_SIZE);    /* PRQA S ALL */
 		if (ret != 2) {    /* PRQA S ALL */
-			cam_err("t%lx gpio%d/value 1 write failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value 1 write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			(void)close(fd);
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
 	} else {
 		ret = (int32_t)write(fd, "0", CAMERA_GPIO_WRITE_LEVEL_SIZE);    /* PRQA S ALL */
 		if (ret != 2) {    /* PRQA S ALL */
-			cam_err("t%lx gpio%d/value 0 write failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value 0 write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			(void)close(fd);
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
@@ -889,17 +891,17 @@ int32_t camera_gpio_get_value(uint32_t gpio, uint32_t *value)    /* PRQA S 1503 
 
 	fd = open(buf, O_RDONLY);/* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_err("t%lx gpio%d/value get open failed %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/value get open failed %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	ret = (int32_t)read(fd, &ch, 1);    /* PRQA S ALL */
 	if (ret < 0) {
-		cam_warn("t%lx gpio%d/value read %d ret %d\n", camera_sys_gettid(), gpio, fd, ret);/* PRQA S ALL */ /* print api */
+		cam_warn("t%lx gpio%d/value read %d ret %d\n", (uint64_t)camera_sys_gettid(), gpio, fd, ret);/* PRQA S ALL */ /* print api */
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		ret = read(fd, &ch, 1);    /* PRQA S ALL */
 		if (ret < 0) {
-			cam_err("t%lx gpio%d/value read failed %d\n", camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
+			cam_err("t%lx gpio%d/value read failed %d\n", (uint64_t)camera_sys_gettid(), gpio, ret);/* PRQA S ALL */ /* print api */
 			(void)close(fd);
 			return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 		}
@@ -946,13 +948,13 @@ int32_t camera_gpio_set_edge(uint32_t gpio, const char *edge)    /* PRQA S 1503 
 
 	fd = open(buf, O_WRONLY);/* PRQA S 0339 */ /* fcntl macro */
 	if (fd < 0) {
-		cam_err("t%lx gpio%d/edge set open failed %d\n", camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/edge set open failed %d\n", (uint64_t)camera_sys_gettid(), gpio, fd);/* PRQA S ALL */ /* print api */
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
 
 	ret = (int32_t)write(fd, edge, strlen(edge) + 1u);    /* PRQA S 0315 */
 	if (ret != (int32_t)strlen(edge) + 1) {    /* PRQA S 1823 */
-		cam_err("t%lx gpio%d/edge %s write failed %d\n", camera_sys_gettid(), gpio, edge, ret);/* PRQA S ALL */ /* print api */
+		cam_err("t%lx gpio%d/edge %s write failed %d\n", (uint64_t)camera_sys_gettid(), gpio, edge, ret);/* PRQA S ALL */ /* print api */
 		(void)close(fd);
 		return -HBN_STATUS_CAM_GPIO_OP_ERROR;
 	}
@@ -1044,7 +1046,7 @@ int32_t camera_gpio_power_ctrl(uint32_t gpio, int32_t on_off)
 	}
 
 	if (ret == RET_OK) {
-		cam_dbg("t%lx gpio%d %s%sout %s%d\n", camera_sys_gettid(), gpio, dexp, dout, dset, v_set);
+		cam_dbg("t%lx gpio%d %s%sout %s%d\n", (uint64_t)camera_sys_gettid(), gpio, dexp, dout, dset, v_set);
 		if (do_set != (uint32_t)0)
 			camera_sys_msleep(5);
 	}

@@ -18,8 +18,6 @@
 
 #include "camera_mod_common.h"
 #include "camera_sys.h"
-#include "hb_camsys_osal.h"
-#include "hobot_deserial_uapi.h"
 
 #include "cam_config.h"
 
@@ -70,6 +68,7 @@ extern "C" {
 typedef struct deserial_info_s {
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t index;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint32_t bus_type;
 	uint32_t bus_num;
 	uint32_t deserial_addr;
@@ -97,11 +96,6 @@ typedef struct deserial_info_s {
 	void  *sensor_info[DES_LINK_NUM_MAX];
 	int32_t init_state;
 	camera_pthread_t init_thread_id;
-#ifdef __QNX__
-	camera_pthread_t poll_thread_id;
-	cam_waitqueue_t opu_wq;
-	deserial_op_info_t op;
-#endif
 	int32_t thread_created;
 	uint32_t bus_timeout;
 	uint8_t gmsl_speed[DES_LINK_NUM_MAX];

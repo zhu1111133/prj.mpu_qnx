@@ -1,0 +1,14 @@
+menu "fio_repo"
+
+config HB_PKG_FIO_REPO
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build fio"
+    default y
+
+config HB_PKG_FIO_REPO_PATH
+    depends on HB_PKG_FIO_REPO
+    string "Path to fio app"
+    default "hbre/hbutils/fio_repo"
+
+endmenu

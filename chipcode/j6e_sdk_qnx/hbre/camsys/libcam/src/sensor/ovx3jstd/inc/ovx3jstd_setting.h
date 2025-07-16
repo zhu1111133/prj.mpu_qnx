@@ -22,7 +22,7 @@
 #define OVX3J_LCG_VS_RATIO_LCE100    2
 
 #define OVX3J_HCG_LCG_RATIO_HK60     62
-#define OVX3J_LCG_SPD_RATIO_HK60     2
+#define OVX3J_LCG_SPD_RATIO_HK60     1
 #define OVX3J_LCG_VS_RATIO_HK60      64
 
 #define OVX3J_COMMON_ADDR       0x10
@@ -4301,7 +4301,7 @@ static uint32_t ovx3j_zeekr_desay_rear_30fps_init_setting[] = {
 	0x2505,0x3e,
 	0x2502,0x1e,
 	0x2506,0x1e,
-	0x5d00,0x41, //EMBL0 configuration setting
+	0x5d00,0x00, //EMBL0 configuration setting
 	0x5d01,0x04,
 	0x5d04,0x5c,
 	0x5d05,0x00,
@@ -4760,12 +4760,12 @@ static uint32_t ovx3j_zeekr_desay_rear_30fps_init_setting[] = {
 	0xB1C4,0x00,
 	0xB1C5,0x78,
 	//Min exposure value
-	0xB1C6,0x02,
-	0xB1C7,0x35,
-	0xB1C8,0x02,
-	0xB1C9,0x35,
-	0xB1CA,0x02,
-	0xB1CB,0x35,
+	0xB1C6,0x00,
+	0xB1C7,0x01,
+	0xB1C8,0x00,
+	0xB1C9,0x01,
+	0xB1CA,0x00,
+	0xB1CB,0x01,
 	0xB1CC,0x00,
 	0xB1CD,0x18,
 	//Max analog gain
@@ -4804,6 +4804,12 @@ static uint32_t ovx3j_zeekr_desay_rear_30fps_init_setting[] = {
 	0xB1EB,0x10,
 	0xB1EC,0x00,
 	0xB1ED,0x10,
+};
+
+
+static uint32_t ovx3j_emb_control[] = {
+	0x2407, 0x20, //2 line
+	0x5D00, 0x41, //Front emb
 };
 
 #endif  // UTILITY_SENSOR_INC_OVX3JSTD_SETTING_H_

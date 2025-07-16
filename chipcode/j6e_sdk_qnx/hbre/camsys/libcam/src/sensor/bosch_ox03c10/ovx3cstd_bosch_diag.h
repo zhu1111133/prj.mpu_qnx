@@ -9,6 +9,7 @@
 #define FAULT_0 0x4F0B
 #define FAULT_1 0x4F0A
 #define FAULT_2 0x4F09
+#define I2C_RETRY_MAX 3
 
 #define EMB_UNIT_LEN     8 //Emb Data type disable, same as image
 #define EMB_DATA_LEN     (EMBLINE_TOP_REGS_N * 8) //EMB valid data length excluding CRC
