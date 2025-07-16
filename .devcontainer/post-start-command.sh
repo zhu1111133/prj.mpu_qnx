@@ -11,7 +11,15 @@ set -Eeuo pipefail
 
 SCRIPTDIR=$(dirname "$0")
 
+USER_ID="${USER_ID:-$(id -u)}"
+USER_NAME="${USER_NAME:-user}"
+GROUP_ID="${GROUP_ID:-$(id -g)}"
+GROUP_NAME="${GROUP_NAME:-${USER_NAME}}"
 
-# Load environment variables for python env
-ln -sf /build-python3-env $HOME/.local
+SRC_DIR="/build-python3-env/"
+DEST_DIR="$HOME/.local/build-python3-env"
+mkdir -p "$DEST_DIR"
+rsync -avr --quiet "$SRC_DIR" "$DEST_DIR"
+chown -R "${USER_ID}":"${GROUP_ID}" "$DEST_DIR"
+
 
