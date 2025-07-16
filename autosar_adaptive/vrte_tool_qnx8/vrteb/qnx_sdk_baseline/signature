@@ -1,0 +1,45 @@
+[
+    {
+        "sdk_name": "qnx.profile1",
+        "signatures":
+        [
+            {
+                "os": "win",
+                "signature": "95a549602a16184feafa12f7e6d0408e5cc3a6adcca134ea92a7982f5993fb2b12cb51a0bd5baedf7f333abb5dbb097c9c4b5457937cdbce09e28552f05dcf8a"
+            },
+            {
+                "os": "linux",
+                "signature": "82f71c4982d2de9820cba3ce2f53c12e98672866ccc36bd5296eb10ac9b4e6b76a432b6e9a4c9b515cba5f1b34372e90c6803b3875ab72b4b5cad2a7a31d9141"
+            }
+        ]
+    },
+    {
+        "sdk_name": "qnx.profile2",
+        "signatures":
+        [
+            {
+                "os": "win",
+                "signature": "fcd7884dac8e7d3be1cf12540317d9df991b523803cf44a305abb992cd30a03b680ec5324bb8bc15f225412374b8a3c2c8d2a5707a5261747afb00009c85dfbf"
+            },
+            {
+                "os": "linux",
+                "signature": "fcd7884dac8e7d3be1cf12540317d9df991b523803cf44a305abb992cd30a03b680ec5324bb8bc15f225412374b8a3c2c8d2a5707a5261747afb00009c85dfbf"
+            }
+        ]
+    },
+    {
+        "sdk_name": "qnx.profile3",
+        "signatures":
+        [
+            {
+                "os": "win",
+                "signature": "52c3312235ed36199e61468c4fb611faa97b21696737634bc5a62813a521c6179db2381c82c3232d585a08ef1017aaf3f9b1ecf80a298461e51ab13f37e171ed"
+            },
+            {
+                "os": "linux",
+                "signature": "36858549dd834e55e0b9207ee7d80483b9b239374cdeb4a8b49296df68ab1dc75a03448415b70d0897d410a0aa3ceaf141ae4b7ca2ac8273b4159e3d8212a56c"
+            }
+        ]
+    }
+    
+]
