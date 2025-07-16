@@ -2,11 +2,12 @@
 	"keyimage_recovery": {
 		"components":["${TARGET_DEPLOY_DIR}/keyimage/recovery/keyimage.bin:256k"],
 		"post_cmd":[
+			"pack_flash_img.sh add_header {part_conf} {out_img} ${PART_BUILD_WITH_KMS_KEYS}"
 		],
+		"keys": ["${PART_MISC_ENC_MODE}"],
 		"fs_type": null,
 		"medium": "nor",
         "load_addr": "0x0c800000",
-		"encrypt_type": "${PART_KEYIMAGE_ENCRYPT_TYPE}",
 		"part_type": "PERMANENT",
 		"size": "256k"
 	}

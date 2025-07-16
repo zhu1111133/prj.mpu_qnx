@@ -16,6 +16,7 @@
 #include "error_info.h"
 #include "sec_service.h"
 #include "store_data.h"
+#include "oem_sa.h"
 
 #include <stdint.h>
 #include <stdlib.h>
@@ -38,8 +39,7 @@ TEE_Result TA_CreateEntryPoint(void) {
  *    The Trusted Core Framework calls this function just before the Trusted
  * Application instance is terminated.
  */
-void TA_DestroyEntryPoint(void) { /* Nothing to do */
-}
+void TA_DestroyEntryPoint(void) { /* Nothing to do */ }
 /**
  *  Function TA_OpenSessionEntryPoint
  *  Description:
@@ -67,8 +67,7 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t __unused param_types,
  * closing until it returns from TA_CloseSessionEntryPoint. This is why this
  * function cannot return a return code. .
  */
-void TA_CloseSessionEntryPoint(void __unused *session) { /* Nothing to do */
-}
+void TA_CloseSessionEntryPoint(void __unused *session) { /* Nothing to do */ }
 /**
  *  Function TA_InvokeCommandEntryPoint:
  *  Description:
@@ -76,14 +75,15 @@ void TA_CloseSessionEntryPoint(void __unused *session) { /* Nothing to do */
  *    within the given session.
  */
 TEE_Result TA_InvokeCommandEntryPoint(void __unused *session_context,
-                                      uint32_t command_id, uint32_t param_types,
+                                      uint32_t command_id,
+                                      uint32_t __unused param_types,
                                       TEE_Param params[4]) {
     TEE_Result result = TEE_ERROR_GENERIC;
-    IMSG("TA_InvokeCommandEntryPoint()");
-    IMSG("nParamTypes[%d][%d][%d][%d]", TEE_PARAM_TYPE_GET(param_types, 0),
-         TEE_PARAM_TYPE_GET(param_types, 1), TEE_PARAM_TYPE_GET(param_types, 2),
-         TEE_PARAM_TYPE_GET(param_types, 3));
-    IMSG("command_id[%d]", command_id);
+    // IMSG("TA_InvokeCommandEntryPoint()");
+    // IMSG("nParamTypes[%d][%d][%d][%d]", TEE_PARAM_TYPE_GET(param_types, 0),
+    //      TEE_PARAM_TYPE_GET(param_types, 1), TEE_PARAM_TYPE_GET(param_types,
+    //      2), TEE_PARAM_TYPE_GET(param_types, 3));
+    // IMSG("command_id[%d]", command_id);
 
     switch (command_id) {
     case STORE_SEC_DATA: {
@@ -98,6 +98,12 @@ TEE_Result TA_InvokeCommandEntryPoint(void __unused *session_context,
                                         &params[3].memref.size);
         break;
     }
+    case GET_SEC_DATA_NO_LOG: {
+        result = (TEE_Result)GetSecDataWithoutLog(
+            params[0].value.a, params[0].value.b,
+            (uint8_t *)params[3].memref.buffer, &params[3].memref.size);
+        break;
+    }
     case GET_PUBKEY_CHECKSUM: {
         result = (TEE_Result)GetPubkeyCheckSum(
             params[0].value.a, params[0].value.b,
@@ -107,6 +113,35 @@ TEE_Result TA_InvokeCommandEntryPoint(void __unused *session_context,
     case GET_DATA_STATUS: {
         result = (TEE_Result)GetSecDataStatus(&params[0].value.a,
                                               params[0].value.b);
+        break;
+    }
+    case VERIFY_VBF_SIG: {
+        result = (TEE_Result)VerifyVBFSignatureByKMS(
+            params[0].value.a, params[0].value.b, params[1].value.a,
+            (uint8_t *)params[3].memref.buffer, params[3].memref.size);
+        break;
+    }
+    case VERIFY_OEM_SA: {
+        result = (TEE_Result)VerifyOemSAKey(
+            params[0].value.a, params[0].value.b, params[1].value.a,
+            (uint8_t *)params[3].memref.buffer, params[3].memref.size);
+        break;
+    }
+    case GENERATE_RSA_SIGN_IN_TLS: {
+        result = (TEE_Result)GenerateSignatureByKMS(
+            params[0].value.a, params[0].value.b,
+            (uint8_t *)params[3].memref.buffer, &params[3].memref.size);
+        break;
+    }
+    case GENERATE_ECDSA_SIGN_IN_TLS: {
+        result = (TEE_Result)GenerateSignatureByKMS(
+            params[0].value.a, params[0].value.b,
+            (uint8_t *)params[3].memref.buffer, &params[3].memref.size);
+        break;
+    }
+    case LOAD_RSA_PRIVATEKEY_INTO_KMS: {
+        result = (TEE_Result)LoadRSAPrivKeyToKMSGetKMSKeyid(&params[0].value.a,
+                                                            params[0].value.b);
         break;
     }
     default: {

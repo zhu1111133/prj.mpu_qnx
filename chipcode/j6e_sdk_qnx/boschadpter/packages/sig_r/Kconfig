@@ -1,0 +1,38 @@
+menu "sig_r"
+
+config HB_PKG_SIG_R
+    depends on HB_COMP_VRTES
+    bool "Build package sig_r"
+    default y
+
+config HB_PKG_SIG_R_USE_REMOTE
+    depends on HB_PKG_SIG_R
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_SIG_R_VERSION
+    depends on HB_PKG_SIG_R
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_SIG_R_RUNTIME_DEB
+    depends on HB_PKG_SIG_R && !HB_PKG_SIG_R_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_SIG_R_DEV_DEB
+    depends on HB_PKG_SIG_R && !HB_PKG_SIG_R_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_SIG_R_SRC_TAR
+    depends on HB_PKG_SIG_R && !HB_PKG_SIG_R_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_SIG_R_PATH
+    depends on HB_PKG_SIG_R && !HB_PKG_SIG_R_USE_REMOTE
+    string "Path to package SIG_R"
+    default "boschadpter/packages/sig_r"
+
+endmenu
+

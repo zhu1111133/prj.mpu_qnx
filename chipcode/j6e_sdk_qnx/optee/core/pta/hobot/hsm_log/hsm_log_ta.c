@@ -19,9 +19,8 @@
 #define HSM_INIT_CMD_LOG_INITED      (uint32)1U
 #define HSM_INIT_CMD_LOG_TOSRAM      (uint32)2U
 #define HSM_INIT_CMD_LOG_TODDR       (uint32)3U
-#define HSM_LOG_BUF_BASE		0xc6800000UL ///< need reserved in kernel dtb
-#define HSM_LOG_BUF_SIZE		0x00100000U
-#define HSM_LOG_MAGIC			0xbeefabcdU
+#define HSM_LOG_BUF_BASE		0x0CDFE000UL ///< need reserved in kernel dtb
+#define HSM_LOG_BUF_SIZE		0x2000U
 #define BUF_SIZE				0x100U
 #define AES_KEY_SIZE 16  // AES-128
 #define AES_BLOCK_SIZE 16
@@ -34,7 +33,6 @@ struct hobot_log_handle {
 } __attribute__((aligned(4)));
 
 struct hsm_log_dev {
-	int flags;
 	uint32_t log_buf_len;
 	uint32_t buf_len;
 	enum teecore_memtypes map_flags;
@@ -46,56 +44,24 @@ static struct hsm_log_dev g_hsm_log_dev;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 
-//coverity[HIS_metric_violation:SUPPRESS], ## violation reason Hsm_MsgSrvType is used for multifunction
-static TEE_Result hsm_log_notify(uint32_t cmd)
+static void * pmemcpy(void * dest, const void *src, uint32_t n)
 {
-	Hsm_MsgSrvType req_msg = {0};
-	uint32_t ret = 0U;
+    char *d = (char *)dest;
+    const char * s = (char *)src;
+    uint32_t i = 0;
 
-	switch (cmd) {
-	case HSM_INIT_CMD_LOG_INITED:
-	case HSM_INIT_CMD_LOG_TOSRAM:
-	case HSM_INIT_CMD_LOG_TODDR:
-		break;
-	default:
-		EMSG("invalid parameter .\n");
-		return TEE_ERROR_BAD_PARAMETERS;
-	}
+    for (i = 0; i < n; i++) {
+        d[i] = s[i];
+    }
 
-	req_msg.Magic = HSM_MSG_DATA_MAGIC;
-	req_msg.SrvType = (uint32_t)HSM_SRV_INIT;
-	req_msg.ReqType = HSM_IPC_REQTYPE_SYNC;
-	req_msg.SrcId.MsgOwner = HSM_CORE_TYPE_MAIN_A78;
-	req_msg.Result  = HSM_RSP_INIT;
-	req_msg.HsmSrv.KmReq.Cmd = (uint32)cmd;
-	if (cmd == HSM_INIT_CMD_LOG_INITED) {
-		ret = hsm_ipc_service_request(&req_msg, &req_msg, IPC_SERVICE_NEED_COPY);
-	} else {
-		ret = hsm_ipc_service_request_nolock(&req_msg, &req_msg, IPC_SERVICE_NEED_COPY);
-	}
-	if (ret != (uint32_t)TEE_SUCCESS) {
-		EMSG("%s:hsm_ipc_service_request fail\n",__func__);
-		return TEE_ERROR_GENERIC;
-	}
-
-	return TEE_SUCCESS;
-}
-
-void hsm_log_suspend(void)
-{
-	hsm_log_notify(HSM_INIT_CMD_LOG_TOSRAM);
-}
-
-void hsm_log_resume(void)
-{
-	hsm_log_notify(HSM_INIT_CMD_LOG_TODDR);
+    return dest;
 }
 
 static TEE_Result hsm_log_buf_init(struct hsm_log_dev *dev)
 {
 	paddr_t buf_base = (paddr_t)HSM_LOG_BUF_BASE;
 	uint32_t buf_size = HSM_LOG_BUF_SIZE;
-	enum teecore_memtypes map_flags = MEM_AREA_RAM_SEC;
+	enum teecore_memtypes map_flags = MEM_AREA_IO_SEC;
 
 	if (NULL == dev) {
 		EMSG("invalid parameter .\n");
@@ -107,14 +73,6 @@ static TEE_Result hsm_log_buf_init(struct hsm_log_dev *dev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	dev->handle = (struct hobot_log_handle *)core_mmu_add_mapping(map_flags, buf_base, (size_t)buf_size);
 	dev->log_buf_len = buf_size - (uint32_t)sizeof(struct hobot_log_handle);
-	if (1 == dev->flags) {
-		return TEE_SUCCESS;
-	}
-	dev->handle->rp = HSM_LOG_MAGIC;
-	if (hsm_log_notify(HSM_INIT_CMD_LOG_INITED)) {
-		EMSG("notify to hsm ddr ok failed \n");
-		return TEE_ERROR_GENERIC;
-	}
 
 	return TEE_SUCCESS;
 }
@@ -163,10 +121,8 @@ static TEE_Result hsm_log_buf_check(struct hsm_log_dev *dev, uint32_t *wp, uint3
 {
 	*wp = dev->handle->wp;
 	*rp = dev->handle->rp;
+	dsb();
 
-	if (HSM_LOG_MAGIC == *rp) {
-		return TEE_SUCCESS;
-	}
 	if (*wp >= dev->log_buf_len || *rp >= dev->log_buf_len) {
 		EMSG("log buf handle is invalid .\n");
 		return TEE_ERROR_BAD_STATE;
@@ -211,12 +167,12 @@ static TEE_Result hsm_log_mov(struct hsm_log_dev *dev, uint8_t *buf, uint32_t re
 
 	if (read_size + rp_pos >= dev->log_buf_len) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		memcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), log_buf_len - (size_t)rp_pos);
+		pmemcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), log_buf_len - (size_t)rp_pos);
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		memcpy((void *)(buf + dev->log_buf_len - rp_pos), (void *)dev->handle->log_buf, (size_t)read_size + (size_t)rp_pos - log_buf_len);
+		pmemcpy((void *)(buf + dev->log_buf_len - rp_pos), (void *)dev->handle->log_buf, (size_t)read_size + (size_t)rp_pos - log_buf_len);
 	} else {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		memcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), read_size);
+		pmemcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), read_size);
 	}
 
 	return TEE_SUCCESS;
@@ -239,11 +195,6 @@ static TEE_Result hsm_log_read(struct hsm_log_dev *dev, uint8_t *buf, uint32_t b
 		return res;
 	}
 
-	if (HSM_LOG_MAGIC == rp) {
-		*read_size = 0;
-		return TEE_SUCCESS;
-	}
-
 	rp_pos = (rp + 1U) % dev->log_buf_len;
 	res = get_log_size(dev, wp, rp_pos, &log_size);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -264,6 +215,7 @@ static TEE_Result hsm_log_read(struct hsm_log_dev *dev, uint8_t *buf, uint32_t b
 
 	hsm_log_mov(dev, buf, *read_size, rp_pos);
 	dev->handle->rp = (rp + *read_size) % dev->log_buf_len;
+	dsb();
 
 	return TEE_SUCCESS;
 }
@@ -318,7 +270,7 @@ static TEE_Result OpenSessionEntryPoint(uint32_t __unused param_types,
 {
 	TEE_Result res = TEE_SUCCESS;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	uint32_t exp_param_types = TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
+	uint32_t exp_param_types = TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 							TEE_PARAM_TYPE_NONE,
 							TEE_PARAM_TYPE_NONE,
 							TEE_PARAM_TYPE_NONE);
@@ -328,10 +280,6 @@ static TEE_Result OpenSessionEntryPoint(uint32_t __unused param_types,
 	}
 
 	memset(&g_hsm_log_dev, 0, sizeof(struct hsm_log_dev));
-
-	if (params[0].value.a == 1U) {
-		g_hsm_log_dev.flags = 1;
-	}
 
 	res = hsm_log_dev_init(&g_hsm_log_dev);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01

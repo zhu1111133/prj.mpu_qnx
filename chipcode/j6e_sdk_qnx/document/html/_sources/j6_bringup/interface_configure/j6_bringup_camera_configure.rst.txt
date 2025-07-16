@@ -4,21 +4,9 @@ Camera接入适配
 MIPI设备使能
 ============
 
-在J6的内核配置中，确认MIPI设备已被使能：
+同时需要在板级DTS中使能mipi驱动设备：
 
-.. code:: bash
-
-    CONFIG_HOBOT_MIPI_CSI=y
-    CONFIG_HOBOT_MIPI_CSI_DRV=m
-    CONFIG_HOBOT_MIPI_CSI_DEV=m
-    CONFIG_HOBOT_MIPI_HOST=y
-    CONFIG_HOBOT_MIPI_HOST_MAX_NUM=6
-    CONFIG_HOBOT_MIPI_DEV=y
-    CONFIG_HOBOT_MIPI_DEV_MAX_NUM=2
-    CONFIG_HOBOT_MIPI_PHY=m
-    CONFIG_HOBOT_MIPI_DEBUG=m
-
-同时需要在板级DTS中使能mipi驱动设备:
+dts文件位于仓库代码 hbbin/qnxdts 目录
 
 .. code:: bash
 
@@ -289,47 +277,61 @@ MIPI设备使能
 		};
 	};
 
-同时需要填充VCON DTS中的相关信息，GPIO定义可参考上一章节。
+同时需要填充VCON DTS中的相关信息(源码路径:hbbin/qnxdts/hobot-j6e-camsys.dtsi)，GPIO定义配置参考如下，定义见上。
+
+.. code:: bash
+
+    /* bus = <bus_main bus_sec>; */
+    /* gpio_poc = <pwren en int enc0 enc1 enc2 enc3 nc>; */
+    /* gpio_des = <pwren pwdn lock errb cfg0 cfg1 error0 error1 error2 error3 pwren2 nc>; */
+    /* gpio_ser = <pwren pwdn lock errb cfg0 cfg1 cfg2 nc>; */
+    /* gpio_oth = <oth0 oth1 oth2 oth3>; */
+    /* sensor_err = <pin0 pin1 pin2 pin3>; */
+    /* lpwm_chn = <chn0 chn1 chn2 chn3>; */
+    /* rx_phy = <mode(0-notuse,1-dphy,2-cphy) index link>; */
+    /* tx_phy = <mode(0-notuse,1-csi,2-dsi) index link>; */
 
 .. code:: bash
 
     &vin_vcon0 {
-        bus = <0 4>;
-        gpio_poc = <0 425 441>;
-        gpio_des = <0 424 478 479>;
-        gpio_ser = <0 423 476 477>;
-        sensor_err = <0 1 2 3>;
-        lpwm_chn = <0 1 2 3>;
-        rx_phy = <2 0>;
+        bus = <0 1>;                                                                   
+        gpio_poc = <0 423 476>;                                                        
+        gpio_des = <0 424 478 479 0 0 444 445 446 447>;                                
+        sensor_err = <0 1 2 3>;                                                        
+        lpwm_chn = <0 1 2 3>;                                                          
+        rx_phy = <2 0>; 
     };
     &vin_vcon1 {
-        bus = <2>;
-        gpio_poc = <0 428 505>;
-        gpio_des = <0 427 503 504>;
-        sensor_err = <4 5 6 7>;
-        lpwm_chn = <4 5>;
-        rx_phy = <2 1>;
+        bus = <2>;                                                                     
+        gpio_poc = <0 425 506>;                                                        
+        gpio_des = <0 426 502 503 0 0 448 449 450 451>;                                
+        sensor_err = <4 5 6 7>;                                                        
+        lpwm_chn = <4 5>;                                                              
+        rx_phy = <2 1>;    
     };
     &vin_vcon4 {
-        bus = <3>;
-        gpio_poc = <0 431 475>;
-        gpio_des = <0 430 494 443>;
-        sensor_err = <8 9 10 11>;
-        lpwm_chn = <8>;
-        rx_phy = <1 4>;
+        bus = <3 4>;                                                                   
+        gpio_poc = <0 427 443>;                                                                                                                                                                                        
+        gpio_des = <0 428 494 493 0 0 452 453 454 455>;                                
+        gpio_ser = <0 481 504 505>;                                                    
+        sensor_err = <8 9 10 11>;                                                   
+        lpwm_chn = <8>;                                                             
+        rx_phy = <1 4>; 
     };
     &vin_vcon6 {
-        bus = <5>;
-        gpio_ser = <0 429 502 506>;
-        tx_phy = <1 0>;
+        type = <1>;                                                             
+        link = <7>;                                                             
+        bus = <4>;                                                                  
+        gpio_ser = <0 430 510 509>;                                                 
+        tx_phy = <1 0>;            
     };
     &vin_vcon7 {
-        bus = <5>;
-        gpio_ser = <0 426 510 493>;
-        tx_phy = <1 1>;
+        type = <2>;                                                             
+        link = <6>;                                                             
+        tx_phy = <1 1>; 
     };
 
-还需对LPWM做相关板级配置，参数表示对应通道是否有效，1表示有效，0表示无效。
+还需对LPWM做相关板级配置，参数表示对应通道是否有效，1表示有效，0表示无效，其他的参数可参考修改。 若使用的LPWM channel不是默认的配置，还需注意配置pinctrl-0，使用硬件匹配的的pinctrl配置(不同的硬件可能有所不同)。
 
 .. code:: bash
     
@@ -344,6 +346,10 @@ MIPI设备使能
     &lpwm2 {
         channel = <1 0 0 0>;
     };
+
+.. note::
+
+  不同的硬件设计，会有不同的板级适配，如Matrix为: hbbin/qnxdts/hobot-j6e-matrix-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。。
 
 Camera
 =========

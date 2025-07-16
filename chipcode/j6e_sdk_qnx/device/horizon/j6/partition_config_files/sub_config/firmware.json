@@ -2,8 +2,9 @@
 	"firmware_midtrim": {
 		"pre_cmd": [
 			"[ -d ${DEPLOY_FIRMWARE_DIR}/ ] || mkdir -p ${DEPLOY_FIRMWARE_DIR}/",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/firmware.build ${DEPLOY_FIRMWARE_DIR} ${PRODUCT_IMAGE_DIR}/firmware.img"
+			"mk_qtd_fs.sh ${DEPLOY_FIRMWARE_DIR} firmware 20"
 		],
+		"depends": ["boot_a"],
 		"medium": "emmc",
 		"is_rootfs": true,
 		"ota_is_update": true,

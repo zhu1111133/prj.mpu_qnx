@@ -226,7 +226,7 @@ SDK准备
 -  如果您需要清理构建并重新开始，您可以切换到hobot_tee_devkit目录使用以下命令:
    ``./build.sh clean``\ 。
 
--  将编译完成的TA程序放置到板端 ``/lib/optee_armtz``\ 或 ``/usr/hobot/lib/optee_armtz``\ 目录中，在CA中通过uuid可以调用到此TA。
+-  将编译完成的TA程序放置到板端 ``/system/lib/optee_armtz``\  目录中，在CA中通过uuid可以调用到此TA。
 
 
 

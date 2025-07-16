@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -441,6 +441,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -542,7 +549,7 @@
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">1.6.5.2. </span>硬件需求<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>本camera自恢复功能，主要针对带有SerDes的使用场景，其硬件连接一般有如下：</p>
+<p>camera自恢复功能，主要针对带有SerDes的使用场景，其硬件连接一般有如下：</p>
 <p><img alt="image84" src="../../../_images/image841.jpeg"/></p>
 <p>对于MAXIM的DES的LINK LOCK，其功能描述:</p>
 <ul class="simple">
@@ -809,8 +816,8 @@ echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cse
 <li><p>“recov_timeout”: 3000,</p></li>
 <li><p>“recov_retry”: 3,</p></li>
 </ul>
-<p>可通过logcat查看该功能状态及运行情况:</p>
-<p>logcat |grep recov</p>
+<p>可通过slog2info(dmesg)查看该功能状态及运行情况:</p>
+<p>slog2info |grep recov</p>
 </div>
 </section>
 <section id="id16">

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -236,6 +236,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -434,44 +441,44 @@
 <p>control-tool
 可以查阅/修改isp的hardware寄存器，API参数及calibration-lut表参数。contorl-tool界面如下图所示，分别点击对应的框体即可进入对应的控制栏。由于不同的控制参数间具有关联性，故修改参数的方法见“图像调试指南”。该工具除保存上文介绍的calibration参数亦可保存hardware寄存器参数，api参数，方法同保存calibration方式，保存文件为json格式。寄存器参数保存为settings.json
 文件，api参数保存为api-values.json，该参数可在debug异常状态时使用。保存hardware寄存器参数，api参数保存示意如图所示，点击图标1，打开对话框，选择图标2对应的项。</p>
-<p><img alt="image12" src="../../_images/image126.png"/></p>
+<p><img alt="image12" src="../../_images/image129.png"/></p>
 <p>control-tool界面示意图</p>
-<p><img alt="image13" src="../../_images/image134.png"/></p>
+<p><img alt="image13" src="../../_images/image137.png"/></p>
 <p>参数保存示意图</p>
 <section id="id2">
 <h3 id="id2"><span class="section-number">2.4.1.1. </span>寄存器参数调整<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>点击图中图标1（Hardware）进入寄存器修改页，在图中图标2中输入索引项可以查找相应的参数，图中图标3为该页不同子模块的索引。</p>
-<p><img alt="image14" src="../../_images/image144.png"/></p>
+<p><img alt="image14" src="../../_images/image147.png"/></p>
 <p>寄存器调试页面示意图</p>
-<p>寄存器参数标为蓝色该寄存器参数可读可写，寄存器参数标为黑色该寄存器参数可读。如图中图标1表示该寄存器为可读可写，图中图标2表示该寄存器为可读，图中（0x）高亮时表示以16进制显示，点击图中图标4（<img alt="image16" src="../../_images/image163.png"/>）会对该寄存器进行刷新。</p>
-<p><img alt="image17" src="../../_images/image173.png"/></p>
+<p>寄存器参数标为蓝色该寄存器参数可读可写，寄存器参数标为黑色该寄存器参数可读。如图中图标1表示该寄存器为可读可写，图中图标2表示该寄存器为可读，图中（0x）高亮时表示以16进制显示，点击图中图标4（<img alt="image16" src="../../_images/image166.png"/>）会对该寄存器进行刷新。</p>
+<p><img alt="image17" src="../../_images/image175.png"/></p>
 <p>寄存器参数示意图</p>
-<p>寄存器参数类型可以分为布尔类型，数值类型和LUT类型。图中图标1表示布尔类型参数，复选框选中时取1，未选中取0。图中图标2表示数值类型参数，参数的取值范围使用bit位限制，修改参数敲击回车后会更新该参数。图中图标3表示LUT类型，点击小书页（<img alt="image18" src="../../_images/image183.png"/>）可以批量修改。</p>
-<p><img alt="image19" src="../../_images/image193.png"/></p>
+<p>寄存器参数类型可以分为布尔类型，数值类型和LUT类型。图中图标1表示布尔类型参数，复选框选中时取1，未选中取0。图中图标2表示数值类型参数，参数的取值范围使用bit位限制，修改参数敲击回车后会更新该参数。图中图标3表示LUT类型，点击小书页（<img alt="image18" src="../../_images/image186.png"/>）可以批量修改。</p>
+<p><img alt="image19" src="../../_images/image195.png"/></p>
 <p>寄存器类型示意图</p>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">2.4.1.2. </span>算法参数调整<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>点击图中图标1（*calibraiton）进入寄存器修改页，在图中图标2罗列了不同的calibration参数索引项，图中图标3为具体的calibration参数。点击（<img alt="image20" src="../../_images/image203.png"/>）刷新calibration参数。用户可以点击（<img alt="image21" src="../../_images/image2110.png"/>）批量修改参数。批量修改页面用户点击load from text file导入本地txt中文件，点击reload重新更新参数，点击apply将修改后的参数作用于系统。</p>
-<p><img alt="image22" src="../../_images/image222.png"/></p>
+<p>点击图中图标1（*calibraiton）进入寄存器修改页，在图中图标2罗列了不同的calibration参数索引项，图中图标3为具体的calibration参数。点击（<img alt="image20" src="../../_images/image205.png"/>）刷新calibration参数。用户可以点击（<img alt="image21" src="../../_images/image2111.png"/>）批量修改参数。批量修改页面用户点击load from text file导入本地txt中文件，点击reload重新更新参数，点击apply将修改后的参数作用于系统。</p>
+<p><img alt="image22" src="../../_images/image223.png"/></p>
 <p>算法参数调试页面示意图</p>
-<p><img alt="image23" src="../../_images/image231.png"/></p>
+<p><img alt="image23" src="../../_images/image233.png"/></p>
 <p>批量参数修改示意图</p>
 </section>
 <section id="api">
 <h3 id="api"><span class="section-number">2.4.1.3. </span>API参数调整<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
-<p>点击图中API选择TREGISTERS页面，REGISTERS_SOURCE_ID切到SENSOR源可以读写sensor寄存器，每次读写一个字节数据。REGISTERS_ADDRESS_ID填写寄存器地址，REGISTERS_VALUE_ID显示寄存器值。点击（<img alt="image24" src="../../_images/image242.png"/>）时，读取寄存器值，更新REGISTERS_VALUE_ID并敲回车写入寄存器。</p>
+<p>点击图中API选择TREGISTERS页面，REGISTERS_SOURCE_ID切到SENSOR源可以读写sensor寄存器，每次读写一个字节数据。REGISTERS_ADDRESS_ID填写寄存器地址，REGISTERS_VALUE_ID显示寄存器值。点击（<img alt="image24" src="../../_images/image244.png"/>）时，读取寄存器值，更新REGISTERS_VALUE_ID并敲回车写入寄存器。</p>
 <p><img alt="image25" src="../../_images/image252.png"/></p>
 <p>读写寄存器操作示意图</p>
 <p>点击图中API选择TGENERAL页面，可以切换显示不同pipeline通路的状态信息。CONTEXT_NUMBER表示当前系统最多支持多少个通路，ACTIVE_CONTEXT表示当前显示的通路。当调试多路时，通过ACTIVE_CONTEXT选择对应的项目调试。</p>
 <p><img alt="image26" src="../../_images/image263.png"/></p>
 <p>多路切换操作示意图</p>
-<p>点击图中API选择LOGLIST页面，可以选择不同模块的不同打印等级。打印等级有DEBUG(D),
-INFO(I), NOTICE(N), WARING(W), ERROR(W), CTITICAL(C), ALERT(A), 不同状态。其中DEBUG打印所有LOG信息，NOTHING不打印任何信息。打印模块有AWB,
+<p>点击图中API选择LOG_LIST页面，可以选择不同模块的不同打印等级。打印等级有DEBUG(D),
+INFO(I), NOTICE(N), WARING(W), ERROR(E), CTITICAL(C), ALERT(A), 不同状态。其中DEBUG打印所有LOG信息，NOTHING不打印任何信息。打印模块有AWB,
 AE, IRIDIX等模块。当用户选中该模块且选中对应的打印等级会打印相应的LOG信息，用户可以根据需求选择不同模块和不同等级。</p>
-<p><img alt="image27" src="../../_images/image271.png"/></p>
+<p><img alt="image27" src="../../_images/image273.png"/></p>
 <p>LOG打印控制操作示意图</p>
-<p><img alt="image28" src="../../_images/image281.png"/></p>
+<p><img alt="image28" src="../../_images/image283.png"/></p>
 <p>LOG打印示意图</p>
 </section>
 <section id="id4">
@@ -482,14 +489,14 @@ Software API从本地导入command.json文件重建API页面和*.calibration页�
 <p><em>note:</em></p>
 <p><em>1.发布的工具默认不需要用户重建页面；</em></p>
 <p><em>2.重建页面*.xml和command.json文件可以从control-tool/content/文件夹获取；</em></p>
-<p><img alt="image29" src="../../_images/image292.png"/></p>
+<p><img alt="image29" src="../../_images/image293.png"/></p>
 <p>页面重建示意图</p>
 </section>
 </section>
 <section id="hbplayer">
 <h2 id="hbplayer"><span class="section-number">2.4.2. </span>hbplayer工具<a class="headerlink" href="#hbplayer" title="Link to this heading">¶</a></h2>
 <p>hbplayer版本以项目发布为准，版本向前兼容，高版本会包含更多的功能。hbplayer可以预览保存yuv及raw图像信息。工具界面示意如图所示。图中各配置选项的说明如表所示。</p>
-<p><img alt="image30" src="../../_images/image30.png"/></p>
+<p><img alt="image30" src="../../_images/image301.png"/></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>编号</p></td>
@@ -542,7 +549,7 @@ Software API从本地导入command.json文件重建API页面和*.calibration页�
 config)信息后点击apply，同时点击图标3选择需要查看的图片即可显示图片。参数配置示意如图所示，该工具支持不同格式的raw/yuv/bmp/jpg图像查看。查看静态图像时可按ctrl+滚轮对图像进行放大缩小。静态图像信息的配置选项说明如表所示。</p>
 <p>note:
 打开raw/yuv图像时，用户需要正确配置该图像的具体参数信息，否则会无法正确打开或显示错误。</p>
-<p><img alt="image31" src="../../_images/image316.png"/></p>
+<p><img alt="image31" src="../../_images/image317.png"/></p>
 <p>参数配置示意图</p>
 <table>
 <thead>

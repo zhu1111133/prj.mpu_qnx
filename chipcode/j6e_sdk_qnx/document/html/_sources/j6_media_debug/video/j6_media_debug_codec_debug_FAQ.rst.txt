@@ -192,27 +192,6 @@ numerator = 1；
 denominator = 90000；
 
 
-音频录制时无法找到音频设备
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-问题背景：音频录制的时候出现无法打开pcm设备的报错；
-
-.. image:: ./media/image11.png
-   :align: center
-   :alt: 
-
-问题原因：没有加载pcm驱动；
-
-问题解决：加载pcm驱动；
-
-modprobe ac108_driver.ko
-
-modprobe ac101.ko
-
-modprobe hobot_snd_jplus_ac_host.ko
-
-
-
 flac编码时压缩率不符合要求
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -463,6 +463,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -620,7 +627,7 @@
 out/release-qnx-64/target/product/tools/static_indicator_benchmark_tool.7z</p>
 <section id="id3">
 <h3 id="id3"><span class="section-number">6.1.1. </span>工具目录结构<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p><img alt="image26" src="../_images/image26.png"/></p>
+<p><img alt="image26" src="../_images/image261.png"/></p>
 <p><strong>bench_run.sh</strong>：用于一键式执行benchmark工具并获取相关模块的性能数据。</p>
 <p><strong>bpu：</strong>测试bpu相关的性能代码、脚本和模型文件。</p>
 <p><strong>codec：</strong>编解码相关的测试工具和依赖资源文件。</p>
@@ -667,14 +674,14 @@ Second，每秒百万条指令数）来表示系统的处理速度。</p>
 <p>工具的源码下载位置：<a class="reference external" href="https://github.com/Keith-S-Thompson/dhrystone.git">https://github.com/Keith-S-Thompson/dhrystone.git</a>，当前我们使用V2.2版本</p>
 <p><strong>执行示例：</strong></p>
 <p><img alt="image0" src="../_images/image0.png"/></p>
-<p><img alt="image1" src="../_images/image11.png"/></p>
+<p><img alt="image1" src="../_images/image110.png"/></p>
 <p>解释：</p>
 <p>Microseconds for one run through Dhrystone: 0.1
 microseconds，每次运行Dhrystone所需的微秒数为0.1微秒。</p>
 <p>Dhrystones per Second: 9380863 ，每秒执行的Dhrystones数量为40192924。</p>
 <p>要将给定的Dhrystones per
 Second（Dhrystones每秒）换算成DMIPS，可以使用以下公式：</p>
-<p><img alt="image2" src="../_images/image21.png"/></p>
+<p><img alt="image2" src="../_images/image24.png"/></p>
 <p>其中，1757.0是一个常数，它是基于Dhrystone基准测试标准化而来，表示每秒1
 MIPS对应的Dhrystones数量。这个常数基于最初的Dhrystone基准测试版本，后续版本可能会有所不同，但1757.0是一个通常被接受的标准化值。</p>
 <p>因此上面测试的 DMPIS ≈22875.9</p>
@@ -686,7 +693,7 @@ MIPS对应的Dhrystones数量。这个常数基于最初的Dhrystone基准测试
 Longbottom于1972年开发。与Dhrystone不同，Whetstone主要测试浮点运算的性能，包括浮点数的算术运算、数组操作、三角函数等。</p>
 <p>工具的源码下载位置：<a class="reference external" href="http://www.netlib.org/benchmark/whetstone.c">http://www.netlib.org/benchmark/whetstone.c</a></p>
 <p><strong>执行示例：</strong></p>
-<p><img alt="image3" src="../_images/image3.png"/></p>
+<p><img alt="image3" src="../_images/image39.png"/></p>
 <p><strong>解释：</strong></p>
 <p><strong>Loops: 10000000, Iterations: 1, Duration: 18 sec.</strong></p>
 <ul class="simple">
@@ -710,7 +717,7 @@ Longbottom于1972年开发。与Dhrystone不同，Whetstone主要测试浮点运
 <section id="read-write">
 <h5 id="read-write"><span class="section-number">6.2.1.2.1. </span>read&amp;write<a class="headerlink" href="#read-write" title="Link to this heading">¶</a></h5>
 <p>使用bw_mem进行测试顺序读写和随机读写测试，测试示例如下所示（避免测试程序核间迁移的影响，建议使用绑核测试）：</p>
-<p><img alt="image5" src="../_images/image5.png"/></p>
+<p><img alt="image5" src="../_images/image52.png"/></p>
 <p>解释：</p>
 <p>rd: 顺序读取</p>
 <p>wr: 顺序写入</p>
@@ -721,8 +728,8 @@ Longbottom于1972年开发。与Dhrystone不同，Whetstone主要测试浮点运
 <section id="latency">
 <h5 id="latency"><span class="section-number">6.2.1.2.2. </span>latency<a class="headerlink" href="#latency" title="Link to this heading">¶</a></h5>
 <p>使用lat_mem_rd对内存读取的延迟测试，测试示例如下所示：</p>
-<p><img alt="image6" src="../_images/image6.png"/></p>
-<p><img alt="image7" src="../_images/image7.png"/></p>
+<p><img alt="image6" src="../_images/image610.png"/></p>
+<p><img alt="image7" src="../_images/image73.png"/></p>
 <p>第一个是内存的大小</p>
 <p>第二个数值（153.654）表示每次内存读取操作的平均周期数（单位ns）</p>
 </section>
@@ -738,20 +745,20 @@ I/O Tester)工具进行测试。</p>
 <p><strong>代码获取：</strong>git clone <a class="reference external" href="https://github.com/axboe/fio.git">https://github.com/axboe/fio.git</a></p>
 <p>对磁盘进行随机读写和顺序读写测试</p>
 <p>在 /map/test/目录下创建一个大文件 （UFS建议配置8GB WriteBooster）</p>
-<p><img alt="image8" src="../_images/image8.png"/></p>
+<p><img alt="image8" src="../_images/image84.png"/></p>
 <section id="randwrite">
 <h5 id="randwrite"><span class="section-number">6.2.1.3.1. </span>randwrite<a class="headerlink" href="#randwrite" title="Link to this heading">¶</a></h5>
 <p>./fio -filename=/map/test/largefile -iodepth 1 -thread -rw=randwrite
 -ioengine=psync -bs=4k -size=1G -numjobs=1 -runtime=10 -group_reporting
 -name=random_write_4k</p>
-<p><img alt="image9" src="../_images/image9.png"/></p>
+<p><img alt="image9" src="../_images/image910.png"/></p>
 </section>
 <section id="randread">
 <h5 id="randread"><span class="section-number">6.2.1.3.2. </span>randread<a class="headerlink" href="#randread" title="Link to this heading">¶</a></h5>
 <p>./fio -filename=/map/test/largefile -iodepth 1 -thread -rw=randread
 -ioengine=psync -bs=4k -size=1G -numjobs=1 -runtime=10 -group_reporting
 -name=random_read_4k</p>
-<p><img alt="image10" src="../_images/image10.png"/></p>
+<p><img alt="image10" src="../_images/image102.png"/></p>
 </section>
 <section id="seq-write">
 <h5 id="seq-write"><span class="section-number">6.2.1.3.3. </span>seq_write<a class="headerlink" href="#seq-write" title="Link to this heading">¶</a></h5>
@@ -765,7 +772,7 @@ I/O Tester)工具进行测试。</p>
 <p>./fio -filename=/map/test/largefile -iodepth 1 -thread -rw=read
 -ioengine=psync -bs=4k -size=1G -numjobs=1 -runtime=10 -group_reporting
 -name=seq_read_4k</p>
-<p><img alt="image12" src="../_images/image12.png"/></p>
+<p><img alt="image12" src="../_images/image123.png"/></p>
 </section>
 </section>
 <section id="os-real-time">
@@ -781,8 +788,8 @@ I/O Tester)工具进行测试。</p>
 <p>cyclictest 社区源码路径：git clone
 git://git.kernel.org/pub/scm/linux/kernel/git/clrkwllms/rt-tests.git</p>
 <p>测试示例：</p>
-<p><img alt="image14" src="../_images/image14.png"/></p>
-<p><img alt="image15" src="../_images/image15.png"/></p>
+<p><img alt="image14" src="../_images/image142.png"/></p>
+<p><img alt="image15" src="../_images/image151.png"/></p>
 <p>解释：</p>
 <p>1、P:90: 优先级，这里指定了测试线程的实时优先级。</p>
 <p>2、-m: 锁定内存，通过mlock避免出现内存交换到磁盘出现的缺页。</p>
@@ -828,7 +835,7 @@ git://git.kernel.org/pub/scm/linux/kernel/git/clrkwllms/rt-tests.git</p>
 <p>当前我们主要测试domain、fifo、mq、shm、tcp这几种类型。</p>
 <section id="domain">
 <h5 id="domain"><span class="section-number">6.2.1.5.1. </span>domain通信测试<a class="headerlink" href="#domain" title="Link to this heading">¶</a></h5>
-<p><img alt="image16" src="../_images/image161.png"/></p>
+<p><img alt="image16" src="../_images/image162.png"/></p>
 </section>
 <section id="fifo">
 <h5 id="fifo"><span class="section-number">6.2.1.5.2. </span>fifo通信测试<a class="headerlink" href="#fifo" title="Link to this heading">¶</a></h5>
@@ -836,15 +843,15 @@ git://git.kernel.org/pub/scm/linux/kernel/git/clrkwllms/rt-tests.git</p>
 </section>
 <section id="mq">
 <h5 id="mq"><span class="section-number">6.2.1.5.3. </span>mq通信测试<a class="headerlink" href="#mq" title="Link to this heading">¶</a></h5>
-<p><img alt="image18" src="../_images/image181.png"/></p>
+<p><img alt="image18" src="../_images/image182.png"/></p>
 </section>
 <section id="shm">
 <h5 id="shm"><span class="section-number">6.2.1.5.4. </span>shm通信测试<a class="headerlink" href="#shm" title="Link to this heading">¶</a></h5>
-<p><img alt="image19" src="../_images/image191.png"/></p>
+<p><img alt="image19" src="../_images/image193.png"/></p>
 </section>
 <section id="tcp">
 <h5 id="tcp"><span class="section-number">6.2.1.5.5. </span>tcp通信测试<a class="headerlink" href="#tcp" title="Link to this heading">¶</a></h5>
-<p><img alt="image20" src="../_images/image201.png"/></p>
+<p><img alt="image20" src="../_images/image203.png"/></p>
 </section>
 </section>
 <section id="id8">
@@ -857,13 +864,13 @@ git://git.kernel.org/pub/scm/linux/kernel/git/clrkwllms/rt-tests.git</p>
 <h5 id="id9"><span class="section-number">6.2.1.6.1. </span>TCP带宽性能测试<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h5>
 <p>server 端执行 iperf3 -s;</p>
 <p>client端执行 iperf3 -c xx.xx.xx.xx -t 60</p>
-<p><img alt="image21" src="../_images/image211.png"/></p>
+<p><img alt="image21" src="../_images/image212.png"/></p>
 </section>
 <section id="udp">
 <h5 id="udp"><span class="section-number">6.2.1.6.2. </span>UDP带宽性能测试<a class="headerlink" href="#udp" title="Link to this heading">¶</a></h5>
 <p>server 端执行 iperf3 -s;</p>
 <p>client端执行 iperf3 -c xx.xx.xx.xx -u -b 1G -l 8K</p>
-<p><img alt="image22" src="../_images/image22.png"/></p>
+<p><img alt="image22" src="../_images/image222.png"/></p>
 </section>
 </section>
 </section>

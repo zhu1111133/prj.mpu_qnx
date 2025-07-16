@@ -4,6 +4,7 @@
 			"[ -d ${DEPLOY_BSW_DIR}/ ] || mkdir -p ${DEPLOY_BSW_DIR}/",
 			"mk_qtd_fs.sh ${DEPLOY_BSW_DIR} bsw 1024"
 		],
+		"depends": ["boot_a"],
 		"medium": "emmc",
 		"is_rootfs": true,
 		"ota_is_update": true,

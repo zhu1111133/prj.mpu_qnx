@@ -1,7 +1,6 @@
 PLATFORM_FLAVOR ?= j6e
 
 include core/arch/arm/cpu/cortex-armv8-0.mk
-$(call force,CFG_HOBOT,y)
 
 $(call force,CFG_ARM64_core,y)
 
@@ -22,7 +21,6 @@ CFG_CORE_ASLR ?= n
 CFG_WARN_INSECURE ?= n
 
 $(call force,CFG_CRYPTO_WITH_CE,y)
-$(call force, CFG_HSM_CRYPTO_DRIVER, y)
 
 CFG_WITH_STATS ?= y
 $(call force, CFG_TEE_CORE_EMBED_INTERNAL_TESTS, y)
@@ -46,29 +44,40 @@ $(call force,CFG_CRYPTOLIB_NAME,mbedtls)
 $(call force,CFG_CRYPTOLIB_DIR,lib/libmbedtls)
 # $(call force,CFG_RPMB_TESTKEY,y)
 $(call force,CFG_REE_FS_ALLOW_RESET,y)
+$(call force,CFG_REE_FS_INTEGRITY_RPMB,n)
+$(call force,CFG_SECSTOR_TA,n)
 
 ifeq ($(shell expr $(CFG_TEE_CORE_LOG_LEVEL) \> 2), 1)
 CFG_STACK_TMP_EXTRA ?= 2048
 endif
 
+ifeq ($(USE_MINI_HSM), true)
+$(call force, CFG_USE_MINI_HSM, y)
+$(call force,CFG_HOBOT,n)
+CFG_HSM_CRYPTO_DRIVER ?= n
+else
+$(call force,CFG_HOBOT,y)
+CFG_HSM_CRYPTO_DRIVER ?= y
+endif
+
 CFG_CORE_HEAP_SIZE ?= 0x200000	#2MB
 
 ifeq ($(PLATFORM_FLAVOR),j6p)
-$(call force, CFG_QEMU_EMU, y)
 
 CFG_TEE_CORE_NB_CORE = 14
+CFG_TEE_RAM_VA_SIZE := 0x600000                #6MB
 #0x1002000000, 0x8000000
-CFG_TZDRAM_START ?= 0x1002000000
-CFG_TZDRAM_SIZE  ?= 0x0002000000
+CFG_TZDRAM_START ?= 0xA2000000
+CFG_TZDRAM_SIZE  ?= 0x03E00000
 # SHM chosen arbitrary, in a way that it does not interfere
 # with initial location of linux kernel, dtb and initrd.
-CFG_SHMEM_START ?= 0x1008000000
-CFG_SHMEM_SIZE  ?= 0x0002000000
+CFG_SHMEM_START ?= 0xA5E00000
+CFG_SHMEM_SIZE  ?= 0x04000000
 
 #0xA4000000, 0x100000
-CFG_IPCDRAM_START ?= 0xA4000000
-CFG_IPCDRAM_SIZE  ?= 0x100000
-CFG_IPC_MCUSRAM_START ?= 0xCD73000  #no use
+CFG_IPCDRAM_START ?= 0xA9E00000
+CFG_IPCDRAM_SIZE  ?= 0x200000
+CFG_IPC_MCUSRAM_START ?= 0xCDF9000 #no use
 CFG_IPC_MCUSRAM_SIZE  ?= 0x5000  #no use
 
 endif

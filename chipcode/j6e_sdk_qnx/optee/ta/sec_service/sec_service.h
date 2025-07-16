@@ -44,17 +44,66 @@
 #define GET_PUBKEY_CHECKSUM 0x02
 
 /**
- * @def TA_SECSTOR_CMD_CLOSE
+ * @def GET_DATA_STATUS
  * inout    params[0].value a:storage_type, b:key_index
  * inout    params[0] (value) a: key status
  */
 #define GET_DATA_STATUS 0x03
 
 /**
+ * @def VERIFY_VBF_SIG
+ * inout    params[0].value a:storage_type, b:key_index
+ * inout    params[1].value a: algorithmg b: unused
+ * in       params[3].memref: hash+sig
+ * inout    params[0] (value) a: return value
+ */
+#define VERIFY_VBF_SIG 0x04
+
+/**
+ * @def VERIFY_VBF_SIG
+ * inout    params[0].value a:storage_type, b:key_index
+ * inout    params[1].value a: unused b: unused
+ * in       params[3].memref: seed+Response
+ * inout    params[0] (value) a: return value
+ */
+#define VERIFY_OEM_SA 0x05
+
+/**
  * @def GET_SEC_DATA
  * inout    params[0].value a:storage_type, b:key_index
+ * inout    params[1].value a:oem_id
  * out      params[3].memref key data
  */
 #define GET_SEC_DATA 0x0F
+
+/**
+ * @def GENERATE_RSA_SIGN_IN_TLS
+ * inout    params[0].value a:algorithm, b:salt_len
+ * inout    params[3].memref: in [hash]; out [signature]
+ */
+#define GENERATE_RSA_SIGN_IN_TLS 0x11
+
+/**
+ * @def GENERATE_ECDSA_SIGN_IN_TLS
+ * inout    params[0].value a:algorithm, b:salt_len
+ * inout    params[3].memref: in [hash]; out [signature]
+ */
+#define GENERATE_ECDSA_SIGN_IN_TLS 0x12
+
+/**
+ *  @def LOAD_RSA_PRIVATEKEY_INTO_KMS
+ * inout    params[0].value a:storage_type, b:key_index
+ * inout    params[0] (value) a: kms_keyid
+ */
+#define LOAD_RSA_PRIVATEKEY_INTO_KMS 0x13
+
+/**
+ * @def GET_SEC_DATA_NO_LOG
+ * inout    params[0].value a:storage_type, b:key_index
+ * inout    params[1].value a: rewrite flag b: unused
+ * in       params[3].memref key data
+ * inout    params[0] (value) a: return value
+ */
+#define GET_SEC_DATA_NO_LOG 0x14
 
 #endif  // TA_SEC_SERVICE_SEC_SERVICE_H_

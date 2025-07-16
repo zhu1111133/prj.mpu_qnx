@@ -47,20 +47,16 @@ FAQ
 ::
 
    # 如I2C0上的POC供电VIN:
-   bus=0; i2cset -y -f $bus 0x28 0x01 0x9f; i2cget -y -f $bus 0x28 0x06 >/dev/null; echo "POC VIN = $((`i2cget -y -f $bus 0x28 0x06\` * 70))mV"
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x9f; i2cget -y -f $bus 0x28 0x06 >/dev/null; echo "POC VIN = $((`i2cget -y -f $bus 0x28 0x06` * 70))mV"
    # 正常约为12V，输出如下：
    POC VIN = 12040mV
    # 另还可获取POC各路IOUT#，I2C0上:
-   bus=0; i2cset -y -f $bus 0x28 0x01 0x1f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC IOUT$n = $((`i2cget -y -f $bus 0x28 $r\` * 3))mA"; done
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x1f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC IOUT$n == $((`i2cget -y -f $bus 0x28 $r` * 3))mA"; done
    # 再还可获取POC各路VOUT#，I2C0上:
-   bus=0; i2cset -y -f $bus 0x28 0x01 0x5f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC VOUT$n = $((`i2cget -y -f $bus 0x28 $r\` * 70))mV"; done
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x5f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC VOUT$n == $((`i2cget -y -f $bus 0x28 $r` * 70))mV"; done
 
 
 ..
-
-可直接用万用表测量确认:
-
-|image48|
 
 i2cdetect看不到SENSOR?
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -130,7 +126,7 @@ Q：Sensor的bayer pattern配置错误有什么调试方法？
 
    |image50|
 
-   更多请参考tuning相关文档。
+   更多请参考 :doc:`tuning相关文档<../camera/development/j6_media_debug_camera_deverlopment_sensor_guide_tuning_adaptation>`。
 
 SerDes Q&A
 -------------

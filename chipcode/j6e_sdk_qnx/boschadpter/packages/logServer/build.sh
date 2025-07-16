@@ -4,6 +4,8 @@ echo "Build logServer package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 TARGET_COMP_DIR="../../system/logServer"
 
 
@@ -31,11 +33,7 @@ function build_all() {
 	# options
 	echo "Start building all ..."
 
-	export BUILD_OPTIONS="-experimental"
-	
-	set -e -o pipefail
-	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	vrte_build_module $OUT_DIR $BUILD_OPTIONS
 }
 
 function post_build() {

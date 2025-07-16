@@ -28,6 +28,7 @@
 #include "watchdog.h"
 #include "stl_utils.h"
 #include "devcontrol.h"
+#include "dsp_log.h"
 #include "platform.h"
 
 #define EXIT_CODE					(0x0a0a0505)
@@ -41,6 +42,16 @@
 #define TRACE_THREAD_NAME			"traceT"
 #define TRACE_THREAD_PRIO			(7)
 
+#define VDSP_BOOTARGS_SIZE (512U)
+#define VDSP_BOOTDATA_MAGIC (0xCCDDEEFFU)
+
+struct vdsp_boot_data {
+	uint32_t magic_code;
+	uint32_t version;
+	uint8_t boot_args[VDSP_BOOTARGS_SIZE];
+	timesync_event ts;
+};
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread trace_thread_tcb;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -48,6 +59,8 @@ static uint8_t trace_thread_stack[HB_THREAD_STACK_SIZE_1];/*PRQA S 4532*/
 static uint32_t running_state = 0;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t g_vdsp_thread_stop = 0;
+
+static struct vdsp_boot_data boot_data = {0x0, 0x01};
 
 typedef int32_t (*devcontrol_func)(char *);
 
@@ -494,6 +507,9 @@ static int32_t dsp_wdt_off(char *recvbuf)
 		DSP_INFO("%s-%d: wwdt is already off.\n", __func__, __LINE__);
 	}
 
+	// wait stl thread stopped, wwdt ctrl reg will be disabled by acore later
+	hb_stl_stop();
+
 	return ret;
 }
 
@@ -609,6 +625,24 @@ static int32_t dsp_shell_heartbeat_inject(struct devcontrol_cxt *cxt, const char
 	return 0;
 }
 
+static int32_t dsp_shell_wwdt_off(struct devcontrol_cxt *cxt, const char *cmd)
+{
+	int32_t ret = VDSP_OK;
+
+	// wait stl thread stopped, wwdt ctrl reg will be disabled by acore later
+	hb_stl_stop();
+
+	ret = hb_wdt_off();
+	if (VDSP_OK != ret) {
+		DSP_INFO("%s-%d: wwdt is already off.\n", __func__, __LINE__);
+	}
+
+	// reply acore drv off is done
+	char buf[MESSAGE_LEN];
+	(void)snprintf(buf, sizeof(buf), "%d", hb_wwdt_is_inited());
+	return hb_rpmsg_send(cxt->handle, buf, strlen(buf));
+}
+
 static int32_t dsp_shell_wwdt_inject(struct devcontrol_cxt *cxt, const char *cmd)
 {
 	int32_t ret = VDSP_OK;
@@ -640,6 +674,7 @@ static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 		{"heartbeat_interval_set", dsp_shell_heartbeat_interval_set},
 		{"heartbeat_inject", dsp_shell_heartbeat_inject},
 		{"wwdt_inject", dsp_shell_wwdt_inject},
+		{"wdt_off", dsp_shell_wwdt_off},
 	};
 
 	const char *cmd = &cxt->recvbuf[strlen(DSP_SHELL_PROMPT)];
@@ -779,3 +814,67 @@ int32_t devctl_start()
 
 	return ret;
 }
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void __memmap_init()
+{
+	(void)memcpy((void*)&boot_data, (const void*)&_logbuffer_start, sizeof(boot_data));
+}
+
+// param1=val1 param2=val2 ...
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void __setup_check(const char *str, void (*fn)(char *))
+{
+	if (VDSP_BOOTDATA_MAGIC != boot_data.magic_code) {
+		return;
+	}
+
+	const char *args = (const char *)boot_data.boot_args;
+	for (;;) {
+		char kv[128] = {};
+		const char *p_kv_begin = args;
+		const char *p_kv_end = strstr(args, " ");
+		if (NULL != p_kv_end) {
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			strncpy(kv, p_kv_begin, (size_t)(p_kv_end - p_kv_begin));
+		} else {
+			strncpy(kv, p_kv_begin, sizeof(kv));
+		}
+
+		char key[128] = {};
+		char val[128] = {};
+		const char *p_v = strstr(kv, "=");
+		if (NULL != p_v) {
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			strncpy(key, kv, (size_t)(p_v - kv + 1));
+			strncpy(val, &p_v[1], sizeof(val));
+		} else {
+			strncpy(key, kv, sizeof(key));
+		}
+		if (0 == strncmp(str, key, strlen(str))) {
+			fn(val);
+		}
+
+		if (NULL == p_kv_end) {
+			break;
+		}
+
+		args = &p_kv_end[1];
+	}
+}
+
+static void loglevel_setup(char *str)
+{
+	log_change_console_level(dsp_stoi(str));
+}
+__setup("loglevel=", loglevel_setup);
+
+static void boottime_setup(char *str)
+{
+	if (0 != dsp_stoi(str)) {
+		init_subsys_time();
+		timesync_handler(&boot_data.ts);
+	}
+}
+__setup("boottime=", boottime_setup)

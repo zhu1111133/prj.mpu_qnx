@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -505,6 +505,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -623,7 +630,7 @@
 Firmware（通过 ARM 的 SMC 硬件指令），在 ARM Trusted Firmware 里的
 Secure Monitor 代码会把 CPU
 从非安全身份切换成安全的身份，然后再以安全身份进入安全世界。反之亦然。这个是完全从硬件级别上进行的安全和非安全身份转变。</p>
-<img alt="" class="align-center" src="../../_images/image01.png"/>
+<img alt="" class="align-center" src="../../_images/image011.png"/>
 <p>目前用于 ARM TrustZone
 技术的开源项目中，使用比较广泛的的为OP-TEE。OP-TEE是一个开源工程，完整的实现了一个可信执行环境（TEE），可以配合非安全的OS
 运行。OP-TEE包含optee_os、optee_client、optee_driver三部分。总体架构图如下图所示：</p>
@@ -764,7 +771,7 @@ I/TC:<span class="w"> </span>Primary<span class="w"> </span>CPU<span class="w"> 
 为后缀的二进制文件。</p></li>
 <li><p>如果您需要清理构建并重新开始，您可以切换到hobot_tee_devkit目录使用以下命令:
 <code class="docutils literal notranslate"><span class="pre">./build.sh</span> <span class="pre">clean</span></code>。</p></li>
-<li><p>将编译完成的TA程序放置到板端 <code class="docutils literal notranslate"><span class="pre">/lib/optee_armtz</span></code>或 <code class="docutils literal notranslate"><span class="pre">/usr/hobot/lib/optee_armtz</span></code>目录中，在CA中通过uuid可以调用到此TA。</p></li>
+<li><p>将编译完成的TA程序放置到板端 <code class="docutils literal notranslate"><span class="pre">/system/lib/optee_armtz</span></code> 目录中，在CA中通过uuid可以调用到此TA。</p></li>
 </ul>
 </section>
 <section id="id14">

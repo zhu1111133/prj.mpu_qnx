@@ -1,7 +1,7 @@
 {
 	"vbmeta_common": {
 		"components":[],
-		"depends": ["boot", "system", "basesystem", "middleware", "app"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "middleware_a", "app_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],
@@ -15,7 +15,7 @@
 	},
 	"vbmeta_starfish_common": {
 		"components":[],
-		"depends": ["boot", "system", "basesystem", "app"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "app_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],
@@ -29,7 +29,7 @@
 	},
 	"vbmeta_midtrim": {
 		"components":[],
-		"depends": ["boot", "system", "basesystem", "bsw", "asw", "sys_param", "firmware"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "bsw_a", "asw_a", "sys_param_a", "firmware_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],

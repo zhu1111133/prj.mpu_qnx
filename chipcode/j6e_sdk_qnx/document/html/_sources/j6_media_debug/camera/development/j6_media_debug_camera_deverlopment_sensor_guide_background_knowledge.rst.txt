@@ -141,7 +141,7 @@ bayer pattern
 - RGGB
 - RCCB
 - RCCC
-- RBGIr
+- RBGIR
 - 等其他类型
 
 该bayer pattern对ISP处理成像十分重要，需从硬件信息获取并正确配置，否则将颜色异常。
@@ -366,7 +366,7 @@ AE(Auto Exposure)即自动曝光，是相机可根据外界光线的强弱进行
    - 数字增益DGAIN: 数字增益一般精度可较高，主要做辅助调节使用。
 
 .. note::
-   接入调试RAW类型的Camera，需要做Tuning适配，为Sensor增加AE控制功能，详见下文 Tuning适配。
+   接入调试RAW类型的Camera，需要做Tuning适配，为Sensor增加AE控制功能，详见下文 :doc:`Tuning适配<./j6_media_debug_camera_deverlopment_sensor_guide_tuning_adaptation>` 。
 
 
 AWB
@@ -395,7 +395,7 @@ TEST PATTERN
 SerDes
 ---------
 
-SerDes为SER(Serializer)与DES(Deserializer)的合称，其为数据传输的串行/解串对，此处专指Camera-SOC通路上使用的图像数加串器/解串器，以下为Maxim的GMSL类型SerDes结构：
+SerDes为SER(Serializer)与DES(Deserializer)的合称，其为数据传输的串行/解串对，此处专指Camera-SOC通路上使用的图像数据加串器/解串器，以下为Maxim的GMSL类型SerDes结构：
 
 |image15|
 

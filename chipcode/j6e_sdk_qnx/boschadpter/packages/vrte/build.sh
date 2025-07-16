@@ -10,7 +10,7 @@ function install_package()
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secm
     cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/crypto_daemon ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/bin ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/ecu-cfg ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
@@ -25,17 +25,17 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/lib ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
+    #cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
 
     # copy ecu-cfg files

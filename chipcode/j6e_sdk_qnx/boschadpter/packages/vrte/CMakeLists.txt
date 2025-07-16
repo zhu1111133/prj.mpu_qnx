@@ -19,7 +19,6 @@ message(STATUS ">>>>                                           ")
 
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
@@ -51,7 +50,20 @@ endif()
 
 #set(CMAKE_INSTALL_PREFIX "${RB_INSTALL_PATH}")
 
-install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/crypto_daemon DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/dev-aap-dlt DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/dia-diagnostic-manager DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/etc DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/exm-aap-execution-manager DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/lib DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/rb-com DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/saf-aap-platform-health-management DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
+install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte/stm-project DESTINATION opt/vrte USE_SOURCE_PERMISSIONS)
 
-include(${RB_CFG_PATH}/j6e_single.cmake)
+if(EXISTS "${RB_CFG_PATH}/j6e_single.cmake")
+  message("File: ${RB_CFG_PATH}/j6e_single.cmake exists")
+  include(${RB_CFG_PATH}/j6e_single.cmake)
+endif()
+
+
 

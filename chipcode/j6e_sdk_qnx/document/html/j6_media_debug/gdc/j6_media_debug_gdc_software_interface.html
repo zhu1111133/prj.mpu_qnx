@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -433,6 +433,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -883,7 +890,7 @@
 <p>更详细的bind等VPS配置文件说明请参考：
 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a> 。</p>
 <p>在已生成GDC binary的情况下，实际软件工作流程如下：</p>
-<p><img alt="image6" src="../../_images/2-9.png"/></p>
+<p><img alt="image6" src="../../_images/2-91.png"/></p>
 </section>
 </section>
 <section id="id5">
@@ -1022,7 +1029,7 @@ diameter</p></td>
 </table>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>一般情况下diameter应保持与input height一致。</p>
+<p>一般情况下diameter应与输入图像的高保持一致。</p>
 </div>
 </section>
 <section id="rect-t">
@@ -1736,14 +1743,14 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 <section id="vpm">
 <h2 id="vpm"><span class="section-number">6.2.5. </span>VPM配置文件说明<a class="headerlink" href="#vpm" title="Link to this heading">¶</a></h2>
 <p>GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug.html#config-file-introduct"><span class="std std-ref">配置文件说明</span></a> 章节，vpm_config.json详细说明见 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a>，其中GDC部分如下：</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">        </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输入图像宽，需要</span><span class="mi">16</span><span class="w"> </span><span class="err">bi</span><span class="kc">t</span><span class="err">对齐</span>
-<span class="w">    </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">       </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输入图像宽</span>
-<span class="w">    </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">       </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输出图像宽</span>
-<span class="w">    </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">      </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输出图像宽</span>
-<span class="w">    </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">              </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输入bu</span><span class="kc">ffer</span><span class="err">数量</span>
-<span class="w">    </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">            </span><span class="mi">--</span><span class="w"> </span><span class="err">GDC输出bu</span><span class="kc">ffer</span><span class="err">数量</span>
-<span class="p">}</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"gdc_node0"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"input_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">        </span><span class="c1">#GDC输入图像宽，需要16 bit对齐</span>
+<span class="w">    </span><span class="s2">"input_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">       </span><span class="c1">#GDC输入图像宽</span>
+<span class="w">    </span><span class="s2">"output_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">       </span><span class="c1">#GDC输出图像宽</span>
+<span class="w">    </span><span class="s2">"output_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">      </span><span class="c1">#GDC输出图像宽</span>
+<span class="w">    </span><span class="s2">"buf_num"</span>:<span class="w"> </span><span class="m">8</span>,<span class="w">              </span><span class="c1">#GDC输入buffer数量</span>
+<span class="w">    </span><span class="s2">"fb_buf_num"</span>:<span class="w"> </span><span class="m">8</span><span class="w">            </span><span class="c1">#GDC输出buffer数量</span>
+<span class="o">}</span>
 </pre></div>
 </div>
 <p>如果旋转90度或者270度：</p>

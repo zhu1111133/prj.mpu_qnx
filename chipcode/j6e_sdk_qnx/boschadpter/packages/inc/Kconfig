@@ -3,6 +3,7 @@ menu "inc"
 config HB_PKG_INC
     depends on HB_COMP_VRTES
     select HB_PKG_DIAGLIB
+    select HB_PKG_LIBIPCFHAL
     bool "Build package inc app"
     default y
 

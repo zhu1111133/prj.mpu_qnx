@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -307,6 +307,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -370,24 +377,20 @@ config_index=0(MAX_CONFIG_AUTO_AOB_VC0)</p>
 <li><p>加串配置: max9295e_dummy_A2Y_B2Z_init_setting</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uint8_t<span class="w"> </span>max9295e_dummy_A2Y_B2Z_init_setting<span class="o">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x00,<span class="w"> </span>0x10,<span class="w"> </span>0xF0,<span class="w"> </span>//<span class="w"> </span>Link<span class="w"> </span>Mode:<span class="w"> </span>Auto.
-0x00,<span class="w"> </span>0x64,
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x00,<span class="w"> </span>0x02,<span class="w"> </span>0x63,<span class="w"> </span>//<span class="w"> </span>Enable<span class="w"> </span>pipes<span class="w"> </span>Y<span class="w"> </span>Z
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x30,<span class="w"> </span>0x86,<span class="w"> </span>//<span class="w"> </span>CSI<span class="w"> </span>enable:<span class="w"> </span>PORTA+PORTB
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x08,<span class="w"> </span>0x7C,<span class="w"> </span>//<span class="w"> </span>Pipes<span class="w"> </span>X<span class="w"> </span>Y<span class="w"> </span>pull<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>A,<span class="w"> </span>Z<span class="w"> </span>U
-pull<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>B
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x11,<span class="w"> </span>0xC3,<span class="w"> </span>//<span class="w"> </span>Pipes<span class="w"> </span>X<span class="w"> </span>Y<span class="w"> </span>pull<span class="w"> </span>data<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>A,<span class="w"> </span>Z<span class="w"> </span>U
-pull<span class="w"> </span>data<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>B
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x00,<span class="w"> </span>0x02,<span class="w"> </span>0x63,<span class="w">           </span>//<span class="w"> </span>Enable<span class="w"> </span>pipes<span class="w"> </span>Y<span class="w"> </span>Z
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x30,<span class="w"> </span>0x86,<span class="w">           </span>//<span class="w"> </span>CSI<span class="w"> </span>enable:<span class="w"> </span>PORTA+PORTB
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x08,<span class="w"> </span>0x7C,<span class="w">           </span>//<span class="w"> </span>Pipes<span class="w"> </span>X<span class="w"> </span>Y<span class="w"> </span>pull<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>A,<span class="w"> </span>Z<span class="w"> </span>U<span class="w"> </span>pull<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>B
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x11,<span class="w"> </span>0xC3,<span class="w">           </span>//<span class="w"> </span>Pipes<span class="w"> </span>X<span class="w"> </span>Y<span class="w"> </span>pull<span class="w"> </span>data<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>A,<span class="w"> </span>Z<span class="w"> </span>U<span class="w"> </span>pull<span class="w"> </span>data<span class="w"> </span>from<span class="w"> </span>port<span class="w"> </span>B
 
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0B,<span class="w"> </span>0x01,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0C,<span class="w"> </span>0x00,
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x16,<span class="w"> </span>0x6C,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>RAW12<span class="o">(</span>DT<span class="w"> </span>0x2C<span class="o">)</span>
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x17,<span class="w"> </span>0x5E,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>YUV422<span class="o">(</span>DT<span class="w"> </span>0x1E<span class="o">)</span>
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0B,<span class="w"> </span>0x01,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0C,<span class="w"> </span>0x00,
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x16,<span class="w"> </span>0x6C,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>RAW12<span class="o">(</span>DT<span class="w"> </span>0x2C<span class="o">)</span>
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x17,<span class="w"> </span>0x5E,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Y<span class="w"> </span>pulls<span class="w"> </span>YUV422<span class="o">(</span>DT<span class="w"> </span>0x1E<span class="o">)</span>
 
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0D,<span class="w"> </span>0x01,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0E,<span class="w"> </span>0x00,
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x18,<span class="w"> </span>0x6C,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>RAW12<span class="o">(</span>DT<span class="w"> </span>0x2C<span class="o">)</span>
-0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x19,<span class="w"> </span>0x5E,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>YUV422<span class="o">(</span>DT<span class="w"> </span>0x1E<span class="o">)</span>
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0D,<span class="w"> </span>0x01,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x0E,<span class="w"> </span>0x00,
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x18,<span class="w"> </span>0x6C,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>RAW12<span class="o">(</span>DT<span class="w"> </span>0x2C<span class="o">)</span>
+<span class="w">        </span>0x04,<span class="w"> </span>0x80,<span class="w"> </span>0x03,<span class="w"> </span>0x19,<span class="w"> </span>0x5E,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>pulls<span class="w"> </span>YUV422<span class="o">(</span>DT<span class="w"> </span>0x1E<span class="o">)</span>
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
@@ -395,27 +398,31 @@ pull<span class="w"> </span>data<span class="w"> </span>from<span class="w"> </s
 <li><p>解串配置: max9296_dummy_YZ2VC0_init_setting</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uint8_t<span class="w"> </span>max9296_dummy_YZ2VC0_init_setting<span class="o">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
-//<span class="w"> </span>MAX9296A<span class="w"> </span>Setup
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x13,<span class="w"> </span>0x60,<span class="w"> </span>//<span class="w"> </span>mipi<span class="w"> </span>csi<span class="w"> </span>out<span class="w"> </span>disable
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x30,<span class="w"> </span>0x04,<span class="w"> </span>//<span class="w"> </span>2x4<span class="w"> </span>mode
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x4A,<span class="w"> </span>0xD0,<span class="w"> </span>//<span class="w"> </span><span class="m">4</span><span class="w"> </span>lanes<span class="w"> </span>on<span class="w"> </span>port<span class="w"> </span>A
+<span class="w">        </span>//<span class="w"> </span>MAX9296A<span class="w"> </span>Setup
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x14,<span class="w"> </span>0x49,<span class="w"> </span>0x75,<span class="w">  </span>//<span class="w"> </span>Enable<span class="w"> </span>ErrChPwrUp,<span class="w"> </span>Enhance<span class="w"> </span>link<span class="w"> </span>stability
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x15,<span class="w"> </span>0x49,<span class="w"> </span>0x75,
 
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x20,<span class="w"> </span>0x2F,<span class="w"> </span>//<span class="w"> </span>1500Mbps/lane<span class="w"> </span>on<span class="w"> </span>port<span class="w"> </span>A
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x23,<span class="w"> </span>0x2F,
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x25,<span class="w"> </span>0x80,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x13,<span class="w"> </span>0x60,<span class="w">           </span>//<span class="w"> </span>mipi<span class="w"> </span>csi<span class="w"> </span>out<span class="w"> </span>disable
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x30,<span class="w"> </span>0x04,<span class="w">           </span>//<span class="w"> </span>2x4<span class="w"> </span>mode
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x4A,<span class="w"> </span>0xD0,<span class="w">           </span>//<span class="w"> </span><span class="m">4</span><span class="w"> </span>lanes<span class="w"> </span>on<span class="w"> </span>port<span class="w"> </span>A
 
-//<span class="w"> </span>pipi<span class="w"> </span>Y<span class="w"> </span>default<span class="w"> </span>to<span class="w"> </span>dphy1.
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x20,<span class="w"> </span>0x2F,<span class="w">           </span>//<span class="w"> </span>1500Mbps/lane<span class="w"> </span>on<span class="w"> </span>port<span class="w"> </span>A
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x23,<span class="w"> </span>0x2F,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x43,<span class="w"> </span>0x00,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x03,<span class="w"> </span>0x25,<span class="w"> </span>0x80,
 
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8B,<span class="w"> </span>0x0F,<span class="w"> </span>//<span class="w"> </span>Enable<span class="w"> </span><span class="m">4</span><span class="w"> </span>mappings<span class="w"> </span><span class="k">for</span><span class="w"> </span>Pipe<span class="w"> </span>Z
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8D,<span class="w"> </span>0x2C,<span class="w"> </span>//<span class="w"> </span>Map<span class="w"> </span>RAW12,<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8E,<span class="w"> </span>0x2C,
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8F,<span class="w"> </span>0x1E,<span class="w"> </span>//<span class="w"> </span>Map<span class="w"> </span>YUV422,<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x1E,
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x91,<span class="w"> </span>0x00,<span class="w"> </span>//<span class="w"> </span>Map<span class="w"> </span>frame<span class="w"> </span>start,<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x92,<span class="w"> </span>0x00,
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x93,<span class="w"> </span>0x01,<span class="w"> </span>//<span class="w"> </span>Map<span class="w"> </span>frame<span class="w"> </span>end,<span class="w"> </span>VC0
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x94,<span class="w"> </span>0x01,
-0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0xAD,<span class="w"> </span>0x55,<span class="w"> </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>to<span class="w"> </span>dphy1.
+<span class="w">        </span>//<span class="w"> </span>pipi<span class="w"> </span>Y<span class="w"> </span>default<span class="w"> </span>to<span class="w"> </span>dphy1.
+
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8B,<span class="w"> </span>0x0F,<span class="w">           </span>//<span class="w"> </span>Enable<span class="w"> </span><span class="m">4</span><span class="w"> </span>mappings<span class="w"> </span><span class="k">for</span><span class="w"> </span>Pipe<span class="w"> </span>Z
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8D,<span class="w"> </span>0x2C,<span class="w">           </span>//<span class="w"> </span>Map<span class="w"> </span>RAW12,<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8E,<span class="w"> </span>0x2C,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x8F,<span class="w"> </span>0x1E,<span class="w">           </span>//<span class="w"> </span>Map<span class="w"> </span>YUV422,<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x1E,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x91,<span class="w"> </span>0x00,<span class="w">           </span>//<span class="w"> </span>Map<span class="w"> </span>frame<span class="w"> </span>start,<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x92,<span class="w"> </span>0x00,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x93,<span class="w"> </span>0x01,<span class="w">           </span>//<span class="w"> </span>Map<span class="w"> </span>frame<span class="w"> </span>end,<span class="w"> </span>VC0
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0x94,<span class="w"> </span>0x01,
+<span class="w">        </span>0x04,<span class="w"> </span>0x90,<span class="w"> </span>0x04,<span class="w"> </span>0xAD,<span class="w"> </span>0x55,<span class="w">           </span>//<span class="w"> </span>Pipe<span class="w"> </span>Z<span class="w"> </span>to<span class="w"> </span>dphy1.
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>

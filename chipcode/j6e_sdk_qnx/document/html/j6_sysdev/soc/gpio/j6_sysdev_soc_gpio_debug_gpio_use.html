@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -329,6 +329,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../watchdog/index.html" class="md-nav__link">7.2. watchdog</a>
+      
+    
     </li></ul>
     
     </li>
@@ -342,63 +349,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -436,6 +457,13 @@
     
     
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -534,7 +562,7 @@
             
   <section id="gpio">
 <h1 id="j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use--page-root"><span class="section-number">7.1.1. </span>GPIO使用<a class="headerlink" href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X Acore芯片内中共有3个sys有gpio设备，分别是peri, cam和video，每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。</p>
+<p>J6X Acore芯片中共有3个sys有gpio设备，分别是peri，cam和video，每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。</p>
 <a class="reference internal image-reference" href="../../../_images/gpio_devs.png"><img alt="" class="align-left" src="../../../_images/gpio_devs.png" style="width: 490.40000000000003px; height: 407.20000000000005px;"/></a>
 <section id="id1">
 <h2 id="id1"><span class="section-number">7.1.1.1. </span>驱动层使用<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
@@ -574,17 +602,19 @@
 
 <span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_irq_status</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio</span><span class="p">);</span>
 
-<span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_irq_register</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio_num</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="o">*</span><span class="n">handle</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">__arg</span><span class="p">);</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_irq_register</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio_num</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">handle</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">__arg</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">gpio_irq_unregister</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio_num</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">index</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 <section id="direction">
 <h4 id="direction"><span class="section-number">7.1.1.1.1.3. </span>direction<a class="headerlink" href="#direction" title="Link to this heading">¶</a></h4>
-<p>其中direction表示gpio端口的方向， value表示端口方向（0-output， 1-input）。</p>
+<p>其中direction表示gpio端口的方向（0-output， 1-input）。</p>
 </section>
 <section id="value">
 <h4 id="value"><span class="section-number">7.1.1.1.1.4. </span>value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h4>
-<p>当设置dir为in时，value表示输入的值(0-低，1-高)。</p>
+<p>当设置dir为in时，value表示输入的值（0-低，1-高）。</p>
 </section>
 <section id="mode">
 <h4 id="mode"><span class="section-number">7.1.1.1.1.5. </span>mode<a class="headerlink" href="#mode" title="Link to this heading">¶</a></h4>
@@ -627,6 +657,7 @@
 <p class="admonition-title">备注</p>
 <ul class="simple">
 <li><p>扩展io的中断模式只有边沿触发，没有高低电平触发。</p></li>
+<li><p>gpio_irq_register注册会返回gpio对应的index值，gpio_irq_unregister时需要填入对应的index值</p></li>
 </ul>
 </div>
 </section>
@@ -652,7 +683,7 @@
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">7.1.1.2.2. </span>中断<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>扩展io的中断引脚需要指定对应的interrupt-parent和interrupts, 这个引脚会在初始化时进行配置。</p>
+<p>扩展io的中断引脚需要指定对应的interrupt-parent和interrupts，这个引脚会在初始化时进行配置。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gpio_exp_20: gpio@20 {
         compatible = "ti,tca6408";
         reg = &lt;0x20&gt;;
@@ -742,7 +773,7 @@ Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<
 </pre></div>
 </div>
 <p><strong>mux</strong></p>
-<p>代表了gpio的功能，其中0x3代表gpio功能。</p>
+<p>代表了引脚复用的值，其中0x3代表gpio功能。</p>
 <p><strong>cfg</strong></p>
 <p>代表了电气属性的值，hi代表上拉，lo代表下拉。</p>
 <p><strong>dir</strong></p>

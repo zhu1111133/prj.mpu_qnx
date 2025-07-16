@@ -4,6 +4,7 @@ echo "Build ESM package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
 
 TARGET_COMP_DIR="../../system/esm"
 ESM_TEST_SHELL_DIR="${HR_TOP_DIR}/../../system/esm/esmTestEntity/Executable"
@@ -23,16 +24,7 @@ function build_all() {
 
 	export BUILD_OPTIONS="-experimental"
 
-    # if [ -d $OUT_DIR/ ]; then
-    #     rm -rf $OUT_DIR/
-    # fi
-    set -e -o pipefail
-
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
-
-	#if [ $? -eq 0 ]; then
-    #    install_package
-    #fi
+    vrte_build_module $OUT_DIR $BUILD_OPTIONS
 }
 
 function post_build() {
@@ -43,13 +35,16 @@ function post_build() {
         mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/esm/etc
         mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/esm/firmware/eth_switch/release
         mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/esm/firmware/eth_switch/pmt
-        mkdir -p ${RB_INSTALL_PATH}/rootfs/usr/sbin
+        mkdir -p ${TARGET_DEPLOY_DIR}/opt/bin
+        #mkdir -p ${RB_INSTALL_PATH}/rootfs/usr/sbin
         mkdir -p ${SRC_INSTALL_DIR}/../etc/eth 
         
         cp -rf ${OUT_DIR}/_bin_qnx8_$RB_TARGET_ARCHITECTURE/opt/app/esm/bin/* ${RB_INSTALL_PATH}/opt/app/esm/bin
         #---for  eth monitor and esmtest is in /system/usr/sbin for qnx 
-        cp -rf ${ESM_TEST_SHELL_DIR}/*.sh    ${RB_INSTALL_PATH}/rootfs/usr/sbin/ 
-        chmod u+x ${RB_INSTALL_PATH}/rootfs/usr/sbin/*.sh
+        ##cp -rf ${ESM_TEST_SHELL_DIR}/*.sh    ${RB_INSTALL_PATH}/rootfs/usr/sbin/ 
+        ##chmod u+x ${RB_INSTALL_PATH}/rootfs/usr/sbin/*.sh
+        cp -rf ${ESM_TEST_SHELL_DIR}/*.sh  ${TARGET_DEPLOY_DIR}/opt/bin/
+        chmod u+x ${TARGET_DEPLOY_DIR}/opt/bin/*.sh
         #--for project using qnx, customer special config from customer/eth path
         if [ -d "${ROOT_CUSTOMER_PATH}/eth" ]; then
             cp -rf ${ROOT_CUSTOMER_PATH}/eth/*  ${SRC_INSTALL_DIR}/../etc/eth/
@@ -64,7 +59,7 @@ function post_build() {
             cp -rf ${SWITCH_FIRMWARE_DIR}/pmt/*     ${TARGET_DEPLOY_DIR}/opt/app/esm/firmware/eth_switch/pmt
         fi
         #cp -rf ${OUT_DIR}/_bin_qnx8_$RB_TARGET_ARCHITECTURE/opt/vrte/dev-aap-dlt/etc/* ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
-		
+        
 }
 
 function clean()

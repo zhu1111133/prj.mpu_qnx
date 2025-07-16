@@ -12,11 +12,18 @@ function get_vdsp_load () {
     touch $OUTPUT_FILE
     truncate -s 0 $OUTPUT_FILE
 
-    if [ "$(cat /sys/class/remoteproc/remoteproc1/state)" == 'running' ]; then
-        echo 2 > /sys/class/misc/vdsp0/vdsp_ctrl/vdsp_loglevel
-    fi
+    while true; do
+        if [ "$(cat /sys/class/remoteproc/remoteproc1/state)" == 'running' ]; then
+            sleep 3
+            echo 1 > /sys/class/misc/vdsp0/vdsp_ctrl/vdsp_loglevel
+            break
+        fi
+    done
 
     while true ; do
+        if [ "$(cat /sys/class/remoteproc/remoteproc1/state)" == 'offline' ]; then
+            break
+        fi
         echo -n "$(date): " >> $OUTPUT_FILE
         echo -n "vdsp load: " >> $OUTPUT_FILE
         cat $VDSP_LOAD_FILE >> $OUTPUT_FILE

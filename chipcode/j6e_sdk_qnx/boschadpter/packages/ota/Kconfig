@@ -3,6 +3,9 @@ menu "ota"
 config HB_PKG_OTA
     depends on HB_COMP_VRTES
     select HB_PKG_OTAUPDATE
+    select HB_PKG_HB_REBOOT
+    select HB_PKG_IPCP
+    select HB_PKG_IPLM
     bool "Build package ota app"
     default y
 

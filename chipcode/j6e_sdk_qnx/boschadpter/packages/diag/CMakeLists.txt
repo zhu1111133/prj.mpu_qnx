@@ -19,7 +19,6 @@ message(STATUS ">>>>                                           ")
 set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
@@ -57,16 +56,27 @@ add_definitions(-DQNX_ENABLED )
   message(STATUS "HR_TARGET ${TARGET}")
 endif()
 
-set(HR_PLATFORM_DIR ${HR_TOP_DIR}/install/usr/include/)
-set(HR_SDK_LIBS
+set(HR_BSP_INC
+    ${HR_TOP_DIR}/install/usr/include/
+)
+
+set(HR_BSP_LIBS
     ${HR_TOP_DIR}/install/aarch64le/lib/libgpio_client.so.1
     ${HR_TOP_DIR}/install/aarch64le/lib/libufs_health.so.1
+)
+
+set(HR_FUSA_INC
+    ${HR_TOP_DIR}/install/usr/include/
+)
+set(HR_FUSA_LIBS
     ${HR_TOP_DIR}/install/aarch64le/lib/libalog.so.1
     ${HR_TOP_DIR}/install/aarch64le/lib/libdiaglib.so.1
 )
 
-message(STATUS ">>>> HR_PLATFORM_DIR:                     ${HR_PLATFORM_DIR}")
-message(STATUS ">>>> HR_SDK_LIBS:                         ${HR_SDK_LIBS}")
+message(STATUS ">>>> HR_BSP_INC:                ${HR_BSP_INC}")
+message(STATUS ">>>> HR_BSP_LIBS:               ${HR_BSP_LIBS}")
+message(STATUS ">>>> HR_FUSA_INC:               ${HR_FUSA_INC}")
+message(STATUS ">>>> HR_FUSA_LIBS:              ${HR_FUSA_LIBS}")
 
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")

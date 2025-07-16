@@ -1,97 +1,43 @@
 {
-  "SBL_common": {
-    "components": [
-      "${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k"
-    ],
-    "components_nose": [
-      "${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k"
-    ],
-    "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
-    "entry_addr": "0x0cd97400",
-    "load_addr": "0x0cd97400",
-    "magic": "HSBL",
-    "medium": "nor",
-    "nose_support": true,
-    "ota_is_update": true,
-    "ota_update_mode": "image",
-    "part_type": "BAK",
-    "post_cmd": [
-      "cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/SBL_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL_nose_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_nose_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
-    ],
-    "size": "512k"
-  },
-  "SBL_midtrim": {
-    "components": [
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k"
-    ],
-    "components_nose": [
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k"
-    ],
-    "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
-    "entry_addr": "0x0cd97400",
-    "load_addr": "0x0cd97400",
-    "magic": "HSBL",
-    "medium": "nor",
-    "nose_support": true,
-    "ota_is_update": true,
-    "ota_update_mode": "image",
-    "part_type": "BAK",
-    "post_cmd": [
-      "cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/SBL_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL_nose_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_nose_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6E_Matrix_V1.1.img ${PRODUCT_IMAGE_DIR}/SBL_J6E_Matrix_V1.1_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6E_Matrix_V1.1_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_A.img ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_A_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_A_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_B.img ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_B_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6E_Midtrim_B_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_A.img ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_A_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_A_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_B.img ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_B_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6M_Midtrim_B_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
-    ],
-    "raw_img_list": [
-      "${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k:J6E_Matrix_V1.1",
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6E_Midtrim_A",
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6E_Midtrim_B",
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6M_Midtrim_A",
-      "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6M_Midtrim_B"
-    ],
-    "size": "512k"
-  },
-  "SBL_zeekr": {
-    "components": [
-      "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k"
-    ],
-    "components_nose": [
-      "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k"
-    ],
-    "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
-    "entry_addr": "0x0cd97400",
-    "load_addr": "0x0cd97400",
-    "magic": "HSBL",
-    "medium": "nor",
-    "nose_support": true,
-    "ota_is_update": true,
-    "ota_update_mode": "image",
-    "part_type": "BAK",
-    "post_cmd": [
-      "cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/SBL_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_A.img ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_A_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_A_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
-      "cp ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_B.img ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_B_signed.img",
-      "pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/SBL_J6M_Zeekr_B_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
-    ],
-    "raw_img_list": [
-      "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_A",
-      "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_B"
-    ],
-    "size": "512k"
-  }
+    "SBL_common": {
+        "components":["${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k"],
+        "components_nose":["${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k"],
+		"post_cmd":[
+			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img  ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"keys": ["${PART_MISC_ENC_MODE}"],
+        "medium": "nor",
+        "load_addr": "0x0cd97400",
+        "entry_addr": "0x0cd97400",
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+        "part_type": "BAK",
+        "nose_support": true,
+        "magic": "HSBL",
+        "size": "512k"
+    },
+    "SBL_zeekr": {
+        "components": ["${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k"],
+        "components_nose": ["${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k"],
+        "raw_img_list": [
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_A",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_B",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_C",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_D"
+        ],
+        "post_cmd": [
+            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img  ${PART_BUILD_WITH_KMS_KEYS}"
+        ],
+        "keys": ["${PART_MISC_ENC_MODE}"],
+        "medium": "nor",
+        "load_addr": "0x0cd97400",
+        "entry_addr": "0x0cd97400",
+        "ota_is_update": true,
+        "ota_update_mode": "image",
+        "part_type": "BAK",
+        "nose_support": true,
+        "multi_img": true,
+        "magic": "HSBL",
+        "size": "512k"
+    }
 }

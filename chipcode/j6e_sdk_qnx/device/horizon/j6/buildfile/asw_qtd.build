@@ -1,3 +1,5 @@
 # A sample buildfile for mkqnx6fsimg
 [num_sectors=1142k]
 [sector_size=4096]
+
+/=${DEPLOY_ASW_DIR}/

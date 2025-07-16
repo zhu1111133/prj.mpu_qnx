@@ -14,8 +14,8 @@ if [ ! -f "$SCRIPT_DIR/hbvdspTest" ]; then
     exit 1
 fi
 
-cp $SCRIPT_DIR/pym128.yuv /userdata
-cp $SCRIPT_DIR/vdsp0 /userdata
+cp $SCRIPT_DIR/pym128.yuv /map
+cp $SCRIPT_DIR/vdsp0 /map
 chmod +x $SCRIPT_DIR/hbvdspTest
 
 echo "$1" | [ -n "`sed -n '/^[0-9][0-9]*$/p'`" ]
@@ -34,11 +34,11 @@ fi
 
 loading=$2
 
-hbvdspTest --gtest_filter=vdspStressTest.test_hb_vdsp_flip_thread_loading \
+on -p1 hbvdspTest --gtest_filter=vdspStressTest.test_hb_vdsp_flip_thread_loading \
 			 --dsp_id=0 \
-			 --input_dir=/userdata/pym128.yuv \
-			 --output_dir==/userdata/pym128flip.yuv \
-			 --dsp_pathname=/userdata/vdsp0 \
+			 --input_dir=/map/pym128.yuv \
+			 --output_dir==/map/pym128flip.yuv \
+			 --dsp_pathname=/map/vdsp0 \
 			 --test_time=$test_time \
 			 --loading=$loading >> $OUTPUT_DIR/data &
 

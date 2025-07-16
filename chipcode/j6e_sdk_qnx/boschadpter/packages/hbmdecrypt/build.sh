@@ -4,6 +4,8 @@ echo "Build hbmdecrypt package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 function install_package()
 {
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/lib/libhbmdecrypt.so ${RB_INSTALL_PATH}/opt/app/lib
@@ -13,14 +15,8 @@ function build_all() {
 	# options
 	echo "Start building secm ..."
 
-	export BUILD_OPTIONS="-experimental"
+	vrte_build_module $OUT_DIR $BUILD_OPTIONS
 
-    # if [ -d $OUT_DIR/ ]; then
-    #     rm -rf $OUT_DIR/
-    # fi
-    set -e -o pipefail
-
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
     if [ $? -eq 0 ]; then
         install_package
     fi

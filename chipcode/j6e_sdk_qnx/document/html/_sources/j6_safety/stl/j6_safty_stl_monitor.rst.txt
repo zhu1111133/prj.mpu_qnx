@@ -136,9 +136,7 @@ A-Core心跳监控流程示意如下图：
 
 ①A-Core心跳触发后，由J6X MCU来控制重启J6X Main域：
 
-②休眠唤醒场景下，心跳监控功能会在Acore Heartbeat驱动唤醒后恢复监控。
-
-③驱动态中断心跳监控和Watchdog监控是对J6X A-Core IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X A-Core发生IRQ异常。
+②驱动态中断心跳监控和Watchdog监控是对J6X A-Core IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X A-Core发生IRQ异常。
 
 
 （2）VDSP心跳监控

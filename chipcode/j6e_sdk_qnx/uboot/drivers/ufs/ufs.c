@@ -1805,6 +1805,133 @@ static void ufshcd_def_desc_sizes(struct ufs_hba *hba)
 	hba->desc_size.hlth_desc = QUERY_DESC_HEALTH_DEF_SIZE;
 }
 
+/**
+ * ufshcd_query_attr() - API function for sending attribute requests
+ */
+int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
+		      enum attr_idn idn, u8 index, u8 selector, u32 *attr_val)
+{
+	struct ufs_query_req *request = NULL;
+	struct ufs_query_res *response = NULL;
+	int err;
+
+	if (!attr_val) {
+		dev_err(hba->dev, "%s: attribute value required for opcode 0x%x\n",
+				__func__, opcode);
+		return -EINVAL;
+	}
+
+	ufshcd_init_query(hba, &request, &response, opcode, idn, index,
+			selector);
+
+	switch (opcode) {
+	case UPIU_QUERY_OPCODE_WRITE_ATTR:
+		request->query_func = UPIU_QUERY_FUNC_STANDARD_WRITE_REQUEST;
+		request->upiu_req.value = cpu_to_be32(*attr_val);
+		break;
+	case UPIU_QUERY_OPCODE_READ_ATTR:
+		request->query_func = UPIU_QUERY_FUNC_STANDARD_READ_REQUEST;
+		break;
+	default:
+		dev_err(hba->dev, "%s: Expected query attr opcode but got = 0x%.2x\n",
+				__func__, opcode);
+		err = -EINVAL;
+		goto out;
+	}
+
+	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, QUERY_REQ_TIMEOUT);
+
+	if (err) {
+		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
+				__func__, opcode, idn, index, err);
+		goto out;
+	}
+
+	*attr_val = be32_to_cpu(response->upiu_res.value);
+
+out:
+	return err;
+}
+
+int ufshcd_query_attr_retry(struct ufs_hba *hba,
+	enum query_opcode opcode, enum attr_idn idn, u8 index, u8 selector,
+	u32 *attr_val)
+{
+	int ret = 0;
+	u32 retries;
+
+	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
+		ret = ufshcd_query_attr(hba, opcode, idn, index,
+						selector, attr_val);
+		if (ret)
+			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
+				__func__, ret, retries);
+		else
+			break;
+	}
+
+	if (ret)
+		dev_err(hba->dev,
+			"%s: query attribute, idn %d, failed with error %d after %d retries\n",
+			__func__, idn, ret, QUERY_REQ_RETRIES);
+	return ret;
+}
+
+#define QUERY_ATTR_IDN_ROM_BURST_STATE 0xFE
+#define ROM_BURST_STATE_OFF 0x0
+#define ROM_BURST_STATE_ENABLE 0x1
+#define ROM_BURST_STATE_DISABLE 0x2
+#define ROM_BURST_STATE_MIGRATION 0x3
+#define ROM_BURST_STATE_MIGRATION_COMPLETED 0x4
+static void ufs_wait_rom_img_done(struct ufs_hba *hba)
+{
+	int err = 0;
+	unsigned int rom_burst_state = 0;
+
+	printf("Line=%d rom_burst_stat=%d\n", __LINE__, rom_burst_state);
+	/* read state and determine whether it is equal to ROM_BURST_STATE_DISABLE */
+	err = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+		QUERY_ATTR_IDN_ROM_BURST_STATE, 0, 0, &rom_burst_state);
+	if (err)
+		return;
+	printf("Line=%d rom_burst_stat=%d\n", __LINE__, rom_burst_state);
+
+	/* set state to ROM_BURST_STATE_MIGRATION */
+	if (rom_burst_state == ROM_BURST_STATE_DISABLE) {
+		printf("ufs ROM_BURST_STATE_MIGRATION set\n");
+		rom_burst_state = ROM_BURST_STATE_MIGRATION;
+		err = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_WRITE_ATTR,
+			QUERY_ATTR_IDN_ROM_BURST_STATE, 0, 0, &rom_burst_state);
+		if (err) {
+			dev_err(hba->dev, "%s: Failed to set ROM_BURST_STATE_MIGRATION\n", __func__);
+			return;
+		}
+		err = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+			QUERY_ATTR_IDN_ROM_BURST_STATE, 0, 0, &rom_burst_state);
+		if (err) {
+			dev_err(hba->dev, "%s: Failed to read ROM_BURST_STATE_MIGRATION\n", __func__);
+			return;
+		}
+	}
+
+	/* wait for ROM_BURST_STATE_MIGRATION_COMPLETED */
+	if (rom_burst_state == ROM_BURST_STATE_MIGRATION) {
+		printf("ufs ROM_BURST_STATE_MIGRATION start\n");
+		while (1) {
+			err = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+				QUERY_ATTR_IDN_ROM_BURST_STATE, 0, 0, &rom_burst_state);
+			if (err) {
+				dev_err(hba->dev, "%s: Failed to wait ROM_BURST_STATE_MIGRATION_COMPLETED\n", __func__);
+				return;
+			}
+			if (rom_burst_state == ROM_BURST_STATE_MIGRATION_COMPLETED)
+				break;
+			mdelay(10);
+		}
+		printf("ufs ROM_BURST_STATE_MIGRATION_COMPLETED\n");
+	}
+}
+
 int ufs_start(struct ufs_hba *hba)
 {
 	struct ufs_dev_desc card = {0};
@@ -1824,6 +1951,8 @@ int ufs_start(struct ufs_hba *hba)
 
 	/* Init check for device descriptor sizes */
 	ufshcd_init_desc_sizes(hba);
+
+	ufs_wait_rom_img_done(hba);
 
 	ret = ufs_get_device_desc(hba, &card);
 	if (ret) {

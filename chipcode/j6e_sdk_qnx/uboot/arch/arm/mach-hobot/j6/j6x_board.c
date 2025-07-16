@@ -29,6 +29,10 @@
 #include <asm/io.h>
 #include <bootstage.h>
 #include <blk.h>
+#ifdef CONFIG_HB_SEC_ENHANCE
+#include <hb_sec_boot.h>
+#include <image.h>
+#endif
 
 struct hb_j6x_btype_node {
 	uint32_t boardid_lsb;
@@ -38,18 +42,11 @@ struct hb_j6x_btype_node {
 };
 
 const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-	{0x4, 0x2, "hobot-j6e-midtrimA", "j6e-midtrimA-kernel"},
-	{0x4, 0x4, "hobot-j6e-midtrimA", "j6e-midtrimA-kernel"},
-	{0x4, 0x5, "hobot-j6e-midtrimA", "j6e-midtrimA-kernel"},
-	{0x4, 0x6, "hobot-j6e-midtrimA", "j6e-midtrimA-kernel"},
-	{0x4, 0x7, "hobot-j6e-midtrimA", "j6e-midtrimA-kernel"},
-	{0x4, 0xC, "hobot-j6e-midtrimB", "j6e-midtrimB-kernel"},
-	{0x4, 0xD, "hobot-j6e-midtrimB", "j6e-midtrimB-kernel"},
-	{0x4, 0xE, "hobot-j6m-midtrimA", "j6m-midtrimA-kernel"},
-	{0x4, 0xF, "hobot-j6m-midtrimB", "j6m-midtrimB-kernel"},
 	{0x5, 0x2, "hobot-j6m-zeekrA", "j6m-zeekrA-kernel"},
-	{0x5, 0x3, "hobot-j6m-midtrimB", "j6m-midtrimB-kernel"},
 	{0x5, 0x4, "hobot-j6m-zeekrB", "j6m-zeekrB-kernel"},
+	{0x5, 0x5, "hobot-j6m-zeekrA", "j6m-zeekrA-kernel"},
+	{0x5, 0xE, "hobot-j6m-zeekrB", "j6m-zeekrB-kernel"},
+	{0x6, 0x7, "hobot-j6m-zeekrD", "j6m-zeekrD-kernel"},
 };
 
 static struct hb_j6x_btype_node btype_select_node = {0, 0, "hobot-j6e-evm", "j6e-evm-kernel"};
@@ -179,6 +176,9 @@ static void set_kernel_random_addr(uint32_t len)
 #endif
 void* board_fdt_blob_setup(int *err)
 {
+#ifndef CONFIG_SPL_BUILD
+	icache_enable();
+#endif
 	writel(0x0, 0x39ff50e4);
 	writel(0x0, 0x39ff50e8);
 	*err = 0;
@@ -633,3 +633,31 @@ int board_early_init_r(void)
 
 	return 0;
 }
+
+#ifdef CONFIG_HB_SEC_ENHANCE
+static uint32_t uboot_code_fw0_region_idx = HB_FIREWALL_REGION_COUNT;
+static uint32_t uboot_code_fw1_region_idx = HB_FIREWALL_REGION_COUNT;
+static uint32_t uboot_code_fw2_region_idx = HB_FIREWALL_REGION_COUNT;
+
+int hb_uboot_early_prepare_boot(void)
+{
+	hb_protect_code_region_by_fw(DDR0_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw0_region_idx, 1);
+	hb_protect_code_region_by_fw(DDR1_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw1_region_idx, 1);
+	hb_protect_code_region_by_fw(DDR2_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw2_region_idx, 1);
+	return 0;
+}
+
+int hb_board_prep_os(void)
+{
+	hb_protect_code_region_by_fw(DDR0_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw0_region_idx, 0);
+	hb_protect_code_region_by_fw(DDR1_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw1_region_idx, 0);
+	hb_protect_code_region_by_fw(DDR2_FW, UBOOT_CODE_BASE, UBOOT_CODE_SIZE, &uboot_code_fw2_region_idx, 0);
+	return 0;
+}
+
+
+void board_prep_linux(bootm_headers_t *images)
+{
+	hb_board_prep_os();
+}
+#endif

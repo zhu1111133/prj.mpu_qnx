@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -348,6 +348,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -412,19 +419,8 @@
 <h1 id="j6-bringup-interface-configure-j6-bringup-camera-configure--page-root"><span class="section-number">2.4. </span>Camera接入适配<a class="headerlink" href="#j6-bringup-interface-configure-j6-bringup-camera-configure--page-root" title="Link to this heading">¶</a></h1>
 <section id="mipi">
 <h2 id="mipi"><span class="section-number">2.4.1. </span>MIPI设备使能<a class="headerlink" href="#mipi" title="Link to this heading">¶</a></h2>
-<p>在J6的内核配置中，确认MIPI设备已被使能：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CONFIG_HOBOT_MIPI_CSI</span><span class="o">=</span>y
-<span class="nv">CONFIG_HOBOT_MIPI_CSI_DRV</span><span class="o">=</span>m
-<span class="nv">CONFIG_HOBOT_MIPI_CSI_DEV</span><span class="o">=</span>m
-<span class="nv">CONFIG_HOBOT_MIPI_HOST</span><span class="o">=</span>y
-<span class="nv">CONFIG_HOBOT_MIPI_HOST_MAX_NUM</span><span class="o">=</span><span class="m">6</span>
-<span class="nv">CONFIG_HOBOT_MIPI_DEV</span><span class="o">=</span>y
-<span class="nv">CONFIG_HOBOT_MIPI_DEV_MAX_NUM</span><span class="o">=</span><span class="m">2</span>
-<span class="nv">CONFIG_HOBOT_MIPI_PHY</span><span class="o">=</span>m
-<span class="nv">CONFIG_HOBOT_MIPI_DEBUG</span><span class="o">=</span>m
-</pre></div>
-</div>
-<p>同时需要在板级DTS中使能mipi驱动设备:</p>
+<p>同时需要在板级DTS中使能mipi驱动设备：</p>
+<p>dts文件位于仓库代码 hbbin/qnxdts 目录</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mipi_phy:<span class="w"> </span>mipi_phy@0x37200000<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
@@ -1065,45 +1061,58 @@ mipi_dev1:<span class="w"> </span>mipi_csi_dev1@37e20000<span class="w"> </span>
 <span class="w">    </span><span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>同时需要填充VCON DTS中的相关信息，GPIO定义可参考上一章节。</p>
+<p>同时需要填充VCON DTS中的相关信息(源码路径:hbbin/qnxdts/hobot-j6e-camsys.dtsi)，GPIO定义配置参考如下，定义见上。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/*<span class="w"> </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;bus_main<span class="w"> </span>bus_sec&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>en<span class="w"> </span>int<span class="w"> </span>enc0<span class="w"> </span>enc1<span class="w"> </span>enc2<span class="w"> </span>enc3<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>error0<span class="w"> </span>error1<span class="w"> </span>error2<span class="w"> </span>error3<span class="w"> </span>pwren2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>cfg2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_oth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;oth0<span class="w"> </span>oth1<span class="w"> </span>oth2<span class="w"> </span>oth3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pin0<span class="w"> </span>pin1<span class="w"> </span>pin2<span class="w"> </span>pin3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;chn0<span class="w"> </span>chn1<span class="w"> </span>chn2<span class="w"> </span>chn3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-dphy,2-cphy<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">tx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-csi,2-dsi<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
+</pre></div>
+</div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span>vin_vcon0<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">4</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">425</span><span class="w"> </span><span class="m">441</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">424</span><span class="w"> </span><span class="m">478</span><span class="w"> </span><span class="m">479</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">423</span><span class="w"> </span><span class="m">476</span><span class="w"> </span><span class="m">477</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">423</span><span class="w"> </span><span class="m">476</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">424</span><span class="w"> </span><span class="m">478</span><span class="w"> </span><span class="m">479</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">444</span><span class="w"> </span><span class="m">445</span><span class="w"> </span><span class="m">446</span><span class="w"> </span><span class="m">447</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span><span class="w"> </span><span class="m">0</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 <span class="p">&amp;</span>vin_vcon1<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">428</span><span class="w"> </span><span class="m">505</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">427</span><span class="w"> </span><span class="m">503</span><span class="w"> </span><span class="m">504</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">425</span><span class="w"> </span><span class="m">506</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">426</span><span class="w"> </span><span class="m">502</span><span class="w"> </span><span class="m">503</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">448</span><span class="w"> </span><span class="m">449</span><span class="w"> </span><span class="m">450</span><span class="w"> </span><span class="m">451</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="m">7</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span><span class="w"> </span><span class="m">5</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 <span class="p">&amp;</span>vin_vcon4<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">3</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">431</span><span class="w"> </span><span class="m">475</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">430</span><span class="w"> </span><span class="m">494</span><span class="w"> </span><span class="m">443</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">3</span><span class="w"> </span><span class="m">4</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">427</span><span class="w"> </span><span class="m">443</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">428</span><span class="w"> </span><span class="m">494</span><span class="w"> </span><span class="m">493</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">452</span><span class="w"> </span><span class="m">453</span><span class="w"> </span><span class="m">454</span><span class="w"> </span><span class="m">455</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">481</span><span class="w"> </span><span class="m">504</span><span class="w"> </span><span class="m">505</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">8</span><span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">11</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">8</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">4</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 <span class="p">&amp;</span>vin_vcon6<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">5</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">429</span><span class="w"> </span><span class="m">502</span><span class="w"> </span><span class="m">506</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nb">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">7</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">430</span><span class="w"> </span><span class="m">510</span><span class="w"> </span><span class="m">509</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">tx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">0</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 <span class="p">&amp;</span>vin_vcon7<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">5</span>&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">426</span><span class="w"> </span><span class="m">510</span><span class="w"> </span><span class="m">493</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nb">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">6</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">tx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>还需对LPWM做相关板级配置，参数表示对应通道是否有效，1表示有效，0表示无效。</p>
+<p>还需对LPWM做相关板级配置，参数表示对应通道是否有效，1表示有效，0表示无效，其他的参数可参考修改。 若使用的LPWM channel不是默认的配置，还需注意配置pinctrl-0，使用硬件匹配的的pinctrl配置(不同的硬件可能有所不同)。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span>lpwm0<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
@@ -1116,6 +1125,10 @@ mipi_dev1:<span class="w"> </span>mipi_csi_dev1@37e20000<span class="w"> </span>
 <span class="w">    </span><span class="nv">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>&gt;<span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>不同的硬件设计，会有不同的板级适配，如Matrix为: hbbin/qnxdts/hobot-j6e-matrix-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。。</p>
 </div>
 </section>
 <section id="id2">

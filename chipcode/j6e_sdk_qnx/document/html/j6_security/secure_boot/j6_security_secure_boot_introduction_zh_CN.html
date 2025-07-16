@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -346,8 +346,6 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#dm-verity" class="md-nav__link">7.6. dm-verity应用介绍</a>
-        </li>
   </ul>
 </nav>
       
@@ -457,13 +455,6 @@
     
     </li></ul>
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#dm-verity" class="md-nav__link">7.6. dm-verity应用介绍</a>
-      
-    
     </li></ul>
     
     </li>
@@ -516,6 +507,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -609,8 +607,6 @@
         <li class="md-nav__item"><a href="#id21" class="md-nav__link">7.5.3. 异常处理</a>
         </li></ul>
             </nav>
-        </li>
-        <li class="md-nav__item"><a href="#dm-verity" class="md-nav__link">7.6. dm-verity应用介绍</a>
         </li>
   </ul>
 </nav>
@@ -738,6 +734,7 @@ sram中保存</p>
 <ul class="simple">
 <li><p>先对镜像的Header进行GCM解密，并校验完整性，校验通过后从Header获取到Code加密参数</p></li>
 <li><p>根据Code加密参数对镜像的Code进行GCM解密，并校验完整性，校验通过后跳转到Code执行地址</p></li>
+<li><p>校验SBL镜像时，会额外对于SBL镜像进行Crc检查。并且对于Crc检查函数本身进行Crc检查</p></li>
 </ul>
 </section>
 <section id="id7">
@@ -930,7 +927,7 @@ acore部分的镜像分别由SPL和UBOOT等校验安全性并加载启动。当�
 <ul class="simple">
 <li><p>acore_cfg到boot这一段镜像如果发生了校验失败，则会触发整机重启。</p></li>
 <li><p>system
-镜像是在运行时进行runtime的hash验证，如果发生验证失败则会触发dm-verity的error
+镜像是在运行时进行runtime的hash验证，如果发生验证失败则会触发error
 handle，并触发重启。</p></li>
 </ul>
 <figure class="align-default">
@@ -1138,83 +1135,6 @@ resetting<span class="w"> </span>...
 </pre></div>
 </div>
 </section>
-</section>
-<section id="dm-verity">
-<h1 id="dm-verity"><span class="section-number">7.6. </span>dm-verity应用介绍<a class="headerlink" href="#dm-verity" title="Link to this heading">¶</a></h1>
-<p>system
-镜像因为分区较⼤（几百MB甚至更大），无法在启动时进⾏全量的完整性校验，所以对于这类镜像，实际采用在分区读写时进⾏相关验证的方式，J6X
-在这里使用了 dm-verity
-机制对分区进行校验。关于dm-verity的技术细节请参考(可能需要通过VPN访问)：<a class="reference external" href="https://source.android.google.cn/docs/security/features/verifiedboot/dm-verity?hl=zh-cn">https://source.android.google.cn/docs/security/features/verifiedboot/dm-verity?hl=zh-cn</a></p>
-<p>在 eMMC 启动流程中，如果开启了 avb 以及 dm-verity，则
-uboot会在校验成功后，向 bootargs 添加 dm-verity 所需元数据以供 kernel
-初始化dm-verity 使用，元数据中记录了⽣成 dm
-设备时所需要的磁盘位址，hashtree位址，校验算法等信息。</p>
-<p>cmdline中的dm-verity相关信息：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dm-mod.waitfor<span class="o">=</span>/dev/sda16,/dev/sda20<span class="w"> </span>dm-mod.create<span class="o">=</span><span class="s2">"dm-verity,,,ro,0 2513920 verity 1 /dev/sda16 /dev/sda20 4096 4096 314240 1 sha256 14dab38bcb25165b660fbb8549dcf74163c272609f49148ec1814209a7a8cafe da1a77dc64206533b6abf7f4f844c29a69f059fcbc9d9bc7bf11f6515c0e5def 1 restart_on_corruption"</span><span class="w"> </span><span class="nv">root</span><span class="o">=</span>/dev/dm-0<span class="w"> </span>androidboot.vbmeta.device<span class="o">=</span><span class="nv">PARTUUID</span><span class="o">=</span>238bc10f-9bf7-8d46-9fae-c9d82fee3bee<span class="w"> </span>androidboot.vbmeta.avb_version<span class="o">=</span><span class="m">1</span>.1<span class="w"> </span>androidboot.vbmeta.device_state<span class="o">=</span>unlocked<span class="w"> </span>androidboot.vbmeta.hash_alg<span class="o">=</span>sha256<span class="w"> </span>androidboot.vbmeta.size<span class="o">=</span><span class="m">2752</span><span class="w"> </span>androidboot.vbmeta.digest<span class="o">=</span>897311b15918cee239146030a24b900288d69187204c671230eabf3a8aeac27a<span class="w"> </span>androidboot.veritymode<span class="o">=</span>enforcing<span class="w"> </span>androidboot.verifiedbootstate<span class="o">=</span>green
-</pre></div>
-</div>
-<p>当cmdline添加上述字段后，内核device
-mapper驱动会在探测到目标块设备后生成对应的dm虚拟映像设备：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>    <span class="mf">2.142528</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">init</span><span class="p">:</span> <span class="n">waiting</span> <span class="k">for</span> <span class="nb">all</span> <span class="n">devices</span> <span class="n">to</span> <span class="n">be</span> <span class="n">available</span> <span class="n">before</span> <span class="n">creating</span> <span class="n">mapped</span> <span class="n">devices</span>
-<span class="p">[</span>    <span class="mf">2.142532</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">init</span><span class="p">:</span> <span class="n">waiting</span> <span class="k">for</span> <span class="n">device</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda16</span> <span class="o">...</span>
-<span class="p">[</span>    <span class="mf">2.142545</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">init</span><span class="p">:</span> <span class="n">waiting</span> <span class="k">for</span> <span class="n">device</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda20</span> <span class="o">...</span>
-<span class="p">[</span>    <span class="mf">2.142552</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">init</span><span class="p">:</span> <span class="nb">all</span> <span class="n">devices</span> <span class="n">available</span>
-<span class="p">[</span>    <span class="mf">2.142672</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">verity</span><span class="p">:</span> <span class="n">sha256</span> <span class="n">using</span> <span class="n">implementation</span> <span class="s2">"sha256-ce"</span>
-<span class="p">[</span>    <span class="mf">2.143043</span><span class="p">]</span> <span class="n">device</span><span class="o">-</span><span class="n">mapper</span><span class="p">:</span> <span class="n">ioctl</span><span class="p">:</span> <span class="n">dm</span><span class="o">-</span><span class="mi">0</span> <span class="p">(</span><span class="n">dm</span><span class="o">-</span><span class="n">verity</span><span class="p">)</span> <span class="ow">is</span> <span class="n">ready</span>
-</pre></div>
-</div>
-<p>当内核启动完成尝试挂载系统分区时，会以只读的方式挂载该虚拟映像设备，作为overlayroot的下文件系统映射到系统根目录。</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">root</span><span class="nd">@hobot</span><span class="p">:</span><span class="o">~</span><span class="c1"># mount | grep dm</span>
-<span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">dm</span><span class="o">-</span><span class="mi">0</span> <span class="n">on</span> <span class="o">/</span><span class="n">media</span><span class="o">/</span><span class="n">root</span><span class="o">-</span><span class="n">ro</span> <span class="nb">type</span> <span class="n">ext4</span> <span class="p">(</span><span class="n">ro</span><span class="p">,</span><span class="n">relatime</span><span class="p">)</span>
-<span class="n">root</span><span class="nd">@hobot</span><span class="p">:</span><span class="o">~</span><span class="c1"># df -T -h</span>
-<span class="n">Filesystem</span>     <span class="n">Type</span>      <span class="n">Size</span>  <span class="n">Used</span> <span class="n">Avail</span> <span class="n">Use</span><span class="o">%</span> <span class="n">Mounted</span> <span class="n">on</span>
-<span class="n">udev</span>           <span class="n">devtmpfs</span>  <span class="mf">3.4</span><span class="n">G</span>     <span class="mi">0</span>  <span class="mf">3.4</span><span class="n">G</span>   <span class="mi">0</span><span class="o">%</span> <span class="o">/</span><span class="n">dev</span>
-<span class="n">tmpfs</span>          <span class="n">tmpfs</span>     <span class="mi">698</span><span class="n">M</span>   <span class="mi">29</span><span class="n">M</span>  <span class="mi">670</span><span class="n">M</span>   <span class="mi">5</span><span class="o">%</span> <span class="o">/</span><span class="n">run</span>
-<span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">dm</span><span class="o">-</span><span class="mi">0</span>      <span class="n">ext4</span>      <span class="mf">1.2</span><span class="n">G</span>  <span class="mi">969</span><span class="n">M</span>  <span class="mi">180</span><span class="n">M</span>  <span class="mi">85</span><span class="o">%</span> <span class="o">/</span><span class="n">media</span><span class="o">/</span><span class="n">root</span><span class="o">-</span><span class="n">ro</span>
-<span class="n">tmpfs</span><span class="o">-</span><span class="n">root</span>     <span class="n">tmpfs</span>     <span class="mf">3.5</span><span class="n">G</span>   <span class="mi">88</span><span class="n">M</span>  <span class="mf">3.4</span><span class="n">G</span>   <span class="mi">3</span><span class="o">%</span> <span class="o">/</span><span class="n">media</span><span class="o">/</span><span class="n">root</span><span class="o">-</span><span class="n">rw</span>
-<span class="n">overlayroot</span>    <span class="n">overlay</span>   <span class="mf">3.5</span><span class="n">G</span>   <span class="mi">88</span><span class="n">M</span>  <span class="mf">3.4</span><span class="n">G</span>   <span class="mi">3</span><span class="o">%</span> <span class="o">/</span>
-</pre></div>
-</div>
-<p>由于应用了dm-verity技术，当用户访问system分区数据时，内核会首先校验目标数据的完整性（通过system_verity分区中的目标hash树来实时校验特定数据的完整性），如果数据hash校验失败（原始数据被破坏或篡改），内核会抛出异常并重启系统。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="w">    </span><span class="m">3</span>.468669<span class="o">]</span><span class="w"> </span>device-mapper:<span class="w"> </span>verity:<span class="w"> </span><span class="m">179</span>:17:<span class="w"> </span>data<span class="w"> </span>block<span class="w"> </span><span class="m">0</span><span class="w"> </span>is<span class="w"> </span>corrupted<span class="w"> </span><span class="c1">##此处在运行时发生hash校验失败</span>
-<span class="o">[</span><span class="w">    </span><span class="m">3</span>.469281<span class="o">]</span><span class="w"> </span>kvm:<span class="w"> </span>exiting<span class="w"> </span>hardware<span class="w"> </span>virtualization
-<span class="o">[</span><span class="w">    </span><span class="m">3</span>.537674<span class="o">]</span><span class="w"> </span>sd<span class="w"> </span><span class="m">0</span>:0:0:2:<span class="w"> </span><span class="o">[</span>sdc<span class="o">]</span><span class="w"> </span>Synchronizing<span class="w"> </span>SCSI<span class="w"> </span>cache
-<span class="o">[</span><span class="w">    </span><span class="m">3</span>.539549<span class="o">]</span><span class="w"> </span>sd<span class="w"> </span><span class="m">0</span>:0:0:1:<span class="w"> </span><span class="o">[</span>sdb<span class="o">]</span><span class="w"> </span>Synchronizing<span class="w"> </span>SCSI<span class="w"> </span>cache
-<span class="o">[</span><span class="w">    </span><span class="m">3</span>.540305<span class="o">]</span><span class="w"> </span>sd<span class="w"> </span><span class="m">0</span>:0:0:0:<span class="w"> </span><span class="o">[</span>sda<span class="o">]</span><span class="w"> </span>Synchronizing<span class="w"> </span>SCSI<span class="w"> </span>cache
-<span class="o">[</span><span class="w">    </span><span class="m">3</span>.761655<span class="o">]</span><span class="w"> </span>reboot:<span class="w"> </span>Restarting<span class="w"> </span>system<span class="w"> </span>with<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="s1">'dm-verity device corrupted'</span><span class="w"> </span><span class="c1">##触发重启</span>
-</pre></div>
-</div>
-<p><strong>如何关闭dm-verity</strong></p>
-<p>由于应用了dm-verity，系统rootfs会受到写保护限制，对于开发者在线调试带来一定困难。当开发者在调试环境下希望关闭dm-verity时，可通过修改uboot下的安全启动判断代码，让系统强制进入非安全启动模式来实现。</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">///file：~/uboot/cmd/avb_helper.c</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">do_hb_avb_verify_boot</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">cmd_tbl</span><span class="w"> </span><span class="o">*</span><span class="n">cmdtp</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">flag</span><span class="p">,</span>
-<span class="w">         </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">     </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">slot_suffix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
-<span class="w">     </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">bootdev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="w">     </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">bootintf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-
-<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="k">return</span><span class="w"> </span><span class="n">CMD_RET_USAGE</span><span class="p">;</span>
-<span class="w">     </span><span class="p">}</span>
-<span class="w">     </span><span class="n">bootintf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
-<span class="w">     </span><span class="n">bootdev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="w">     </span><span class="n">slot_suffix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
-<span class="w">     </span><span class="n">debug</span><span class="p">(</span><span class="s">"bootinterface: %s, bootdev:%s, slot_suffix = %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">bootintf</span><span class="p">,</span><span class="w"> </span><span class="n">bootdev</span><span class="p">,</span><span class="w"> </span><span class="n">slot_suffix</span><span class="p">);</span>
-
-<span class="w">    </span><span class="c1">//if (hb_check_secure()) {</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//此处直接跳过secure boot 分支，强制走非avb的启动分支</span>
-<span class="w">         </span><span class="n">debug</span><span class="p">(</span><span class="s">"start to verify boot</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">         </span><span class="n">hb_avb_verify_boot</span><span class="p">(</span><span class="n">bootintf</span><span class="p">,</span><span class="w"> </span><span class="n">bootdev</span><span class="p">,</span><span class="w"> </span><span class="n">slot_suffix</span><span class="p">);</span>
-
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="n">debug</span><span class="p">(</span><span class="s">"skip verify boot partition</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">         </span><span class="n">hb_non_secure_boot</span><span class="p">(</span><span class="n">bootintf</span><span class="p">,</span><span class="w"> </span><span class="n">bootdev</span><span class="p">,</span><span class="w"> </span><span class="n">slot_suffix</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
 </section>
 
 

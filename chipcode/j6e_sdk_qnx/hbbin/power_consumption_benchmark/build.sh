@@ -31,24 +31,23 @@ else
     exit 1
 fi
 
-if command -v 7z &> /dev/null; then
+if command -v tar &> /dev/null; then
+	MODULE_TARGET="$MODULE_OUT_DIR/power_consumption_benchmark_tool.tar.gz"
+	if [ -f $MODULE_TARGET ]; then
+		rm -rf $MODULE_TARGET
+	fi
+	tar -czvf $MODULE_TARGET -C $MODULE_CUR_DIR/src/ .
+elif command -v 7z &> /dev/null; then
 	MODULE_TARGET="$MODULE_OUT_DIR/power_consumption_benchmark_tool.7z"
 	if [ -f $MODULE_TARGET ]; then
 		rm -rf $MODULE_TARGET
 	fi
 	7z a $MODULE_TARGET $MODULE_CUR_DIR/src/*
-elif command -v tar &> /dev/null; then
-	MODULE_TARGET="$MODULE_OUT_DIR/power_consumption_benchmark_tool.tar.gz"
-	if [ -f $MODULE_TARGET ]; then
-		rm -rf $MODULE_TARGET
-	fi
-	tar -czvf $MODULE_TARGET $MODULE_CUR_DIR/src/*
 else
 	echo "7z and tar command not found!"
 	exit 1
 fi
 
-	# deb vdsploading
 if [ ! -d "${SRC_INSTALL_DIR}/tools/cpu_load_tool/" ];then
 	mkdir -p ${SRC_INSTALL_DIR}/tools/cpu_load_tool/
 fi

@@ -50,6 +50,39 @@ config IORETENTION
 	default y
 	help
 		Support ddr ioretention
+
+config SSMOD
+	bool "enable ssmod"
+	default n
+	help
+		Enable ssmod
+
+config SSMOD_DOWNSPREAD
+	bool "ssmod is down spread or center spread"
+	default y
+	depends on SSMOD
+	help
+		SSMOD is down spread or center spread
+
+
+config SSMOD_DIV
+	hex "Modulation Rate of ssmod"
+	range 0 0x3f
+	default 1
+	depends on SSMOD
+	help
+		MR = CLK / (DIV * 128), set div to 0 will disable ssmod.
+
+
+config SSMOD_SPREAD
+	hex "Define Modulation Amplitude, Max val is 0x1F."
+	range 0 0x1f
+	default 0xa
+	depends on SSMOD
+	help
+		Modulation Amplitude = spread * 0.1%, set spread to 0 will disable ssmod.
+		e.g spread = 0.1, Amplitude = 1 * 0.1% = 0.1%
+
 endmenu
 
 menu "DDR Debug"
@@ -120,5 +153,29 @@ config TRAIN_MSG_LOG_LEVEL
 		0 means FIRMWARE_COMPLETE, e.g Firmware completion messages only
 		1 means DETAILED_DEBUG
 		2 means MAX_DETAILED_DEBUG
+
+config DDR_CHECK
+	bool "whether check ddr"
+	default n
+	help
+		Check whole ddr when caller want to check ddr
+
+config DDR_CHECK_MAX_FAIL_CNT
+	int "max fail count of ddr check"
+	depends on DDR_CHECK
+	range 1 15
+	default 3
+	help
+		Max fail count of ddr check, if exceed this count, system will
+		call callback function to handle this error.
+
+config DDR_CHECK_RANGE_NUM
+	int "Divide the memory space into N parts for detection"
+	depends on DDR_CHECK
+	range 1 128
+	default 16
+	help
+		Divide the memory space into N partitions for detection.
+		A partition is aligned to 1MB.
 endmenu
 

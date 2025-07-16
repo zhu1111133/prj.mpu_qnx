@@ -4,6 +4,8 @@ echo "Build timesync package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 TARGET_COMP_DIR="../../system/timesync"
 
 
@@ -26,11 +28,8 @@ function clean() {
 function build_all() {
 	# options
 	echo "Start building all ..."
-	export BUILD_OPTIONS="-experimental"
 	
-	set -e -o pipefail
-	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	vrte_build_module $OUT_DIR $BUILD_OPTIONS
 }
 
 function post_build() {
@@ -39,6 +38,7 @@ function post_build() {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/timesync/etc
 
     cp -rf ${OUT_DIR}/_bin_qnx8_$RB_TARGET_ARCHITECTURE/opt/app/timesync/bin/* ${RB_INSTALL_PATH}/opt/app/timesync/bin
+	cp -rf ${OUT_DIR}/_bin_qnx8_$RB_TARGET_ARCHITECTURE/lib/* ${RB_INSTALL_PATH}/opt/app/lib
 }
 
 setup_env

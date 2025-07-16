@@ -61,11 +61,7 @@ function build_dtb_all () {
 	if [ "$HR_BASE_BOARD_TYPE" = "zeekr" ]; then
 		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6m-zeekrA.dts
 		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6m-zeekrB.dts
-	else
-		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-midtrimA.dts
-		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6e-midtrimB.dts
-		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6m-midtrimA.dts
-		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6m-midtrimB.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6m-zeekrD.dts
 	fi
 }
 

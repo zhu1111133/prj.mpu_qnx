@@ -46,7 +46,7 @@
   
   
   
-    <title>4.5. IDU配置文件</title>
+    <title>4.6. IDU配置文件</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="4.6. 调试方法" href="j6_media_debug_display_debug_file_zh_CN.html" />
-    <link rel="prev" title="4.4. IDU诊断功能" href="j6_media_debug_display_diagnose_function_zh_CN.html" />
+    <link rel="next" title="4.7. 调试方法" href="j6_media_debug_display_debug_file_zh_CN.html" />
+    <link rel="prev" title="4.5. 加串器诊断功能" href="j6_media_debug_display_serial_diag_function_zh_CN.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 4.5. IDU配置文件 </span>
+          <span class="md-header-nav__topic"> 4.6. IDU配置文件 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -273,26 +273,33 @@
     <li class="md-nav__item">
     
     
-    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.5. IDU配置文件 </label>
+      <a href="j6_media_debug_display_serial_diag_function_zh_CN.html" class="md-nav__link">4.5. 加串器诊断功能</a>
+      
     
-      <a href="#" class="md-nav__link md-nav__link--active">4.5. IDU配置文件</a>
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.6. IDU配置文件 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">4.6. IDU配置文件</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" class="md-nav__link">4.5. IDU配置文件</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" class="md-nav__link">4.6. IDU配置文件</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.5.1. 关于timing配置的说明</a>
+        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.5.2. 关于通道的配置说明</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.5.3. 关于输出的配置</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.5.4. IDU详细配置说明</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
         </li>
-        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.5.5. 关于绑定场景vpm配置文件说明</a>
+        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
         </li></ul>
             </nav>
         </li>
@@ -302,35 +309,35 @@
     <li class="md-nav__item">
     
     
-      <a href="#timing" class="md-nav__link">4.5.1. 关于timing配置的说明</a>
+      <a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">4.5.2. 关于通道的配置说明</a>
+      <a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id3" class="md-nav__link">4.5.3. 关于输出的配置</a>
+      <a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id4" class="md-nav__link">4.5.4. IDU详细配置说明</a>
+      <a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#vpm" class="md-nav__link">4.5.5. 关于绑定场景vpm配置文件说明</a>
+      <a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
       
     
     </li></ul>
@@ -339,7 +346,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_media_debug_display_debug_file_zh_CN.html" class="md-nav__link">4.6. 调试方法</a>
+      <a href="j6_media_debug_display_debug_file_zh_CN.html" class="md-nav__link">4.7. 调试方法</a>
       
     
     </li></ul>
@@ -406,6 +413,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -445,17 +459,17 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" class="md-nav__link">4.5. IDU配置文件</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" class="md-nav__link">4.6. IDU配置文件</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.5.1. 关于timing配置的说明</a>
+        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.5.2. 关于通道的配置说明</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.5.3. 关于输出的配置</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.5.4. IDU详细配置说明</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
         </li>
-        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.5.5. 关于绑定场景vpm配置文件说明</a>
+        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
         </li></ul>
             </nav>
         </li>
@@ -469,7 +483,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="idu">
-<h1 id="j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root"><span class="section-number">4.5. </span>IDU配置文件<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root"><span class="section-number">4.6. </span>IDU配置文件<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-config-file-zh-cn--page-root" title="Link to this heading">¶</a></h1>
 <p>IDU配置文件如下，包含节点”idu0”和”idu1”，当只需要使用一个IDU时，可删除另外一个节点。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
 <span class="w">     </span><span class="s2">"idu0"</span>:
@@ -978,7 +992,7 @@
 </pre></div>
 </div>
 <section id="timing">
-<span id="id1"></span><h2 id="timing"><span class="section-number">4.5.1. </span>关于timing配置的说明<a class="headerlink" href="#timing" title="Link to this heading">¶</a></h2>
+<span id="id1"></span><h2 id="timing"><span class="section-number">4.6.1. </span>关于timing配置的说明<a class="headerlink" href="#timing" title="Link to this heading">¶</a></h2>
 <p>目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公示计算blanking的大小。
 | fps=pclk*1000000/((hfp+hbp+width)*(height+vfp+vbp))
 | 1080P@30fps的参考timing配置如下</p>
@@ -1015,7 +1029,7 @@
 </div>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">4.5.2. </span>关于通道的配置说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">4.6.2. </span>关于通道的配置说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>通道优先级(“pri”字段)</p>
 <p>强烈推荐按照以上配置文件中的默认值进行配置。不能有两个图层具有相同的优先级（即使在另外一个图层不使能的情况下也会影响当前图层显示，显示硬件IP决定）</p>
@@ -1032,7 +1046,7 @@
 </ul>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">4.5.3. </span>关于输出的配置<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">4.6.3. </span>关于输出的配置<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>output_mode：0表示默认MIPI CSI输出，1表示MIPI DSI输出</p></li>
 <li><p>out_format：默认配置成0，自动根据MIPI CSI TX的datatype或MIPI DSI的color coding配置不同的输出格式</p></li>
@@ -1040,11 +1054,11 @@
 </ul>
 </section>
 <section id="id4">
-<h2 id="id4"><span class="section-number">4.5.4. </span>IDU详细配置说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h2 id="id4"><span class="section-number">4.6.4. </span>IDU详细配置说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>更多详细配置参考： <a class="reference internal" href="../../api/media_api/api_media_display.html#idu-config-description"><span class="std std-ref">显示子系统配置文件说明</span></a></p>
 </section>
 <section id="vpm">
-<h2 id="vpm"><span class="section-number">4.5.5. </span>关于绑定场景vpm配置文件说明<a class="headerlink" href="#vpm" title="Link to this heading">¶</a></h2>
+<h2 id="vpm"><span class="section-number">4.6.5. </span>关于绑定场景vpm配置文件说明<a class="headerlink" href="#vpm" title="Link to this heading">¶</a></h2>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
 <span class="w">        </span><span class="s2">"pipeline0"</span>:<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span><span class="s2">"bind"</span>:<span class="w"> </span><span class="o">[</span>
@@ -1171,7 +1185,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_media_debug_display_diagnose_function_zh_CN.html" title="4.4. IDU诊断功能"
+            <a href="j6_media_debug_display_serial_diag_function_zh_CN.html" title="4.5. 加串器诊断功能"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1180,17 +1194,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4.4. </span>IDU诊断功能 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4.5. </span>加串器诊断功能 </span>
               </div>
             </a>
           
           
-            <a href="j6_media_debug_display_debug_file_zh_CN.html" title="4.6. 调试方法"
+            <a href="j6_media_debug_display_debug_file_zh_CN.html" title="4.7. 调试方法"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4.6. </span>调试方法 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4.7. </span>调试方法 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

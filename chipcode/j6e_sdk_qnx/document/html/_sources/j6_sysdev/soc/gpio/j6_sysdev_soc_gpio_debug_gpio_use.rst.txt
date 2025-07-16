@@ -3,7 +3,7 @@
 GPIO使用
 ===========
 
-J6X Acore芯片内中共有3个sys有gpio设备，分别是peri, cam和video，每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。
+J6X Acore芯片中共有3个sys有gpio设备，分别是peri，cam和video，每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。
 
 
 .. image:: ./media/gpio_devs.png
@@ -63,17 +63,19 @@ gpio中断相关
 
    int32_t gpio_irq_status(uint32_t gpio);
 
-   int32_t gpio_irq_register(uint32_t gpio_num, int mode, void *(*handle)(void *), void *__arg);
+   int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), void *__arg);
+
+   void gpio_irq_unregister(uint32_t gpio_num, uint32_t index);
 
 direction
 ^^^^^^^^^^^^
 
-其中direction表示gpio端口的方向， value表示端口方向（0-output， 1-input）。
+其中direction表示gpio端口的方向（0-output， 1-input）。
 
 value
 ^^^^^^^^
 
-当设置dir为in时，value表示输入的值(0-低，1-高)。
+当设置dir为in时，value表示输入的值（0-低，1-高）。
 
 mode
 ^^^^^^^^
@@ -94,6 +96,7 @@ mode
 .. note::
 
    - 扩展io的中断模式只有边沿触发，没有高低电平触发。
+   - gpio_irq_register注册会返回gpio对应的index值，gpio_irq_unregister时需要填入对应的index值
 
 
 扩展gpio芯片
@@ -122,7 +125,7 @@ reset
 中断
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-扩展io的中断引脚需要指定对应的interrupt-parent和interrupts, 这个引脚会在初始化时进行配置。
+扩展io的中断引脚需要指定对应的interrupt-parent和interrupts，这个引脚会在初始化时进行配置。
 
 .. code:: text
 
@@ -228,7 +231,7 @@ use gpio_debug查看gpio_debug的使用说明：
 
 **mux**
 
-代表了gpio的功能，其中0x3代表gpio功能。
+代表了引脚复用的值，其中0x3代表gpio功能。
 
 **cfg**
 

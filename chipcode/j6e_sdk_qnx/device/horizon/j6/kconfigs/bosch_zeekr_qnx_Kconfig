@@ -6,6 +6,8 @@ config HB_COMP_VRTES
     bool "Build package vrtes"
     default y
 
+source "boschadpter/packages/sig_r/Kconfig"
+
 source "boschadpter/packages/vrte/Kconfig"
 
 source "boschadpter/packages/diag/Kconfig"
@@ -33,6 +35,8 @@ source "boschadpter/packages/hwmonitor/Kconfig"
 source "boschadpter/packages/dvdiag/Kconfig"
 
 source "boschadpter/packages/camera/Kconfig"
+
+source "boschadpter/packages/cameraupdate/Kconfig"
 
 endmenu
 

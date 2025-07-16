@@ -175,7 +175,7 @@ IEMB数据DT: 0x1E
 
 由于EMB数据的排布与格式都为SENSOR定制，因此需在Sensor库中增加一个API，用于实现对EMB的解析。
 
-该API及EMB数据结构的定义如下: 位于 hbre/camera库内。
+该API及EMB数据结构的定义如下: 位于 hbre/camsys库内。
 
 ::
 
@@ -493,8 +493,7 @@ EMB DATA信息结构如下：
 
 对于此类EEMB的数据接收，其mipi配置可通过datatype.bit8使能，若使用std中的标准config_index中的EMB配置，可不用配置:
 
-::
-
+.. parsed-literal::
    {
    	"mipi": {
    		"host": {
@@ -508,8 +507,7 @@ EMB DATA信息结构如下：
 
 参见:
 
-::
-
+.. parsed-literal::
    {
    	"cim": {
    	    "output": {
@@ -560,7 +558,7 @@ J6收到的数据就是SENSOR发出的，且接入格式只有数据模式，因
 解析实现
 ^^^^^^^^^^^
 
-参见sensor/dummy/dummy_utility.c内的实现，调用关系有:
+参见hbre/camsys/libcam/src/sensor/dummy/dummy_utility.c内的实现，调用关系有:
 
 ::
 
@@ -607,7 +605,7 @@ J6收到的数据就是SENSOR发出的，且接入格式只有数据模式，因
 
 对于此类嵌入数据类型的IEMB，其serdes及MIPI配置不用特别配置，但CIM需相应配置，使能解析:
 
-::
+.. parsed-literal::
 
    {
    	"cim": {
@@ -624,8 +622,6 @@ J6收到的数据就是SENSOR发出的，且接入格式只有数据模式，因
    }
 
 
-.. note::
-   上述通过dummy实现的解析使用参见下文测试CASE。
 
 总结
 -------

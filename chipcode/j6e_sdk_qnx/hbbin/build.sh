@@ -22,36 +22,53 @@ function mk_fpt
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
 	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-	    if [ -n "${RB_CUSTOMER_NAME}" ]; then
+		if [ -n "${HR_BASE_BOARD_TYPE}" ]; then
 			PRJ_ROOT_DIR_XX="${SRC_HBBIN_DIR%/*/*/*}"
 			PRJ_ROOT_DIR_XX="$(realpath "${PRJ_ROOT_DIR_XX}")"
-			if [[ "$RB_CUSTOMER_NAME" == *_qnx ]]; then
-			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME%_qnx}"
-			else
-			    RB_CUSTOMER_FOLDER="${RB_CUSTOMER_NAME}"
+			RB_CUSTOMER_NAME_L="${HR_BASE_BOARD_TYPE}"
+			if [ "${RB_CUSTOMER_NAME_L}" = "midtrim" ]; then
+				if [ -n "${RB_CUSTOMER_NAME}" ]; then
+					RB_CUSTOMER_NAME_L="${RB_CUSTOMER_NAME}"
+				else
+					RB_CUSTOMER_NAME_L="jetour"
+				fi
 			fi
-			echo "RB_CUSTOMER_NAME: ${RB_CUSTOMER_NAME}"
+			if [[ "$RB_CUSTOMER_NAME_L" == *_qnx ]]; then
+				RB_CUSTOMER_NAME_L="${RB_CUSTOMER_NAME_L%_qnx}"
+			fi
+			echo "RB_CUSTOMER_NAME: ${RB_CUSTOMER_NAME_L}"
 			DEST_PATH="${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg"
-			FILE_PATH="${PRJ_ROOT_DIR_XX}/system/security/${RB_CUSTOMER_FOLDER}/kms_sign_scripts/flash_key_kms.pkg"
-            if [ -e "$FILE_PATH" ]; then
-			    echo "flash pub key copyed for:${RB_CUSTOMER_FOLDER}"
+			FILE_PATH="${PRJ_ROOT_DIR_XX}/system/security/${RB_CUSTOMER_NAME_L}/kms_sign_scripts/flash_key_kms.pkg"
+			if [ -e "$FILE_PATH" ]; then
+				echo "flash pub key copyed for:${RB_CUSTOMER_NAME_L}"
 				echo "flash pub key file src:${FILE_PATH} "
 				echo "flash pub key file dest:${DEST_PATH} "
-                cp ${FILE_PATH} ${DEST_PATH}
-            else
-                echo "flash pub key no exit: ${FILE_PATH}"
+				cp ${FILE_PATH} ${DEST_PATH}
+			else
+				echo "flash pub key no exit: ${FILE_PATH}"
 				exit 1;
-            fi
-        else
-            echo "No customer specified when copy ser flash pub key"
+			fi
+		else
+			echo "No customer specified when copy ser flash pub key"
 			exit 1;
-        fi
+		fi
 		cp ${SRC_HBBIN_DIR}/fpt/flash_key_kms.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
 	else
 		cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
 	fi
 	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_nose.pkg
 	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_se.pkg
+	cp ${TARGET_DEPLOY_DIR}/fpt/mx25/xspicp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_nose_mx25.pkg
+	cp ${TARGET_DEPLOY_DIR}/fpt/mx25/xspicp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_se_mx25.pkg
+
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		python3 ${SRC_HBBIN_DIR}/fpt/gen_fpt.py -f ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/fpt.json
+		python3 ${SRC_HBBIN_DIR}/fpt/gen_fpt.py -f ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/fpt_nose.json
+		if [ "${PART_MISC_ENC_MODE}" = "fips" ]; then
+			python3 ${SRC_HBBIN_DIR}/fpt/gen_fpt.py -f ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/fpt_mx25.json
+			python3 ${SRC_HBBIN_DIR}/fpt/gen_fpt.py -f ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/fpt_nose_mx25.json
+		fi
+	fi
 }
 
 function mk_bl31
@@ -94,7 +111,7 @@ function mk_hsm
 
 function mk_keyimage
 {
-	if [ "${PART_SBL_ENCRYPT_TYPE}" = "aes256" ]; then
+	if [ "${PART_MISC_ENC_MODE}" = "fips" ]; then
 		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.json
 		cp ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/out/keyimage.bin ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/keyimage.bin
 		${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.sh debug recovery ${SRC_HOBOT_TOOLS_DIR}/keyimage_tools/key_image.json

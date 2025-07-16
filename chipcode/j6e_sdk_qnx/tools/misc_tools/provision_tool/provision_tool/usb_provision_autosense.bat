@@ -27,6 +27,7 @@ if "%adb_found%"=="true" (
 	ping -n 1 127.0.0.1 >nul
 	echo "keep-autosense-reset"
 	adb -s %1 shell provision_tool --keep-autosense-reset
+	adb -s %1 shell reboot
 	ping -n 10 127.0.0.1 >nul
 	call :adb_detect %1
 	if "%adb_found%"=="true" (

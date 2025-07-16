@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0+
 /*
- * Robert Bosch Midtrim A Development Board device tree
+ * Robert Bosch Zeekr B Development Board device tree
  *
- * Copyright (C) 2024 Robert Bosch.
+ * Copyright (C) 2025 Robert Bosch.
  */
 
 #include "hobot-j6e-soc.dtsi"
 
 / {
-	model = "Robert Bosch Midtrim A Development Board";
+	model = "Robert Bosch Zeekr B Development Board";
 	compatible = "hobot,j6m-zeekrB";
 
 	soc: soc {
@@ -28,11 +28,11 @@
 };
 
 &hobot_pcie_rc0 {
-	status = "okay";
+	status = "disabled";
 };
 
 &hobot_pcie_ep0 {
-	status = "okay";
+	status = "disabled";
 };
 
 &hsis0 {
@@ -41,11 +41,11 @@
 };
 
 &eth1 {
-	status = "okay";
+	status = "disabled";
 };
 
 &mmc0 {
-	status = "okay";
+	status = "disabled";
 };
 
 &ufs {

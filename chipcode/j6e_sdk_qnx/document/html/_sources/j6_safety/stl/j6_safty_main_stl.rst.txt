@@ -77,10 +77,10 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 在运行阶段，FCHM正在工作，将继续监控SOC的安全性。如果IP发生FuSa错误，IP STL可以实时报告事件。IP STL定期安全自检案例在运行阶段发现FuSa错误，也可以实时报告事件。
 
 
-.. 客户集成Main Safety sample代码示例
-.. ---------------------------------------
+客户集成Main Safety sample代码示例
+---------------------------------------
 
-.. :doc:`请参考diagnose sample <../../sample_doc/platform_samples/sample_doc_platform_samples_diagnose_sample>`
+:doc:`请参考diagnose sample <../../sample_doc/platform_samples/sample_doc_platform_samples_diagnose_sample>`
 
 
 错误上报
@@ -177,7 +177,7 @@ J6X A-Core用户空间的用户进程如果需要进行诊断上报，只需要�
 	 * @ASIL{B}
 	 * @brief Report event
 	 *
-	 * @param[in] module_id:(range: 0x0FFF - 0xFFFF)
+	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
 	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
 	 * @param[out] None
@@ -200,7 +200,7 @@ J6X A-Core用户空间的用户进程如果需要进行诊断上报，只需要�
 	 * @ASIL{B}
 	 * @brief Report event with payload
 	 *
-	 * @param[in] module_id:(range: 0x0FFF - 0xFFFF)
+	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
 	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
 	 * @param[in] payload: payload info

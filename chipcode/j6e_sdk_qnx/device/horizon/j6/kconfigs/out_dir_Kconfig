@@ -85,30 +85,35 @@ config DEPLOY_APPSDK_DIR
 	string "AppSDK middle output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/AppSDK"
 
-config DEPLOY_ASW_DIR
-	string
-	string "asw output dir" if ADVANCE
-	default "${TARGET_DEPLOY_DIR}/asw"
-
 config DEPLOY_BSW_DIR
 	string
-	string "bsw output dir" if ADVANCE
+	string "bosch bsw output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/opt"
+
+config DEPLOY_ASW_DIR
+	string
+	string "bosch asw output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/asw"
+
+config DEPLOY_SYS_PARAM_DIR
+	string
+	string "bosch sys_param output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/parameter"
 
 config DEPLOY_FIRMWARE_DIR
 	string
-	string "firmware output dir" if ADVANCE
+	string "bosch firmware output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/firmware"
 
 config DEPLOY_LOG_DIR
 	string
-	string "log output dir" if ADVANCE
+	string "bosch log output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/log"
 
-config DEPLOY_SYS_PARAM_DIR
+config DEPLOY_CERTIFICATE_DIR
 	string
-	string "sys_param output dir" if ADVANCE
-	default "${TARGET_DEPLOY_DIR}/sys_param"
+	string "bosch certificate  output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/certificate"
 
 config TARGET_PRODUCT_DIR
 	string
@@ -124,6 +129,11 @@ config PRODUCT_OTA_DIR
 	string
 	string "ota output dir" if ADVANCE
 	default "${TARGET_PRODUCT_DIR}/ota_packages"
+
+config OTA_TOOLS_DIR
+	string
+	string "ota tools dir" if ADVANCE
+	default "${PRODUCT_IMAGE_DIR}/ota_tools"
 
 config PRODUCT_DEB_DIR
 	string

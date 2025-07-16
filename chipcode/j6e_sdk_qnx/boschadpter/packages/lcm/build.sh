@@ -4,6 +4,8 @@ echo "Build STM package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 TARGET_COMP_DIR="../../system/lcm"
 
 function setup_env() 
@@ -43,11 +45,7 @@ function build_all()
         rm -rf $OUT_DIR/
     fi
     # options
-    export BUILD_OPTIONS="-experimental"
-
-    set -e -o pipefail
-
-    vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+    vrte_build_module $OUT_DIR $BUILD_OPTIONS
 }
 
 function clean()

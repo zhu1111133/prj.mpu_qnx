@@ -12,10 +12,14 @@ INCS += -I$(TOP_PATH)/bsp_project/driver/timesync
 LDFLAGS += -Wl,--whole-archive -l$(BNAME) -Wl,--no-whole-archive
 
 ifeq ("$(VDSP_TARGET_TEST_CASE)","yes")
-DIRS += $(shell find $(TOP_PATH)/test -type d)
-INCS += -I$(TOP_PATH)/test
-INCS += -I$(TOP_PATH)/test/inc
-INCS += -I$(TOP_PATH)/test/autotest/flip_ivp_test
+VDSP_TC_PATH ?= $(TOP_PATH)/test
+REALPATH_TOP_PATH:=$(realpath $(TOP_PATH))
+REALPATH_VDSP_TC_PATH:=$(realpath $(VDSP_TC_PATH))
+VDSP_TC_PATH:=$(REALPATH_TOP_PATH)/$(shell realpath --relative-to=$(REALPATH_TOP_PATH) $(REALPATH_VDSP_TC_PATH))
+DIRS += $(shell find $(VDSP_TC_PATH) -type d)
+INCS += -I$(VDSP_TC_PATH)
+INCS += -I$(VDSP_TC_PATH)/inc
+INCS += -I$(VDSP_TC_PATH)/autotest/flip_ivp_test
 INCS += -I$(TOP_PATH)/external
 INCS += -I$(TOP_PATH)/external/libxi/include
 INCS += -I$(TOP_PATH)/external/libxi_ref/include

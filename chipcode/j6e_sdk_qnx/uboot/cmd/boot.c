@@ -13,6 +13,10 @@
 #ifdef CONFIG_HOBOT_J6
 #include <linux/arm-smccc.h>
 #endif
+#ifdef CONFIG_HB_SEC_ENHANCE
+#include <hb_sec_boot.h>
+#endif
+
 #ifdef CONFIG_BOOTSTAGE_REPORT
 #include <bootstage.h>
 #endif
@@ -95,6 +99,9 @@ int do_go_hbqnx(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
 	bootstage_mark_name(BOOTSTAGE_ID_BOOTM_HANDOFF, "start_qnx");
 #ifdef CONFIG_BOOTSTAGE_REPORT
 	bootstage_report();
+#endif
+#ifdef CONFIG_HB_SEC_ENHANCE
+	hb_board_prep_os();
 #endif
 	printf ("\n## Starting QNX at 0x%08lX ...\n", addr);
 	rc = do_go_exec ((void *)addr, argc - 1, argv + 1);

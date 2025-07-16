@@ -1,48 +1,36 @@
 {
     "SBL_recovery": {
-		"components":["${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k"],
-		"post_cmd":[],
+		"components":[],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r.img"
+		],
+		"depends": ["SBL"],
         "medium": "nor",
         "fs_type": null,
         "load_addr": "0x0cd97400",
         "entry_addr": "0x0cd97400",
-        "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
-        "part_type": "PERMANENT",
-        "magic": "HSBL",
-        "size": "512k"
-    },
-    "SBL_recovery_midtrim": {
-		"components":["${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k"],
-        "raw_img_list":[
-            "${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:512k:J6E_Matrix_V1.1",
-            "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6E_Midtrim_A",
-            "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6E_Midtrim_B",
-            "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6M_Midtrim_A",
-            "${TARGET_DEPLOY_DIR}/sbl/middletrim_rpu_sbl.bin:512k:J6M_Midtrim_B"
-        ],
-		"post_cmd":[],
-        "medium": "nor",
-        "fs_type": null,
-        "load_addr": "0x0cd97400",
-        "entry_addr": "0x0cd97400",
-        "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
         "part_type": "PERMANENT",
         "magic": "HSBL",
         "size": "512k"
     },
     "SBL_recovery_zeekr": {
-		"components":["${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k"],
-        "raw_img_list":[
-            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_A",
-            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl.bin:512k:J6M_Zeekr_B"
+        "components": ["${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl_recovery.bin:512k"],
+        "raw_img_list": [
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl_recovery.bin:512k:J6M_Zeekr_A",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl_recovery.bin:512k:J6M_Zeekr_B",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl_recovery.bin:512k:J6M_Zeekr_C",
+            "${TARGET_DEPLOY_DIR}/sbl/rpu_zeekr_cc1e_sbl_recovery.bin:512k:J6M_Zeekr_D"
         ],
-		"post_cmd":[],
+        "post_cmd": [
+            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img ${PART_BUILD_WITH_KMS_KEYS}"
+        ],
+        "keys": ["${PART_MISC_ENC_MODE}"],
         "medium": "nor",
         "fs_type": null,
         "load_addr": "0x0cd97400",
         "entry_addr": "0x0cd97400",
-        "encrypt_type": "${PART_SBL_ENCRYPT_TYPE}",
         "part_type": "PERMANENT",
+        "multi_img": true,
         "magic": "HSBL",
         "size": "512k"
     }

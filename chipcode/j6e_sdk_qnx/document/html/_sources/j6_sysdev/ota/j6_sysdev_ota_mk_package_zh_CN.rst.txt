@@ -80,7 +80,7 @@ OTA 制作普通升级包
         Generate OTA package by source dir or img_packages.
         <pack_type>: middleware, app, sys, full ... etc.
         <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/" or "./ota_pack_tool.sh -c app -d /root/app/app.img".
+        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/" 
         (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
 
     # 将app目录下的文件制作成app.img，并生成app.zip

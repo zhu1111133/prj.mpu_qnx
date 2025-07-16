@@ -71,7 +71,7 @@ misc （AB状态机）
 区域分配
 ^^^^^^^^
 
-地平线使用andriod AB机制来应用AB系统，下面的信息都是对于该机制的部分原理介绍，详细原理请参考：https://source.android.google.cn/docs/core/ota?hl=zh-cn
+地平线使用andriod AB机制来应用AB系统，下面的信息都是对于该机制的部分原理介绍，详细原理请参考：https://source.android.com/docs/core/ota/
 
 bootloader_message_ab 总共占4K：
 其中AB使用的bootloader_control 位于struct bootloader_message_ab->slot_suffix处，占32个字节。
@@ -303,7 +303,7 @@ OTA版本校验
 -  OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。
 -  升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。
 
-注：如果用户拥有root权限，可通过修改 echo 20 > /etc/version来临时解锁降级的能力。
+注：如果用户拥有root权限，可通过修改 echo 20200101-0101 > /userdata/version来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。
 
 分区校验
 ~~~~~~~~~~~

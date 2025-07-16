@@ -24,7 +24,7 @@ FuSa诊断软件架构概述
    :alt:
 
 J6X FuSa故障诊断驱动模块是功能安全执行者，与功能安全硬件配合来保障J6X SOC的功能安全目标，J6X
-FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Safety Testlib Lib（以下简称，STL）。其描述分别如下：
+FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Safety Testlib Library（以下简称，STL）。其描述分别如下：
 
 （1）Acore功能安全软件：作为Acore的功能安全中枢，实现Acore功能安全框架功能；
 
@@ -182,9 +182,9 @@ Acore功能安全软件主要由以下5部分组成：
 
 （3）AFCHM驱动：由A_FCHM与L2_FCHM驱动组成，是J6X Acore硬件IP FuSa错误信号收集模块；
 
-（4）Acore心跳驱动：Acore-MCU心跳模块，用于监控Acore软件系统稳定性；
+（4）Acore心跳驱动：Acore-MCU心跳模块，用于监控Acore软件系统稳定性，:doc:`具体内容请参考1.8.2.2章节 <./j6_safty_stl_monitor>`
 
-（5）IP STL：IP Safety Testlib Lib，IP FuSa软件功能的执行单元。
+（5）IP STL：IP Safety Testlib Library，IP FuSa软件功能的执行单元。
 
 .. image:: ./media/3-4-1-AcoreFuSa.jpg
    :align: center

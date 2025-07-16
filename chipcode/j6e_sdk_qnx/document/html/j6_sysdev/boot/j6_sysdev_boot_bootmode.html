@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -360,63 +360,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -454,6 +468,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -555,7 +576,6 @@
 <img alt="../../_images/boot.drawio.png" src="../../_images/boot.drawio.png"/>
 <p>以上是J6X的启动流程图。</p>
 <p>如上图所示，J6X在冷启动时，经过BootROM，进而一步步启动各个镜像。</p>
-<p>当休眠唤醒Secondary Core启动时，不需要经过BootROM，支持从内部Sram已有的代码中直接启动。</p>
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">5.1.2. </span>支持的启动模式<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
@@ -564,7 +584,7 @@
 <h3 id="matrix"><span class="section-number">5.1.2.1. </span>Matrix 板情况<a class="headerlink" href="#matrix" title="Link to this heading">¶</a></h3>
 <p>J6X Matrix板上的strap pin可以通过拨码开关和bootstrap跳线来切换，如下图所示：</p>
 <p>拨码开关：</p>
-<img alt="../../_images/image2.jpeg" src="../../_images/image2.jpeg"/>
+<img alt="../../_images/image23.jpeg" src="../../_images/image23.jpeg"/>
 <p>​​bootstrap实物图：</p>
 <img alt="../../_images/bootstrap.jpeg" src="../../_images/bootstrap.jpeg"/>
 <p>​​bootstrap原理图：</p>

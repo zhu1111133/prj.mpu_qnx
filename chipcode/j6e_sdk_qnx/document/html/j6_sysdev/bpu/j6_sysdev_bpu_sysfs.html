@@ -46,7 +46,7 @@
   
   
   
-    <title>13.1. BPU sysfs接口说明</title>
+    <title>14.1. BPU sysfs接口说明</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="14. 存储" href="../storage/index.html" />
-    <link rel="prev" title="13. BPU" href="index.html" />
+    <link rel="next" title="15. 存储" href="../storage/index.html" />
+    <link rel="prev" title="14. BPU" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 13.1. BPU sysfs接口说明 </span>
+          <span class="md-header-nav__topic"> 14.1. BPU sysfs接口说明 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>BPU</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">14. </span>BPU</a></li>
       </ul>
     </div>
   </nav>
@@ -261,55 +261,62 @@
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">14. BPU</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 13.1. BPU sysfs接口说明 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 14.1. BPU sysfs接口说明 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">13.1. BPU sysfs接口说明</a>
+      <a href="#" class="md-nav__link md-nav__link--active">14.1. BPU sysfs接口说明</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">13.1. BPU sysfs接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.1.2. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">13.1.2.1. bpu core 操作说明</a>
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -321,14 +328,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+      <a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">13.1.2. 使用示例</a>
+      <a href="#id1" class="md-nav__link">14.1.2. 使用示例</a>
       
     
     </li></ul>
@@ -339,28 +346,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">16. Board Id</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../power/index.html" class="md-nav__link">17. 电源管理</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
       
     
     </li></ul>
@@ -398,6 +412,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -443,13 +464,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">13.1. BPU sysfs接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.1.2. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">13.1.2.1. bpu core 操作说明</a>
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -465,44 +486,45 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="bpu-sysfs">
-<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root"><span class="section-number">13.1. </span>BPU sysfs接口说明<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root"><span class="section-number">14.1. </span>BPU sysfs接口说明<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>对于J6E芯片请结合实际存在的bpu节点来进行相应的操作。</p>
 </div>
 <section id="sysfs">
-<h2 id="sysfs"><span class="section-number">13.1.1. </span>sysfs节点说明<a class="headerlink" href="#sysfs" title="Link to this heading">¶</a></h2>
+<h2 id="sysfs"><span class="section-number">14.1.1. </span>sysfs节点说明<a class="headerlink" href="#sysfs" title="Link to this heading">¶</a></h2>
 <p>BPU sysfs节点地址：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /sys/devices/system/bpu
 /sys/devices/system/bpu/
-fr-<span class="w">   </span>ratio
-fr-<span class="w">   </span>core_num
-fr-<span class="w">   </span>group
-fr-<span class="w">   </span>users
+   frw   ratio
+   frw   core_num
+   frw   group
+   frw   users
 </pre></div>
 </div>
 <p>各个文件节点可以使用“cat”命令进行获取信息、“echo”命令进行设置；bpu0对应bpu的第一个Core，每个目录内的节点设置如下（以BPU0为例）：</p>
 <ul class="simple">
 <li><p>bpu0目录：</p></li>
 </ul>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /sys/devices/system/bpu/bpu0
 /sys/devices/system/bpu/bpu0/
-fr-<span class="w">   </span>ratio
-fr-<span class="w">   </span>fw_version
-fr-<span class="w">   </span>queue
-fr-<span class="w">   </span>task_time
-fr-<span class="w">   </span>task_running
-fr-<span class="w">   </span>users
-frw<span class="w">   </span>thres
-frw<span class="w">   </span>power_enable
-frw<span class="w">   </span>hotplug
-frw<span class="w">   </span>limit
-frw<span class="w">   </span>hw_prio_en
-frw<span class="w">   </span>hw_debug
-frw<span class="w">   </span>mem_heap_size
-frw<span class="w">   </span>trace
-f-w<span class="w">   </span><span class="nb">test</span>
-frw<span class="w">   </span>use_iommu
+   frw   ratio
+   frw   fw_version
+   frw   queue
+   frw   task_time
+   frw   task_running
+   frw   thres
+   frw   power_enable
+   frw   hotplug
+   frw   users
+   frw   limit
+   frw   hw_prio_en
+   frw   hw_debug
+   frw   fw_debug
+   frw   mem_heap_size
+   frw   trace
+   frw   test
+   frw   use_iommu
 </pre></div>
 </div>
 <ul class="simple">
@@ -524,40 +546,40 @@ frw<span class="w">   </span>use_iommu
 <ul class="simple">
 <li><p>task_time：只读文件，获取该Core上处理过的task任务信息，对应每一个任务有如下子项：</p></li>
 </ul>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/task_time
-<span class="w"> </span>index<span class="w">   </span>id:hwid<span class="w"> </span><span class="nb">type</span><span class="w">    </span>group<span class="w">   </span>prio<span class="w">    </span>s_time<span class="w">  </span>e_time<span class="w">  </span>r_time
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176015</span><span class="w">  </span><span class="m">176015</span><span class="w">  </span>412us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176015</span><span class="w">  </span><span class="m">176016</span><span class="w">  </span>409us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176016</span><span class="w">  </span><span class="m">176016</span><span class="w">  </span>406us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176016</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>410us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>409us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>408us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176018</span><span class="w">  </span>412us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176018</span><span class="w">  </span><span class="m">176018</span><span class="w">  </span>416us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176018</span><span class="w">  </span><span class="m">176019</span><span class="w">  </span>412us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176019</span><span class="w">  </span><span class="m">176019</span><span class="w">  </span>416us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176019</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>409us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>405us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>406us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176021</span><span class="w">  </span>414us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176021</span><span class="w">  </span><span class="m">176021</span><span class="w">  </span>413us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176021</span><span class="w">  </span><span class="m">176022</span><span class="w">  </span>406us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176022</span><span class="w">  </span><span class="m">176022</span><span class="w">  </span>408us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176022</span><span class="w">  </span><span class="m">176023</span><span class="w">  </span>405us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176023</span><span class="w">  </span><span class="m">176023</span><span class="w">  </span>414us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176023</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>415us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176024</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>406us
-<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176024</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>407us
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> cat /sys/devices/system/bpu/bpu0/task_time
+ index   id:hwid type    group   prio    s_time  e_time  r_time
+ 1       1:1     2       0:1441  0       176015  176015  412us
+ 1       1:1     2       0:1441  0       176015  176016  409us
+ 1       1:1     2       0:1441  0       176016  176016  406us
+ 1       1:1     2       0:1441  0       176016  176017  410us
+ 1       1:1     2       0:1441  0       176017  176017  409us
+ 1       1:1     2       0:1441  0       176017  176017  408us
+ 1       1:1     2       0:1441  0       176017  176018  412us
+ 1       1:1     2       0:1441  0       176018  176018  416us
+ 1       1:1     2       0:1441  0       176018  176019  412us
+ 1       1:1     2       0:1441  0       176019  176019  416us
+ 1       1:1     2       0:1441  0       176019  176020  409us
+ 1       1:1     2       0:1441  0       176020  176020  405us
+ 1       1:1     2       0:1441  0       176020  176020  406us
+ 1       1:1     2       0:1441  0       176020  176021  414us
+ 1       1:1     2       0:1441  0       176021  176021  413us
+ 1       1:1     2       0:1441  0       176021  176022  406us
+ 1       1:1     2       0:1441  0       176022  176022  408us
+ 1       1:1     2       0:1441  0       176022  176023  405us
+ 1       1:1     2       0:1441  0       176023  176023  414us
+ 1       1:1     2       0:1441  0       176023  176024  415us
+ 1       1:1     2       0:1441  0       176024  176024  406us
+ 1       1:1     2       0:1441  0       176024  176024  407us
 
--<span class="w">  </span>index<span class="w"> </span>：该任务位于BPU硬件FIFO中的位置。
--<span class="w">  </span>id<span class="w">    </span>：用户设置的中断id。
--<span class="w">  </span>hwid<span class="w">  </span>：底层驱动维护的中断id。
--<span class="w">  </span><span class="nb">type</span><span class="w">  </span>：task对应的类型。
--<span class="w">  </span>group<span class="w"> </span>：用户设置的组id，用户进程号。
--<span class="w">  </span>prio<span class="w">  </span>：任务优先级。
--<span class="w">  </span>s_time：任务处理开始的时间戳。
--<span class="w">  </span>e_time：任务处理结束的时间戳。
--<span class="w">  </span>r_time：任务被处理的总耗时。
+-  index ：该任务位于BPU硬件FIFO中的位置。
+-  id    ：用户设置的中断id。
+-  hwid  ：底层驱动维护的中断id。
+-  type  ：task对应的类型。
+-  group ：用户设置的组id，用户进程号。
+-  prio  ：任务优先级。
+-  s_time：任务处理开始的时间戳。
+-  e_time：任务处理结束的时间戳。
+-  r_time：任务被处理的总耗时。
 </pre></div>
 </div>
 <ul class="simple">
@@ -599,15 +621,15 @@ user<span class="w">            </span>ratio
 </div>
 </section>
 <section id="id1">
-<h2 id="id1"><span class="section-number">13.1.2. </span>使用示例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">14.1.2. </span>使用示例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>下文所有案例均以BPU0为目标，所有命令可以在运行模型应用后执行。</p>
 <section id="bpu-core">
-<h3 id="bpu-core"><span class="section-number">13.1.2.1. </span>bpu core 操作说明<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
+<h3 id="bpu-core"><span class="section-number">14.1.2.1. </span>bpu core 操作说明<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
 <p>执行以下命令：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//打开<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
-<span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
-//关闭<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
-<span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>//打开 BPU Core 0
+echo 1 &gt; /sys/devices/system/bpu/bpu0/power_enable
+//关闭 BPU Core 0
+echo 0 &gt; /sys/devices/system/bpu/bpu0/power_enable
 </pre></div>
 </div>
 </section>
@@ -624,7 +646,7 @@ user<span class="w">            </span>ratio
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="13. BPU"
+            <a href="index.html" title="14. BPU"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -633,17 +655,17 @@ user<span class="w">            </span>ratio
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13. </span>BPU </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">14. </span>BPU </span>
               </div>
             </a>
           
           
-            <a href="../storage/index.html" title="14. 存储"
+            <a href="../storage/index.html" title="15. 存储"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14. </span>存储 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15. </span>存储 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -593,6 +593,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -831,7 +838,7 @@
 <h2 id="id5"><span class="section-number">3.3.1. </span>整体方案<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>J6X
 Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在HSM或OPTEE里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image216.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image217.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -898,7 +905,7 @@ hb_secure_save TA
 <p>hb_st_key_store接口支持将密钥保存到RPMB或OPTEE使用的REEFS，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>。将密钥保存到RPMB或OPTEE使用的REEFS当中时，密钥的内容可以是明文也可以是密文，可以包含签名内容，这些内容会经过KEK加密之后的保存到RPMB或OPTEE使用的REEFS当中，在保存时的头信息当中需要标记加密与签名情况，用以在导入到HSM当中时使用。</p>
 <p>hb_st_key_import接口支持将保存到RPMB或OPTEE使用的REEFS当中的密钥导入到HSM当中，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>。在导入到HSM过程当中，会对于整体使用KEK首先进解密，之后会根据头信息的标记信息对于密钥内容进行处理，之后导入到HSM当中。</p>
 <p>工作流程示意如下：</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image143.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image144.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">3.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
@@ -910,7 +917,7 @@ hb_secure_save TA
 <section id="id8">
 <h3 id="id8"><span class="section-number">3.3.3.2. </span>二级密钥导入<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <p>以下为hb_secure_save TA中实现的将客户密钥导入到HSM与Aes密钥从HSM导出的流程。其中encryptedAeskek是由security_pri_key使用RSAES_PKCS1_V1_5进行加密，其签名由servicePub的私钥使用RSASSA_PKCS1_V1_5_SHA256进行签名。servicePub的签名由root_pub_key的私钥使用RSASSA_PKCS1_V1_5_SHA256进行签名。encryptedkey是由AesKek使用CBC算法，块为16字节的PKCS#7_PADDING，IV为0进行加密，其签名由servicePub的私钥使用RSASSA_PKCS1_V1_5_SHA256进行签名。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image312.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image315.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -962,7 +969,7 @@ hb_secure_save TA
 <section id="hsm">
 <h3 id="hsm"><span class="section-number">3.3.3.3. </span>HSM密钥导出后导入<a class="headerlink" href="#hsm" title="Link to this heading">¶</a></h3>
 <p>以下为hb_secure_save TA中实现的在HSM中使用的密钥从HSM当中导出与导出后导入到HSM的流程。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image123.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image125.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -985,7 +992,7 @@ hb_secure_save TA
 <section id="optee">
 <h2 id="optee"><span class="section-number">3.3.4. </span>OPTEE安全存储方案<a class="headerlink" href="#optee" title="Link to this heading">¶</a></h2>
 <p>使用说明：J6X直接使用开源OPTEE的安全存储方案，用户了解即可，不需要二次开发。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image47.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image46.png"/>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.3.5. </span>密文密钥与一机一密<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
@@ -1196,12 +1203,12 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 </tbody>
 </table>
 <p>如上keyimage中的密钥保存在sdk软件包的build_tools工具目录。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image611.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image613.png"/>
 </section>
 <section id="id16">
 <h2 id="id16"><span class="section-number">3.4.2. </span>打包<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
 <p>地平线发布的sdk中，有打包keyimage的DEMO。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image75.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image79.png"/>
 <section id="id17">
 <h3 id="id17"><span class="section-number">3.4.2.1. </span>软件包介绍<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
@@ -1377,11 +1384,11 @@ ot_tools/keyimage_tools/rsa/RSA_4096_priv_for_securestorageTest.pem</p></td>
 <ol class="arabic simple">
 <li><p>修改如下字段：”KeyCount”: “0xa”，0xa表示当前keyimage里包含10把密钥。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image133.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image134.png"/>
 <ol class="arabic simple" start="2">
 <li><p>key_image.json文件中，诸如”key_material_header_element_1”的配置可参考 <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a> 的密钥属性章节。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image93.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image912.png"/>
 </section>
 <section id="ktk">
 <span id="ktkmanage"></span><h4 id="ktk"><span class="section-number">3.4.2.2.3. </span>ktk管理<a class="headerlink" href="#ktk" title="Link to this heading">¶</a></h4>
@@ -1389,7 +1396,7 @@ ot_tools/keyimage_tools/rsa/RSA_4096_priv_for_securestorageTest.pem</p></td>
 <p>ktk作用：因为keyimage.img包中保存的是用户密钥，所以需要对其进行机密性保护。
 J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护。</p>
 <p>ktk烧录：需要用户在efuse(bank73-bank76)烧录一把128bit的对称密钥，地平线提供ProvisionTool工具进行efuse烧录，后续会提供ProvisionTool使用说明。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image103.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image104.png"/>
 <p>sdk包中的ktk密钥替换。</p>
 <p>替换路径：build_tools/hobot_tools/keys/header_keyimage_sm4.key</p>
 </section>
@@ -1397,7 +1404,7 @@ J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护�
 <section id="id21">
 <h3 id="id21"><span class="section-number">3.4.2.3. </span>打包命令<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <p>密钥替换完成后，可以在图示目录中使用如下步骤重新打包：</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image611.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image613.png"/>
 <p>编译keyimage.bin。
 默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca</p>
 <p>编译命令./key_image.sh debug key_image_oscca.json</p>

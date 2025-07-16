@@ -1,4 +1,3 @@
-
 {
 	"global": {
 		"antirollbackUpdate_host": true,
@@ -9,7 +8,7 @@
 		"AB_part_b": "_b",
 		"BAK_part_bak": "_bak"
 	},
-	"fpt": "fpt_common",
+	"fpt": "fpt_zeekr",
 	"recovery": "recovery_common",
 	"misc": "misc_common",
 	"HB_APDP":"HB_APDP_common",
@@ -32,7 +31,7 @@
 	"uboot": "uboot_common",
 	"vbmeta": "vbmeta_midtrim",
 	"boot": "boot_zeekr",
-	"system": "system_common",
+	"system": "system_midtrim",
 	"basesystem": "basesystem_common",
 	"minidump": "minidump_common",
 	"bsw": "bsw_midtrim",
@@ -40,10 +39,10 @@
 	"sys_param": "sys_param_midtrim",
 	"firmware": "firmware_midtrim",
 	"reserved": "reserved_midtrim",
-	"certificate": "certificate_midtrim",
+	"certificate": "certificate_zeekr",
 	"persist": "persist_midtrim",
 	"ota": "ota_midtrim",
-	"shadowdata": "shadowdata_common",
+	"shadowdata": "shadowdata_midtrim",
 	"userdata": "userdata_midtrim",
 	"calib": "calib_midtrim",
 	"hpa": "hpa_midtrim",

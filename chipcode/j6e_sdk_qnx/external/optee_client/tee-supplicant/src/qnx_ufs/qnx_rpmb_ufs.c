@@ -49,6 +49,7 @@ struct rpmb_req {
 #define RPMB_REQ_DATA(req) ((void *)((struct rpmb_req *)(req) + 1))
 
 #define RPMB_CID_SZ 16
+#define RPMB_HD_NUMBER 4
 
 /* Response to device info request */
 struct rpmb_dev_info {
@@ -368,62 +369,6 @@ static TEEC_Result read_rel_wr_sec_c(uint16_t dev_id, uint8_t *value)
 
 	close(fd);
 	return status;
-}
-
-/*
- * - If --rpmb-cid is given, find the UFS RPMB device number with the specified
- * name, cache the number, copy it to @ndev_id and return true. If not found
- * return false.
- * - If --rpmb-cid is not given, copy @dev_id to @ndev_id and return true.
- */
-static bool remap_rpmb_dev_id(uint16_t dev_id, uint16_t *ndev_id)
-{
-	/* *ndev_id = 4; */
-    /* return true; */
-	static bool found = false;
-	static bool err = false;
-	static uint16_t id = 0;
-	char path[64] = { 0 };
-	struct dirent *dent = NULL;
-	DIR *dir = NULL;
-	int num = 0;
-
-	if (err || found)
-		goto out;
-
-	DMSG("sreq->dev_id = %u\n", dev_id);
-	snprintf(path, sizeof(path), "/dev");
-
-	dir = opendir(path);
-	if (!dir) {
-		EMSG("Could not open /dev");
-		err = true;
-		goto out;
-	}
-
-	while ((dent = readdir(dir))) {
-        if (sscanf(dent->d_name, "hd%d", &num) != 1) {
-            continue;
-        }
-		if (num > UINT16_MAX) {
-			EMSG("Too many UFS devices");
-			err = true;
-			break;
-		}
-		id = (uint16_t)num;
-		printf("RPMB device UFS is at /dev/hd%d\n", id);
-		found = true;
-		break;
-	}
-
-	closedir(dir);
-
-	if (!found)
-		err = true;
-out:
-	if (found)
-		*ndev_id = id;
-	return found;
 }
 
 static void hexdump(void *ptr, int size, int show_ascii, const char *name)
@@ -790,8 +735,8 @@ uint32_t qnx_ufs_rpmb_process_request_unlocked(void *req, size_t req_size,
 	if (req_size < sizeof(*sreq))
 		return TEEC_ERROR_BAD_PARAMETERS;
 
-	if (!remap_rpmb_dev_id(sreq->dev_id, &dev_id))
-		return TEEC_ERROR_ITEM_NOT_FOUND;
+    dev_id = RPMB_HD_NUMBER;
+	IMSG("RPMB device UFS is at /dev/hd%d\n", dev_id);
 
 	switch (sreq->cmd) {
 	case RPMB_CMD_DATA_REQ:

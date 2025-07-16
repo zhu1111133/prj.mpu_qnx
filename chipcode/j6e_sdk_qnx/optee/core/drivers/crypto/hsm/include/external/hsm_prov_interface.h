@@ -41,6 +41,12 @@
 #define HSM_PROV_CMD_SET_MODE 2 /**< hsm fw update auth command */
 
 /*
+ * @def HSM_PROV_CMD_DIS_FAKEMODE
+ * fwupdate ipc command
+ */
+#define HSM_PROV_CMD_DIS_FAKEMODE 3 /**< disable fake efuse */
+
+/*
  * @def HSM FW HSM_UPDATEFW_CMD_REPLY_MASK AUTH CMD
  * fwupdate ipc reply command mask
  */

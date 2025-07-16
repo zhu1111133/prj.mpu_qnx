@@ -39,6 +39,9 @@ struct ddr_sys_para sys_para = {
 	.get_dqsel_config = sys_get_dqsel_config,
 	.sys_parser_adc_func = sys_parser_adc,
 	.sys_get_inline_ecc = sys_set_inline_ecc_config,
+	.sys_get_ssmod = sys_get_ssmod_config,
+	.sys_get_ddr_check_config = sys_get_ddr_check_config,
+	.sys_ddr_check_max_fail_callback = sys_ddr_check_max_fail_callback,
 };
 
 

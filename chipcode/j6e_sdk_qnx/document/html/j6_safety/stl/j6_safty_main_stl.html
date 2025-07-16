@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -291,21 +291,23 @@
         </li>
         <li class="md-nav__item"><a href="#safetylib" class="md-nav__link">1.5.3. Safetylib测试阶段</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.4. 错误上报</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#main-safety-sample" class="md-nav__link">1.5.4. 客户集成Main Safety sample代码示例</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.5. 错误上报</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-mainsafetlib" class="md-nav__link">1.5.4.1. J6X Main域SafeTlib 错误注入功能</a>
+        <li class="md-nav__item"><a href="#j6x-mainsafetlib" class="md-nav__link">1.5.5.1. J6X Main域SafeTlib 错误注入功能</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#j6x-acore" class="md-nav__link">1.5.5. J6X Acore用户层诊断如何上报</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6x-acore" class="md-nav__link">1.5.6. J6X Acore用户层诊断如何上报</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-a-core" class="md-nav__link">1.5.5.1. J6X A-Core诊断上报介绍</a>
+        <li class="md-nav__item"><a href="#j6x-a-core" class="md-nav__link">1.5.6.1. J6X A-Core诊断上报介绍</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.5.2. 用户层诊断消息发送格式</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.6.2. 用户层诊断消息发送格式</a>
         </li>
-        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.5.3. 用户层诊断消息发送API</a>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.6.3. 用户层诊断消息发送API</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.5.4. 用户层诊断消息发送实例</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.6.4. 用户层诊断消息发送实例</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -338,14 +340,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#id4" class="md-nav__link">1.5.4. 错误上报</a>
+      <a href="#main-safety-sample" class="md-nav__link">1.5.4. 客户集成Main Safety sample代码示例</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#j6x-acore" class="md-nav__link">1.5.5. J6X Acore用户层诊断如何上报</a>
+      <a href="#id4" class="md-nav__link">1.5.5. 错误上报</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-acore" class="md-nav__link">1.5.6. J6X Acore用户层诊断如何上报</a>
       
     
     </li></ul>
@@ -380,6 +389,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -441,21 +457,23 @@
         </li>
         <li class="md-nav__item"><a href="#safetylib" class="md-nav__link">1.5.3. Safetylib测试阶段</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.4. 错误上报</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#main-safety-sample" class="md-nav__link">1.5.4. 客户集成Main Safety sample代码示例</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.5. 错误上报</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-mainsafetlib" class="md-nav__link">1.5.4.1. J6X Main域SafeTlib 错误注入功能</a>
+        <li class="md-nav__item"><a href="#j6x-mainsafetlib" class="md-nav__link">1.5.5.1. J6X Main域SafeTlib 错误注入功能</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#j6x-acore" class="md-nav__link">1.5.5. J6X Acore用户层诊断如何上报</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6x-acore" class="md-nav__link">1.5.6. J6X Acore用户层诊断如何上报</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-a-core" class="md-nav__link">1.5.5.1. J6X A-Core诊断上报介绍</a>
+        <li class="md-nav__item"><a href="#j6x-a-core" class="md-nav__link">1.5.6.1. J6X A-Core诊断上报介绍</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.5.2. 用户层诊断消息发送格式</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.6.2. 用户层诊断消息发送格式</a>
         </li>
-        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.5.3. 用户层诊断消息发送API</a>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.6.3. 用户层诊断消息发送API</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.5.4. 用户层诊断消息发送实例</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.6.4. 用户层诊断消息发送实例</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -523,10 +541,14 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 <p><strong>运行阶段</strong></p>
 <p>在运行阶段，FCHM正在工作，将继续监控SOC的安全性。如果IP发生FuSa错误，IP STL可以实时报告事件。IP STL定期安全自检案例在运行阶段发现FuSa错误，也可以实时报告事件。</p>
 </section>
+<section id="main-safety-sample">
+<h2 id="main-safety-sample"><span class="section-number">1.5.4. </span>客户集成Main Safety sample代码示例<a class="headerlink" href="#main-safety-sample" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_diagnose_sample.html"><span class="doc">请参考diagnose sample</span></a></p>
+</section>
 <section id="id4">
-<h2 id="id4"><span class="section-number">1.5.4. </span>错误上报<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h2 id="id4"><span class="section-number">1.5.5. </span>错误上报<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <section id="j6x-mainsafetlib">
-<h3 id="j6x-mainsafetlib"><span class="section-number">1.5.4.1. </span>J6X Main域SafeTlib 错误注入功能<a class="headerlink" href="#j6x-mainsafetlib" title="Link to this heading">¶</a></h3>
+<h3 id="j6x-mainsafetlib"><span class="section-number">1.5.5.1. </span>J6X Main域SafeTlib 错误注入功能<a class="headerlink" href="#j6x-mainsafetlib" title="Link to this heading">¶</a></h3>
 <p>Main域STL提供模拟FuSa错误注入方法。</p>
 <p><strong>例如 : PYM 模块</strong></p>
 <p>用于模拟PYM 不同FuSa硬件错误注入，触发J6X功能安全错误处理逻辑。</p>
@@ -610,9 +632,9 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 </section>
 </section>
 <section id="j6x-acore">
-<h2 id="j6x-acore"><span class="section-number">1.5.5. </span>J6X Acore用户层诊断如何上报<a class="headerlink" href="#j6x-acore" title="Link to this heading">¶</a></h2>
+<h2 id="j6x-acore"><span class="section-number">1.5.6. </span>J6X Acore用户层诊断如何上报<a class="headerlink" href="#j6x-acore" title="Link to this heading">¶</a></h2>
 <section id="j6x-a-core">
-<h3 id="j6x-a-core"><span class="section-number">1.5.5.1. </span>J6X A-Core诊断上报介绍<a class="headerlink" href="#j6x-a-core" title="Link to this heading">¶</a></h3>
+<h3 id="j6x-a-core"><span class="section-number">1.5.6.1. </span>J6X A-Core诊断上报介绍<a class="headerlink" href="#j6x-a-core" title="Link to this heading">¶</a></h3>
 <p>J6X A-Core用户空间的用户进程如果需要进行诊断上报，只需要通过调用Diaglib库提供的诊断消息上报API进行上报，Diagblib库会将诊断消息上报给Diagnose Driver，这样用户空间进程就可以融入了J6X的诊断体系；驱动空间的用户IP STL则只需要调用Diagnosis Driver提供的驱动诊断消息上报API进行上报即可。
 如下图所示：</p>
 <figure class="align-center">
@@ -627,7 +649,7 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 <p>②Diagnose Driver内部处理后，将诊断消息通过IPC发送给MCU;</p>
 </section>
 <section id="id5">
-<h3 id="id5"><span class="section-number">1.5.5.2. </span>用户层诊断消息发送格式<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<h3 id="id5"><span class="section-number">1.5.6.2. </span>用户层诊断消息发送格式<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm"> * status of event, or diag_event_sta.</span>
 <span class="cm"> */</span>
@@ -637,13 +659,13 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 </div>
 </section>
 <section id="api">
-<h3 id="api"><span class="section-number">1.5.5.3. </span>用户层诊断消息发送API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<h3 id="api"><span class="section-number">1.5.6.3. </span>用户层诊断消息发送API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm"> * @NO{S20E02C02}</span>
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
 <span class="cm"> * @param[out] None</span>
@@ -666,7 +688,7 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event with payload</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
 <span class="cm"> * @param[in] payload: payload info</span>
@@ -688,7 +710,7 @@ STL，IP STL将向诊断报告事件。预运行阶段包括在操作系统启�
 </div>
 </section>
 <section id="id6">
-<h3 id="id6"><span class="section-number">1.5.5.4. </span>用户层诊断消息发送实例<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<h3 id="id6"><span class="section-number">1.5.6.4. </span>用户层诊断消息发送实例<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"diaglib.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">test_hb_diaglib_report_event</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>

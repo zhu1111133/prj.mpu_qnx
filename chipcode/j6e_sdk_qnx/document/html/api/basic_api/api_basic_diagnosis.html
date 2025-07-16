@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -382,6 +382,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -473,7 +480,7 @@
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
 <span class="cm"> * @param[out] None</span>
@@ -496,7 +503,7 @@
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event with payload</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
 <span class="cm"> * @param[in] payload: payload info</span>
@@ -528,7 +535,7 @@
 <p>接口是为应用层程序提供上报诊断信息的接口；</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。</p></li>
+<li><p>[IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。</p></li>
 <li><p>[IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。</p></li>
 <li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。</p></li>
 </ul>
@@ -563,7 +570,7 @@
 <p>接口是为应用层程序提供上报诊断信息的接口和附加重要payload信息的接口；</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。</p></li>
+<li><p>[IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。</p></li>
 <li><p>[IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。</p></li>
 <li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。</p></li>
 <li><p>[IN] payload：诊断事件附加重要payload信息，由用户自定义填充。</p></li>

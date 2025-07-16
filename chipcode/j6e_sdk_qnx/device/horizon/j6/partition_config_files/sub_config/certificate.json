@@ -6,5 +6,16 @@
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
 		"size": "32m"
+	},
+	"certificate_zeekr": {
+		"pre_cmd": [
+			"[ -d ${DEPLOY_CERTIFICATE_DIR}/ ] || mkdir -p ${DEPLOY_CERTIFICATE_DIR}/",
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/certificate.build ${DEPLOY_CERTIFICATE_DIR} ${PRODUCT_IMAGE_DIR}/certificate.img"
+		],
+		"depends": ["boot_a"],
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "32m"
 	}
 }

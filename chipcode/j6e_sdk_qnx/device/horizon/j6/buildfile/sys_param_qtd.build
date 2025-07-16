@@ -1,0 +1,5 @@
+# A sample buildfile for mkqnx6fsimg
+[num_sectors=61k]
+[sector_size=4096]
+
+/=${DEPLOY_SYS_PARAM_DIR}/

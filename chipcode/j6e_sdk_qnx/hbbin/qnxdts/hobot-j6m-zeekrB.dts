@@ -75,6 +75,9 @@
     };
 };
 
+&reserved_memory {
+};
+
 &hobot_pcie_rc0 {
 	refclk-mode = <2>;
 };
@@ -97,6 +100,45 @@
 
 &uart1 {
 	pinctrl-0 = <&peri_uart0_dout01>;
+};
+
+&reserved_memory {
+	ion_reserved: ion_reserved@400000000 {
+		compatible = "ion-pool";
+		reg = <0x4 0x00000000 0x0 0x68000000>;
+		status = "okay";
+	};
+	ion_carveout: ion_carveout@800000000 {
+		compatible = "ion-carveout";
+		reg = <0x4 0x68000000 0x0 0x50000000>;
+		status = "okay";
+	};
+	ion_cma: ion_cma@C80000000 {
+		compatible = "ion-cma";
+		reg = <0x8 0x00000000 0x0 0x20000000>;
+		status = "okay";
+	};
+        etas_rtrace_buffer: etas_rtrace_buffer@B6000000 {
+                compatible = "rtrace-buffer";
+                no-map;
+                reg = <0x0 0xB6000000 0x0 0x02000000>;
+                status = "okay";
+        };
+        etas_dma_buffer: etas_dma_buffer@830000000 {
+                compatible = "shared-dma-pool";
+                no-map;
+                reg = <0x8 0x20000000 0x0 0xA8000000>;
+                status = "okay";
+        };
+
+        etas_pcie {
+		compatible = "etas-pcie,reserved-memory";
+		memory-region = <&etas_dma_buffer>;
+        };
+};
+
+&i2c4 {
+	status = "disabled";
 };
 
 &i2c5 {

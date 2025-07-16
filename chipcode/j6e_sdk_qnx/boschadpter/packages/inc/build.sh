@@ -4,6 +4,8 @@ echo "Build INC package..."
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 TARGET_COMP_NAME="inc"
 TARGET_COMP_DIR="/opt"
 
@@ -27,13 +29,9 @@ function build_all() {
 	# options
 	echo "Start building all ..."
 
-	export BUILD_OPTIONS="-experimental"
-
 	echo "ROOT_PROJECT_PATH: ${ROOT_PROJECT_PATH}"
 	
-	set -e -o pipefail
-	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	vrte_build_module $OUT_DIR $BUILD_OPTIONS
 }
 
 function make_deb() {

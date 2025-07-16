@@ -353,6 +353,8 @@ static TEE_Result check_update_version(struct shdr_bootstrap_ta *hdr)
 		.obj_id_len = sizeof(ta_ver_db_obj_id)
 	};
 
+	return TEE_SUCCESS;
+
 	ops = tee_svc_storage_file_ops(TEE_STORAGE_PRIVATE);
 	if (!ops)
 		return TEE_SUCCESS; /* Compiled with no secure storage */

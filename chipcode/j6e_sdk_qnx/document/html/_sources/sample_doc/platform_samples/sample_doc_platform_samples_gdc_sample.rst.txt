@@ -255,7 +255,7 @@ Matrix 6E/M
 
 需要用到的VPM配置文件 ``vpm_config.json`` 位于板端：``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/``、
 GDC配置文件 ``layout.json`` 和参考输入yuv图像位于板端：``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/``，
-用户也可以通过 ``mount -o rw,remount /app`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
+用户也可以通过 ``mount -uw /app/`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
 
 运行指南
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>

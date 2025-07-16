@@ -266,7 +266,7 @@ VPU可以实现H265视频格式的编解码处理。用户通过Codec提供的�
 
 .. code:: shell
 
-   root@j6dvb:~# cat /sys/kernel/debug/vpu/venc
+   root@hobot:~# cat /sys/kernel/debug/vpu/venc
    ----encode enc param----
    enc_idx  enc_id     profile       level width height pix_fmt fbuf_count extern_buf_flag bsbuf_count bsbuf_size mirror rotate
          0    h265        Main unspecified  4096   2160       0          5               1           5   13271040      0      0 
@@ -506,7 +506,7 @@ encode status            当前编码状态参数    enc_idx：编码实例值
 
 .. code:: shell
 
-   root@j6dvb:~# cat /sys/kernel/debug/vpu/vdec 
+   root@hobot:~# cat /sys/kernel/debug/vpu/vdec
    ----decode param---- 
    dec_idx dec_id feed_mode pix_fmt bitstream_buf_size bitstream_buf_count frame_buf_count 
       0   h265     1      0     13271040          6 
@@ -597,7 +597,7 @@ JPU（图片处理单元）主要用以完成JPEG/MJPEG的编解码功能。用�
 
 .. code:: shell
 
-   root@j6dvb:~# cat /sys/kernel/debug/jpu/jenc
+   root@hobot:~# cat /sys/kernel/debug/jpu/jenc
    ----encode param----
    enc_idx  enc_id width height pix_fmt fbuf_count extern_buf_flag bsbuf_count bsbuf_size mirror rotate
          0    jpeg  1920   1088       1          5               0           5    3137536      0      0 
@@ -671,7 +671,7 @@ encode status   当前编码状态参数  enc_idx：编码实例值
 
 .. code:: shell
 
-   root@j6dvb:~# cat /sys/kernel/debug/jpu/jdec
+   root@hobot:~# cat /sys/kernel/debug/jpu/jdec
    
    ----decode param----
    dec_idx  dec_id feed_mode pix_fmt bitstream_buf_size bitstream_buf_count frame_buf_count mirror rotate

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -275,17 +275,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#qnx" class="md-nav__link">1.5.3. 版本管理说明 (QNX 暂时不支持)</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#libcamera-so" class="md-nav__link">1.5.3.1. libcamera.so版本</a>
-        </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3.2. sensor库版本</a>
-        </li>
-        <li class="md-nav__item"><a href="#calibration" class="md-nav__link">1.5.3.3. Calibration库版本</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#camera" class="md-nav__link">1.5.4. Camera配置说明</a>
+        <li class="md-nav__item"><a href="#camera" class="md-nav__link">1.5.3. Camera配置说明</a>
         </li></ul>
             </nav>
         </li>
@@ -309,14 +299,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#qnx" class="md-nav__link">1.5.3. 版本管理说明 (QNX 暂时不支持)</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#camera" class="md-nav__link">1.5.4. Camera配置说明</a>
+      <a href="#camera" class="md-nav__link">1.5.3. Camera配置说明</a>
       
     
     </li></ul>
@@ -420,6 +403,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -473,17 +463,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#qnx" class="md-nav__link">1.5.3. 版本管理说明 (QNX 暂时不支持)</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#libcamera-so" class="md-nav__link">1.5.3.1. libcamera.so版本</a>
-        </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3.2. sensor库版本</a>
-        </li>
-        <li class="md-nav__item"><a href="#calibration" class="md-nav__link">1.5.3.3. Calibration库版本</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#camera" class="md-nav__link">1.5.4. Camera配置说明</a>
+        <li class="md-nav__item"><a href="#camera" class="md-nav__link">1.5.3. Camera配置说明</a>
         </li></ul>
             </nav>
         </li>
@@ -853,72 +833,8 @@ SENSRO_EMODE_NAME(sensor_info);
 </ul>
 </section>
 </section>
-<section id="qnx">
-<h2 id="qnx"><span class="section-number">1.5.3. </span>版本管理说明 (QNX 暂时不支持)<a class="headerlink" href="#qnx" title="Link to this heading">¶</a></h2>
-<section id="libcamera-so">
-<h3 id="libcamera-so"><span class="section-number">1.5.3.1. </span>libcamera.so版本<a class="headerlink" href="#libcamera-so" title="Link to this heading">¶</a></h3>
-<p>libcamera.so库的版本由Makefile控制:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># hbre/camera/Makefile:</span>
-<span class="n">CAM_VERSION_MAJOR</span> <span class="o">:=</span> <span class="mi">1</span>
-<span class="n">CAM_VERSION_MINOR</span> <span class="o">:=</span> <span class="mi">2</span>
-<span class="n">CAM_VERSION_PATCH</span> <span class="o">:=</span> <span class="mi">0</span>
-</pre></div>
-</div>
-<p>其将自动根据上述配置版本编译输出库及相应版本的link文件，板上部署如下：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ls</span> <span class="o">-</span><span class="n">lh</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">libcam</span><span class="o">.</span><span class="n">so</span><span class="o">*</span>
-<span class="n">lrwxrwxrwx</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mi">15</span> <span class="n">Nov</span> <span class="mi">14</span> <span class="mi">23</span><span class="p">:</span><span class="mi">14</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">libcam</span><span class="o">.</span><span class="n">so</span><span class="mf">.1</span> <span class="o">-&gt;</span> <span class="n">libcam</span><span class="o">.</span><span class="n">so</span><span class="mf">.1.2.0</span>
-<span class="o">-</span><span class="n">rwxrwx</span><span class="o">---</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mf">189.1</span><span class="n">K</span> <span class="n">Nov</span> <span class="mi">14</span> <span class="mi">23</span><span class="p">:</span><span class="mi">14</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">libcam</span><span class="o">.</span><span class="n">so</span><span class="mf">.1.2.0</span>
-</pre></div>
-</div>
-<p>若对该库有所修改，请根据需要更新Makefile中的版本信息，匹配修改，以便于问题查证。</p>
-</section>
-<section id="id3">
-<h3 id="id3"><span class="section-number">1.5.3.2. </span>sensor库版本<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>各sensor库也有版本信息，其版本由version.mk文件控制:</p>
-<p>每行为一个库版本信息，即libsensor.so的版本为: &lt;sensor&gt;_version=x.y.z。</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># hbre/camsys/src/sensor/ar0820std/version.mk</span>
-<span class="o">...</span>
-<span class="n">SO_VERSION_MAJOR</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">SO_VERSION_MINOR</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="n">SO_VERSION_PATCH</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="o">...</span>
-</pre></div>
-</div>
-<p>其将自动根据上述配置版本编译输出库及相应版本的link文件，板上部署如下：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ls</span> <span class="o">-</span><span class="n">lh</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">libar0820</span><span class="o">.</span><span class="n">so</span><span class="o">*</span>
-<span class="n">lrwxrwxrwx</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mi">18</span> <span class="n">Nov</span> <span class="mi">14</span> <span class="mi">23</span><span class="p">:</span><span class="mi">14</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">sensorlib</span><span class="o">/</span><span class="n">libar0820</span><span class="o">.</span><span class="n">so</span> <span class="o">-&gt;</span> <span class="n">libar0820</span><span class="o">.</span><span class="n">so</span><span class="mf">.1.2.0</span>
-<span class="n">lrwxrwxrwx</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mi">18</span> <span class="n">Nov</span> <span class="mi">14</span> <span class="mi">23</span><span class="p">:</span><span class="mi">14</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">sensorlib</span><span class="o">/</span><span class="n">libar0820</span><span class="o">.</span><span class="n">so</span><span class="mf">.1</span> <span class="o">-&gt;</span> <span class="n">libar0820</span><span class="o">.</span><span class="n">so</span><span class="mf">.1.2.0</span>
-<span class="o">-</span><span class="n">rwxrwx</span><span class="o">---</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mf">175.7</span><span class="n">K</span> <span class="n">Nov</span> <span class="mi">14</span> <span class="mi">23</span><span class="p">:</span><span class="mi">14</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">sensorlib</span><span class="o">/</span><span class="n">libar0820</span><span class="o">.</span><span class="n">so</span><span class="mf">.1.2.0</span>
-</pre></div>
-</div>
-<p>同样对sensor库有修改时，需相应的更新版本信息。</p>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>对于derserial库，也同样版本受控于: hbre/camsys/src/deserial/&lt;deserial&gt;/version.mk</p>
-<p>两个进程使用解串器max9296时候，需要同时初始化，否则一路长稳运行，另一路开流的时候会导致另一路丢帧。</p>
-</div>
-</section>
-<section id="calibration">
-<h3 id="calibration"><span class="section-number">1.5.3.3. </span>Calibration库版本<a class="headerlink" href="#calibration" title="Link to this heading">¶</a></h3>
-<p>Calibration效果库的代码中自带版本信息，可通过以下命令获取:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">strings</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">hobot</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">lib_CL_OX8GB_L121_067_L</span><span class="o">.</span><span class="n">so</span> <span class="o">|</span><span class="n">grep</span> <span class="s1">'lib_.*_v0'</span> <span class="o">|</span><span class="n">awk</span> <span class="o">-</span><span class="n">F</span> <span class="s1">'_'</span> <span class="s1">'{print $NF}'</span>
-<span class="c1"># 有如下:</span>
-<span class="n">v0</span><span class="mf">.22.9.13</span>
-</pre></div>
-</div>
-<p>在上述统一sensor库实现中，对于不同的模组使用不同的extra_mode，同时其emode差异化配置中有Calibration库名与版本信息，建议加上匹配的版本，以供自动检查与告警:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/* 每个extra_mode对应一颗模组，填充对应的信息 */
-static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
-    SENSOR_EMADD(SENSING_G2M24F120_S0R7T8, "0.0.1", lib_AR0820_xxx.so, "1.0.0", SENSING_G2M24F120_S0R7T8_config),
-    // ...
-    SENSOR_EMEND(),
-};
-</pre></div>
-</div>
-</section>
-</section>
 <section id="camera">
-<span id="vin-config"></span><h2 id="camera"><span class="section-number">1.5.4. </span>Camera配置说明<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h2>
+<span id="vin-config"></span><h2 id="camera"><span class="section-number">1.5.3. </span>Camera配置说明<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h2>
 <p>Camera部分主要有3个配置文件，其引用关系如下：</p>
 <p><img alt="image31" src="../../_images/image32.png"/></p>
 <p>为正确使用Camera部分模块，需对其进行正确配置，可参考文档 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vin.html"><span class="doc">VIN配置</span></a>。</p>

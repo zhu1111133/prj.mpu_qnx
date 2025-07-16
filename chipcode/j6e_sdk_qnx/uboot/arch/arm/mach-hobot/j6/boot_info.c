@@ -20,19 +20,12 @@
 
 
 struct hb_boardinfo_t g_board_info[BOARD_TYPE_NUM] = {
-    /* J6E Midtrim*/
-    {0x42, "J6E", "Midtrim", "rc", "A"},
-    {0x44, "J6E", "Midtrim", "rc", "A"},
-    {0x45, "J6E", "Midtrim", "rc", "A"},
-    {0x46, "J6E", "Midtrim", "rc", "A"},
-    {0x47, "J6E", "Midtrim", "rc", "A"},
-    {0x4C, "J6E", "Midtrim", "rc", "B"},
-    {0x4D, "J6E", "Midtrim", "rc", "B"},
-    {0x4E, "J6M", "Midtrim", "rc", "A"},
-    {0x4F, "J6M", "Midtrim", "rc", "B"},
+    /* J6M Zeekr*/
     {0x52, "J6M", "Zeekr", "rc", "A"},
-    {0x53, "J6M", "Midtrim", "rc", "B"},
     {0x54, "J6M", "Zeekr", "rc", "B"},
+    {0x55, "J6M", "Zeekr", "rc", "A"},
+    {0x5E, "J6M", "Zeekr", "rc", "C"},
+    {0x67, "J6M", "Zeekr", "rc", "D"},
 };
 
 struct hb_ddrinfo_t g_ddr_info[DDR_TYPE_NUM] = {
@@ -176,18 +169,11 @@ struct hb_j6x_btype_node {
 };
 
 const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-    {0x4, 0x2, "ufs"},
-    {0x4, 0x4, "ufs"},
-    {0x4, 0x5, "ufs"},
-    {0x4, 0x6, "ufs"},
-    {0x4, 0x7, "ufs"},
-    {0x4, 0xC, "ufs"},
-    {0x4, 0xD, "ufs"},
-    {0x4, 0xE, "ufs"},
-    {0x4, 0xF, "ufs"},
-	{0x5, 0x2, "ufs"},
-    {0x5, 0x3, "ufs"},
-	{0x5, 0x4, "ufs"},
+    {0x5, 0x2, "ufs"},
+    {0x5, 0x4, "ufs"},
+    {0x5, 0x5, "ufs"},
+    {0x5, 0xE, "ufs"},
+    {0x6, 0x7, "ufs"},
 };
 
 int hb_boot_dev_get(void)

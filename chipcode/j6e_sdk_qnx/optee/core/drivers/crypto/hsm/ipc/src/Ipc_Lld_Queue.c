@@ -167,6 +167,7 @@ Std_ReturnType Ipc_Lld_QueuePop(Ipc_QueueType *Queue, void *Buf)
             Ipc_Lld_QueueMemcpy(Buf, Src, Queue->ElemSize);
             /* increment Read index with wrap around */
             Queue->PushRing->Read = (Read + 1u) % Queue->ElemNum;
+            dsb();
         }
     }
     return RetVal;
@@ -218,6 +219,7 @@ Std_ReturnType Ipc_Lld_QueuePush(Ipc_QueueType *Queue, const void *Buf)
             Ipc_Lld_QueueMemcpy(Dst, Buf, Queue->ElemSize);
             /* increment Write index with wrap around */
             Queue->PushRing->Write = (Write + 1u) % Queue->ElemNum;
+            dsb();
         }
     }
     return RetVal;
@@ -264,6 +266,7 @@ Std_ReturnType Ipc_Lld_QueueInit(Ipc_QueueType *Queue,
         {
             Queue->PushRing->Write = 0;
             Queue->PushRing->Read = 0;
+            dsb();
         }
         /* map pop ring in remote memory (init is done by remote) */
 		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory

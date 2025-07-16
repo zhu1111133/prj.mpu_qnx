@@ -33,7 +33,7 @@ LPWM只有驱动层代码，无用户层代码，由VIN接口统一调度。
 
     hardware/camsys/lpwm_j6/hobot_lpwm_dev*.c   #LPWM驱动框架
     hardware/camsys/lpwm_j6/hobot_lpwm_ops.c   #LPWM驱动接口具体实现
-    hardware/camsys/lpwm_j6/hobot_lpwm_reg.c   #LPWM寄存器操作接口
+    hardware/camsys/lpwm_j6/hobot_lpwm_hw_reg.c   #LPWM寄存器操作接口
 
 DTS相关
 ~~~~~~~~~~~~~~~~~~
@@ -194,8 +194,8 @@ trigger_source的值              对应的触发源
  10                             mcu_eth_pps
 ============================== =======================================
 
-- period [0, 1000000 | period)us：LPWM方波周期。
-- offset [2, 1000000)us：LPWM在每个trigger周期内第一个波形的偏移时间。
+- period [2, 1000000)us：LPWM方波周期。
+- offset [0, 1000000 | period)us：LPWM在每个trigger周期内第一个波形的偏移时间。
 - duty_time [0, 4096 | period)us：LPWM触发波形的有效电平时间。
 - threshold [0, 65535]us：缓慢同步功能阈值。
 - adjust_step [0, 15]：每次的调整时间adjust_time = 2^adjust_step。
@@ -206,11 +206,11 @@ trigger_source的值              对应的触发源
 period/offset/duty_time
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- LPWM的trigger源为PPS，常用周期为1s，在收到trigger信号后，首先进行一个offset的时间偏移，接着会输出连续方波，周期以及有效点平时间由配置所得，当下一个trigger信号到来，会重复偏移以及出波。
+- LPWM的trigger源为PPS，常用周期为1s，在收到trigger信号后，首先进行一个offset的时间偏移，接着会输出连续方波，周期以及有效电平时间由配置所得，当下一个trigger信号到来，会重复偏移以及出波。
 
 - offset设置依赖于sensor fps，如果fps不能被1s整除，则需要设置offset，反之offset设置为0，例如
 
-- 常见场景如接入30fps sensor，period应设置为 1s/fps = 33333us。sensor在跑完30帧经过999,990us，与下次PPS trigger会有10us的间隙，因此offset应设为10us（至少10us，至多period - duty_time us，否则lpwm会在1s内发出31个方波）。
+- 常见场景如接入30fps sensor，period应设置为 1s/fps = 33333us。sensor在跑完30帧经过999,990us，与下次PPS trigger会有10us的间隙，因此offset应设为10us（至少10us，至多 (period - duty_time)us，否则lpwm会在1s内发出31个方波）。
 
 - 当offset设置10时测试发现，PPS会落在高电平区域，若关闭缓慢同步功能或者缓慢同步成功后需要走完高电平区域才能进入下一个trigger周期，即重新计算offset，此时可能存在trigger周期内LPWM波形未达到预期数量，导致曝光同步下sensor帧率降低，可将offset适当增加保证PPS每次一定落在低电平区域，输出预期的波形，经测试验证此时offset设置为11，可解决此问题。
 
@@ -248,7 +248,7 @@ pps sync失败之后会根据计算得出的jitter将period调整为 period ± a
 
 .. image:: media/slowsync_3.png
 
-可以对缓慢同步功能进行关闭，此时sync机制与J5相同，即任何情况下都会sync成功。
+可以对缓慢同步功能进行关闭，此时任何情况下都会sync成功。
 
 .. _LPWM推荐使用配置:
 
@@ -260,10 +260,7 @@ LPWM本身无精度误差，造成同步条件下帧率未达到期望值的原�
 
 - acore eth pps误差最小。
 - 全场景25/30fps，优先使用acore eth pps。
-- 混合场景12.5/25fps，需设置pps周期为400ms才能满足使用要求，acore eth pps使用如下命令：
-
-	- eth0：ethtool hobot_gmac \-\-set-flex-pps eth0 index 0 fpps on interval 400000000
-	- eth1：ethtool hobot_gmac \-\-set-flex-pps eth1 index 0 fpps on interval 400000000
+- 混合场景12.5/25fps，需设置pps周期为400ms才能满足使用要求。
 
 - 其余混合场景例如10/30fps，非小数数值，优先使用acore eth pps。
 

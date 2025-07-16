@@ -4,6 +4,7 @@
 			"[ -d ${DEPLOY_ASW_DIR}/ ] || mkdir -p ${DEPLOY_ASW_DIR}/",
 			"mk_qtd_fs.sh ${DEPLOY_ASW_DIR} asw 4608"
 		],
+		"depends": ["boot_a"],
 		"medium": "emmc",
 		"is_rootfs": true,
 		"ota_is_update": true,

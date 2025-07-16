@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -355,6 +355,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -517,7 +524,7 @@
 <p>运行顺序：由主进程唤醒Core0，然后Core0唤醒Core1，Core1唤醒Core2…这种方式执行。</p>
 <p>分组情况：目前将Sbist拆分成两组执行</p>
 <p>性能消耗：35us/100ms</p>
-<p>如何关闭Sbist：echo 1 &gt; /sys/cpu-sbist/disabled</p>
+<p>如何关闭Sbist：echo 1 &gt; /sys/class/cpusbist/disabled</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>A78_SBist_CORE0_CPU</p></td>

@@ -34,4 +34,8 @@ func_main()
 	func_efusemap_pack
 }
 
+if [ ! -f "efuse_keyregion.json" ];then
+	echo "efuse_keyregion.json not exist !"
+	exit 1
+fi
 func_main

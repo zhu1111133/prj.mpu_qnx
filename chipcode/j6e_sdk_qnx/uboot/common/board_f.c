@@ -53,6 +53,9 @@
 #include <asm/sections.h>
 #include <dm/root.h>
 #include <linux/errno.h>
+#ifdef CONFIG_HB_SEC_ENHANCE
+#include <hb_sec_boot.h>
+#endif
 
 /*
  * Pointer to initial global data area
@@ -855,6 +858,9 @@ static int bootstage_clear_bss(void)
 #endif /* CONFIG_BOOTSTAGE_RECORD_BOARD_INIT_F */
 
 static const init_fnc_t init_sequence_f[] = {
+#ifdef CONFIG_HB_SEC_ENHANCE
+	hb_uboot_early_prepare_boot,
+#endif
 	setup_mon_len,
 #ifdef CONFIG_OF_CONTROL
 	fdtdec_setup,

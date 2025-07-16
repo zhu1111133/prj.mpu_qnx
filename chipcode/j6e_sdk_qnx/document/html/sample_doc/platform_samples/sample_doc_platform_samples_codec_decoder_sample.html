@@ -46,7 +46,7 @@
   
   
   
-    <title>1.8. codec decoder sample</title>
+    <title>1.9. codec decoder sample</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.9. codec encoder sample" href="sample_doc_platform_samples_codec_encoder_sample.html" />
-    <link rel="prev" title="1.7. isp sample" href="sample_doc_platform_samples_isp_sample.html" />
+    <link rel="next" title="1.10. codec encoder sample" href="sample_doc_platform_samples_codec_encoder_sample.html" />
+    <link rel="prev" title="1.8. isp sample" href="sample_doc_platform_samples_isp_sample.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.8. codec decoder sample </span>
+          <span class="md-header-nav__topic"> 1.9. codec decoder sample </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -242,6 +242,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -301,14 +308,21 @@
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_pym_sample.html" class="md-nav__link">1.6. pym sample</a>
+      <a href="sample_doc_platform_samples_gpu_sample.html" class="md-nav__link">1.6. gpu sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_isp_sample.html" class="md-nav__link">1.7. isp sample</a>
+      <a href="sample_doc_platform_samples_pym_sample.html" class="md-nav__link">1.7. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample.html" class="md-nav__link">1.8. isp sample</a>
       
     
     </li>
@@ -316,49 +330,49 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. codec decoder sample </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9. codec decoder sample </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.8. codec decoder sample</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.9. codec decoder sample</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" class="md-nav__link">1.8. codec decoder sample</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" class="md-nav__link">1.9. codec decoder sample</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.8.1. 功能概述</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.9.1. 功能概述</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.8.1.1. 软件架构</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.9.1.1. 软件架构</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.8.1.2. 硬件数据流说明</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.9.1.2. 硬件数据流说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.8.1.3. 代码位置及目录结构</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.9.1.3. 代码位置及目录结构</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.8.2. 编译</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.9.2. 编译</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.8.2.1. 编译环境</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.9.2.1. 编译环境</a>
         </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.8.2.2. 编译说明</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.9.2.2. 编译说明</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.8.3. 运行</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.9.3. 运行</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.8.3.1. 支持平台</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.9.3.1. 支持平台</a>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.8.3.2. 板端部署及配置</a>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.9.3.2. 板端部署及配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.8.3.3. 运行指南</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.9.3.3. 运行指南</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.8.3.3.1. 运行参数说明</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.9.3.3.1. 运行参数说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.8.3.3.2. 帮助菜单</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.9.3.3.2. 帮助菜单</a>
         </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.8.3.3.3. 运行方法</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.9.3.3.3. 运行方法</a>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.8.3.3.4. 运行结果说明</a>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.9.3.3.4. 运行结果说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -372,21 +386,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">1.8.1. 功能概述</a>
+      <a href="#id1" class="md-nav__link">1.9.1. 功能概述</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id5" class="md-nav__link">1.8.2. 编译</a>
+      <a href="#id5" class="md-nav__link">1.9.2. 编译</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id8" class="md-nav__link">1.8.3. 运行</a>
+      <a href="#id8" class="md-nav__link">1.9.3. 运行</a>
       
     
     </li></ul>
@@ -395,91 +409,133 @@
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.9. codec encoder sample</a>
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.10. codec encoder sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_hbmem_sample.html" class="md-nav__link">1.10. hbmem sample</a>
+      <a href="sample_doc_platform_samples_hbmem_sample.html" class="md-nav__link">1.11. hbmem sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_can_sample.html" class="md-nav__link">1.11. can transfer sample</a>
+      <a href="sample_doc_platform_samples_can_sample.html" class="md-nav__link">1.12. can transfer sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_timesync_sample.html" class="md-nav__link">1.12. timesync sample</a>
+      <a href="sample_doc_platform_samples_timesync_sample.html" class="md-nav__link">1.13. timesync sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_vdsp_sample.html" class="md-nav__link">1.13. vdsp sample</a>
+      <a href="sample_doc_platform_samples_vdsp_sample.html" class="md-nav__link">1.14. vdsp sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_videostitch.html" class="md-nav__link">1.14. videostitch sample</a>
+      <a href="sample_doc_platform_samples_videostitch.html" class="md-nav__link">1.15. videostitch sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_gdc_stitch_sample.html" class="md-nav__link">1.15. gdc stitch sample</a>
+      <a href="sample_doc_platform_samples_gdc_stitch_sample.html" class="md-nav__link">1.16. gdc stitch sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_vio_scenario_sample.html" class="md-nav__link">1.16. vio scenario sample</a>
+      <a href="sample_doc_platform_samples_vio_scenario_sample.html" class="md-nav__link">1.17. vio scenario sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_safetylib_sample.html" class="md-nav__link">1.17. mcu safetylib sample</a>
+      <a href="sample_doc_platform_samples_safetylib_sample.html" class="md-nav__link">1.18. mcu safetylib sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_vio_full_link_sample.html" class="md-nav__link">1.18. vio full link sample</a>
+      <a href="sample_doc_platform_samples_vio_full_link_sample.html" class="md-nav__link">1.19. vio full link sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_vio_typical_sample.html" class="md-nav__link">1.19. vio typical sample</a>
+      <a href="sample_doc_platform_samples_vio_typical_sample.html" class="md-nav__link">1.20. vio typical sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.20. ipc sample</a>
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.21. ipc sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_power_control.html" class="md-nav__link">1.21. power management sample</a>
+      <a href="sample_doc_platform_samples_diagnose_sample.html" class="md-nav__link">1.22. diagnose sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample.html" class="md-nav__link">1.23. chip log sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control.html" class="md-nav__link">1.24. power management sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample.html" class="md-nav__link">1.25. crypto sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" class="md-nav__link">1.26. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample.html" class="md-nav__link">1.27. cert sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample.html" class="md-nav__link">1.28. secure storage sample</a>
       
     
     </li></ul>
@@ -508,41 +564,41 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" class="md-nav__link">1.8. codec decoder sample</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" class="md-nav__link">1.9. codec decoder sample</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.8.1. 功能概述</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.9.1. 功能概述</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.8.1.1. 软件架构</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.9.1.1. 软件架构</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.8.1.2. 硬件数据流说明</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.9.1.2. 硬件数据流说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.8.1.3. 代码位置及目录结构</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.9.1.3. 代码位置及目录结构</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.8.2. 编译</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.9.2. 编译</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.8.2.1. 编译环境</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.9.2.1. 编译环境</a>
         </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.8.2.2. 编译说明</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.9.2.2. 编译说明</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.8.3. 运行</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.9.3. 运行</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.8.3.1. 支持平台</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.9.3.1. 支持平台</a>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.8.3.2. 板端部署及配置</a>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.9.3.2. 板端部署及配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.8.3.3. 运行指南</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.9.3.3. 运行指南</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.8.3.3.1. 运行参数说明</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.9.3.3.1. 运行参数说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.8.3.3.2. 帮助菜单</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.9.3.3.2. 帮助菜单</a>
         </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.8.3.3.3. 运行方法</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.9.3.3.3. 运行方法</a>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.8.3.3.4. 运行结果说明</a>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.9.3.3.4. 运行结果说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -560,30 +616,39 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="codec-decoder-sample">
-<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root"><span class="section-number">1.8. </span>codec decoder sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root"><span class="section-number">1.9. </span>codec decoder sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-codec-decoder-sample--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2 id="id1"><span class="section-number">1.8.1. </span>功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">1.9.1. </span>功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>解码h264/h265视频或jpg图片，生成yuv图像</p>
 <section id="id2">
-<h3 id="id2"><span class="section-number">1.8.1.1. </span>软件架构<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<h3 id="id2"><span class="section-number">1.9.1.1. </span>软件架构<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>采用MediaCodec的poll模式来解耦输入和输出，可使解码帧率性能达到最优。
 在主线程中灌码流数据：取出一个空的input buffer，配置码流数据的地址信息（如phys addr），再queue input buffer并通知解码器处理该帧数据；
 另一个线程取输出YUV图像：通过select接收硬件解码完成通知，取出一个硬件填满输出图像的output buffer，将解码结果写到文件中后归还output buffer。</p>
 <img alt="../../_images/decoder2.png" src="../../_images/decoder2.png"/>
 </section>
 <section id="id3">
-<h3 id="id3"><span class="section-number">1.8.1.2. </span>硬件数据流说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<h3 id="id3"><span class="section-number">1.9.1.2. </span>硬件数据流说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <img alt="../../_images/decoder1.png" src="../../_images/decoder1.png"/>
 </section>
 <section id="id4">
-<h3 id="id4"><span class="section-number">1.8.1.3. </span>代码位置及目录结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<h3 id="id4"><span class="section-number">1.9.1.3. </span>代码位置及目录结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>sample代码位置在工程目录/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample</p>
 <p>目录结构如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>.
+├──<span class="w"> </span>aarch64
+│<span class="w">   </span>├──<span class="w"> </span>le
+│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>Makefile
+│<span class="w">   </span>└──<span class="w"> </span>Makefile
 ├──<span class="w"> </span>codec_sample.sh
+├──<span class="w"> </span>codec_sample.use
+├──<span class="w"> </span>common.mk
+├──<span class="w"> </span>extra.mk
 ├──<span class="w"> </span>Kconfig
 ├──<span class="w"> </span>Makefile
 ├──<span class="w"> </span>Makefile.in
+├──<span class="w"> </span>Makefile.lnx
+├──<span class="w"> </span>Makefile.qnx
 └──<span class="w"> </span>src
 <span class="w">    </span>├──<span class="w"> </span>Makefile
 <span class="w">    </span>├──<span class="w"> </span>sample.c
@@ -598,13 +663,13 @@
 </section>
 </section>
 <section id="id5">
-<h2 id="id5"><span class="section-number">1.8.2. </span>编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<h2 id="id5"><span class="section-number">1.9.2. </span>编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <section id="id6">
-<h3 id="id6"><span class="section-number">1.8.2.1. </span>编译环境<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<h3 id="id6"><span class="section-number">1.9.2.1. </span>编译环境<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>本sample的编译环境使用SDK中的build工具，请参考: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build环境建立</span></a>。</p>
 </section>
 <section id="id7">
-<h3 id="id7"><span class="section-number">1.8.2.2. </span>编译说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<h3 id="id7"><span class="section-number">1.9.2.2. </span>编译说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>本sample主要依赖libmm提供的API头文件：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_media_codec.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_media_error.h"</span>
@@ -626,13 +691,13 @@ bdm<span class="w"> </span>libmm-sample
 </section>
 </section>
 <section id="id8">
-<h2 id="id8"><span class="section-number">1.8.3. </span>运行<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<h2 id="id8"><span class="section-number">1.9.3. </span>运行<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <section id="id9">
-<h3 id="id9"><span class="section-number">1.8.3.1. </span>支持平台<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<h3 id="id9"><span class="section-number">1.9.3.1. </span>支持平台<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>Matrix 6E/M。</p>
 </section>
 <section id="id10">
-<h3 id="id10"><span class="section-number">1.8.3.2. </span>板端部署及配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<h3 id="id10"><span class="section-number">1.9.3.2. </span>板端部署及配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <p>刷写系统软件镜像后，本sample的可执行文件位于板端：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/codec_sample/bin/</span></code>；</p>
 <p>可能需要用到的资源：</p>
 <ul class="simple">
@@ -641,9 +706,9 @@ bdm<span class="w"> </span>libmm-sample
 </ul>
 </section>
 <section id="id11">
-<h3 id="id11"><span class="section-number">1.8.3.3. </span>运行指南<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<h3 id="id11"><span class="section-number">1.9.3.3. </span>运行指南<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <section id="id12">
-<h4 id="id12"><span class="section-number">1.8.3.3.1. </span>运行参数说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<h4 id="id12"><span class="section-number">1.9.3.3.1. </span>运行参数说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">codec_sample</span></code> ： 应用程序名字</p>
 <p>-m：编码或解码，默认编码， 0： encoder 1： decoder</p>
 <p>-c：编解码器类型，默认H264， 0：H264 1：H265 2：mjpg 3：jpg</p>
@@ -656,7 +721,7 @@ bdm<span class="w"> </span>libmm-sample
 <p>-H：打印帮助信息</p>
 </section>
 <section id="id13">
-<h4 id="id13"><span class="section-number">1.8.3.3.2. </span>帮助菜单<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h4>
+<h4 id="id13"><span class="section-number">1.9.3.3.2. </span>帮助菜单<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h4>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Usage:<span class="w"> </span>./codec_sample
 <span class="w">        </span>-m<span class="w"> </span>--samplemode<span class="w"> </span>sample<span class="w"> </span>mode,<span class="w"> </span>default<span class="w"> </span>encoder,<span class="w"> </span><span class="o">{</span><span class="m">0</span>-encoder,<span class="w"> </span><span class="m">1</span>-decoder<span class="o">}</span>
 <span class="w">        </span>-c<span class="w"> </span>--codecid<span class="w"> </span>codec<span class="w"> </span>id,<span class="w"> </span>default<span class="w"> </span>h264,<span class="w"> </span><span class="o">{</span><span class="m">0</span>-h264,<span class="w"> </span><span class="m">1</span>-h265,<span class="w"> </span><span class="m">2</span>-mjpeg,<span class="w"> </span><span class="m">3</span>-jpeg<span class="o">}</span>
@@ -671,7 +736,7 @@ bdm<span class="w"> </span>libmm-sample
 </div>
 </section>
 <section id="id14">
-<h4 id="id14"><span class="section-number">1.8.3.3.3. </span>运行方法<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
+<h4 id="id14"><span class="section-number">1.9.3.3.3. </span>运行方法<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
 <p>输入源准备：将测试文件(如input_3840x2160_nv12.h264)到当前目录 或 用-i指定文件路径；</p>
 <p>解码一路 3840x2160 的 h264 视频, 生成 yuv 图像</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>-i<span class="w"> </span>/map/input_3840x2160_nv12.h264
@@ -695,7 +760,7 @@ bdm<span class="w"> </span>libmm-sample
 </div>
 </section>
 <section id="id15">
-<h4 id="id15"><span class="section-number">1.8.3.3.4. </span>运行结果说明<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<h4 id="id15"><span class="section-number">1.9.3.3.4. </span>运行结果说明<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
 <p>如下图所示为运行成功</p>
 <img alt="../../_images/decoder3.png" src="../../_images/decoder3.png"/>
 <p>使用yuvplayer查看生成的yuv图像文件是否正常</p>
@@ -715,7 +780,7 @@ bdm<span class="w"> </span>libmm-sample
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="sample_doc_platform_samples_isp_sample.html" title="1.7. isp sample"
+            <a href="sample_doc_platform_samples_isp_sample.html" title="1.8. isp sample"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -724,17 +789,17 @@ bdm<span class="w"> </span>libmm-sample
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>isp sample </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.8. </span>isp sample </span>
               </div>
             </a>
           
           
-            <a href="sample_doc_platform_samples_codec_encoder_sample.html" title="1.9. codec encoder sample"
+            <a href="sample_doc_platform_samples_codec_encoder_sample.html" title="1.10. codec encoder sample"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.9. </span>codec encoder sample </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>codec encoder sample </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

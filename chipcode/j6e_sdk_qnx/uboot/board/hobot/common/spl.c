@@ -16,6 +16,9 @@
 #include <linux/sizes.h>
 #include "include/RunImage_Lld_Ddr.h"
 #include <blk.h>
+#ifdef CONFIG_HB_SEC_ENHANCE
+#include <hb_sec_boot.h>
+#endif
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -25,9 +28,28 @@ DECLARE_GLOBAL_DATA_PTR;
 #define RESET_REASON_ADDR               (0x232175a4U) //suspend
 #define RESET_REASON_DEEPSLEEP          (0xdead0006U) //suspend
 
+#ifdef CONFIG_HB_SEC_ENHANCE
+static uint32_t spl_code_fw_region_idx = HB_FIREWALL_REGION_COUNT;
+
+int hb_spl_early_prepare_boot(void)
+{
+	hb_protect_code_region_by_fw(VDSP0_TCM_FW, SPL_CODE_BASE, SPL_CODE_SIZE, &spl_code_fw_region_idx, 1);
+	return 0;
+}
+
+int hb_spl_board_prep_uboot(void)
+{
+	hb_protect_code_region_by_fw(VDSP0_TCM_FW, SPL_CODE_BASE, SPL_CODE_SIZE, &spl_code_fw_region_idx, 0);
+	return 0;
+}
+#endif
+
 static void spl_jump_rvbar(void (*rvbaraddr)(void))
 {
 	printf("%s\n", __func__);
+#ifdef CONFIG_HB_SEC_ENHANCE
+	hb_spl_board_prep_uboot();
+#endif
 	rvbaraddr();
 }
 
@@ -81,6 +103,9 @@ static void hb_blkcache_configure(void)
 
 void board_init_f(ulong dummy)
 {
+#ifdef CONFIG_HB_SEC_ENHANCE
+	hb_spl_early_prepare_boot();
+#endif
 	if (CONFIG_IS_ENABLED(OF_CONTROL)) {
 		int ret;
 
@@ -222,4 +247,7 @@ void spl_board_prepare_for_boot(void)
 	// dcache_disable();
 	icache_disable();
 	HB_CHECK_ISR_REGISTER();
+#ifdef CONFIG_HB_SEC_ENHANCE
+	hb_spl_board_prep_uboot();
+#endif
 }

@@ -5,7 +5,7 @@
 			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/bl31/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/bl31.img.bin ${PART_COMMON_HEADER_PRIV_KEY} 0xA0100000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 3 BL31"
 		],
 		"post_cmd":[
-			"python3 ${SRC_PARTITION_TOOLS_DIR}/kms_sign/script/create_signed_images.py --image_name bl31_r --pincode ${SMARTCARD_PINCODE} --oem ${RB_CUSTOMER_NAME} --deploy_path ${TARGET_DEPLOY_DIR} --image_path ${PRODUCT_IMAGE_DIR} --kms_sign ${PART_BUILD_WITH_KMS_KEYS}"
+			"python3 ${SRC_PARTITION_TOOLS_DIR}/kms_sign/script/create_signed_images.py --image_name bl31_r --pincode ${SMARTCARD_PINCODE} --oem ${RB_CUSTOMER_NAME} --deploy_path ${TARGET_DEPLOY_DIR} --image_path ${PRODUCT_IMAGE_DIR}/recovery_img --kms_sign ${PART_BUILD_WITH_KMS_KEYS}"
 		],
 		"fs_type": null,
 		"medium": "emmc",

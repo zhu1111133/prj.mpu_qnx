@@ -6,6 +6,8 @@ Camera接入验证
 
 对于Matrix 6E/M硬件平台，连接端子定义如下：
 
+（具体配置信息根据板子型号确定）
+
 .. image:: ../media/matrix.png
 
 基于此硬件平台运行11V作为示例，模组连接信息如下：
@@ -72,7 +74,7 @@ Camera接入验证
     [camera_sample]:camera_sample start
     [camera_sample]:hb_vio_init(./1V_OVX8B_RX0/vpm_config.json) ...
     [camera_sample]:hb_cam_init(0, ./1V_OVX8B_RX0/hb_j6dev.json) ...
-    [camera_sample]:  auto get 1 pipe mask 0x1
+    [camera_sample]:  auto get 1 pipe mask 0x1 good 0xffffffff
     [camera_sample]:hb_vio_start_pipeline(0) ...
     [camera_sample]:thread cam0:CIM_RAW work
     [camera_sample]:camera flow0:t24-CIM_RAW frame 25: fps 25.00

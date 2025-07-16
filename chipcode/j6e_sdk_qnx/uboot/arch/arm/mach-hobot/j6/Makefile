@@ -32,3 +32,7 @@ endif
 ifeq ($(QTD_ENABLE), yes)
 	ccflags-y += -DQTD_ENABLED_CMD
 endif
+
+ifdef CONFIG_HB_SEC_ENHANCE
+obj-y	+= hb_sec_enhance.o
+endif

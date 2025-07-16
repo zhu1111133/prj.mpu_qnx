@@ -84,6 +84,13 @@ int32_t hb_enable_stack_track(uint8_t * stack, uint32_t cnt);
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 int32_t hb_platform_init(void);
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define __DECLARE_UNIQUE_VAR(x, y) x##y
+#define _DECLARE_UNIQUE_VAR(x, y) __DECLARE_UNIQUE_VAR(x, y)
+void __setup_check(const char *str, void (*fn)(char *));
+#define __setup(str, fn) __attribute__((constructor(101)))              \
+    static void _DECLARE_UNIQUE_VAR(fn, __LINE__)() { __setup_check(str, fn); }
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

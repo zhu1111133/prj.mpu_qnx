@@ -112,6 +112,32 @@ static TEE_Result hobot_hsm_prov_set_mode(uint32_t types,
 	return res;
 }
 
+static TEE_Result hobot_hsm_prov_disable_fakemode(uint32_t types,
+				   __unused TEE_Param params[TEE_NUM_PARAMS])
+{
+	TEE_Result res = TEE_SUCCESS;
+	IMSG("%s %d:entry\n", __func__, __LINE__);
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE)) {
+		EMSG("%s %d:entry type error!! types %d\n", __func__, __LINE__,
+		     types);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	res = hsm_ipc_prov_disable_fakemode();
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	if (res != TEE_SUCCESS) {
+		EMSG("%s %d:ERROR\n", __func__, __LINE__);
+		return res;
+	}
+
+	return res;
+}
 
 /**
  * @NO{S06E08C11}
@@ -148,6 +174,8 @@ static TEE_Result invoke_command(void *session __unused, uint32_t cmd,
 		return hobot_hsm_prov_fw_finish(ptypes, params);
 	case HSM_PROV_CMD_SET_MODE:
 		return hobot_hsm_prov_set_mode(ptypes, params);
+	case HSM_PROV_CMD_DIS_FAKEMODE:
+		return hobot_hsm_prov_disable_fakemode(ptypes, params);
 	default:
 		EMSG("cmd not support!! cmd %d\n", cmd);
 		break;

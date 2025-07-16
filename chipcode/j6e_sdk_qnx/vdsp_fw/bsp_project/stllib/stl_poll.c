@@ -24,6 +24,21 @@
 #include "stl_eventid.h"
 #include <xtensa/tie/xt_ivpn_scalarfp.h>
 
+typedef enum stl_state {
+	E_STL_STATE_STOPPED = 0,
+	E_STL_STATE_RUNNING,
+} stl_state_e;
+
+struct diag_vdsp_info {
+	uint16_t vdsp_id;
+	uint16_t event_id;
+};
+
+struct stl_cxt {
+	struct thread_cxt_s thread_cxt;
+	enum stl_state state;
+};
+
 /**
  * @NO{S05E02C06U}
  * @ASIL{B}
@@ -75,9 +90,14 @@ static uint32_t* mpu_dummy_pointer = (uint32_t *) 0xF3FFC000U;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static rpmsg_handle *stl_handle = NULL;
 
-struct diag_vdsp_info {
-	uint16_t vdsp_id;
-	uint16_t event_id;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static struct stl_cxt g_stl_cxt = {
+	.thread_cxt = {
+		.th_name = "stl_poll",
+		.stack_track = true,
+		.prio = 7,
+	},
+	.state = E_STL_STATE_STOPPED,
 };
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -114,9 +134,6 @@ int32_t stl_thread_func(void * arg, int32_t unused)
 	} else {
 		DSP_INFO("vdsp_server_ready acore_diag_errcode success.\n");
 	}
-
-	//TODO
-	xos_thread_sleep_msec(900);
 
 	stl_poll();
 
@@ -260,7 +277,7 @@ static void stl_poll()
 #ifdef CONFIG_J6E_SPARKLER
 	//once
 #else
-	while(hb_is_thread_stop() != 1)
+	while ((hb_is_thread_stop() != 1) && (g_stl_cxt.state == E_STL_STATE_RUNNING))
 #endif
 	{
 		ccount1 = XT_RSR_CCOUNT();
@@ -667,32 +684,43 @@ int32_t xtlx_arithmetic_injection(char *recvbuf)
 	return 0;
 }
 
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static struct thread_cxt_s stl_thread_cxt = {
-	.th_name = "stl_poll",
-	.stack_track = true,
-	.prio = 7,
-};
-
 int32_t hb_stl_start()
 {
 	int32_t ret;
 
-	if (stl_thread_cxt.stack_track) {
-		hb_enable_stack_track(stl_thread_cxt.stack, sizeof(stl_thread_cxt.stack));
+	if (g_stl_cxt.thread_cxt.stack_track) {
+		hb_enable_stack_track(g_stl_cxt.thread_cxt.stack, sizeof(g_stl_cxt.thread_cxt.stack));
 	}
 
-	ret = xos_thread_create(&stl_thread_cxt.th, XOS_NULL, stl_thread_func, XOS_NULL, stl_thread_cxt.th_name,
-		stl_thread_cxt.stack, sizeof(stl_thread_cxt.stack),
-		stl_thread_cxt.prio, XOS_NULL, 0);
+	g_stl_cxt.state = E_STL_STATE_RUNNING;
+
+	ret = xos_thread_create(&g_stl_cxt.thread_cxt.th, XOS_NULL, stl_thread_func, XOS_NULL, g_stl_cxt.thread_cxt.th_name,
+		g_stl_cxt.thread_cxt.stack, sizeof(g_stl_cxt.thread_cxt.stack),
+		g_stl_cxt.thread_cxt.prio, XOS_NULL, 0);
 
 	return ret;
 }
 
 int32_t hb_stl_stop()
 {
-	//wait stl thread exit
-	xos_thread_sleep_msec(STL_THREAD_TEST_PERIOD);
+	int32_t ret = 0;
+	int32_t th_ec = XOS_OK;
 
-	return 0;
+	if (g_stl_cxt.state != E_STL_STATE_RUNNING) {
+		return 0;
+	}
+
+	g_stl_cxt.state = E_STL_STATE_STOPPED;
+
+	ret = xos_thread_join(&g_stl_cxt.thread_cxt.th, &th_ec);
+	if (ret != XOS_OK) {
+		DSP_WARN("stl thread join failed ret:%d and ec:%d\n", ret, th_ec);
+	}
+
+	xos_thread_delete(&g_stl_cxt.thread_cxt.th);
+	if (ret != XOS_OK) {
+		DSP_WARN("stl thread delete failed ret:%d\n", ret);
+	}
+
+	return ret;
 }

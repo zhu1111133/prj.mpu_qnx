@@ -23,7 +23,7 @@
 /* avb public */
 
 #if CONFIG_AVB_USE_KMS_SIGN
-#include CONFIG_AVB_SBL_KMS_PUBKEY
+#include CONFIG_AVB_SPL_KMS_PUBKEY
 #else
 static unsigned char avb_root_pub[1032] = {
 	0x00, 0x00, 0x10, 0x00, 0x66, 0xd2, 0x50, 0x9f,
@@ -177,12 +177,21 @@ static uint8_t uboot_sha256_post[SHA256_SUM_LEN] = {0};
     +---------------------------+ ----
 */
 
-static int hb_auth_post_hash(uint8_t* computed_hash, uintptr_t img_addr)
+static int hb_auth_post_hash(uintptr_t img_addr, struct hb_img_load_info_t *info)
 {
 	hb_img_hdr_base *header = (hb_img_hdr_base *)img_addr;
+	sha256_context hash256_text;
+	u8 hash_256_output[SHA256_SUM_LEN];
+	uint8_t* computed_hash;
 
 	if (header == NULL)
 		return -1;
+
+	sha256_starts(&hash256_text);
+	sha256_update(&hash256_text, (uint8_t *)((uintptr_t)info->hash_strat_addr - RSA_SIGN_SIZE), info->hashed_len + RSA_SIGN_SIZE);
+	sha256_finish(&hash256_text, hash_256_output);
+	computed_hash = hash_256_output;
+
 	if (header->magic == BL31_MAGIC)
 		return memcmp(computed_hash, bl31_sha256_post, SHA256_SUM_LEN);
 	if (header->magic == OPTEE_MAGIC)
@@ -214,11 +223,6 @@ static int scomp_auth_hb_img(uintptr_t img_addr, struct hb_img_load_info_t *info
 	sha256_update(&hash256_text, (uint8_t *)(uintptr_t)info->hash_strat_addr, info->hashed_len);
 	sha256_finish(&hash256_text, hash_256_output);
 	computed_hash = hash_256_output;
-
-	if (hb_auth_post_hash(computed_hash, img_addr) == 0) {
-		printf("hb_auth_post succeed\n");
-		return 0;
-	}
 
 	debug("hash_strat_addr %p hashed_len %d\n",
 		(uint8_t *)(uintptr_t)info->hash_strat_addr, info->hashed_len);
@@ -262,6 +266,11 @@ int hb_image_auth(uintptr_t img_addr, struct hb_img_load_info_t *info)
 			printf("Image version check failed, %d < %d\n",
 				info->antirollback_version, hb_antirollbackversion_get());
 			return -EIO;
+		}
+
+		if (hb_auth_post_hash(img_addr, info) == 0) {
+			printf("hb_auth_post succeed\n");
+			return 0;
 		}
 
 		err = scomp_auth_hb_img(img_addr, info);

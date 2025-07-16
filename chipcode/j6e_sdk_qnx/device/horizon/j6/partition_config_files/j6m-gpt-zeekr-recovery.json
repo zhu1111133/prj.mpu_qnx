@@ -20,5 +20,5 @@
 	"optee_r": "optee_recovery",
 	"uboot_r": "uboot_recovery",
 	"vbmeta_r": "vbmeta_recovery",
-	"boot_r": "boot_recovery"
+	"boot_r": "boot_recovery_zeekr"
 }

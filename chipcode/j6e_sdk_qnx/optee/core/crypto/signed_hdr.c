@@ -12,8 +12,9 @@
 #include <tee/tee_cryp_utl.h>
 #include <utee_defines.h>
 #include <util.h>
-
+#ifndef CFG_USE_MINI_HSM
 #include <hsm_km_drv.h>
+#endif
 
 struct shdr *shdr_alloc_and_copy(const struct shdr *img, size_t img_size)
 {
@@ -66,6 +67,7 @@ TEE_Result shdr_verify_signature(const struct shdr *shdr)
 	if (hash_size != shdr->hash_size)
 		return TEE_ERROR_SECURITY;
 
+#ifndef CFG_USE_MINI_HSM
 	res = tee_get_ta_verify_key();
 	if (res)
 		return res;
@@ -74,14 +76,23 @@ TEE_Result shdr_verify_signature(const struct shdr *shdr)
 
 	res = crypto_acipher_alloc_rsa_public_key(&key,
 						  ta_pub_key_n_size * 8);
+#else
+	res = crypto_acipher_alloc_rsa_public_key(&key,
+						  ta_pub_key_modulus_size * 8);
+#endif
 	if (res)
 		return TEE_ERROR_SECURITY;
 
 	res = crypto_bignum_bin2bn((uint8_t *)&e, sizeof(e), key.e);
 	if (res)
 		goto out;
+#ifndef CFG_USE_MINI_HSM
 	res = crypto_bignum_bin2bn(ta_pub_key_n, ta_pub_key_n_size,
 				   key.n);
+#else
+	res = crypto_bignum_bin2bn(ta_pub_key_modulus, ta_pub_key_modulus_size,
+				   key.n);
+#endif
 	if (res)
 		goto out;
 

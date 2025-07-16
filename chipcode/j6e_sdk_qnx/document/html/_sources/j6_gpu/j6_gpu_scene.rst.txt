@@ -1,0 +1,19 @@
+应用场景
+==================
+
+典型场景
+-----------
+
+多路拼接
+~~~~~~~~~
+多路拼接场景如下图所示。4路3M的相机数据经过PYM处理后存储到DDR，GPU从DDR中读取4张YUV格式的图片进行拼接处理。
+完成任务后，GPU输出数据保存在DDR中（输出格式可以是RGB也可以是YUV）。后续可以通过IDE进行显示。
+
+.. image:: ./media/gpu_4v_joint.png
+   :align: center
+   :alt: 
+
+GPU Sample
+-----------
+
+GPU Sample可参考 :doc:`GPU sample <../sample_doc/platform_samples/sample_doc_platform_samples_gpu_sample>`

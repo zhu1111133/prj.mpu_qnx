@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -242,7 +242,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.1.1. 芯片框图</a>
         </li>
-        <li class="md-nav__item"><a href="#matrix6x" class="md-nav__link">1.2.1.2. matrix6X实物图</a>
+        <li class="md-nav__item"><a href="#matrix-6-e-m" class="md-nav__link">1.2.1.2. Matrix 6 E/M实物图</a>
         </li>
         <li class="md-nav__item"><a href="#j6x-matrix" class="md-nav__link">1.2.1.3. J6X Matrix开发板硬件配置</a>
         </li>
@@ -254,13 +254,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.2.2.2. 编译环境搭建</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2.1. Acore镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. Acore镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.2.2. VDSP镜像编译环境搭建</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -418,6 +414,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -493,7 +496,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.1.1. 芯片框图</a>
         </li>
-        <li class="md-nav__item"><a href="#matrix6x" class="md-nav__link">1.2.1.2. matrix6X实物图</a>
+        <li class="md-nav__item"><a href="#matrix-6-e-m" class="md-nav__link">1.2.1.2. Matrix 6 E/M实物图</a>
         </li>
         <li class="md-nav__item"><a href="#j6x-matrix" class="md-nav__link">1.2.1.3. J6X Matrix开发板硬件配置</a>
         </li>
@@ -505,13 +508,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.2.2.2. 编译环境搭建</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2.1. Acore镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. Acore镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.2.2. VDSP镜像编译环境搭建</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -530,7 +529,7 @@
             
   <section id="id1">
 <h1 id="j6-dvb-user-j6-dvb-user-quick-start--page-root"><span class="section-number">1. </span>快速部署指南<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-quick-start--page-root" title="Link to this heading">¶</a></h1>
-<p>快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考剩余章节。</p>
+<p>快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考以下章节。</p>
 <section id="pc">
 <h2 id="pc"><span class="section-number">1.1. </span>PC环境搭建<a class="headerlink" href="#pc" title="Link to this heading">¶</a></h2>
 <section id="id2">
@@ -552,11 +551,12 @@ Matrix板时，需安装对应驱动，驱动下载链接：<a class="reference 
 </section>
 <section id="linux-tftp">
 <h4 id="linux-tftp"><span class="section-number">1.1.3.2. </span>Linux tftp服务器<a class="headerlink" href="#linux-tftp" title="Link to this heading">¶</a></h4>
+<p>安装tftp程序，并创建目录。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>tftpd-hpa
 sudo<span class="w"> </span>mkdir<span class="w"> </span>/tftpboot
 </pre></div>
 </div>
-<p># 编辑tftpd-hpa设置</p>
+<p>编辑tftpd-hpa设置。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>vi<span class="w"> </span>/etc/default/tftpd-hpa
 </pre></div>
 </div>
@@ -648,7 +648,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 <h3 id="id5"><span class="section-number">1.2.1. </span>硬件环境<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <section id="id6">
 <h4 id="id6"><span class="section-number">1.2.1.1. </span>芯片框图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
-<p><img alt="image1" src="../_images/image29.png"/></p>
+<p><img alt="image1" src="../_images/image2.png"/></p>
 <p>Main域：</p>
 <ul class="simple">
 <li><p>支持3路MIPI CSI RX接口</p></li>
@@ -675,11 +675,11 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 <li><p>支持3路LIN接口</p></li>
 <li><p>支持12路PWM接口</p></li>
 <li><p>支持16路ADC接口</p></li>
-<li><p>支持1路XSPI接口连接nor/hyper/flash</p></li>
+<li><p>支持1路xSPI接口连接NOR Flash</p></li>
 </ul>
 </section>
-<section id="matrix6x">
-<h4 id="matrix6x"><span class="section-number">1.2.1.2. </span>matrix6X实物图<a class="headerlink" href="#matrix6x" title="Link to this heading">¶</a></h4>
+<section id="matrix-6-e-m">
+<h4 id="matrix-6-e-m"><span class="section-number">1.2.1.2. </span>Matrix 6 E/M实物图<a class="headerlink" href="#matrix-6-e-m" title="Link to this heading">¶</a></h4>
 <p>底板图如下：</p>
 <p id="section-3"><img alt="image4" src="../_images/image5.jpg"/></p>
 <p>外壳图如下：</p>
@@ -737,6 +737,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </section>
 <section id="id8">
 <h3 id="id8"><span class="section-number">1.2.2. </span>软件环境<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>以下3小节分别介绍了软件目录结构、Acore和Vdsp编译环境的搭建，具体编译方法请参考 <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Build与生成镜像</span></a> 。</p>
 <section id="id9">
 <h4 id="id9"><span class="section-number">1.2.2.1. </span>软件目录结构<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
 <table>
@@ -777,7 +778,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 <tr class="row-even"><td><p>hardware</p></td>
 <td><p>驱动目录</p></td>
 </tr>
-<tr class="row-odd"><td><p>prebuilts</p></td>
+<tr class="row-odd"><td><p>prebuilt</p></td>
 <td><p>第三方工具和库</p></td>
 </tr>
 <tr class="row-even"><td><p>uboot</p></td>
@@ -795,12 +796,10 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </tbody>
 </table>
 </section>
-<section id="id10">
-<h4 id="id10"><span class="section-number">1.2.2.2. </span>编译环境搭建<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
-<p>如下3小结分别介绍了Acore和Vdsp编译环境的搭建，具体编译方法请参考 <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Build与生成镜像</span></a> 。</p>
 <section id="acore">
-<h5 id="acore"><span class="section-number">1.2.2.2.1. </span>Acore镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h5>
-<p>进入代码根目录，执行如下命令，选择j6e_debug_defconfig的编译环境：</p>
+<h4 id="acore"><span class="section-number">1.2.2.2. </span>Acore镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
+<p>开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。</p>
+<p>进入代码根目录，执行make lunch命令，选择合适的选项，下面以debug版本为例：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user.name@hz-server-1:~/work/J6/soc$ make lunch
     make -C /home/user/work/J6/soc/build_tools/kbuild_tools/src O=/home/user/work/J6/soc/out/host/kbuild_tools config
     make[3]: Nothing to be done for 'config'.
@@ -852,7 +851,7 @@ user.name@hz-server-1:~/work/J6/soc$ source envsetup.sh
 </div>
 </section>
 <section id="vdsp">
-<h5 id="vdsp"><span class="section-number">1.2.2.2.2. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h5>
+<h4 id="vdsp"><span class="section-number">1.2.2.3. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
 <p>VDSP需要在安装了Candense VDSP License/xplorer/VDSP
 配置核的PC上进行编译，具体编译命令如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
@@ -860,7 +859,6 @@ bash<span class="w"> </span>make.sh
 </pre></div>
 </div>
 <span class="target" id="section-9"></span></section>
-</section>
 </section>
 </section>
 </section>

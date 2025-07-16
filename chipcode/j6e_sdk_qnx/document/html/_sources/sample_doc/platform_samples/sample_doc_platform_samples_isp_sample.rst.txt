@@ -20,7 +20,7 @@ sample支持帧率统计，默认100帧统计一次。
 代码位置
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-本sample的代码位于工程目录：``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/isp_sample``。
+本sample的代码位于工程目录：``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/isp_sample``;
 
 
 API流程说明
@@ -126,11 +126,11 @@ Matrix 6E/M
 板端部署及配置
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-刷写系统软件镜像后，本sample的可执行文件位于板端：``/app/sample/S83_Sample/S83E04_Module/isp_sample/bin/``。
+刷写系统软件镜像后，本sample的可执行文件位于板端：``/app/sample/S83_Sample/S83E04_Module/isp_sample/bin/``;
 
 可能需要用到的资源：
 
-- VPM配置文件 ``vpm_config.json`` CAM配置文件 ``hb_j6dev.json`` 位于板端：``/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/``。
+- VPM配置文件 ``vpm_config.json`` CAM配置文件 ``hb_j6dev.json`` 位于板端：``/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/``;
 
 - 参考输入raw图像位于板端：``/app/sample/S83_Sample/S83E04_Module/isp_sample/res/``。
 

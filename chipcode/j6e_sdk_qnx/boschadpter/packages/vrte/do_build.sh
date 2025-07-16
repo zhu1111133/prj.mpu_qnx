@@ -2,18 +2,17 @@
 
 . core-utils.sh
 
+source ${HR_TOP_DIR}/boschadpter/scripts/bosch_build_api.sh
+
 cd $(dirname $0)
 
 set_out_path
-
-export BUILD_OPTIONS="-experimental"
 
 if [ -d $OUT_DIR/ ]; then
     rm -rf $OUT_DIR/
 fi
 
-set -e -o pipefail
-vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+vrte_build_module $OUT_DIR $BUILD_OPTIONS
 
 
 

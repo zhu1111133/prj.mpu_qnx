@@ -412,9 +412,26 @@ IMX728_RCCG_Pwl12_LCE_Fov120()
         IDESC="imx728 rccg LCE pwl raw12 Fov120"
         setup_case ${folder}/tuning_imx728lceFov120_cim_isp_4k
 }
-ITEM_IMX728_RGGB="module:Pwl12_SF_Fov121"
+ITEM_IMX728_RGGB="module:Pwl12_SF_Fov121,Pwl12_LCE_Fov121"
 IMX728_RGGB_Pwl12_SF_Fov121()
 {
         IDESC="imx728 rggb Starfish pwl raw12 Fov121"
         setup_case ${folder}/tuning_imx728sfFov121_cim_isp_4k
 }
+IMX728_RGGB_Pwl12_LCE_Fov121()
+{
+        IDESC="imx728 rggb LCE pwl raw12 Fov121"
+        setup_case ${folder}/tuning_imx728lceFov121_cim_isp_4k
+}
+ITEM_IMX623_RGGB="module:Pwl12_LCE_Fov60,Pwl12_LCE_Fov100"
+IMX623_RGGB_Pwl12_LCE_Fov60()
+{
+        IDESC="imx623 rggb LCE pwl raw12 Fov60"
+        setup_case ${folder}/tuning_imx623lceFov60_cim_isp_1536p
+}
+IMX623_RGGB_Pwl12_LCE_Fov100()
+{
+        IDESC="imx623 rggb LCE pwl raw12 Fov100"
+        setup_case ${folder}/tuning_imx623lceFov100_cim_isp_1536p
+}
+

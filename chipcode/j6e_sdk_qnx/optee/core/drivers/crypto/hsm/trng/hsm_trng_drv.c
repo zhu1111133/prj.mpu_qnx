@@ -85,7 +85,7 @@ TEE_Result hw_get_random_bytes(void *buf, size_t len)
 	res = hsm_trng_ipc(trng_msg);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
-		EMSG("trng ipc fail with code 0x%x", res);
+		IMSG("trng ipc fail with code 0x%x", res);
 	}
 
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02

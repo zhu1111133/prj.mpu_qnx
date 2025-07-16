@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -235,6 +235,13 @@
     
     
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -510,7 +517,7 @@
 <h2 id="int64-t-uint64-t-float"><span class="section-number">4.7. </span>int64_t/uint64_t/float类型的变量打印出错？<a class="headerlink" href="#int64-t-uint64-t-float" title="Link to this heading">¶</a></h2>
 <p>如果遇到使用int64_t/uint64_t/float定义的变量的值打印出来是异常的值，但是在使用时（如进行大小比较等操作），实际变量的值除打印外是正常的。</p>
 <p>xtensa/xtutil.h头文件会将printf、vsnprintf等函数替换为xt_printf，xt_vsnprintf，用户需要将xtutil.h头文件注销掉，使用原生的printf、vsnprintf进行操作，否则可能会导致int64_t/uint64_t变量无法被正确打印出来。</p>
-<p>注意，标准C库的printf等函数，无法在中断handler中使用，否则会卡死；</p>
+<p>注意，标准C库的printf等函数，无法在中断handler中使用，否则会卡死。</p>
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">4.8. </span>VDSP在运行过程中出现卡住问题<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>

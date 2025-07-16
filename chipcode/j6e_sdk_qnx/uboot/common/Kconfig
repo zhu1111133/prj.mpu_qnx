@@ -621,8 +621,8 @@ config AVB_KMS_PUBKEY
 	string "Path of KMS Public Key"
 	depends on LIBAVB
 
-config AVB_SBL_KMS_PUBKEY
-	string "Path of SBL KMS Public Key"
+config AVB_SPL_KMS_PUBKEY
+	string "Path of SPL KMS Public Key"
 	depends on LIBAVB
 
 if AVB_VERIFY

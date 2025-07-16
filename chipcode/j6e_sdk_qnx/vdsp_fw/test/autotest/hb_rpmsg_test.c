@@ -211,6 +211,333 @@ static int32_t rpmsg_rx_thread(void *arg, int32_t wake_value)
 	return 0;
 }
 
+static rpmsg_handle *tmout_hd;
+static int32_t test_j6x_4646_timeout(int32_t *param)
+{
+	int32_t ret = 0;
+	char rx_data[MAX_RPMASG_SIZE] = {0};
+	int32_t i = 0;
+	uint64_t test_start_time, test_cur_time;
+	uint64_t freq = (uint64_t)xos_get_clock_freq();
+	uint64_t sum_ts = 0lu;
+	const uint64_t ts_100ms = 100llu, ts_1000ms = 1000llu;
+
+	if (param[1] == 0) {
+		//acore send_timeout_calltrace
+		if (param[2] == 0) {
+			ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+			if (ret != 0) {
+				DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+				return -1;
+			}
+			return 0;
+		} else if (param[2] == 1) {
+			(void)hb_rpmsg_stop_server(tmout_hd);
+			return 0;
+		} else {
+			return -1;
+		}
+	} else if (param[1] == 1) {
+		//vdsp recv_timeout
+		// non-block时timeout值无效
+		if (param[2] == 0) {
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 1000);
+				if (ret != RPMSG_ERR_NO_MEM) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, 0llu, sum_ts, freq);
+				if (sum_ts > ts_1000ms) {
+					return -1;
+				}
+
+				return 0;
+			}
+		} else if (param[2] == 1) {//block时timeout值1000，connect默认值100
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 1000);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_1000ms, sum_ts, freq);
+				if (sum_ts < ts_1000ms) {
+					return -1;
+				}
+
+				return 0;
+			}
+		} else if (param[2] == 2) {//block时timeout值100，connect默认值1000
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 100);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmst hb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_100ms, sum_ts, freq);
+				if (sum_ts >= ts_1000ms || sum_ts < ts_100ms) {
+					return -1;
+				}
+
+				return 0;
+			}
+		} else if (param[2] == 3) {//block时recv/recv_timeout组合使用，timeout值1000，connect默认值100，循环2次
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv(tmout_hd, rx_data, MAX_RPMASG_SIZE);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmst hb_rpmsg_recv failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_100ms, sum_ts, freq);
+				if (sum_ts >= ts_1000ms || sum_ts < ts_100ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 1000);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_1000ms, sum_ts, freq);
+				if (sum_ts < ts_1000ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv(tmout_hd, rx_data, MAX_RPMASG_SIZE);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmst hb_rpmsg_recv failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_100ms, sum_ts, freq);
+				if (sum_ts >= ts_1000ms || sum_ts < ts_100ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 1000);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_1000ms, sum_ts, freq);
+				if (sum_ts < ts_1000ms) {
+					return -1;
+				}
+
+				return 0;
+			}
+		} else if (param[2] == 4) {//block时recv/recv_timeout组合使用，timeout值100，connect默认值1000，循环2次
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv(tmout_hd, rx_data, MAX_RPMASG_SIZE);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmst hb_rpmsg_recv failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_1000ms, sum_ts, freq);
+				if (sum_ts < ts_1000ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 100);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_100ms, sum_ts, freq);
+				if (sum_ts >= ts_1000ms || sum_ts < ts_100ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv(tmout_hd, rx_data, MAX_RPMASG_SIZE);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmst hb_rpmsg_recv failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_1000ms, sum_ts, freq);
+				if (sum_ts < ts_1000ms) {
+					return -1;
+				}
+
+				test_start_time = (uint64_t)xos_get_system_cycles();
+				ret = hb_rpmsg_recv_timeout(tmout_hd, rx_data, MAX_RPMASG_SIZE, 100);
+				if (ret != RPMSG_ERR_TIMEOUT) {
+					DSP_ERR("rpmsthb_rpmsg_recv_timeout failed, ret = %d\n", ret);
+					return -1;
+				}
+				test_cur_time = (uint64_t)xos_get_system_cycles();
+				sum_ts = (test_cur_time - test_start_time) * 1000llu / freq;
+				DSP_INFO("%s(%d) recv time: expect val: %lu ms, actual val: %llu ms %llu Hz\n", __func__, __LINE__, ts_100ms, sum_ts, freq);
+				if (sum_ts >= ts_1000ms || sum_ts < ts_100ms) {
+					return -1;
+				}
+
+				return 0;
+			}
+		} else {
+			return -1;
+		}
+		return 0;
+	} else if (param[1] == 2) {//vdsp send_timeout
+		if (param[2] == 0) {//non-block
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp send_timeout non-block, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				ret = hb_rpmsg_send_timeout(tmout_hd, "test", sizeof("test"), 1000);
+				if (ret < 0) {
+					DSP_ERR("hb_rpmsg_send_timeout non-block failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp send_timeout non-block, hb_rpmsg_send_timeout ok\n");
+				return 0;
+			}
+		} else if (param[2] == 1) {//block
+			if (param[3] == 0) {
+				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				if (ret != 0) {
+					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp send_timeout block, dcore0_acore_heart start ok\n");
+				return 0;
+			} else if (param[3] == 1) {
+				(void)hb_rpmsg_stop_server(tmout_hd);
+				return 0;
+			} else if (param[3] == 2) {
+				ret = hb_rpmsg_send_timeout(tmout_hd, "test", sizeof("test"), 1000);
+				if (ret < 0) {
+					DSP_ERR("hb_rpmsg_send_timeout block failed, ret = %d\n", ret);
+					return -1;
+				}
+				DSP_INFO("vdsp send_timeout block, hb_rpmsg_send_timeout ok\n");
+				return 0;
+			}
+		} else {
+			return -1;
+		}
+		return 0;
+	} else if (param[1] == 3) {
+		//acore send_timeout
+		if (param[2] == 0) {
+			ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+			if (ret != 0) {
+				DSP_ERR("rpmst start server failed, ret = %d\n", ret);
+				return -1;
+			}
+			DSP_INFO("acore send_timeout, dcore0_acore_heart start ok, sleep %d s\n", param[3]);
+			xos_thread_sleep_msec(param[3] * 1000);
+			while (ret >= 0) {
+				ret = hb_rpmsg_recv(tmout_hd, (char *)rx_data, MAX_RPMASG_SIZE);
+				i++;
+			}
+			DSP_INFO("acore send_timeout, ret = %d, count = %d\n", ret, i - 1);
+			ret = 0;
+			return 0;
+		} else if (param[2] == 1) {
+			(void)hb_rpmsg_stop_server(tmout_hd);
+			return 0;
+		} else {
+			return -1;
+		}
+		return 0;
+	} else {
+		return -1;
+	}
+}
+
 int32_t hb_mem_vdsp_acore_rpmsg_test1_func(rpmsg_handle *handle_test, int32_t *param)
 {
 	rpmsg_handle *handle_test_heart2 = NULL;
@@ -312,6 +639,10 @@ int32_t hb_mem_vdsp_acore_rpmsg_test1_func(rpmsg_handle *handle_test, int32_t *p
 		}
 		(void)hb_rpmsg_stop_server(loopback_arg.hd);
 		return loopback_arg.result;
+	}
+
+	if (param[0] == 5) {
+		return test_j6x_4646_timeout(param);
 	}
 
 	return 0;

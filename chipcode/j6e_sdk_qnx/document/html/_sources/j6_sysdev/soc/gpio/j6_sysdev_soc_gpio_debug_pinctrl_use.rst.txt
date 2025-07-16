@@ -75,7 +75,7 @@ pinmux和pinconf一般是在设备dts里配置，如下图：
                 function = "peri_i2c5";
                 pins = "peri_i2c5_scl", "peri_i2c5_sda";
             };
-            /* pinconf 的设置， 为peri_i2c5_scl和peri_i2c5_sda两个引脚配置驱动电流，上下拉，输入使能，电压模式，压摆率，输入施密特等电器属性配置*/
+            /* pinconf 的设置， 为peri_i2c5_scl和peri_i2c5_sda两个引脚配置驱动电流，上下拉，输入使能，电压模式，压摆率，输入施密特等电气属性配置*/
             pinconf {
                 /* 两个引脚 */
                 pins = "peri_i2c5_scl", "peri_i2c5_sda";
@@ -190,7 +190,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
 
 **节点引用**
 
-驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动probe的时候，会将"default"对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。
+驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动调用probe函数的时候，会将"default"对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。
 
 .. code:: c
 
@@ -203,7 +203,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
            #size-cells = <0>;
    };
 
-显示切换pinctrl state需要调用pinctrl_select_state接口。
+显示切换pinctrl state需要调用devm_pinctrl_set接口。
 
 .. code:: c
 
@@ -226,7 +226,7 @@ pinctrl debugfs使用说明
 
 .. code:: shell
 
-    root@hobot:~# <debugfs>/pinctrl/pinctrl-devices
+    root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-devices
     name [pinmux] [pinconf]
     peri yes yes
     cam yes yes
@@ -238,7 +238,7 @@ pinctrl debugfs使用说明
 
 .. code:: shell
 
-   root@hobot:~# <debugfs>/pinctrl/pinctrl-handles
+   root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-handles
     Requested pin control handlers their pinmux maps:
     device: 39420000.i2c current state: default
     state: default
@@ -271,7 +271,7 @@ pinctrl debugfs使用说明
 
 **<debugfs>/pinctrl/pinctrl-maps**
 
-查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于那一组引脚，被复用为什么功能。
+查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于哪一组引脚，被复用为什么功能。
 
 .. code:: shell
 

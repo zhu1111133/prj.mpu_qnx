@@ -1,0 +1,39 @@
+menu "cameraupdate"
+
+config HB_PKG_CAMERAUPDATE
+    depends on HB_COMP_VRTES
+    select HB_PKG_LIBVIO
+    select HB_PKG_GPIO
+    bool "Build package cameraupdateapp"
+    default y
+
+config HB_PKG_CAMERAUPDATE_USE_REMOTE
+    depends on HB_PKG_CAMERAUPDATE
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_CAMERAUPDATE_VERSION
+    depends on HB_PKG_CAMERAUPDATE
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_CAMERAUPDATE_DEV_DEB
+    depends on HB_PKG_CAMERAUPDATE && !HB_PKG_CAMERAUPDATE_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_CAMERAUPDATE_RUNTIME_DEB
+    depends on HB_PKG_CAMERAUPDATE && !HB_PKG_CAMERAUPDATE_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_CAMERAUPDATE_SRC_TAR
+    depends on HB_PKG_CAMERAUPDATE && !HB_PKG_CAMERAUPDATE_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_CAMERAUPDATE_PATH
+    depends on HB_PKG_CAMERAUPDATE && !HB_PKG_CAMERAUPDATE_USE_REMOTE
+    string "Path to package cameraupdate"
+    default "boschadpter/packages/cameraupdate"
+
+endmenu

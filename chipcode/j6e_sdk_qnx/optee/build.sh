@@ -14,7 +14,11 @@ TA_DEVKIT_TARGET_DIR=""
 export CUR_DEVKIT_DIR=$PWD/external/hobot_tee_devkit
 export DEPLOY_OPTEE_DIR=${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}
 
-all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher" "sec_service")
+if [ x"${USE_MINI_HSM}" != "xtrue" ]; then
+	all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher" "sec_service")
+else
+	all_ta=("hb_secure_storage")
+fi
 
 function build
 {
@@ -25,7 +29,7 @@ function build
 	make -j${N} CROSS_COMPILE_ta_arm64=${CROSS_COMPILE} \
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
-		ARCH=arm \
+		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM}\
 		O=${OUT_DIR} DEBUG=0 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1
@@ -36,7 +40,7 @@ function build
 		make -j${N} CROSS_COMPILE_ta_arm64=${CROSS_COMPILE} \
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
-		ARCH=arm \
+		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM}\
 		O=${OUT_DIR} DEBUG=1 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1
@@ -107,6 +111,10 @@ cd ${SRC_OPTEE_DIR}
 # export OUT_DIR
 set_out_path
 cmd=$1
+
+if [ -f "${PART_CRYPT_KEY_PATH}/optee/default_ta.pem" ];then
+    cp ${PART_CRYPT_KEY_PATH}/optee/default_ta.pem $PWD/keys/default_ta.pem
+fi
 
 if [ "$cmd" = "clean" ]
 then

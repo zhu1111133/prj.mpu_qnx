@@ -94,7 +94,7 @@ TEE_Result hsm_trng_ipc(Hsm_MsgSrvType *trng_msg)
 
 	ret_val = hsm_ipc_service_request(trng_msg, trng_msg, IPC_SERVICE_NEED_COPY);
 	if(ret_val) {
-		EMSG("%s:hsm_ipc_service_request fail\n",__func__);
+		IMSG("%s:hsm_ipc_service_request fail\n",__func__);
 		return ret_val;
 	}
 

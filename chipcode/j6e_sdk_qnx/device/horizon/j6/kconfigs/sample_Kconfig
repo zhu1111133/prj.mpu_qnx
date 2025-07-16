@@ -20,6 +20,7 @@ source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/vio_scenar
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/stitch_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/Kconfig"

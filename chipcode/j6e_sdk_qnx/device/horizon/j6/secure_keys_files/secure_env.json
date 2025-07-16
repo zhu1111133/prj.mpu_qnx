@@ -1,0 +1,46 @@
+{
+	"ia_mode": 0,
+	"ia": {
+		"sign": "${PART_CRYPT_KEY_PATH}/ia_p256_private.pem"
+	},
+	"ota": {
+		"sign-img": "${PART_CRYPT_KEY_PATH}/ota/ota_p256_private.pem",
+		"sign-pkg": "${PART_CRYPT_KEY_PATH}/ota/private_key.pem"
+	},
+	"keyimage": {
+		"fips": "aes128",
+		"ohp": "aes128-ohp",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key",
+			"aes128": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_sm4.key"
+		}
+	},
+	"keyimage_r": {
+		"fips": "aes128",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_r_aes128.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_r_sm4.key"
+		}
+	},
+	"SBL": {
+		"fips": "aes256",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes256": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_aes256.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_sm4.key"
+		}
+	},
+	"SBL_r": {
+		"fips": "aes256",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes256": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_r_aes256.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_r_sm4.key"
+		}
+	},
+	"type": {"aes128": "aes128", "aes128-ohp": "aes128", "aes256": "aes256", "sm4-gcm": "SM4-GCM"},
+	"tag": {"ivt": 208, "XSPICP": 209, "HSM_FW": 210, "HSM_RCA": 211, "keyimage": 212, "keyimage_r": 212, "SBL": 213, "SBL_r": 213}
+}

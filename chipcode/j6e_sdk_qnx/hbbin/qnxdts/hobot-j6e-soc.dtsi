@@ -218,6 +218,11 @@
 			no-map;
 		};
 
+		optee_shm@A2000000 {
+			reg = <0x0 0xA5E00000 0x0 0x04000000>;
+			no-map;
+		};
+
 		ddr_stl_region@AA000000 {
 			reg = <0x0 0xAA000000 0x0 0x00100000>;
 			no-map;
@@ -235,13 +240,13 @@
 		};
 
 		pcie0_func0_bar4_reserved: pcie0_func0_bar4_reserved@c0000000 {
-			status = "okay";
+			status = "disabled";
 			no-map;
 			reg = <0x0 0xc0000000 0x0 0x2000000>;
 		};
 
 		pcie0_func0_bar2_reserved: pcie0_func0_bar2_reserved@c2000000 {
-			status = "okay";
+			status = "disabled";
 			no-map;
 			reg = <0x0 0xc2000000 0x0 0x200000>;
 		};
@@ -276,8 +281,8 @@
 			reg = <0x0 0xc6400000 0x0 0x200000>;
 		};
 
-		hsm_log@C6800000 {
-			reg = <0x0 0xC6800000 0x0 0x00100000>;
+		hsm_log@AB100000 {
+			reg = <0x0 0xAB100000 0x0 0x00100000>;
 			no-map;
 			status = "okay";
 		};
@@ -290,6 +295,7 @@
 
 		/*Reserved 4MB memory pstore */
 		ramoops@80000000 {
+			status = "disabled";
 			compatible = "ramoops";
 			reg = <0x0 0x80000000 0x0 0x400000>;
 			record-size = <0x10000>;
@@ -307,7 +313,7 @@
 			status = "okay";
 		};
 
-		ion_reserved: ion_reserved@C80000000 {
+		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
 			reg = <0x4 0x00000000 0x0 0x68000000>;
 			status = "okay";
@@ -315,13 +321,13 @@
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x8 0x00000000 0x0 0x68000000>;
+			reg = <0x4 0x68000000 0x0 0x68000000>;
 			status = "okay";
 		};
 
-		ion_cma: ion_cma@400000000 {
+		ion_cma: ion_cma@C80000000 {
 			compatible = "ion-cma";
-			reg = <0xC 0x80000000 0x0 0x50000000>;
+			reg = <0x8 0x00000000 0x0 0x50000000>;
 			status = "okay";
 		};
 
@@ -332,10 +338,10 @@
 			status = "okay";
 		};
 
-		vpu_ddr_reserved: vpu_ddr_reserved@C0000000 {
+		vpu_ddr_reserved: vpu_ddr_reserved@AC000000 {
 			compatible = "vpu-ddr";
 			no-map;
-			reg = <0x0 0xD0000000 0x0 0x04000000>;
+			reg = <0x0 0xAC000000 0x0 0x04000000>;
 			status = "okay";
 		};
 	};
@@ -643,7 +649,7 @@
 			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
 			phy-less = <0x0>;
 			phy-mode = "sgmii";
-			local-mac-address = [ 02 50 51 00 00 02 ];
+			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
 			hobot,txpbl = <4>;
@@ -730,7 +736,7 @@
 			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
 			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
 			phy-mode = "sgmii";
-			local-mac-address = [ 02 51 52 00 00 0b ];
+			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
 			hobot,txpbl = <4>;
@@ -1564,7 +1570,7 @@
 			iommu_same_sid = <1>;
 			sid-reg-base = <0x28100000 0x1000>;
 			power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
-			clocks = <&scmi_clk CLK_IDX_TOP_BPU_BPU_1X_D2>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_BPU_BPU_1X_D2>;
 			clock-names = "bpu_clk0";
 			resets = <&scmi_reset RST_MCU_IDX_IP_BPU_BPU_TOP_IP>;
 			reset-names = "bpu_rst";
@@ -1704,7 +1710,7 @@
 			compatible = "arm,smmu-v3-pm";
 		};
 
-		cam_smmu: cam_smmu@0x38c00000 {
+		cam_smmu: cam_smmu {
 			smmu-power-domains = <&cam_smmu_pm_cam_top>,
 								<&cam_smmu_pm_cam_cpe0>,
 								<&cam_smmu_pm_cam_cpe1>;
@@ -1751,7 +1757,7 @@
 		};
 
 		hsi_smmu: hsi_smmu {
-			status = "okay";
+			status = "disabled";
 			compatible = "arm,smmu-v3";
 			dma-coherent = <1>;
 			reg = <0x0 0x33900000 0x0 0x200000>;
@@ -1772,10 +1778,20 @@
 
 		a78_stl: a78_stl@a78 {
 			compatible = "hobot,hb_a78_stl";
-			regmap-reg = <&cpu_mp4_sys_reg &cpu_mp2_sys_reg>;
 			interrupt-parent = <&gic>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
 			interrupts = <GIC_SPI MCUSYS_TIMER5_INTR_0 MCUSYS_TIMER5_INTR_0_TRIG_TYPE>,
 			<GIC_SPI MCUSYS_TIMER5_INTR_1 MCUSYS_TIMER5_INTR_1_TRIG_TYPE>;
+			mp4 {
+				services = <&tee_regmap>;
+				reg = <0x0 0x300A0000 0x0 0x10000>;
+			};
+			mp2 {
+				services = <&tee_regmap>;
+				reg = <0x0 0x308A0000 0x0 0x10000>;
+			};
 		};
 
 		a78_sbist: a78_sbist@a78 {
