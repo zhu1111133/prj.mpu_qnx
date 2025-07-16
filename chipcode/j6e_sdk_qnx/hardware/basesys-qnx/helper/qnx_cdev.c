@@ -10,9 +10,10 @@ struct driver_context {
 
 #define PATH_NAME_LEN 32
 
-unsigned long misc_minors[MINOR_NUM];
+unsigned long misc_minors[MISC_MINOR_NUM];
 osal_mutex_t misc_mtx;
 bool is_lock_init = false;
+static pthread_attr_t pthread_default_attr;
 
 static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 			RESMGR_HANDLE_T *handle, void *extra)
@@ -35,7 +36,14 @@ static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 	ocb = &drv_ctx->ocb;
 	cdev->pid = ctp->info.pid;
 
+	iofunc_attr_lock(&cdev->iofunc_attr);
+	if ((rc = iofunc_open(ctp, msg, &cdev->iofunc_attr, 0, 0)) != EOK) {
+		osal_pr_err("%s iofunc_open error, rc %d \n", __func__, rc);
+		iofunc_attr_unlock (&cdev->iofunc_attr);
+		goto attach_err;
+	}
 	rc = iofunc_ocb_attach(ctp, msg, ocb, handle, NULL);
+	iofunc_attr_unlock(&cdev->iofunc_attr);
 	if (rc != EOK) {
 		osal_pr_err("%s Attach ocb Failed, rc %d !!\n", __func__, rc);
 		goto attach_err;
@@ -67,13 +75,15 @@ static int32_t cdev_common_close(resmgr_context_t *ctp, void *reserved, RESMGR_O
 		return EOK;
 	}
 
+	cdev = drv_ctx->cdev;
 	if (drv_ctx->open_ret == EOK) {
-		cdev = drv_ctx->cdev;
-		if (cdev != NULL && cdev->ops != NULL && cdev->ops->release != NULL)
+		if (cdev->ops != NULL && cdev->ops->release != NULL)
 			rc = cdev->ops->release(&cdev->inode, &drv_ctx->cfile);
 	}
 
+	iofunc_attr_lock(&cdev->iofunc_attr);
 	iofunc_ocb_detach(ctp, ocb);
+	iofunc_attr_unlock(&cdev->iofunc_attr);
 	free(drv_ctx);
 	return rc;
 }
@@ -81,7 +91,7 @@ static int32_t cdev_common_close(resmgr_context_t *ctp, void *reserved, RESMGR_O
 #define CALL_PRIVATE_IOCTL(func1, func2, ...) \
 			((func1) ? func1(__VA_ARGS__) : ((func2) ? func2(__VA_ARGS__) : 0))
 
-static int32_t cdev_common_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
+static int32_t cdev_common_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 {
 	int32_t rc = 0;
 	uint16_t d_size = 0;
@@ -97,6 +107,12 @@ static int32_t cdev_common_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR
 	}
 
 	if (cdev != NULL && cdev->ops != NULL) {
+		if (msg->i.nbytes > ctp->msg_max_size) {
+			osal_pr_err("%s cdev(%s): iofunc data(size=%d) is larger than msg buffer(size=%ld)\n",
+				__func__, cdev->name, msg->i.nbytes, ctp->msg_max_size);
+			return ENOMEM;
+		}
+
 		if (cdev->unlocked_ioc != 0) {
 			if (msg->i.nbytes >= 256) {
 				arg = malloc(msg->i.nbytes);
@@ -128,6 +144,48 @@ static int32_t cdev_common_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR
 	msg->o.nbytes = d_size;
 	return (_RESMGR_PTR(ctp, &msg->o, sizeof(msg->o) + d_size));
 
+}
+
+static int32_t cdev_common_msg(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_T *ocb)
+{
+	int32_t ret = 0;
+	ssize_t rc = 0;
+	cdev_msg_t *io_msg;
+
+	struct driver_context *drv_ctx = ocb->reserved;
+	struct qnx_cdev *cdev = drv_ctx->cdev;
+
+	io_msg = malloc(ctp->size);
+	if ( io_msg == NULL) {
+		return ENOMEM;
+	}
+	if ((ret = MsgRead(ctp->rcvid, io_msg, ctp->size, 0)) == -1) {
+		osal_pr_err("%s cdev MsgRead failed, errno %d \n", __func__, errno);
+		goto err;
+	}
+
+	if (cdev->unlocked_ioc != 0) {
+		iofunc_attr_unlock(&cdev->iofunc_attr);
+	}
+
+	if (cdev != NULL && cdev->ops != NULL) {
+		rc = CALL_PRIVATE_IOCTL(cdev->ops->unlocked_ioctl, cdev->ops->compat_ioctl,
+								&drv_ctx->cfile, io_msg->dcmd, (unsigned long)io_msg->data);
+	}
+	if (cdev->unlocked_ioc != 0) {
+		iofunc_attr_lock(&cdev->iofunc_attr);
+	}
+
+	io_msg->retval = rc;
+	if ((ret = MsgReply(ctp->rcvid, 0, io_msg, ctp->size)) == -1) {
+		osal_pr_err("%s cdev MsgReply failed, errno %d \n", __func__, errno);
+		goto err;
+	}
+
+	ret = _RESMGR_NOREPLY;
+err:
+	free(io_msg);
+	return ret;
 }
 
 static int32_t cdev_common_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
@@ -237,6 +295,27 @@ static int32_t cdev_common_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_
 
 	return rc;
 }
+
+static int32_t cdev_common_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb)
+{
+	int rc;
+	struct driver_context *drv_ctx = ocb->reserved;
+	struct qnx_cdev *cdev = drv_ctx->cdev;
+
+	if (cdev != NULL && cdev->ops != NULL && cdev->ops->unblock != NULL) {
+		rc = cdev->ops->unblock(&cdev->inode, &drv_ctx->cfile);
+		if (rc != EOK)
+			goto err;
+	}
+
+	if ((rc = iofunc_unblock_default(ctp, msg, ocb)) != _RESMGR_DEFAULT) {
+		return rc;
+	}
+	return EOK;
+err:
+	return rc;
+}
+
 int32_t qnx_drv_register_ops_unlocked(struct qnx_cdev *cdev, const char *dev_name, dev_t dev,
 				    const struct file_operations *fops)
 {
@@ -261,10 +340,22 @@ int32_t qnx_drv_register_ops(struct qnx_cdev *cdev, const char *dev_name, dev_t 
 
 	len = strlen(dev_name);
 	if (len > 0) {
-		cdev->name = calloc(1, len);
+		cdev->name = calloc(1, len + 1);
 		memcpy(cdev->name, dev_name, len);
 	}
 	return qnx_drv_register(cdev, dev_name);
+}
+
+static void init_default_attr(pthread_attr_t *attr)
+{
+	struct sched_param param;
+	pthread_attr_init(attr);
+	pthread_attr_setschedpolicy(attr, SCHED_FIFO);
+	param.sched_priority = DEFAULT_DISPATCH_PRIORITY;
+	pthread_attr_setschedparam(attr, &param);
+	sched_setparam(0, &param);
+	pthread_attr_setstacksize(attr, 64 * 1024 * 2);
+	pthread_attr_setinheritsched(attr, PTHREAD_EXPLICIT_SCHED);
 }
 
 static void *qnx_cdev_io_thread(void *data)
@@ -302,9 +393,13 @@ int32_t qnx_drv_register(struct qnx_cdev *cdev, const char *dev_name)
 	cdev->connect_funcs.open = cdev_common_open;
 	cdev->io_funcs.read = cdev_common_read;
 	cdev->io_funcs.write = cdev_common_write;
-	cdev->io_funcs.devctl = cdev_common_ioctl;
+	cdev->io_funcs.devctl = cdev_common_devctl;
+	cdev->io_funcs.msg = cdev_common_msg;
 	cdev->io_funcs.notify = cdev_common_poll;
 	cdev->io_funcs.close_ocb = cdev_common_close;
+	if (cdev->ops != NULL && cdev->ops->unblock != NULL) {
+		cdev->io_funcs.unblock = cdev_common_unblock;
+	}
 
 	iofunc_attr_init(&cdev->iofunc_attr, S_IFCHR | 0666, 0, 0);
 
@@ -332,23 +427,32 @@ int32_t qnx_drv_register(struct qnx_cdev *cdev, const char *dev_name)
 	}
 
 	if (cdev->single_thd) {
-		rc = pthread_create(&cdev->io_thd, NULL, qnx_cdev_io_thread, cdev);
+		init_default_attr(&pthread_default_attr);
+		rc = pthread_create(&cdev->io_thd, &pthread_default_attr, qnx_cdev_io_thread, cdev);
 		if (rc != 0) {
 			osal_pr_err("%s failed to create io thread for %s \n", __func__, dev_name);
 			return rc;
 		}
 	} else {
-		memset( &cdev->pool_attr, 0, sizeof(cdev->pool_attr));
 		cdev->pool_attr.handle = cdev->dpp;
 		cdev->pool_attr.context_alloc = (void *) dispatch_context_alloc;
 		cdev->pool_attr.block_func = (void *) dispatch_block;
 		cdev->pool_attr.unblock_func = (void *) dispatch_unblock;
 		cdev->pool_attr.handler_func = (void *) dispatch_handler;
 		cdev->pool_attr.context_free = (void *) dispatch_context_free;
-		cdev->pool_attr.lo_water = 2;
-		cdev->pool_attr.hi_water = 4;
-		cdev->pool_attr.increment = 1;
-		cdev->pool_attr.maximum = 50;
+		cdev->pool_attr.error_func = NULL;
+
+		if (cdev->pool_attr.attr == NULL) {
+			init_default_attr(&pthread_default_attr);
+			cdev->pool_attr.attr = &pthread_default_attr;
+		}
+		if (cdev->pool_attr.lo_water == 0U)
+			cdev->pool_attr.lo_water = 1U;
+		if (cdev->pool_attr.hi_water == 0U)
+			cdev->pool_attr.hi_water = 4U;
+		if (cdev->pool_attr.increment == 0U)
+			cdev->pool_attr.increment = 1U;
+		cdev->pool_attr.maximum = 25;
 		cdev->pool_attr.tid_name = cdev->name;
 
 		if((cdev->tpp = thread_pool_create(&cdev->pool_attr,
@@ -368,26 +472,32 @@ int32_t qnx_drv_unregister(struct qnx_cdev *cdev)
 	if (cdev == NULL)
 		return rc;
 
-	dispatch_destroy(cdev->dpp);
 	if (cdev->single_thd) {
 		pthread_cancel(cdev->io_thd);
 		pthread_join(cdev->io_thd, NULL);
 	} else {
 		thread_pool_destroy(cdev->tpp);
 	}
+	resmgr_detach(cdev->dpp, cdev->id, 0);
+	dispatch_destroy(cdev->dpp);
 	free(cdev->name);
 	return rc;
 }
 
 #define PROCESS_IRQ_MAX 10
-osal_list_head_t g_irqhead;
+static osal_list_head_t g_irqhead = {&g_irqhead, &g_irqhead};
+static osal_mutex_t g_irq_lock = PTHREAD_MUTEX_INITIALIZER;
 struct comm_irq_param_s *find_irq_param(uint32_t irq)
 {
 	struct comm_irq_param_s *p = NULL;
+	osal_mutex_lock(&g_irq_lock);
 	osal_list_for_each_entry(p, &g_irqhead, list) {
-		if (p->irq == irq)
+		if (p->irq == irq) {
+			osal_mutex_unlock(&g_irq_lock);
 			return p;
+		}
 	}
+	osal_mutex_unlock(&g_irq_lock);
 	return NULL;
 }
 
@@ -403,18 +513,80 @@ uint32_t irq_num_to_irq_id(uint32_t irq)
 	return irq_param->id;
 }
 
+uint32_t qnx_drv_enable_irq(uint32_t irq)
+{
+	struct comm_irq_param_s *irq_param = NULL;
+	irq_param = find_irq_param(irq);
+	if (irq_param == NULL) {
+		osal_pr_err("find %d irq param failed\n", irq);
+		return -ENODEV;
+	}
+
+	atomic_set(&irq_param->int_mask, 1U);
+	if (irq_param->id != -1)
+		InterruptUnmask(0, irq_param->id);
+	return EOK;
+}
+
+uint32_t qnx_drv_disable_irq(uint32_t irq)
+{
+	struct comm_irq_param_s *irq_param = NULL;
+	irq_param = find_irq_param(irq);
+	if (irq_param == NULL) {
+		osal_pr_err("find %d irq param failed\n", irq);
+		return -ENODEV;
+	}
+
+	osal_mutex_lock(&irq_param->irq_mutex);
+	atomic_set(&irq_param->int_mask, 0U);
+	if (irq_param->id != -1)
+		InterruptMask(0, irq_param->id);
+	osal_mutex_unlock(&irq_param->irq_mutex);
+	return EOK;
+}
+
+uint32_t qnx_drv_disable_irq_nosync(uint32_t irq)
+{
+	struct comm_irq_param_s *irq_param = NULL;
+	irq_param = find_irq_param(irq);
+	if (irq_param == NULL) {
+		osal_pr_err("find %d irq param failed\n", irq);
+		return -ENODEV;
+	}
+
+	atomic_set(&irq_param->int_mask, 0U);
+	if (irq_param->id != -1)
+		InterruptMask(0, irq_param->id);
+	return EOK;
+}
+
+static void irq_thread_exit_signal_handler(int signum)
+{
+	pthread_exit(NULL);
+}
+
 static void *common_irq_thread(void *data)
 {
-	struct comm_irq_param_s *irq_param = data;
 	int ret;
+	struct sigaction irq_sa;
+	struct comm_irq_param_s *irq_param = data;
 
 	char irq_name[PATH_NAME_LEN];
+
 	osal_pr_dbg("register %s irq:%d\n", irq_param->name, irq_param->irq);
 	ret = snprintf(irq_name, PATH_NAME_LEN, "irq-%s", irq_param->name);
 	if (ret <= 0) {
 		osal_pr_err("%s name create failed\n", irq_param->name);
 	}
 	pthread_setname_np(0, irq_name);
+
+	memset(&irq_sa, 0, sizeof(irq_sa));
+	irq_sa.sa_handler = irq_thread_exit_signal_handler;
+	irq_sa.sa_flags = 0;
+	if (sigaction(SIGUSR2, &irq_sa, NULL) == -1) {
+		osal_pr_err("%s irq sa sigaction error %s\n", irq_param->name, strerror(errno));
+		return NULL;
+	}
 
 	irq_param->id = InterruptAttachThread(irq_param->irq, _NTO_INTR_FLAGS_NO_UNMASK);
 	if (irq_param->id == -1) {
@@ -423,14 +595,20 @@ static void *common_irq_thread(void *data)
 	}
 
 	for (;;) {
+		if (irq_param->running == false) {
+			InterruptDetach(irq_param->id);
+			return NULL;
+		}
 		int const rc = InterruptWait(_NTO_INTR_WAIT_FLAGS_UNMASK |
 								_NTO_INTR_WAIT_FLAGS_FAST, NULL);
 		if (rc == -1) {
-			osal_pr_err("%s: InterruptWait error, rc:%d\n", irq_param->name, rc);
+			osal_pr_err("%s: InterruptWait error %s\n", irq_param->name, strerror(errno));
 			break;
 		}
-		if (irq_param->driver_isr != NULL)
+		osal_mutex_lock(&irq_param->irq_mutex);
+		if (irq_param->driver_isr != NULL && irq_param->int_mask == 1U)
 			irq_param->driver_isr(irq_param->irq, irq_param->param);
+		osal_mutex_unlock(&irq_param->irq_mutex);
 	}
 
 	return NULL;
@@ -441,10 +619,7 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 	int32_t ret = 0;
 	struct sched_param parm;
 
-	if (g_irqhead.next == 0)
-		osal_list_head_init(&g_irqhead);
-
-	struct comm_irq_param_s *p = malloc(sizeof(struct comm_irq_param_s));
+	struct comm_irq_param_s *p = calloc(1, sizeof(struct comm_irq_param_s));
 	if (p == NULL )
 		return -ENOMEM;
 
@@ -452,20 +627,25 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 	p->name = name;
 	p->driver_isr = driver_isr;
 	p->param = data;
+	p->id = -1;
+	p->running = true;
+	osal_mutex_init(&p->irq_mutex);
+	atomic_set(&p->int_mask, 1);
+
 	ret = pthread_create(&p->tid, NULL, common_irq_thread, p);
 	if (ret < 0) {
 		osal_pr_err("Failed to create irq thread, ret:%d \n", ret);
 		free(p);
 		return ret;
 	}
-
+	osal_mutex_lock(&g_irq_lock);
 	osal_list_add(&p->list, &g_irqhead);
+	osal_mutex_unlock(&g_irq_lock);
 	parm.sched_priority = DEFAULT_IRQ_PRIORITY;
 	pthread_setschedparam(p->tid, SCHED_FIFO, &parm);
 
 	return ret;
 }
-
 
 void qnx_drv_set_irq_priority(uint32_t irq, uint32_t priority)
 {
@@ -484,8 +664,12 @@ void qnx_drv_stop_irqthread(uint32_t irq)
 	struct comm_irq_param_s *p = find_irq_param(irq);
 	if (p == NULL)
 		return;
+	qnx_drv_disable_irq(irq);
+	osal_mutex_lock(&g_irq_lock);
 	osal_list_del(&p->list);
-	InterruptDetach(p->id);
+	osal_mutex_unlock(&g_irq_lock);
+	p->running = false;
+	pthread_kill(p->tid, SIGUSR2);
 	pthread_cancel(p->tid);
 	pthread_join(p->tid, &retval);
 	free(p);

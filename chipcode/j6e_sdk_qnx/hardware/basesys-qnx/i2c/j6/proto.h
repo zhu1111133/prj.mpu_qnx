@@ -47,8 +47,10 @@
 
 #define BITMAP_FIRST_WORD_MASK(start) (~0UL << ((start) & (BITS_PER_LONG - 1)))
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_03
 extern int verbose;
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void i2c_slogf(const unsigned Verbose, const unsigned verbose, const char *fmt, ...);
 
 #undef dev_dbg
@@ -56,14 +58,18 @@ void i2c_slogf(const unsigned Verbose, const unsigned verbose, const char *fmt, 
 #undef dev_warn
 #undef dev_err
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define dev_dbg(dev, msg, ...) \
-		i2c_slogf(dev->verbose, VERBOSE_QUIET, msg, ##__VA_ARGS__)
+		i2c_slogf((unsigned int)(dev)->verbose, _SLOG_DEBUG1, msg, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define dev_info(dev, msg, ...) \
-		i2c_slogf(dev->verbose, VERBOSE_LEVEL1, msg, ##__VA_ARGS__)
+		i2c_slogf((unsigned int)(dev)->verbose, _SLOG_INFO, msg, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define dev_warn(dev, msg, ...) \
-		i2c_slogf(dev->verbose, VERBOSE_LEVEL2, msg, ##__VA_ARGS__)
+		i2c_slogf((unsigned int)(dev)->verbose, _SLOG_WARNING, msg, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define dev_err(dev, msg, ...) \
-		i2c_slogf(dev->verbose, VERBOSE_LEVEL4, msg, ##__VA_ARGS__)
+		i2c_slogf((unsigned int)(dev)->verbose, _SLOG_ERROR, msg, ##__VA_ARGS__)
 
 #define I2C_SMBUS_BLOCK_MAX	32	/* As specified in SMBus standard */
 
@@ -170,10 +176,15 @@ typedef struct _i2c_dev {
 #define readl(a)      in32((uintptr_t)a)
 
 void *hobot_j6i2c_init(int argc, char *argv[]);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void hobot_j6i2c_fini(void *hdl);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_set_slave_addr(void *hdl, unsigned int addr, i2c_addrfmt_t fmt);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_set_bus_speed(void *hdl, unsigned int speed, unsigned int *ospeed);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_version_info(i2c_libversion_t *version);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hobot_j6i2c_driver_info(void *hdl, i2c_driver_info_t *info);
 i2c_status_t hobot_j6i2c_recv(void *hdl, void *buf, unsigned int len,
 		unsigned int stop);

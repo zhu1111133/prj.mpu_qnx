@@ -27,7 +27,7 @@
  * @def MINOR_NUM
  * minor array length;
  */
-//#define MINOR_NUM (MAXIMUM_DEVICE / MINOR_BITS)
+#define MINOR_NUM (MAXIMUM_DEVICE / MINOR_BITS)
 
 #define VPF_COPS_NUM COPS_NUM
 
@@ -67,6 +67,8 @@ struct hobot_vpf_dev {
 
 struct hobot_vpf_dev *vpf_get_drvdata(void);
 s32 vpf_get_debug_en(void);
+#if defined(__linux__)
 s32 hobot_vpf_manager_probe(void);
 void hobot_vpf_manager_remove(void);
+#endif
 #endif

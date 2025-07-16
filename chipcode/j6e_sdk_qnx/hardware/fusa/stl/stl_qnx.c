@@ -2,8 +2,9 @@
 #include <osal.h>   
 #include "hobot_diag.h"
 #include "diag.h"
+#include "stl_qnx.h"
+#include "diag_qnx.h"
 
-extern int32_t stl_common_probe(struct platform_device *pdev);
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 osal_waitqueue_t stl_service_call;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
@@ -33,7 +34,7 @@ static void* handle_stl_service(void *arg) {
 
         diag_out_fchm_kfifo(&to_user_fchm_info);
 
-        ret_r = ioctl(fd, IOCS_GET_FCHM_INFO, &to_user_fchm_info);
+        ret_r = osal_ioctl(fd, IOCS_GET_FCHM_INFO, &to_user_fchm_info, sizeof(struct diag_fchm_info));
         if (ret_r) {
             osal_atomic_dec(&stl_service_num);
             close(fd);

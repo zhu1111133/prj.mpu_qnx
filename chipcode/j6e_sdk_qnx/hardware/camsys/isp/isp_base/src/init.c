@@ -611,7 +611,7 @@ int32_t fw_module_remove(struct platform_device *pdev)
 	}
 
 	p_hw_ctx = (isp_hw_ctx_t *)platform_get_drvdata(pdev);
-
+	LOG_PR_INFO("[hw%d]Isp module remove", p_hw_ctx->hw_id);
 #if defined(HOBOT_MCU_CAMSYS)
 	p_hw_ctx = isp_drv_get_hw_ctx(pdev->id);
 	if (p_hw_ctx == (isp_hw_ctx_t *)HB_NULL) {

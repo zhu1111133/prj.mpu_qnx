@@ -44,6 +44,7 @@
 #include <string.h>
 #include <errno.h>
 #include <osal.h>
+#include <qh/log.h>
 #include "hb_mbox.h"
 #endif
 #if defined(IPC_FREERTOS)
@@ -87,7 +88,6 @@ struct ipc_platform_device {
 #endif
 
 #ifdef IPC_QNX
-typedef unsigned int gfp_t;
 
 #define ___GFP_IO		0x40u
 #define ___GFP_FS		0x80u
@@ -102,7 +102,7 @@ typedef unsigned int gfp_t;
 #define GFP_KERNEL	(__GFP_RECLAIM | __GFP_IO | __GFP_FS)
 #endif
 
-#define MBOX_TX_QUEUE_LEN	20
+#define MBOX_TX_QUEUE_LEN	(20U)
 
 struct mbox_client {
 	struct device *dev;
@@ -187,20 +187,51 @@ extern struct ipc_instance_cfg g_custom_cfg_instances[INS_ENABLE_NUM];
 
 #if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
 #define IPC_VERSION_NO_MATCH 		(-1)
-/* convenience wrappers for printing errors and debug messages */
+
+/**
+ * @def ipc_fmt
+ * @brief ipc driver print information format
+ * @NO{S17E09C06}
+ */
 #define ipc_fmt(fmt)			"ipc-drv: %s() [%d]: "fmt
+
+/**
+ * @def ipc_err
+ * @brief error level message print in ipc driver
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_err(fmt, ...)		osal_pr_err(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+
+/**
+ * @def ipc_warn
+ * @brief warning level message print in ipc driver
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_warn(fmt, ...)		osal_pr_warn(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+
+/**
+ * @def ipc_info
+ * @brief information level message print in ipc driver
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_info(fmt, ...)		osal_pr_info(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+
 #ifdef IPC_DEBUG
+/**
+ * @def ipc_dbg
+ * @brief debug level message print in ipc driver
+ * @NO{S17E09C06}
+ */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_dbg(fmt, ...)		osal_pr_debug(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 #else
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_dbg(fmt, ...)		do {} while (0)
 #endif
+
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_UBOOT)
 /* convenience wrappers for printing errors and debug messages */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -274,7 +305,31 @@ static inline void ipc_os_memcpy_fromio(void *to, const volatile void __iomem *f
 		memcpy_fromio((void *)(t + i), from + i, sizeof(uint8_t));
 	}
 }
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#elif defined(IPC_QNX)
+static inline void ipc_os_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	const uint8_t *f = from;
+	size_t i = 0;
+
+	for (i = 0; i < count; i++) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		iowrite8(*(f + i), to + i);
+	}
+}
+
+static inline void ipc_os_memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	uint8_t *t = to;
+	size_t i = 0;
+
+	for (i = 0; i < count; i++) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		*(t + i) = ioread8(from + i);
+	}
+}
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 static inline void ipc_os_memcpy_toio(void *to, const void *from, uint32_t count)
 {
 	memcpy(to, from, count);

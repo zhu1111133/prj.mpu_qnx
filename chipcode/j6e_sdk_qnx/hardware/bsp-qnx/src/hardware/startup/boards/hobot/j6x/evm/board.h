@@ -43,6 +43,7 @@
 #define HOBOT_NUM_CPUS                 (HOBOT_J6X_NUM_CPUS)
 
 #define HOBOT_RESERVE_RAM
+#define MEM_REGION_NAME_SIZE (32)
 
 typedef struct {
     paddr_t  base;
@@ -52,16 +53,52 @@ typedef struct {
 struct mem_region {
     paddr_t paddr;
     size_t  size;
-    char    *name;
+    char name[MEM_REGION_NAME_SIZE];
 };
 
 #ifdef  HOBOT_RESERVE_RAM
-#define HOBOT_RESERVE_RAM_SIZE          (20)
-#define MAX_RAM_REGIONS 16
-#define MAX_CARVEOUT_REGIONS 4
-extern struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE];
+#define HOBOT_RESERVE_RAM_SIZE          (32U)
+#define MAX_RAM_REGIONS 16UL
+#define SCI_BOOT_FLAGS_BASE 0xa0000000
+
+enum atf_partition_running_type {
+
+	/*! Hypervisor running type. */
+	HB_ATF_RUNNING_TYPE_HYPER = 0,
+	/*! Partition running type. */
+	HB_ATF_RUNNING_TYPE_PARTITION,
+	/*! This type for J6E. */
+	HB_ATF_RUNNING_TYPE_J6E,
+	/*! Max terminator. */
+	HB_ATF_RUNNING_TYPE_MAX,
+};
+struct j6_ddr_info {
+	uint64_t start;            /**< ddr start address */
+	uint64_t size;             /**< ddr size */
+	uint32_t info;        /**< ddr infomation bit[0~7] ddr vendor bit[8~15] ddr type bit[16~31] ddr freq*/
+	uint32_t other;
+};
+struct sci_boot_flags {
+
+	union {
+		struct {
+			uint64_t magic; /**< boot flags magic */
+			uint64_t partition_offset; /**< partition offset */
+			enum atf_partition_running_type run_mode;
+			uint64_t bl32_entry;
+			uint64_t bl33_entry;
+			uint64_t dtb_entry;
+			uint64_t bl32_entry_alt;
+			struct j6_ddr_info ddr_bank[MAX_RAM_REGIONS];
+			uint32_t scmi_shm_base;
+			uint32_t scmi_shm_size;
+		};
+		uint32_t reserved1[0x200 / 4];
+	};
+} __attribute__((__aligned__(8)));
+
+//extern struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE];
 extern struct mem_region ram_rgns[MAX_RAM_REGIONS];
-extern struct mem_region carveout_rgns[MAX_CARVEOUT_REGIONS];
 #endif
 
 extern struct callout_rtn reboot_psci_smc;
@@ -69,8 +106,8 @@ extern struct callout_rtn reboot_psci_smc;
 extern uint32_t aarch64_midr(void);
 extern uint32_t aarch64_mpidr(void);
 
-extern char *hobot_machine_string;
-extern unsigned long cpu_freq;
-extern void init_board_early(void);
+//extern char *hobot_machine_string;
+//extern unsigned long cpu_freq;
+//extern void init_board_early(void);
 
 #endif /* __BOARD_H_INCLUDED */

@@ -94,16 +94,11 @@ extern int cim_clk_freq(void);
 extern int cim_tpn_fps(void);
 extern int cim_reset_en(void);
 extern struct device_attribute dev_attr_regdump;
-extern struct device_attribute dev_attr_simu_irq;
 extern struct device_attribute dev_attr_cim_stat;
 extern struct device_attribute dev_attr_cim_sync;
 extern struct device_attribute dev_attr_tp_blank;
 extern struct device_attribute dev_attr_isp_param;
 extern struct device_attribute dev_attr_simu_size_err;
-
-
-
-void cim_attr_policy_prio_set(osal_thread_attr_t attr);
 
 #endif //__HOBOT_DEV_CIM_OS_H__
 

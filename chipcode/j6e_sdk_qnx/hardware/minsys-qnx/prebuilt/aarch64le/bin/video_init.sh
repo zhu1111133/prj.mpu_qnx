@@ -2,4 +2,4 @@
 echo "Start video init.."
 
 MAX96717_init.sh
-MAX96793_init_midtrim.sh &
+#MAX96793_auto_recovery.sh &

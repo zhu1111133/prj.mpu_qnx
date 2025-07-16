@@ -56,7 +56,7 @@ int ctrl_channel_fops_open_inter(int major, int minor, void **pdata)
 	osal_mutex_lock(&p_ctx->fops_lock);
 
 	if (p_ctx->dev_opened) {
-		LOG(LOG_ERR, "open(%s) failed, already opened.", p_ctx->dev_name);
+		LOG(LOG_WARNING, "open(%s) duplicate, already opened.", p_ctx->dev_name);
 		rc = -EBUSY;
 	} else {
 		p_ctx->dev_opened = 1;

@@ -98,7 +98,9 @@
 #define REG_J5SYS_MIPI_HOST2_CTRL1          (0x218)
 #define REG_J5SYS_MIPI_HOST3_CTRL1          (0x21C)
 
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define J5SYS_MIPI_HOSTN_CFGCLK_FRANGE_OFFS (7)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define J5SYS_MIPI_HOSTN_CFGCLK_FRANGE_MASK (0x3fU)
 #define J5SYS_MIPI_HOSTN_HS_FRANGE_OFFS     (0)
 #define J5SYS_MIPI_HOSTN_HS_FRANGE_MASK     (0x7fU)

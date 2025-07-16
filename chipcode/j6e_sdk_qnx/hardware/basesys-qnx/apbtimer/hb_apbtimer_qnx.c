@@ -25,7 +25,7 @@ extern const struct file_operations fops;
  * @NO{S17E04C02U}
  * @ASIL{B}
  * @brief alloc char device
- * @param[in] counter: potiner to struct counter
+ * @param[in] apb_counter: potiner to struct counter
  * @param[in] name: device name
  * @param[out] None
  * @retval 0:success, others:failed
@@ -36,17 +36,18 @@ extern const struct file_operations fops;
  * @callergraph
  * @design
  */
-int32_t hb_apbtimer_alloc_chardev(counter_t* counter, const char *name)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+int32_t hb_apbtimer_alloc_chardev(counter_t* apb_counter, const char *name)
 {
 	int32_t ret;
-	dev_t devno = counter->counter_index;
+	dev_t devno = apb_counter->counter_index;
 
-	ret =  qnx_drv_register_ops(&counter->cdev, name, devno, &fops);
+	ret =  qnx_drv_register_ops(&apb_counter->cdev, name, devno, &fops);
 	if (ret) {
 		DEBUG("Failed Register char device %s", name);
 		return -1;
 	}
-	counter->devno = devno;
+	apb_counter->devno = devno;
 
 	return 0;
 }
@@ -55,7 +56,7 @@ int32_t hb_apbtimer_alloc_chardev(counter_t* counter, const char *name)
  * @NO{S17E04C02U}
  * @ASIL{B}
  * @brief free char device
- * @param[in] counter: potiner to struct counter
+ * @param[in] apb_counter: potiner to struct counter
  * @param[out] None
  * @retval None
  * @data_read None
@@ -65,10 +66,11 @@ int32_t hb_apbtimer_alloc_chardev(counter_t* counter, const char *name)
  * @callergraph
  * @design
  */
-void hb_apbtimer_free_chardev(counter_t* counter)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+void hb_apbtimer_free_chardev(counter_t* apb_counter)
 {
 	/* free the resources we register last time */
-	qnx_drv_unregister(&counter->cdev);
+	qnx_drv_unregister(&apb_counter->cdev);
 }
 
 extern int32_t hb_apbtimer_probe(struct platform_device *pdev);
@@ -77,7 +79,7 @@ int main(int argc, char **argv)
     struct platform_device *pdev = NULL;
 
     pdev = qnx_drv_register_device(NULL, "hobot,hb-timer", hb_apbtimer_probe);
-    if (pdev) {
+    if (pdev != NULL) {
         DEBUG("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
     } else {
         DEBUG("Can not find apbtimer device\n");
@@ -88,5 +90,6 @@ int main(int argc, char **argv)
         osal_msleep(1000);
     }
 
+    //coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
     return 0;
 }

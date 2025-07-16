@@ -57,6 +57,7 @@
 
 #define	DIAG_SEND_EVENT	                        _IOWR(FUSA_IOC_MAGIC, 26U, int)
 #define	DIAG_SEND_EVENT_PAYLOAD                 _IOWR(FUSA_IOC_MAGIC, 27U, int)
+#define	DIAG_REPORT_PERIODIC_STA                _IOWR(FUSA_IOC_MAGIC, 28U, int)
 
 #define	FUSA_HANDLER_CB		            1
 #define	INJECT_CB		                2
@@ -67,6 +68,8 @@
 #define DIAG_CALLBACK_ONLINE            1
 #define DIAG_CALLBACK_RECEIVED          2
 #define DIAG_CALLBACK_GET               3
+
+#define DIAG_PERIODIC_CHECK_MASK_INVALID      -4
 #endif
 /******************J6 ***********************************/
 /**
@@ -268,7 +271,7 @@ struct diag_stl_location {
  * @callergraph
  * @design
  */
-// uint32_t safety_read_reg(volatile void* addr);
+uint32_t safety_read_reg(volatile void* addr);
 
 /**
  * @NO{S20E01C01}
@@ -291,7 +294,7 @@ struct diag_stl_location {
  * @callergraph
  * @design
  */
-// void safety_write_reg(volatile void* addr, uint32_t val, uint16_t module_id);
+void safety_write_reg(volatile void* addr, uint32_t val, uint16_t module_id);
 
 /**
  * @NO{S20E01C01}

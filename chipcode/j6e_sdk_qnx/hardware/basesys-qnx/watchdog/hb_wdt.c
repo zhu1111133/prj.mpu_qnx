@@ -9,10 +9,10 @@
  * @NO{S17E05C01}
  * @ASIL{B}
  */
-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include "hb_wdt.h"
 #include "hb_wdt_stl.h"
+#include "osal_debug.h"
 
 #define WDT_CLK_RATE (26000000U)
 
@@ -752,6 +752,7 @@ static const struct attribute_group hb_wdt_group = {
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
 static int32_t hb_wdt_prepare_init(struct hb_wdt	  *hb_wdt_ptr,
 				   struct platform_device *pdev)
 {
@@ -836,6 +837,7 @@ exit:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
 static int32_t hb_wdt_reset_control_init(struct hb_wdt		*hb_wdt_ptr,
 					 struct platform_device *pdev)
 {
@@ -877,6 +879,7 @@ static int32_t hb_wdt_reset_control_init(struct hb_wdt		*hb_wdt_ptr,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
 static void hb_wdt_irq_init(struct hb_wdt *hb_wdt_ptr, struct platform_device *pdev)
 {
 	int32_t ret;
@@ -1262,6 +1265,7 @@ static const struct file_operations fops = {
 static int32_t hb_wdt_alloc_chardev(struct hb_wdt *hb_wdt_ptr, const char *name)
 {
 	int32_t ret;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev_t devno = hb_wdt_ptr->id;
 
 	ret =  qnx_drv_register_ops(&hb_wdt_ptr->wdt_cdev, name, devno, &fops);
@@ -1789,6 +1793,10 @@ static int32_t hb_wdt_stl_deinit(struct hb_wdt *hb_wdt_ptr)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
+//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 int32_t hb_wdt_drv_probe(struct platform_device *pdev)
 {
 	struct device	   *dev = &pdev->dev;
@@ -1802,6 +1810,7 @@ int32_t hb_wdt_drv_probe(struct platform_device *pdev)
 		(struct hb_wdt *)devm_kzalloc(&pdev->dev, sizeof(*hb_wdt_ptr), OSAL_KMALLOC_ATOMIC);
 	if (IS_ERR_OR_NULL((void *)hb_wdt_ptr)) {
 		dev_err(dev, "hb_wdt kzalloc failed.\n");
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		return -ENOMEM;
 	}
 	ret = hb_wdt_prepare_init(hb_wdt_ptr, pdev);
@@ -1886,6 +1895,8 @@ exit:
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_wdt_drv_remove(struct platform_device *pdev)
 {
 	struct device *dev;

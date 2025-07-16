@@ -46,25 +46,28 @@ extern "C" {
 #endif
 
 #define	RB_RED		0
-#define	RB_BLACK	1
+#define	RB_BLACK	1UL
 
 /* The alignment might seem pointless, but allegedly CRIS needs it */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct rb_node {
 	unsigned long  rb_parent_color;
 	struct rb_node *rb_right;
 	struct rb_node *rb_left;
 } __attribute__((aligned(sizeof(long))));
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct rb_root {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct rb_node *rb_node;
 };
 
-#define rb_parent(r)   ((struct rb_node *)((r)->rb_parent_color & ~3))
-#define rb_color(r)   ((r)->rb_parent_color & 1)
-#define rb_is_red(r)   (!rb_color(r))
-#define rb_is_black(r) rb_color(r)
-#define rb_set_red(r)  do { (r)->rb_parent_color &= ~1; } while (0)
-#define rb_set_black(r)  do { (r)->rb_parent_color |= 1; } while (0)
+#define rb_parent(r)   ((struct rb_node *)((r)->rb_parent_color & ~3UL))
+#define rb_color(r)   ((r)->rb_parent_color & 1UL)
+#define rb_is_red(r)   (rb_color(r) == 0UL)
+#define rb_is_black(r) (rb_color(r) != 0UL)
+#define rb_set_red(r)  do { (r)->rb_parent_color &= ~1UL; } while (0)
+#define rb_set_black(r)  do { (r)->rb_parent_color |= 1UL; } while (0)
 
 #define RB_ROOT	(struct rb_root) { NULL, }
 #define	rb_entry(ptr, type, member) container_of(ptr, type, member)
@@ -74,35 +77,46 @@ struct rb_root {
 
 static inline void rb_set_parent(struct rb_node *rb, struct rb_node *p)
 {
-	rb->rb_parent_color = (rb->rb_parent_color & 3) | (unsigned long)p;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	rb->rb_parent_color = (rb->rb_parent_color & 3UL) | (unsigned long)p;
 }
 
 #define RB_CLEAR_NODE(node)	(rb_set_parent(node, node))
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern void rb_insert_color(struct rb_node *, struct rb_root *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern void rb_erase(struct rb_node *, struct rb_root *);
-
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void (*rb_augment_f)(struct rb_node *node, void *data);
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern void rb_augment_insert(struct rb_node *node,
 			      rb_augment_f func, void *data);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern struct rb_node *rb_augment_erase_begin(struct rb_node *node);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern void rb_augment_erase_end(struct rb_node *node,
 				 rb_augment_f func, void *data);
 
 /* Find logical next and previous nodes in a tree */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern struct rb_node *rb_next(const struct rb_node *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern struct rb_node *rb_prev(const struct rb_node *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern struct rb_node *rb_first(const struct rb_root *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern struct rb_node *rb_last(const struct rb_root *);
 
 /* Fast replacement of a single node without remove/rebalance/add/rebalance */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 extern void rb_replace_node(struct rb_node *victim, struct rb_node *new,
 				struct rb_root *root);
 
 static inline void rb_link_node(struct rb_node * node, struct rb_node * parent,
 					struct rb_node ** rb_link)
 {
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	node->rb_parent_color = (unsigned long)parent;
 	node->rb_left = node->rb_right = NULL;
 
@@ -117,15 +131,17 @@ rb_find_first(const void *key, const struct rb_root *tree,
 	struct rb_node *node = tree->rb_node;
 	struct rb_node *match = NULL;
 
-	while (node) {
+	while (node != NULL) {
 		int c = cmp(key, node);
 
 		if (c <= 0) {
-			if (!c)
+			if (c == 0)
 				match = node;
 			node = node->rb_left;
-		} else if (c > 0) {
-			node = node->rb_right;
+		} else {
+			if (c > 0) {
+				node = node->rb_right;
+			}
 		}
 	}
 
@@ -145,7 +161,7 @@ rb_next_match(const void *key, struct rb_node *node,
 	      int (*cmp)(const void *key, const struct rb_node *))
 {
 	node = rb_next(node);
-	if (node && cmp(key, node))
+	if ((node != NULL) && (cmp(key, node) != 0))
 		node = NULL;
 	return node;
 }

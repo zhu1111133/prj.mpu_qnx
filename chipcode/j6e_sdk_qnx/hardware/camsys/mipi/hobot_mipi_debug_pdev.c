@@ -30,6 +30,7 @@
  * @var g_dpdevs
  * the struct array of debug devices.
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 struct mipi_dpdev_s g_dpdevs;
 
 static int32_t hobot_mipi_phy_regs_show(struct seq_file *s, void *unused)
@@ -54,6 +55,7 @@ static mipi_ioc_ret_t hobot_mipi_phy_regs_ioctl(struct file *fileptr, uint32_t c
 	return ret;
 }
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct file_operations hobot_mipi_phy_regs_fops = {
 	.owner		= THIS_MODULE,
 	.open		= hobot_mipi_phy_regs_open,
@@ -203,6 +205,7 @@ static const struct attribute_group fault_injection_attr_group = {
 
 /* sysfs attr groups */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 const struct attribute_group *phy_attr_groups[] = {
 	&param_attr_group,
 	&status_attr_group,

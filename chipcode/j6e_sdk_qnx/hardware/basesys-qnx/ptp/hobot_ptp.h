@@ -1,3 +1,6 @@
+#ifndef _HOBOT_PTP_H_
+#define _HOBOT_PTP_H_
+
 #include "osal.h"
 #include "ptp_private.h"
 #include "clk.h"
@@ -7,12 +10,12 @@
 #define UL (unsigned long)
 #endif
 #ifndef BITS_PER_LONG
-#define BITS_PER_LONG   (64)
+#define BITS_PER_LONG   (64UL)
 #endif
 #undef GENMASK
 #define GENMASK(h, l) \
-	(((~UL(0)) - (UL(1) << (l)) + 1) & \
-	 (~UL(0) >> (BITS_PER_LONG - 1 - (h))))
+	(((~UL(0)) - (UL(1) << (l)) + 1UL) & \
+	 (~UL(0) >> (BITS_PER_LONG - 1UL - (h))))
 
 #define PTP_TCR     0x0 /* Timestamp Control Reg */
 #define PTP_SSIR    0x4 /* Sub-Second Increment Reg */
@@ -33,12 +36,12 @@
 #define GMAC4_PTP_SSIR_SNSINC_SHIFT 8U
 
 #define MAC_PPS_CONTROL     0x70U
-#define PPS_MAXIDX(x)       ((((x) + 1U)*8U) - 1U)
-#define PPS_MINIDX(x)       ((x) * 8U)
+#define PPS_MAXIDX(x)       (((UL(x) + 1UL)*8UL) - 1UL)
+#define PPS_MINIDX(x)       (UL(x) * 8UL)
 
 #define PPSx_MASK(x)            GENMASK(PPS_MAXIDX(x), PPS_MINIDX(x))
-#define PPSCMDx(x,val)          GENMASK(PPS_MINIDX(x) + 3U, PPS_MINIDX(x)) & ((val) << PPS_MINIDX(x))
-#define TRGTMODSELx(x,val)      GENMASK(PPS_MAXIDX(x) - 1U, PPS_MAXIDX(x) - 2U) & ((val) << (PPS_MAXIDX(x) - 2U))
+#define PPSCMDx(x,val)          GENMASK(PPS_MINIDX(x) + 3UL, PPS_MINIDX(x)) & (UL(val) << PPS_MINIDX(x))
+#define TRGTMODSELx(x,val)      GENMASK(PPS_MAXIDX(x) - 1UL, PPS_MAXIDX(x) - 2UL) & (UL(val) << (PPS_MAXIDX(x) - 2UL))
 #define PPSCMD_START_SINGLE     0x1 //start single plus flexible pps output
 #define PPSCMD_START_TRAIN      0x2 //start Pulse Train flexible pps output
 #define PPSCMD_CANCEL           0x5 //Cancel flexible pps output
@@ -215,6 +218,7 @@ struct hsis_xpcs_resource {
 struct hobot_priv {
 	void __iomem *ioaddr;
 	void __iomem *ptp_ioaddr;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct device *device;
     struct plat_config_data *plat;
 	u32 default_addend;
@@ -240,3 +244,5 @@ static inline void iowritel(u32 value, void __iomem *ioaddr, u32 offset)
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
     writel(value, ioaddr + offset);
 }
+
+#endif

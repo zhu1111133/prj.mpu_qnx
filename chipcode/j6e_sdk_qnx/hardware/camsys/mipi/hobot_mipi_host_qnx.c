@@ -44,6 +44,8 @@ extern const struct mipi_sub_ops_s mipi_host_ops;
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 irqreturn_t mipi_host_irq_func(int32_t this_irq, void *data)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -83,25 +85,31 @@ irqreturn_t mipi_host_irq_func(int32_t this_irq, void *data)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t hobot_mipi_host_remove(struct platform_device *pdev)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	struct mipi_hdev_s *hdev = (struct mipi_hdev_s *)platform_get_drvdata(pdev);
-	struct mipi_host_s *host = &hdev->host;
+	uint32_t i;
+	struct mipi_hdev_s *hdev;
+	for (i = 0; i < (uint32_t)MIPI_HOST_MAX_NUM; i++) {
+		hdev = hobot_mipi_host_hdev(i);
+		if (hdev == NULL)
+			continue;
+		struct mipi_host_s *host = &hdev->host;
 
-#if MIPI_HOST_INT_DBG
-#ifdef MIPI_HOST_INT_USE_TIMER
-	(void)osal_timer_stop(&hdev->irq_timer);
-#else
-	(void)devm_free_irq(&pdev->dev, (uint32_t)host->irq, (void *)hdev);
-#endif
-#endif
-	osal_iounmap(host->iomem);
-	if (host->phy_iomem != NULL)
-		osal_iounmap(host->phy_iomem);
-	hobot_mipi_host_remove_do(hdev);
-	osal_kfree((void *)hdev);
-	platform_set_drvdata(pdev, NULL);
+	#if MIPI_HOST_INT_DBG
+	#ifdef MIPI_HOST_INT_USE_TIMER
+		(void)osal_timer_stop(&hdev->irq_timer);
+	#else
+		(void)devm_free_irq(&pdev->dev, (uint32_t)host->irq, (void *)hdev);
+	#endif
+	#endif
+		osal_iounmap(host->iomem);
+		if (host->phy_iomem != NULL)
+			osal_iounmap(host->phy_iomem);
+		hobot_mipi_host_remove_do(hdev);
+		osal_kfree((void *)hdev);
+	}
 	return 0;
 }
 
@@ -123,6 +131,7 @@ int32_t hobot_mipi_host_remove(struct platform_device *pdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_mipi_host_probe_alloc_hdev(struct platform_device *pdev, struct mipi_hdev_s **phdev)
 {
 	struct mipi_hdev_s *hdev;
@@ -241,6 +250,7 @@ int32_t hobot_mipi_host_probe_iomem_init(struct platform_device *pdev, struct mi
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_mipi_host_probe_irq_init(struct platform_device *pdev, struct mipi_hdev_s *hdev)
 {
 #ifdef MIPI_HOST_INT_USE_TIMER
@@ -340,6 +350,7 @@ void hobot_mipi_host_probe_snrclk_init(struct platform_device *pdev, struct mipi
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void hobot_mipi_host_probe_free(struct platform_device *pdev, struct mipi_hdev_s *hdev)
 {
 	struct mipi_host_s *host = &hdev->host;
@@ -387,8 +398,8 @@ void hobot_mipi_host_probe_free(struct platform_device *pdev, struct mipi_hdev_s
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 int32_t hobot_mipi_host_setup(const struct mipi_sub_ops_s **rx_ops)
 {
-	int32_t retval, ret = 0;
-	int32_t i;
+	uint32_t retval, ret = 0;
+	uint32_t i;
 	struct platform_device *pdev;
 	retval = 0;
 	if (rx_ops != NULL) {
@@ -397,14 +408,16 @@ int32_t hobot_mipi_host_setup(const struct mipi_sub_ops_s **rx_ops)
 			mipi_err(NULL, "%s failed\n", __func__);
 			return -ENODEV;
 		} else {
-			for (i = 0; i < MIPI_HOST_MAX_NUM; i++) {
+			for (i = 0; i < (uint32_t)MIPI_HOST_MAX_NUM; i++) {
 				if (hobot_mipi_host_hdev(i) != NULL)
-					retval |= (0x1 << i);
+					retval |= ((uint32_t)0x1 << i);
 			}
 			*rx_ops = &mipi_host_ops;
-			ret = (int32_t)retval;
+			ret = retval;
 		}
+	} else {
+		hobot_mipi_host_remove(NULL);
 	}
-	return ret;
+	return (int32_t)ret;
 }
 

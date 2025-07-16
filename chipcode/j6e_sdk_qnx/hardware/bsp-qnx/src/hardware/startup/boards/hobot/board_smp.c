@@ -34,15 +34,11 @@ unsigned board_smp_num_cpu(void)
  * psci calls are supported if the board boots first into the Arm Trusted firmware, which sets up the
  * PSCI lib. When booting without ATF, no support for PSCI is available.
  */
-uint32_t psci_support = 1;
-
-
 void board_smp_init(struct smp_entry *smp, const unsigned num_cpus)
 {
-    if (psci_support) {
-        /* get psci version */
-        (void) psci_version();
-    }
+    /* get psci version */
+    (void) psci_version();
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS]: the third one offer the function and struct 
     smp->send_ipi = (void *)&sendipi_gic_v3_sr;
 }
 
@@ -55,7 +51,7 @@ int board_smp_start(const unsigned cpu, void (*start)(void))
     }
 
     board_mmu_disable();
-
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS]: ## violation reason SYSSW_V_11.1_01
     rval = psci_cpu_on(cpu, (uint64_t)start, 0);
 
     if (rval != PSCI_SUCCESS) {
@@ -64,7 +60,7 @@ int board_smp_start(const unsigned cpu, void (*start)(void))
 
     return 1;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]## violation reason SYSSW_V_8.7_04
 unsigned board_smp_adjust_num(const unsigned cpu)
 {
     return cpu;

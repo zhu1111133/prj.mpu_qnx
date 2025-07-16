@@ -83,7 +83,7 @@ static void pym_set_src_buffer_addr(struct pym_subdev *subdev,
 	shadow_index = subdev->shadow_index;
 	chn_ctrl = &subdev->pym_cfg.chn_ctrl;
 	invalid_y_offset = chn_ctrl->invalid_head_lines * chn_ctrl->src_in_stride_y;
-	invalid_uv_offset = chn_ctrl->invalid_head_lines * chn_ctrl->src_in_stride_uv;
+	invalid_uv_offset = (chn_ctrl->invalid_head_lines / 2 + chn_ctrl->invalid_head_lines % 2) * chn_ctrl->src_in_stride_uv;
 	y_addr = frame->vbuf.iommu_paddr[0][0] + frame->frameinfo.addr_offset[0][0] + invalid_y_offset;
 	uv_addr = frame->vbuf.iommu_paddr[0][1] + frame->frameinfo.addr_offset[0][1] + invalid_uv_offset;
 	pym_shd_set_rdma_addr(pym->base_reg, shadow_index, y_addr, uv_addr);
@@ -310,6 +310,7 @@ static s32 pym_bind_online_isp(struct vio_subdev *vdev, struct vio_subdev *remot
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 pym_bind_online_src(struct vio_subdev *vdev, struct vio_subdev *remote_vdev)
 {
 	s32 ret = 0;
@@ -478,6 +479,7 @@ s32 pym_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, enum
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static u8 pym_set_src_subdev_config(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -542,6 +544,7 @@ static u8 pym_set_src_subdev_config(struct vio_subdev *vdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static u8 pym_set_cap_subdev_config(struct vio_subdev *vdev)
 {
 	u64 flags = 0;
@@ -749,6 +752,7 @@ static void pym_shd_config_ds(const struct j6_pym_dev *pym, u8 shadow_index, con
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void pym_set_shadow_cfg(struct pym_subdev *subdev) /* config by src node*/
 {
 	u32 i;
@@ -1037,6 +1041,7 @@ static void pym_subdev_share_param(struct vio_node *vnode)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 pym_subdev_init(struct vio_video_ctx *vctx, pym_cfg_t *pym_cfg)
 {
 	s32 ret = 0;
@@ -1470,6 +1475,7 @@ void pym_handle_pre_interrupt(struct j6_pym_dev *pym, u32 status)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static u32 pym_fault_status_check(struct j6_pym_dev *pym, u32 status)
 {
 	u32 frame_drop = 0;
@@ -1730,6 +1736,7 @@ static void pym_handle_interrupt_for_manual(struct j6_pym_dev *pym, u32 status)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void pym_handle_interrupt_for_auto(struct j6_pym_dev *pym, u32 status)
 {
 	u32 frame_start = 0;

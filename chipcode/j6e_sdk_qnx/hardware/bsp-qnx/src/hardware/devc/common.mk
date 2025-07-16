@@ -32,7 +32,7 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../osal/common/inc/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../basesys-common/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/stl/include/
 
-LIBS+=io-char smmu drvr secpol devc_stl
+LIBS+=io-char smmu drvr secpol fusa-driver devc_stl
 
 INSTALLDIR=sbin
 

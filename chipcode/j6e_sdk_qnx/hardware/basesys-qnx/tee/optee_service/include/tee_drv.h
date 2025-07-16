@@ -63,6 +63,7 @@ struct tee_context {
 	bool cap_memref_null;
     osal_mutex_t mutex;
     struct list_head sess_list;
+    /* int shm_id; */
 };
 
 struct tee_param_memref {

@@ -22,10 +22,18 @@
 
 #define MODULE_NAME "J6 STITCH"
 
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int g_rst_en = 0;	/* switch of dynamic reset */
-module_param(g_rst_en, int, 0644);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_rst_en, int, 0644);
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+osal_module_param_define(hobot_stitch, MODULE_PARAM(g_rst_en));
 
 static struct hobot_stitch_dev *g_sth = NULL;
 
@@ -178,6 +186,7 @@ static ssize_t stitch_hw_timeout_store(struct device *dev, struct device_attribu
 	vio_dbg("loading->hw_timeout_ms = %d\n", sth->hw_timeout_ms);
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(hw_timeout, 0660, stitch_hw_timeout_show, stitch_hw_timeout_store);
 
 /**
@@ -207,6 +216,8 @@ static ssize_t stitch_reg_dump(struct device *dev, struct device_attribute *attr
 
 	return 0;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static DEVICE_ATTR(regdump, 0444, stitch_reg_dump, NULL);/*PRQA S 4501,0636*/
 
 static ssize_t stitch_debug_switch_show(struct device *dev, struct device_attribute *attr, char* buf)
@@ -230,6 +241,7 @@ static ssize_t stitch_debug_switch_store(struct device *dev, struct device_attri
 
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(debug_switch, 0660, stitch_debug_switch_show, stitch_debug_switch_store);
 
 
@@ -239,6 +251,7 @@ VPF_LOADING_SHOW_MACRO(stitch, struct hobot_stitch_dev, loading);
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_01
 VPF_LOADING_STORE_MACRO(stitch, struct hobot_stitch_dev, loading);
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(loading, 0660, stitch_loading_show, stitch_loading_store);/*PRQA S 4501,0636*/
 
 /**
@@ -261,6 +274,7 @@ static struct attribute *debug_attributes[] = {
  * Range: hobot_dev_stitch.c
  * Attention: NA
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct attribute_group sth_attr_group = {
 	.attrs	= debug_attributes,
 };
@@ -291,7 +305,8 @@ static irqreturn_t stitch_isr(int irq, void *data)
 	vio_x_barrier_irqr(sth, flag);
 
 	status = sth_hw_get_irq_state(sth->base_reg);	//read isr state and clear
-
+	if (status == 0u)
+		vio_send_irq_missmatch_error(STH_MODULE, 0);
 	sth_handle_interrupt(sth, status);
 	sth_dbg("irg status = 0x%x\n", status);
 
@@ -646,6 +661,8 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 		sprintf(name, "stitch%d_ich%d", vnode->hw_id, j);
 #ifdef __linux__
 		sth->vps_device[j].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
+		sth->vps_device[j].osdev.cdev.pool_attr.hi_water = 2U;
 #endif
 		ret = vio_register_device_node(name, &sth->vps_device[j]);
 		if (ret < 0) {
@@ -668,6 +685,8 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 	sth->vps_device[STH_MAX_DEVICE - 1u].base_reg = (u64)sth->base_reg;
 #ifdef __linux__
 	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
+	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.cdev.pool_attr.hi_water = 2U;
 #endif
 	sprintf(name, "stitch%d_och", vnode->hw_id);
 	ret = vio_register_device_node(name, &sth->vps_device[STH_MAX_DEVICE - 1u]);
@@ -720,6 +739,8 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 hobot_stitch_probe(struct platform_device *pdev)
 {
 	s32 ret;
@@ -738,12 +759,14 @@ static s32 hobot_stitch_probe(struct platform_device *pdev)
 	if (mem_res == NULL) {
 		sth_err("Failed to get io memory region");
 		ret = -EBUSY;
+		osal_kfree(sth);
 		return ret;
 	}
 	sth->regs_start = mem_res->start;
 	sth->regs_end = mem_res->end;
 	sth_info("stitch regs start=%llx, regs_end=%llx\n", sth->regs_start,
 		 sth->regs_end);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	sth->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (sth->base_reg == NULL) {
 		sth_err("Failed to remap io region");
@@ -833,9 +856,6 @@ static s32 hobot_stitch_remove(struct platform_device *pdev)/*PRQA S 3673*/
 	return ret;
 }
 
-
-static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
-
 /**
  * @NO{S09E04C01}
  * @brief stitch platform driver install thread
@@ -849,17 +869,29 @@ static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void *stitch_thread(void *arg)
 {
-	uint32_t index = *(uint32_t *)arg;
+	u32 index;
+	static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
 	struct platform_device *pdev = NULL;
-	sth_info("start");
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* sth_entity = (struct camsys_thread_entity *)arg;
+	if (sth_entity == NULL) {
+		vio_err("sth_entity is null\n");
+		return NULL;
+	}
+
+	index = sth_entity->index;
 	pdev = qnx_drv_register_device_sysfs(sth_of_node[index], NULL,
 						hobot_stitch_probe, "/sys/class/vps/stitch0_ich0/");
-	if (pdev) {
+	if (pdev != NULL) {
 		sth_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		sth_info("Can not find sth%d device\n", index);
 	}
+	sth_entity->func_driver_remove = hobot_stitch_remove;
+	sth_entity->pdev[index]= pdev;
+	osal_module_param_init(hobot_stitch);
 	return NULL;
 }

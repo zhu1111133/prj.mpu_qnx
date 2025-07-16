@@ -34,6 +34,7 @@
 #endif
 
 // return 0 if success
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define copy_from_user(to, from, n) (memcpy(to, from, n), 0)
 #define copy_to_user(to, from, n) (memcpy(to, from, n), 0)
 
@@ -54,6 +55,7 @@ typedef struct osal_fifo {
 	void		*data;
 } osal_fifo_t;
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define CHECK_OR_RETURN(cond, ret) \
 	if (!(cond)) { \
 		osal_pr_err("osal: %s:%d %s check failed\n", __func__, __LINE__, #cond); \
@@ -73,24 +75,24 @@ typedef struct osal_fifo {
 #define OSAL_KMALLOC_ATOMIC ((uint32_t)2)
 #endif
 
-extern int32_t osal_cmn_fifo_init(osal_fifo_t *fifo, void *buffer, uint32_t size);
-extern int32_t osal_cmn_fifo_alloc(osal_fifo_t *fifo, uint32_t size, uint32_t flags);
-extern void osal_cmn_fifo_free(osal_fifo_t *fifo);
-extern uint32_t osal_cmn_fifo_in(osal_fifo_t *fifo, void *buf, uint32_t len);
-extern uint32_t osal_cmn_fifo_out(osal_fifo_t *fifo, void *buf, uint32_t len);
-extern uint32_t osal_cmn_fifo_out_peek(osal_fifo_t *fifo, void *buf, uint32_t len);
-extern void osal_cmn_fifo_skip_n(osal_fifo_t *fifo, uint32_t n);
-extern int32_t osal_cmn_fifo_copy_from_user(struct osal_fifo *fifo, const void __user *from, uint32_t len, uint32_t *copied);
-extern int32_t osal_cmn_fifo_copy_to_user(struct osal_fifo *fifo, void __user *to, uint32_t len, uint32_t *copied);
-extern bool osal_cmn_fifo_initialized(osal_fifo_t *fifo);
-extern uint32_t osal_cmn_fifo_size(osal_fifo_t *fifo);
-extern void osal_cmn_fifo_reset(osal_fifo_t *fifo);
-extern uint32_t osal_cmn_fifo_len(osal_fifo_t *fifo);
-extern bool osal_cmn_fifo_is_empty(osal_fifo_t *fifo);
-extern bool osal_cmn_fifo_is_empty_spinlocked(osal_fifo_t *fifo, osal_spinlock_t *lock);
-extern bool osal_cmn_fifo_is_full(osal_fifo_t *fifo);
-extern uint32_t osal_cmn_fifo_in_spinlocked(osal_fifo_t *fifo, void *buf, uint32_t n, osal_spinlock_t *lock);
-extern uint32_t osal_cmn_fifo_out_spinlocked(osal_fifo_t *fifo, void *buf, uint32_t n, osal_spinlock_t *lock);
+int32_t osal_cmn_fifo_init(osal_fifo_t *fifo, void *buffer, uint32_t size);
+int32_t osal_cmn_fifo_alloc(osal_fifo_t *fifo, uint32_t size, uint32_t flags);
+void osal_cmn_fifo_free(osal_fifo_t *fifo);
+uint32_t osal_cmn_fifo_in(osal_fifo_t *fifo, void *buf, uint32_t len);
+uint32_t osal_cmn_fifo_out(osal_fifo_t *fifo, void *buf, uint32_t len);
+uint32_t osal_cmn_fifo_out_peek(osal_fifo_t *fifo, void *buf, uint32_t len);
+void osal_cmn_fifo_skip_n(osal_fifo_t *fifo, uint32_t n);
+int32_t osal_cmn_fifo_copy_from_user(struct osal_fifo *fifo, const void __user *from, uint32_t len, uint32_t *copied);
+int32_t osal_cmn_fifo_copy_to_user(struct osal_fifo *fifo, void __user *to, uint32_t len, uint32_t *copied);
+bool osal_cmn_fifo_initialized(osal_fifo_t *fifo);
+uint32_t osal_cmn_fifo_size(osal_fifo_t *fifo);
+void osal_cmn_fifo_reset(osal_fifo_t *fifo);
+uint32_t osal_cmn_fifo_len(osal_fifo_t *fifo);
+bool osal_cmn_fifo_is_empty(osal_fifo_t *fifo);
+bool osal_cmn_fifo_is_empty_spinlocked(osal_fifo_t *fifo, osal_spinlock_t *lock);
+bool osal_cmn_fifo_is_full(osal_fifo_t *fifo);
+uint32_t osal_cmn_fifo_in_spinlocked(osal_fifo_t *fifo, void *buf, uint32_t n, osal_spinlock_t *lock);
+uint32_t osal_cmn_fifo_out_spinlocked(osal_fifo_t *fifo, void *buf, uint32_t n, osal_spinlock_t *lock);
 
 
 #endif

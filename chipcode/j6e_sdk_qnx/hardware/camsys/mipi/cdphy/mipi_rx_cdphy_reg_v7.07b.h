@@ -13218,6 +13218,7 @@ static inline uint32_t cal_ddlcal_counter_ref(uint32_t bitrate)
 }
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_oa_lane_n_hsrx_cdphy_sel_fast[] = {
 	{4500,	4500, 1},
 	{4000,	4499, 1},
@@ -13237,6 +13238,7 @@ static struct brate_table_t __maybe_unused val_oa_lane_n_hsrx_cdphy_sel_fast[] =
 };
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_ddlcal_max_phase[] = {
 	{4500,	4500, 63},
 	{4000,	4499, 71},
@@ -13256,6 +13258,7 @@ static struct brate_table_t __maybe_unused val_ddlcal_max_phase[] = {
 };
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_ddlcal_dll_fbk[] = {
 	{4500,	4500, 7},
 	{4000,	4499, 8},
@@ -13275,6 +13278,7 @@ static struct brate_table_t __maybe_unused val_ddlcal_dll_fbk[] = {
 };
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_ddlcal_ddl_coarse_bank[] = {
 	{4500,	4500, 0},
 	{4000,	4499, 1},
@@ -13294,6 +13298,7 @@ static struct brate_table_t __maybe_unused val_ddlcal_ddl_coarse_bank[] = {
 };
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_hs_rx_3_fjump_deskew_reg[] = {
 	{4500,	4500, 2},
 	{4000,	4499, 2},
@@ -13313,6 +13318,7 @@ static struct brate_table_t __maybe_unused val_hs_rx_3_fjump_deskew_reg[] = {
 };
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_hs_rx_6_min_eye_opening_deskew_reg[] = {
 	{4500,	4500, 13},
 	{4000,	4499, 15},
@@ -13332,6 +13338,7 @@ static struct brate_table_t __maybe_unused val_hs_rx_6_min_eye_opening_deskew_re
 };
 
 /* Refer to Table A-7 OA_LANE2_HSRX_HS_CLK_DIV Values Based on DPHY Bitrates*/
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static struct brate_table_t __maybe_unused val_oa_lane_n_hsrx_hs_clk_div[] = {
 	{80,    160, 1},
 	{161,   320, 2},

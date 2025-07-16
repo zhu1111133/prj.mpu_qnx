@@ -86,6 +86,7 @@ struct pps_device *pps_register_source(struct pps_source_info *info,
 		err = -ENOMEM;
 		goto pps_register_source_exit;
 	}
+	memset((void *)pps, 0, sizeof(*pps));
 
 	/* These initializations must be done before calling idr_alloc()
 	 * in order to avoid reces into pps_event().

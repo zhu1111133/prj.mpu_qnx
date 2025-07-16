@@ -1,7 +1,9 @@
 #ifndef _OSAL_LINUX_COMPAT_FILE_H
 #define _OSAL_LINUX_COMPAT_FILE_H
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 typedef long long loff_t;
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
 typedef unsigned int dev_t;
 #define __bitwise
 
@@ -25,16 +27,17 @@ struct file {
 #define MISC_DYNAMIC_MINOR	255
 
 #define MINORBITS	20
-#define MINORMASK	((1U << MINORBITS) - 1)
+#define MINORMASK	((1U << MINORBITS) - 1U)
 #define MAJOR(dev)  ((unsigned int) ((dev) >> MINORBITS))
 #define MINOR(dev)	((unsigned int) ((dev) & MINORMASK))
 #define MKDEV(ma,mi)	(((ma) << MINORBITS) | (mi))
-
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline unsigned iminor(const struct inode *inode)
 {
 	return MINOR(inode->i_rdev);
 }
 struct class {
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     uint32_t unused;
 };
 
@@ -46,11 +49,12 @@ struct class {
 #define class_destroy(...)
 
 struct poll_table_struct {
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     uint32_t unused;
 		void *ctp;
 		void *msg;
 };
-
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
 typedef long long loff_t;
 
 typedef unsigned __bitwise __poll_t;
@@ -66,6 +70,7 @@ struct file_operations {
 	struct module *owner;
 	ssize_t (*read) (struct file *, char __user *, size_t, loff_t *);
 	loff_t (*llseek) (struct file *, loff_t, int);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	ssize_t (*write) (struct file *, const char __user *, size_t, loff_t *);
 	__poll_t (*poll) (struct file *, struct poll_table_struct *);
 	int (*mmap) (struct file *, struct vm_area_struct *);
@@ -73,8 +78,9 @@ struct file_operations {
 	int (*release) (struct inode *, struct file *);
 	long (*unlocked_ioctl) (struct file *, unsigned int, unsigned long);
 	long (*compat_ioctl) (struct file *, unsigned int, unsigned long);
+	int (*unblock) (struct inode *, struct file *);
 };
-
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline loff_t noop_llseek(struct file *file, loff_t offset, int whence)
 {
 	return 0;

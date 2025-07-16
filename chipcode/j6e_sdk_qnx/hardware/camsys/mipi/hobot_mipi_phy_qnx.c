@@ -39,6 +39,7 @@
  * @design
  */
 extern int mipi_csi_init(void);
+extern int mipi_csi_deinit(void);
 /* module params of reged num */
 module_param(host_num, uint, 0444); /* PRQA S 0605,0636,4501 */ /* module_param macro */
 
@@ -75,6 +76,10 @@ int32_t hobot_mipi_phy_remove(struct platform_device *pdev)
 	struct mipi_pdev_s *p_pdev = (struct mipi_pdev_s *)platform_get_drvdata(pdev);
 	struct mipi_dphy_s *dphy = &p_pdev->dphy;
 
+	// first  deinit mipi host
+	mipi_csi_deinit();
+
+	// second remove  mipi phy
 	if (dphy->iomem != NULL) {
 		osal_iounmap(dphy->iomem);
 		dphy->iomem = NULL;
@@ -118,20 +123,29 @@ void hobot_mipi_phy_probe_res(struct platform_device *pdev, struct mipi_pdev_s *
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void *hobot_mipi_phy_thread(void *arg)
 {
 	struct platform_device *pdev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* mipihost_entity = (struct camsys_thread_entity *)arg;
 	int ret;
+	if (mipihost_entity == NULL) {
+		mipi_err(NULL, "mipihost_entity is null\n");
+		return NULL;
+	}
 	pdev = qnx_drv_register_device(NULL, "hobot,mipi-phy", hobot_mipi_phy_probe);
 	if (pdev == NULL) {
 		mipi_err(NULL, "%s %dfailed\n", __func__, __LINE__);
 		return NULL;
 	}
-
+	mipihost_entity->func_driver_remove = hobot_mipi_phy_remove;
+	mipihost_entity->pdev[0] = pdev;
 	ret = mipi_csi_init();
 	if (ret < 0) {
 		mipi_err(NULL, "%s %dfailed\n", __func__, __LINE__);
 		return NULL;
 	}
+
 	return ((void *)0);
 }

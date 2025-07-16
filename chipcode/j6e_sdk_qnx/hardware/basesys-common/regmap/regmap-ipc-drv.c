@@ -3,7 +3,7 @@
  *
  * @NO{S18E15C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2023 Horizon Robotics, Inc.
@@ -89,7 +89,7 @@ static int32_t g_remote_ok;
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Send irq to destination
  *
  * @param[in] core_data: pointer of regmap ipc core data structure
@@ -117,7 +117,7 @@ regmap_send_irq(struct regmap_ipc_core_data *core_data)
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Check wheather parameter is valid
  *
  * @param[in] per_dev_data: pointer of struct regmap_ipc_per_dev_data
@@ -133,6 +133,7 @@ regmap_send_irq(struct regmap_ipc_core_data *core_data)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t
 regmap_ipc_check_valid(struct regmap_ipc_per_dev_data *per_dev_data,
 		       uint32_t offset)
@@ -166,7 +167,7 @@ regmap_ipc_check_valid(struct regmap_ipc_per_dev_data *per_dev_data,
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Read 64bit value from sram
  *
  * @param[in] addr: address of sram
@@ -196,7 +197,7 @@ static inline uint64_t sram_readq(volatile uint64_t* addr)
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Write 64bit value to two 32bit value address
  *
  * @param[in] value: 64bit value
@@ -225,7 +226,7 @@ static inline void sram_writeq(uint64_t value, volatile uint64_t *addr)
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Core function of ipc, it will do follow things:
  * 1. get entry from share mem
  * 2. put operation information into entry
@@ -265,9 +266,6 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	uint32_t cpu_idx;
 	osal_spinlock_t *lock;
 	ulong flags;
-	unsigned long timeout_jiffies;
-	unsigned long start_jiffies;
-	unsigned long now_jiffies;
 	uint32_t is_timeout = 0U;
 	uint32_t addr;
 	uint32_t timestamp_idx;
@@ -278,7 +276,7 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	uint64_t syscnt_val;
 	uint64_t val64;
 	uint64_t debug_count;
-	uint32_t timeout_cnt = TIMEOUT_CNT;
+	uint32_t timeout_us = (uint32_t)TIMEOUT_CNT * (uint32_t)USEC_PER_MSEC;
 
 	ret = regmap_ipc_check_valid(per_dev_data, offset);
 	if (ret < 0) {
@@ -286,6 +284,7 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 		return ret;
 	}
 
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	migrate_disable();
 	/* coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01 */
 	cpu_idx = (uint32_t)smp_processor_id();
@@ -326,12 +325,13 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 			break;
 		}
 
-		if (timeout_cnt-- == 0U) {
+		if (--timeout_us == 0U) {
+			is_timeout = 1U;
 			break;
 		}
 
 		/* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01 */
-		osal_mdelay(1);
+		osal_udelay(1);
 	}
 
 	/* might preempt by other process, so should check again */
@@ -393,6 +393,7 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	ret = 0;
 err:
 	osal_spin_unlock_irqrestore(lock, &flags);
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	migrate_enable();
 	if (ret) {
 		osal_pr_err("regmap ops[%d] 0x%x, val 0x%x failed, ret is %d\n",
@@ -404,7 +405,7 @@ err:
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Write callback function for regmap framework,
  * it calls ipc  function to complete write operation.
  *
@@ -433,7 +434,7 @@ static int regmap_ipc_write(void *context, uint32_t offset, uint32_t val)
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Read callback function for regmap framework,
  * it calls ipc function to complete read operation.
  *
@@ -463,7 +464,7 @@ regmap_ipc_read(void *context, unsigned int offset, unsigned int *val)
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Update callback function for regmap framework,
  * it calls ipc function to complete update operation.
  *
@@ -504,7 +505,7 @@ static const struct regmap_bus regmap_ipc = {
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Generate ipc context for specific device node and regmap config.
  *
  * @param[in] dev: the pointer of device
@@ -523,6 +524,7 @@ static const struct regmap_bus regmap_ipc = {
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static struct regmap_ipc_per_dev_data *
 regmap_ipc_gen_context(struct device *dev, uint32_t addr, uint32_t size)
 {
@@ -568,7 +570,7 @@ regmap_ipc_gen_context(struct device *dev, uint32_t addr, uint32_t size)
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Generate IPC context for specific device and call __regmap_init to
  *	  init.
  *
@@ -621,7 +623,7 @@ struct regmap * __regmap_init_ipc(struct device *dev, uint32_t addr, uint32_t si
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Generate IPC context for specific device and call __devm_regmap_init
  * 	  to init.
  *
@@ -674,7 +676,7 @@ __devm_regmap_init_ipc(struct device *dev, uint32_t addr, uint32_t size,
 
 /**
  * @NO{S18E15C01I}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Init regmap ipc for specific syscon
  *
  * @param[in] dev: the pointer of syscon's device
@@ -707,8 +709,8 @@ int32_t regmap_syscon_ipc_init(struct device *dev)
 }
 
 /**
- * @NO{S18E15C01I}
- * @ASIL{D}
+ * @NO{S18E15C01U}
+ * @ASIL{B}
  * @brief Init regmap share mem for specific syscon
  *
  * @param[in] pdev: the pointer of struct platform_device
@@ -779,8 +781,8 @@ err:
 }
 
 /**
- * @NO{S18E15C01I}
- * @ASIL{D}
+ * @NO{S18E15C01U}
+ * @ASIL{B}
  * @brief Init regmap ipc hardware reg for specific syscon
  *
  * @param[in] core_data: Core data of regmap
@@ -816,8 +818,8 @@ regmap_ipc_init_ipc(struct regmap_ipc_core_data *core_data)
 }
 
 /**
- * @NO{S18E15C01I}
- * @ASIL{D}
+ * @NO{S18E15C01U}
+ * @ASIL{B}
  * @brief Get info from device tree
  *
  * @param[in] dev: the pointer of device
@@ -833,6 +835,7 @@ regmap_ipc_init_ipc(struct regmap_ipc_core_data *core_data)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t
 regmap_ipc_get_info_from_node(struct device *dev,
 			     struct regmap_ipc_core_data *core_data)
@@ -877,7 +880,7 @@ regmap_ipc_get_info_from_node(struct device *dev,
 
 /**
  * @NO{S18E15C01U}
- * @ASIL{D}
+ * @ASIL{B}
  * @brief Init ipc resource of regmap
  *
  * @param[in] pdev: the pointer of struct platform_device
@@ -886,14 +889,15 @@ regmap_ipc_get_info_from_node(struct device *dev,
  * @retval "= 0": success
  * @retval "< 0": failure
  *
- * @data_read g_remote_ok: wheather remote is ok
- * @data_updated None
+ * @data_read None
+ * @data_updated g_remote_ok: wheather remote is ok
  * @compatibility HW: J6
  *
  * @callgraph
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t
 regmap_ipc_init_ipc_resource(struct platform_device *pdev,
 			     struct regmap_ipc_core_data *core_data)
@@ -933,8 +937,8 @@ regmap_ipc_init_ipc_resource(struct platform_device *pdev,
 }
 
 /**
- * @NO{S18E15C01I}
- * @ASIL{D}
+ * @NO{S18E15C01U}
+ * @ASIL{B}
  * @brief Probe function for regmap ipc
  * It will init regmap based on device tree and
  * malloc memory for necceary struct.
@@ -953,6 +957,7 @@ regmap_ipc_init_ipc_resource(struct platform_device *pdev,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int regmap_ipc_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -973,9 +978,11 @@ int regmap_ipc_probe(struct platform_device *pdev)
 	core_data->percpu_lock = devm_alloc_percpu(dev, osal_spinlock_t);
 	if (core_data->percpu_lock == NULL) {
 		dev_err(dev, "alloc per cpu lock failed\n");
+		devm_kfree(dev, core_data);
 		return -ENOMEM;
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for_each_possible_cpu(cpu_id) {
 		/* coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01 */
 		lock = per_cpu_ptr(core_data->percpu_lock, cpu_id);
@@ -992,6 +999,7 @@ int regmap_ipc_probe(struct platform_device *pdev)
 	ret = regmap_ipc_init_ipc_resource(pdev, core_data);
 	if (ret < 0) {
 		dev_err(dev, "init ipc resource failed, ret is %d\n", ret);
+		devm_kfree(dev, core_data);
 		return ret;
 	}
 	g_core_data = core_data;
@@ -1002,8 +1010,8 @@ int regmap_ipc_probe(struct platform_device *pdev)
 }
 
 /**
- * @NO{S18E15C01I}
- * @ASIL{D}
+ * @NO{S18E15C01U}
+ * @ASIL{B}
  * @brief Remove function for regmap ipc. It reset magic of share mem.
  *
  * @param[in] pdev: The platform device to remove

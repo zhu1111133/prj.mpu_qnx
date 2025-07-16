@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include <assert.h>
 
+#define OSAL_DISABLE_DEBUG_LOG
+
 #ifdef ENABLE_OSAL_PR_SLOG2
 
 #ifndef pr_fmt
@@ -19,6 +21,7 @@
  *
  * @param[in] fmt log format
  */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_crit(fmt, ...)    \
 	qh_log_noloc_critical(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -27,6 +30,7 @@
  *
  * @param[in] fmt log format
  */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_alert(fmt, ...)    \
 	qh_log_noloc_critical(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -35,6 +39,7 @@
  *
  * @param[in] fmt log format
  */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_emerg(fmt, ...)    \
 	qh_log_noloc_shutdown(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -43,6 +48,7 @@
   *
   * @param[in] fmt log format
   */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_err(fmt, ...)    \
 	qh_log_noloc_error(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -51,6 +57,7 @@
   *
   * @param[in] fmt log format
   */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_warn(fmt, ...)    \
 	qh_log_noloc_warning(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -59,6 +66,7 @@
   *
   * @param[in] fmt log format
   */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_pr_info(fmt, ...)    \
 	qh_log_noloc_info(pr_fmt(fmt), ##__VA_ARGS__)
 
@@ -67,8 +75,13 @@
   *
   * @param[in] fmt log format
   */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
+#ifndef OSAL_DISABLE_DEBUG_LOG
 #define osal_pr_debug(fmt, ...)    \
 	qh_log_noloc_debug1(pr_fmt(fmt), ##__VA_ARGS__)
+#else
+#define osal_pr_debug(fmt, ...) 	((void)0)
+#endif
 
  /**
   * @brief print debug log with default loglevel
@@ -150,6 +163,7 @@
 		} \
 	} while (0)
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define OSAL_DBG(fmt, ...) osal_pr_err("[OSAL] %s:%d: " fmt "\n", __func__, __LINE__, ##__VA_ARGS__)
 
 #endif

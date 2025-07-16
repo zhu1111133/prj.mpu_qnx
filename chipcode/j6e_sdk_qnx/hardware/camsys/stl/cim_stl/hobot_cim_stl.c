@@ -2169,7 +2169,7 @@ static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 		}
 	}
 
-	osal_msleep(1000);
+	osal_msleep(100);
 	cim_ipi_stl_enable_all(cim, 0u);
 	cim_stl_disable(cim);
 
@@ -2412,6 +2412,8 @@ static void cim_stl_unregister(u32 hw_id)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int __init hobot_cim_stl_init(void)
 {
 	s32 ret = 0;
@@ -2423,6 +2425,7 @@ int __init hobot_cim_stl_init(void)
 			for (j = 0u; j < i; j++)
 				cim_stl_unregister(j);
 			vio_err("%s: failed(%d)\n", __func__, ret);
+			break;
 		}
 	}
 	vio_info("%s: done\n", __func__);
@@ -2431,7 +2434,7 @@ int __init hobot_cim_stl_init(void)
 }
 
 
-#ifndef __QNX__
+
 /**
  * @NO{S10E04C02}
  * @ASIL{B}
@@ -2446,7 +2449,9 @@ int __init hobot_cim_stl_init(void)
  * @callergraph
  * @design
  */
-static void __exit hobot_cim_stl_exit(void)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+void __exit hobot_cim_stl_exit(void)
 {
 	u32 i;
 
@@ -2455,7 +2460,7 @@ static void __exit hobot_cim_stl_exit(void)
 
 	vio_info("%s: done\n", __func__);
 }
-
+#ifndef __QNX__
 module_init(hobot_cim_stl_init);
 module_exit(hobot_cim_stl_exit);
 

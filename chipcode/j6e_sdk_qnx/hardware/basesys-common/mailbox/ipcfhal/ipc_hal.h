@@ -23,26 +23,15 @@
 #include <stdbool.h>
 #include <string.h>
 #include <errno.h>
+#include <ratelimit.h>
 #endif
 #include <osal.h>
 
 #if defined(IPC_QNX)
-typedef unsigned int gfp_t;
-
-#define ___GFP_IO		0x40u
-#define ___GFP_FS		0x80u
-#define ___GFP_DIRECT_RECLAIM	0x400000u
-#define ___GFP_KSWAPD_RECLAIM	0x1000000u
-
-
-#define __GFP_IO	((gfp_t)___GFP_IO)
-#define __GFP_FS	((gfp_t)___GFP_FS)
-#define __GFP_RECLAIM ((gfp_t)(___GFP_DIRECT_RECLAIM|___GFP_KSWAPD_RECLAIM))
-
-#define GFP_KERNEL	(__GFP_RECLAIM | __GFP_IO | __GFP_FS)
-#endif
-
+#include <ipc_os.h>
+#include <qh/log.h>
 #include "hb_ipc_interface.h"
+#endif
 
 #define	IPCF_DRV_NAME			"ipc-shm-hal"
 #define	IPCF_CHRDEV_NAME		"ipcdrv"
@@ -74,20 +63,46 @@ typedef unsigned int gfp_t;
 #define DEV_TEMP_BUFSIZE		(256U)
 #define DEV_README_BUFSIZE		(2048U)
 
-#define printk_ratelimited printf
-
-/* convenience wrappers for printing errors and debug messages */
+/**
+ * @def shm_fmt
+ * @brief ipc shared memory print information format
+ * @NO{S17E09C06}
+ */
 #define shm_fmt(fmt) IPCF_DRV_NAME": %s()[%d]: "fmt
+
+/**
+ * @def shm_err
+ * @brief error level message print in ipc shared memory
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define shm_err(fmt, ...) osal_pr_err(shm_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+
+/**
+ * @def shm_info
+ * @brief information level message print in ipc shared memory
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 #define shm_info(fmt, ...) osal_pr_info(shm_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+
+/**
+ * @def shm_log_ratelimited
+ * @brief ratelimited message print in ipc shared memory
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 #define shm_log_ratelimited(level, fmt, ...) \
 		printk_ratelimited(level shm_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+
 #ifdef IPC_DEBUG
+/**
+ * @def shm_dbg
+ * @brief debug level message print in ipc shared memory
+ * @NO{S17E09C06}
+ */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define shm_dbg(fmt, ...) osal_pr_debug(shm_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 #else

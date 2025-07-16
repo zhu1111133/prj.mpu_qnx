@@ -79,10 +79,10 @@ enum ion_heap_type {
 #define TYPED_MEMORY_INLINE_ECC		"/memory/below4G/system"
 #define TYPED_MEMORY_DMA_EX			"/memory/below4G/system"
 //以上路径需要check
-#define TYPED_MEMORY_CARVEOUT		"/memory/carveout"
+#define TYPED_MEMORY_CARVEOUT		"/memory/ram/ion_carveout"
 #define TYPED_MEMORY_CUSTOM 		"/memory/below4G/sram"
-#define TYPED_MEMORY_CMA 			"/memory/cma"
-#define TYPED_MEMORY_CMA_RESERVED 	"/memory/cma_reserved"
+#define TYPED_MEMORY_CMA 			"/memory/ram/ion_cma"
+#define TYPED_MEMORY_CMA_RESERVED 	"/memory/ram/ion_reserved"
 
 //将hardware/minsys-qnx/startup/lib/public/aarch64/hobot_j6e.h
 //里的内容直接拷贝过来，不要包含其头文件。因为下面的宏被编译宏控制，
@@ -90,9 +90,9 @@ enum ion_heap_type {
 #ifdef ENABLE_QNX_SMMU
 #define J6E_RESERVED_ADDR   0x400000000
 #define J6E_RESERVED_SIZE   0x68000000
-#define J6E_CARVEOUT_ADDR   0x800000000
-#define J6E_CARVEOUT_SIZE   0x30000000
-#define J6E_CMA_ADDR        0xC80000000
+#define J6E_CARVEOUT_ADDR   0x468000000
+#define J6E_CARVEOUT_SIZE   0x50000000
+#define J6E_CMA_ADDR        0x800000000
 #define J6E_CMA_SIZE        0x20000000
 #else
 #define J6E_RESERVED_ADDR   0xAB400000
@@ -133,10 +133,36 @@ enum ion_heap_type {
 #define ION_FLAG_CACHED 1		/**< cached flag */
 #define ION_FLAG_CACHED_NEEDS_SYNC 2	/**< cached needs sync flag */
 #define ION_FLAG_USE_POOL		4		/**< use memory pool flag*/
+#define ION_FLAG_READ_PORT		8
+#define ION_FLAG_WRITE_PORT		16
 #define ION_FLAG_INITIALIZED 256	/**< buffer alloc with initialized flag*/
 
 #define ION_FLAG_UNINITIALIZED 512	/**< buffer alloc with uninitialized flag*/
 
+#define ION_PERMISSION_VALID	0x8U
+#define ION_PERMISSION_READ		0x4U
+#define ION_PERMISSION_WRITE	0x2U
+
+#define ION_PERMISSION_OWNER_VALID_FLAG		0x800U
+#define ION_PERMISSION_OWNER_READ_FLAG		0x400U
+#define ION_PERMISSION_OWNER_WRITE_FLAG		0x200U
+#define ION_PERMISSION_OWNER_EXE_FLAG		0x100U
+#define ION_PERMISSION_GROUP_VALID_FLAG		0x80U
+#define ION_PERMISSION_GROUP_READ_FLAG		0x40U
+#define ION_PERMISSION_GROUP_WRITE_FLAG		0x20U
+#define ION_PERMISSION_GROUP_EXE_FLAG		0x10U
+#define ION_PERMISSION_OTHER_VALID_FLAG		0x8U
+#define ION_PERMISSION_OTHER_READ_FLAG		0x4U
+#define ION_PERMISSION_OTHER_WRITE_FLAG		0x2U
+#define ION_PERMISSION_OTHER_EXE_FLAG		0x1U
+
+#define ION_PERMISSION_OWNER_MASK			0xF00U
+#define ION_PERMISSION_GROUP_MASK			0xF0U
+#define ION_PERMISSION_OTHER_MASK			0xFU
+
+#define ION_PERMISSION_OWNER_OFFSET			0x8U
+#define ION_PERMISSION_GROUP_OFFSET			0x4U
+#define ION_PERMISSION_OTHER_OFFSET			0x0U
 /**
  * DOC: Ion Userspace API
  *
@@ -278,6 +304,10 @@ struct ion_share_and_phy_data {
 	phys_addr_t paddr;				/**< buffer physical address.*/
 	size_t len;				/**< buffer size.*/
 	uint64_t reserved;			/**< reserved.*/
+#ifdef __QNX__
+	shm_handle_t shm_handle;
+	pid_t hb_pid;
+#endif
 };
 
 struct ion_import_share_id_data {
@@ -308,6 +338,9 @@ struct ion_share_handle_data {
 	uint64_t phys_addr;				/**< import start physical address.*/
 	uint64_t size;					/**< import buffer size.*/
 	int64_t user_pid[2];				/**< the current user thread's pid.*/
+#ifdef __QNX__
+	shm_handle_t shm_hd;
+#endif
 };
 /**
  * struct ion_share_pool_data - a handle passed to/from the kernel
@@ -445,6 +478,19 @@ struct ion_import_buf_group_data {
 	uint64_t paddr[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];		/**< buffer physical address.*/
 	uint64_t len[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];		/**< buffer size.*/
 	int64_t flags[ION_MAX_BUFFER_NUM];
+};
+
+struct ion_permission_data {
+	ion_share_handle_t share_id;		/**< share handle id*/
+	uint32_t pid_flags;
+	uint32_t owner_flags;
+	uint32_t group_flags;
+	uint32_t other_flags;
+};
+
+struct ion_gid_data {
+	ion_share_handle_t share_id;		/**< share handle id*/
+	gid_t hb_gid;
 };
 
 #define ION_CUSTOM_OPEN (4)			/**< the open custom cmd.*/
@@ -587,4 +633,11 @@ struct ion_import_buf_group_data {
 #define ION_IOC_FREE_GRAPH_BUF_GROUP		_IOWR(ION_IOC_MAGIC, 39U, struct ion_import_buf_group_data)	/**< ion driver free graphic buffer group command.*/
 
 #define ION_IOC_IMPROT_DMA_BUF_SHARE_ID		_IOWR(ION_IOC_MAGIC, 40U, struct ion_import_share_id_data)	/**< ion driver get handle by share id command.*/
+
+#define ION_IOC_PERMISSION_SET				_IOWR(ION_IOC_MAGIC, 41U, struct ion_permission_data)
+
+#define ION_IOC_PERMISSION_GET				_IOWR(ION_IOC_MAGIC, 42U, struct ion_permission_data)
+
+#define ION_IOC_GID_SET				_IOWR(ION_IOC_MAGIC, 43U, struct ion_gid_data)
+
 #endif /* _UAPI_LINUX_ION_H */

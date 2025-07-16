@@ -6,10 +6,11 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=of fusa-driver cjson alog hb_shutdown
+LIBS+=of fusa-driver cjson alog hb_shutdown slog2 qh
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g -DIPC_QNX
+CCFLAGS+= -g -DIPC_QNX
+CCFLAGS+= -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"reboot_ipc\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

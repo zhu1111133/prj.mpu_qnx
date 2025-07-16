@@ -35,5 +35,6 @@ void hb_ide_wrapper_reset_unlock(void);
 int32_t ide_wrapper_probe_os(struct platform_device *pdev);
 void hb_ide_wrapper_reset_lock(void);
 void hb_ide_wrapper_reset_unlock(void);
+int32_t ide_wrapper_remove(struct platform_device *pdev);
 #endif
 #endif

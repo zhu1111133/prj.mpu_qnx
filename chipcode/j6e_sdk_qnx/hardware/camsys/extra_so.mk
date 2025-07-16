@@ -59,6 +59,7 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/helper
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/sysfs
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libglobaltime/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libpwm/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libptpclock/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../hardware/basesys-common/regmap
 

@@ -287,7 +287,6 @@ static int32_t deserial_vcon_event(int32_t flow_id, int32_t event_id, void *even
 	return 0;
 }
 
-#ifdef __linux__
 /**
  * @NO{S10E02C11}
  * @ASIL{B}
@@ -306,6 +305,7 @@ static int32_t deserial_vcon_event(int32_t flow_id, int32_t event_id, void *even
  */
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t *op_info)
 {
@@ -370,50 +370,6 @@ static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t
 
 	return 0;
 }
-#elif defined(__QNX__)
-/**
- * @NO{S10E02C11}
- * @ASIL{B}
- * @brief deserial operation user wait (in nutex lock)
- *
- * @param[in] des: deserial device struct
- * @param[out] op_info: the opreation info to get
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
- //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
- //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
-static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t *op_info)
-{
-	struct deserial_user_s *p_user = &des->muser;
-	struct os_dev * dev = &des->osdev;
-	int32_t ret = 0;
-
-	if ((p_user->op_state == (uint32_t)DES_OP_STATE_DEFAULT) ||
-		(p_user->op_state == (uint32_t)DES_OP_STATE_NOP_WAKE) ||
-		(p_user->op_state == (uint32_t)DES_OP_STATE_CANCEL) ||
-		(p_user->op_state == (uint32_t)DES_OP_STATE_FINISH)) {
-		des_info(dev, "%s: %s to %s %d", __func__,
-			g_des_op_state_names[p_user->op_state],
-			g_des_op_state_names[(uint32_t)DES_OP_STATE_WAIT],
-			p_user->opu_wait);
-		p_user->op_state = (uint32_t)DES_OP_STATE_WAIT;
-	}
-
-	p_user->op_store.op_info = p_user->op_info;
-	p_user->op_store.op_state = p_user->op_state;
-	memcpy(op_info, &p_user->op_store, sizeof(deserial_op_info_t));
-
-	return ret;
-}
-#endif
 
 /**
  * @NO{S10E02C11}
@@ -497,12 +453,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
 		des_info(dev, "%s: %s to %s\n", __func__,
 			g_des_op_state_names[op_state],
 			g_des_op_state_names[p_user->op_state]);
-#ifdef __linux__
 		osal_wake_up(&p_user->opu_wq);
-#elif defined(__QNX__)
-		p_user->opu_wake_count++;
-		osal_wake_up_poll(&p_user->opu_wq);
-#endif
 		if (nowait != 0)
 			return 0;
 	}
@@ -524,6 +475,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
 		} else {
 			/* wait timeout */
 			toout = 1;
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
 			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
@@ -597,12 +549,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
 				g_des_op_state_names[(uint32_t)DES_OP_STATE_WAIT],
 				g_des_op_state_names[p_user->op_state]);
 			/* this op ready to run */
-#ifdef __linux__
 			osal_wake_up(&p_user->opu_wq);
-#elif defined(__QNX__)
-			p_user->opu_wake_count++;
-			osal_wake_up_poll(&p_user->opu_wq);
-#endif
 			if (nowait != 0) {
 				p_user->opk_wait--;
 				ret = 0;
@@ -642,6 +589,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void deserial_op_cancel(struct deserial_device_s *des)
 {
 	struct deserial_user_s *p_user = &des->muser;
@@ -651,12 +599,8 @@ static void deserial_op_cancel(struct deserial_device_s *des)
 	if (p_user->op_state != (uint32_t)DES_OP_STATE_DEFAULT) {
 		des_debug(dev, "cancel wake opu %d opk %d\n", p_user->opu_wait, p_user->opk_wait);
 		p_user->op_state = (uint32_t)DES_OP_STATE_CANCEL;
-#ifdef __linux__
 		for (i = 0U; i < p_user->opu_wait; i++)
 			osal_wake_up(&p_user->opu_wq);
-#elif defined(__QNX__)
-		osal_wake_up_all_poll(&p_user->opu_wq);
-#endif
 		for (i = 0U; i < p_user->opk_wait; i++)
 			osal_wake_up(&p_user->opk_wq);
 	}
@@ -683,18 +627,13 @@ static void deserial_op_nop_wake(struct deserial_device_s *des)
 {
 	struct deserial_user_s *p_user = &des->muser;
 	struct os_dev * dev = &des->osdev;
-	uint32_t i;
 
 	if (p_user->op_state != (uint32_t)DES_OP_STATE_DEFAULT) {
 		des_info(dev, "nop wake %s opu %d\n", g_des_op_state_names[p_user->op_state], p_user->opu_wait);
 		p_user->nop_state = p_user->op_state;
 		p_user->op_state = (uint32_t)DES_OP_STATE_NOP_WAKE;
-#ifdef __linux__
-		for (i = 0U; i < p_user->opu_wait; i++)
+		for (uint32_t i = 0U; i < p_user->opu_wait; i++)
 			osal_wake_up(&p_user->opu_wq);
-#elif defined(__QNX__)
-		osal_wake_up_all_poll(&p_user->opu_wq);
-#endif
 	}
 
 	return;
@@ -856,6 +795,7 @@ static int32_t deserial_init_req(struct deserial_device_s *des, unsigned long ar
 		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
 		p_user->pre_done = false;
 		if (timeout_ms != 0U) {
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
 			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
@@ -977,6 +917,7 @@ static int32_t deserial_init_result(struct deserial_device_s *des, unsigned long
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_deinit_req(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1085,6 +1026,7 @@ static int32_t deserial_start_req(struct deserial_device_s *des, unsigned long a
 		// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
 		p_user->pre_done = false;
 		if (timeout_ms != 0U) {
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
 			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
@@ -1206,6 +1148,7 @@ static int32_t deserial_start_result(struct deserial_device_s *des, unsigned lon
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_stop_req(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1263,6 +1206,7 @@ static int32_t deserial_stop_req(struct deserial_device_s *des, unsigned long ar
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_stream_get(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -1294,44 +1238,6 @@ static int32_t deserial_stream_get(struct deserial_device_s *des, unsigned long 
 	return ret;
 }
 
-static int32_t deserial_stream_is_onging(struct deserial_device_s *des, unsigned long arg)
-{
-	int32_t ret = 0;
-	struct deserial_user_s *p_user = &des->muser;
-	struct os_dev * dev = &des->osdev;
-	int32_t allow_start = 0;
-
-	if (arg == 0UL) {
-		des_err(dev, "%s arg NULL error\n", __func__);
-		return -EINVAL;
-	}
-
-	osal_mutex_lock(&p_user->ops_mutex);
-
-	if ((uint32_t)p_user->op_state == DES_OP_STATE_ONGING) {
-		allow_start = 0;
-	} else {
-		if (((p_user->op_state == (uint32_t)DES_OP_STATE_DOING) ||
-			   (p_user->op_state == (uint32_t)DES_OP_STATE_DOING_NOWAIT)) &&
-			  (p_user->op_info != NULL)) {
-			p_user->op_state = DES_OP_STATE_ONGING;
-			allow_start = 1;
-		} else {
-			allow_start = 0;
-		}
-	}
-
-	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	if (osal_copy_to_app((void __user *)arg, (void *)&allow_start, sizeof(allow_start)) != 0U) {
-		des_err(dev, "%s allow_start to user 0x%lx error", __func__, arg);
-		ret = -EFAULT;
-	}
-	des_debug(dev, "%s allow_start :%d", __func__, allow_start);
-
-	osal_mutex_unlock(&p_user->ops_mutex);
-
-	return ret;
-}
 /**
  * @NO{S10E02C11}
  * @ASIL{B}
@@ -1350,6 +1256,7 @@ static int32_t deserial_stream_is_onging(struct deserial_device_s *des, unsigned
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_stream_put(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0, result = 0;
@@ -1399,6 +1306,7 @@ static int32_t deserial_stream_put(struct deserial_device_s *des, unsigned long 
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_stream_on(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0, link = 0;
@@ -1441,6 +1349,7 @@ static int32_t deserial_stream_on(struct deserial_device_s *des, unsigned long a
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_stream_off(struct deserial_device_s *des, unsigned long arg)
 {
 	int32_t ret = 0, link = 0;
@@ -1560,9 +1469,6 @@ int32_t deserial_device_open(struct deserial_device_s *des)
 	if (p_user->open_cnt == 0U) {
 		osal_mutex_init(&p_user->ops_mutex); /* PRQA S 3334 */ /* mutex_init macro */
 		osal_waitqueue_init(&p_user->pre_wq);
-#ifdef __QNX__
-		p_user->opu_wq.attr = &des->osdev.miscdev.cdev.iofunc_attr;
-#endif
 		osal_waitqueue_init(&p_user->opu_wq);
 		deserial_param_reset(des, DESERIAL_PARAM_OPEN_RESET_MASK);
 		p_user->pre_state = (uint32_t)DES_PRE_STATE_DEFAULT;
@@ -1573,7 +1479,6 @@ int32_t deserial_device_open(struct deserial_device_s *des)
 		p_user->data_init = 0U;
 		p_user->init_cnt = 0U;
 		p_user->start_cnt = 0U;
-		p_user->opu_wake_count = 0U;
 	}
 	p_user->open_cnt++;
 	osal_mutex_unlock(&p_user->open_mutex);
@@ -1598,6 +1503,7 @@ int32_t deserial_device_open(struct deserial_device_s *des)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t deserial_device_close(struct deserial_device_s *des)
 {
 	struct deserial_user_s *p_user;
@@ -1644,6 +1550,20 @@ int32_t deserial_device_close(struct deserial_device_s *des)
 	return 0;
 }
 
+#ifdef __QNX__
+int32_t deserial_device_unblock(struct deserial_device_s *des)
+{
+	struct deserial_user_s *p_user;
+	if (des == NULL)
+		return -ENODEV;
+	p_user = &des->muser;
+	osal_mutex_lock(&p_user->ops_mutex);
+	deserial_op_cancel(des);
+	osal_mutex_unlock(&p_user->ops_mutex);
+
+	return 0;
+}
+#endif
 /**
  * @NO{S10E02C11}
  * @ASIL{B}
@@ -1662,6 +1582,7 @@ int32_t deserial_device_close(struct deserial_device_s *des)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_get_version(struct deserial_device_s *des, unsigned long arg)
 {
 	struct os_dev *dev;
@@ -1682,6 +1603,7 @@ static int32_t deserial_get_version(struct deserial_device_s *des, unsigned long
 	return 0;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long arg)
@@ -1689,7 +1611,7 @@ static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t check_id;
-	int32_t cur_pid = osal_get_pid();
+	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
@@ -1727,13 +1649,14 @@ static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long
 	return init_pid;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_state_confirm(struct deserial_device_s *des, unsigned long arg)
 {
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t confirm_id;
-	int32_t cur_pid = osal_get_pid();
+	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
@@ -1769,13 +1692,14 @@ static int32_t deserial_state_confirm(struct deserial_device_s *des, unsigned lo
 	return 0;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t deserial_state_clear(struct deserial_device_s *des, unsigned long arg)
 {
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t confirm_id;
-	int32_t cur_pid = osal_get_pid();
+	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
@@ -1869,9 +1793,6 @@ int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsig
 	case (uint32_t)DESERIAL_STREAM_GET:
 		ret = deserial_stream_get(des, arg);
 		break;
-	case (uint32_t)DESERIAL_STREAM_ONGOING:
-		ret = deserial_stream_is_onging(des, arg);
-		break;
 	case (uint32_t)DESERIAL_STREAM_PUT:
 		ret = deserial_stream_put(des, arg);
 		break;
@@ -1902,33 +1823,6 @@ int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsig
 	return ret;
 }
 
-int32_t deserial_device_poll(struct deserial_device_s *des, struct poll_table_struct *wait)
-{
-	int32_t ret = 0;
-	resmgr_context_t *ctp = wait->ctp;
-	io_notify_t *msg = wait->msg;
-	struct deserial_user_s *p_user;
-	int trig_flag = 0;
-
-	if (des == NULL) {
-		return EFAULT;
-	}
-
-	p_user= &des->muser;
-	osal_mutex_lock(&p_user->ops_mutex);
-	if (p_user->opu_wake_count > 0) {
-		trig_flag |= _NOTIFY_COND_INPUT;
-		p_user->opu_wake_count--;
-	}
-	osal_mutex_unlock(&p_user->ops_mutex);
-
-	ret = iofunc_notify(ctp, msg, p_user->opu_wq.notify, trig_flag, NULL, NULL);
-	if (ret != -1) {
-		vio_err("deserial %s: iofunc_notify ret %d\n",  __func__, ret);
-		return ret;
-	}
-	return ret;
-}
 /**
  * @NO{S10E02C11}
  * @ASIL{B}
@@ -2396,6 +2290,7 @@ static int32_t deserial_detach(int32_t index, int32_t flow_id, int32_t link_id)
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t deserial_start(int32_t index)
 {
 	struct deserial_device_s *des;
@@ -2462,6 +2357,7 @@ static int32_t deserial_start(int32_t index)
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t deserial_stop(int32_t index)
 {
 	struct deserial_device_s *des;

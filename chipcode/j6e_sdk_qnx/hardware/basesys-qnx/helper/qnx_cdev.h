@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <atomic.h>
 
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
@@ -23,16 +24,27 @@ typedef irqreturn_t (*irq_handler_t)(int, void *);
 #define DEFUALT_IO_SIZE 2048
 #define MAX_IO_SIZE  (4*1024*1024)
 #define MAX_MISC_DEVICE  128u
-#define MINOR_NUM (MAX_MISC_DEVICE + BITS_PER_LONG - 1)/BITS_PER_LONG
-#define DEFAULT_IRQ_PRIORITY 200
+#define MISC_MINOR_NUM (MAX_MISC_DEVICE + BITS_PER_LONG - 1)/BITS_PER_LONG
+#define DEFAULT_IRQ_PRIORITY   OSAL_THREAD_PRI_IRQ
+#define DEFAULT_DISPATCH_PRIORITY  IOCTL_THREAD_PRI
+
+typedef struct cdev_msg_s {
+	struct _io_msg hdr;
+	int32_t retval;
+	int32_t dcmd;
+	uint8_t data[0];
+} cdev_msg_t;
 
 struct comm_irq_param_s {
 	struct list_head list;
 	uint32_t irq;
-	uint32_t id;
+	int32_t id;
 	pthread_t tid;
 	const char *name;
 	irq_handler_t driver_isr;
+	osal_mutex_t irq_mutex;
+	volatile unsigned int_mask;
+	bool running;
 	void *param;
 };
 
@@ -60,7 +72,7 @@ typedef struct qnx_cdev {
 extern void qnx_drv_set_irq_priority(uint32_t irq, uint32_t priority);
 extern bool is_lock_init;
 extern osal_mutex_t misc_mtx;
-extern unsigned long misc_minors[MINOR_NUM];
+extern unsigned long misc_minors[MISC_MINOR_NUM];
 extern int32_t qnx_drv_register_ops(struct qnx_cdev *cdev, const char *dev_name, dev_t dev,
 				    const struct file_operations *fops);
 extern int32_t qnx_drv_register(struct qnx_cdev *cdev, const char *dev_name);

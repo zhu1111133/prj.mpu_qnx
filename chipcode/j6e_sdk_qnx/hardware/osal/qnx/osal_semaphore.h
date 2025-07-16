@@ -5,6 +5,7 @@
 #define __OSAL_QNX_SEMAPHORE_H__
 
 #include <semaphore.h>
+#include <errno.h>
 
 typedef sem_t osal_sem_t;
 
@@ -21,9 +22,9 @@ static inline void osal_sema_init(osal_sem_t *sema, int32_t val)
 		osal_pr_err("osal_sema_init: sema is not\n");
 		return;
 	}
-	ret = sem_init((sem_t *)sema, 0, val);
+	ret = sem_init((sem_t *)sema, 0, (unsigned int)val);
 	if (ret == -1) {
-		osal_pr_err("sem init failed\n");
+		osal_pr_err("sem init failed, %s\n", strerror(errno));
 	}
 }
 
@@ -37,7 +38,7 @@ static inline void osal_sema_up(osal_sem_t *sema)
 	int ret;
 	ret = sem_post((sem_t *)sema);
 	if (ret == -1) {
-		osal_pr_err("sem post failed\n");
+		osal_pr_err("sem post failed, %s\n", strerror(errno));
 	}
 }
 
@@ -56,7 +57,7 @@ static inline int32_t osal_sema_down_interruptible(osal_sem_t *sema)
 
 	ret = sem_wait((sem_t *)sema);
 	if (ret == -1) {
-		osal_pr_err("sem_wait  error\n");
+		osal_pr_err("sem_wait  error, %s\n", strerror(errno));
 		ret = ret;
 	}
 
@@ -74,19 +75,19 @@ static inline int32_t osal_sema_down_interruptible(osal_sem_t *sema)
  */
 static inline int32_t osal_sema_down_timeout(osal_sem_t *sema, uint32_t time_ms)
 {
-	struct timespec tm;
+	struct timespec tmp_timespec;
 	int ret;
 
-	clock_gettime(CLOCK_MONOTONIC, &tm);
-	tm.tv_sec += time_ms / 1000;
-	tm.tv_nsec += (time_ms % 1000) * 1000000;
+	clock_gettime(CLOCK_MONOTONIC, &tmp_timespec);
+	tmp_timespec.tv_sec += ((long)time_ms) / 1000L;
+	tmp_timespec.tv_nsec += (((long)time_ms) % 1000L) * 1000000L;
 
-	if (tm.tv_nsec >= 1000000000) {
-		tm.tv_nsec -= 1000000000;
-		tm.tv_sec ++;
+	if (tmp_timespec.tv_nsec >= 1000000000) {
+		tmp_timespec.tv_nsec -= 1000000000;
+		tmp_timespec.tv_sec ++;
 	}
 
-	ret = sem_timedwait_monotonic((sem_t *)sema, &tm);
+	ret = sem_timedwait_monotonic((sem_t *)sema, &tmp_timespec);
 	if (ret == -1) {
 		ret = -1;
 	}

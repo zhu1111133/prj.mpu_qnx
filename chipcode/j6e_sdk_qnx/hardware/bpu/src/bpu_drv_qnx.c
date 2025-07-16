@@ -170,24 +170,30 @@ static int bpu_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 	int ret;
 
 	ret = iofunc_devctl_default(ctp, msg, ocb);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (ret != _RESMGR_DEFAULT) {
 		bpu_pr_err("iofunc devctrl failed\n");
 		return ret;
 	}
-
-	if (IOCGROUP(msg->i.dcmd) != (u32)BPU_IOC_MAGIC)
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if ((uint32_t)IOCGROUP(msg->i.dcmd) != BPU_IOC_MAGIC)
 		return -ENOTTY;
 
-	ret = bpu_ioctl_impl(tmp_user, msg->i.dcmd, (uint64_t)_DEVCTL_DATA(msg->i));
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	ret = bpu_ioctl_impl(tmp_user, (uint32_t)msg->i.dcmd, (uint64_t)_DEVCTL_DATA(msg->i));
 	// if (ret == 0) {
 	// 	bpu_pr_err("bpu iofunc devctrl failed, cmd %x\n", msg->i.dcmd);
 	// 	return ret;
 	// }
-
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	d_size = msg->i.nbytes;
 	memset(&msg->o, 0, sizeof(msg->o));
 	msg->o.ret_val = ret;
 	msg->o.nbytes = d_size;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4
 	return(_RESMGR_PTR(ctp, &msg->o, sizeof(msg->o) + d_size));
 }
 
@@ -219,12 +225,13 @@ static int bpu_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_OCB_T *ocb)
 	osal_mutex_lock(&buser->m_lock);
 
 	if (buser->update > 0) {
-		mask |= _NOTIFY_COND_INPUT;
+		mask |= (uint32_t)_NOTIFY_COND_INPUT;
 		buser->update = 0;
 	}
 
 	osal_mutex_unlock(&buser->m_lock);
 	osal_pr_debug("bpu_poll mask %d\n",mask);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	return iofunc_notify(ctp, msg, buser->notify, mask, NULL, NULL);
 ;
 }
@@ -250,6 +257,7 @@ static int bpu_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_OCB_T *ocb)
  */
 static int bpu_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_user *user = (struct bpu_user *)ocb->reserved;/*PRQA S ALL*/
 	// struct bpu *bpu = (struct bpu *)user->host;/*PRQA S ALL*/
 	int32_t ret;
@@ -271,19 +279,25 @@ static int bpu_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
 	// }
 
     /* check if message buffer is too short */
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	nbytes = msg->i.nbytes;
-	if (nbytes > ctp->msg_max_size) {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	if ((uint32_t)nbytes > ctp->msg_max_size) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 		nbytes = ctp->msg_max_size;
 	}
-
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	buf = (char *)(&msg->i + 1);
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	ret = bpu_read_with_user(NULL, user, buf, nbytes);
 	if (ret < 0) {
 		bpu_pr_err("bpu core read %d bytes failed\n", nbytes);
 		return -EIO;
 	} else {
 		_IO_SET_READ_NBYTES(ctp, ret);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		return _RESMGR_PTR(ctp, buf, ret);
 	}
 
@@ -310,6 +324,7 @@ static int bpu_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
  */
 static int bpu_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_user *user = (struct bpu_user *)ocb->reserved;
 	int32_t ret;
 	char *buf, *tmp_buf = NULL;
@@ -319,33 +334,38 @@ static int bpu_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
 	if (ret != EOK) {
         return ret;
     }
-
-    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if ((msg->i.xtype & (uint32_t)_IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
         return ENOSYS;
 	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	nbytes = msg->i.nbytes;
     if (nbytes <= 0) {
         _IO_SET_WRITE_NBYTES(ctp, 0);
         return _RESMGR_NPARTS(0);
     }
     /* check if message buffer is too short */
-    if ((sizeof(msg->i) + nbytes) > ctp->msg_max_size) {
-		tmp_buf = malloc(nbytes);
+    if ((sizeof(msg->i) + (uint32_t)nbytes) > ctp->msg_max_size) {
+		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+		tmp_buf = (char *)osal_malloc(nbytes);
 		if (tmp_buf == NULL) {
                 return ENOMEM;
 		}
-
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
         ret = resmgr_msgread(ctp, tmp_buf, nbytes, sizeof(msg->i));
         if (ret < 0) {
-			free(tmp_buf);
+			osal_free(tmp_buf);
             return ret;
 		}
 
         buf = tmp_buf;
     } else {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
         buf = ((char *)msg) + sizeof(msg->i);
 	}
-
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	ret = bpu_write_with_user(NULL, user, buf, nbytes);
 	if (tmp_buf != NULL) {
 		osal_free(tmp_buf);
@@ -472,21 +492,29 @@ static int32_t bpu_mmap(resmgr_context_t *ctp, io_mmap_t *msg, RESMGR_OCB_T *ocb
 static int32_t bpu_open(resmgr_context_t *ctp, io_open_t *msg,
 		RESMGR_HANDLE_T *handle, void *extra)
 {
-	struct bpu_osdev *bpu_osdev = container_of(handle, struct bpu_osdev, iofunc_attr);
-	struct bpu *bpu_dev = container_of(bpu_osdev, struct bpu, osdev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct bpu_osdev *bpu_osdevp = container_of(handle, struct bpu_osdev, iofunc_attr);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct bpu *bpu_dev = container_of(bpu_osdevp, struct bpu, osdev);
 	struct bpu_user *buser;
 	iofunc_ocb_t *ocb;
 	uint64_t flags;
 	int32_t ret;
 
-	ThreadCtl(_NTO_TCTL_IO_PRIV, 0);
+	ThreadCtl(_NTO_TCTL_IO_PRIV, NULL);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ocb = (iofunc_ocb_t *)osal_calloc(1, sizeof(iofunc_ocb_t));
 	if (ocb == NULL) {
 		bpu_pr_err("%s:alloc ocb mem failed\n", __func__);
 		return -ENOMEM;
 	}
-
+	iofunc_attr_lock(&bpu_dev->osdev.iofunc_attr);
 	ret = iofunc_ocb_attach(ctp, msg, ocb, &bpu_dev->osdev.iofunc_attr, NULL);
+	iofunc_attr_unlock(&bpu_dev->osdev.iofunc_attr);
 	if (ret != 0) {
 		osal_free(ocb);
 		bpu_pr_err("attach ocb failed\n");
@@ -553,6 +581,7 @@ static int32_t bpu_release(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *
 		bpu_pr_err("buser is null \n");
 		return -EFAULT;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	bpu_dev = (struct bpu *)buser->host;
 
 	osal_mutex_lock(&bpu_dev->m_lock);
@@ -573,8 +602,10 @@ static int32_t bpu_release(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *
 	ocb->reserved = NULL;
 
 	osal_mutex_unlock(&bpu_dev->m_lock);
-
+	iofunc_attr_lock(&bpu_dev->osdev.iofunc_attr);
 	iofunc_ocb_detach(ctp, ocb);
+	iofunc_attr_unlock(&bpu_dev->osdev.iofunc_attr);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(ocb);
 	return 0;
 }
@@ -676,7 +707,7 @@ EXPORT_SYMBOL(bpu_extra_ops_unregister);
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
 
-void bpu_extra_ops_report(struct bpu_core_hw_inst_t *hw_core, uint32_t info, uint64_t data, uint32_t error)
+void bpu_extra_ops_report(struct bpu_core_hw_inst_t *hw_core, uint32_t info, uint64_t data, uint32_t bpu_error)
 {
 
 	int32_t ret;
@@ -704,7 +735,7 @@ void bpu_extra_ops_report(struct bpu_core_hw_inst_t *hw_core, uint32_t info, uin
 		return;
 	}
 
-	ret = g_bpu->extra_ops->report(core->osdev.stl_dev, info, data, error);
+	ret = g_bpu->extra_ops->report(core->osdev.stl_dev, info, data, bpu_error);
 	if (ret < 0) {
 		bpu_pr_err("bpu report extra info failed\n");
 	}
@@ -729,8 +760,10 @@ EXPORT_SYMBOL(bpu_extra_ops_report);
  * @callergraph
  * @design
  */
-static int32_t bpu_create_resmgr(struct bpu *bpu)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t bpu_create_resmgr(struct bpu *bpu_dev)
 {
+	static pthread_attr_t pthread_default_attr;
 	thread_pool_attr_t pool_attr;
 	// static const struct file_operations bpu_fops = {
 	// 	.owner		= THIS_MODULE,
@@ -753,55 +786,66 @@ static int32_t bpu_create_resmgr(struct bpu *bpu)
 	// 	bpu_pr_err("Register bpu device failed\n");
 	// 	return ret;
 	// }
-	ThreadCtl(_NTO_TCTL_IO, 0);
-	bpu->osdev.dpp = dispatch_create();
-	if (bpu->osdev.dpp == NULL) {
+	ThreadCtl(_NTO_TCTL_IO, NULL);
+	bpu_dev->osdev.dpp = dispatch_create();
+	if (bpu_dev->osdev.dpp == NULL) {
 		bpu_pr_err("Unable to allocate dispatch handle.\n");
 		return -EFAULT;
 	}
-	memset(&bpu->osdev.resmgr_attr, 0, sizeof(bpu->osdev.resmgr_attr));
-	bpu->osdev.resmgr_attr.nparts_max = 1;
-	bpu->osdev.resmgr_attr.msg_max_size = 2048;
+	memset(&bpu_dev->osdev.resmgr_attr, 0, sizeof(bpu_dev->osdev.resmgr_attr));
+	bpu_dev->osdev.resmgr_attr.nparts_max = 1;
+	bpu_dev->osdev.resmgr_attr.msg_max_size = 2048;
 
-	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &bpu->osdev.connect_funcs,
-					_RESMGR_IO_NFUNCS, &bpu->osdev.io_funcs);
-	bpu->osdev.connect_funcs.open = bpu_open;
-	bpu->osdev.io_funcs.devctl = bpu_ioctl;
-	bpu->osdev.io_funcs.notify = bpu_poll;
-	bpu->osdev.io_funcs.read = bpu_read;
-	bpu->osdev.io_funcs.write = bpu_write;
-	bpu->osdev.io_funcs.mmap = iofunc_mmap_default;
-	bpu->osdev.io_funcs.close_ocb = bpu_release;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &bpu_dev->osdev.connect_funcs,
+					_RESMGR_IO_NFUNCS, &bpu_dev->osdev.io_funcs);
+	bpu_dev->osdev.connect_funcs.open = bpu_open;
+	bpu_dev->osdev.io_funcs.devctl = bpu_ioctl;
+	bpu_dev->osdev.io_funcs.notify = bpu_poll;
+	bpu_dev->osdev.io_funcs.read = bpu_read;
+	bpu_dev->osdev.io_funcs.write = bpu_write;
+	bpu_dev->osdev.io_funcs.mmap = iofunc_mmap_default;
+	bpu_dev->osdev.io_funcs.close_ocb = bpu_release;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	iofunc_attr_init(&bpu_dev->osdev.iofunc_attr, S_IFNAM | 0666, NULL, NULL);
+	bpu_dev->osdev.iofunc_attr.nbytes = 2048;
 
-	iofunc_attr_init(&bpu->osdev.iofunc_attr, S_IFNAM | 0666, 0, 0);
-	bpu->osdev.iofunc_attr.nbytes = 2048;
-
-	bpu->osdev.link_id = resmgr_attach(bpu->osdev.dpp, &bpu->osdev.resmgr_attr, "/dev/bpu", _FTYPE_ANY, 0,
-				&bpu->osdev.connect_funcs, &bpu->osdev.io_funcs, &bpu->osdev.iofunc_attr);
-	if (bpu->osdev.link_id < 0) {
-		dispatch_destroy(bpu->osdev.dpp);
-		free(bpu);
+	bpu_dev->osdev.link_id = resmgr_attach(bpu_dev->osdev.dpp, &bpu_dev->osdev.resmgr_attr, "/dev/bpu", _FTYPE_ANY, 0,
+				&bpu_dev->osdev.connect_funcs, &bpu_dev->osdev.io_funcs, &bpu_dev->osdev.iofunc_attr);
+	if (bpu_dev->osdev.link_id < 0) {
+		dispatch_destroy(bpu_dev->osdev.dpp);
 		bpu_pr_err("Unable to attach name.\n");
 		return -EFAULT;
 	}
 
 	memset(&pool_attr, 0, sizeof(pool_attr));
-	pool_attr.handle = bpu->osdev.dpp;
-	pool_attr.context_alloc = (void *)dispatch_context_alloc;
-	pool_attr.block_func = (void *)dispatch_block;
-	pool_attr.unblock_func = (void *)dispatch_unblock;
-	pool_attr.handler_func = (void *)dispatch_handler;
-	pool_attr.context_free = (void *)dispatch_context_free;
+	pool_attr.handle = bpu_dev->osdev.dpp;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.context_alloc = (resmgr_context_t *(*)(dispatch_t *))dispatch_context_alloc;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.block_func = (resmgr_context_t *(*)(resmgr_context_t *))dispatch_block;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.unblock_func =  (void (*)(resmgr_context_t *))dispatch_unblock;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.handler_func = (int (*)(resmgr_context_t *))dispatch_handler;
+	// coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	pool_attr.context_free =  (void (*)(resmgr_context_t *))dispatch_context_free;
 	pool_attr.lo_water = 2;
 	pool_attr.hi_water = 10;
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
-	bpu->osdev.tpp = (thread_pool_create(&pool_attr,
+	pool_attr.tid_name = "bpu_drv_pool";
+	if(pool_attr.attr == NULL) {
+		init_default_attr(&pthread_default_attr);
+		pool_attr.attr = &pthread_default_attr;
+	}
+
+	bpu_dev->osdev.tpp = (thread_pool_create(&pool_attr,
 	                             POOL_FLAG_USE_SELF));
-	if(bpu->osdev.tpp == NULL) {
+	if(bpu_dev->osdev.tpp == NULL) {
 		bpu_pr_err("Unable to initialize thread pool.\n");
-		dispatch_destroy(bpu->osdev.dpp);
-		free(bpu);
+		dispatch_destroy(bpu_dev->osdev.dpp);
 		return -EIO;
 	}
 
@@ -909,21 +953,28 @@ EXPORT_SYMBOL(bpu_core_fusa_deinit);
 static int32_t bpu_creat_shm_object(struct bpu_core_mem *id_info_mem)
 {
 	char shm_name[32];
-	uint32_t fd;
-	uint32_t ret;
+	int32_t fd;
+	int32_t ret;
 
 	snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	shm_unlink(shm_name);
 	fd = shm_open(shm_name, O_RDWR | O_CREAT, 0666);
-    if( fd == -1 ) {
+    if (fd == -1) {
         osal_pr_err("Open failed:%s\n", shm_name);
         return -ENOMEM;
     }
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	id_info_mem->fd = fd;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	ret = shm_ctl(fd, SHMCTL_PHYS, (uint64_t)id_info_mem->phy_addr, (uint64_t)id_info_mem->size);
 	if (ret < 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 		close(fd);
 		osal_pr_err("<%s:%d> Fail to do shm_ctl.\n", __func__, __LINE__);
-		return -ret;
+		return ret;
 	}
 	osal_pr_debug("--ion_create_shm_object green green shm_ctl for share_id:%d, size:0x%lx\n", id_info_mem->share_id, id_info_mem->size);
 	return 0;
@@ -933,6 +984,7 @@ static int32_t bpu_creat_shm_object(struct bpu_core_mem *id_info_mem)
 static int32_t bpu_destory_shm_object(struct bpu_core_mem *id_info_mem)
 {
 	char shm_name[32];
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	close(id_info_mem->fd);
 	snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
 	shm_unlink(shm_name);
@@ -953,7 +1005,7 @@ static int32_t bpu_destory_shm_object(struct bpu_core_mem *id_info_mem)
  * @callergraph
  * @design
  */
-struct bpu *bpu_init(void)
+static struct bpu *bpu_init(void)
 {
 	int32_t ret;
 	struct bpu *bpu_dev;
@@ -967,8 +1019,9 @@ struct bpu *bpu_init(void)
 	if (bpu_dev == NULL) {
 		return NULL;
 	}
-
-	bpu_dev->id_bitmap = osal_kmalloc(BPU_BITS_TO_U64(BPU_MAX_ID_NUM)*sizeof(unsigned long),
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	bpu_dev->id_bitmap = (uint64_t *)osal_kmalloc(BPU_BITS_TO_U64(BPU_MAX_ID_NUM)*sizeof(unsigned long),
 			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
 			OSAL_KMALLOC_KERNEL);
 	if (bpu_dev->id_bitmap == NULL) {
@@ -986,10 +1039,12 @@ struct bpu *bpu_init(void)
 			goto err_free_bpu_bitmap;
 		}
 #ifdef ENABLE_QNX_SMMU
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		mem_ion_client = (struct ion_client *)bpu_dev->mem_client;
 		mem_ion_client->smmu = bpu_get_smmu_handle();
 		if (mem_ion_client->smmu == NULL) {
 			bpu_pr_err("%s: No bpu ion smmu handle found!\n", __func__);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_free_bpu_bitmap;
 		}
 #endif
@@ -1086,22 +1141,20 @@ static void bpu_exit(void)
 
 void *bpu_drv_thread(void *arg)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	sem_t *sem = (sem_t *)arg;
-	struct bpu *bpu;
+	struct bpu *bpu_ptr;
 
-	osal_pr_debug("bpu_init start\n");
-	bpu = bpu_init();
-	if (bpu == NULL) {
-		bpu_pr_err("bpu core Init Failed, ret %x\n", bpu);
+	bpu_ptr = bpu_init();
+	if (bpu_ptr == NULL) {
+		bpu_pr_err("bpu core Init Failed, ret %x\n", bpu_ptr);
 		return NULL;
 	}
 	sem_post(sem);
-
-	osal_pr_debug("bpu_drv_thread start\n");
-	thread_pool_start(bpu->osdev.tpp);
+	thread_pool_start(bpu_ptr->osdev.tpp);
 
 	osal_pr_debug("bpu_drv_thread destory\n");
-	thread_pool_destroy(bpu->osdev.tpp);
+	thread_pool_destroy(bpu_ptr->osdev.tpp);
 	sem_destroy(sem);
 	bpu_exit();
 	return NULL;

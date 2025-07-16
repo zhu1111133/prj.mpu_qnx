@@ -306,6 +306,13 @@ s32 sth_judge_done(void __iomem *base_addr, u32 *frame_cnt)
 	return 0;
 }
 
+
+u32  sth_get_framedone_cnt(void __iomem *base_addr)
+{
+	u32 status = 0;
+	status = vio_hw_get_reg(base_addr, &g_stitch_regs[STITCH_DEBUG0]);
+	return status & STH_HW_DEBUG_FRAME_CNT_MASK_LOW;
+}
 /**
  * @NO{S09E04C01}
  * @ASIL{B}

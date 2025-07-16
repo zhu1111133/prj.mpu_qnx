@@ -42,6 +42,7 @@ uint64_t mem_gettime_us(void)
 	return ((uint64_t)tp.tv_sec * 1000000U + (uint64_t)tp.tv_nsec / 1000U);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void mem_osal_log(int32_t level, const char *format, ...)
 {
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
@@ -54,11 +55,7 @@ void mem_osal_log(int32_t level, const char *format, ...)
 	if (level > max_log_level) {
 		return;
 	}
-#ifndef LOG_LEVEL_ALL
-	if (level == TRACE) {
-		return;
-	}
-#endif
+
 	postfix = ANSI_COLOR_RESET;
 	switch (level) {
 	case INFO:

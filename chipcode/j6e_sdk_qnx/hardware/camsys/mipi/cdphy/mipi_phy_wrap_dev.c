@@ -30,7 +30,8 @@ static const struct reg_field_def_s mipi_phy_wrap_fields[MIPI_PHY_WRAP_REG_FIELD
  * return {*}
  */
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value)
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+ void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_names field, uint32_t field_value)
 {
 #ifndef DEBUG_ONLY
 	uint32_t						val = 0;
@@ -88,7 +89,8 @@ uint32_t mipi_phy_wrap_read_field(void *reg_base, enum mipi_phy_wrap_field_name 
  * param {uint32_t} value, register value
  * return {*}
  */
-void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg, uint32_t value)
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_names reg, uint32_t value)
 {
 
 	if (reg_base == NULL) {
@@ -146,6 +148,7 @@ void __iomem *mipi_phy_wrap_get_phy_base(void)
  * description: get phy wrapper register virtual address
  * return {void __iomem *} phy wrapper register virtual address
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable)
 {
 	void __iomem *phy_base = mipi_phy_wrap_get_phy_base;

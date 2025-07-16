@@ -68,6 +68,7 @@
  * YNR_FUSA_MISSION_INT_STATUS_SET1 register offset address of YNR FUSA
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FUSA_MISSION_INT_STATUS_SET1 0x918
 /**
  * @def YNR_FUSA_MISSION_INT_STATUS1
@@ -86,6 +87,7 @@
  * YNR_FUSA_MISSION_INT_STATUS_SET2 register offset address of YNR FUSA
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FUSA_MISSION_INT_STATUS_SET2 0x924
 /**
  * @def YNR_FUSA_MISSION_INT_STATUS2
@@ -104,6 +106,7 @@
  * YNR_FUSA_MISSION_INT_STATUS_SET3 register offset address of YNR FUSA
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FUSA_MISSION_INT_STATUS_SET3 0x930
 /**
  * @def YNR_FUSA_MISSION_INT_STATUS3
@@ -135,6 +138,7 @@
  * YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET0 register offset address of fifo dma cmn
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET0 (YNR_FIFO_DMA_CMN_BASE_OFFSET + 0x320)
 /**
  * @def YNR_FIFO_DMA_CMN_MISSION_INT_STATUS0
@@ -147,12 +151,14 @@
  * YNR_FIFO_DMA_CMN_MISSION_INT_MASK1 register offset address of fifo dma cmn
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CMN_MISSION_INT_MASK1 (YNR_FIFO_DMA_CMN_BASE_OFFSET + 0x340)
 /**
  * @def YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET1
  * YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET1 register offset address of fifo dma cmn
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET1 (YNR_FIFO_DMA_CMN_BASE_OFFSET + 0x350)
 /**
  * @def YNR_FIFO_DMA_CMN_MISSION_INT_STATUS1
@@ -165,12 +171,14 @@
  * YNR_FIFO_DMA_CMN_MISSION_INT_MASK2 register offset address of fifo dma cmn
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CMN_MISSION_INT_MASK2 (YNR_FIFO_DMA_CMN_BASE_OFFSET + 0x370)
 /**
  * @def YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET2
  * YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET2 register offset address of fifo dma cmn
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CMN_MISSION_INT_STATUS_SET2 (YNR_FIFO_DMA_CMN_BASE_OFFSET + 0x380)
 /**
  * @def YNR_FIFO_DMA_CMN_MISSION_INT_STATUS2
@@ -202,6 +210,7 @@
  * YNR_FIFO_DMA_CH_MISSION_INT_STATUS_SET0 register offset address of fifo dma ch
  * @NO{S09E01C04}
  */
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define YNR_FIFO_DMA_CH_MISSION_INT_STATUS_SET0 (YNR_FIFO_DMA_CH_BASE_OFFSET + 0x038)
 /**
  * @def YNR_FIFO_DMA_CH_MISSION_INT_STATUS0

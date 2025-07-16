@@ -19,6 +19,8 @@
  * @brief Define the buffer format of graphic buffer.
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 enum mem_pixel_format_t {
 	MEM_PIX_FMT_NONE = -1,	/**< none number.*/
 

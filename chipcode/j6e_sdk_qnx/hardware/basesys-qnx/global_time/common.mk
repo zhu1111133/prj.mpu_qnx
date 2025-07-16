@@ -3,11 +3,11 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-LIBS+=drvr miscfs of
+LIBS+=drvr miscfs of qh slog2
 NAME=global_time
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"global_time\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

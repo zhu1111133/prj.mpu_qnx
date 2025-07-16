@@ -1,0 +1,32 @@
+#China
+lib_IMX728_H30_Zeekr_CC1E.so
+version: V3.0_250530
+MD5: 3faa1cf15fef02ac663be7634c4d185f 
+
+
+lib_IMX728_H120_Zeekr_CC1E.so
+version: V3.0_250530
+MD5: 5d611a866aa8f7866cd809b0f16756b7
+
+
+lib_OX3J_H100_Zeekr_CC1E.so
+version: V3.0_250530
+MD5: 1CA016C38DC9BCEE0489FD8E2F96AA3A
+
+
+
+
+#Europe
+lib_IMX728_H30_Zeekr_CC1E_EU.so
+version: V3.0_250616
+MD5: e05dca8022be9b50fbcb8665b49c8c56 
+
+
+lib_IMX728_H120_Zeekr_CC1E_EU.so
+version: V3.0_250616
+MD5: faf80f428344ecd64a7f805200a97049
+
+
+lib_OX3J_H100_Zeekr_CC1E_EU.so
+version: V3.0_250616
+MD5: e6bb17bf7f64c922ddec403a6bbc2930

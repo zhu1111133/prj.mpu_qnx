@@ -12,6 +12,7 @@
 	     (bit) = find_next_bit((addr), (size), (bit) + 1))
 
 static const char *abort_sources[ABRT_NUM] __attribute__((unused));
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const char *abort_sources[ABRT_NUM] = {
 	[ABRT_7B_ADDR_NOACK] = "slave address not acknowledged (7bit mode)",
 	[ABRT_10ADDR1_NOACK] = "first address byte not acknowledged (10bit mode)",
@@ -36,30 +37,30 @@ static unsigned long __ffs(unsigned long word)
 	int num = 0;
 
 #if BITS_PER_LONG == 64
-	if ((word & 0xffffffff) == 0) {
+	if ((word & 0xffffffffUL) == 0UL) {
 	num += 32;
 	word >>= 32;
 	}
 #endif
-	if ((word & 0xffff) == 0) {
+	if ((word & 0xffffUL) == 0UL) {
 	num += 16;
 	word >>= 16;
 	}
-	if ((word & 0xff) == 0) {
+	if ((word & 0xffUL) == 0U) {
 	num += 8;
 	word >>= 8;
 	}
-	if ((word & 0xf) == 0) {
+	if ((word & 0xfUL) == 0UL) {
 	num += 4;
 	word >>= 4;
 	}
-	if ((word & 0x3) == 0) {
+	if ((word & 0x3UL) == 0UL) {
 	num += 2;
 	word >>= 2;
 	}
-	if ((word & 0x1) == 0)
+	if ((word & 0x1UL) == 0UL)
 	num += 1;
-	return num;
+	return (unsigned long)num;
 }
 /*
  * This is a common helper function for find_next_bit, find_next_zero_bit, and
@@ -77,43 +78,45 @@ static inline unsigned long _find_next_bit(const unsigned long *addr1,
         if (start >= nbits)
                 return nbits;
 
-        tmp = addr1[start / BITS_PER_LONG];
-        if (addr2)
-                tmp &= addr2[start / BITS_PER_LONG];
+        tmp = addr1[start / (unsigned long)BITS_PER_LONG];
+        if (addr2 != NULL)
+                tmp &= addr2[start / (unsigned long)BITS_PER_LONG];
         tmp ^= invert;
 
         /* Handle 1st word */
-        tmp &= BITMAP_FIRST_WORD_MASK(start);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        tmp &= (unsigned long)BITMAP_FIRST_WORD_MASK((int)start);
         //start = round_down(start, BITS_PER_LONG);
 
-        while (!tmp) {
-                start += BITS_PER_LONG;
+        while (!(tmp != 0u)) {
+                start += (unsigned long)BITS_PER_LONG;
                 if (start >= nbits)
                         return nbits;
 
-                tmp = addr1[start / BITS_PER_LONG];
-                if (addr2)
-                        tmp &= addr2[start / BITS_PER_LONG];
+                tmp = addr1[start / (unsigned long)BITS_PER_LONG];
+                if (addr2 != NULL)
+                        tmp &= addr2[start / (unsigned long)BITS_PER_LONG];
                 tmp ^= invert;
         }
 
         return min(start + __ffs(tmp), nbits);
 }
 
-
-unsigned long find_next_bit(const unsigned long *addr, unsigned long size,
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+static unsigned long find_next_bit(const unsigned long *addr, unsigned long size,
                             unsigned long offset)
 {
         return _find_next_bit(addr, NULL, size, offset, 0UL);
 }
 
-unsigned long find_first_bit(const unsigned long *addr, unsigned long size)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+static unsigned long find_first_bit(const unsigned long *addr, unsigned long size)
 {
 	unsigned long idx;
 
-	for (idx = 0; idx * BITS_PER_LONG < size; idx++) {
+	for (idx = 0; idx * (unsigned long)BITS_PER_LONG < size; idx++) {
 			if (addr[idx])
-					return min(idx * BITS_PER_LONG + __ffs(addr[idx]), size);
+					return min(idx * (unsigned long)BITS_PER_LONG + __ffs(addr[idx]), size);
 	}
 
 	return size;
@@ -211,7 +214,7 @@ void hobot_j6i2c_enable_and_wait(const hobot_j6i2c_t *dev, uint32_t enable)
 
 uint32_t hobot_j6i2c_clk_rate(const hobot_j6i2c_t *dev)
 {
-	if (!dev->get_clk_rate_khz)
+	if (!(dev->get_clk_rate_khz != NULL))
 		return 0;
 	/*
 	 * Clock is not necessary if we got LCNT/HCNT values directly from
@@ -262,14 +265,38 @@ int32_t hobot_j6i2c_wait_bus_not_busy(const hobot_j6i2c_t *dev)
 	return 0;
 }
 
-int32_t hobot_j6i2c_handle_tx_abort(const hobot_j6i2c_t *dev)
+int32_t hobot_j6i2c_handle_tx_abort(hobot_j6i2c_t *dev)
 {
 	unsigned long abort_source = dev->abort_source;	/* PRQA S 5209 */
-#if 0
-	int32_t i;
-	for_each_set_bit(i, &abort_source, ARRAY_SIZE(abort_sources))	/* PRQA S ALL */
-		dev_err(dev, "%s: %s\n", __func__, abort_sources[i]);
-#endif
+	unsigned long i;
+	if (abort_source & DW_IC_TX_ABRT_NOACK) {
+		//coverity[ARRAY_VS_SINGLETON:SUPPRESS], ## violation reason ARRAY_VS_SINGLETON_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
+		for_each_set_bit(i, &abort_source, ARRAY_SIZE(abort_sources))
+			dev_dbg(dev, " %s: %s", __func__, abort_sources[i]);
+		if (abort_source & DW_IC_ABRT_NOSLAVE)
+			dev->status |= (uint32_t)I2C_STATUS_ADDR_NACK;
+		else
+			dev->status |= (uint32_t)I2C_STATUS_DATA_NACK;
+		return -EIO;
+	}
+
+	//coverity[ARRAY_VS_SINGLETON:SUPPRESS], ## violation reason ARRAY_VS_SINGLETON_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
+    for_each_set_bit(i, &abort_source, ARRAY_SIZE(abort_sources))
+    {
+        if ((long)i == ARB_LOST) {
+            dev_warn(dev, " %s: %s", __func__, abort_sources[i]);
+        } else {
+            dev_err(dev, " %s: %s", __func__, abort_sources[i]);
+        }
+    }
+
+	dev->status |= (uint32_t)I2C_STATUS_ABORT;
 	if ((abort_source & DW_IC_TX_ARB_LOST) != 0u)
 		return -EAGAIN;
 
@@ -282,7 +309,8 @@ int32_t hobot_j6i2c_handle_tx_abort(const hobot_j6i2c_t *dev)
 void hobot_j6i2c_disable(const hobot_j6i2c_t *dev)
 {
 	/* Disable controller */
-	hobot_j6i2c_enable_and_wait(dev, false);
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_02
+	hobot_j6i2c_enable_and_wait(dev, (uint32_t)false);
 
 	/* Disable all interupts */
 	hobot_j6i2c_writel(dev, 0, DW_IC_INTR_MASK);
@@ -301,9 +329,10 @@ uint32_t hobot_j6i2c_read_comp_param(const hobot_j6i2c_t *dev)
 
 int hobot_j6i2c_recover_bus(const hobot_j6i2c_t *dev)
 {
-	if (!dev->rinfo.recover_bus)
+	if (!(dev->rinfo.recover_bus != NULL))
 		return -EBUSY;
 
 	dev_dbg(dev, "Trying i2c bus recovery\n");
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	return dev->rinfo.recover_bus((hobot_j6i2c_t *)dev);
 }

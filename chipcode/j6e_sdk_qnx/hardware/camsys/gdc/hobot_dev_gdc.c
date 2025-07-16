@@ -196,6 +196,7 @@ static s32 gdc_video_get_attr(struct vio_video_ctx *vctx, unsigned long arg)
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 gdc_video_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
@@ -494,7 +495,9 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
 	gdc->vps_device[0].base_reg = (u64)gdc->base_reg;
 	gdc_init_vps_osdev(&gdc->vps_device[0], gdc);
-
+#ifdef __QNX__
+	gdc->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "gdc%d_src", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[0]);
 	if (ret < 0)
@@ -507,7 +510,9 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	gdc->vps_device[1].vnode = vnode;
 	gdc->vps_device[1].max_ctx = VIO_MAX_STREAM;
 	gdc_init_vps_osdev(&gdc->vps_device[1], gdc);
-
+#ifdef __QNX__
+	gdc->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, sizeof(name), "gdc%d_cap", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[1]);
 	if (ret < 0)

@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <process.h>
 #include <time.h>
+#include "logging.h"
 
 enum {NONE = 0, INFO, WARN, ERR, TRACE, MAX_LOG_LEVEL};
 
@@ -37,8 +38,10 @@ static unsigned long gettime_us(void)
 	return ((uint64_t)tp.tv_sec * 1000000U + (uint64_t)tp.tv_nsec / 1000U);
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static void ion_printf(int32_t level, const char *format, ...)
 {
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_list ptr;
 	char    logBuf[MAX_LARGE_PRINT_LENGTH] = {0};
 	char*   prefix = "";
@@ -48,11 +51,7 @@ static void ion_printf(int32_t level, const char *format, ...)
 	if (level > MAX_LOG_LEVEL) {
 		return;
 	}
-#ifndef LOG_LEVEL_ALL
-	if (level == TRACE) {
-		return;
-	}
-#endif
+
 	postfix = ANSI_COLOR_RESET;
 	switch (level) {
 	case INFO:
@@ -73,27 +72,29 @@ static void ion_printf(int32_t level, const char *format, ...)
 	}
 
 	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
-		gettime_us()/1000000.0, getpid(), gettid());
+		(double)gettime_us()/1000000.0, getpid(), gettid());
 
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);
 	vsnprintf(logBuf, MAX_LARGE_PRINT_LENGTH, format, ptr);
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(ptr);
 
 	switch (level) {
 	case INFO:
-		printf("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
+		pr_info("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
 		break;
 	case ERR:
-		printf("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
+		pr_err("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
 		break;
 	case TRACE:
-		printf("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
+		pr_debug("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
 		break;
 	case WARN:
-		printf("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
+		pr_warn("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
 		break;
 	default:
-		printf("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
+		pr_debug("%s%s%s%s", prefix, secPrefix, logBuf, postfix);
 		break;
 	}
 

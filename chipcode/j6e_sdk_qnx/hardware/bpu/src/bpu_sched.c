@@ -43,7 +43,9 @@ void bpu_sched_seed_update(void)
 {
 	struct bpu_core *tmp_core;
 	int32_t run_task_num = 0;
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		run_task_num += tmp_core->running_task_num;
 	}
@@ -304,6 +306,9 @@ int32_t bpu_sched_recover_core_index(int32_t index)
 	}
 
 	osal_spin_lock(&g_bpu->spin_lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
 		if (tmp_core->inst.index == index) {
 			ret = bpu_sched_recover_core(tmp_core);
@@ -368,7 +373,9 @@ static void bpu_sched_check_to_core(const struct bpu *bpu_dev)
 	if (bpu_dev == NULL) {
 		return;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(tmp_core, &bpu_dev->core_list, list) {
 		if (tmp_core->hw_enabled == 0u) {
 			continue;
@@ -400,36 +407,37 @@ static void bpu_sched_check_to_core(const struct bpu *bpu_dev)
  */
 static osal_timer_fn_ret_t bpu_sched_worker(void *data)
 {
-	struct bpu *bpu = (struct bpu *)data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct bpu *bpu_ptr = (struct bpu *)data;
 	uint32_t tmp_reset_count;
 	int32_t ret;
 
-	if (bpu == NULL) {
+	if (bpu_ptr == NULL) {
 		bpu_pr_err("No bpu to sched!\n");
 		return OSAL_TIMER_NORESTART;
 	}
 
-	bpu->stat_reset_count++;
-	tmp_reset_count = (uint32_t)HZ / bpu->sched_seed;
-	if (bpu->stat_reset_count >= tmp_reset_count) {
-		ret = bpu_stat_reset(bpu);
+	bpu_ptr->stat_reset_count++;
+	tmp_reset_count = (uint32_t)HZ / bpu_ptr->sched_seed;
+	if (bpu_ptr->stat_reset_count >= tmp_reset_count) {
+		ret = bpu_stat_reset(bpu_ptr);
 		if (ret != 0) {
 			bpu_pr_err("Bpu stat reset failed!\n");
 		}
 
 		/* judge wether bpu core dead, if dead, reset and recovery */
-		bpu_sched_check_to_core(bpu);
+		bpu_sched_check_to_core(bpu_ptr);
 
-		bpu->stat_reset_count = 0;
+		bpu_ptr->stat_reset_count = 0;
 	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+	ret = osal_timer_restart(&bpu_ptr->sched_timer, bpu_ptr->sched_seed * (1000UL / (uint32_t)HZ) * 1000UL);
 
-	ret = osal_timer_restart(&bpu->sched_timer, bpu->sched_seed * (1000 / HZ) * 1000);
-
-	if (bpu->sched_seed < (uint32_t)HZ) {
-		bpu->sched_seed++;
+	if (bpu_ptr->sched_seed < (uint32_t)HZ) {
+		bpu_ptr->sched_seed++;
 	}
-	if (bpu->sched_seed > (uint32_t)HZ) {
-		bpu->sched_seed = HZ;
+	if (bpu_ptr->sched_seed > (uint32_t)HZ) {
+		bpu_ptr->sched_seed = HZ;
 	}
 
 	return (osal_timer_fn_ret_t)ret;
@@ -466,7 +474,7 @@ int32_t bpu_sched_start(struct bpu *bpu_dev)
 	bpu_dev->sched_seed = HZ;
 	bpu_dev->stat_reset_count = 0;
 
-	osal_timer_start(&bpu_dev->sched_timer, DEFAULT_SCHED_SEED * (1000 / HZ) * 1000);
+	osal_timer_start(&bpu_dev->sched_timer, DEFAULT_SCHED_SEED * (1000UL / (unsigned long)HZ) * 1000UL);
 	bpu_recovery_work_inited = 1u;
 	osal_spin_unlock_irqrestore(&bpu_dev->sched_spin_lock, &flags);
 

@@ -7,6 +7,7 @@
 #if defined(RPROC_QNX)
 #include <osal.h>
 #include <rpmsg/virtio.h>
+#include "qnx_cdev.h"
 #else
 #include <linux/delay.h>
 #include <linux/kernel.h>
@@ -38,6 +39,15 @@
 #if defined(RPROC_QNX)
 #ifndef KERN_NOTICE
 #define KERN_NOTICE ""
+
+// ref: hardware/basesys-qnx/helper/qnx_cdev.c:4
+struct driver_context {
+	struct qnx_cdev *cdev;
+	iofunc_ocb_t ocb;
+	struct file cfile;
+	int32_t open_ret;
+};
+
 #endif
 #define printk_ratelimited printf
 #define ktime_get_real_ts64 osal_time_get_real
@@ -564,7 +574,7 @@ static int32_t rpmsg_chrdev_open(struct inode *inode, struct file *file) /* PRQA
 	file->private_data = (void *)port;
 	osal_sema_down_interruptible(&port->valid_rwsem);
 	if (port->valid == 0) {
-		rpmsg_err("no ready device\n");
+		rpmsg_warn("no ready device:%s\n", port->server_name);
 		osal_sema_up(&port->valid_rwsem);
 #if defined __QNX__
 		return ENODEV;
@@ -943,7 +953,17 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 static ssize_t rpmsg_chrdev_read(struct file *file, char __user *buf, /* PRQA S 3673 */
 				 size_t size, loff_t *ppos) /* PRQA S 3206 */
 {
+#if defined __QNX__
+	ssize_t ret = 0;
+	struct driver_context *drv_ctx = container_of(file, struct driver_context, cfile);
+	struct qnx_cdev *cdev = drv_ctx->cdev;
+	iofunc_attr_unlock(&cdev->iofunc_attr);
+	ret = rpmsg_read_buffer(file, size, buf, NULL, true);
+	iofunc_attr_lock(&cdev->iofunc_attr);
+	return ret;
+#else
 	return rpmsg_read_buffer(file, size, buf, NULL, true);
+#endif
 }
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t rpmsg_chrdev_read_from_kernel(struct file *file, /* PRQA S 3673 */
@@ -1224,6 +1244,17 @@ static long rpmsg_chrdev_ioctl(struct file *file, unsigned int cmd, /* PRQA S 36
 	return ret;
 }
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static int32_t rpmsg_chrdev_unblock(struct inode *inode, struct file *file)
+{
+	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
+
+	rpmsg_info("[%s] rpmsg unblock wakeup readqueue\n", port->server_name);
+	osal_wake_up(&port->readqueue);
+	rpmsg_info("[%s] rpmsg unblock exit\n", port->server_name);
+
+	return 0;
+}
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations rpmsg_chrdev_fops = {
 	.owner = THIS_MODULE,
 	.open = rpmsg_chrdev_open,
@@ -1233,6 +1264,7 @@ static const struct file_operations rpmsg_chrdev_fops = {
 	.write = rpmsg_chrdev_write,
 	.unlocked_ioctl = rpmsg_chrdev_ioctl,
 	.compat_ioctl = rpmsg_chrdev_ioctl,
+	.unblock = rpmsg_chrdev_unblock,
 };
 
 #if defined(RPROC_QNX)

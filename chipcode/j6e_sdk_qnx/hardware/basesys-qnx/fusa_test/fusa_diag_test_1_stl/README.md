@@ -1,3 +1,0 @@
-fusa_diag_test_2_stl为配合fusa_diag_test加载两个so test测试使用
-在正式发布的版本中，为了对齐linux主线的hardware/fusa/diag/diag_fchm_error_define.h，将不再使用fusa_diag_test_2_stl
-仅使用fusa_diag_test_1_stl

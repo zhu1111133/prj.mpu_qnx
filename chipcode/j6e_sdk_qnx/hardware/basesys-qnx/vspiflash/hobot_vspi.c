@@ -14,6 +14,7 @@
 #include <ipc_os.h>
 #include <hb_ipc_interface.h>
 #include "hobot_vspi.h"
+#include "osal_log_ctx.h"
 
 #define MTD_DEV_PTR (&mtd->dev)
 #define SYSFS_BUF_LEN 4096
@@ -23,6 +24,8 @@ static int32_t mtd_device_register(struct mtd_info *mtd, struct mtd_partition *p
 static int32_t mtd_device_unregister(struct mtd_info *mtd);
 static void hb_vspi_ipc_cb(uint8_t *flash, int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size);
 static struct hb_vspi *hb_vspiflash = NULL;
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct platform_device platform_device = {0};
 
 /* default ipc configuration, can be modified by dts */
@@ -77,6 +80,7 @@ static int32_t ipc_cfg_reinit(struct mtd_info *mtd)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hb_vspi_ipc_cb_check_buf(struct mtd_info *mtd, uint8_t *buf, uint64_t size)
 {
 	struct hb_vspi *vspi = hb_vspiflash;
@@ -126,6 +130,7 @@ static int32_t hb_vspi_ipc_cb_check_buf(struct mtd_info *mtd, uint8_t *buf, uint
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void hb_vspi_ipc_cb(uint8_t *flash, int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size)
 {
 	struct mtd_info *mtd = (struct mtd_info *)flash;
@@ -196,10 +201,10 @@ static int32_t hb_vspi_wait_recv(struct mtd_info *mtd)
 		ret = (int32_t)wait_for_completion_timeout(vspi->recv_done, msecs_to_jiffies(1000));
 		if (ret > 0)
 			break;
-		timeout_ms += 1000;
+		timeout_ms += (unsigned long)1000;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
-	} while (timeout_ms < HBVSPI_IPC_TIMEOUT_MS);
+	} while (timeout_ms < (unsigned long)HBVSPI_IPC_TIMEOUT_MS);
 
 	return ret;
 }
@@ -217,6 +222,7 @@ static void hb_vspi_ipc_header_init(struct hb_vspi_header *header, uint32_t head
 	header->len = len;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hb_vspi_ipc_send_and_recv(struct mtd_info *mtd, uint8_t *ipc_buf, uint64_t ipc_buf_len)
 {
 	int32_t ret = 0;
@@ -511,6 +517,7 @@ static int32_t hb_vspi_register_mtd(struct mtd_info *mtd, int32_t nr_parts, stru
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hb_vspi_set_mtd_info(struct mtd_info *mtd)
 {
 	int32_t ret = 0;
@@ -598,6 +605,7 @@ static void hb_vspi_init_mtd_info(struct mtd_info *mtd)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t __init hb_vspi_init(void)
 {
 	struct mtd_info *mtd = NULL;
@@ -661,6 +669,7 @@ err_free:
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hb_vspi_fops_open(struct inode *inode, struct file *file)
 {
 	file->private_data = inode;
@@ -668,59 +677,67 @@ static int32_t hb_vspi_fops_open(struct inode *inode, struct file *file)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hb_vspi_fops_release(struct inode *inode, struct file *file)
 {
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t hb_vspi_fops_write(struct file *file, const char __user *buf, size_t count, loff_t *ppos)
 {
 	struct hb_vspi *vspi = hb_vspiflash;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct inode *inode = file->private_data;
 	uint32_t part_num = inode->i_rdev;
 	struct mtd_partition *part = &vspi->parts[part_num];
-	loff_t offset = part->offset + *ppos;
-	uint32_t size = count;
+	loff_t offset = (loff_t)part->offset + *ppos;
+	uint32_t size = (uint32_t)count;
 	size_t retlen = 0;
 	int32_t ret = 0;
 
-	if (count + *ppos > part->size)
-		size = part->size - *ppos;
-	if (size == 0)
+	if (count + (size_t)*ppos > part->size)
+		size = (uint32_t)part->size - (uint32_t)*ppos;
+	if (size == 0U)
 		return 0;
 
 	ret = hb_vspi_write(&vspi->mtd, offset, size, &retlen, (const u_char *)buf);
 	if (ret < 0)
 		return ret;
 
-	*ppos = *ppos + retlen;
-	return retlen;
+	*ppos = *ppos + (loff_t)retlen;
+	return (ssize_t)retlen;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t hb_vspi_fops_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
 {
 	struct hb_vspi *vspi = hb_vspiflash;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct inode *inode = file->private_data;
 	uint32_t part_num = inode->i_rdev;
 	struct mtd_partition *part = &vspi->parts[part_num];
-	loff_t offset = part->offset + *ppos;
-	uint32_t size = count;
+	loff_t offset = (loff_t)part->offset + *ppos;
+	uint32_t size = (uint32_t)count;
 	size_t retlen = 0;
 	int32_t ret = 0;
 
-	if (count + *ppos > part->size)
-		size = part->size - *ppos;
-	if (size == 0)
+	if (count + (size_t)*ppos > part->size)
+		size = (uint32_t)part->size - (uint32_t)*ppos;
+	if (size == 0U)
 		return 0;
 
 	ret = hb_vspi_read(&vspi->mtd, offset, size, &retlen, (u_char *)buf);
 	if (ret < 0)
 		return ret;
 
-	*ppos = *ppos + retlen;
-	return retlen;
+	*ppos = *ppos + (loff_t)retlen;
+	return (ssize_t)retlen;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct file_operations fops = {
 	.owner = THIS_MODULE,
 	.open = hb_vspi_fops_open,
@@ -733,19 +750,19 @@ static int32_t mtd_device_register(struct mtd_info *mtd, struct mtd_partition *p
 {
 	int32_t i = 0;
 	int32_t ret = 0;
-	char dev_name[32] = { 0 };
+	char mtd_dev_name[32] = { 0 };
 
 	if (parts == NULL || nr_parts == 0)
 		return 0;
 
 	/* nr_parts + 1 for flash_cmd partition */
 	for (i = 0; i < nr_parts + 1; i++) {
-		snprintf(dev_name, 32, "mtd%d", i);
-		pr_dbg("%s: register %s device\n", __FUNCTION__, dev_name);
+		snprintf(mtd_dev_name, 32, "mtd%d", i);
+		pr_dbg("%s: register %s device\n", __FUNCTION__, mtd_dev_name);
 		parts[i].cdev.io_size = SZ_2M + SZ_2K;
-		ret = qnx_drv_register_ops(&parts[i].cdev, dev_name, i, &fops);
+		ret = qnx_drv_register_ops(&parts[i].cdev, mtd_dev_name, (dev_t)i, &fops);
 		if (ret != 0) {
-			pr_err("failed register %s device\n", dev_name);
+			pr_err("failed register %s device\n", mtd_dev_name);
 			return ret;
 		}
 	}
@@ -768,10 +785,12 @@ static ssize_t vspi_part_show(struct device *dev, struct device_attribute *attr,
 	if (buf == NULL || nr_parts <= 0)
 		return 0;
 
-	len += snprintf(buf + len, SYSFS_BUF_LEN - len, "dev:    size    offset    name\n");
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	len += snprintf(buf + len, (size_t)SYSFS_BUF_LEN - (size_t)len, "dev:    size    offset    name\n");
 	/* nr_parts + 1 for flash_cmd partition */
 	for (i = 0; i < nr_parts + 1; i++) {
-		len += snprintf(buf + len, SYSFS_BUF_LEN - len, "mtd%d: %08lx %08lx \"%s\"\n", i, parts[i].size,
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += snprintf(buf + len, (size_t)SYSFS_BUF_LEN - (size_t)len, "mtd%d: %08lx %08lx \"%s\"\n", i, parts[i].size,
 				parts[i].offset, parts[i].name);
 		if (len >= SYSFS_BUF_LEN)
 			break;
@@ -802,6 +821,7 @@ static ssize_t vspi_secure_store(struct device *dev, struct device_attribute *at
 	if (buf == NULL)
 		return 0;
 
+	//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
 	val = (int32_t)atoi(buf);
 	if (val == 0 || val == 1)
 		hb_vspiflash->secure_write_flag = val;
@@ -809,7 +829,9 @@ static ssize_t vspi_secure_store(struct device *dev, struct device_attribute *at
 	return (ssize_t)count;
 }
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(part, 0660, vspi_part_show, vspi_part_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(secure, 0660, vspi_secure_show, vspi_secure_store);
 
 static struct attribute *vspi_sysfs_attributes[] = {
@@ -818,6 +840,7 @@ static struct attribute *vspi_sysfs_attributes[] = {
 	NULL,
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct attribute_group vspi_sysfs_group = {
 	.attrs = vspi_sysfs_attributes,
 };
@@ -874,6 +897,7 @@ int32_t main(int32_t argc, char **argv)
 		osal_msleep(1000);
 	}
 
+	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	hb_vspi_exit();
 	return 0;
 }

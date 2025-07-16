@@ -12,8 +12,9 @@
 
 #undef ETIMEDOUT
 #define ETIMEDOUT 260
-
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct completion {
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     pthread_mutex_t mutex;
     pthread_cond_t cond;
     uint32_t done;
@@ -85,11 +86,11 @@ static inline int32_t osal_complete_wait_interruptible(osal_complete_t *cmpl)
 {
     (void)pthread_mutex_lock(&cmpl->mutex);
 
-    if (!cmpl->done) {
+    if (cmpl->done == 0U) {
         pthread_cond_wait(&cmpl->cond, &cmpl->mutex);
     }
 
-	if (cmpl->done > 0)
+	if (cmpl->done > 0U)
 		cmpl->done--;
 
     (void)pthread_mutex_unlock(&cmpl->mutex);
@@ -108,21 +109,21 @@ static inline int32_t osal_complete_wait_interruptible(osal_complete_t *cmpl)
  */
 static inline int64_t osal_complete_wait_interruptible_timeout(osal_complete_t *cmpl, uint32_t timeout_ms)
 {
-	int ret = timeout_ms;
+	int ret = (int)timeout_ms;
     struct timespec timeout_abstime;
 
     (void)pthread_mutex_lock(&cmpl->mutex);
 
     clock_gettime(CLOCK_MONOTONIC, &timeout_abstime);
-    timeout_abstime.tv_sec += timeout_ms / 1000;
-    timeout_abstime.tv_nsec += (timeout_ms % 1000) * 1000000;
+    timeout_abstime.tv_sec += ((long)timeout_ms) / 1000L;
+    timeout_abstime.tv_nsec += (((long)timeout_ms) % 1000L) * 1000000L;
 
     if (timeout_abstime.tv_nsec >= 1000000000) {
         timeout_abstime.tv_nsec -= 1000000000;
         timeout_abstime.tv_sec ++;
     }
 
-    if (!cmpl->done) {
+    if (cmpl->done == 0U) {
 		ret = pthread_cond_timedwait(&cmpl->cond, &cmpl->mutex, &timeout_abstime);
         if (ret == ETIMEDOUT) {
             ret = 0;  // Return a negative error code indicating timeout
@@ -133,7 +134,7 @@ static inline int64_t osal_complete_wait_interruptible_timeout(osal_complete_t *
         }
     }
 
-	if (cmpl->done > 0)
+	if (cmpl->done > 0U)
 		cmpl->done--;
     (void)pthread_mutex_unlock(&cmpl->mutex);
 

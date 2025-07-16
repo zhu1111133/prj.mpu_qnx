@@ -137,7 +137,6 @@ struct sensor_user_s {
 	uint32_t ctrl_wait;
 	uint32_t devflag;
 	bool pre_done;
-	uint32_t evu_wake_count;
 	osal_waitqueue_t pre_wq;
 	osal_waitqueue_t evu_wq;
 	osal_waitqueue_t evk_wq;
@@ -426,6 +425,7 @@ extern void sensor_frame_2a_record(struct sensor_device_s *sen, uint32_t status)
 extern int32_t sensor_frame_2a_check(struct sensor_device_s *sen, uint32_t id);
 extern int32_t sensor_ctrl_mode_set(struct sensor_device_s *sen, uint32_t ctrl_mode);
 extern uint32_t sensor_ctrl_mode_get(struct sensor_device_s *sen);
+extern void sensor_ev_cancel(struct sensor_device_s *sen);
 
 extern int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long arg);
 extern int32_t camera_set_ae_share(struct sensor_device_s *sen, unsigned long arg);

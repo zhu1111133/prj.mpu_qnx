@@ -75,7 +75,17 @@ static int32_t vdsp_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
 		return -ENOMEM;
 	}
 
+	iofunc_attr_lock(&os_dev->attr_base);
+	ret = iofunc_open(ctp, msg, &os_dev->attr_base, 0, 0);
+	if (ret != 0) {
+		free(ocb);
+		pr_err("iofunc_open error ret:%d\n", ret);
+		iofunc_attr_unlock(&os_dev->attr_base);
+		return ret;
+	}
+
 	ret = iofunc_ocb_attach(ctp, msg, ocb, handle, NULL);
+	iofunc_attr_unlock(&os_dev->attr_base);
 	if (ret != 0) {
 		free(ocb);
 		pr_err("ocb attach error ret:%d\n", ret);
@@ -106,7 +116,9 @@ static int32_t vdsp_cdev_release(resmgr_context_t *ctp, void *reserved, RESMGR_O
 
 	vdsp_char_release_warpper(NULL, &vdsp_dev->filp);
 
+	iofunc_attr_lock(&vdsp_dev->os_dev.attr_base);
 	iofunc_ocb_detach(ctp, ocb);
+	iofunc_attr_unlock(&vdsp_dev->os_dev.attr_base);
 	osal_free(ocb);
 
 	pr_debug("vdsp%d release end\n", vdsp_dev->id);
@@ -215,6 +227,7 @@ static int32_t vdsp_dev_init(struct vdsp_dev *vdsp_dev)
 	pool_attr.hi_water = 10;
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
+	pool_attr.tid_name = "vdsp_rm_pool";
 
 	struct hobot_vdsp_dev_data *p = vdsp_dev->vdsp_pdev->dev.driver_data;
 	vdsp_dev->filp.private_data = &p->miscdev;

@@ -18,8 +18,10 @@
  * there. This avoids wrapping the counter and causing 'spurious'
  * use-after-free bugs.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct refcount_struct {
 	volatile unsigned refs;
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } refcount_t;
 #endif
 
@@ -51,6 +53,7 @@ static inline void refcount_add(unsigned int i, refcount_t *r)
 	atomic_add(&r->refs, i);
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void refcount_inc(refcount_t *r)
 {
 	atomic_add(&r->refs, 1);
@@ -58,14 +61,15 @@ static inline void refcount_inc(refcount_t *r)
 
 static inline bool refcount_sub_and_test(unsigned int i, refcount_t *r)
 {
-	return atomic_sub_value(&r->refs, i) == i ? 1 : 0;
+	return atomic_sub_value(&r->refs, i) == i ? true : false;
 }
 
 static inline bool refcount_dec_and_test(refcount_t *r)
 {
-	return atomic_sub_value(&r->refs, 1) == 1 ? 1 : 0;
+	return atomic_sub_value(&r->refs, 1) == 1U ? true : false;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void refcount_dec(refcount_t *r)
 {
 	atomic_sub(&r->refs, 1);

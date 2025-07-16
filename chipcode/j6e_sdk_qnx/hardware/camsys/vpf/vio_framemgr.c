@@ -77,6 +77,7 @@ static s32 put_frame(struct vio_framemgr *this, struct vio_frame *frame,
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 trans_frame(struct vio_framemgr *this, struct vio_frame *frame,
 			enum vio_frame_state state)
 {
@@ -339,6 +340,7 @@ EXPORT_SYMBOL(frame_manager_close);/*PRQA S 0605,0307*/
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 frame_manager_flush(struct vio_framemgr *this)
 {
 	u32 i;

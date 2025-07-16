@@ -12,6 +12,7 @@
  */
 #define pr_fmt(fmt) "hobot-irq-router: " fmt
 
+#include "osal_log_ctx.h"
 #include "hobot-irq-router.h"
 
 /**
@@ -100,6 +101,7 @@ static void hobot_irq_router_write_and_read(u32 value, volatile void __iomem *ad
  */
 int32_t
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 hobot_irq_router_trig_sw_interrupt(enum hobot_irq_router_subsys_enum sys,
 				   uint32_t group, uint32_t index)
 {
@@ -171,6 +173,7 @@ EXPORT_SYMBOL(hobot_irq_router_trig_sw_interrupt);
  */
 int32_t
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 hobot_irq_router_clear_sw_interrupt(enum hobot_irq_router_subsys_enum sys,
 					uint32_t group, uint32_t index)
 {
@@ -242,6 +245,7 @@ EXPORT_SYMBOL(hobot_irq_router_clear_sw_interrupt);
  */
 int32_t
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 hobot_irq_router_check_sw_interrupt_status(enum hobot_irq_router_subsys_enum sys,
 					uint32_t group, uint32_t index)
 {
@@ -430,6 +434,7 @@ static int32_t alloc_irq_router(uint32_t id)
 		pr_err("Alloc memeory failed\n");
 		return -ENOMEM;
 	}
+	memset((void *)router, 0, sizeof(*router));
 
 	router->sys = id;
 	if (router_array[router->sys] != NULL) {
@@ -532,6 +537,7 @@ int main(int argc, char **argv)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t hobot_irq_router_probe(struct platform_device *pdev)
 {
 	struct hobot_irq_router *router;
@@ -547,6 +553,7 @@ static int32_t hobot_irq_router_probe(struct platform_device *pdev)
 		pr_err("Alloc memeory failed\n");
 		return -ENOMEM;
 	}
+	memset((void *)router, 0, sizeof(*router));
 
 	ret = of_property_read_u32(np, ROUTER_DEVICE_TREE_IDX_NAME,
 				   &router->sys);
@@ -588,10 +595,11 @@ int main(int argc, char **argv)
 	struct platform_device *pdev = NULL;
 
 	pdev = qnx_drv_register_device(NULL, "hobot,irq-router", hobot_irq_router_probe);
-	if (pdev == NULL) {
+	if (pdev != NULL) {
 		pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		pr_err("Can not find irq-router device\n");
+		return -1;
 	}
 
 	ret =  qnx_drv_register_ops(&irq_router_cdev, "irq_router", 0, &fops);

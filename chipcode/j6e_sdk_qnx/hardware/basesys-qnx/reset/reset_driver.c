@@ -39,7 +39,7 @@ int32_t j6x_reset_assert(struct j6x_reset_data *data,
 	int32_t ret;
 
 	if (data == NULL) {
-		printf("%s input invalid\n", __func__);
+		osal_pr_err("%s input invalid\n", __func__);
 		return -EINVAL;
 	}
 
@@ -66,7 +66,7 @@ int32_t j6x_reset_deassert(struct j6x_reset_data *data,
 	int32_t ret;
 
 	if (data == NULL) {
-		printf("%s input invalid\n", __func__);
+		osal_pr_err("%s input invalid\n", __func__);
 		return -EINVAL;
 	}
 
@@ -83,7 +83,7 @@ int32_t j6x_reset_reset(struct j6x_reset_data *data,
 	int32_t ret;
 
 	if (data == NULL) {
-		printf("%s input invalid\n", __func__);
+		osal_pr_err("%s input invalid\n", __func__);
 		return -EINVAL;
 	}
 
@@ -99,23 +99,53 @@ int32_t j6x_reset_reset(struct j6x_reset_data *data,
 	return ret;
 }
 
-struct j6x_reset_init_desc init_desc[] = {
+static struct j6x_reset_init_desc init_desc[] = {
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(bpusys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(camsys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(cpusys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(hsisys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(perisys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
 	DECLARE_J6X_INIT_DESC(vdspsys_region_devs)
 };
 
+static int32_t j6x_reset_remove(struct j6x_reset_data *data)
+{
+	uint32_t i, j;
+
+	if (data == NULL)
+		return -EINVAL;
+
+	j6x_rsdev_exit(data);
+
+	for (i = 0; i < ARRAY_SIZE(init_desc); i++)
+	{
+		j6x_reset_dev *dev = init_desc[i].dev_array;
+
+		for (j = 0; j < init_desc[i].dev_num; j++)
+			/* coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01 */
+			j6x_rsdev_deinit(dev + j);
+	}
+	/*coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]##violation reason SYSSW_V_21.3_02 */
+	free(data);
+
+	return 0;
+}
+
 int j6x_reset_probe(struct platform_device *pdev)
 {
-	int i, j;
+	uint32_t i, j;
 	struct j6x_reset_data *data;
-
+	/*coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]##violation reason SYSSW_V_21.3_02 */
+	/*coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]##violation reason SYSSW_V_11.5_03 */
 	data = calloc(1, sizeof(*data));
 	if (data == NULL) {
-		printf("%s fail to alloc reset data\n", __func__);
+		osal_pr_err("%s fail to alloc reset data\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -129,36 +159,15 @@ int j6x_reset_probe(struct platform_device *pdev)
 		j6x_reset_dev *dev = init_desc[i].dev_array;
 
 		for (j = 0; j < init_desc[i].dev_num; j++) {
+			/* coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01 */
 			if (j6x_rsdev_init(dev + j)) {
-				printf("init rsdev id %d fail\n", i);
+				osal_pr_err("init rsdev id %d fail\n", i);
 				j6x_reset_remove(data);
 				return -EINVAL;
 			}
 		}
 	}
 	platform_set_drvdata(pdev, data);
-
-	return 0;
-}
-
-int32_t j6x_reset_remove(struct j6x_reset_data *data)
-{
-	int i, j;
-
-	if (data == NULL)
-		return -EINVAL;
-
-	j6x_rsdev_exit(data);
-
-	for (i = 0; i < ARRAY_SIZE(init_desc); i++)
-	{
-		j6x_reset_dev *dev = init_desc[i].dev_array;
-
-		for (j = 0; j < init_desc[i].dev_num; j++)
-			j6x_rsdev_deinit(dev + j);
-	}
-
-	free(data);
 
 	return 0;
 }

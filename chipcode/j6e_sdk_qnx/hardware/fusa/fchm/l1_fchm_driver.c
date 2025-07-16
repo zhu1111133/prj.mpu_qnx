@@ -294,6 +294,11 @@ static fchm_ret_t l1_fchm_init_hw(struct platform_device *pdev)
     if (ret != 0) {
         return FCHM_FAIL;
     }
+
+#ifdef __QNX__
+    qnx_drv_set_irq_priority(ncf_irq, (OSAL_THREAD_PRI_IRQ + 5));
+#endif
+
     osal_pr_info("[%s, %d]l1_fchm_init_hw OK! \n", __func__, __LINE__);
     return FCHM_OK;
 }

@@ -16,7 +16,7 @@
 #include "osal.h"
 #include "qnx_cdev.h"
 #include "boardinfo.h"
-
+#include "osal_log_ctx.h"
 #include "sysfs.h"
 
 #define BUF_LEN			128
@@ -50,20 +50,12 @@ struct hobot_ddr_info {
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_board_info board_of_id[] = {
-        /* J6E Midtrim */
-        {"0x42", "J6E", "Midtrim", "rc", "A"},
-        {"0x44", "J6E", "Midtrim", "rc", "A"},
-        {"0x45", "J6E", "Midtrim", "rc", "A"},
-        {"0x46", "J6E", "Midtrim", "rc", "A"},
-        {"0x47", "J6E", "Midtrim", "rc", "A"},
-        {"0x4C", "J6E", "Midtrim", "rc", "B"},
-        {"0x4D", "J6E", "Midtrim", "rc", "B"},
-        /* J6M Midtrim */
-        {"0x4E", "J6M", "Midtrim", "rc", "A"},
-        {"0x4F", "J6M", "Midtrim", "rc", "B"},
-        {"0x52", "J6M", "Zeekr", "rc", "A"},
-        {"0x53", "J6M", "Midtrim", "rc", "B"},
-        {"0x54", "J6M", "Zeekr", "rc", "B"},
+	/* J6M Zeekr */
+	{"0x52", "J6M", "Zeekr", "rc", "A"},
+	{"0x54", "J6M", "Zeekr", "rc", "B"},
+	{"0x55", "J6M", "Zeekr", "rc", "A"},
+	{"0x5E", "J6M", "Zeekr", "rc", "C"},
+	{"0x67", "J6M", "Zeekr", "rc", "D"},
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -260,7 +252,7 @@ static DEVICE_ATTR(soc_name, 0660, soc_name_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(chip_id, 0660, chip_id_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-static DEVICE_ATTR(bootdevice, 0660, bootdevice_name_show, soc_store);
+static DEVICE_ATTR(bootdevice_name, 0660, bootdevice_name_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(soc_uid, 0660, soc_uid_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -274,7 +266,7 @@ static DEVICE_ATTR(board_name, 0660, board_name_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(adc_boardid, 0660, adc_boardid_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-static DEVICE_ATTR(version, 0660, version_show, soc_store);
+static DEVICE_ATTR(hw_version, 0660, version_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(cmdline, 0660, cmdline_show, soc_store);
 
@@ -283,14 +275,14 @@ static struct attribute *boardinfo_attributes[] = {
 	&dev_attr_hw_name.attr,
 	&dev_attr_soc_name.attr,
 	&dev_attr_chip_id.attr,
-	&dev_attr_bootdevice.attr,
+	&dev_attr_bootdevice_name.attr,
 	&dev_attr_soc_uid.attr,
 	&dev_attr_ddr_type.attr,
 	&dev_attr_ddr_size.attr,
 	&dev_attr_pcie_mode.attr,
 	&dev_attr_board_name.attr,
 	&dev_attr_adc_boardid.attr,
-	&dev_attr_version.attr,
+	&dev_attr_hw_version.attr,
 	&dev_attr_cmdline.attr,
 	NULL,
 };
@@ -301,6 +293,7 @@ static const struct attribute_group boardinfo_group = {
 };
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int boardinfo_probe(struct platform_device *pdev)
 {
 	int ret = 0;

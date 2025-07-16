@@ -81,7 +81,7 @@ static struct syscon_reboot_reason *g_syscon_rbr = NULL;
 /**
  * @NO{S15E07C01}
  * @ASIL{B}
- * @brief: This is a static function that sets reboot reason
+ * @brief This is a static function that sets reboot reason
  *
  * @param[in] *syscon_rbr: A pointer to a syscon_reboot_reason struct
  * @param[in] magic: Magic of reboot reason
@@ -98,7 +98,7 @@ static void hb_reboot_reason_set(struct syscon_reboot_reason *syscon_rbr,
 {
 	struct arm_smccc_res res;
 
-	osal_pr_info("%s: reason:0x%x\n", __func__, magic);
+	// osal_pr_info("%s: reason:0x%x\n", __func__, magic);
 
 #ifndef __KERNEL__
 	qnx_privilege_enable();
@@ -117,7 +117,7 @@ static void hb_reboot_reason_set(struct syscon_reboot_reason *syscon_rbr,
 /**
  * @NO{S15E07C01}
  * @ASIL{B}
- * @brief: This is a static function that gets reboot reason
+ * @brief This is a static function that gets reboot reason
  *
  * @param[in] *syscon_rbr: A pointer to a syscon_reboot_reason struct
  * @param[out] *reason: A pointer that save reboot reason
@@ -162,7 +162,7 @@ static int32_t hb_reboot_reason_get(struct syscon_reboot_reason *syscon_rbr,
 		return (int32_t)res.a0;
 	}
 
-	*reason = le32_to_cpu(res.a1);
+	*reason = (uint32_t)le32_to_cpu(res.a1);
 	*timestamp = le64_to_cpu(res.a2);
 
 	return 0;
@@ -172,7 +172,7 @@ static int32_t hb_reboot_reason_get(struct syscon_reboot_reason *syscon_rbr,
 /**
  * @NO{S15E07C01}
  * @ASIL{B}
- * @brief: This is a static function that serves as a panic handler to save reset reason for a panic event.
+ * @brief This is a static function that serves as a panic handler to save reset reason for a panic event.
  *
  * @param[in] *this: A pointer to a notifier_block struct, which is used to register the function with the kernel.
  * @param[in] event: An unsigned long integer representing the type of event that occurred.
@@ -203,7 +203,7 @@ static int32_t reboot_reason_panic_handler(struct notifier_block *this,
 /**
  * @NO{S15E07C01}
  * @ASIL{B}
- * @brief: This is a static function that serves as a reboot handler to save reset reason for a reboot event.
+ * @brief This is a static function that serves as a reboot handler to save reset reason for a reboot event.
  *
  * @param[in] *this: A pointer to a notifier_block struct, which is used to register the function with the kernel.
  * @param[in] event: An unsigned long integer representing the type of event that occurred.
@@ -232,21 +232,39 @@ static int32_t reboot_reason_reboot_handler(struct notifier_block *this,
 }
 #else
 
+/**
+ * @NO{S15E07C01I0001}
+ * @ASIL{B}
+ * @brief set reboot reason
+ *
+ * @param[in] reason: the reboot reason id
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read g_syscon_rbr
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t shutdown_reason_set(uint32_t reason)
 {
 	struct syscon_reboot_reason *syscon_rbr = g_syscon_rbr;
 
-	if (!syscon_rbr) {
+	if (syscon_rbr == NULL) {
 		osal_pr_err("syscon_reboot_reason is NULL\n");
 		return -EINVAL;
 	}
 
 	switch (reason) {
-	case SHUTDOWN_REASON_REBOOT:
+	case (int)SHUTDOWN_REASON_REBOOT:
 		osal_pr_info("%s: reason: reboot\n", __func__);
 		hb_reboot_reason_set(syscon_rbr, syscon_rbr->reboot_magic);
 		break;
-	case SHUTDOWN_REASON_PANIC:
+	case (int)SHUTDOWN_REASON_PANIC:
 		osal_pr_info("%s: reason: panic\n", __func__);
 		hb_reboot_reason_set(syscon_rbr, syscon_rbr->panic_magic);
 		break;
@@ -258,17 +276,38 @@ int32_t shutdown_reason_set(uint32_t reason)
 	return 0;
 }
 
+/**
+ * @NO{S15E07C01I0002}
+ * @ASIL{B}
+ * @brief get reboot reason
+ *
+ * @param[out] reason: the reboot reason id
+ * @param[out] timestamp: the reboot time
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read g_syscon_rbr
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+/* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
+/* coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02 */
 int32_t shutdown_reason_get(uint32_t *reason, uint64_t *timestamp)
 {
 	int32_t ret = 0;
 	struct syscon_reboot_reason *syscon_rbr = g_syscon_rbr;
 
-	if (!reason || !timestamp) {
+	if (reason == NULL || timestamp == NULL) {
 		osal_pr_err("Parameter is NULL\n");
 		return -EINVAL;
 	}
 
-	if (!syscon_rbr) {
+	if (syscon_rbr == NULL) {
 		osal_pr_err("syscon_reboot_reason is NULL\n");
 		return -EINVAL;
 	}
@@ -294,7 +333,7 @@ static int32_t reboot_reason_drv_version_get(struct syscon_reboot_reason *syscon
 		return (int32_t)res.a0;
 	}
 
-	*version = le32_to_cpu(res.a1);
+	*version = (uint32_t)le32_to_cpu(res.a1);
 
 	return 0;
 }
@@ -312,9 +351,9 @@ static int32_t reboot_reason_dev_version_get(struct platform_device *pdev, uint3
 }
 
 /**
- * @NO{S15E07C01}
+ * @NO{S15E07C01U}
  * @ASIL{B}
- * @brief: This is a static function that check reboot reason driver version is match or not
+ * @brief This is a static function that check reboot reason driver version is match or not
  *
  * @param[in] *pdev: A pointer to a platform_device struct
  * @param[in] *syscon_rbr: A pointer to a syscon_reboot_reason struct
@@ -362,9 +401,9 @@ static int32_t reboot_reason_version_check(struct platform_device *pdev,
 }
 
 /**
- * @NO{S15E07C01}
+ * @NO{S15E07C01U}
  * @ASIL{B}
- * @brief: This is a static function that show reboot reason
+ * @brief This is a static function that show reboot reason
  *
  * @param[in] *s: A pointer to a seq_file struct
  * @param[in] *data: A pointer to data
@@ -397,6 +436,27 @@ static int reboot_reason_open(struct inode *inode, struct file *file)
 	return single_open(file, reboot_reason_show, inode->i_private);
 }
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief This is a static function that write reboot reason
+ *
+ * @param[in] file: pointer to a file struct
+ * @param[in] buf: buffer to data
+ * @param[in] len: the buffer length
+ * @param[in] ppos: the file pointer position
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 /* coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01 */
 static ssize_t reboot_reason_write(struct file *file,
 		const char __user *buf, size_t len, loff_t *ppos)
@@ -434,7 +494,25 @@ static const struct file_operations reboot_reason_fops = {
 	.write		= reboot_reason_write,
 };
 
-
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief get the reboot reason magic
+ *
+ * @param[in] pdev: the platform device
+ * @param[out] syscon_rbr: reboot reason structure
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t syscon_reboot_reason_magic_probe(struct platform_device *pdev, struct syscon_reboot_reason *syscon_rbr)
 {
 	int32_t ret;
@@ -449,6 +527,25 @@ static int32_t syscon_reboot_reason_magic_probe(struct platform_device *pdev, st
 
 }
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief get the reboot reason command
+ *
+ * @param[in] pdev: the platform device
+ * @param[out] syscon_rbr: reboot reason structure
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t syscon_reboot_reason_cmd_probe(struct platform_device *pdev, struct syscon_reboot_reason *syscon_rbr)
 {
 	int32_t ret;
@@ -466,6 +563,25 @@ static int32_t syscon_reboot_reason_cmd_probe(struct platform_device *pdev, stru
 	return 0;
 }
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief get the reboot reason information
+ *
+ * @param[in] pdev: the platform device
+ * @param[out] syscon_rbr: reboot reason structure
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t syscon_reboot_reason_info_probe(struct platform_device *pdev, struct syscon_reboot_reason *syscon_rbr)
 {
 	int32_t ret;
@@ -484,12 +600,28 @@ static int32_t syscon_reboot_reason_info_probe(struct platform_device *pdev, str
 	return ret;
 }
 
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief reboot reason debugfs init
+ *
+ * @retval 0: Success
+ * @retval !0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t syscon_reboot_reason_debugfs_init(void)
 {
 	struct dentry *rootdir;
 	struct syscon_reboot_reason *syscon_rbr = g_syscon_rbr;
 
-	if (!syscon_rbr) {
+	if (syscon_rbr == NULL) {
 		osal_pr_err("Pls call hb_reboot_reason_probe first\n");
 		return -EINVAL;
 	}
@@ -501,9 +633,9 @@ int32_t syscon_reboot_reason_debugfs_init(void)
 }
 
 /**
- * @NO{S15E07C01}
+ * @NO{S15E07C01U}
  * @ASIL{B}
- * @brief: This function is a probe function for the syscon_reboot_reason device driver.
+ * @brief This function is a probe function for the syscon_reboot_reason device driver.
  *
  * @param[in] *pdev: Pointer to the platform_device structure of the device being probed.
  * @retval 0: Success
@@ -544,11 +676,15 @@ static int32_t syscon_reboot_reason_probe(struct platform_device *pdev)
 	ret = syscon_reboot_reason_info_probe(pdev, syscon_rbr);
 	if (ret != 0) {
 		osal_pr_err("%s: failed to get reboot reason info\n", __func__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(syscon_rbr);
 		return ret;
 	}
 
 	if (reboot_reason_version_check(pdev, syscon_rbr) != 0) {
 		osal_pr_err("reboot reason driver version check failed\n");
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(syscon_rbr);
 		return -1;
 	}
 
@@ -583,6 +719,7 @@ MODULE_AUTHOR("Xin Zhu <xin01.zhu@horizon.cc>");
 MODULE_DESCRIPTION("SYSCON reboot reason driver");
 MODULE_LICENSE("GPL v2");
 #else
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hb_reboot_reason_probe(struct platform_device *pdev)
 {
 	return syscon_reboot_reason_probe(pdev);

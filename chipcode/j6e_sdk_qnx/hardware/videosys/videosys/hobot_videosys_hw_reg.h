@@ -14,6 +14,8 @@
 
 #include "videosys_hw_common_api.h"
 
+#define VIDEOSYS_RST_NEED_REQ_IDLE
+
 enum videosys_reg {
 	/*VIDEO_SYS*/
 	MEM_CFG_REGISTER00,
@@ -44,6 +46,6 @@ enum videosys_field {
 	NUM_OF_VIDEOSYS_FIELD,
 };
 
-int32_t videosys_module_reset(struct regmap *regmap, uint32_t module);
+// int32_t videosys_reset_submodule(struct regmap *regmap, uint32_t modules);
 
 #endif //HOBOT_VIDEOSYS_HW_REG_H

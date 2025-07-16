@@ -16,7 +16,7 @@
 #include "hobot_lpwm_stl.h"
 #include "hobot_lpwm_hw_reg.h"
 
-struct platform_device *g_pdev;
+static struct platform_device *g_pdevs;
 #define CORE_BEGIN_BIT 1u
 #define APB_BEGIN_BIT 4u
 #define LPWM_FCHM_INFO_NUM 100
@@ -35,6 +35,7 @@ static struct workqueue_struct *handle_workqueue;
 //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
 static osal_fifo_t lpwm_kfifo;
 static void *lpwm_kfifo_buffer = NULL;
+static uint32_t g_reg_mask = 0U;
 
 /**
  * @NO{S10E05C02}
@@ -200,6 +201,7 @@ static void handle_work_handler(struct work_struct *work)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t lpwm_fusa_inject_cb(void *data, struct diag_cb_info *cb_info)
 {
@@ -252,6 +254,48 @@ err_lock:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t lpwm_fusa_reg_init()
+{
+	int32_t ret = LPWM_RET_OK, i;
+	lpwm_stl_info(NULL, "lpwm fusa reg init \n");
+
+	/* Unlock password */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	ret |= regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x95F2D303);
+	for (i = 0; (uint32_t)i < LPWM_INUM; i++) {
+		/*open irq mask*/
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(core_id), BIT(core_id));
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(core_id), 0);
+		g_reg_mask |=  BIT(core_id);
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(apb_id), BIT(apb_id));
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(apb_id), 0);
+		g_reg_mask |=  BIT(apb_id);
+
+		core_id++;
+		apb_id++;
+		if(core_id == CORE_BEGIN_BIT + LPWM_INUM)
+			core_id = CORE_BEGIN_BIT;
+		if(apb_id == APB_BEGIN_BIT + LPWM_INUM)
+			apb_id = APB_BEGIN_BIT;
+	}
+	/* Lock password */
+	regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x0);
+	return ret;
+}
+
 /**
  * @NO{S10E05C02I}
  * @ASIL{B}
@@ -278,23 +322,6 @@ static int32_t lpwm_fusa_selfcheck_cb(void *data, struct diag_cb_info* cb_info)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
 	ret = regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x95F2D303);
 
-	/*open irq mask*/
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(core_id), BIT(core_id));
-
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(core_id), 0);
-
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(apb_id), BIT(apb_id));
-
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(apb_id), 0);
-
 	/* Fault inject */
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
@@ -313,9 +340,9 @@ static int32_t lpwm_fusa_selfcheck_cb(void *data, struct diag_cb_info* cb_info)
 
 	core_id++;
 	apb_id++;
-	if(core_id == 4u)
+	if(core_id == CORE_BEGIN_BIT + LPWM_INUM)
 		core_id = CORE_BEGIN_BIT;
-	if(apb_id == 7u)
+	if(apb_id == APB_BEGIN_BIT + LPWM_INUM)
 		apb_id = APB_BEGIN_BIT;
 	return ret;
 }
@@ -364,13 +391,26 @@ static int32_t lpwm_fusa_clear_cb(void *data, struct diag_cb_info *cb_info)
     return 1;//return 0 need clear now,but work queue have delay,so return not 0 need
 }
 
+/** @Requirement ID {SYSSW-S61E04C01-0061} */
 static int32_t lpwm_fusa_periodic_check_cb(void *data, struct diag_cb_info *cb_info)
 {
-	/* no implement */
+
+	uint32_t mask = 0;
+	uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
+	regmap_read(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, &mask);
+	if ((mask & g_reg_mask)) {
+		lpwm_stl_err(NULL, "lpwm_periodic check fail 0x%08x, reg mask 0x%08x\n", mask, g_reg_mask);
+		*(uint32_t *)&payload = mask;
+		(void)diag_send_event_software_payload(cb_info->module_id, (uint16_t)EventId_MaskRegErr, 
+				(uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+		return DIAG_PERIODIC_CHECK_MASK_INVALID;
+	}
 	return 0;
 }
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void clear_work_handler(struct work_struct *work)
 {
     struct fchm_info finfo;
@@ -443,6 +483,7 @@ static void clear_work_handler(struct work_struct *work)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t lpwm_fusa_func_register(struct lpwm_fusa *fusa)
 {
@@ -609,7 +650,9 @@ static int32_t lpwm_stl_report_status(enum lpwm_stl_status status)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t lpwm_stl_probe(struct platform_device *pdev)
 {
 	uint32_t i; int32_t ret = LPWM_RET_OK;
@@ -663,6 +706,14 @@ static int32_t lpwm_stl_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
     osal_fifo_init(&lpwm_kfifo, lpwm_kfifo_buffer, LPWM_FCHM_INFO_NUM *
         sizeof(struct fchm_info));
+
+	ret = lpwm_fusa_reg_init();
+	if (ret) {
+		lpwm_stl_err(NULL, "lpwm set fusa reg fail\n");
+		osal_free(lpwm_kfifo_buffer);
+		lpwm_kfifo_buffer = NULL;
+		return -EINVAL;
+	}
 	/*
 	 * register to diag will call selfcheck func and clear func
 	 * will be called in err irq
@@ -691,10 +742,12 @@ static int32_t lpwm_stl_probe(struct platform_device *pdev)
 	return LPWM_RET_OK;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_02
 int32_t __init hobot_lpwm_stl_init(void)
 {
-	g_pdev = qnx_drv_register_device(NULL, "hobot,lpwm-stl", lpwm_stl_probe);
-	if (g_pdev == NULL) {
+	g_pdevs = qnx_drv_register_device(NULL, "hobot,lpwm-stl", lpwm_stl_probe);
+	if (g_pdevs == NULL) {
 		vio_err("%s failed\n", __func__);
 		return -ENODEV;
 	}
@@ -716,6 +769,8 @@ int32_t __init hobot_lpwm_stl_init(void)
  * @design
  */
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_02
 int32_t hobot_lpwm_stl_exit(void)
 {
 	int32_t ret;
@@ -727,7 +782,7 @@ int32_t hobot_lpwm_stl_exit(void)
 	if (ret != LPWM_RET_OK)
 		return -EINVAL;
 
-	sysfs_remove_file(&g_pdev->dev.kobj, &dev_attr_lpwm_fusa.attr);
+	sysfs_remove_file(&g_pdevs->dev.kobj, &dev_attr_lpwm_fusa.attr);
 
 	/* report remove start status */
 	lpwm_stl_report_status(STL_REMOVE_END);

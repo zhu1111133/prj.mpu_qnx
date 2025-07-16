@@ -59,6 +59,7 @@ int32_t sbuf_dev_init(uint32_t hw_id, uint32_t slot_id)
 	sbuf_contexts[hw_id][slot_id].dev_minor_id = slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER);
 
 	sbuf_contexts[hw_id][slot_id].ctrl_dev.io_size = PAGE_SIZE;
+	sbuf_contexts[hw_id][slot_id].ctrl_dev.pool_attr.hi_water = 2U;
 	rc = qnx_drv_register_ops_unlocked(&sbuf_contexts[hw_id][slot_id].ctrl_dev, sbuf_contexts[hw_id][slot_id].dev_name, devno, &sbuf_mgr_fops);
 	if (rc < 0) {
 		LOG(LOG_ERR, "[hw%d][slot%d]Error: register ISP sbuf device failed, ret: %d.", hw_id, slot_id, rc);

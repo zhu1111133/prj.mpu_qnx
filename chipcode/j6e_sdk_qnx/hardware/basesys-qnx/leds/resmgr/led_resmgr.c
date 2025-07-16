@@ -295,7 +295,7 @@ static const led_opt_t j6_led_ops = {
     .get_value = led_getval,
     .get_stat = led_getstat,
 };
-
+/* timer not work change to msleep
 static osal_timer_fn_ret_t trigger_func(void *data)
 {
     led_res_with_id_t *led_id = (led_res_with_id_t *)data;
@@ -308,6 +308,20 @@ static osal_timer_fn_ret_t trigger_func(void *data)
     osal_spin_unlock(&cur_load.lock);
 
     osal_timer_restart(led_id->timer, interval);
+    return 0;
+}*/
+
+static uint32_t trigger_func1(void *data)
+{
+    led_res_with_id_t *led_id = (led_res_with_id_t *)data;
+    int interval = 0;
+    
+    led_setval(led_id->res, led_id->led_n, !led_getval(led_id->res, led_id->led_n));
+
+    interval = 50 + (100 - cur_load.load) * 8;
+    osal_msleep(interval);
+    trigger_func1(data);
+
     return 0;
 }
 
@@ -325,12 +339,14 @@ static int heartbeat_trigger(void *led_gpio)
         printf("gpio %d request failed\n", led_id->led_n);
         return -EBUSY;
     }
-
+/* timer is not work use msleep instead
     osal_timer_init(trig_timer, &trigger_func, led_id);
     osal_timer_start(led_id->timer, 1000000);
     trigger_func(led_id);
+*/
     pthread_t load_tid;
     pthread_create(&load_tid, NULL, top, NULL);
+    trigger_func1(led_id);
 
     while(1){
         osal_msleep(100000);

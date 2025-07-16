@@ -10,31 +10,7 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
-#include <linux/init.h>
-#include <linux/module.h>
-#include <linux/device.h>
-#include <linux/ioctl.h>
-#include <linux/types.h>
-#include <linux/kernel.h>
-#include <linux/platform_device.h>
-#include <linux/slab.h>
-#include <linux/cdev.h>
-#include <linux/uaccess.h>
-#include <linux/fs.h>
-#include <linux/poll.h>
-#include <linux/eventpoll.h>
-#include <linux/kthread.h>
-#include <linux/delay.h>
-#include <linux/time.h>
-#include <linux/param.h>
-#include <linux/random.h>
-#include <linux/regmap.h>
-#include <linux/mfd/syscon-ipc.h>
-#include <linux/kfifo.h>
-#include <linux/hobot_diag_id.h>
-#include <linux/hobot_diag.h>
-#include <linux/hobot_diag_api.h>
-#include <linux/of.h>
+#include <osal.h>
 #include "../fchm/l2_fchm_driver.h"
 #include "../diag/diag.h"
 #include "diag_test.h"
@@ -42,25 +18,26 @@
 
 static struct class  *g_diag_test_class;
 struct device *g_diag_device;
-static struct work_struct clear_work;
-static int32_t clear_cnt = 0;
-static struct work_struct handle_work;
+struct work_struct clear_work;
+static int32_t clear_cnt = 0; 
+struct work_struct handle_work;
 static int32_t handle_cnt = 0;
-static struct workqueue_struct *clear_workqueue;
-static struct workqueue_struct *handle_workqueue;
-static osal_fifo_t test_fchm_kfifo;
-static void *test_kfifo_buffer = NULL;
+struct workqueue_struct *clear_workqueue;
+struct workqueue_struct *handle_workqueue;
+osal_fifo_t test_fchm_kfifo;
+void *test_kfifo_buffer = NULL;
 
 static ssize_t diag_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf);
 static ssize_t diag_store(struct kobject *kobj, struct kobj_attribute *attr, const char *buf, size_t n);
-static struct kobj_attribute diag_attr = __ATTR(diagnose, 0644, diag_show, diag_store);
-static DEFINE_MUTEX(diag_test_ioctl_mutex);
+struct kobj_attribute diag_attr = __ATTR(diagnose, 0644, diag_show, diag_store);
+static osal_mutex_t diag_test_ioctl_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 extern int32_t l2_fchm_cf_debug_port(uint16_t fchm_id);
 extern int32_t l2_fchm_ncf_debug_port(uint16_t fchm_id);
 extern int32_t l2_fchm_clear_cf_debug_port(uint16_t fchm_id);
 extern int32_t l2_fchm_clear_ncf_debug_port(uint16_t fchm_id);
 extern int32_t diag_clear_stl_errcnt(uint16_t module_id);
+
 /***********************************************************************/
 /****************************** test case ******************************/
 /***********************************************************************/
@@ -93,7 +70,7 @@ static int32_t diag_send_HW_event_looptime_test(uint16_t module_id,
             osal_pr_err("[%s, %d] diag_send_event_hardware test failed ret = %d", __func__, __LINE__, ret);
             return -1;
         }
-        msleep(time_interval);
+        osal_msleep(time_interval);
     }
 
     return 0;
@@ -118,7 +95,7 @@ static int32_t diag_send_SW_event_looptime_test(uint16_t module_id,
             osal_pr_err("[%s, %d] diag_send_event_hardware test failed ret = %d", __func__, __LINE__, ret);
             return -1;
         }
-        msleep(time_interval);
+        osal_msleep(time_interval);
     }
 
     return 0;
@@ -239,6 +216,7 @@ static int32_t diag_register_test(void)
     osal_pr_info("diag_register_test succ.\n");
     osal_kfree(register_info);
     register_info = NULL;
+
     return ret;
 }
 
@@ -353,6 +331,7 @@ void handle_work_handler(struct work_struct *work)
 static ssize_t diag_show(struct kobject *kobj,
         struct kobj_attribute *attr, char *buf)
 {
+    osal_pr_info("diag_show\n");
     return 0;
 }
 
@@ -508,48 +487,6 @@ static ssize_t diag_store(struct kobject *kobj, struct kobj_attribute *attr, con
                 break;
             }
             osal_pr_info("DIAG_TEST(11) failed!\n");
-            break;
-        // diag_send_hw_abnormal test, module_id = ALL_ModuleIdMax
-        case 12:
-            finfo.fchm_id = 21;
-            finfo.fchm_err_code = 1;
-            finfo.fchm_fault_sequence = 0xffff;
-            ret = diag_send_event_hardware(ALL_ModuleIdMax, EventId_ParityErr, NCF_LEVEL, EventStaFail, &finfo);
-            if (ret == DIAG_EINVAL) {
-                osal_pr_info("DIAG_TEST(12) succ!\n");
-                break;
-            }
-            osal_pr_info("DIAG_TEST(12) failed!\n");
-            break;
-        // diag_send_hw_payload_abnormal test, module_id = ALL_ModuleIdMax
-        case 13:
-            finfo.fchm_id = 21;
-            finfo.fchm_err_code = 1;
-            finfo.fchm_fault_sequence = 0xffff;
-            ret = diag_send_event_hardware_payload(ALL_ModuleIdMax, EventId_ParityErr, NCF_LEVEL, EventStaFail, &finfo, payload);
-            if (ret == DIAG_EINVAL) {
-                osal_pr_info("DIAG_TEST(13) succ!\n");
-                break;
-            }
-            osal_pr_info("DIAG_TEST(13) failed!\n");
-            break;
-        // diag_send_sw_abnormal test, module_id = ALL_ModuleIdMax
-        case 14:
-            ret = diag_send_event_software(ALL_ModuleIdMax, EventId_ParityErr, NCF_LEVEL, EventStaFail);
-            if (ret == DIAG_EINVAL) {
-                osal_pr_info("DIAG_TEST(14) succ!\n");
-                break;
-            }
-            osal_pr_info("DIAG_TEST(14) failed!\n");
-            break;
-        // diag_send_sw_payload_abnormal test, module_id = ALL_ModuleIdMax
-        case 15:
-            ret = diag_send_event_software_payload(ALL_ModuleIdMax, EventId_ParityErr, NCF_LEVEL, EventStaFail, payload);
-            if (ret == DIAG_EINVAL) {
-                osal_pr_info("DIAG_TEST(15) succ!\n");
-                break;
-            }
-            osal_pr_info("DIAG_TEST(15) failed!\n");
             break;
         // diag_send_hw_abnormal test, event_id = 0
         case 16:
@@ -1420,7 +1357,7 @@ static long diag_test_ioctl(struct file *file, uint32_t cmd, unsigned long arg)
         return -3;
     }
 
-    mutex_lock(&diag_test_ioctl_mutex);
+    osal_mutex_lock(&diag_test_ioctl_mutex);
     switch (cmd) {
     case IOCS_DIAG_SEND_SW_TEST:
         osal_pr_info("diag_test: send SW event test begin!\n");
@@ -1496,10 +1433,11 @@ static long diag_test_ioctl(struct file *file, uint32_t cmd, unsigned long arg)
         break;
 
     default:
+        osal_pr_err("diag_test: illegal cmd\n");
         ret = -EINVAL;
     }
 
-    mutex_unlock(&diag_test_ioctl_mutex);
+    osal_mutex_unlock(&diag_test_ioctl_mutex);
     return ret;
 }
 
@@ -1507,8 +1445,8 @@ static int32_t diag_test_close(struct inode *inode, struct file *file)
 {
     return 0;
 }
-
-static const  struct file_operations diag_test_fops = {
+ 
+const struct file_operations diag_test_fops = {
     .owner           =    THIS_MODULE,
     .open            =    diag_test_open,
     .release         =    diag_test_close,
@@ -1517,143 +1455,7 @@ static const  struct file_operations diag_test_fops = {
 };
 static int32_t diag_test_major;
 static struct cdev diag_test_cdev;
-static int32_t diag_test_res_init(void)
-{
-    struct cdev  *p_cdev = &diag_test_cdev;
-    int32_t diag_dev_ver[2] = {1, 1};
-    int32_t ret;
-    dev_t devno;
-
-    diag_test_major = 0;
-    osal_pr_info("diag test init enter\n");
-    ret = alloc_chrdev_region(&devno, 0, 1, "diag test tool");
-    if (ret < 0) {
-        osal_pr_err("[%s, %d] alloc chrdev diag test failed ret = %d",
-            __func__, __LINE__, ret);
-        return ret;
-    }
-    diag_test_major = MAJOR(devno);
-    cdev_init(p_cdev, &diag_test_fops);
-    p_cdev->owner = THIS_MODULE;
-    ret = cdev_add(p_cdev, devno, 1);
-    if (0 != ret) {
-        osal_pr_err("[%s, %d] cdev_add failed, ret = %d", __func__, __LINE__, ret);
-        unregister_chrdev_region(MKDEV(diag_test_major, 0), 1);
-        return ret;
-    }
-    g_diag_test_class = class_create(THIS_MODULE, "diag_test_dev");
-    if (IS_ERR(g_diag_test_class)) {
-        osal_pr_err("[%s:%d] class_create error\n", __func__, __LINE__);
-        ret = PTR_ERR(g_diag_test_class);
-        cdev_del(&diag_test_cdev);
-        unregister_chrdev_region(MKDEV(diag_test_major, 0), 1);
-        return ret;
-    }
-    g_diag_device = device_create(g_diag_test_class, NULL,
-        MKDEV(diag_test_major, 0), NULL, "diag_test_dev");
-    if (IS_ERR(g_diag_device)) {
-        osal_pr_err("[%s:%d] device create error\n", __func__, __LINE__);
-        ret = PTR_ERR(g_diag_device);
-        class_destroy(g_diag_test_class);
-        cdev_del(&diag_test_cdev);
-        unregister_chrdev_region(MKDEV(diag_test_major, 0), 1);
-        return ret;
-    }
-    if (sysfs_create_file(&g_diag_device->kobj, &diag_attr.attr) != 0) {
-        osal_pr_err("[%s,%d]sysfs file create fail\n", __func__, __LINE__);
-        device_destroy(g_diag_test_class, (dev_t)MKDEV(diag_test_major, 0));
-        class_destroy(g_diag_test_class);
-        cdev_del(&diag_test_cdev);
-        unregister_chrdev_region(MKDEV(diag_test_major, 0), 1);
-        return -4;
-    }
-    clear_workqueue = create_workqueue("clear_workqueue");
-    handle_workqueue = create_workqueue("handle_workqueue");
-    INIT_WORK(&clear_work, clear_work_handler);
-    INIT_WORK(&handle_work, handle_work_handler);
-#define TETS_FCHM_INFO_NUM 100
-    test_kfifo_buffer = osal_kmalloc(TETS_FCHM_INFO_NUM * sizeof(struct fchm_info),
-        OSAL_KMALLOC_KERNEL);
-    if (test_kfifo_buffer == NULL) {
-        osal_pr_err("test_kfifo_buffer allocate fail\n");
-        return -1;
-    }
-    kfifo_init(&test_fchm_kfifo, test_kfifo_buffer, TETS_FCHM_INFO_NUM *
-        sizeof(struct fchm_info));
-    osal_pr_info("diag test [ver:%d.%d] init done\n", diag_dev_ver[0], diag_dev_ver[1]);
-    return 0;
-}
-
-static int32_t  diag_test_probe(struct platform_device *pdev)
-{
-    int32_t ret;
-
-    ret = diag_test_res_init();
-    if (0 != ret) {
-        osal_pr_err("diag_dev_res_init failed,ret:%d\n", ret);
-        return ret;
-    }
-    osal_pr_info("diag_test_init probe succ\n");
-    return 0;
-}
-
-static int32_t diag_test_remove(struct platform_device *pdev)
-{
-    device_destroy(g_diag_test_class, MKDEV(diag_test_major, 0));
-    class_destroy(g_diag_test_class);
-    cdev_del(&diag_test_cdev);
-    unregister_chrdev_region(MKDEV(diag_test_major, 0), 1);
-    osal_pr_err("diag_test_init remove succ\n");
-    return 0;
-}
-
-static int32_t diag_test_suspend(struct device *dev)
-{
-    return 0;
-}
-
-static int32_t diag_test_resume(struct device *dev)
-{
-    return 0;
-}
-
-static const struct of_device_id of_dev_match[] = {
-    { .compatible = "hobot,diag_test" },
-    { /* sentinel */ }
-};
-
-static const struct dev_pm_ops diag_test_pm_ops = {
-    .suspend           = diag_test_suspend,
-    .resume            = diag_test_resume,
-};
-
-static struct platform_driver diag_test_driver = {
-    .driver = {
-        .name        = "diag_test",
-        .of_match_table    = of_dev_match,
-        .pm = &diag_test_pm_ops,
-    },
-    .probe            = diag_test_probe,
-    .remove            = diag_test_remove,
-};
-
-static int32_t __init diag_test_init(void)
-{
-    int32_t ret;
-    ret = platform_driver_register(&diag_test_driver);
-    if (ret !=0) {
-        osal_pr_err("diag dev platform_driver_register failed: %d\n", ret);
-    }
-
-    return ret;
-}
-
-static void __exit diag_test_exit(void)
-{
-    platform_driver_unregister(&diag_test_driver);
-}
 
 module_init(diag_test_init);
-module_exit(diag_test_exit);
 MODULE_AUTHOR("zhe01.zhang@horizon.cc");
 MODULE_LICENSE("GPL");

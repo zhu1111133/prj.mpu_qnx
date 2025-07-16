@@ -76,6 +76,7 @@ static uint32_t hobot_vin_vcon_probe_attr_init_gpio(struct vcon_device_s *vcon)
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t hobot_vin_vcon_probe_attr_init(struct vcon_device_s *vcon)
 {
 	uint32_t ret, valid = 0U;

@@ -112,11 +112,11 @@ struct shrinker {
  * should be used for data that's ancillary to the head page (eg attaching
  * buffer heads to tail pages after attaching buffer heads to the head page)
  */
-#define page_private(page)		((page)->private)
+#define page_private(page_num)		((page_num)->private)
 
-static inline void set_page_private(struct page *page, unsigned long private)
+static inline void set_page_private(struct page *page_info, unsigned long private)
 {
-	page->private = private;
+	page_info->private = private;
 }
 
 enum fault_flag {

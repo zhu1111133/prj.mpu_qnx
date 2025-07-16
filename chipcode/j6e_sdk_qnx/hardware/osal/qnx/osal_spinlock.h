@@ -6,9 +6,10 @@
 #include <string.h>
 #include <pthread.h>
 #include <sys/neutrino.h>
+#include "osal_debug.h"
 
-typedef pthread_spinlock_t osal_spinlock_t;
-typedef intrspin_t osal_raw_spinlock_t;
+typedef pthread_mutex_t osal_spinlock_t;
+typedef pthread_mutex_t osal_raw_spinlock_t;
 
 /**
  * @brief initialize a spin lock
@@ -17,7 +18,12 @@ typedef intrspin_t osal_raw_spinlock_t;
  */
 static inline void osal_spin_init(osal_spinlock_t *lock)
 {
-	pthread_spin_init((pthread_spinlock_t *)lock, PTHREAD_PROCESS_PRIVATE);
+	int ret;
+
+	ret = pthread_mutex_init((pthread_mutex_t *)lock, NULL);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_init failed, lock: %p, ret: %d\n", lock, ret);
+	}
 }
 
 /**
@@ -27,7 +33,12 @@ static inline void osal_spin_init(osal_spinlock_t *lock)
  */
 static inline void osal_spin_lock(osal_spinlock_t *lock)
 {
-	pthread_spin_lock((pthread_spinlock_t *)lock);
+	int ret;
+
+	ret = pthread_mutex_lock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_lock failed, lock: %p, ret: %d\n", lock, ret);
+	}
 }
 
 /**
@@ -40,7 +51,7 @@ static inline void osal_spin_lock(osal_spinlock_t *lock)
 static inline int32_t osal_spin_trylock(osal_spinlock_t *lock)
 {
 	int32_t ret;
-	ret = pthread_spin_trylock((pthread_spinlock_t *)lock);
+	ret = pthread_mutex_trylock((pthread_mutex_t *)lock);
 	if (ret == EOK)
 		return 1;
 	else
@@ -54,7 +65,12 @@ static inline int32_t osal_spin_trylock(osal_spinlock_t *lock)
  */
 static inline void osal_spin_unlock(osal_spinlock_t *lock)
 {
-	pthread_spin_unlock((pthread_spinlock_t *)lock);
+	int ret;
+
+	ret = pthread_mutex_unlock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_unlock failed, lock: %p, ret: %d\n", lock, ret);
+	}
 }
 
 
@@ -66,7 +82,12 @@ static inline void osal_spin_unlock(osal_spinlock_t *lock)
  */
 static inline void osal_spin_lock_irqsave(osal_spinlock_t *lock, uint64_t *unsed)
 {
-	pthread_spin_lock((pthread_spinlock_t *)lock);
+	int ret;
+
+	ret = pthread_mutex_lock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_lock_irqsave failed, lock: %p, ret: %d\n", lock, ret);
+	}
 }
 
 /**
@@ -79,7 +100,13 @@ static inline void osal_spin_lock_irqsave(osal_spinlock_t *lock, uint64_t *unsed
  */
 static inline int32_t osal_spin_trylock_irqsave(osal_spinlock_t *lock, uint64_t *unsed)
 {
-	return pthread_spin_trylock((pthread_spinlock_t *)lock);
+	int ret;
+
+	ret = pthread_mutex_trylock((pthread_mutex_t *)lock);
+	if (ret == EOK)
+		return 1;
+	else
+		return 0;
 }
 
 /**
@@ -90,7 +117,12 @@ static inline int32_t osal_spin_trylock_irqsave(osal_spinlock_t *lock, uint64_t 
  */
 static inline void osal_spin_unlock_irqrestore(osal_spinlock_t *lock, uint64_t *unsed)
 {
-	pthread_spin_unlock((pthread_spinlock_t *)lock);
+	int ret;
+
+	ret = pthread_mutex_unlock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_unlock_irqrestore failed, lock: %p, ret: %d\n", lock, ret);
+	}
 }
 
 
@@ -103,8 +135,9 @@ static inline void osal_spin_unlock_irqrestore(osal_spinlock_t *lock, uint64_t *
  */
 static inline void osal_raw_spin_init(osal_raw_spinlock_t *lock)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
-  memset(lock, 0, sizeof(*lock));
+    memset(lock, 0, sizeof(*lock));
 }
 
 /**
@@ -116,6 +149,7 @@ static inline void osal_raw_spin_init(osal_raw_spinlock_t *lock)
  */
 static inline void osal_raw_spin_lock(osal_raw_spinlock_t *lock)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl(_NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	InterruptLock((intrspin_t *)lock);
 }
@@ -144,6 +178,7 @@ static inline void osal_raw_spin_unlock(osal_raw_spinlock_t *lock)
 static inline void osal_raw_spin_lock_irqsave(osal_raw_spinlock_t *lock,
                       uint64_t *flags)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl(_NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	InterruptLock((intrspin_t *)lock);
 }

@@ -53,6 +53,7 @@ static void DOFFSET(uint32_t *x, uint32_t n)
  * note:
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void camera_gain_conversion(uint32_t *gain, uint32_t *gain_lut,
 	uint32_t gain_num, uint32_t gain_temp, uint32_t conversion)
 {
@@ -308,6 +309,7 @@ static void camera_common_alloc_again(uint32_t port, uint32_t *a_gain)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static uint32_t camera_sys_sensor_gain_alloc(uint32_t port, uint32_t input,
 	uint32_t gain_sw)
 {
@@ -493,6 +495,7 @@ static struct sensor_ctrl_ops sensor_ops[] = {
 };
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void camera_sys_printk_disturing(sensor_tuning_data_t *turing_param)
 {
 	uint32_t i = 0;
@@ -565,6 +568,7 @@ static int32_t camera_sys_write(uint32_t port, uint32_t reg_addr,
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_sys_alloc_again(uint32_t port, uint32_t *a_gain)
 {
 	int32_t ret = 0;
@@ -594,6 +598,7 @@ int32_t camera_sys_alloc_again(uint32_t port, uint32_t *a_gain)
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_sys_alloc_dgain(uint32_t port, uint32_t *d_gain)
 {
 	int32_t ret = 0;
@@ -834,6 +839,7 @@ static int32_t camera_sys_set_dol3_line(uint32_t port, uint32_t gain_num,
 }
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t camera_sys_gain_line_process(uint32_t port, sensor_priv_t *priv_param,
 				uint32_t *a_gain, uint32_t *d_gain, uint32_t *a_line)
 {
@@ -866,6 +872,7 @@ static int32_t camera_sys_gain_line_process(uint32_t port, sensor_priv_t *priv_p
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t camera_sys_set_pwl_line(uint32_t port, uint32_t line_num,
 						uint32_t *input_line)
 {
@@ -1027,6 +1034,7 @@ static int32_t camera_sys_set_ex_gain_control(uint32_t port, sensor_priv_t *priv
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t camera_sys_set_param_hold(uint32_t port, uint32_t value)
 {
 	int32_t ret = 0;
@@ -1323,6 +1331,7 @@ int32_t camera_sys_tuning_set(uint32_t port, sensor_tuning_data_t *tuning_pram)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_sys_priv_set(uint32_t port, sensor_priv_t *priv_param)
 {
 	int32_t ret = 0;
@@ -1423,6 +1432,7 @@ int32_t camera_sys_get_param(uint32_t port, sensor_data_t *p_sensor_data)
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t camera_sys_set_awb_control(uint32_t port, sensor_priv_t *priv_param)
 {
 	int32_t ret = 0;
@@ -1556,6 +1566,7 @@ static int32_t camera_sys_set_awb_control(uint32_t port, sensor_priv_t *priv_par
 }
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_sys_priv_awb_set(uint32_t port, sensor_priv_t *priv_param)
 {
 	int32_t ret = 0;
@@ -1580,6 +1591,7 @@ int32_t camera_sys_priv_awb_set(uint32_t port, sensor_priv_t *priv_param)
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t write_register(uint32_t port, uint8_t *pdata, uint32_t setting_size)
 {
 	int32_t ret = 0;
@@ -1635,6 +1647,7 @@ static int32_t write_register(uint32_t port, uint8_t *pdata, uint32_t setting_si
 	return ret;
 }
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_sys_stream_on(uint32_t port)
 {
 	int32_t ret = 0;
@@ -1666,7 +1679,7 @@ int32_t camera_sys_stream_on(uint32_t port)
 		sen_debug(dev, "stream on sensor%d: size %d\n", port, setting_size);/*PRQA S 0685,1294*/
 		for (i = 0; i < setting_size; i += 2u) {
 			if (stream_on[i]) {
-				sen_debug(dev, " sensor%d on[%d]: 0x%x = 0x%x\n", port, i / 2,/*PRQA S 0685,1294*/
+				sen_debug(dev, " sensor%d on[%d]: 0x%x = 0x%x\n", port, i / 2U,/*PRQA S 0685,1294*/
 						stream_on[i], stream_on[i + 1u]);
 				if(data_length == 1u) {
 					buf[0] = (uint8_t)(stream_on[i + 1u] & 0xffu);
@@ -1696,6 +1709,7 @@ int32_t camera_sys_stream_on(uint32_t port)
 	return ret;
 }
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_sys_stream_off(uint32_t port)
 {
 	int32_t ret = 0;
@@ -1726,7 +1740,7 @@ int32_t camera_sys_stream_off(uint32_t port)
 		sen_debug(dev, "stream off sensor%d: size %d\n", port, setting_size);/*PRQA S 0685,1294*/
 		for(i = 0; i < setting_size; i += 2u) {
 			if (stream_off[i]) {
-				sen_debug(dev, " sensor%d off[%d]: 0x%x = 0x%x\n", port, i / 2,/*PRQA S 0685,1294*/
+				sen_debug(dev, " sensor%d off[%d]: 0x%x = 0x%x\n", port, i / 2U,/*PRQA S 0685,1294*/
 						stream_off[i], stream_off[i + 1u]);
 				if(data_length == 1u) {
 					buf[0] = (uint8_t)(stream_off[i + 1u] & 0xffu);

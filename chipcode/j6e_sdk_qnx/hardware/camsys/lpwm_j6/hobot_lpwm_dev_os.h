@@ -1,3 +1,7 @@
+
+#ifndef LPWM_DEV_OS_H
+#define LPWM_DEV_OS_H
+
 #ifdef __linux__
 #include <linux/pwm.h>
 #endif
@@ -14,3 +18,5 @@ struct osctx {
     uint32_t unused;
 #endif
 };
+
+#endif

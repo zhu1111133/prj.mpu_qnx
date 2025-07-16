@@ -41,9 +41,11 @@
 #include <sys/slog.h>
 #include <sys/slogcodes.h>
 #include <variant.h>
-
+#include <hw/dma.h>
 #include "externs.h"
+#define dma_addr_t _dma_addr_t
 #include "osal.h"
+#undef dma_addr_t
 
 #ifndef DEV_8250				/* Can be defined in variant.h to override default */
 typedef struct dev_8250 {
@@ -61,6 +63,13 @@ typedef struct dev_8250 {
 	uint32_t module_id;
 	bool disable_stl;
 	osal_spinlock_t dw8250_stl_spinlock;
+
+	serial_dma_t dma;
+	unsigned phy_port;
+	struct _pulse pulse;
+	int chid;
+	unsigned use_dma;
+
 } DEV_8250;
 #endif
 
@@ -77,6 +86,8 @@ struct dev_list {
 #define DEV_TX_FIFO_MASK     (0xFF)
 #define DEFAULT_TX_FIFO_SIZE (14)
 #define DEFAULT_RX_TRIG_LVL  (2)
+
+#define DEFAULT_NOT_USE_DMA (0)
 
 #define DEFAULT_CLK 1843200
 #define DEFAULT_DIV 16

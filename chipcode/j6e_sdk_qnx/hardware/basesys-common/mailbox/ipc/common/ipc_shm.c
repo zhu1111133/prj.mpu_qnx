@@ -135,7 +135,11 @@ struct ipc_shm_priv {
 	osal_mutex_t ins_shm_mutex;/**< instance shm mutex*/
 #endif
 };
-/* ipc shm private data */
+
+/**
+ * @global_var IPC shared memory private data
+ * @NO{S17E09C06}
+ */
 static struct ipc_shm_priv g_ipc_shm_priv_data[INS_ENABLE_NUM];
 
 void ipc_shm_mutex_init(void)
@@ -515,6 +519,7 @@ int32_t ipc_shm_resume_element(int32_t instance)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool_id,
 		uint64_t local_shm, uint64_t remote_shm,
 		uint64_t data_local_shm, uint64_t data_remote_shm,
@@ -592,6 +597,7 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t check_param_channel_init(struct ipc_shm_channel *chan, struct ipc_channel_info *chan_cfg)
 {
 	if (chan == NULL) {
@@ -683,6 +689,7 @@ static void ipc_buf_chan_match( struct ipc_ring *push_ring,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_shm_channel_init(int32_t instance, int32_t chan_id,
 		uint64_t local_shm, uint64_t remote_shm,
 		uint64_t data_local_shm, uint64_t data_remote_shm,
@@ -834,6 +841,8 @@ static uint32_t get_chan_data_memmap_size(int32_t instance, int32_t chan_id)
 	return size;
 }
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t init_instance_shm(int32_t instance,
 	struct ipc_instance_cfg *cfg)
 {
@@ -992,6 +1001,7 @@ static int32_t init_instance_shm(int32_t instance,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_init_instance(int32_t instance,
 	const struct ipc_instance_cfg *cfg)
 {
@@ -1133,6 +1143,7 @@ int32_t ipc_shm_free_instance(int32_t instance)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void *ipc_shm_acquire_buf(int32_t instance, int32_t chan_id, size_t size)
 {
 	struct ipc_shm_channel *chan;
@@ -1271,6 +1282,7 @@ static int16_t find_pool_for_buf(struct ipc_shm_channel *chan,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_release_buf(int32_t instance, int32_t chan_id, const void *buf)
 {
 	struct ipc_shm_channel *chan;
@@ -1358,6 +1370,7 @@ err:
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 {
 	struct ipc_shm_channel *chan;

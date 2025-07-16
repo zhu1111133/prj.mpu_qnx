@@ -34,9 +34,16 @@
 static int vio_mp_en = 0;
 static int g_debug_en = 1;
 
-
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(g_debug_en, int, 0644);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(vio_mp_en, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 osal_module_param_define(hobot_vio_common, MODULE_PARAM(g_debug_en), MODULE_PARAM(vio_mp_en));
 
 /**
@@ -182,12 +189,15 @@ static u32 hobot_vpf_manager_poll(struct file *devfile, struct poll_table_struct
 {
 	u32 ret = 0;
 	u64 flags = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 	resmgr_context_t *ctp = wait->ctp;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 	io_notify_t *msg = wait->msg;
 	struct vio_video_ctx *vctx;
 	struct vio_framemgr *framemgr;
 	osal_list_head_t *done_list;
 	int trig_flag = 0;
+	u32 trig_flag_u = 0;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 	vctx = (struct vio_video_ctx *)devfile->private_data;
@@ -202,12 +212,13 @@ static u32 hobot_vpf_manager_poll(struct file *devfile, struct poll_table_struct
 
 	if (osal_list_empty(done_list) == 0 || vctx->event == VIO_FRAME_DONE) {
 		vctx->event = VIO_FRAME_NONE;
-		trig_flag |= _NOTIFY_COND_INPUT;
+		trig_flag_u |= (u32)_NOTIFY_COND_INPUT;
+		trig_flag = (int)trig_flag_u;
 	}
 	vio_x_barrier_irqr(framemgr, flags);
 
-	ret = iofunc_notify(ctp, msg, vctx->done_wq.notify, trig_flag , NULL, NULL);
-	if (ret != -1) {
+	ret = (u32)iofunc_notify(ctp, msg, vctx->done_wq.notify, trig_flag , NULL, NULL);
+	if ((int)ret != -1) {
 		vio_err("[S%d][%s] %s: iofunc_notify ret %d\n", vctx->flow_id, vctx->name, __func__, ret);
 		return ret;
 	}
@@ -306,6 +317,7 @@ static u32 vpf_alloc_minor_number(struct hobot_vpf_dev *vpf_dev)
 	u32 minor_num = MAXIMUM_DEVICE;
 
 	osal_mutex_lock(&vpf_dev->mlock);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = 0; i < MINOR_NUM; i++) {
 		for (j = 0; j < MINOR_BITS; j++) {
 			if ((vpf_dev->minor[i] & ((u32)1u << j)) == 0u) {
@@ -349,6 +361,22 @@ static void vpf_free_minor_number(struct hobot_vpf_dev *vpf_dev, u32 minor_num)
 	osal_mutex_unlock(&vpf_dev->mlock);
 }
 
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Parse reset information from dts;
+ * @param[in] *vresource: point to struct vio_hw_resource instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 vpf_reset_control_get(struct vio_hw_resource *vresource)
 {
 	s32 ret = 0;
@@ -396,6 +424,21 @@ static s32 vpf_reset_control_get(struct vio_hw_resource *vresource)
 	return ret;
 }
 
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Request hw resource, ex: clock, power domain and reset;
+ * @param[in] *vdevice: point to struct vpf_device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static s32 vpf_request_hw_resource(struct vpf_device *vdevice)
 {
 	s32 ret = 0;
@@ -458,6 +501,21 @@ err_exit1:
 	return ret;
 }
 
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Free hw resource, ex: clock, power domain and reset;
+ * @param[in] *vdevice: point to struct vpf_device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void vpf_free_hw_resource(struct vpf_device *vdevice)
 {
 #if 1
@@ -506,6 +564,24 @@ static void vpf_device_release(struct device *dev)
 {
 }
 
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Create vpf sys node;
+ * @param[in] *vdevice: point to struct vpf_device instance;
+ * @param[in] vpf_dev: point to struct hobot_vpf_dev instance;
+ * @param[in] devno: char device number;
+ * @param[in] node_name: node name;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static s32 register_vpf_device(struct vpf_device *vdevice, struct hobot_vpf_dev *vpf_dev,
 	const dev_t devno, const char* node_name)
 {
@@ -545,6 +621,7 @@ static s32 register_vpf_device(struct vpf_device *vdevice, struct hobot_vpf_dev 
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],  ## violation reason SYSSW_V_8.5_00
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],  ## violation reason SYSSW_V_8.6_00
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_03
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_register_device_node(const char *node_name, struct vpf_device *vdevice)
 {
 	s32 ret;
@@ -713,6 +790,22 @@ static struct camsys_interface_ops g_camsys_cops = {
 	.cam_clk_set_rate = empty_camsys_clk_set_rate,
 };
 
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Initialize vpf device;
+ * @param[in] *vdevice: point to struct vpf_device instance;
+ * @param[in] vpf_dev: point to struct hobot_vpf_dev instance;
+ * @param[in] name: node name;
+ * @retval None
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void init_vpf_device(struct vpf_device *vdevice, struct hobot_vpf_dev *vpf_dev, const char* name)
 {
 	vdevice->osdev.minor = 0;
@@ -747,7 +840,9 @@ static int32_t hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 	struct device *dev;
 	struct kobject *kobj;
 #endif
-	vpf_dev->osdev.devno = MKDEV(0, vpf_alloc_minor_number(vpf_dev));
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	vpf_dev->osdev.devno = MKDEV(0U, vpf_alloc_minor_number(vpf_dev));
+	vpf_dev->osdev.vpf_cdev.pool_attr.hi_water = 1U;
 	snprintf(name, sizeof(name), "flow");
 	ret = qnx_drv_register_ops_unlocked(&vpf_dev->osdev.vpf_cdev, name, vpf_dev->osdev.devno, &hobot_vpf_manager_fops);
 	if (ret != 0) {
@@ -772,7 +867,21 @@ static int32_t hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 	return 0;
 }
 
-
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief: vpf manager init;
+ * @param[in] ;
+ * @retval "!= NULL": success
+ * @retval "= NULL": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04  used by other module
 static struct hobot_vpf_dev *vpf_manager_init(void)
 {
@@ -819,7 +928,20 @@ static struct hobot_vpf_dev *vpf_manager_init(void)
 	return vpf_dev;
 }
 
-
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief: the vpf thread of driver process;
+ * @param[in] arg: thread input context parameter;
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 void *vpf_thread(void *arg)
 {
 	struct hobot_vpf_dev *vpf;

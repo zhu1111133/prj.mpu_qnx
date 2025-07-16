@@ -44,6 +44,7 @@
  *
  * If reldump_en is true, we can dump i2c msgs real-time by hobot_j6i2c_msgs_rel_dump
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void hobot_j6i2c_msgs_rel_dump(hobot_j6i2c_t *dev, uint8_t err_reldump_flag)
 {
 	uint16_t len, addr, flags;
@@ -57,10 +58,10 @@ void hobot_j6i2c_msgs_rel_dump(hobot_j6i2c_t *dev, uint8_t err_reldump_flag)
 
 	if (dev->whitelist_low != 0U || dev->whitelist_high != 0U) {
 		if (dev->msgs[I2C_FIRST_MSE].addr < I2C_LOW_ADDR_LIMIT) {
-			if (!(BIT(dev->msgs[I2C_FIRST_MSE].addr) & dev->whitelist_low))
+			if (!((BIT(dev->msgs[I2C_FIRST_MSE].addr) & dev->whitelist_low) != 0U))
 				return;
 		} else {
-			if (!(BIT(dev->msgs[I2C_FIRST_MSE].addr - I2C_LOW_ADDR_LIMIT) & dev->whitelist_high))
+			if (!((BIT(dev->msgs[I2C_FIRST_MSE].addr - I2C_LOW_ADDR_LIMIT) & dev->whitelist_high) != 0U))
 				return;
 		}
 	}
@@ -97,13 +98,42 @@ static uint32_t hobot_j6i2c_debug_read(hobot_j6i2c_t *dev, unsigned int reg)
 /**
  * hobot_j6i2c_show_regs - dump regs
  */
-static ssize_t hobot_j6i2c_show_regs(struct file *file, char __user *user_buf, size_t count, loff_t *ppos)
+static ssize_t hobot_j6i2c_show_regs(struct file *file_, char __user *user_buf, size_t count, loff_t *ppos)
 {
-	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
 	char *buf;
 	size_t len = 0;
 	ssize_t ret;
 
+	typedef struct {
+		const char *name;
+		uint32_t address;
+	} RegisterInfo;
+
+	RegisterInfo registers[] = {
+		{"CON: \t\t0x%08x\n", DW_IC_CON},
+		{"SAR: \t\t0x%08x\n", DW_IC_SAR},
+		{"DATA_CMD: \t0x%08x\n", DW_IC_DATA_CMD},
+		{"INTR_STAT: \t0x%08x\n", DW_IC_INTR_STAT},
+		{"INTR_MASK: \t0x%08x\n", DW_IC_INTR_MASK},
+		{"RX_TL: \t\t0x%08x\n", DW_IC_RX_TL},
+		{"TX_TL: \t\t0x%08x\n", DW_IC_TX_TL},
+		{"STATUS: \t0x%08x\n", DW_IC_STATUS},
+		{"TXFLR: \t\t0x%08x\n", DW_IC_TXFLR},
+		{"RXFLR: \t\t0x%08x\n", DW_IC_RXFLR},
+		{"SDA_HOLD: \t0x%08x\n", DW_IC_SDA_HOLD},
+		{"TX_ABRT: \t0x%08x\n", DW_IC_TX_ABRT_SOURCE},
+		{"EN_STATUS: \t0x%08x\n", DW_IC_ENABLE_STATUS},
+		{"CLR_RESTA: \t0x%08x\n", DW_IC_CLR_RESTART_DET},
+		{"PARAM: \t\t0x%08x\n", DW_IC_COMP_PARAM_1},
+		{"VERSION: \t0x%08x\n", DW_IC_COMP_VERSION},
+		{"TYPE: \t\t0x%08x\n", DW_IC_COMP_TYPE}
+	};
+
+	size_t num_registers = (sizeof(registers) / sizeof(registers[0]));
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	buf = (char *)osal_calloc(I2C_REGS_BUFSIZE, 1);
 	if (buf == NULL) {
 		dev_err(dev, "kzalloc failed\n");
@@ -112,40 +142,13 @@ static ssize_t hobot_j6i2c_show_regs(struct file *file, char __user *user_buf, s
 
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "i2c%d registers:\n", dev->bus_num);
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "=================================\n");
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"CON: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_CON));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"SAR: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_SAR));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"DATA_CMD: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_DATA_CMD));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"INTR_STAT: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_INTR_STAT));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"INTR_MASK: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_INTR_MASK));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"RX_TL: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_RX_TL));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"TX_TL: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_TX_TL));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"STATUS: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_STATUS));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"TXFLR: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_TXFLR));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"RXFLR: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_RXFLR));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"SDA_HOLD: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_SDA_HOLD));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"TX_ABRT: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_TX_ABRT_SOURCE));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"EN_STATUS: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_ENABLE_STATUS));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"CLR_RESTA: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_CLR_RESTART_DET));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"PARAM: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_COMP_PARAM_1));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"VERSION: \t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_COMP_VERSION));
-	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
-			"TYPE: \t\t0x%08x\n", hobot_j6i2c_debug_read(dev, DW_IC_COMP_TYPE));
+
+	for (size_t i = 0; i < num_registers; i++)
+	{
+		len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
+		registers[i].name, hobot_j6i2c_debug_read(dev, registers[i].address));
+	}
+
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "=================================\n");
 	pr_info("final len: %d\n", (unsigned int)len);
 
@@ -155,6 +158,7 @@ static ssize_t hobot_j6i2c_show_regs(struct file *file, char __user *user_buf, s
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations hobot_j6i2c_regs_ops = {
 	.owner		= THIS_MODULE,
 	.open		= simple_open,
@@ -167,14 +171,16 @@ static const struct file_operations hobot_j6i2c_regs_ops = {
  *
  * If reldump_en is true, reldump is enable
  */
-static ssize_t hobot_j6i2c_get_reldump_en(struct file *file,
+static ssize_t hobot_j6i2c_get_reldump_en(struct file *file_,
 		char __user *user_buf, size_t count, loff_t *ppos)
 {
-	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
 	char *buf;
 	size_t len = 0;
 	ssize_t ret;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	buf = (char *)osal_calloc(I2C_DUMP_BUFSIZE, 1);
 	if (buf == NULL) {
 		dev_err(dev, "kzalloc failed\n");
@@ -195,10 +201,11 @@ static ssize_t hobot_j6i2c_get_reldump_en(struct file *file,
  *
  * If reldump_en is true, reldump is enable
  */
-static ssize_t hobot_j6i2c_set_reldump_en(struct file *file,
+static ssize_t hobot_j6i2c_set_reldump_en(struct file *file_,
 		const char __user *buf, size_t len, loff_t *ppos)
 {
-	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
 	int32_t ret;
 
 	//ret = kstrtouint_from_user(buf, len, I2C_FLAGS_SIZE, (unsigned int *)&dev->reldump_en);
@@ -211,6 +218,7 @@ static ssize_t hobot_j6i2c_set_reldump_en(struct file *file,
 	return (ssize_t)len;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations hobot_j6i2c_reldump_en_ops = {
 	.owner		= THIS_MODULE,
 	.open		= simple_open,
@@ -224,14 +232,16 @@ static const struct file_operations hobot_j6i2c_reldump_en_ops = {
  *
  * If fifodump_en is true, fifodump is enable
  */
-static ssize_t hobot_j6i2c_get_fifodump_en(struct file *file,
+static ssize_t hobot_j6i2c_get_fifodump_en(struct file *file_,
 		char __user *user_buf, size_t count, loff_t *ppos)
 {
-    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
     char *buf;
     size_t len = 0;
     ssize_t ret;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     buf = (char *)osal_calloc(I2C_DUMP_BUFSIZE, 1);
 	memset(buf, 0, I2C_DUMP_BUFSIZE);
     if (buf == NULL) {
@@ -253,10 +263,11 @@ static ssize_t hobot_j6i2c_get_fifodump_en(struct file *file,
  *
  * If fifodump_en is true, fifodump is enable
  */
-static ssize_t hobot_j6i2c_set_fifodump_en(struct file *file,
+static ssize_t hobot_j6i2c_set_fifodump_en(struct file *file_,
         const char __user *buf, size_t len, loff_t *ppos)
 {
-    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
     int32_t ret;
 	int32_t tmp_fifodump_flag = 0;
     //ret = kstrtouint_from_user(buf, len, I2C_FLAGS_SIZE, (unsigned int *)&tmp_fifodump_flag);
@@ -273,7 +284,7 @@ static ssize_t hobot_j6i2c_set_fifodump_en(struct file *file,
 		mtx_unlock(&dev->kfifo_mutex);
 	} else {
 		if (dev->fifodump_en == 0) {
-			ret = osal_fifo_alloc(&dev->msgs_kfifo, I2C_DEBUG_KFIFO_SIZE, OSAL_KMALLOC_KERNEL);
+			ret = osal_fifo_alloc(&dev->msgs_kfifo, (uint32_t)I2C_DEBUG_KFIFO_SIZE, OSAL_KMALLOC_KERNEL);
 			//smp_mb();
 			if (ret != 0) {
 				dev_err(dev, "fifodump enable failed! nomem for fifo\n");
@@ -286,6 +297,7 @@ static ssize_t hobot_j6i2c_set_fifodump_en(struct file *file,
     return (ssize_t)len;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations hobot_j6i2c_fifodump_en_ops = {
     .owner      = THIS_MODULE,
     .open       = simple_open,
@@ -294,83 +306,108 @@ static const struct file_operations hobot_j6i2c_fifodump_en_ops = {
    //.llseek     = default_llseek,
 };
 
-/**
- * hobot_j6i2c_msgs_fifo_in - msgs fifo in
- */
-void hobot_j6i2c_msgs_fifo_in(hobot_j6i2c_t *dev)
-{
-	int32_t i;
-	uint16_t ret;
-	uint32_t msgs_len;
-	struct i2c_debug_msgs_head msgs_head = {0};
+
+static bool hobot_j6i2c_msgs_fifo_in_check(hobot_j6i2c_t *dev){
 
 	if (dev->fifodump_en == 0 || dev->msgs[I2C_FIRST_MSE].addr >= I2C_MAX_ADDR_NUM)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 
 	if (dev->whitelist_low != 0U || dev->whitelist_high != 0U) {
-		if (dev->msgs[I2C_FIRST_MSE].addr < I2C_LOW_ADDR_LIMIT) {
-			if (!(BIT(dev->msgs[I2C_FIRST_MSE].addr) & dev->whitelist_low))
+		if (dev->msgs[I2C_FIRST_MSE].addr < I2C_LOW_ADDR_LIMIT
+		&& !((BIT(dev->msgs[I2C_FIRST_MSE].addr) & dev->whitelist_low) != 0ul)) {
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto out;
-		} else {
-			if (!(BIT(dev->msgs[I2C_FIRST_MSE].addr - I2C_LOW_ADDR_LIMIT) & dev->whitelist_high))
+		}
+		if (dev->msgs[I2C_FIRST_MSE].addr >= I2C_LOW_ADDR_LIMIT
+			&& !((BIT(dev->msgs[I2C_FIRST_MSE].addr - I2C_LOW_ADDR_LIMIT) & dev->whitelist_high) != 0ul)) {
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto out;
 		}
 	}
+	return true;
+out:
+	return false;
+}
 
-	msgs_head.msgs_len = sizeof(struct i2c_debug_msgs_head) + sizeof(struct i2c_msg) * dev->msgs_num;
+static bool hobot_j6i2c_msgs_fifo_in_deal_msg(hobot_j6i2c_t *dev,struct i2c_debug_msgs_head *msgs_head,uint32_t *msgs_len) {
+	uint16_t ret = 0;
+
+	/* overwrite */
+	while (osal_fifo_avail(&dev->msgs_kfifo) < msgs_head->msgs_len) {
+		ret = (uint16_t)osal_fifo_out_peek(&dev->msgs_kfifo, msgs_len, I2C_MSG_KFIFO_COUNT);
+		if (ret == (uint16_t)0) {
+			dev_err(dev, "msgs out peek error!\n");/*  */
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto fifo_err;
+		}
+
+		osal_fifo_skip_n(&dev->msgs_kfifo, *msgs_len);
+	}
+	if (osal_fifo_in(&dev->msgs_kfifo,  msgs_head, (uint32_t)sizeof(struct i2c_debug_msgs_head)) == (uint32_t)0){
+			dev_err(dev, "msgs fifo in error!\n");
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto fifo_err;
+	}
+
+
+	/* msgs fifo in */
+	for (int i = 0; i < dev->msgs_num; i++) {
+		if (osal_fifo_in(&dev->msgs_kfifo, &(dev->msgs[i]), (uint32_t)sizeof(struct i2c_msg)) == (uint32_t)0
+		|| osal_fifo_in(&dev->msgs_kfifo, dev->msgs[i].buf, dev->msgs[i].len) == (uint32_t)0) {
+			dev_err(dev, "msgs fifo in error!\n");
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto fifo_err;
+		}
+	}
+	return false;
+fifo_err:
+	return true;
+}
+
+/**
+ * hobot_j6i2c_msgs_fifo_in - msgs fifo in
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+void hobot_j6i2c_msgs_fifo_in(hobot_j6i2c_t *dev)
+{
+	int32_t i;
+	uint32_t msgs_len;
+	struct i2c_debug_msgs_head msgs_head = {0};
+
+
+	if(!hobot_j6i2c_msgs_fifo_in_check(dev)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto out;
+	}
+
+	msgs_head.msgs_len = (uint32_t)sizeof(struct i2c_debug_msgs_head) + (uint32_t)sizeof(struct i2c_msg) * (uint32_t)dev->msgs_num;
 	for (i = 0; i < dev->msgs_num; i++)
 		msgs_head.msgs_len += dev->msgs[i].len;
 
 	if (msgs_head.msgs_len > I2C_DEBUG_KFIFO_SIZE) {
 		dev_warn(dev, "msgs frame len exceeds debug fifo size!\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 	}
 
 	/* msgs head init */
-	msgs_head.timestamp = osal_time_get_ns()/I2C_MSG_INIT_DIV;
+	msgs_head.timestamp = (ktime_t)osal_time_get_ns()/(ktime_t)I2C_MSG_INIT_DIV;
 	msgs_head.msgs_num = dev->msgs_num;
 	msgs_head.msg_err = dev->msg_err;
 	msgs_head.cmd_err = dev->cmd_err;
 	msgs_head.abort_source = dev->abort_source;
 
 	mtx_lock(&dev->kfifo_mutex);
-	if (osal_fifo_initialized(&dev->msgs_kfifo) == 0U) {
+	if (osal_fifo_initialized(&dev->msgs_kfifo) == false) {
 		dev_dbg(dev, "kfifo no init!\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fifo_no_init;
 	}
 
-	/* overwrite */
-	while (osal_fifo_avail(&dev->msgs_kfifo) < msgs_head.msgs_len) {
-		ret = osal_fifo_out_peek(&dev->msgs_kfifo, &msgs_len, I2C_MSG_KFIFO_COUNT);
-		if (ret == 0) {
-			dev_err(dev, "msgs out peek error!\n");/*  */
-			goto fifo_err;
-		}
-
-		osal_fifo_skip_n(&dev->msgs_kfifo, msgs_len);
-	}
-
-	/* msgs head fifo in */
-	ret = osal_fifo_in(&dev->msgs_kfifo,  &msgs_head, sizeof(struct i2c_debug_msgs_head));
-	if (ret == 0) {
-		dev_err(dev, "msgs head fifo in error!\n");
+	if (hobot_j6i2c_msgs_fifo_in_deal_msg(dev,&msgs_head,&msgs_len))
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fifo_err;
-	}
-
-	/* msgs fifo in */
-	for (i = 0; i < dev->msgs_num; i++) {
-		ret = osal_fifo_in(&dev->msgs_kfifo, &(dev->msgs[i]), sizeof(struct i2c_msg));
-		if (ret == 0) {
-			dev_err(dev, "msgs fifo in error!\n");
-			goto fifo_err;
-		}
-
-		ret = osal_fifo_in(&dev->msgs_kfifo, dev->msgs[i].buf, dev->msgs[i].len);
-		if (ret == 0) {
-			dev_err(dev, "msgs fifo in error!\n");
-			goto fifo_err;
-		}
-	}
 
 	mtx_unlock(&dev->kfifo_mutex);
 	return;
@@ -383,17 +420,53 @@ out:
 	return;
 }
 
+static void hobot_j6i2c_msgs_fifo_dump_dealmsgs(hobot_j6i2c_t *dev, struct i2c_debug_msgs_head *msgs_head,
+		char *tmp_format_buf,size_t *tmp_format_buf_len)
+{
+	if (msgs_head->abort_source != 0U || msgs_head->msg_err != 0 || msgs_head->cmd_err != 0U) {
+			*tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[*tmp_format_buf_len], \
+				I2C_DEBUG_FORMAT_BUF_SIZE - *tmp_format_buf_len, \
+				"=b[%d]-t[%lu.%06lu]-n[%d]-me[%d]-ce[%d]-ae[0x%02x]=\n", \
+				dev->bus_num, msgs_head->timestamp/(int64_t)I2C_MSG_CAL_DIV, msgs_head->timestamp%(int64_t)I2C_MSG_CAL_DIV, \
+				msgs_head->msgs_num, msgs_head->msg_err, msgs_head->cmd_err, msgs_head->abort_source);
+		} else {
+			*tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[*tmp_format_buf_len], \
+				I2C_DEBUG_FORMAT_BUF_SIZE - *tmp_format_buf_len, \
+				"=b[%d]-t[%lu.%06lu]-n[%d]=\n", \
+				dev->bus_num, msgs_head->timestamp/(int64_t)I2C_MSG_CAL_DIV, msgs_head->timestamp%(int64_t)I2C_MSG_CAL_DIV, \
+				msgs_head->msgs_num);
+		}
+}
+
+static void hobot_j6i2c_msgs_fifo_dump_dealmsgslen(struct i2c_msg *msg,
+			char *tmp_msg_buf, char *tmp_format_buf, size_t *tmp_format_buf_len, size_t i)
+{
+	*tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[*tmp_format_buf_len], \
+				I2C_DEBUG_FORMAT_BUF_SIZE - *tmp_format_buf_len, \
+				"m[%ld]-a[0x%02x]-f[0x%1x]:", i, msg->addr, msg->flags);
+
+	for (uint16_t j = 0; j < msg->len && j < (u16)I2C_DUMP_ROWNUM; j++) {
+		*tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[*tmp_format_buf_len], \
+			I2C_DEBUG_FORMAT_BUF_SIZE - *tmp_format_buf_len, "0x%02x ", tmp_msg_buf[j]);
+	}
+
+	*tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[*tmp_format_buf_len], \
+		I2C_DEBUG_FORMAT_BUF_SIZE - *tmp_format_buf_len, "\n");
+
+}
+
 /**
  * hobot_j6i2c_msgs_fifo_dump - dump msgs fifo
  */
-static ssize_t hobot_j6i2c_msgs_fifo_dump(struct file *file,
+static ssize_t hobot_j6i2c_msgs_fifo_dump(struct file *file_,
 		char __user *user_buf, size_t count, loff_t *ppos)
 {
 #define FIFODUMP_DISABLE_INFO "fifodump is disable"
 
-    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
 	ssize_t ret = 0;
-	size_t i, j;
+	size_t i;
 
 	char *tmp_fifo_buf;
     size_t tmp_fifo_len = 0;
@@ -408,40 +481,48 @@ static ssize_t hobot_j6i2c_msgs_fifo_dump(struct file *file,
 
 	if (dev->fifodump_en == 0) {
 		ret = simple_read_from_buffer((void *)user_buf, count, ppos,
-			FIFODUMP_DISABLE_INFO "\n", sizeof(FIFODUMP_DISABLE_INFO) + 1);
+			FIFODUMP_DISABLE_INFO "\n", sizeof(FIFODUMP_DISABLE_INFO) + 1ul);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	tmp_fifo_len = osal_fifo_len(&dev->msgs_kfifo);
 	if (tmp_fifo_len == 0U) {
 		dev_dbg(dev, "debug fifo is empty\n");
 		ret = 0;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     tmp_fifo_buf = (char *)osal_calloc(I2C_DEBUG_KFIFO_SIZE, 1);
 	memset(tmp_fifo_buf, 0, I2C_DEBUG_KFIFO_SIZE);
     if (tmp_fifo_buf == NULL) {
         dev_err(dev, "failed to allocate memory\n");
 		ret = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto tmp_fifo_buf_nomem;
     }
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	tmp_format_buf = (char *)osal_calloc(I2C_DEBUG_FORMAT_BUF_SIZE, 1);
 	memset(tmp_format_buf, 0, I2C_DEBUG_FORMAT_BUF_SIZE);
     if (tmp_format_buf == NULL) {
         dev_err(dev, "failed to allocate memory\n");
         ret = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto tmp_format_buf_nomem;
     }
 
 	/* get msgs from fifo */
 	mtx_lock(&dev->kfifo_mutex);
-	ret = osal_fifo_out_peek(&dev->msgs_kfifo, tmp_fifo_buf, tmp_fifo_len);
+	ssize_t ret1 = (ssize_t)osal_fifo_out_peek(&dev->msgs_kfifo, tmp_fifo_buf, (uint32_t)tmp_fifo_len);
 	mtx_unlock(&dev->kfifo_mutex);
-	if (ret == 0) {
+	if (ret1 == 0) {
 		dev_err(dev, "debug fifo out failed\n");
 		ret = -EPERM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fifo_out_failed;
 	}
 
@@ -457,38 +538,17 @@ static ssize_t hobot_j6i2c_msgs_fifo_dump(struct file *file,
 
 		/* format msgs head */
 		cur_fifo_ptr += sizeof(struct i2c_debug_msgs_head);
-		if (msgs_head->abort_source != 0U || msgs_head->msg_err != 0 || msgs_head->cmd_err != 0U) {
-			tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[tmp_format_buf_len], \
-				I2C_DEBUG_FORMAT_BUF_SIZE - tmp_format_buf_len, \
-				"=b[%d]-t[%llu.%06llu]-n[%d]-me[%d]-ce[%d]-ae[0x%02x]=\n", \
-				dev->bus_num, msgs_head->timestamp/I2C_MSG_CAL_DIV, msgs_head->timestamp%I2C_MSG_CAL_DIV, \
-				msgs_head->msgs_num, msgs_head->msg_err, msgs_head->cmd_err, msgs_head->abort_source);
-		} else {
-			tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[tmp_format_buf_len], \
-				I2C_DEBUG_FORMAT_BUF_SIZE - tmp_format_buf_len, \
-				"=b[%d]-t[%llu.%06llu]-n[%d]=\n", \
-				dev->bus_num, msgs_head->timestamp/I2C_MSG_CAL_DIV, msgs_head->timestamp%I2C_MSG_CAL_DIV, \
-				msgs_head->msgs_num);
-		}
+		hobot_j6i2c_msgs_fifo_dump_dealmsgs(dev, msgs_head, tmp_format_buf,
+								&tmp_format_buf_len);
 
 		/* format msgs */
-		for (i = 0; i < msgs_head->msgs_num; i++) {
+		for (i = 0; i < (size_t)msgs_head->msgs_num; i++) {
 			msg = (struct i2c_msg *)&tmp_fifo_buf[cur_fifo_ptr];
 			cur_fifo_ptr += sizeof(struct i2c_msg);
 			tmp_msg_buf = (char *)&tmp_fifo_buf[cur_fifo_ptr];
 			cur_fifo_ptr += msg->len;
-
-			tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[tmp_format_buf_len], \
-				I2C_DEBUG_FORMAT_BUF_SIZE - tmp_format_buf_len, \
-				"m[%ld]-a[0x%02x]-f[0x%1x]:", i, msg->addr, msg->flags);
-
-			for (j = 0; j < msg->len && j < (u16)I2C_DUMP_ROWNUM; j++) {
-				tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[tmp_format_buf_len], \
-					I2C_DEBUG_FORMAT_BUF_SIZE - tmp_format_buf_len, "0x%02x ", tmp_msg_buf[j]);
-			}
-
-			tmp_format_buf_len += (size_t)snprintf(&tmp_format_buf[tmp_format_buf_len], \
-				I2C_DEBUG_FORMAT_BUF_SIZE - tmp_format_buf_len, "\n");
+			hobot_j6i2c_msgs_fifo_dump_dealmsgslen(msg, tmp_msg_buf, tmp_format_buf,
+								&tmp_format_buf_len, i);
 		}
 	}
 
@@ -500,6 +560,7 @@ fifo_out_failed:
 tmp_format_buf_nomem:
 	osal_free((void *)tmp_fifo_buf);
 tmp_fifo_buf_nomem:
+	return ret;
 out:
 
     return ret;
@@ -508,12 +569,13 @@ out:
 /**
  * hobot_j6i2c_fifo_dump_test - useless
  */
-static ssize_t hobot_j6i2c_fifo_dump_test(struct file *file,
+static ssize_t hobot_j6i2c_fifo_dump_test(struct file *file_,
         const char __user *buf, size_t len, loff_t *ppos)
 {
     return (ssize_t)len;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations hobot_j6i2c_fifodump_ops = {
     .owner      = THIS_MODULE,
     .open       = simple_open,
@@ -525,33 +587,35 @@ static const struct file_operations hobot_j6i2c_fifodump_ops = {
 /**
  * hobot_j6i2c_get_whitelist
  */
-static ssize_t hobot_j6i2c_get_whitelist(struct file *file,
+static ssize_t hobot_j6i2c_get_whitelist(struct file *file_,
 		char __user *user_buf, size_t count, loff_t *ppos)
 {
-    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
     char *buf;
     uint16_t i;
 	size_t len = 0;
     ssize_t ret;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     buf = (char *)osal_calloc(I2C_ADDR_BUFSIZE, 1);
     if (buf == NULL) {
         dev_err(dev, "failed to allocate memory\n");
         return 0;
     }
 
-	if (dev->whitelist_low == 0 && dev->whitelist_high == 0) {
+	if (dev->whitelist_low == 0ul && dev->whitelist_high == 0ul) {
 		len = (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "whitelist is disable!");
 	} else {
 		len += (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "whitelist: ");
-		if (dev->whitelist_low != 0 ) {
+		if (dev->whitelist_low != 0ul ) {
 			for (i = 0; i < I2C_LOW_ADDR_LIMIT; i++) {
 				if (BIT(i) & dev->whitelist_low)
 					len += (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "%02x ", i);
 			}
 		}
 
-		if (dev->whitelist_high != 0 ) {
+		if (dev->whitelist_high != 0ul ) {
 			for (i = 0; i < I2C_LOW_ADDR_LIMIT; i++) {
 				if (BIT(i) & dev->whitelist_high)
 					len += (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "%02x ", i + I2C_LOW_ADDR_LIMIT);
@@ -567,79 +631,8 @@ static ssize_t hobot_j6i2c_get_whitelist(struct file *file,
     return ret;
 }
 
-/**
- * hobot_j6i2c_set_whitelist
- */
-static ssize_t hobot_j6i2c_set_whitelist(struct file *file,
-        const char __user *buf, size_t len, loff_t *ppos)
-{
-    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file->private_data;
-    int32_t ret = len;
-	uint16_t addr_count = 0;
-	uint16_t addr_max_count;
-	char *whitelist_str;
-	uint8_t *whitelist_addr_array;
-	uint8_t *token;
-	char *whitelist_str_tmp;
-
-	addr_max_count = len / 3;
-
-	if (addr_max_count > (I2C_MAX_ADDR_NUM - 1)) {
-		dev_err(dev, "whitelist address error!\n");
-		ret = -EINVAL;
-		goto whitelist_addr_err;
-	}
-
-	whitelist_str = osal_calloc(len, 1);
-	if (whitelist_str == NULL) {
-		dev_err(dev, "failed to allocate memory!\n");
-		ret = -ENOMEM;
-		goto whitelist_str_nomem;
-	}
-
-	whitelist_addr_array = osal_calloc(addr_max_count, 1);
-	if (whitelist_addr_array == NULL) {
-		dev_err(dev, "failed to allocate memory!\n");
-		ret = -ENOMEM;
-		goto whitelist_addr_array_nomem;
-	}
-
-	if (osal_copy_to_app(whitelist_str, buf, len)) {
-		ret = -EFAULT;
-		dev_err(dev, "failed to copy whitelist from user space!\n");
-		goto out;
-	}
-	whitelist_str_tmp = whitelist_str;
-	whitelist_str_tmp[len - 1] = '\0';
-	token = (uint8_t *)strsep(&whitelist_str_tmp, " ");
-
-	if (token != NULL && len == 2 && token[0] == '0') {
-		dev->whitelist_low = 0;
-		dev->whitelist_high = 0;
-		ret = len;
-		goto out;
-	}
-
-	while (token != NULL && addr_count < addr_max_count) {
-		if (kstrtou8((char *)token, I2C_TRANS_BASE, &whitelist_addr_array[addr_count]) != 0) {
-			dev_err(dev, "whitelist address error!\n");
-			ret = -EINVAL;
-			goto out;
-		}
-		if (whitelist_addr_array[addr_count] >= I2C_MAX_ADDR_NUM) {
-			dev_err(dev, "whitelist address error!\n");
-			ret = -EINVAL;
-			goto out;
-		}
-		token = (uint8_t *)strsep(&whitelist_str_tmp, " ");
-		addr_count++;
-	}
-
-	if (token != NULL || addr_count != addr_max_count) {
-		dev_err(dev, "whitelist address error\n");
-		ret = -EINVAL;
-		goto out;
-	}
+static void hobot_j6i2c_set_whitelist_set(hobot_j6i2c_t *dev,uint8_t *whitelist_addr_array,
+		uint16_t addr_count,uint16_t addr_max_count){
 
 	dev->whitelist_low = 0;
 	dev->whitelist_high = 0;
@@ -652,17 +645,103 @@ static ssize_t hobot_j6i2c_set_whitelist(struct file *file,
 		}
 	}
 
-	ret = len;
+}
+
+/**
+ * hobot_j6i2c_set_whitelist
+ */
+static ssize_t hobot_j6i2c_set_whitelist(struct file *file_,
+        const char __user *buf, size_t len, loff_t *ppos)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
+    int32_t ret = (int32_t)len;
+	uint16_t addr_count = 0;
+	uint16_t addr_max_count;
+	char *whitelist_str;
+	uint8_t *whitelist_addr_array;
+	uint8_t *token;
+	char *whitelist_str_tmp;
+
+	addr_max_count = (uint16_t)len / (uint16_t)3;
+
+	if (addr_max_count > (I2C_MAX_ADDR_NUM - 1ul)) {
+		dev_err(dev, "whitelist address error!\n");
+		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto whitelist_addr_err;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	whitelist_str = osal_calloc(len, 1);
+	if (whitelist_str == NULL) {
+		dev_err(dev, "failed to allocate memory!\n");
+		ret = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto whitelist_str_nomem;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	whitelist_addr_array = osal_calloc(addr_max_count, 1);
+	if (whitelist_addr_array == NULL) {
+		dev_err(dev, "failed to allocate memory!\n");
+		ret = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto whitelist_addr_array_nomem;
+	}
+
+	if (osal_copy_to_app(whitelist_str, buf, len)) {
+		ret = -EFAULT;
+		dev_err(dev, "failed to copy whitelist from user space!\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto out;
+	}
+	whitelist_str_tmp = whitelist_str;
+	whitelist_str_tmp[len - 1ul] = '\0';
+	token = (uint8_t *)strsep(&whitelist_str_tmp, " ");
+
+	if (token != NULL && len == 2ul && token[0] == (uint8_t)'0') {
+		dev->whitelist_low = 0;
+		dev->whitelist_high = 0;
+		ret = (int32_t)len;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto out;
+	}
+
+	while (token != NULL && addr_count < addr_max_count) {
+		if (kstrtou8((char *)token, I2C_TRANS_BASE, &whitelist_addr_array[addr_count]) != 0
+		|| whitelist_addr_array[addr_count] >= I2C_MAX_ADDR_NUM) {
+			dev_err(dev, "whitelist address error!\n");
+			ret = -EINVAL;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto out;
+		}
+		token = (uint8_t *)strsep(&whitelist_str_tmp, " ");
+		addr_count++;
+	}
+
+	if (token != NULL || addr_count != addr_max_count) {
+		dev_err(dev, "whitelist address error\n");
+		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto out;
+	}
+
+	hobot_j6i2c_set_whitelist_set(dev,whitelist_addr_array,addr_count,addr_max_count);
+
+	ret = (int32_t)len;
 
 out:
 	osal_free((void *)whitelist_addr_array);
 whitelist_addr_array_nomem:
 	osal_free((void* )whitelist_str);
 whitelist_str_nomem:
+	return ret;
 whitelist_addr_err:
     return ret;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations hobot_j6i2c_whitelist_ops = {
     .owner      = THIS_MODULE,
     .open       = simple_open,
@@ -670,6 +749,22 @@ static const struct file_operations hobot_j6i2c_whitelist_ops = {
     .write      = hobot_j6i2c_set_whitelist,
     //.llseek     = default_llseek,
 };
+
+static bool hobot_j6i2c_debugfs_init_check(struct dentry  **file_,hobot_j6i2c_t *dev,const char * format,
+		const struct file_operations *fops,int32_t *ret){
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_1
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_1
+	*file_ = debugfs_create_file(format, (unsigned short)S_IFREG | S_IRUGO,
+			dev->debugfs, (void *)dev,fops);
+	if (IS_ERR((const void *)file_)) {
+		dev_err(dev, "create file[%s] failed\n",format);
+		*ret = (s32)PTR_ERR((const void *)file_);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return true;
+	}
+	return false;
+}
+
 
 /**
  * hobot_j6i2c_debugfs_init
@@ -679,7 +774,7 @@ int32_t hobot_j6i2c_debugfs_init(hobot_j6i2c_t *dev)
 {
 #define NAME_LEN	(32u)
 
-	struct dentry  *file;
+	struct dentry  *file_;
 	char name[NAME_LEN];
 	int32_t ret;
 
@@ -691,50 +786,41 @@ int32_t hobot_j6i2c_debugfs_init(hobot_j6i2c_t *dev)
 		return (s32)PTR_ERR((const void *)dev->debugfs);
 	}
 
-	file = debugfs_create_file("registers", S_IFREG | S_IRUGO,
-			dev->debugfs, (void *)dev, &hobot_j6i2c_regs_ops);
-	if (IS_ERR((const void *)file)) {
-		dev_err(dev, "create file[registers] failed\n");
-		ret = (s32)PTR_ERR((const void *)file);
+
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"registers",&hobot_j6i2c_regs_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
 	dev->reldump_en = 0;
-	file = debugfs_create_file("reldump_en", S_IFREG | S_IRUGO,
-			dev->debugfs, (void *)dev, &hobot_j6i2c_reldump_en_ops);
-	if (IS_ERR((const void *)file)) {
-		dev_err(dev, "create file[reldump_en] failed\n");
-		ret = (s32)PTR_ERR((const void *)file);
+
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"reldump_en",&hobot_j6i2c_reldump_en_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
     dev->fifodump_en = 0;
 	mtx_init(&dev->kfifo_mutex, mtx_plain);
-    file = debugfs_create_file("fifodump_en", S_IFREG | S_IRUGO,
-            dev->debugfs, (void *)dev, &hobot_j6i2c_fifodump_en_ops);
-    if (IS_ERR((const void *)file)) {
-        dev_err(dev, "create file[fifodump_en] failed\n");
-        ret = (s32)PTR_ERR((const void *)file);
-        goto err;
-    }
 
-    file = debugfs_create_file("fifodump", S_IFREG | S_IRUGO,
-            dev->debugfs, (void *)dev, &hobot_j6i2c_fifodump_ops);
-    if (IS_ERR((const void *)file)) {
-        dev_err(dev, "create file[fifodump] failed\n");
-        ret = (s32)PTR_ERR((const void *)file);
-        goto err;
-    }
+
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"fifodump_en",&hobot_j6i2c_fifodump_en_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err;
+	}
+
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"fifodump",&hobot_j6i2c_fifodump_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err;
+	}
 
 	dev->whitelist_low = 0U;
 	dev->whitelist_high = 0U;
-    file = debugfs_create_file("whitelist", S_IFREG | S_IRUGO,
-            dev->debugfs, (void *)dev, &hobot_j6i2c_whitelist_ops);
-    if (IS_ERR((const void *)file)) {
-        dev_err(dev, "create file[whitelist] failed\n");
-        ret = (s32)PTR_ERR((const void *)file);
-        goto err;
-    }
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"whitelist",&hobot_j6i2c_whitelist_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err;
+	}
+
+
 
 	return 0;
 
@@ -748,10 +834,11 @@ err:
  * hobot_j6i2c_debugfs_remove - debugfs remove
  * @dev: the data point of hobot_j6i2c_t
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void hobot_j6i2c_debugfs_remove(hobot_j6i2c_t *dev)
 {
 	debugfs_remove_recursive(dev->debugfs);
-	if (osal_fifo_initialized(&dev->msgs_kfifo) != 0U) {
+	if (osal_fifo_initialized(&dev->msgs_kfifo) != false) {
 		osal_fifo_free(&dev->msgs_kfifo);
 	}
 }

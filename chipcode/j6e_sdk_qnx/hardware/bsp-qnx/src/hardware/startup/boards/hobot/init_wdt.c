@@ -30,9 +30,9 @@
 #define WDT_CR_WDT_EN                    (BIT(0))
 #define WDT_CRR_KEY_RESTART              (0x76)
 
-#define WWDT_CLK_FREQ                    (26000000)
-#define WWDT_MIN_TOP                     (1)
-#define WWDT_MAX_TOP                     (16)
+#define WWDT_CLK_FREQ                    (26000000U)
+#define WWDT_MIN_TOP                     (1U)
+#define WWDT_MAX_TOP                     (16U)
 
 static uint32_t wdt_top_to_ms(const uint32_t top)
 {
@@ -42,7 +42,7 @@ static uint32_t wdt_top_to_ms(const uint32_t top)
      * cycles is 2 ^ (16 + i) and the watchdog counts down.
      * counter/rate *1000 = mseconds
      */
-    val = (uint32_t)((1UL << (WWDT_MAX_TOP + top)) / (WWDT_CLK_FREQ / 1000));
+    val = (uint32_t)((1UL << (WWDT_MAX_TOP + top)) / (WWDT_CLK_FREQ / 1000U));
     return val;
 }
 
@@ -51,9 +51,9 @@ void horizon_wdt_enable(const uint32_t timeout_value)
     uint32_t val = 0;
     uint32_t i = 0;
 
-    /* Set response mode */
+    /* Set response mode as countdown mode that first timeout to do reset. */
     val = in32(J6X_WWDT0_BASE + WDT_REG_CR);
-    val |= BIT(WDT_CR_RMOD_BIT);
+    val &= ~BIT(WDT_CR_RMOD_BIT);
     out32(J6X_WWDT0_BASE + WDT_REG_CR, val);
 
     /* Iterate over the timeout values until we find the closest match.
@@ -64,7 +64,8 @@ void horizon_wdt_enable(const uint32_t timeout_value)
             break;
         }
     }
-    /* top_val == 0, means max timeout */
+
+    /* val == 0, means max timeout */
     if (val == WWDT_MAX_TOP) {
         val = 0;
     }

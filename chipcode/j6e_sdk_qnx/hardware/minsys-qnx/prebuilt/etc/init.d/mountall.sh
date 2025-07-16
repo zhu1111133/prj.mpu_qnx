@@ -17,6 +17,7 @@ function mount_part
 {
 	local mount_part_name="$1"
 	local mount_rdwr_type="rw"
+	local logfile="/dev/shmem/$mount_part_name.mounted"
 
 	local partition_index=0
 	for part_name in ${partition_name_list[@]};
@@ -44,7 +45,7 @@ function mount_part
 	fi
 
 	if [ "$mount_part_name" == "basesystem" ]; then
-		mount_part_name="usr/hobot"
+		mount_part_name="/usr/hobot"
 	fi
 
 	if [ "$mount_part_name" == "bsw" ]; then
@@ -65,56 +66,56 @@ function mount_part
 	# fi
 
 	if [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "rw" ]; then
-		echo "******** start mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+		echo "******** start mounting partition $mount_part_name ********" >> $logfile 2>&1
 		if [ "$2" != "qtd" ]; then
 			#if [ "$mount_part_name" != "userdata" ]; then
-			chkqnx6fs -sp /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+			chkqnx6fs -sp /dev/$dev_name >> $logfile 2>&1
 			#fi
 			if [ $? -eq 0 ]; then
-				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> /tmp/$mount_part_name.mounted 2>&1
+				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> $logfile 2>&1
 			else
-				echo "partition /dev/$dev_name chkqnx6fs failed, try formatting" >> /tmp/$mount_part_name.mounted 2>&1
+				echo "partition /dev/$dev_name chkqnx6fs failed, try formatting" >> $logfile 2>&1
 				mkqnx6fs -q /dev/$dev_name
 			fi
 			mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
 			if [ $? -ne 0 ]; then
-				echo "partition /dev/$dev_name mount failed, retry formatting" >> /tmp/$mount_part_name.mounted 2>&1
+				echo "partition /dev/$dev_name mount failed, retry formatting" >> $logfile 2>&1
 				mkqnx6fs -q /dev/$dev_name
 				mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
 				if [ $? -eq 0 ]; then
-					echo "format and mount /dev/$dev_name on /$mount_part_name successfully" >> /tmp/$mount_part_name.mounted 2>&1
-					df -g /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+					echo "format and mount /dev/$dev_name on /$mount_part_name successfully" >> $logfile 2>&1
+					df -g /dev/$dev_name >> $logfile 2>&1
 				else
-					echo "partition /dev/$dev_name mounting failed!!!" >> /tmp/$mount_part_name.mounted 2>&1
+					echo "partition /dev/$dev_name mounting failed!!!" >> $logfile 2>&1
 				fi
 			else
-				echo "mounting /dev/$dev_name on /$mount_part_name successfully" >> /tmp/$mount_part_name.mounted 2>&1
-				df -g /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+				echo "mounting /dev/$dev_name on /$mount_part_name successfully" >> $logfile 2>&1
+				df -g /dev/$dev_name >> $logfile 2>&1
 			fi
 		else
-			echo "qtd mount $mount_part_name dev_name=$dev_name" >> /tmp/$mount_part_name.mounted 2>&1
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> $logfile 2>&1
 			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
 			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
 		fi
-		echo "******** end mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+		echo "******** end mounting partition $mount_part_name ********" >> $logfile 2>&1
 	elif [ -e /dev/$dev_name ] && [ "$mount_rdwr_type" == "ro" ]; then
-		echo "******** start mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+		echo "******** start mounting partition $mount_part_name ********" >> $logfile 2>&1
 		if [ "$2" != "qtd" ]; then
-			chkqnx6fs -sp /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+			chkqnx6fs -sp /dev/$dev_name >> $logfile 2>&1
 			if [ $? -eq 0 ]; then
-				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> /tmp/$mount_part_name.mounted 2>&1
+				echo "partition /dev/$dev_name chkqnx6fs pass, start mounting" >> $logfile 2>&1
 			else
-				echo "partition /dev/$dev_name chkqnx6fs failed" >> /tmp/$mount_part_name.mounted 2>&1
-				mkqnx6fs -q /dev/$dev_name
+				echo "partition /dev/$dev_name chkqnx6fs failed" >> $logfile 2>&1
+				# mkqnx6fs -q /dev/$dev_name
 			fi
 			mount -t qnx6 -o noatime -o $mount_rdwr_type /dev/$dev_name /$mount_part_name
-			df -g /dev/$dev_name >> /tmp/$mount_part_name.mounted 2>&1
+			df -g /dev/$dev_name >> $logfile 2>&1
 		else
-			echo "qtd mount $mount_part_name dev_name=$dev_name" >> /tmp/$mount_part_name.mounted 2>&1
+			echo "qtd mount $mount_part_name dev_name=$dev_name" >> $logfile 2>&1
 			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
 			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
 		fi
-		echo "******** end mounting partition $mount_part_name ********" >> /tmp/$mount_part_name.mounted 2>&1
+		echo "******** end mounting partition $mount_part_name ********" >> $logfile 2>&1
 	fi
 }
 
@@ -186,6 +187,29 @@ function mount_all
 	mount_part backup rw
 	mount_part basesystem"$slot_suffix" ro
 	mount_part certificate ro
+	mkdir -p /userdata/tmp
+	mkqnx6fs -q /dev/ram0
+	mount -t qnx6 /dev/ram0 /userdata/tmp
+	mkdir -p /log/coredump/
+	rm -rf /tmp/initrc.pid
+	touch /tmp/initrc.pid
+}
+
+function mount_recovery
+{
+	qtd_enable
+	qtd_enable_ret=$?
+
+	get_slot_suffix
+	if [ "$qtd_enable_ret" -eq 1 ]; then
+		mount_part system"$slot_suffix" qtd
+	else
+		mount_part system"$slot_suffix" ro
+	fi
+	mount_part log rw
+	mount_part userdata rw
+	mkdir -p /ota
+	mkdir -p /log/coredump/
 }
 
 function create_mtd_alias
@@ -196,8 +220,8 @@ function create_mtd_alias
 
 function make_byname_links
 {
-    rm -rf $by_name_prefix
-    mkdir -p $by_name_prefix
+	rm -rf $by_name_prefix
+	mkdir -p $by_name_prefix
 	make_acore_link
 	create_mtd_alias
 }
@@ -232,5 +256,10 @@ elif [ "$1" == "byname" ]; then
 	echo "Executing byname&vspi..."
 	get_info
 	make_byname_links
+	cp -f /etc/version /userdata/version
 	secure_board_modify_vspi &
+elif [ "$1" == "recovery" ]; then
+	echo "Mounting in recovery mode..."
+	get_info
+	mount_recovery
 fi

@@ -1,22 +1,29 @@
 #include "osal.h"
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7.01
 void __memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
 {
-	while (count && !IS_ALIGNED((unsigned long)from, 8)) {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	while (count != 0U && !IS_ALIGNED((unsigned long)from, 8)) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		*(u8 *)to = __raw_readb(from);
 		from++;
 		to++;
 		count--;
 	}
 
-	while (count >= 8) {
+	while (count >= 8U) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		*(u64 *)to = __raw_readq(from);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 		from += 8;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 		to += 8;
-		count -= 8;
+		count -= 8U;
 	}
 
 	while (count) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		*(u8 *)to = __raw_readb(from);
 		from++;
 		to++;
@@ -24,20 +31,20 @@ void __memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
 	}
 }
 
-
+#if 0
 int vscnprintf(char *buf, size_t size, const char *fmt, va_list args)
 {
 	int i;
 
-	if (unlikely(!size))
+	if (unlikely(size == 0U))
 		return 0;
 
 	i = vsnprintf(buf, size, fmt, args);
 
-	if (likely(i < size))
+	if (likely(i < (int)size))
 		return i;
 
-	return size - 1;
+	return (int32_t)(size - 1u);
 }
 
 int scnprintf(char *buf, size_t size, const char *fmt, ...)
@@ -51,18 +58,19 @@ int scnprintf(char *buf, size_t size, const char *fmt, ...)
 
 	return i;
 }
-
+#endif
 
 #define KSTRTOX_OVERFLOW  (1U << 31)
 
 static uint decode_digit(int ch)
 {
-	if (!isxdigit(ch))
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],  ## violation reason SYSSW_V_10.1_02
+	if (isxdigit(ch) == 0)
 		return 256;
 
 	ch = tolower(ch);
 
-	return ch <= '9' ? ch - '0' : ch - 'a' + 0xa;
+	return (uint)ch <= (uint)'9' ? (uint)ch - (uint)'0' : (uint)ch - (uint)'a' + 0xaU;
 }
 
 static const char *_parse_integer_fixup_radix(const char *s, uint *basep)
@@ -71,22 +79,26 @@ static const char *_parse_integer_fixup_radix(const char *s, uint *basep)
 	if (s[0] == '0') {
 		int ch = tolower(s[1]);
 
-		if (ch == 'x') {
+		if (ch == (int)'x') {
 			*basep = 16;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 			s += 2;
-		} else if (!*basep) {
+		} else if (*basep == 0U) {
 			/* Only select octal if we don't have a base */
 			*basep = 8;
+		}else{
+			osal_pr_err("[%s] block sysfs exit\n", __func__);
 		}
 	}
 
 	/* Use decimal by default */
-	if (!*basep)
+	if (*basep == 0U)
 		*basep = 10;
 
 	return s;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 unsigned long simple_strtoul(const char *cp, char **endp, unsigned int base)
 {
 	ulong result = 0;
@@ -94,17 +106,19 @@ unsigned long simple_strtoul(const char *cp, char **endp, unsigned int base)
 
 	cp = _parse_integer_fixup_radix(cp, &base);
 
-	while (value = decode_digit(*cp), value < base) {
+	while (value = decode_digit((int)*cp), value < base) {
 		result = result * base + value;
 		cp++;
 	}
 
-	if (endp)
+	if (endp != NULL)
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
 		*endp = (char *)cp;
 
 	return result;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 unsigned long long simple_strtoull(const char *cp, char **endp,
 					unsigned int base)
 {
@@ -113,23 +127,27 @@ unsigned long long simple_strtoull(const char *cp, char **endp,
 
 	cp = _parse_integer_fixup_radix(cp, &base);
 
-	while (value = decode_digit(*cp), value < base) {
+	while (value = decode_digit((int)*cp), value < base) {
 		result = result * base + value;
 		cp++;
 	}
 
-	if (endp)
+	if (endp != NULL)
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
 		*endp = (char *) cp;
 
 	return result;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 long simple_strtol(const char *cp, char **endp, unsigned int base)
 {
 	if (*cp == '-')
-		return -simple_strtoul(cp + 1, endp, base);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
+		return -(long)simple_strtoul(cp + 1, endp, base);
 
-	return simple_strtoul(cp, endp, base);
+	return (long)simple_strtoul(cp, endp, base);
 }
 
 static unsigned int _parse_integer_limit(const char *s, unsigned int base, unsigned long long *p,
@@ -141,14 +159,14 @@ static unsigned int _parse_integer_limit(const char *s, unsigned int base, unsig
 	res = 0;
 	rv = 0;
 	while (max_chars--) {
-		unsigned int c = *s;
-		unsigned int lc = c | 0x20; /* don't tolower() this line */
+		unsigned int c = (unsigned int)*s;
+		unsigned int lc = c | 0x20U; /* don't tolower() this line */
 		unsigned int val;
 
-		if ('0' <= c && c <= '9')
-			val = c - '0';
-		else if ('a' <= lc && lc <= 'f')
-			val = lc - 'a' + 10;
+		if ((unsigned int)'0' <= c && c <= (unsigned int)'9')
+			val = c - (unsigned int)'0';
+		else if ((unsigned int)'a' <= lc && lc <= (unsigned int)'f')
+			val = lc - (unsigned int)'a' + 10U;
 		else
 			break;
 
@@ -185,8 +203,9 @@ static int _kstrtoull(const char *s, unsigned int base, unsigned long long *res)
 	rv = _parse_integer(s, base, &_res);
 	if (rv & KSTRTOX_OVERFLOW)
 		return -ERANGE;
-	if (rv == 0)
+	if (rv == 0U)
 		return -EINVAL;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 	s += rv;
 	if (*s == '\n')
 		s++;
@@ -209,34 +228,37 @@ int kstrtoll(const char *s, unsigned int base, long long *res)
 	int rv;
 
 	if (s[0] == '-') {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
 		rv = _kstrtoull(s + 1, base, &tmp);
 		if (rv < 0)
 			return rv;
-		if ((long long)-tmp > 0)
+		if (-(long long)tmp > 0)
 			return -ERANGE;
-		*res = -tmp;
+		*res = -(long long)tmp;
 	} else {
 		rv = kstrtoull(s, base, &tmp);
 		if (rv < 0)
 			return rv;
 		if ((long long)tmp < 0)
 			return -ERANGE;
-		*res = tmp;
+		*res = (long long)tmp;
 	}
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 char *kstrndup(const char *s, size_t max, gfp_t gfp)
 {
 	size_t len;
 	char *buf;
 
-	if (!s)
+	if (s == NULL)
 		return NULL;
 
 	len = strnlen(s, max);
-	buf = osal_kmalloc(len+1, gfp);
-	if (buf) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	buf = osal_kmalloc(len+1U, gfp);
+	if (buf != NULL && 0UL != len) {
 		memcpy(buf, s, len);
 		buf[len] = '\0';
 	}

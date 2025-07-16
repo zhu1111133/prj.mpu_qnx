@@ -12,10 +12,6 @@
  * (at your option) any later version.
  */
 
-#include <osal.h>
-
-
-
 #ifndef __ACORE_MCU_HEART_H__
 #define __ACORE_MCU_HEART_H__
 
@@ -34,7 +30,7 @@
 #define HEARTBEAT_RESUME     (4U)
 #define HEARTBEAT_RUNTIME    (5U)
 #define HEARTBEAT_PANIC      (6U)
-
+#include <osal.h>
 #pragma pack(1)
 struct heart_info {
     uint32_t seed1;

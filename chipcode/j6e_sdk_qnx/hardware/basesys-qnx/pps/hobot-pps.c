@@ -55,7 +55,7 @@ static irqreturn_t hobot_pps_irq_handler(int32_t irq, void *pps_dev_data)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	data = (struct hobot_pps_device_data *)pps_dev_data;
 
-	pps_event(data->pps, &ts, PPS_CAPTUREASSERT, NULL);
+	pps_event(data->pps, &ts, (int)PPS_CAPTUREASSERT, NULL);
 
 	return IRQ_HANDLED;
 }
@@ -117,6 +117,7 @@ static void hobot_pps_source_info_init(const struct platform_device *pdev,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_pps_register_source(struct platform_device *pdev,
 		struct hobot_pps_device_data *data)
 {
@@ -171,7 +172,13 @@ static int32_t pps_sysfs_create(struct platform_device *pdev, struct hobot_pps_d
 {
     int ret;
     struct kobject *kobj;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct device *dev = osal_malloc(sizeof (struct device));
+	if (dev == NULL) {
+		pr_err("osal_malloc error\n");
+		return -ENOMEM;
+	}
+	memset((void *)dev, 0, sizeof(*dev));
 	kobj = &dev->kobj;
 
     ret = snprintf(kobj->sfs.path, sizeof(kobj->sfs.path), "%s%s", "/sys/devices/virtual/pps/", data->pps->name);
@@ -209,6 +216,8 @@ static int32_t pps_sysfs_create(struct platform_device *pdev, struct hobot_pps_d
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hobot_pps_probe(struct platform_device *pdev)
 {
 	struct hobot_pps_device_data *data;
@@ -221,12 +230,16 @@ int32_t hobot_pps_probe(struct platform_device *pdev)
 		pr_err("osal_malloc error\n");
 		return -ENOMEM;
 	}
+	memset((void *)data, 0, sizeof(*data));
 
 
 	data->irq = platform_get_irq(pdev, 0);
 	if (data->irq < 0) {
 		pr_err("platform_get_irq error:%d\n", data->irq);
-		return data->irq;
+		int32_t tmp_irq = data->irq;
+		osal_free(data);
+		data = NULL;
+		return tmp_irq;
 	}
 
 	hobot_pps_source_info_init(pdev, data);
@@ -243,6 +256,8 @@ int32_t hobot_pps_probe(struct platform_device *pdev)
 	ret = pps_sysfs_create(pdev, data);
 	if (ret < 0) {
 		pr_err("pps_sysfs_create error\n");
+		osal_free(data);
+		data = NULL;
 		return ret;
 	}
 
@@ -268,6 +283,8 @@ int32_t hobot_pps_probe(struct platform_device *pdev)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hobot_pps_remove(struct platform_device *pdev)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01

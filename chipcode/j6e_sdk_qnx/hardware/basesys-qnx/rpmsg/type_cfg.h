@@ -122,7 +122,9 @@
 #define LIST_POISON2  ((void *) 0x122 + POISON_POINTER_DELTA)
 
 /*linux/types.h*/
+#if !defined BITS_PER_BYTE
 #define BITS_PER_BYTE		8
+#endif
 #define __KERNEL_DIV_ROUND_UP(n, d) (((n) + (d) - 1) / (d))
 #if !defined DIV_ROUND_UP
 #define DIV_ROUND_UP __KERNEL_DIV_ROUND_UP

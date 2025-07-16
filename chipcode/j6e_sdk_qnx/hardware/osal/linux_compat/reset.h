@@ -27,6 +27,7 @@ __must_check devm_reset_control_get_exclusive(struct device *dev,
         false, false, true);
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline struct reset_control *devm_reset_control_get(
                 struct device *dev, const char *id)
 {

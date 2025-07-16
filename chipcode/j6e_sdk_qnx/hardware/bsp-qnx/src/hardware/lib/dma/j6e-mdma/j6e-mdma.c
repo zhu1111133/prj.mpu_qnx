@@ -31,8 +31,14 @@
 #include <sys/slogcodes.h>
 #include <aarch64/inline.h>
 #include <pthread.h>
-#include "j6e-mdma.h"
+
+#define DMA_ADDR_T_DEFINED
+
 #include "slogf.h"
+#include "hobot_diag.h"
+#include "hobot_diag_id.h"
+
+#include "j6e-mdma.h"
 
 /**
  * @file        src/lib/dma/j6e-mdma/j6e-mdma.c
@@ -70,6 +76,10 @@ static void* dma_hardware_ist(void* param);
 static int n_users_in_process = 0;
 static pthread_mutex_t procs_init_mutex = PTHREAD_MUTEX_INITIALIZER;
 
+static inline uint32_t did2mid(uint32_t did){
+	return ModuleId_Mdma2 + did;
+}
+
 /**
  * Converts read/write data bus transfer size from number of bits to the value
  * required by SSIZE/DSIZE bit-field in the llpa_ATTR register.
@@ -106,8 +116,8 @@ static void* dma_hardware_ist(void* const param)
 	uint64_t const intr_chnl = CHAN_INT_COMPLETE;
 	uint64_t status;
 	int save_error = EOK;
-	int const id = InterruptAttachThread((int)(XDMA_FIRST_INTERRUPT + didx * 3 + cidx), _NTO_INTR_FLAGS_EXCLUSIVE | _NTO_INTR_FLAGS_NO_UNMASK);
-	if (id == -1) {
+	chn_info_ptr->chn_int_id = InterruptAttachThread((int)(XDMA_FIRST_INTERRUPT + didx * 3 + cidx), _NTO_INTR_FLAGS_EXCLUSIVE | _NTO_INTR_FLAGS_NO_UNMASK);
+	if (chn_info_ptr->chn_int_id == -1) {
 		save_error = errno;
 		dwc_dma_slogf(SLOG2_ERROR, "InterruptAttachThread failure:%s", strerror(save_error));
 		abort();
@@ -124,6 +134,9 @@ static void* dma_hardware_ist(void* const param)
 			break;
 		}
 		status = dmac->ch[cidx].int_stat;
+		if (!status) {
+			diag_send_event_software(did2mid(didx), EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+		}
 		if ((status & intr_chnl) == 0) {
 			save_error = ENODEV;
 			dwc_dma_slogf(SLOG2_ERROR, "channel int not correct %lx ", status);
@@ -136,7 +149,8 @@ static void* dma_hardware_ist(void* const param)
 		MsgDeliverEvent(0, & chn_info_ptr->event);
 		chn_info_ptr->error_status = status;
 	}
-	InterruptDetach(id);
+	InterruptDetach(chn_info_ptr->chn_int_id);
+	dwc_dma_slogf(SLOG2_DEBUG2,"chan %d 's int %d detached\n", chn_info_ptr->chn_number, chn_info_ptr->chn_int_id);
 	return (NULL);
 }
 
@@ -151,6 +165,7 @@ static void chan_free_resources(chn_info_t* chn_info_ptr)
 	if (chn_info_ptr->chn_int_id != -1) {
 		chn_info_ptr->release_flag = RELEASED;
 		InterruptUnblock(chn_info_ptr->chn_int_id);
+		dwc_dma_slogf(SLOG2_DEBUG2,"chan %d 's int %d InterruptUnblock\n", chn_info_ptr->chn_number, chn_info_ptr->chn_int_id);
 	}
 	if (chn_info_ptr->llp_buffer != NULL) {
 		dma_addr_t addr;
@@ -669,6 +684,8 @@ static uint32_t fill_llp_n(
 	}
 	/* shadow_or_lli_valid bit-63 */
 	ctl |= SHADOW_OR_LLI_VALID;
+	ctl |= AWR_CACHE_VALUE << AW_CACHE_SHIFT; /* set */
+	ctl |= AWR_CACHE_VALUE << AR_CACHE_SHIFT;
 	llp_ptr->ctl = ctl;
 	return (xfer_size * xfer_count);         /* Return number of bytes to be transferred */
 }
@@ -843,6 +860,8 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
 	if (didx != 0) {
 		dmac->ch[cidx].ctl |= AXI_MASTER2;//FOR speed
 	}
+	dmac->ch[cidx].ctl |= AWR_CACHE_VALUE << AW_CACHE_SHIFT;
+	dmac->ch[cidx].ctl |= AWR_CACHE_VALUE << AR_CACHE_SHIFT;
 	dmac->ch[cidx].blk_ts = tinfo->xfer_bytes / (tinfo->xfer_unit_size / PER_BURST_BYTES) / (data_width / 8) - 1;
 	return (0);
 }
