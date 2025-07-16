@@ -1,0 +1,267 @@
+Manifest-Version: 1.0
+Created-By: Eclipse Bundle Recipe Maven Plug-in
+Build-Jdk-Spec: 11
+Automatic-Module-Name: com.fasterxml.jackson.core.jackson-annotations
+Bundle-Description: Core annotations used for value types, used by Jacks
+ on data binding package.
+Bundle-DocURL: http://github.com/FasterXML/jackson
+Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+Bundle-ManifestVersion: 2
+Bundle-Name: %bundleName
+Bundle-SymbolicName: com.fasterxml.jackson.core.jackson-annotations
+Bundle-Vendor: %bundleVendor
+Bundle-Version: 2.13.2.v20220426-1653
+Export-Package: com.fasterxml.jackson.annotation;version="2.13.2"
+Implementation-Build-Date: 2022-03-06 19:20:24+0000
+Implementation-Title: Jackson-annotations
+Implementation-Vendor: FasterXML
+Implementation-Vendor-Id: com.fasterxml.jackson.core
+Implementation-Version: 2.13.2
+Originally-Created-By: Apache Maven Bundle Plugin
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.6))"
+Specification-Title: Jackson-annotations
+Specification-Vendor: FasterXML
+Specification-Version: 2.13.2
+X-Compile-Source-JDK: 1.6
+X-Compile-Target-JDK: 1.6
+
+Name: com/fasterxml/jackson/annotation/JsonAutoDetect.class
+SHA-256-Digest: fimsSOEhJcIVw03ej9Ly83ztlEey1b7+1OC/hVu62I8=
+
+Name: com/fasterxml/jackson/annotation/JsonInclude.class
+SHA-256-Digest: mqK1H6xJ5XMByzW5YXrK9bz3fkdAXL/qY/+3fjpr6F4=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators.class
+SHA-256-Digest: Dsr5Vq4UaXQgJwBmOqRFXvnJnxV57AsYvetXXiAl+rs=
+
+Name: com/fasterxml/jackson/annotation/JsonFormat$Features.class
+SHA-256-Digest: EpmoIL6zzytFYpHx3FLHdRgz+PR1ofgo+AmVrbxI+BQ=
+
+Name: com/fasterxml/jackson/annotation/JsonFormat$Feature.class
+SHA-256-Digest: XeCiS4tSGqn3Ykay5mQcI1popO5tMahNufpvzCAnXd4=
+
+Name: com/fasterxml/jackson/annotation/JsonIgnore.class
+SHA-256-Digest: MFGS8/5hCzlfJ6bx7ORnewtGoWI1bnUMvvRVhWjngKg=
+
+Name: com/fasterxml/jackson/annotation/JsonSetter.class
+SHA-256-Digest: U+HoP2GtgJMaEXhZQupONrz//P5zbuSoiP2T3PLPHzg=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeInfo$None.class
+SHA-256-Digest: vRX6o2xbEHFdVIvbLrHAuswcpc/dkD/kt02g5+8y1d0=
+
+Name: com/fasterxml/jackson/annotation/JsonFormat$Shape.class
+SHA-256-Digest: 0qOC4zpq8E95cBdO/+4WRSrRW/ltM8404OpWVFtE/oo=
+
+Name: com/fasterxml/jackson/annotation/JsonManagedReference.class
+SHA-256-Digest: cR63YuANp5jzz2woFuWQvueFhroErlVOZo8SpWqk2ak=
+
+Name: com/fasterxml/jackson/annotation/JsonSubTypes.class
+SHA-256-Digest: B9bJRoicoQ8NBPv+hPUk9yS+JIap42x1DbKeqw3uG7Q=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$UUIDGenerator.
+ class
+SHA-256-Digest: 6qIn5YARHBNhYs5+i27LS1k1lSUMiGOmyc1/5ejxij0=
+
+Name: com/fasterxml/jackson/annotation/JsonSetter$Value.class
+SHA-256-Digest: efBuLEpdKZpUC+yTm3x6zET1JLcyDf16k8hd4bLcI/c=
+
+Name: com/fasterxml/jackson/annotation/JacksonAnnotationsInside.class
+SHA-256-Digest: 10CUZKDffH9geqCn2zRZDliVIBBMAY2Z5AzcOzAJ4SE=
+
+Name: com/fasterxml/jackson/annotation/PropertyAccessor.class
+SHA-256-Digest: xsRXFH/fygSG5n2uSLXmC/WhMO/Mz3Csl7UKE0ilojY=
+
+Name: com/fasterxml/jackson/annotation/JsonCreator$Mode.class
+SHA-256-Digest: jvb8VzGQhLpHHPMRmfT1YpNMJ5ScH8bLdU33QXdjE98=
+
+Name: com/fasterxml/jackson/annotation/JsonUnwrapped.class
+SHA-256-Digest: /HSKqCwAG4qy4H+wG8ZInyxh/4Pm1u9Q26kxVyjvfvU=
+
+Name: com/fasterxml/jackson/annotation/JsonCreator.class
+SHA-256-Digest: o/Rlc4nhOdJO4fN/lR8RB+aBYrCsnkvvx3aZkWyMFgA=
+
+Name: com/fasterxml/jackson/annotation/JsonIgnoreProperties$Value.class
+SHA-256-Digest: KSVVuCYToDbQ+EnmB0EHM9wBqOiWRaXD+XFZElQp2I8=
+
+Name: com/fasterxml/jackson/annotation/OptBoolean.class
+SHA-256-Digest: oHUvyXcW852Yq6SUyVcm5hVqISwyt02oaz2PLbCDlg8=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/com.fasterxml.jackson.cor
+ e.jackson-annotations/pom.properties
+SHA-256-Digest: 95axtIdBb1qJFtcNFiy/ZqVy2h8S3IEubxm4GARO0IA=
+
+Name: META-INF/LICENSE
+SHA-256-Digest: z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=
+
+Name: com/fasterxml/jackson/annotation/Nulls.class
+SHA-256-Digest: eMF3zkIWMtozE41JQVFlDTTohYCYZ4mWC7G9kzp/79U=
+
+Name: about_files/THE_APACHE_SOFTWARE_LICENSE__VERSION_2.0.txt
+SHA-256-Digest: z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=
+
+Name: com/fasterxml/jackson/annotation/JacksonInject.class
+SHA-256-Digest: 8TB+idkO/DR64AQ1vQpG4tPy6hRHeCpC+WaEuOnrA3o=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$IntSequenceGen
+ erator.class
+SHA-256-Digest: OhUPNPSIqg8ZYjpXwEeHYKgxIOCm/b6B2aEuZ1z2fmg=
+
+Name: com/fasterxml/jackson/annotation/JsonAlias.class
+SHA-256-Digest: l3zh2gtQVjXd/A5VuSPqVWxl2Tq3MfFrj+iY9rvzUgA=
+
+Name: com/fasterxml/jackson/annotation/JsonIdentityInfo.class
+SHA-256-Digest: j7nSBTnjH4DSpPWsfRE8XLMFE6vDWrvsLlef2HuIKIA=
+
+Name: com/fasterxml/jackson/annotation/JsonRootName.class
+SHA-256-Digest: /ugj0J/NcjmVv6hluWUo3HwBkJXOqS+o5tcK2O92N6U=
+
+Name: com/fasterxml/jackson/annotation/JsonPropertyDescription.class
+SHA-256-Digest: q0SBxzlmU5aF7EzCV+2fDR1dv3jzx8wey5Kdz1QxdEU=
+
+Name: com/fasterxml/jackson/annotation/JsonFilter.class
+SHA-256-Digest: gyqh2jeudsPhrEW670I4/fMtf3Xlp0nx9ngq7kB4efw=
+
+Name: com/fasterxml/jackson/annotation/JsonBackReference.class
+SHA-256-Digest: nF5S9A4qxDI2IUDkwrKa8zzk6vuALoEAHb5o0FqN/Sc=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$Base.class
+SHA-256-Digest: wunb7KOcyGJahLog1AA9n/pLU48hN1ZLA1laCL+LaYc=
+
+Name: com/fasterxml/jackson/annotation/JsonEnumDefaultValue.class
+SHA-256-Digest: PkrjdpV9czjauLsxVEP5enbAmMvKPVUI+3RqdQx4Ooo=
+
+Name: com/fasterxml/jackson/annotation/JsonIgnoreProperties.class
+SHA-256-Digest: K1toH6GSktK6HATjpO8+Uv+HvTGseDI7zfRbahdIbpA=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeInfo$Id.class
+SHA-256-Digest: VPtjlpndL/my5m+B25c5hOb/thaCzdTiCeMymmYkEMU=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$StringIdGenera
+ tor.class
+SHA-256-Digest: ExNhg0pkfAyMh4HOqH6NiT+oUUfONJDARCiEZoSX4N4=
+
+Name: com/fasterxml/jackson/annotation/JsonIncludeProperties.class
+SHA-256-Digest: +k32Mxb8WIjx8TLClUETdkMQhPw09gxV3tsL0EpcGbw=
+
+Name: com/fasterxml/jackson/annotation/JsonFormat$Value.class
+SHA-256-Digest: Gkj5zNAlmkSkCeGiyjsyF+sjDgxVlYYqDDvd8DCJTPk=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: Be96mVYufaww9P4+JrKB69fN+D6BxdPIUhMjM1Qs6LU=
+
+Name: com/fasterxml/jackson/annotation/JsonSubTypes$Type.class
+SHA-256-Digest: Y6DhQBPFfUEJAY6LoJZP6SB8rnzUX8O0OSEkW9OCR3U=
+
+Name: com/fasterxml/jackson/annotation/JacksonAnnotationValue.class
+SHA-256-Digest: xKjR1fK+PM04nNylUivqpIMc7DgZIStfC0IsN2HzRYM=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeId.class
+SHA-256-Digest: 42lzczq/kkxBbkFZ5OC9j/x0xJHOBbS4ce/Tnev+Pf8=
+
+Name: com/fasterxml/jackson/annotation/JacksonAnnotation.class
+SHA-256-Digest: 0axhhbv3ruOtHvrZh9SKngKcCkdEhTsg0riarpKSmUY=
+
+Name: com/fasterxml/jackson/annotation/SimpleObjectIdResolver.class
+SHA-256-Digest: K0UgjbmVzAm+T+VEz84q5AHEXxsubtFZtLSsuzeAgGY=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeName.class
+SHA-256-Digest: lhGlWYTN4+tq3LlXinn/wr1OjRAl6JWVPRNgg65A96c=
+
+Name: com/fasterxml/jackson/annotation/JsonView.class
+SHA-256-Digest: UCgnW99qrkBRoeSySmh+26+yYbx7p+egoCFg1hqNrR8=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeInfo.class
+SHA-256-Digest: oB4PdFxAFfD/joIguZGnMC68zIVx8aE+bFQVbqIkHpQ=
+
+Name: com/fasterxml/jackson/annotation/JsonRawValue.class
+SHA-256-Digest: rSo+BFeu4Ze38gi7BQrG4eiF5uBsE3V5JkDe/zO9WjM=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdResolver.class
+SHA-256-Digest: WW610nLQdEmcg0slNXfZXjExoCUUnvLm+74WmwsLTyE=
+
+Name: com/fasterxml/jackson/annotation/JsonAnyGetter.class
+SHA-256-Digest: j3TkLe7jJhKWT+r5uzr71S/a/hX2DZec6ybKo/KcqGg=
+
+Name: module-info.class
+SHA-256-Digest: 927y9MmiwCGI4m4uw59vjSsWxDx760vl43NFGEJ+alE=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerator.class
+SHA-256-Digest: eDuw5rsU1w5aTHobVvyeDS/asnMFMuk42TNfE950czw=
+
+Name: com/fasterxml/jackson/annotation/JsonAutoDetect$1.class
+SHA-256-Digest: XP6xWciW/gz/eKGtNGqAPJCZUckIvtSbAQFPRhgj32M=
+
+Name: com/fasterxml/jackson/annotation/JsonProperty$Access.class
+SHA-256-Digest: h2dE5Lvswlih0jumqFr+i3WOM//jZr+sGfGROMOM4qM=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$None.class
+SHA-256-Digest: JUapy9ZTeYYue2Y7boYfWWPml2uvWNYjq6bdp98GtcY=
+
+Name: com/fasterxml/jackson/annotation/JsonInclude$Include.class
+SHA-256-Digest: iivVBJGlu/r9n1GCBJhj0kHN0OBQ56w7FZ9HuFDzI7M=
+
+Name: com/fasterxml/jackson/annotation/JsonAnySetter.class
+SHA-256-Digest: 3NVg/gIhRzWbC7JQ2RVP5Bfd5W4GtBnHEhUD4gCu6mw=
+
+Name: com/fasterxml/jackson/annotation/JsonIdentityReference.class
+SHA-256-Digest: BJkgecmFvVrMrClhtXrMRX7Epmh4z3KFAwQEhWQ7QbQ=
+
+Name: com/fasterxml/jackson/annotation/JsonProperty.class
+SHA-256-Digest: Gm1+MHIwRWSbbbW7S/qsjuMDGtAjFigsWpe7Qc/XreI=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerators$PropertyGenera
+ tor.class
+SHA-256-Digest: uvw5zbnf8LekNqLJ6Qr9gfq7CiyIkGIFdIvjK7px4KQ=
+
+Name: com/fasterxml/jackson/annotation/JacksonInject$Value.class
+SHA-256-Digest: BEdhDhjKibomhffbVoC0d6Ksi/NBuCzhbtK/Quqd/4A=
+
+Name: about.html
+SHA-256-Digest: yt0gnn3V/Akk+VujXnETj3TdahBFZS7+Vr+4D4XECIE=
+
+Name: com/fasterxml/jackson/annotation/JsonAutoDetect$Visibility.class
+SHA-256-Digest: UbvxSQexoYaoXIpEnIQA0Op4nExhqfmvchhAmkh5N1Y=
+
+Name: com/fasterxml/jackson/annotation/JsonValue.class
+SHA-256-Digest: WYzTj7NKa/kDVQc+v0drbD2FcS28uuLiG5h0xpUyFoc=
+
+Name: com/fasterxml/jackson/annotation/ObjectIdGenerator$IdKey.class
+SHA-256-Digest: htSKIySxpzFGdagdtEY3TWLo3iYiA6Nur/nfuH2cfCw=
+
+Name: com/fasterxml/jackson/annotation/JsonGetter.class
+SHA-256-Digest: run1h9t2Zxo/8znjasNLYa1vX3dDWsA545B+aXlXEkc=
+
+Name: com/fasterxml/jackson/annotation/JsonTypeInfo$As.class
+SHA-256-Digest: +iKNDcw8FQrT0yRR7rAK2MKRBqhXX7cCMkChj6HSpn4=
+
+Name: com/fasterxml/jackson/annotation/JsonInclude$Value.class
+SHA-256-Digest: Fc9lG8g5ocNy+jW4X/JzBapKvNBV8JmEDHrLlgAyBs4=
+
+Name: com/fasterxml/jackson/annotation/JsonIncludeProperties$Value.class
+SHA-256-Digest: TqPPSfXiHFcdlVzBjhDgnjWHsp0p2CQt+eG26FK8Pcw=
+
+Name: com/fasterxml/jackson/annotation/JsonPropertyOrder.class
+SHA-256-Digest: cHfsk5+okYIlWKcOzhILxK8kAljAWEMFBZqqykznpWo=
+
+Name: com/fasterxml/jackson/annotation/JsonIgnoreType.class
+SHA-256-Digest: ypjOcMTT4srcX6On1ht3PVjoHyFiSw+73sXHEc0Wb34=
+
+Name: com/fasterxml/jackson/annotation/JsonKey.class
+SHA-256-Digest: csN1pIH1Iim0DVNUPq4sdRSC8kq1fFc6lgcnekdxqp4=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/com.fasterxml.jackson.cor
+ e.jackson-annotations/pom.xml
+SHA-256-Digest: Qr3SzvhMzdSYIKPrk4rVvpjvgW5rOwnUXl3TaVf3AOQ=
+
+Name: com/fasterxml/jackson/annotation/JsonFormat.class
+SHA-256-Digest: aQNwofIhiMX5tifads9q4MqbT1nMWGbMIW/qnOd+w94=
+
+Name: com/fasterxml/jackson/annotation/JsonMerge.class
+SHA-256-Digest: j2u4L0QmXtSqymtfns+YzFuG1SvyvJB/yqLs/dTTlQE=
+
+Name: com/fasterxml/jackson/annotation/JsonClassDescription.class
+SHA-256-Digest: 5crNbpVh84ikHDt0w1dinFuuK/x7uXBwb5BNPzF57Ek=
+
+Name: com/fasterxml/jackson/annotation/JsonAutoDetect$Value.class
+SHA-256-Digest: mj5VB5PqdzcWOXQAbYkBsVx9zkZR1j2UsQBUlUPAQxE=
+

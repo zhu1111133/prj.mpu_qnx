@@ -1,0 +1,97 @@
+Manifest-Version: 1.0
+Created-By: Eclipse Bundle Recipe Maven Plug-in
+Build-Jdk-Spec: 11
+Automatic-Module-Name: javax.annotation
+Bundle-Description: Jakarta Annotations API
+Bundle-DocURL: https://www.eclipse.org
+Bundle-License: http://www.eclipse.org/legal/epl-2.0, https://www.gnu.or
+ g/software/classpath/license.html
+Bundle-ManifestVersion: 2
+Bundle-Name: %bundleName
+Bundle-SymbolicName: javax.annotation
+Bundle-Vendor: %bundleVendor
+Bundle-Version: 1.3.5.v20230504-0748
+Export-Package: javax.annotation;version="1.3.5",javax.annotation.securi
+ ty;version="1.3.5",javax.annotation.sql;version="1.3.5"
+Extension-Name: jakarta.annotation
+Implementation-Vendor: Eclipse Foundation
+Implementation-Vendor-Id: org.glassfish
+Implementation-Version: 1.3.5
+Import-Package: javax.annotation;version="[1.3.5,2)",javax.annotation.se
+ curity;version="[1.3.5,2)",javax.annotation.sql;version="[1.3.5,2)"
+Originally-Created-By: Apache Maven Bundle Plugin
+Require-Bundle: system.bundle
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+Specification-Vendor: Eclipse Foundation
+Specification-Version: 1.3
+
+Name: javax/annotation/ManagedBean.class
+SHA-256-Digest: P/uQT/zzop9zp9K63fSc2jv9Fqq1/zFf0N6PjYVAm/M=
+
+Name: javax/annotation/PreDestroy.class
+SHA-256-Digest: m/ggbzYAB4VGJR6OlyCK29vjT6ocQ6a6Fu+A3wdJFgc=
+
+Name: about.html
+SHA-256-Digest: DVN1qJsVamovqSeUkgKlK/83s1HkAgSiG0CEPL+8HPA=
+
+Name: javax/annotation/Resource$AuthenticationType.class
+SHA-256-Digest: LMAdn0Ds76RAjPHxvB2MjO8Ab1Bm/bRQE4grnEi3uks=
+
+Name: javax/annotation/Generated.class
+SHA-256-Digest: Qz+IGGVr04n/bzieK5e0BU16Rgts8uQq6UtDmy/f0JI=
+
+Name: javax/annotation/security/DeclareRoles.class
+SHA-256-Digest: jZrB9NFp9AqOf/KjglIvdxw6IcRAeMUK4H1wK0JIxk4=
+
+Name: META-INF/LICENSE.md
+SHA-256-Digest: bh8AKJK4HL4GRwGbFQyKBW78Gt1WVnGk+K9im2zSzHs=
+
+Name: META-INF/NOTICE.md
+SHA-256-Digest: OFKDTrtMLgTswYydCZoF6rcsvW7fNfsZE5C+YwYBm0w=
+
+Name: about_files/EPL_2.0.html
+SHA-256-Digest: sl5CVMCZLgMqsqak7EVLAAOqI906kOYd4eXmtpi1BWg=
+
+Name: javax/annotation/Priority.class
+SHA-256-Digest: kRCAx/gIho5HIj1LwB2F1iuU/ti0ccvZWh6hTHQlNG4=
+
+Name: javax/annotation/Resource.class
+SHA-256-Digest: apvb6LAwCVo+iSjkaWulnaS0FNn5+dIpUItFaLyN7eQ=
+
+Name: javax/annotation/security/DenyAll.class
+SHA-256-Digest: oZTKgZwr9JgiURHPkcKJd9yNITjPWvkrLyFY14uGCCg=
+
+Name: about_files/GPL2_W__CPE.html
+SHA-256-Digest: a+F0yT7AsDPoqFY2FRN5m0zVYCM2/oR8k4nd1rynyoY=
+
+Name: javax/annotation/security/RunAs.class
+SHA-256-Digest: sBCqP7D4Sp/lTovihyxiUVNZfzaRwcGp549DcDgY7+A=
+
+Name: javax/annotation/sql/DataSourceDefinitions.class
+SHA-256-Digest: tXhuRvsh2QZDkAmNBvDglYcrrMyQdt9a0CNfbMfYzq8=
+
+Name: javax/annotation/security/PermitAll.class
+SHA-256-Digest: SA1dhN1lUB+/d3BPydprpJJsCp8SL/DCPUPj+cCP2Qc=
+
+Name: javax/annotation/security/RolesAllowed.class
+SHA-256-Digest: RqOhWs2D4MslRaajCcZAleWhV/904VUqmt7Nozqfqr0=
+
+Name: javax/annotation/Resources.class
+SHA-256-Digest: qj8ad7GdarejwjO70mPf9CtA/ePLWIC8eYL/XDia6N4=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.annotation/pom.xml
+SHA-256-Digest: OhEceMOmcWlwXmtq30TmjMDhUy/ngUUQLWvaqvoxz94=
+
+Name: javax/annotation/PostConstruct.class
+SHA-256-Digest: p4Mynj5lBGS17J75gBniQ1LZdQJUMGMyc8Yl7fsMo04=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: iOpR3VpQpZaFUwdN59JkFxiGxtoOkGHdFfJLyREUlQk=
+
+Name: javax/annotation/sql/DataSourceDefinition.class
+SHA-256-Digest: w9Rv7AdVwcaAFneOe/FzGHk2jfvT15HJiuT46dvSRZI=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/javax.annotation/pom.prop
+ erties
+SHA-256-Digest: msf723oyDiczMVITK8QtOjCUPIwYZLgybZAd3xjHH6M=
+
