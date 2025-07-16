@@ -108,6 +108,7 @@ s32 vio_group_task_start(struct vio_group_task *gtask)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 vio_group_task_stop(struct vio_group_task *gtask)
 {
 	s32 ret = 0;
@@ -231,6 +232,7 @@ static struct vio_node *vpf_get_ready_vnode(struct vio_group_task *gtask,
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void vio_update_hw_config(struct vio_group_task *gtask)
 {
 	struct vio_node *leader, *vnode;
@@ -328,6 +330,7 @@ static void vpf_fifo_sched_work(struct vio_group_task *gtask, struct vio_frame *
  * @callergraph
  * @design
  */
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_group_start_trigger(struct vio_node *vnode, struct vio_frame *frame)
 {
 	u64 flags = 0;
@@ -436,6 +439,7 @@ static void vpf_clear_done_flag(struct vio_node *vnode_leader)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vio_set_hw_free(struct vio_node *vnode)
 {
 	u64 flags = 0;
@@ -501,6 +505,7 @@ void vio_get_frame_id(struct vio_node *vnode)
 {
 
 	struct vio_node *vin_vnode;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	struct cim_interface_ops *cim_cops;
 	struct hobot_vpf_dev *vpf_dev;
 
@@ -532,6 +537,7 @@ void vio_get_frame_id_by_flowid(u32 flow_id, struct frame_id_desc *frameid)
 {
 
 	struct vio_node *vnode;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	struct cim_interface_ops *cim_cops;
 	struct hobot_vpf_dev *vpf_dev;
 

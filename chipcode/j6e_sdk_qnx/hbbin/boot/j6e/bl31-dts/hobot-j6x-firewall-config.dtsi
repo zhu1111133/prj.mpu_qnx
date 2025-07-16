@@ -160,7 +160,7 @@
 			ddrsys0_axi_fw_reg@3b070000 {
 				reg = <0x0 0x3b070000 0x0 0x10000>;
 				region_index = <0x9>;
-				security_cfg = <0x3>;
+				security_cfg = <0x0>;
 				read_disable = <0x0>;
 				/* enable all cpu masters write */
 				write-enable-ids = <MASTER_ID_CPU_ALL>;
@@ -212,7 +212,7 @@
 			ddrsys1_axi_fw_reg@3d070000 {
 				reg = <0x0 0x3d070000 0x0 0x10000>;
 				region_index = <0x9>;
-				security_cfg = <0x3>;
+				security_cfg = <0x0>;
 				read_disable = <0x0>;
 				/* enable all cpu masters write */
 				write-enable-ids = <MASTER_ID_CPU_ALL>;
@@ -263,7 +263,7 @@
 			ddrsys2_axi_fw_reg@3f070000 {
 				reg = <0x0 0x3f070000 0x0 0x10000>;
 				region_index = <0x9>;
-				security_cfg = <0x3>;
+				security_cfg = <0x0>;
 				read_disable = <0x0>;
 				/* enable all cpu masters write */
 				write-enable-ids = <MASTER_ID_CPU_ALL>;
@@ -307,9 +307,9 @@
 					0x0 0x3f070000 0x0 0x1EC0>;
 
 			/* base,size */
-			/* 0xaa000000,0x100000 0xB4000000,0x01300000 0xCF000000,0x00500000 0xB6000000,0x2000000 */
+			/* 0xaa000000,0x100000 0xB4000000,0x01300000 0xCF000000,0x00500000 */
 			/* base,end */
-			/* 0xaa000000,0xaa100000 0xB4000000,0xB5300000 0xcf000000,0xCF500000 0xB6000000,0xB8000000 */
+			/* 0xaa000000,0xaa100000 0xB4000000,0xB5300000 0xcf000000,0xCF500000 */
 			/* exclude region, base,end */
 			/* 0x80000000,0xaa000000 0xaa100000,0xb4000000 0xb5300000,0xcf000000, 0xcf500000,0x1000000000 */
 			/* exclude region, base,len */
@@ -329,14 +329,7 @@
 				write-disable-ids = <MASTER_ID_MCU_ALL>;
 			};
 			r52_disable_region2@b5300000 {
-				reg = <0x0 0xb5300000 0x0 0xD00000>;
-				security_cfg = <0x0>;
-				/* disable all mcu masters */
-				read-disable-ids = <MASTER_ID_MCU_ALL>;
-				write-disable-ids = <MASTER_ID_MCU_ALL>;
-			};
-			r52_disable_region4@b8000000 {
-				reg = <0x0 0xb8000000 0x0 0x17000000>;
+				reg = <0x0 0xb5300000 0x0 0x19D00000>;
 				security_cfg = <0x0>;
 				/* disable all mcu masters */
 				read-disable-ids = <MASTER_ID_MCU_ALL>;

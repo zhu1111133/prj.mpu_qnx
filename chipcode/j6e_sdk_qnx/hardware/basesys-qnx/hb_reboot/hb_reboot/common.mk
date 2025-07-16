@@ -6,7 +6,7 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS=shutdown
+LIBS=shutdown hb_shutdown
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS = -g
@@ -19,7 +19,9 @@ CCFLAGS = -g
 ##############################################################
 
 POST_INSTALL = \
-    ln -sf hb_reboot $(INSTALL_ROOT_nto)/aarch64le/sbin/poweroff
+    ln -sf hb_reboot $(INSTALL_ROOT_nto)/aarch64le/sbin/poweroff; \
+    ln -sf hb_reboot $(INSTALL_ROOT_nto)/aarch64le/sbin/shutdown; \
+    ln -sf hb_reboot $(INSTALL_ROOT_nto)/aarch64le/sbin/reboot
 
 
 include $(MKFILES_ROOT)/qtargets.mk

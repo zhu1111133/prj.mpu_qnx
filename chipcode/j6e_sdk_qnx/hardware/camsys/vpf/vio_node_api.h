@@ -135,6 +135,7 @@ struct vio_stl_ops {
 	void (*stl_rback)(void __iomem *base_addr, const struct vio_reg_def *reg, u32 val);
 	void (*stl_enable_with_index)(void *dev, u32 index);
 	void (*stl_disable_with_index)(void *dev, u32 index);
+	void (*stl_irq_mismatch)(u32 id, u32 hw_id);
 };
 
 /**

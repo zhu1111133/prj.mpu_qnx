@@ -41,6 +41,7 @@
  * os device struct
  * @NO{S10E03C02}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct os_dev {
 	dev_t              devno;
 #if defined (__linux__)
@@ -49,6 +50,7 @@ typedef struct os_dev {
 	struct qnx_cdev cdev_s;
 #endif
 	struct device     *dev;
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 } os_dev_t;
 
 /**

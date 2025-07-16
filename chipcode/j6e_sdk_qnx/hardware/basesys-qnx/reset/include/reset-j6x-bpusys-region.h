@@ -14,6 +14,8 @@
 
 #define BPUSYS_SIZE (0x10000)
 
+/*coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]##violation reason SYSSW_V_8.4_02 */
+/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]##violation reason SYSSW_V_8.7_04 */
 j6x_reset_dev bpusys_region_devs[] = {
 DECLARE_J6X_RSDEV(BPU_BPU_FCHM, RST_IDX_IP_BPU_BPU_FCHM, BPUSYS_BASEADDR,
 		  BPUSYS_SIZE, 0, BIT(5), 0, 0, NULL)

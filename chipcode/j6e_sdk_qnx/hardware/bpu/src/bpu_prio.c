@@ -49,6 +49,7 @@ static void prio_sched_from_fifo(struct bpu_core *core,
 	struct bpu_task *residue_bpu_task = &tmp_prio_node->residue_bpu_task;
 
 	osal_spin_lock_irqsave(prio_lock, &flags);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = osal_fifo_out(&tmp_prio_node->buf_task_fifo, residue_bpu_task,
 				(uint32_t)sizeof(*residue_bpu_task));
 	osal_spin_unlock_irqrestore(prio_lock, &flags);
@@ -205,6 +206,7 @@ static void bpu_prio_tasklet(unsigned long data)
  */
 static osal_timer_fn_ret_t bpu_prio_delay_trig_worker(void *data)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_prio *bprio = (struct bpu_prio *)data;
 
 	bpu_prio_trig_out(bprio);
@@ -280,6 +282,7 @@ static int32_t prio_mem_alloc(struct bpu_core *core, struct bpu_prio *prio)
 	struct bpu_prio_node *pnode;
 	struct bpu_prio_node *prio_nodes;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	prio_nodes = (struct bpu_prio_node *)osal_kzalloc(sizeof(struct bpu_prio_node) * level, OSAL_KMALLOC_KERNEL);
 	prio->prios = prio_nodes;
 	if (prio_nodes == NULL) {
@@ -303,10 +306,9 @@ static int32_t prio_mem_alloc(struct bpu_core *core, struct bpu_prio *prio)
 		}
 
 		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
-		osal_fifo_init(&pnode->buf_task_fifo,
-				pnode->bpu_task_fifo_buf,
-				roundup_pow_of_two(MAX_HW_FIFO_CAP / (i + 1u))
-				* sizeof(struct bpu_task));
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		osal_fifo_init(&pnode->buf_task_fifo, pnode->bpu_task_fifo_buf,
+					roundup_pow_of_two(MAX_HW_FIFO_CAP / (i + 1u)) * sizeof(struct bpu_task));
 
 		pnode->level = (uint32_t)i;
 		pnode->left_slice_num = 0;
@@ -343,7 +345,7 @@ struct bpu_prio *bpu_prio_init(struct bpu_core *core, uint32_t levels)
 		bpu_pr_err("BPU Prio init for invalid BPU Core\n");
 		return NULL;
 	}
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	prio = (struct bpu_prio *)osal_kzalloc(sizeof(struct bpu_prio), OSAL_KMALLOC_KERNEL);
 	if (prio == NULL) {
 		bpu_dev_err(core, "Create bpu prio failed!!\n");
@@ -390,6 +392,7 @@ static void prio_clear_fifo(struct bpu_prio_node *prio_node)
 	struct bpu_task tmp_bpu_task;
 
 	while (!osal_fifo_is_empty(&prio_node->buf_task_fifo)) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = osal_fifo_out(&prio_node->buf_task_fifo, &tmp_bpu_task, (uint32_t)sizeof(tmp_bpu_task));
 		if (ret < 1) {
 			continue;
@@ -494,6 +497,8 @@ static int32_t prio_in(struct bpu_prio *prio, const struct bpu_task *task, uint3
 	osal_spin_lock_irqsave(&prio->spin_lock, &flags);
 	prio->prios[level].buffered_time += task->info.process_time;
 	osal_spin_unlock_irqrestore(&prio->spin_lock, &flags);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	ret = osal_fifo_in(&prio->prios[level].buf_task_fifo, (void *)task, (uint32_t)sizeof(*task));
 	if (ret < 1) {
 		return -EBUSY;
@@ -614,8 +619,8 @@ void bpu_prio_delay_trig_out(struct bpu_prio *prio, uint32_t ms)
 	if (prio->inited == 0u) {
 		return;
 	}
-
-	osal_timer_start(&prio->delay_trig_timer, ms * 1000);
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
+	osal_timer_start(&prio->delay_trig_timer, ms * 1000U);
 }
 EXPORT_SYMBOL(bpu_prio_delay_trig_out);
 
@@ -783,7 +788,8 @@ int32_t bpu_prio_wait_empty(struct bpu_prio *prio, int32_t jiffes)
 
 	left_num = bpu_prio_left_task_num(prio);
 	if (left_num > 0u) {
-		if(osal_complete_wait_interruptible_timeout(&prio->no_task_comp, (uint64_t)jiffes) == 0u) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		if(osal_complete_wait_interruptible_timeout(&prio->no_task_comp, (uint64_t)jiffes) == 0) {
 			/* timeout, may need wait again*/
 			return -EAGAIN;
 		}
@@ -894,6 +900,7 @@ static int32_t buf_fifo_task_cancel(struct bpu_prio *prio,
 	osal_spin_unlock_irqrestore(&prio->spin_lock, &flags);
 
 	while (osal_fifo_len(&tmp_task_fifo) > 0u) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = osal_fifo_out(&tmp_task_fifo, &tmp_bpu_task, sizeof(tmp_bpu_task));
 		if (ret < 1) {
 			bpu_dev_err(core,
@@ -909,7 +916,7 @@ static int32_t buf_fifo_task_cancel(struct bpu_prio *prio,
 			}
 			continue;
 		}
-
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = osal_fifo_in(&tmp_prio_node->buf_task_fifo, &tmp_bpu_task, sizeof(tmp_bpu_task));
 		if (ret < 1) {
 			bpu_dev_err(core,

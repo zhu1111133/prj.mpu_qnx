@@ -37,7 +37,7 @@ struct aarch64_cpuid	*aarch64_cpuid[] = {
 	&cpuid_v8_aem,
 	&cpuid_n1,
 	&cpuid_v1,
-
+	&cpuid_x2,
 	&cpuid_d15,
 	&cpuid_d20,
 

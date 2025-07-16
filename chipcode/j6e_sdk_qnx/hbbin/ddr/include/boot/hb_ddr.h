@@ -57,6 +57,23 @@ struct ddr_boot_info {
 	uint8_t		sys_num;	/**< DDR Sys array element number */
 };
 
+enum ddr_ssmod_cfg_status {
+	DDR_SSMOD_CFG_INVALID 	= 0,
+	DDR_SSMOD_CFG_OFF 	= 1,
+	DDR_SSMOD_CFG_ON 	= 2,
+
+};
+
+union ddr_ssmod_cfg {
+	uint32_t config;
+	struct {
+		uint32_t status: 	2;	/* 0: ssmod invalid, 1: ssmod on, 3: ssmod off */
+		uint32_t downspread: 	1; /* 0: central spread; 1: down spread */
+		uint32_t divval: 	6;
+		uint32_t spread: 	5;
+		uint32_t reserved: 	18;
+	} bits;
+};
 
 struct ddr_para_in {
 	uint32_t	init_sys;	/**< Every bit correspond a sys to init */

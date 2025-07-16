@@ -16,6 +16,7 @@ enum global_time_sel {
 #define GLOBALTIME_IOC_MAP_SHARED     _IOR(GLOBALTIME_IOC_MAGIC, 3u, uint64_t)
 
 int32_t hobot_global_time_init(void);
+int32_t hobot_global_time_deinit(void);
 int32_t hobot_get_phc_index(uint32_t *phc_index);
 int32_t hobot_get_global_time_type(uint32_t *global_time_type);
 

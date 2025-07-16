@@ -4,6 +4,7 @@ config HB_PKG_ION
     depends on HB_COMP_HARDWARE
     select HB_PKG_LIBMISCFS
     select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
     bool "Build package hb_mem_mgr"
     default y
 

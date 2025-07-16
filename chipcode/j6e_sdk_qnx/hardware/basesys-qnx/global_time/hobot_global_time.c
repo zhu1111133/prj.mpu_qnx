@@ -17,6 +17,7 @@
 #include "osal.h"
 #include "qnx_cdev.h"
 #include "hobot_global_time.h"
+#include "osal_log_ctx.h"
 
 #define TIME_SYNC_NUM 3
 
@@ -185,6 +186,7 @@ static const struct file_operations fops = {
 	.compat_ioctl = hobot_global_time_ioctl,
 };
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t hb_globaltime_probe(struct platform_device *pdev)
 {
 	struct hb_systime *systime;

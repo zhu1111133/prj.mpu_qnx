@@ -204,8 +204,10 @@ CALLOUT_START(interrupt_mask_gic_v3_ppi, 0, ppi_patch)
     str     w1, [x7, #ARM_GICR_ICENABLER0]
 
     /* wait for RWP to be clear */
+    /* x7 is in the SGI_base frame, but GICR_CTLR is in the RD_base frame */
+    sub     x10, x7, #ARM_GICR_SGI_BASE_OFFSET
 1:
-    ldr     w2, [x7, #ARM_GICR_CTLR]
+    ldr     w2, [x10, #ARM_GICR_CTLR]
     tbnz    w2, #3, 1b
 
     mov     x0, #0

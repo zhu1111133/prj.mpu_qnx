@@ -83,6 +83,7 @@ struct posix_clock_operations {
  */
 struct posix_clock {
 	struct posix_clock_operations ops;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;
 	struct device *dev;
 	osal_sem_t sem;

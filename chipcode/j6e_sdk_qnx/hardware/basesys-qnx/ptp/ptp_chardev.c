@@ -225,6 +225,7 @@ ssize_t ptp_read(struct posix_clock *pc,
 		osal_mutex_unlock(&ptp->tsevq_mux);
 		return -ENOMEM;
 	}
+	memset((void *)event, 0, sizeof(*event));
 
 	osal_spin_lock_irqsave(&queue->lock, &flags);
 

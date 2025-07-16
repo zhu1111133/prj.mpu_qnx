@@ -11,8 +11,8 @@
     <requires>package: com.qnx.${baselineId}.target.screen.img_codecs (>= 0.0.1.00022)</requires>
     <requires>package: com.qnx.${baselineId}.target.screen.fonts.engine (>= 0.0.1.00020)</requires>
     <requires>package: com.qnx.${baselineId}.target.screen.notify_fd (>= 4.1.0.00333)</requires>
-    <requires>package: com.qnx.${baselineId}.target.screen.base (>= 4.1.0.00360)</requires>
-    <requires>package: com.qnx.${baselineId}.target.screen.board.hobot.j6e (>= 4.1.0.00360)</requires>
+    <requires>package: com.qnx.${baselineId}.target.screen.base (>= 4.1.0.00385)</requires>
+    <requires>package: com.qnx.${baselineId}.target.screen.board.hobot.j6e (>= 4.1.0.00385)</requires>
     <description>This package contains the source and build files for targeting QNX RTOS on the Horizon hobotj6x board.</description>
     <vendor>BlackBerry Limited</vendor>
     <qnxTargetVersion>SDP8.0</qnxTargetVersion>

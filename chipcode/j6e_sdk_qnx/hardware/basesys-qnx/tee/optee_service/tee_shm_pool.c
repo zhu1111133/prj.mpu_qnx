@@ -120,21 +120,21 @@ static int qnx_pool_op_gen_alloc_share(struct tee_shm_pool *pool, struct tee_shm
         shm->shm_fd = shm_open(shm->shm_name, O_RDWR | O_CREAT , 0600 );
         if (shm->shm_fd < 0) {
             ret = errno;
-            osal_pr_err("Fail to do shm_open.\n");
+            osal_pr_err("[%s:%d] Fail to do shm_open.\n", __func__, __LINE__);
             return -ret;
         }
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         ret = shm_ctl(shm->shm_fd, SHMCTL_REVOCABLE | SHMCTL_PHYS, (uint64_t)pa, s);
         if (ret < 0) {
             close(shm->shm_fd);
-            osal_pr_err("Fail to do shm_ctl.\n");
+            osal_pr_err("[%s:%d] Fail to do shm_ctl.\n" , __func__, __LINE__);
             return -ret;
         }
         ret = shm_create_handle(shm->shm_fd, shm->pid, O_RDWR, &shm->shm_hd, 0);
         if (ret != 0) {
             close(shm->shm_fd);
             munmap(shm->kaddr, size);
-            osal_pr_err("Fail to do shm_create_handle\n");
+            osal_pr_err("[%s:%d] Fail to do shm_create_handle\n", __func__, __LINE__);
             return -ret;
         }
     }
@@ -156,19 +156,19 @@ static int qnx_pool_op_gen_alloc_share(struct tee_shm_pool *pool, struct tee_shm
     shm->shm_fd = shm_open(SHM_ANON, O_RDWR | O_CREAT , 0600 );
     if (shm->shm_fd < 0) {
         ret = errno;
-        osal_pr_err("Fail to do shm_open.\n");
+        osal_pr_err("[%s:%d] Fail to do shm_open.\n", __func__, __LINE__);
         return -ret;
 	}
     ret = shm_ctl(shm->shm_fd, SHMCTL_REVOCABLE | SHMCTL_ANON | SHMCTL_TYMEM, (uint64_t)pool->fd, s);
     if (ret < 0) {
         close(shm->shm_fd);
-        osal_pr_err("Fail to do shm_ctl.\n");
+        osal_pr_err("[%s:%d] Fail to do shm_ctl.\n", __func__, __LINE__);
         return -ret;
     }
     shm->kaddr = mmap(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED, shm->shm_fd, 0);
     if (shm->kaddr == MAP_FAILED) {
         close(shm->shm_fd);
-        osal_pr_err("Fail to do mmap.\n");
+        osal_pr_err("[%s:%d] Fail to do mmap.\n", __func__, __LINE__);
         return -EFAULT;
 	}
 	memset((void *)shm->kaddr, 0, s);
@@ -176,7 +176,7 @@ static int qnx_pool_op_gen_alloc_share(struct tee_shm_pool *pool, struct tee_shm
 	if (ret != 0) {
 		close(shm->shm_fd);
 		munmap(shm->kaddr, size);
-		osal_pr_err("Fail to do shm_create_handle\n");
+		osal_pr_err("[%s:%d] Fail to do shm_create_handle\n", __func__, __LINE__);
 		return -ret;
 	}
 
@@ -213,6 +213,7 @@ static void qnx_pool_op_gen_free(struct tee_shm_pool *pool, struct tee_shm *shm)
 	shm->kaddr = NULL;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void qnx_pool_op_gen_free_share(struct tee_shm_pool *pool, struct tee_shm *shm)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -221,11 +222,11 @@ static void qnx_pool_op_gen_free_share(struct tee_shm_pool *pool, struct tee_shm
 		      shm->size);
     #if 0
     if (shm_delete_handle(shm->shm_hd) != 0) {
-        osal_pr_err("Fail to do delete handle\n");
+        osal_pr_err("[%s:%d] Fail to do delete handle\n", __func__, __LINE__);
     }
     #endif
 	if(shm_revoke(shm->shm_fd, -1) != 0) {
-		osal_pr_err("Fail to do shm_revoke.\n");
+		osal_pr_err("[%s:%d] Fail to do shm_revoke.\n", __func__, __LINE__);
 	}
     #if 0
     if (munmap(shm->kaddr, shm->size) != 0) {
@@ -233,10 +234,10 @@ static void qnx_pool_op_gen_free_share(struct tee_shm_pool *pool, struct tee_shm
     }
     #endif
     if(close(shm->shm_fd) != 0) {
-		osal_pr_err("Fail to do close.\n");
+		osal_pr_err("[%s:%d] Fail to do close.\n", __func__, __LINE__);
 	}
     if (shm_unlink(shm->shm_name) != 0) {
-        osal_pr_err("Fail to do unlink share memory");
+        osal_pr_err("[%s:%d] Fail to do unlink share memory", __func__, __LINE__);
     }
 	shm->kaddr = NULL;
 }
@@ -266,6 +267,7 @@ struct tee_shm_pool *tee_shm_pool_alloc_res_mem(unsigned long vaddr,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (paddr & page_mask || size & page_mask)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -274,6 +276,7 @@ struct tee_shm_pool *tee_shm_pool_alloc_res_mem(unsigned long vaddr,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
 	if (!pool)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOMEM);
 
 	pool->private_data = gen_pool_create(min_alloc_order, -1);
@@ -301,6 +304,7 @@ err:
 	osal_kfree(pool);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	return ERR_PTR(rc);
 }
 
@@ -316,6 +320,7 @@ struct tee_shm_pool *qnx_tee_shm_pool_alloc_res_mem(int fd,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (paddr & page_mask || size & page_mask)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -324,6 +329,7 @@ struct tee_shm_pool *qnx_tee_shm_pool_alloc_res_mem(int fd,
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!pool)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOMEM);
 
 	pool->private_data = gen_pool_create(min_alloc_order, -1);
@@ -352,6 +358,7 @@ err:
 	osal_kfree(pool);
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	return ERR_PTR(rc);
 }
 

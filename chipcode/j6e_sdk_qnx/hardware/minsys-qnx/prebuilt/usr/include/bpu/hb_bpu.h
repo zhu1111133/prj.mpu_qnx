@@ -273,6 +273,29 @@ hb_bpu_err_t hb_bpu_task_free(hb_bpu_task_t task);
  * @design
  */
 hb_bpu_err_t hb_bpu_task_config(hb_bpu_task_t task, void* hbdk_task, uint32_t hbdk_task_num);
+
+/**
+ * @NO{S04E01C01I}
+ * @ASIL{B}
+ * @brief Use the bpu module information to config the bpu task, module
+ * 			information from hbdk runtime; if hbdk task create from
+ * 			bpu mem, zero copy task data
+ *
+ * @param[in] task: the valid bpu task handle
+ * @param[in] hbdk_task: the task data pointer which from hbdk runtime
+ * @param[in] hbdk_task_size: the task data size which from hbdk runtime
+ *
+ * @retval =BPU_OK: success
+ * @retval !=BPU_OK: failure, reference hb_bpu_err_t
+ * @compatibility HW: J6
+ * @compatibility SW: 2.1.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+hb_bpu_err_t hb_bpu_task_pt_config(hb_bpu_task_t task, void* hbdk_task, uint32_t hbdk_task_size);
+
 /**
  * @NO{S04E01C01I}
  * @ASIL{B}
@@ -853,6 +876,24 @@ hb_bpu_err_t hb_bpu_set_frq_level(uint32_t core_index, int32_t level);
  * @design
  */
 hb_bpu_err_t hb_bpu_get_frq_level(uint32_t core_index, int32_t *level);
+
+/**
+ * @NO{S04E01C01I}
+ * @ASIL{B}
+ * @brief Get the bpu firmware feature data
+ *
+ * @param[out] feature_buf: the buffer to store return feature data
+ * @param[in] size: the max buffer size to return feature data
+ *
+ * @return the real size of feature data
+ * @compatibility HW: J6
+ * @compatibility SW: 2.1.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+uint32_t hb_bpu_fw_get_feature(void *feature_buf, uint32_t size);
 
 #ifdef __cplusplus
 }

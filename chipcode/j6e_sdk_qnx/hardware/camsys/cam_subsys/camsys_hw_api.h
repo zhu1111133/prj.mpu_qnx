@@ -23,14 +23,18 @@ struct regmap;
 #define HW_REG_NUM 4u
 
 void cpe_set_mission_mask(struct regmap *map, u32 cfg);
+u32 cpe_get_mission_mask(struct regmap *map);
 void cpe_set_mission_set(struct regmap *map, u32 cfg);
 u32 cpe_get_mission_status(struct regmap *map, u8 clear);
 void cpe_set_rx_diag_mask(struct regmap *map, u32 mask);
+u32 cpe_get_rx_diag_mask(struct regmap *map);
 void cpe_set_passwd(struct regmap *map, u32 cfg);
 void cpel_set_mission_mask(struct regmap *map, u32 cfg);
+u32 cpel_get_mission_mask(struct regmap *map);
 void cpel_set_mission_set(struct regmap *map, u32 cfg);
 u32 cpel_get_mission_status(struct regmap *map, u8 clear);
 void cpel_set_rx_diag_mask(struct regmap *map, u32 mask);
+u32 cpel_get_rx_diag_mask(struct regmap *map);
 void cpel_set_passwd(struct regmap *map, u32 cfg);
 void tx0_set_fun_sel(struct regmap *map, u32 cfg);
 void tx1_set_fun_sel(struct regmap *map, u32 cfg);

@@ -54,7 +54,7 @@
  * @def VCON_ATTR_V_BUS_MAIN
  * vcon attr valid bit mask: bus_main
  */
-#define VCON_ATTR_V_BUS_MAIN	(0x1U << 0U)
+#define  VCON_ATTR_V_BUS_MAIN 	(0x1U << 0U)
 /**
  * @def VCON_ATTR_V_BUS_SEC
  * vcon attr valid bit mask: bus_sec

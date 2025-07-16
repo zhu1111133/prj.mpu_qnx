@@ -3,7 +3,7 @@
  *
  * @NO{S15E01C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2024 Horizon Robotics, Inc.
@@ -12,13 +12,15 @@
 
 #include <osal.h>
 #include <hb_hwctrl_ioctl.h>
+#include <dlfcn.h>
 
 #include "./common/include/hb_scmi.h"
 #include "./common/include/scmi_common.h"
 #include "./common/include/scmi_protocol.h"
 #include "./scmi_inter.h"
 
-struct dentry *scmi_debugfs = NULL;
+#define SCMI_TEST_SO_NAME "/app/testcase/S15_Power/S15E01/j6x_scmi_test/libj6x_scmi_test.so"
+typedef int (*test_init)(struct hb_scmi_server *scmi_server);
 
 static int32_t scmi_debugfs_open(struct inode *inodep, struct file *filp)
 {
@@ -27,23 +29,25 @@ static int32_t scmi_debugfs_open(struct inode *inodep, struct file *filp)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t scmi_clk_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t ret = 0;
 	char *buf = NULL;
 	size_t len = 0;
-	int32_t proto_id = SCMI_PROTOCOL_CLOCK - SCMI_PROTOCOL_BASE;
-	struct scmi_drv *scmi_drv = NULL;
+	int32_t proto_id = (int)SCMI_PROTOCOL_CLOCK - (int)SCMI_PROTOCOL_BASE;
+	struct scmi_drv *scmi_driver = NULL;
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((!scmi_smc_server) || (!scmi_mb_server)) {
+	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
 
-	if (filp->private_data) {
-		name = filp->private_data;
+	if (filp->private_data != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		name = (char *)filp->private_data;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -54,15 +58,17 @@ static ssize_t scmi_clk_dump(struct file *filp, char __user *user_buf, size_t co
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_CLOCK);
 
-	scmi_drv = scmi_smc_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_smc_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
 
-	scmi_drv = scmi_mb_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_mb_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
 
-	if (len > SCMI_DUMP_SIZE_CLOCK) {
+	if (len > (size_t)SCMI_DUMP_SIZE_CLOCK) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
 
@@ -72,23 +78,25 @@ static ssize_t scmi_clk_dump(struct file *filp, char __user *user_buf, size_t co
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t scmi_power_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t ret = 0;
 	char *buf = NULL;
 	size_t len = 0;
-	int32_t proto_id = SCMI_PROTOCOL_POWER - SCMI_PROTOCOL_BASE;
-	struct scmi_drv *scmi_drv = NULL;
+	int32_t proto_id = (int)SCMI_PROTOCOL_POWER - (int)SCMI_PROTOCOL_BASE;
+	struct scmi_drv *scmi_driver = NULL;
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((!scmi_smc_server) || (!scmi_mb_server)) {
+	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
 
-	if (filp->private_data) {
-		name = filp->private_data;
+	if (filp->private_data != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		name = (char *)filp->private_data;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -99,15 +107,17 @@ static ssize_t scmi_power_dump(struct file *filp, char __user *user_buf, size_t 
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_POWER);
 
-	scmi_drv = scmi_smc_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_smc_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_power_dump(scmi_proto, buf + len, name);
 
-	scmi_drv = scmi_mb_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_mb_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_power_dump(scmi_proto, buf + len, name);
 
-	if (len > SCMI_DUMP_SIZE_POWER) {
+	if (len > (size_t)SCMI_DUMP_SIZE_POWER) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
 
@@ -117,23 +127,25 @@ static ssize_t scmi_power_dump(struct file *filp, char __user *user_buf, size_t 
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t scmi_perf_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t ret = 0;
 	char *buf = NULL;
 	size_t len = 0;
-	int32_t proto_id = SCMI_PROTOCOL_PERF - SCMI_PROTOCOL_BASE;
-	struct scmi_drv *scmi_drv = NULL;
+	int32_t proto_id = (int)SCMI_PROTOCOL_PERF - (int)SCMI_PROTOCOL_BASE;
+	struct scmi_drv *scmi_driver = NULL;
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((!scmi_smc_server) || (!scmi_mb_server)) {
+	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
 
-	if (filp->private_data) {
-		name = filp->private_data;
+	if (filp->private_data != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		name = (char *)filp->private_data;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -144,15 +156,17 @@ static ssize_t scmi_perf_dump(struct file *filp, char __user *user_buf, size_t c
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_PERF);
 
-	scmi_drv = scmi_smc_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_smc_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
 
-	scmi_drv = scmi_mb_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_mb_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
 
-	if (len > SCMI_DUMP_SIZE_PERF) {
+	if (len > (size_t)SCMI_DUMP_SIZE_PERF) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
 
@@ -162,22 +176,24 @@ static ssize_t scmi_perf_dump(struct file *filp, char __user *user_buf, size_t c
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t scmi_sensors_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t ret = 0;
 	char *buf = NULL;
 	size_t len = 0;
-	int32_t proto_id = SCMI_PROTOCOL_SENSOR - SCMI_PROTOCOL_BASE;
-	struct scmi_drv *scmi_drv = NULL;
+	int32_t proto_id = (int)SCMI_PROTOCOL_SENSOR - (int)SCMI_PROTOCOL_BASE;
+	struct scmi_drv *scmi_driver = NULL;
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((!scmi_smc_server) || (!scmi_mb_server)) {
+	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
 
-	if (filp->private_data) {
+	if (filp->private_data != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		name = filp->private_data;
 	}
 
@@ -189,15 +205,17 @@ static ssize_t scmi_sensors_dump(struct file *filp, char __user *user_buf, size_
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_SENSOR);
 
-	scmi_drv = scmi_smc_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_smc_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
 
-	scmi_drv = scmi_mb_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_mb_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
 
-	if (len > SCMI_DUMP_SIZE_SENSOR) {
+	if (len > (size_t)SCMI_DUMP_SIZE_SENSOR) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
 
@@ -207,22 +225,24 @@ static ssize_t scmi_sensors_dump(struct file *filp, char __user *user_buf, size_
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t ret = 0;
 	char *buf = NULL;
 	size_t len = 0;
-	int32_t proto_id = SCMI_PROTOCOL_RESET - SCMI_PROTOCOL_BASE;
-	struct scmi_drv *scmi_drv = NULL;
+	int32_t proto_id = (int)SCMI_PROTOCOL_RESET - (int)SCMI_PROTOCOL_BASE;
+	struct scmi_drv *scmi_driver = NULL;
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((!scmi_smc_server) || (!scmi_mb_server)) {
+	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
 
-	if (filp->private_data) {
+	if (filp->private_data != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		name = filp->private_data;
 	}
 
@@ -234,15 +254,17 @@ static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t 
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_RESET);
 
-	scmi_drv = scmi_smc_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_smc_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
 
-	scmi_drv = scmi_mb_server->scmi_drv;
-	scmi_proto = &scmi_drv->proto[proto_id];
+	scmi_driver = scmi_mb_server->scmi_driver;
+	scmi_proto = &scmi_driver->proto[proto_id];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
 
-	if (len > SCMI_DUMP_SIZE_RESET) {
+	if (len > (size_t)SCMI_DUMP_SIZE_RESET) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
 
@@ -252,45 +274,100 @@ static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t 
 	return ret;
 }
 
+static ssize_t scmi_test_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
+{
+	ssize_t len = 0;
+
+	len = snprintf(user_buf, count, "For scmi self test\n");
+
+	return len;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static ssize_t scmi_test_store(struct file *filp, const char __user *buf, size_t len, loff_t *ppos)
+{
+	int32_t ret = 0;
+	static void *dl_handle = NULL;
+
+	osal_pr_err("%s", buf);
+
+	if (strncmp(buf, "test", strlen("test")) != 0) {
+		osal_pr_err("Parameter error!\n");
+		return -EINVAL;
+	}
+
+	dl_handle = dlopen(SCMI_TEST_SO_NAME, RTLD_LAZY);
+	if (dl_handle == NULL) {
+		osal_pr_err("dlopen %s error! %s\n", SCMI_TEST_SO_NAME, dlerror());
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	test_init scmi_test = (test_init)dlsym(dl_handle, "j6x_scmi_test_init");
+	if (scmi_test == NULL) {
+		osal_pr_err("dlsym: Cannot find j6x_scmi_test_init function!\n");
+		dlclose(dl_handle);
+	}
+
+	ret = scmi_test(scmi_mb_server);
+	if (ret != 0) {
+		osal_pr_err("j6x_scmi_test_init error! ret:%d\n", ret);
+		return  -EFAULT;
+	}
+
+	return (ssize_t)len;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
 static const struct file_operations scmi_clk_ops = {
 	.owner		= THIS_MODULE,
 	.open		= scmi_debugfs_open,
 	.read		= scmi_clk_dump,
 	.write		= NULL,
 };
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
 static const struct file_operations scmi_power_ops = {
 	.owner		= THIS_MODULE,
 	.open		= scmi_debugfs_open,
 	.read		= scmi_power_dump,
 	.write		= NULL,
 };
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
 static const struct file_operations scmi_perf_ops = {
 	.owner		= THIS_MODULE,
 	.open		= scmi_debugfs_open,
 	.read		= scmi_perf_dump,
 	.write		= NULL,
 };
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
 static const struct file_operations scmi_sensors_ops = {
 	.owner		= THIS_MODULE,
 	.open		= scmi_debugfs_open,
 	.read		= scmi_sensors_dump,
 	.write		= NULL,
 };
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
 static const struct file_operations scmi_reset_ops = {
 	.owner		= THIS_MODULE,
 	.open		= scmi_debugfs_open,
 	.read		= scmi_reset_dump,
 	.write		= NULL,
 };
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
+static const struct file_operations scmi_test_ops = {
+	.owner		= THIS_MODULE,
+	.open		= scmi_debugfs_open,
+	.read		= scmi_test_dump,
+	.write		= scmi_test_store,
+};
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int scmi_debugfs_create(void)
 {
 	struct dentry *dentry_pointer;
 	char name[64] = {0};
+	static struct dentry *scmi_debugfs = NULL;
 
 	snprintf(name, sizeof(name), "scmi");
 	scmi_debugfs = debugfs_create_dir(name, NULL);
@@ -364,6 +441,16 @@ int scmi_debugfs_create(void)
 			scmi_debugfs, "CPU_CLUST0_DFS", &scmi_perf_ops);
 	if (IS_ERR_OR_NULL((const void *)dentry_pointer)) {
 		osal_pr_err("%s: Create file[%s] failed\n", __func__, "perf");
+		debugfs_remove_recursive(scmi_debugfs);
+		scmi_debugfs = NULL;
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	dentry_pointer = debugfs_create_file("test", S_IFREG | S_IRUGO,
+			scmi_debugfs, NULL, &scmi_test_ops);
+	if (IS_ERR_OR_NULL((const void *)dentry_pointer)) {
+		osal_pr_err("%s: Create file[%s] failed\n", __func__, "test");
 		debugfs_remove_recursive(scmi_debugfs);
 		scmi_debugfs = NULL;
 		return -EFAULT;

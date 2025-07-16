@@ -157,3 +157,5 @@ tools_linux/package_generate/delta_pkg_generate filter=lfs diff=lfs merge=lfs -t
 tools_linux/package_generate/horizon/mk_otapackage filter=lfs diff=lfs merge=lfs -text
 5ad28ebc6f6a761b8766585aa1d277ae671bf89d filter=lfs diff=lfs merge=lfs -text
 tools_linux/package_generate/horizon_mkfs/bin/mkuserimg_mke2fs filter=lfs diff=lfs merge=lfs -text
+chipcode/j6e_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb filter=lfs diff=lfs merge=lfs -text
+chipcode/j6e_sdk/hbbin/power_consumption_benchmark/src/codec/res/input_3840x2160_yuv420p.yuv filter=lfs diff=lfs merge=lfs -text

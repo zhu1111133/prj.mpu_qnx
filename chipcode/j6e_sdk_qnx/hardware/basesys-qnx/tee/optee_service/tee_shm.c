@@ -22,12 +22,12 @@ static void tee_shm_release(struct tee_device *teedev, struct tee_shm *shm)
 				/* "unregister shm %p failed: %d", shm, rc); */
 		/* release_registered_pages(shm); */
         if (rc)
-            osal_pr_err("unregister shm %p failed: %d", shm, rc);
+            osal_pr_err("[%s:%d] unregister shm %p failed: %d", __func__, __LINE__, shm, rc);
     } else {
         // do nothing
     }
 
-	teedev_ctx_put(shm->ctx);
+	/* teedev_ctx_put(shm->ctx); */
 
 	osal_kfree(shm);
 
@@ -91,8 +91,10 @@ void *tee_shm_get_va(struct tee_shm *shm, size_t offs)
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!shm->kaddr)
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 	if (offs >= shm->size)
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
@@ -110,12 +112,14 @@ static struct tee_shm *shm_alloc_helper(struct tee_context *ctx, size_t size,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
 	if (!tee_device_get(teedev))
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
 	if (!teedev->pool) {
 		/* teedev has been detached from driver */
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		ret = ERR_PTR(-EINVAL);
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_dev_put;
@@ -151,7 +155,7 @@ static struct tee_shm *shm_alloc_helper(struct tee_context *ctx, size_t size,
 		goto err_kfree;
 	}
 
-	teedev_ctx_get(ctx);
+	/* teedev_ctx_get(ctx); */
 	return shm;
 err_kfree:
 	osal_kfree(shm);
@@ -184,16 +188,17 @@ struct tee_shm *tee_shm_alloc_user_buf(struct tee_context *ctx, size_t size)
 	osal_mutex_lock(&teedev->mutex);
     /* id = idr_alloc(&teedev->idr, NULL, 1, 0, 0); */
 	if (idr_pre_get(&teedev->idr, 0) == 0) {
-		osal_pr_err("Fail to do get alloc idr.\n");
+		osal_pr_err("[%s:%d] Fail to do get alloc idr.\n", __func__, __LINE__);
 		return NULL;
 	}
 
     if (idr_get_new_above(&teedev->idr, NULL, 1, &id) != 0) {
-        osal_pr_err("get alloc idr failed\n");
+        osal_pr_err("[%s:%d] get alloc idr failed\n", __func__, __LINE__);
     }
 	osal_mutex_unlock(&teedev->mutex);
 	if (id < 0)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(id);
 
 	shm = shm_alloc_helper(ctx, size, PAGE_SIZE, flags, id);
@@ -273,6 +278,8 @@ register_shm_helper(struct tee_context *ctx, unsigned long addr,
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!tee_device_get(teedev))
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
@@ -280,6 +287,7 @@ register_shm_helper(struct tee_context *ctx, unsigned long addr,
 	if (!teedev->desc->ops->shm_register ||
 	    !teedev->desc->ops->shm_unregister) {
 		/* ret = ERR_PTR(-ENOTSUPP); */
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
         ret = ERR_PTR(-EFAULT);
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_dev_put;
@@ -376,15 +384,16 @@ struct tee_shm *tee_shm_register_user_buf(struct tee_context *ctx,
 	osal_mutex_lock(&teedev->mutex);
 	/* id = idr_alloc(&teedev->idr, NULL, 1, 0, GFP_KERNEL); */
 	if (idr_pre_get(&teedev->idr, 0) == 0) {
-		osal_pr_err("Fail to do get register idr.\n");
+		osal_pr_err("[%s:%d] Fail to do get register idr.\n", __func__, __LINE__);
 		return NULL;
 	}
     if (idr_get_new_above(&teedev->idr, NULL, 1, &id) != 0) {
-        osal_pr_err("get regiseter idr failed\n");
+        osal_pr_err("[%s:%d] get regiseter idr failed\n", __func__, __LINE__);
     }
 	osal_mutex_unlock(&teedev->mutex);
 	if (id < 0)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(id);
 
 	shm = register_shm_helper(ctx, addr, length, flags, id);
@@ -423,6 +432,7 @@ struct tee_shm *tee_shm_get_from_id(struct tee_context *ctx, int id)
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!ctx)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EINVAL);
 
 	teedev = ctx->teedev;
@@ -438,6 +448,7 @@ struct tee_shm *tee_shm_get_from_id(struct tee_context *ctx, int id)
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!shm || shm->ctx != ctx)
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 		shm = ERR_PTR(-EINVAL);
 	else
         refcount_inc(&shm->refcount);

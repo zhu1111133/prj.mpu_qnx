@@ -630,7 +630,7 @@ static int32_t ide_wrapper_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int32_t ide_wrapper_remove(struct platform_device *pdev)
+int32_t ide_wrapper_remove(struct platform_device *pdev)
 {
 
 #if IS_ENABLED(CONFIG_HOBOT_IDE_STL)
@@ -648,6 +648,7 @@ static int32_t ide_wrapper_remove(struct platform_device *pdev)
 	osal_free(ide_wrapper);
 #endif
 	ide_wrapper = NULL;
+	osal_pr_info("ide wrapper drv exit\n");
 
 	return 0;
 }

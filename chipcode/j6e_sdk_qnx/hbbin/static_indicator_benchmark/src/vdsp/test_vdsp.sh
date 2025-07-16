@@ -1,5 +1,9 @@
 #!/bin/bash
+
 out_put_file=$1
+
+set -x
+
 dsp_bench_func() {
     echo "-----------------------dsp bench begin-----------------------" >> $out_put_file
     mount -uw /app

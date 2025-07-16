@@ -96,7 +96,7 @@ osal_module_param_define(hobot_jpu, MODULE_PARAM(jpu_clk_freq), MODULE_PARAM(jpu
 // PRQA S 0339,4501,4543,3219,4542,4464,0636,0605,0315,4548,0634,3432,1840,5209 --
 
 #ifdef ENABLE_QNX_SMMU
-static struct smmu_client *g_jpu_smmu = NULL;
+static struct smmu_client *g_jpu_smmu;
 static int32_t jpu_smmu_client_create()
 {
 	#define J6E_JPU_BASE	0x36030000
@@ -107,57 +107,85 @@ static int32_t jpu_smmu_client_create()
 	};
 
 	g_jpu_smmu = smmu_client_create(jpu_smmu_client_dev_info, \
-			sizeof(jpu_smmu_client_dev_info) / sizeof(jpu_smmu_client_dev_info[0]));
+			(u32)sizeof(jpu_smmu_client_dev_info) / (u32)sizeof(jpu_smmu_client_dev_info[0]),
+			HOBOT_SMMU_STATIC_MAPPING);
 	if (IS_ERR((void *)g_jpu_smmu)) {
 		osal_pr_info("%s: jpu smmu client create failed.\n", __func__);
 		ret = -EFAULT;
+		return ret;
 	}
+
+	struct smmu_fixed_map_entry fixed_entry[] = {
+		{
+			.fixed_vaddr = 0x20000000,
+			.fixed_paddr = 0x400000000,
+			.mapping_len = 0x68000000,
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			.iommu_port = IOMMU_READ | IOMMU_WRITE,
+		},
+		{
+			.fixed_vaddr = 0x90000000,
+			.fixed_paddr = 0x800000000,
+			.mapping_len = 0x50000000,
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			.iommu_port = IOMMU_READ | IOMMU_WRITE,
+		},
+	};
+
+	ret = g_jpu_smmu->smmu_fixed_map(g_jpu_smmu, fixed_entry, sizeof(fixed_entry) / sizeof(fixed_entry[0]));
+	if (ret < 0) {
+		osal_pr_err("%s: jpu smmu fixed map failed, %d.\n", __func__, ret);
+		smmu_client_destroy(g_jpu_smmu);
+		return -EFAULT;
+	}
+
 	return ret;
 }
 
-static struct smmu_client * jpu_get_smmu_handle(void)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
+static int32_t jpu_smmu_client_register(struct device *dev, struct ion_client *client)
 {
-	if (g_jpu_smmu == NULL) {
-		if (jpu_smmu_client_create()) {
-			return NULL;
-		}
-	}
-	return g_jpu_smmu;
-}
-
-static int32_t jpu_smmu_client_register(struct device *dev)
-{
-	if(dev->iommu == NULL) {
-		dev->iommu = osal_kzalloc(sizeof(struct dev_iommu), 0);
-		if (dev->iommu == NULL) {
-			osal_pr_err(" %s no memory left\n", __func__);
-			return -1;
-		}
-	}
-
-	dev->iommu->priv = jpu_get_smmu_handle();
-	if (dev->iommu->priv == NULL) {
-		osal_pr_err(" %s no smmu handle found\n", __func__);
+	if (dev == NULL || client == NULL) {
+		osal_pr_err(" %s invalid param.\n", __func__);
 		return -1;
 	}
 
+	if (g_jpu_smmu == NULL) {
+		jpu_smmu_client_create();
+		if (g_jpu_smmu == NULL) {
+			osal_pr_err(" %s no smmu handle.\n", __func__);
+			return -1;
+		}
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	dev->iommu = osal_kzalloc(sizeof(struct dev_iommu), 0);
+	if (dev->iommu == NULL) {
+		osal_pr_err(" %s no memory left\n", __func__);
+		return -1;
+	}
+
+	dev->iommu->priv = g_jpu_smmu;
+	client->smmu = g_jpu_smmu;
 	return 0;
 }
 
-static int32_t jpu_smmu_client_unregister(struct device *dev)
+static void jpu_smmu_client_unregister(struct device *dev, struct ion_client *client)
 {
-	struct smmu_client *p_jpu_smmu_client;
-
 	if(dev->iommu != NULL) {
-		if (dev->iommu->priv != NULL) {
-			p_jpu_smmu_client = (struct smmu_client *)dev->iommu->priv;
-			smmu_client_destroy(p_jpu_smmu_client);
-		}
+		dev->iommu->priv = NULL;
 		osal_kfree(dev->iommu);
+		dev->iommu = NULL;
 	}
-	return 0;
+	if (client != NULL) {
+		client->smmu = NULL;
+	}
+	if (g_jpu_smmu != NULL) {
+		smmu_client_destroy(g_jpu_smmu);
+		g_jpu_smmu = NULL;
+	}
 }
 #endif
+
 #ifdef CONFIG_PCIE_HOBOT_EP_FUN_AI
 static hb_jpu_dev_t *jpu_pac;
 static bool ai_mode;
@@ -372,6 +400,18 @@ static int32_t jpu_free_dma_buffer(hb_jpu_dev_t *dev,
 	return 0;
 }
 
+static void jpu_ion_iommu_unmap(struct device *dev, struct ion_dma_buf_data *buf_data)
+{
+#if defined __QNX__
+	struct ion_client *tmp_client = buf_data->client;
+	struct ion_handle *tmp_handle = buf_data->ion_handle;
+	ion_iommu_unmap_ion_handle(dev, buf_data);
+	ion_free(tmp_client, tmp_handle);
+#else
+	ion_iommu_unmap_ion_fd(dev, buf_data);
+#endif
+}
+
 //coverity[HIS_metric_violation:SUPPRESS]
 static void jpu_clear_status(hb_jpu_dev_t *dev, uint32_t idx)
 {
@@ -420,18 +460,13 @@ static int32_t jpu_test_interrupt_flag_and_enableirq(hb_jpu_dev_t *dev, uint32_t
 }
 
 #ifdef USE_SHARE_SEM_BT_KERNEL_AND_USER
+/* Notes: make sure the instance pool has been created. */
 static void *get_mutex_base(const hb_jpu_dev_t *dev, u32 core, hb_jpu_mutex_t type)
 {
 	uint32_t instance_pool_size_per_core;
 	void *jip_base;
 	void *jdi_mutexes_base;
 	void *jdi_mutex;
-
-	if (dev->instance_pool.base == 0UL) {
-		JPU_ERR_DEV(dev->device, "Invalid parameters.\n");
-		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return NULL;
-	}
 
 	/* s_instance_pool.size  assigned to the size of all core once call
 	VDI_IOCTL_GET_INSTANCE_POOL by user. */
@@ -442,17 +477,9 @@ static void *get_mutex_base(const hb_jpu_dev_t *dev, u32 core, hb_jpu_mutex_t ty
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	jdi_mutexes_base = (jip_base + (instance_pool_size_per_core - /* PRQA S 0497 */
 						(sizeof(void *) * JDI_NUM_LOCK_HANDLES)));
-	if (type == JPUDRV_MUTEX_JPU) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(jdi_mutexes_base + ((size_t)JPUDRV_MUTEX_JPU * sizeof(void *))); /* PRQA S 0497,1840 */
-	} else if (type == JPUDRV_MUTEX_JMEM) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		jdi_mutex = (void *)(jdi_mutexes_base + ((size_t)JPUDRV_MUTEX_JMEM * sizeof(void *))); /* PRQA S 0497,1840 */
-	} else {
-		JPU_ERR_DEV(dev->device, "unknown MUTEX_TYPE type=%d\n", type);
-		jpu_send_diag_error_event((u16)EventIdJPUDevParamCheckErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		jdi_mutex = NULL;
-	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	jdi_mutex = (void *)(jdi_mutexes_base + ((size_t)type * sizeof(void *))); /* PRQA S 0497,1840 */
+
 	return jdi_mutex;
 }
 
@@ -470,71 +497,100 @@ static int32_t jdi_lock_release(const struct file *filp, hb_jpu_dev_t *dev, hb_j
 #endif
 	uint64_t flags_mp;
 	uint32_t i, val;
+	uint32_t reg_val = 0U;
 
-	mutex = get_mutex_base(dev, core, type);
-	if (mutex == NULL) {
-		JPU_ERR("Fail to get mutex base, core=%d, type=%d\n", 0, type);
+	if (dev->instance_pool.base == 0U) {
+		JPU_INFO_DEV(dev->device, "No instance pool, Ignore(core%d type%d).\n", core, type);
+		return 0;
+	}
+	if (core >= MAX_NUM_JPU_CORE || type >= JPUDRV_MUTEX_MAX) {
+		JPU_ERR_DEV(dev->device, "Inavlid params(core%d type%d).\n", core, type);
 		return -EINVAL;
 	}
+	mutex = get_mutex_base(dev, core, type);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	sync_lock_ptr = (volatile int32_t *)mutex;
-	if (*sync_lock_ptr == sync_val) {
-		JPU_INFO_DEV(dev->device, "Free core=%d, type=%d, sync_lock=%d, current_pid=%d, "
-			"tgid=%d, sync_val=%d, \n", core, type,
-			(volatile int32_t)*sync_lock_ptr, osal_get_pid(), osal_get_tgid(), sync_val);
-		if (jip != NULL) {
-			JPU_INFO_DEV(dev->device, "inst[%02d] Free instPendingInst=%pK\n",
-				inst_idx, jip->instPendingInst[inst_idx]);
-			jip->instPendingInst[inst_idx] = NULL;
-		}
+	if (*sync_lock_ptr != sync_val) {
+		return 0;
+	}
+	JPU_INFO_DEV(dev->device, "Free core=%d, type=%d, sync_lock=%d, current_pid=%d, "
+		"tgid=%d, sync_val=%d, \n", core, type,
+		(volatile int32_t)*sync_lock_ptr, osal_get_pid(), osal_get_tgid(), sync_val);
+	if (type != JPUDRV_MUTEX_JPU) {
+		(void)__sync_lock_release(sync_lock_ptr); /* PRQA S 3335 */
+		return 0;
+	}
 
-		osal_spin_lock_irqsave(&dev->irq_spinlock, &flags_mp);
-		for (i = 0U; i < MAX_HW_NUM_JPU_INSTANCE; i++) {
-			if (jpu_test_interrupt_flag_and_enableirq(dev, i) == 0) {
-				break;
-			} else {
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				if (JPU_READL(MJPEG_PIC_STATUS_REG(i)) != 0U) {
-					dev->ignore_irq = 1;
-				}
-			}
-		}
-		if (i == MAX_HW_NUM_JPU_INSTANCE) {
+	// REGISTER STATUS RESET..
+	if (jip != NULL) {
+		JPU_INFO_DEV(dev->device, "inst[%02d] Free instPendingInst=%pK\n",
+			inst_idx, jip->instPendingInst[inst_idx]);
+		jip->instPendingInst[inst_idx] = NULL;
+	}
+
+	osal_spin_lock_irqsave(&dev->irq_spinlock, &flags_mp);
+	for (i = 0U; i < MAX_HW_NUM_JPU_INSTANCE; i++) {
+		if (jpu_test_interrupt_flag_and_enableirq(dev, i) == 0) {
+			break;
+		} else {
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			val = JPU_READL(MJPEG_INST_CTRL_STATUS_REG);
-			if ((val >> 4) == (uint32_t)INST_CTRL_ENC) {
+			if (JPU_READL(MJPEG_PIC_STATUS_REG(i)) != 0U) {
+				JPU_DBG_DEV(dev->device, "Ignore irq pid %d\n", osal_get_pid());
 				dev->ignore_irq = 1;
 			}
 		}
-		osal_spin_unlock_irqrestore(&dev->irq_spinlock, &flags_mp);
-
+	}
+	if (i == MAX_HW_NUM_JPU_INSTANCE) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		while (JPU_READL(MJPEG_INST_CTRL_STATUS_REG) >> 4 == (uint32_t)INST_CTRL_ENC) {
+		val = JPU_READL(MJPEG_INST_CTRL_STATUS_REG);
+		if ((val >> 4) == (uint32_t)INST_CTRL_ENC) {
+			JPU_ERR_DEV(dev->device, "Ignore irq pid %d\n", osal_get_pid());
+			dev->ignore_irq = 1;
+		}
+	}
+	osal_spin_unlock_irqrestore(&dev->irq_spinlock, &flags_mp);
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	while (JPU_READL(MJPEG_INST_CTRL_STATUS_REG) >> 4 == (uint32_t)INST_CTRL_ENC) {
 #ifndef __QNX__
-			if (time_after(jiffies, timeout)) {
-				break;
-			}
+		if (time_after(jiffies, timeout)) {
+			break;
+		}
 #else
-			if (++tmpcnt > timeout_ms) {
-				break;
-			}
-			osal_msleep(1);
+		if (++tmpcnt > timeout_ms) {
+			break;
+		}
+		JPU_INFO_DEV(dev->device, "Warning: wait pic done...%d\n", osal_get_pid());
+		osal_msleep(1);
 #endif
-		}
-		osal_spin_lock_irqsave(&dev->irq_spinlock, &flags_mp);
-		for (i = 0; i < MAX_HW_NUM_JPU_INSTANCE; i++) {
-			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			if (JPU_READL(MJPEG_PIC_STATUS_REG(i)) != 0U) {
-				jpu_clear_status(dev, 0);
-				dev->ignore_irq = 0;
-				break;
-			}
-		}
-		osal_spin_unlock_irqrestore(&dev->irq_spinlock, &flags_mp);
-		(void)__sync_lock_release(sync_lock_ptr); /* PRQA S 3335 */
 	}
 
+	// PRQA S 1021,3473,1020,3432,2996,3200 ++
+	osal_spin_lock_irqsave(&dev->irq_spinlock, (uint64_t *)&flags_mp);
+	// PRQA S 1021,3473,1020,3432,2996,3200 --
+	for (i = 0; i < MAX_HW_NUM_JPU_INSTANCE; i++) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		reg_val = (uint32_t)(JPU_READL(MJPEG_INST_CTRL_STATUS_REG) >> 4);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+		if ((JPU_READL(MJPEG_PIC_STATUS_REG(i)) != 0U) ||
+			(reg_val == (uint32_t)INST_CTRL_PIC_DONE) || (reg_val == (uint32_t)INST_CTRL_SLC_DONE)) {
+			jpu_clear_status(dev, 0);
+			dev->ignore_irq = 0;
+			break;
+		} else if (reg_val != 0U) {
+			JPU_DBG_DEV(dev->device, "Not expeceted MJPEG_INST_CTRL_STATUS_REG status 0x%x (pid %d)\n",
+				reg_val, osal_get_pid());
+		}
+	}
+	osal_spin_unlock_irqrestore(&dev->irq_spinlock, (uint64_t *)&flags_mp);
+
+	if (i < MAX_HW_NUM_JPU_INSTANCE) {
+		JPU_INFO_DEV(dev->device, "Clear status 0x%x (pid %d).\n", reg_val, osal_get_pid());
+	}
+
+	(void)__sync_lock_release(sync_lock_ptr); /* PRQA S 3335 */
 	return 0;
 }
 #elif defined(USE_MUTEX_IN_KERNEL_SPACE)
@@ -767,11 +823,12 @@ static void jpu_clear_instance_status(hb_jpu_dev_t *dev,
 	(void)osal_test_and_clear_bit(vil->inst_idx, &dev->jpu_inst_bitmap); /* PRQA S 4446 */
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->poll_event[vil->inst_idx] = LLONG_MIN;
+#ifndef __QNX__
 	osal_wake_up(&dev->poll_wait_q[vil->inst_idx]); /*PRQA S 3469*/	
 	osal_wake_up(&dev->poll_int_wait); /*PRQA S 3469*/
-#if defined(__QNX__)
-	iofunc_notify_trigger(dev->poll_wait_notify[vil->inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
-	iofunc_notify_trigger(dev->poll_int_notify, INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+	osal_wake_up_poll(&dev->poll_wait_q[vil->inst_idx]); /*PRQA S 3469*/	
+	osal_wake_up_poll(&dev->poll_int_wait); /*PRQA S 3469*/
 #endif
 	(void)memset((void *)&dev->jpu_ctx[vil->inst_idx], 0x00,
 		sizeof(dev->jpu_ctx[vil->inst_idx]));
@@ -926,7 +983,7 @@ static void jpu_free_dma_data_list(const struct file *filp,
 	osal_list_for_each_entry_safe(dma_tmp, dma_n, &dev->dma_data_list_head, list) {
 		if (dma_tmp->filp == filp) {
 			osal_list_del(&dma_tmp->list);
-			ion_iommu_unmap_ion_fd(dev->device,
+			jpu_ion_iommu_unmap(dev->device,
 				&dma_tmp->ion_dma_data);
 			osal_kfree((void *)dma_tmp);
 		}
@@ -1062,17 +1119,17 @@ static irqreturn_t jpu_irq_handler(int32_t irq, void *dev_id) /* PRQA S 3206 */
 					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					JPU_DBG_DEV(dev->device, "jpu_irq_handler poll_int_event[%02d]=%lld, total_poll=%lld.\n",
-						dev->poll_int_event, dev->total_poll);
+						i, dev->poll_int_event, dev->total_poll);
 					// PRQA S 3432,4543,4403,4558,4542,1861,3344 --
 					osal_spin_unlock((osal_spinlock_t *)&dev->poll_int_wait.lock);
+#ifndef __QNX__
 					osal_wake_up(&dev->poll_int_wait); /*PRQA S 3469*/
-
+#else
+					osal_wake_up_poll(&dev->poll_int_wait); /*PRQA S 3469*/
+#endif
 					dev->interrupt_reason[i] = flag;
 					dev->interrupt_flag[i] = 1;
 					osal_wake_up(&dev->interrupt_wait_q[i]); /*PRQA S 3469*/
-#if defined(__QNX__)
-					iofunc_notify_trigger(dev->poll_int_notify, INT_MAX, IOFUNC_NOTIFY_INPUT);
-#endif
 				} else {
 					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1103,15 +1160,22 @@ static irqreturn_t jpu_irq_handler(int32_t irq, void *dev_id) /* PRQA S 3206 */
 	return IRQ_HANDLED;
 }
 
-static int32_t jpu_parse_dts(const struct device_node *np, const hb_jpu_dev_t * dev)
+static int32_t jpu_init_platform_data(hb_jpu_dev_t * dev)
 {
-	hb_jpu_platform_data_t *pdata = dev->plat_data;
-	int32_t ret;
-	if (np == NULL) {
-		dev_err(dev->device, "Invalid device node\n");
-		return -EINVAL;
+	int32_t ret = 0;
+	struct device_node *np = NULL;
+	hb_jpu_platform_data_t *pdata = NULL;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	pdata = (hb_jpu_platform_data_t *)osal_kzalloc(sizeof(*pdata), 0);
+	if (pdata == NULL) {
+		JPU_ERR_DEV(dev->device, "Not enough memory for JPU platform data\n");
+		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_1, 0, __LINE__);
+		return -ENOMEM;
 	}
 
+	// get platform data from dts
 	ret = of_property_read_s32(np, "ip_ver", &pdata->ip_ver);
 	if (ret != 0) {
 		pdata->ip_ver = 0;
@@ -1125,6 +1189,7 @@ static int32_t jpu_parse_dts(const struct device_node *np, const hb_jpu_dev_t * 
 		pdata->min_rate = 0;
 	}
 
+	dev->plat_data = pdata;
 	return 0;
 }
 
@@ -1163,7 +1228,7 @@ static hb_user_handle_t *jpu_user_handle_create(hb_jpu_dev_t *dev, int32_t tgid)
 	handle = (hb_user_handle_t *)kzalloc(sizeof(*handle), GFP_KERNEL);
 #else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	handle = (hb_user_handle_t *)osal_kzalloc(sizeof(hb_jpu_priv_t), OSAL_KMALLOC_ATOMIC);
+	handle = (hb_user_handle_t *)osal_kzalloc(sizeof(*handle), OSAL_KMALLOC_ATOMIC);
 #endif
 	if (handle == NULL) {
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
@@ -1221,6 +1286,12 @@ static int32_t jpu_user_handle_add(hb_jpu_dev_t *dev, hb_user_handle_t *handle)
 
 	rb_link_node(&handle->hb_node, parent, p);
 	rb_insert_color(&handle->hb_node, &dev->user_handles);
+#ifdef __QNX__
+	if (hb_jpu_register_client(handle->tgid) < 0) {
+		JPU_ERR("failed to register the client process\n");
+		return -1;
+	}
+#endif
 
 	return 0;
 }
@@ -1237,6 +1308,10 @@ static void jpu_user_handle_destroy(hb_jpu_dev_t *dev, hb_user_handle_t *handle)
 	if (!RB_EMPTY_NODE(&handle->hb_node))
 		rb_erase(&handle->hb_node, &dev->user_handles);
 
+#ifdef __QNX__
+	hb_jpu_unregister_client(handle->tgid);
+#endif
+
 	osal_kfree(handle);
 }
 
@@ -1252,17 +1327,18 @@ static int32_t jpu_user_handle_test_add(hb_jpu_dev_t *dev, struct file *filp)
 
 	osal_mutex_lock(&dev->user_handle_lock);
 	handle = jpu_user_handle_lookup(dev, osal_get_tgid());
-	if (!IS_ERR(handle)) {
+	if (!IS_ERR_OR_NULL(handle)) {
 		handle->ref_cnt++;
 	} else {
 		handle = jpu_user_handle_create(dev, osal_get_tgid());
-		if (IS_ERR(handle)) {
+		if (IS_ERR_OR_NULL(handle)) {
 			osal_mutex_unlock(&dev->user_handle_lock);
 			JPU_ERR_DEV(dev->device, "failed to create handle(tgid %d).\n", osal_get_tgid());
 			return -ENOMEM;
 		}
 		ret = jpu_user_handle_add(dev, handle);
 		if (ret != 0) {
+			jpu_user_handle_destroy(dev, handle);
 			osal_mutex_unlock(&dev->user_handle_lock);
 			JPU_ERR_DEV(dev->device, "failed to add handle %d(tgid %d).\n", ret, osal_get_tgid());
 			return -EINVAL;
@@ -1285,7 +1361,7 @@ static int32_t jpu_user_handle_test_del(hb_jpu_dev_t *dev, const struct file *fi
 #else
 	handle = jpu_user_handle_lookup(dev, osal_get_tgid());
 #endif
-	if (handle == NULL) {
+	if (IS_ERR_OR_NULL(handle)) {
 		JPU_ERR_DEV(dev->device, "failed to find user handle(tgid %d).\n", osal_get_tgid());
 		osal_mutex_unlock(&dev->user_handle_lock);
 		return -EINVAL;
@@ -1984,11 +2060,12 @@ static int32_t jpu_close_instance(struct file *filp, hb_jpu_dev_t *dev, u_long a
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->poll_event[inst_info.inst_idx] = LLONG_MIN;
+#ifndef __QNX__
 	osal_wake_up(&dev->poll_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
 	osal_wake_up(&dev->poll_int_wait); /*PRQA S 3469*/
-#if defined(__QNX__)
-	iofunc_notify_trigger(dev->poll_wait_notify[jil->inst_idx], INT_MAX, IOFUNC_NOTIFY_INPUT);
-	iofunc_notify_trigger(dev->poll_int_notify, INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+	osal_wake_up_poll(&dev->poll_wait_q[inst_info.inst_idx]); /*PRQA S 3469*/
+	osal_wake_up_poll(&dev->poll_int_wait); /*PRQA S 3469*/
 #endif
 
 	/* flag just for that jpu is in opened or closed */
@@ -2316,9 +2393,10 @@ static int32_t jpu_poll_wait_instance(const struct file *filp,
 				info.intr_reason, inst_no, dev->poll_event[inst_no]);
 			// PRQA S 3432,4543,4403,4558,4542,1861,3344 --
 			osal_spin_unlock((osal_spinlock_t *)&dev->poll_wait_q[inst_no].lock);
+#ifndef __QNX__
 			osal_wake_up(&dev->poll_wait_q[inst_no]); /*PRQA S 3469*/
-#if defined(__QNX__)
-			iofunc_notify_trigger(dev->poll_wait_notify[inst_no], INT_MAX, IOFUNC_NOTIFY_INPUT);
+#else
+			osal_wake_up_poll(&dev->poll_wait_q[inst_no]); /*PRQA S 3469*/
 #endif
 		} else {
 			JPU_ERR_DEV(dev->device, "JDI_IOCTL_POLL_WAIT_INSTANCE invalid instance reason"
@@ -2470,9 +2548,17 @@ static int32_t jpu_do_map_ion_fd(struct file *filp, hb_jpu_dev_t *dev,
 	// PRQA S 3673,0497,2810,1020,3432,0306,1021,3418 --
 	osal_spin_unlock(&dev->jpu_spinlock);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	if (ion_iommu_map_ion_fd(dev->device,
-		&ion_dma_data->ion_dma_data, dev->jpu_ion_client, dma_map.fd, IOMMU_READ | IOMMU_WRITE) < 0) {
+#ifndef __QNX__
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	ret = ion_iommu_map_ion_fd(dev->device,
+		&ion_dma_data->ion_dma_data, dev->jpu_ion_client, dma_map.fd, IOMMU_READ | IOMMU_WRITE);
+#else
+	struct ion_handle *ion_hndl = ion_import_dma_buf_with_shareid(dev->jpu_ion_client, dma_map.fd);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	ret = ion_iommu_map_ion_handle(dev->device,
+		&ion_dma_data->ion_dma_data, dev->jpu_ion_client, ion_hndl, IOMMU_READ | IOMMU_WRITE);
+#endif
+	if (ret < 0) {
 		osal_kfree((void *)ion_dma_data);
 		JPU_ERR_DEV(dev->device, "%s: Failed to map ion handle.\n", __func__);
 		jpu_send_diag_error_event((u16)EventIdJPUDevDmaMapExistErr, (u8)ERR_SEQ_1, 0, __LINE__);
@@ -2486,7 +2572,7 @@ static int32_t jpu_do_map_ion_fd(struct file *filp, hb_jpu_dev_t *dev,
 	ret = (int32_t)osal_copy_to_app((void __user *)arg, (void *)&dma_map,
 			sizeof(dma_map));
 	if (ret != 0) {
-		ion_iommu_unmap_ion_fd(dev->device,
+		jpu_ion_iommu_unmap(dev->device,
 			&ion_dma_data->ion_dma_data);
 		osal_kfree((void *)ion_dma_data);
 		JPU_ERR_DEV(dev->device, "Failed to copy to users.\n");
@@ -2556,7 +2642,7 @@ static int32_t jpu_unmap_ion_fd(const struct file *filp,
 			JPU_ERR_DEV(dev->device, "failed to find ion fd.\n");
 			jpu_send_diag_error_event((u16)EventIdJPUDevDmaMapFindErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		} else {
-			ion_iommu_unmap_ion_fd(dev->device,
+			jpu_ion_iommu_unmap(dev->device,
 				&jil_tmp->ion_dma_data);
 			osal_kfree((void *)jil_tmp);
 		}
@@ -3006,6 +3092,9 @@ static void jpu_release_internal_res(hb_jpu_dev_t *dev,
 		osal_spin_unlock_irqrestore((osal_spinlock_t *)&dev->poll_int_wait.lock, (uint64_t *)&flags_mp);
 		osal_spin_unlock_irqrestore(&dev->irq_spinlock, (uint64_t *)&flags_mp);
 		JPU_INFO_DEV(dev->device, "irqenable = %d\n", (dev->irq_trigger == 0));
+#ifdef __QNX__
+		hb_jpu_set_all_client_exit();
+#endif
 	}
 	JPU_DBG_DEV(dev->device, "finish %s, current_pid=%d, tgid=%d\n", __func__, osal_get_pid(),osal_get_tgid());
 }
@@ -3319,9 +3408,9 @@ static unsigned int jpu_poll(struct file *filp, struct poll_table_struct *wait) 
 		osal_spin_unlock((osal_spinlock_t *)&dev->poll_wait_q[priv->inst_index].lock);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mask = (uint32_t)iofunc_notify(wait->ctp, wait->msg, 
-			dev->poll_wait_notify[priv->inst_index], (int32_t)trig_flag, NULL, NULL);
+			dev->poll_wait_q[priv->inst_index].notify, (int32_t)trig_flag, NULL, NULL);
 		if (mask != (uint32_t)-1) {
-			JPU_ERR("inst[%02d]: poll_wait_notify fail(%d).\n", priv->inst_index, mask);
+			JPU_ERR("inst[%02d]: poll_wait_q.notify fail(%d).\n", priv->inst_index, mask);
 			return mask;
 		}
 		osal_spin_lock((osal_spinlock_t *)&dev->poll_wait_q[priv->inst_index].lock);
@@ -3338,9 +3427,9 @@ static unsigned int jpu_poll(struct file *filp, struct poll_table_struct *wait) 
 		}
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mask = (uint32_t)iofunc_notify(wait->ctp, wait->msg,
-			dev->poll_int_notify, (int32_t)trig_flag, NULL, NULL);
+			dev->poll_int_wait.notify, (int32_t)trig_flag, NULL, NULL);
 		if (mask != (uint32_t)-1) {
-			JPU_ERR("inst[%02d]: poll_int_notify fail(%d).\n", priv->inst_index, mask);
+			JPU_ERR("inst[%02d]: poll_int_wait.notify fail(%d).\n", priv->inst_index, mask);
 			return mask;
 		}
 	}
@@ -3723,8 +3812,17 @@ static const struct file_operations jpu_loading_fops = {
 };
 
 /* code review E1: No need to return value */
+//coverity[HIS_metric_violation:SUPPRESS]
 static void jpu_destroy_resource(hb_jpu_dev_t *dev)
 {
+	if (dev == NULL)
+		return ;
+
+	if (dev->debug_root != NULL) {
+		debugfs_remove_recursive(dev->debug_root);
+		dev->debug_root = NULL;
+	}
+
 #ifdef JPU_SUPPORT_RESERVED_VIDEO_MEMORY
 	if (s_video_memory.base != 0UL) {
 		jmem_exit(&s_jmem);
@@ -3739,26 +3837,54 @@ static void jpu_destroy_resource(hb_jpu_dev_t *dev)
 		}
 	}
 #endif
+
+#ifdef ENABLE_QNX_SMMU
+	jpu_smmu_client_unregister(dev->device, dev->jpu_ion_client);
+#endif
 	if (!IS_ERR_OR_NULL((const void *)dev->jpu_ion_client)) {
 		ion_client_destroy(dev->jpu_ion_client);
+		dev->jpu_ion_client = NULL;
 	}
-#ifdef ENABLE_QNX_SMMU
-	jpu_smmu_client_unregister(dev->device);
-#endif
+
 #ifndef __QNX__
 	if (!IS_ERR_OR_NULL((const void *)dev->jpu_dev)) {
-		device_destroy(dev->jpu_class, dev->jpu_dev_num);
+		device_destroy(dev->jpu_dev, dev->jpu_dev_num);
+		dev->jpu_dev = NULL;
 	}
 	if (dev->cdev_added != 0U) {
 		cdev_del(&dev->cdev);
+		dev->cdev_added = 0;
 	}
 	if (dev->cdev_allocted != 0U) {
 		unregister_chrdev_region(dev->jpu_dev_num, 1);
+		dev->cdev_allocted = 0;
 	}
 	if (!IS_ERR_OR_NULL((const void *)dev->jpu_class)) {
 		class_destroy(dev->jpu_class);
+		dev->jpu_class = NULL;
+	}
+#else
+	if (dev->cdev_allocted != 0U) {
+		qnx_drv_unregister(&dev->jpu_cdev);
+		dev->cdev_allocted = 0;
 	}
 #endif
+
+#ifdef __QNX__
+	if (dev->regs_base != NULL) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		munmap_device_io((_Uintptrt)dev->regs_base, resource_size(dev->jpu_mem));
+		dev->regs_base = NULL;
+	}
+#endif
+
+	if (dev->plat_data != NULL) {
+		osal_kfree(dev->plat_data);
+		dev->plat_data = NULL;
+	}
+
+	osal_kfree(dev);
+	dev = NULL;
 }
 
 #ifdef JPU_SUPPORT_RESERVED_VIDEO_MEMORY
@@ -3778,7 +3904,6 @@ static int32_t __init jpu_init_reserved_mem(struct platform_device *pdev,
 				s_video_memory.phys_addr, s_video_memory.base,
 				s_video_memory.size);
 			err = -ENOMEM;
-			jpu_destroy_resource(dev);
 			jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 			return err;
 		}
@@ -3787,7 +3912,6 @@ static int32_t __init jpu_init_reserved_mem(struct platform_device *pdev,
 			s_video_memory.size) < 0) {
 			err = -ENOMEM;
 			JPU_ERR_DEV(&pdev->dev, "fail to init jmem system\n");
-			jpu_destroy_resource(dev);
 			jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_1, 0, __LINE__);
 			return err;
 		}
@@ -3843,7 +3967,6 @@ static int32_t __init jpu_init_system_mem(struct platform_device *pdev,
 #endif
 	if (dev->regs_base == NULL) {
 		JPU_ERR_DEV(&pdev->dev, "failed to ioremap address region\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_2, 0, __LINE__);
 		return -ENOENT;
 	}
@@ -3865,7 +3988,6 @@ static int32_t __init jpu_init_system_mem(struct platform_device *pdev,
 		ret = ion_get_heap_range(&tmp_res.ion_phys, &tmp_res.size);
 		if (ret < 0) {
 			JPU_ERR_DEV(&pdev->dev, "ion_get_heap_range failed, ret=%d\n", ret);
-			jpu_destroy_resource(dev);
 			jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_4, 0, __LINE__);
 			return ret;
 		}
@@ -3873,7 +3995,6 @@ static int32_t __init jpu_init_system_mem(struct platform_device *pdev,
 			tmp_res.ion_phys, tmp_res.size, &tmp_res.ion_vaddr, IOMMU_READ | IOMMU_WRITE);
 		if (ret < 0) {
 			JPU_ERR_DEV(&pdev->dev, "Failed to map ion phys, ret = %d.\n", ret);
-			jpu_destroy_resource(dev);
 			jpu_send_diag_error_event((u16)EventIdJPUDevIonMapErr, (u8)ERR_SEQ_0, 0, __LINE__);
 			return ret;
 		}
@@ -3904,7 +4025,6 @@ static int32_t __init jpu_init_system_irq(struct platform_device *pdev,
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
 	if (res == NULL) {
 		JPU_ERR_DEV(&pdev->dev, "failed to get irq resource\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return -ENOENT;
 	}
@@ -3929,7 +4049,6 @@ static int32_t __init jpu_init_system_irq(struct platform_device *pdev,
 	if (err != 0) {
 		JPU_ERR_DEV(&pdev->dev,
 			"failed to install register interrupt handler\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevReqIrqErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
 	}
@@ -3953,7 +4072,6 @@ static int32_t __init jpu_init_system_device(const struct platform_device *pdev,
 	if (IS_ERR((const void *)dev->jpu_class)) {
 		JPU_ERR_DEV(&pdev->dev, "failed to create class\n");
 		err = (int32_t)PTR_ERR((const void *)dev->jpu_class);
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevCreateDevErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
 	}
@@ -3962,7 +4080,6 @@ static int32_t __init jpu_init_system_device(const struct platform_device *pdev,
 	err = alloc_chrdev_region(&dev->jpu_dev_num, 0, 1, JPU_DEV_NAME);
 	if (err < 0) {
 		JPU_ERR_DEV(&pdev->dev, "failed to allocate character device\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevCreateDevErr, (u8)ERR_SEQ_1, 0, __LINE__);
 		return err;
 	} else {
@@ -3985,7 +4102,6 @@ static int32_t __init jpu_init_system_device(const struct platform_device *pdev,
 	err = cdev_add(&dev->cdev, dev->jpu_dev_num, 1);
 	if (err < 0) {
 		JPU_ERR_DEV(&pdev->dev, "failed to add character device\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevCreateDevErr, (u8)ERR_SEQ_2, 0, __LINE__);
 		return err;
 	}
@@ -3997,22 +4113,23 @@ static int32_t __init jpu_init_system_device(const struct platform_device *pdev,
 		JPU_ERR_DEV(&pdev->dev, "failed to create device\n");
 		err = (int32_t)PTR_ERR((const void *)dev->jpu_dev);
 		dev->jpu_dev = NULL;
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevCreateDevErr, (u8)ERR_SEQ_3, 0, __LINE__);
 		return err;
 	}
 #else
+	dev->jpu_cdev.io_size = 2048;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev->major = (uint32_t)MAJOR(dev->jpu_dev_num);
 	// dev->minor = (uint32_t)MINOR(dev->jpu_dev_num);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	err = qnx_drv_register_ops(&dev->jpu_cdev, JPU_DEV_NAME, MKDEV(dev->major, 1), &jpu_fops);
+	err = qnx_drv_register_ops_unlocked(&dev->jpu_cdev, JPU_DEV_NAME, MKDEV(dev->major, 1), &jpu_fops);
 	if (err != 0) {
 		osal_pr_err("%s: add %s cdev failed, ret(%d)\n", __func__, JPU_DEV_NAME, err);
 		return err;
 	}
+	dev->cdev_allocted = 1U;
 #endif
 
 	return err;
@@ -4051,7 +4168,6 @@ static int32_t __init jpu_setup_module(const struct platform_device *pdev,
 	err = hb_jpu_clk_get(dev, dev->jpu_freq);
 	if (err < 0) {
 		JPU_ERR_DEV(&pdev->dev, "failed to get clock\n");
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevClkGetErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
 	}
@@ -4063,17 +4179,17 @@ static int32_t __init jpu_setup_module(const struct platform_device *pdev,
 	if (IS_ERR((const void *)dev->jpu_ion_client)) {
 		JPU_ERR_DEV(&pdev->dev, "failed to ion_client_create\n");
 		err = (int32_t)PTR_ERR((const void *)dev->jpu_dev);
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
 	}
 #ifdef ENABLE_QNX_SMMU
-	dev->jpu_ion_client->smmu = jpu_get_smmu_handle();
-	if (dev->jpu_ion_client->smmu == NULL) {
-		JPU_ERR_DEV(&pdev->dev, "No jpu ion smmu handle found\n");
-		return -1;
+	err = jpu_smmu_client_register(dev->device, dev->jpu_ion_client);
+	if (err != 0) {
+		JPU_ERR_DEV(&pdev->dev, "JPU register smmu client failed\n");
+		return err;
 	}
 #endif
+
 	return err;
 }
 
@@ -4085,16 +4201,10 @@ static void __init jpu_init_list(hb_jpu_dev_t *dev) {
 	}
 	for (i = 0; i < MAX_NUM_JPU_INSTANCE; i++) {
 		osal_waitqueue_init(&dev->poll_wait_q[i]);
+		dev->poll_wait_q[i].attr = &dev->jpu_cdev.iofunc_attr;
 	}
 	osal_waitqueue_init(&dev->poll_int_wait);
-#if defined(__QNX__)
-	for (i = 0; i < MAX_NUM_JPU_INSTANCE; i++) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		IOFUNC_NOTIFY_INIT(dev->poll_wait_notify[i]);
-	}
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	IOFUNC_NOTIFY_INIT(dev->poll_int_notify);
-#endif
+	dev->poll_int_wait.attr = &dev->jpu_cdev.iofunc_attr;
 
 	osal_list_head_init(&dev->jbp_head);
 	osal_list_head_init(&dev->inst_list_head);
@@ -4137,7 +4247,6 @@ static int32_t jpu_create_debug_file(hb_jpu_dev_t *dev)
 	dev->debug_root = debugfs_create_dir("jpu", NULL);
 	if (dev->debug_root == NULL) {
 		JPU_ERR_DEV(dev->device, "%s: failed to create debugfs root directory.\n", __func__);
-		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return -EINVAL;
 	}
@@ -4172,7 +4281,8 @@ static int32_t jpu_create_debug_file(hb_jpu_dev_t *dev)
 }
 
 //coverity[HIS_metric_violation:SUPPRESS]
-static int32_t jpu_probe(struct platform_device *pdev)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t jpu_probe(struct platform_device *pdev)
 {
 	hb_jpu_dev_t *dev;
 	int32_t err;
@@ -4199,31 +4309,18 @@ static int32_t jpu_probe(struct platform_device *pdev)
 	}
 	dev->device = &pdev->dev;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	dev->plat_data = (hb_jpu_platform_data_t *)osal_kzalloc(sizeof(hb_jpu_platform_data_t), 0);
-	if (dev->plat_data == NULL) {
-		JPU_ERR_DEV(&pdev->dev, "Not enough memory for JPU platform data\n");
-		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_1, 0, __LINE__);
-		return -ENOMEM;
+	err = jpu_init_platform_data(dev);
+	if (err != 0) {
+		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_2, 0, __LINE__);
+		jpu_destroy_resource(dev);
+		return err;
 	}
 	pdev->dev.platform_data = (void *)dev->plat_data;
 
-	err = jpu_parse_dts(dev->device->of_node, dev);
-	if (err != 0) {
-		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_2, 0, __LINE__);
-		return err;
-	}
-#ifdef ENABLE_QNX_SMMU
-	err = jpu_smmu_client_register(dev->device);
-	if (err != 0) {
-		JPU_ERR_DEV(&pdev->dev, "JPU register smmu client failed\n");
-		return err;
-	}
-#endif
 	err = jpu_init_system_res(pdev, dev);
 	if (err != 0) {
 		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_3, 0, __LINE__);
+		jpu_destroy_resource(dev);
 		return err;
 	}
 	platform_set_drvdata(pdev, (void *)dev);
@@ -4231,6 +4328,7 @@ static int32_t jpu_probe(struct platform_device *pdev)
 	err = jpu_setup_module(pdev, dev);
 	if (err != 0) {
 		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_4, 0, __LINE__);
+		jpu_destroy_resource(dev);
 		return err;
 	}
 
@@ -4238,6 +4336,7 @@ static int32_t jpu_probe(struct platform_device *pdev)
 	err = jpu_init_reserved_mem(pdev, dev);
 	if (err != 0) {
 		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_5, 0, __LINE__);
+		jpu_destroy_resource(dev);
 		return err;
 	}
 #endif
@@ -4248,8 +4347,10 @@ static int32_t jpu_probe(struct platform_device *pdev)
 	err = jpu_create_debug_file(dev);
 	if (err != 0) {
 		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_6, 0, __LINE__);
+		jpu_destroy_resource(dev);
 		return err;
 	}
+	osal_module_param_init(hobot_jpu);
 
 #if defined(CONFIG_HOBOT_FUSA_DIAG)
 	err = diagnose_report_startup_status(ModuleDiag_jpu, MODULE_STARTUP_END);
@@ -4281,7 +4382,8 @@ static int32_t jpu_probe(struct platform_device *pdev)
 }
 
 //coverity[HIS_metric_violation:SUPPRESS]
-static int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 {
 	hb_jpu_dev_t *dev;
 	int32_t ret;
@@ -4305,13 +4407,6 @@ static int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 	}
 #endif
 
-#ifndef __QNX__
-	debugfs_remove_recursive(dev->debug_file_jenc);
-	debugfs_remove_recursive(dev->debug_file_jdec);
-	debugfs_remove_recursive(dev->debug_file_loading);
-	debugfs_remove_recursive(dev->debug_root);
-#endif
-
 	if (dev->instance_pool.base != 0UL) {
 #ifndef __QNX__
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -4324,12 +4419,7 @@ static int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 #endif
 		dev->instance_pool.base = 0;
 	}
-#ifdef __QNX__
-	if (dev->regs_base != NULL) {
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		munmap_device_io((_Uintptrt)dev->regs_base, resource_size(dev->jpu_mem));
-	}
-#endif
+
 	jpu_destroy_resource(dev);
 
 	ret = hb_jpu_hw_reset();
@@ -4337,28 +4427,6 @@ static int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 		JPU_ERR_DEV(&pdev->dev, "Failed to reset jpu(ret=%d).\n", ret);
 	}
 
+	JPU_INFO_DEV(&pdev->dev, "done.\n");
 	return 0;
 }
-
-#ifdef __QNX__
-//coverity[HIS_metric_violation:SUPPRESS]
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void *jpu_thread(void *arg)
-{
-	struct platform_device *pdev = NULL;
-
-	JPU_DEBUG("start.\n");
-
-	pdev = qnx_drv_register_device("jpu", NULL, jpu_probe);
-	if (pdev != NULL) {
-		JPU_INFO("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
-	} else {
-		JPU_ERR("Can not find jpu device\n");
-	}
-
-	osal_module_param_init(hobot_jpu);
-	JPU_DEBUG("done.\n");
-	return NULL;
-}
-#endif

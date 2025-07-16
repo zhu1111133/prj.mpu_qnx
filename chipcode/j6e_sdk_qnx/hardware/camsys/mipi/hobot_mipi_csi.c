@@ -1348,6 +1348,7 @@ int32_t hobot_mipi_csi_module_init(void)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void hobot_mipi_csi_module_exit(void)
 {
 	uint32_t rx_num = 0U, tx_num = 0U;

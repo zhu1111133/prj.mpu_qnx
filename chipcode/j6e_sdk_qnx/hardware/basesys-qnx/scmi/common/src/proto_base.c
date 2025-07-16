@@ -70,8 +70,12 @@ scmi_proto_base_vendor_id_get(struct scmi_protocol *proto, bool sub_vendor)
 		return ret;
 
 	ret = proto->xfer_ops->do_xfer(proto, &t);
-	if (!ret)
-		strncpy(vendor_id, t.rx.buf, size);
+	if (ret == 0) {
+		ret = snprintf(vendor_id, size, "%s", t.rx.buf);
+		if (ret > SCMI_NAME_MAX_SIZE) {
+			osal_pr_err("%s: string copy overflow\n", __func__);
+		}
+	}
 
 	return ret;
 }

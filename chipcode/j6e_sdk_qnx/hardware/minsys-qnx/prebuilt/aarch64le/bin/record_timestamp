@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 if [ ! -d /log/timestamp ]; then
   mkdir -p /log/timestamp

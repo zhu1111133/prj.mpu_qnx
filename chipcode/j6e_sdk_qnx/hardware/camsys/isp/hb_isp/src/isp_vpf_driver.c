@@ -3347,7 +3347,7 @@ static int32_t isp_vpf_open(struct vio_video_ctx *vctx)
 		return HB_FAILURE;
 	}
 
-	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_SEM_TIMER_OUT_MS)) {
+	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
 		LOG(LOG_ERR, "[flow%d]get hw_sem is timeout", vctx->flow_id);
 		return HB_FAILURE;
 	}
@@ -3472,7 +3472,7 @@ static int32_t isp_vpf_close(struct vio_video_ctx *vctx)
 	}
 	hw_id = p_hw_ctx->hw_id;
 
-	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_SEM_TIMER_OUT_MS)) {
+	if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
 		LOG(LOG_ERR, "[hw%d][slot%d]get hw_sem is timeout", hw_id, slot_id);
 		return HB_FAILURE;
 	}
@@ -3596,7 +3596,9 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[0].max_ctx = (int32_t)ISP_IP_SENSOR_SLOTS;
 	p_hw_ctx->vps_device[0].iommu_dev = &p_hw_ctx->pdev->dev;
 	//p_hw_ctx->vps_device[0].osdev.owner = THIS_MODULE;
-
+#ifdef __QNX__
+	p_hw_ctx->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, (uint32_t)sizeof(name), "isp%d_src", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[0]);
 
@@ -3607,7 +3609,9 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[1].max_ctx = (int32_t)ISP_IP_SENSOR_SLOTS;
 	p_hw_ctx->vps_device[1].iommu_dev = &p_hw_ctx->pdev->dev;
 	//p_hw_ctx->vps_device[1].osdev.owner = THIS_MODULE;
-
+#ifdef __QNX__
+	p_hw_ctx->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+#endif
 	snprintf(name, (uint32_t)sizeof(name), "isp%d_cap", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[1]);
 

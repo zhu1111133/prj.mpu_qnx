@@ -103,8 +103,9 @@ static inline void osal_spin_unlock_irqrestore(osal_spinlock_t *lock, uint64_t *
  */
 static inline void osal_raw_spin_init(osal_raw_spinlock_t *lock)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
-  memset(lock, 0, sizeof(*lock));
+    memset(lock, 0, sizeof(*lock));
 }
 
 /**
@@ -116,6 +117,7 @@ static inline void osal_raw_spin_init(osal_raw_spinlock_t *lock)
  */
 static inline void osal_raw_spin_lock(osal_raw_spinlock_t *lock)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl(_NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	InterruptLock((intrspin_t *)lock);
 }
@@ -144,6 +146,7 @@ static inline void osal_raw_spin_unlock(osal_raw_spinlock_t *lock)
 static inline void osal_raw_spin_lock_irqsave(osal_raw_spinlock_t *lock,
                       uint64_t *flags)
 {
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl(_NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	InterruptLock((intrspin_t *)lock);
 }

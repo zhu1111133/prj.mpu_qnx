@@ -40,11 +40,12 @@ static inline uint32_t bpu_core_hp_readl(struct bpu_core_hp *core_hp, uint32_t o
 #ifdef __linux__
 int32_t bpu_core_bind_hp(const struct device_node *np, struct bpu_core *core);
 int32_t bpu_core_hp_init(void);
+void bpu_core_hp_exit(void);
 #elif __QNX__
 struct bpu_core_hp *bpu_core_hp_init(void);
 int32_t bpu_core_bind_hp(struct bpu_core_hp *core_hp, struct bpu_core *core);
 #endif
-void bpu_core_hp_exit(void);
+
 
 int32_t bpu_core_hp_config_smmu_sid(struct bpu_core *core);
 int32_t bpu_core_hp_enable(struct bpu_core *core);

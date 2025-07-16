@@ -180,11 +180,14 @@ typedef struct mipi_csi_s {
 	const struct mipi_sub_ops_s *tx_ops;
 	const struct mipi_dbg_ops_s *rx_dbg_ops;
 	const struct mipi_dbg_ops_s *tx_dbg_ops;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	struct vio_callback_ops	*cim_cops;
 } mipi_csi_t;
 int32_t hobot_mipi_csi_module_init(void);
 void hobot_mipi_csi_module_exit(void);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t hobot_mipi_host_setup(const struct mipi_sub_ops_s **rx_ops);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_03
 extern int32_t hobot_mipi_dev_setup(const struct mipi_sub_ops_s **tx_ops);
 
 extern void* hobot_mipi_csi_debug_class(void);

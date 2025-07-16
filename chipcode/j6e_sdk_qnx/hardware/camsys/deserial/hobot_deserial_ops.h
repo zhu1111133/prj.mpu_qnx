@@ -99,7 +99,6 @@ enum deseial_op_state_e {
 	DES_OP_STATE_WAIT,
 	DES_OP_STATE_DOING_NOWAIT,
 	DES_OP_STATE_DOING,
-	DES_OP_STATE_ONGING,
 	DES_OP_STATE_DONE,
 	DES_OP_STATE_ERROR,
 	DES_OP_STATE_FINISH,
@@ -117,7 +116,6 @@ enum deseial_op_state_e {
 	"wait", \
 	"doing_nowait", \
 	"doing", \
-	"onging", \
 	"done", \
 	"error", \
 	"finish", \
@@ -142,7 +140,6 @@ struct deserial_user_s {
 	uint32_t op_state;
 	uint32_t opk_wait;
 	uint32_t opu_wait;
-	uint32_t opu_wake_count;
 	bool pre_done;
 	osal_waitqueue_t pre_wq;
 	osal_waitqueue_t opu_wq;
@@ -244,7 +241,6 @@ extern struct deserial_s* deserial_global(void);
 extern int32_t deserial_device_open(struct deserial_device_s *des);
 extern int32_t deserial_device_close(struct deserial_device_s *des);
 extern int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsigned long arg);
-extern int32_t deserial_device_poll(struct deserial_device_s *des, struct poll_table_struct *wait);
 extern int32_t deserial_device_status_info_show(struct deserial_device_s *des, char *buf);
 extern int32_t deserial_device_status_cfg_show(struct deserial_device_s *des, char *buf);
 extern int32_t deserial_device_status_regs_show(struct deserial_device_s *des, char *buf);
@@ -252,6 +248,7 @@ extern int32_t deserial_device_status_user_show(struct deserial_device_s *des, c
 extern int32_t deserial_device_param_show(struct deserial_device_s *des, const char *name, char *buf);
 extern int32_t deserial_device_param_store(struct deserial_device_s *des, const char *name, const char *buf, int32_t count);
 extern int32_t deserial_device_init(struct deserial_device_s *des);
+extern int32_t deserial_device_unblock(struct deserial_device_s *des);
 extern void deserial_device_exit(struct deserial_device_s *des);
 extern int32_t deserial_driver_init(void);
 extern void deserial_driver_exit(void);

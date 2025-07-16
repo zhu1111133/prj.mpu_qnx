@@ -23,8 +23,14 @@
 #endif
 
 /* recode the device number */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 uint32_t g_counter_num = APBTIMER_MAX;
 /* restore the counter information */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 counter_t g_counter_chip[COUNTER_NUM];
 
 /*********************************** Register Operations Part ************************************/
@@ -69,7 +75,7 @@ static counter_t* get_counter(uint32_t counter_index)
  */
 static void __iomem* get_address(uint32_t counter_index, uint32_t offset)
 {
-	counter_t* counter;
+	counter_t* apb_counter;
 	void __iomem* address;
 
 	if (counter_index >= (uint32_t)COUNTER_NUM) {
@@ -82,13 +88,14 @@ static void __iomem* get_address(uint32_t counter_index, uint32_t offset)
 		return NULL;
 	}
 
-	counter = get_counter(counter_index);
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	apb_counter = get_counter(counter_index);
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return NULL;
 	}
 
-	address = counter->base + offset;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	address = apb_counter->base + offset;
 	return address;
 }
 
@@ -148,12 +155,13 @@ static int32_t set_count(uint32_t counter_index, uint8_t part_index, uint64_t ti
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_LOAD_COUNT(part_index));
+	address = get_address(counter_index, TIMER_LOAD_COUNT(((uint32_t)part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_05
 	writel(tick, address);
 	return 0;
 }
@@ -183,7 +191,7 @@ static int32_t get_count(uint32_t counter_index, uint8_t part_index, uint64_t *t
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_CURRENT_VALUE(part_index));
+	address = get_address(counter_index, TIMER_CURRENT_VALUE(((uint32_t)part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
@@ -214,19 +222,19 @@ static int32_t enable_counter(uint32_t counter_index, uint32_t part_index, uint3
 	uint32_t val;
 	void __iomem* address;
 
-	if (check_counter(counter_index, part_index) != 0) {
+	if (check_counter(counter_index, (uint8_t)part_index) != 0) {
 		DEBUG("Invalid counter index or part index\n");
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_CONTROL_REG(part_index));
+	address = get_address(counter_index, TIMER_CONTROL_REG((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
 	val = readl(address);
-	val = (enable == ENABLE) ? (val | TIMER_ENABLE) : (val & (~TIMER_ENABLE));
+	val = (enable == ENABLE) ? (val | (uint32_t)TIMER_ENABLE) : (val & (~(uint32_t)TIMER_ENABLE));
 	writel(val, address);
 
 	return 0;
@@ -253,19 +261,19 @@ static int32_t enable_usermode(uint32_t counter_index, uint32_t part_index, uint
 	uint32_t val;
 	void __iomem* address;
 
-	if (check_counter(counter_index, part_index) != 0) {
+	if (check_counter(counter_index, (uint8_t)part_index) != 0) {
 		DEBUG("Invalid counter index or part index\n");
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_CONTROL_REG(part_index));
+	address = get_address(counter_index, TIMER_CONTROL_REG((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
 	val = readl(address);
-	val = (enable == ENABLE) ? (val | TIMER_USER_MODE) : (val & (~TIMER_USER_MODE));
+	val = (enable == ENABLE) ? (val | (uint32_t)TIMER_USER_MODE) : (val & (~(uint32_t)TIMER_USER_MODE));
 	writel(val, address);
 
 	return 0;
@@ -292,19 +300,19 @@ static int32_t enable_interrupt(uint32_t counter_index, uint32_t part_index, uin
 	uint32_t val;
 	void __iomem* address;
 
-	if (check_counter(counter_index, part_index) != 0) {
+	if (check_counter(counter_index, (uint8_t)part_index) != 0) {
 		DEBUG("Invalid counter index or part index\n");
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_CONTROL_REG(part_index));
+	address = get_address(counter_index, TIMER_CONTROL_REG((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
 	val = readl(address);
-	val = (enable == DISABLE) ? (val | TIMER_INTERRUPT_MASK) : (val & (~TIMER_INTERRUPT_MASK));
+	val = (enable == DISABLE) ? (val | (uint32_t)TIMER_INTERRUPT_MASK) : (val & (~(uint32_t)TIMER_INTERRUPT_MASK));
 	writel(val, address);
 
 	return 0;
@@ -336,19 +344,19 @@ static int32_t enable_64mode(uint32_t counter_index, uint32_t part_index, uint32
 		return -EINVAL;
 	}
 
-	if (part_index != 0) {
+	if (part_index != 0U) {
 		DEBUG("Invalid part index: %u\n", part_index);
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_CONTROL_REG(part_index));
+	address = get_address(counter_index, TIMER_CONTROL_REG((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
 	val = readl(address);
-	val = (enable == ENABLE) ? (val | TIMER_64_MODE) : (val & (~TIMER_64_MODE));
+	val = (enable == ENABLE) ? (val | (uint32_t)TIMER_64_MODE) : (val & (~(uint32_t)TIMER_64_MODE));
 	writel(val, address);
 
 	return 0;
@@ -373,12 +381,12 @@ static int32_t clear_interrupt_status(uint32_t counter_index, uint32_t part_inde
 {
 	void __iomem* address;
 
-	if (check_counter(counter_index, part_index) != 0) {
+	if (check_counter(counter_index, (uint8_t)part_index) != 0) {
 		DEBUG("Invalid counter index or part index\n");
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_EOI(part_index));
+	address = get_address(counter_index, TIMER_EOI((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
@@ -408,18 +416,20 @@ static int32_t read_interrupt_status(uint32_t counter_index, uint32_t part_index
 {
 	void __iomem* address;
 
-	if (check_counter(counter_index, part_index) != 0) {
+	if (check_counter(counter_index, (uint8_t)part_index) != 0) {
 		DEBUG("Invalid counter index or part index\n");
 		return -EINVAL;
 	}
 
-	address = get_address(counter_index, TIMER_INT_STATUS(part_index));
+	address = get_address(counter_index, TIMER_INT_STATUS((part_index)));
 	if (IS_ERR_OR_NULL(address)) {
 		DEBUG("Invalid address\n");
 		return -EINVAL;
 	}
 
-	return readl(address) & INTERRPUT_STATUS;
+	unsigned long tmp = readl(address) & INTERRPUT_STATUS;
+
+	return (int32_t)tmp;
 }
 
 /**
@@ -457,7 +467,7 @@ static uint64_t us_to_tick(uint64_t freq, uint64_t usecs)
  * @callergraph
  * @design
  */
-uint64_t tick_to_us(uint64_t freq, uint64_t tick)
+static uint64_t tick_to_us(uint64_t freq, uint64_t tick)
 {
 	return div64_u64(tick, div64_u64(freq, (uint64_t)USEC_PER_SEC));
 }
@@ -484,22 +494,22 @@ static int32_t hb_apbtimer_set_loadcount(uint32_t counter_index, uint64_t usecs)
 	uint64_t max32_usecs;
 	uint64_t max64_usecs;
 
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return -EINVAL;
 	}
 
 	/* when the counter is uninitialized or running, we can't set count */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED ||
-			(counter->status & RUNNING) == RUNNING) {
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED ||
+			(apb_counter->status & RUNNING) == RUNNING) {
 		DEBUG("Invalid status");
 		return -EINVAL;
 	}
 
-	max32_usecs = tick_to_us(counter->freq, MAX_32_BIT);
-	max64_usecs = tick_to_us(counter->freq, MAX_64_BIT);
+	max32_usecs = tick_to_us(apb_counter->freq, MAX_32_BIT);
+	max64_usecs = tick_to_us(apb_counter->freq, MAX_64_BIT);
 
 	/* sorry, we can't count so big time~ */
 	if (unlikely(usecs > max64_usecs)) {
@@ -514,17 +524,17 @@ static int32_t hb_apbtimer_set_loadcount(uint32_t counter_index, uint64_t usecs)
 			return -1;
 		}
 		ret = set_count(counter_index, LOWER_COUNTER_INDEX,
-				us_to_tick(counter->freq, usecs % max32_usecs));
+				us_to_tick(apb_counter->freq, usecs % max32_usecs));
 		if (ret != 0) {
 			DEBUG("Set count failed!\n");
 			return -1;
 		}
 		DEBUG("High tick:%llu Low tick:%llu",
                 (long long unsigned int)(usecs / max32_usecs),
-                (long long unsigned int)us_to_tick(counter->freq, usecs % max32_usecs));
+                (long long unsigned int)us_to_tick(apb_counter->freq, usecs % max32_usecs));
 	}
 
-	counter->usecs = usecs;
+	apb_counter->usecs = usecs;
 	return 0;
 }
 
@@ -543,28 +553,30 @@ static int32_t hb_apbtimer_set_loadcount(uint32_t counter_index, uint64_t usecs)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_set_function(uint32_t counter_index, void (*function)(void*), void* data)
 {
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return -EINVAL;
 	}
 
 	/* when kernel user use counter, it must be initialized */
-	counter->status = INITIALIZED;
+	apb_counter->status = (uint32_t)INITIALIZED;
 
 	/* when the counter is uninitialized or running, we can't set function */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED ||
-			(counter->status & RUNNING) == RUNNING) {
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED ||
+			(apb_counter->status & RUNNING) == RUNNING) {
 		DEBUG("Invalid status");
 		return -EINVAL;
 	}
 
 	/* we will operate this function when entering into irq handler, now just record this function */
-	counter->data = data;
-	counter->function = function;
+	apb_counter->data = data;
+	apb_counter->function = function;
 	return 0;
 }
 #ifdef __linux__
@@ -586,16 +598,18 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_set_function);
  * @callergraph
  * @DESIGN
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hb_apbtimer_set_counter_config(uint32_t counter_index, timerconfig_t* config)
 {
 	int32_t ret;
 	uint32_t enable;
 	uint64_t usecs;
 	uint32_t user_space;
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
 	/* let's get the time in usecs */
-	usecs = config->timeval.tv_sec * USEC_PER_SEC + config->timeval.tv_usec;
+	int64_t tmp = config->timeval.tv_sec * USEC_PER_SEC + config->timeval.tv_usec;
+	usecs = (uint64_t)tmp;
 
 	/* Step1: before start counter, we need to config this counter */
 	ret = hb_apbtimer_set_loadcount(counter_index, usecs);
@@ -610,10 +624,10 @@ static int32_t hb_apbtimer_set_counter_config(uint32_t counter_index, timerconfi
 		DEBUG("Enable interrupt failed!\n");
 		return -1;
 	}
-	counter->interrput_mode = config->interrupt_mode;
+	apb_counter->interrput_mode = config->interrupt_mode;
 
 	/* Step3: Bit[0] = 0, userdefined mode; Bit[0] = 1, freerunning mode */
-	enable = (config->running_mode & BIT(0)) ^ BIT(0);
+	enable = (uint32_t)((config->running_mode & BIT(0)) ^ BIT(0));
 	ret = enable_usermode(counter_index, LOWER_COUNTER_INDEX, enable);
 	if (ret != 0) {
 		DEBUG("Enable usermode failed!\n");
@@ -626,10 +640,10 @@ static int32_t hb_apbtimer_set_counter_config(uint32_t counter_index, timerconfi
 		DEBUG("Enable usermode failed!\n");
 		return -1;
 	}
-	counter->user_mode = enable;
+	apb_counter->user_mode = enable;
 
 	/* Step4: Bit[1] = 0, oneshot mode; Bit[1] = 1, peridoc mode */
-	counter->oneshot_mode = ((config->running_mode & BIT(1)) ^ BIT(1)) >> 1;
+	apb_counter->oneshot_mode = (uint32_t)(((config->running_mode & BIT(1)) ^ BIT(1)) >> 1UL);
 
 	/* Step5: enable counter64 mode */
 	ret = enable_64mode(counter_index, LOWER_COUNTER_INDEX, ENABLE);
@@ -646,11 +660,11 @@ static int32_t hb_apbtimer_set_counter_config(uint32_t counter_index, timerconfi
 	}
 
 	/* Step7: set the running flags for counter */
-	user_space = counter->status & USER_SPACE;
-	counter->status = user_space | RUNNING | INITIALIZED;
+	user_space = (uint32_t)(apb_counter->status & USER_SPACE);
+	apb_counter->status = (uint32_t)(user_space | RUNNING | INITIALIZED);
 
 	DEBUG("Start counter%d successfully, user_mode:%d, oneshot_mode:%d, usecs:%llu",
-		counter->counter_index, counter->user_mode, counter->oneshot_mode, (long long unsigned int)counter->usecs);
+		apb_counter->counter_index, apb_counter->user_mode, apb_counter->oneshot_mode, (long long unsigned int)apb_counter->usecs);
 
 	return 0;
 }
@@ -670,6 +684,8 @@ static int32_t hb_apbtimer_set_counter_config(uint32_t counter_index, timerconfi
  * @callergraph
  * @DESIGN
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_start_counter(uint32_t counter_index, timerconfig_t* config)
 {
 	int32_t ret;
@@ -680,23 +696,23 @@ int32_t hb_apbtimer_start_counter(uint32_t counter_index, timerconfig_t* config)
 #endif
 	unsigned long flags;
 
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
 	/* clear irq_flag */
-	counter->irq_flag = 0;
+	apb_counter->irq_flag = 0;
 
-	osal_spin_lock_irqsave(&counter->lock, &flags);
+	osal_spin_lock_irqsave(&apb_counter->lock, &flags);
 
-	if (IS_ERR_OR_NULL((void*)counter) || IS_ERR_OR_NULL((void*)config)) {
+	if (IS_ERR_OR_NULL((void*)apb_counter) || IS_ERR_OR_NULL((void*)config)) {
 		DEBUG("Invalid parament");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
 	/* when the counter is uninitialized or running, we can't start counter */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED || (counter->status & RUNNING) == RUNNING) {
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED || (apb_counter->status & RUNNING) == RUNNING) {
 		DEBUG("Invalid status");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
@@ -707,7 +723,7 @@ int32_t hb_apbtimer_start_counter(uint32_t counter_index, timerconfig_t* config)
 		return -1;
 	}
 
-	osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 	return 0;
 }
 #ifdef __linux__
@@ -728,6 +744,8 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_start_counter);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_get_elapsedtime(uint32_t counter_index, uint64_t* usecs)
 {
 	int32_t ret;
@@ -735,22 +753,22 @@ int32_t hb_apbtimer_get_elapsedtime(uint32_t counter_index, uint64_t* usecs)
 	unsigned long flags;
 	uint64_t high_tick, low_tick, tmp_tick, cur_usecs;
 	/* More precisely, rate is 0xFFFFFFFF + 1 */
-	uint64_t rate = MAX_32_BIT + 1;
+	uint64_t rate = MAX_32_BIT + 1UL;
 
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	osal_spin_lock_irqsave(&counter->lock, &flags);
+	osal_spin_lock_irqsave(&apb_counter->lock, &flags);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
 	/* when the counter is uninitialized, we can't try to get time */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED) {
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED) {
 		DEBUG("Invalid status");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
@@ -759,38 +777,38 @@ int32_t hb_apbtimer_get_elapsedtime(uint32_t counter_index, uint64_t* usecs)
 		ret = get_count(counter_index, HIGHER_COUNTER_INDEX, &high_tick);
 		if (ret != 0) {
 			DEBUG("Get count failed!\n");
-			osal_spin_unlock_irqrestore(&counter->lock, &flags);
+			osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 			return -1;
 		}
 		ret = get_count(counter_index, LOWER_COUNTER_INDEX, &low_tick);
 		if (ret != 0) {
 			DEBUG("Get count failed!\n");
-			osal_spin_unlock_irqrestore(&counter->lock, &flags);
+			osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 			return -1;
 		}
 		ret = get_count(counter_index, HIGHER_COUNTER_INDEX, &tmp_tick);
 		if (ret != 0) {
 			DEBUG("Get count failed!\n");
-			osal_spin_unlock_irqrestore(&counter->lock, &flags);
+			osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 			return -1;
 		}
 		cycle++;
-	} while ((high_tick != tmp_tick) && (cycle < TIMER64_CYCLE_COUNT));
+	} while ((high_tick != tmp_tick) && (cycle < (uint32_t)TIMER64_CYCLE_COUNT));
 
-	cur_usecs = tick_to_us(counter->freq, high_tick * rate + low_tick);
+	cur_usecs = tick_to_us(apb_counter->freq, high_tick * rate + low_tick);
 	DEBUG("cur_usecs:%ld, high tick:%ld low tick:%ld\n", cur_usecs, high_tick, low_tick);
 
 	/* wrong situation */
-	if (counter->usecs < cur_usecs) {
+	if (apb_counter->usecs < cur_usecs) {
 		*usecs = 0;
 		DEBUG("Wrong usecs!\n");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	} else {
-		*usecs = counter->usecs - cur_usecs;
+		*usecs = apb_counter->usecs - cur_usecs;
 	}
 
-	osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 	return 0;
 }
 #ifdef __linux__
@@ -812,19 +830,21 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_get_elapsedtime);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_get_remainingtime(uint32_t counter_index, uint64_t *usecs)
 {
 	int32_t ret;
 	uint64_t elapsed_time;
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return -EINVAL;
 	}
 
 	/* when the counter is uninitialized, we can't try to get time */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED) {
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED) {
 		DEBUG("Invalid status");
 		return -EINVAL;
 	}
@@ -836,7 +856,7 @@ int32_t hb_apbtimer_get_remainingtime(uint32_t counter_index, uint64_t *usecs)
 		return -EINVAL;
 	}
 
-	*usecs = counter->usecs - elapsed_time;
+	*usecs = apb_counter->usecs - elapsed_time;
 	return 0;
 }
 #ifdef __linux__
@@ -857,39 +877,41 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_get_remainingtime);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_stop_counter(uint32_t counter_index)
 {
 	int32_t ret;
 	uint32_t user_space;
 	unsigned long flags;
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	osal_spin_lock_irqsave(&counter->lock, &flags);
+	osal_spin_lock_irqsave(&apb_counter->lock, &flags);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
 	/* when the counter is not running, we can't stop it */
-	if ((counter->status & RUNNING) != RUNNING) {
+	if ((apb_counter->status & RUNNING) != RUNNING) {
 		DEBUG("Invalid status");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -EINVAL;
 	}
 
-	user_space = counter->status & USER_SPACE;
-	counter->status = user_space | STOPPED | INITIALIZED;
+	user_space = (uint32_t)(apb_counter->status & USER_SPACE);
+	apb_counter->status = (uint32_t)(user_space | STOPPED | INITIALIZED);
 
 	ret = enable_counter(counter_index, LOWER_COUNTER_INDEX, DISABLE);
 	if (ret != 0) {
 		DEBUG("Enable counter failed!\n");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -1;
 	}
 
-	osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 	return 0;
 }
 #ifdef __linux__
@@ -910,24 +932,26 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_stop_counter);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_release_counter(uint32_t counter_index)
 {
 	int32_t ret;
 	uint32_t part_index;
-	counter_t* counter = get_counter(counter_index);
+	counter_t* apb_counter = get_counter(counter_index);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return -EINVAL;
 	}
 
 	/* when we are running, but call close in userspace, we need to release this counter */
-	if ((counter->status & INITIALIZED) == UNINITIALIZED) {
-		DEBUG("Invalid status, counter->status:%d", counter->status);
+	if ((apb_counter->status & INITIALIZED) == UNINITIALIZED) {
+		DEBUG("Invalid status, apb_counter->status:%d", apb_counter->status);
 		return -EINVAL;
 	}
 
-	counter->status = UNINITIALIZED;
+	apb_counter->status = UNINITIALIZED;
 
 	/*  64mode is only in low counter */
 	ret = enable_64mode(counter_index, LOWER_COUNTER_INDEX, DISABLE);
@@ -936,7 +960,7 @@ int32_t hb_apbtimer_release_counter(uint32_t counter_index)
 		return -1;
 	}
 
-	for (part_index = 0; part_index < PART_NUM; part_index++) {
+	for (part_index = 0U; part_index < PART_NUM; part_index++) {
 		ret = enable_counter(counter_index, part_index, DISABLE);
 		if (ret != 0) {
 			DEBUG("Enable counter failed!\n");
@@ -947,7 +971,7 @@ int32_t hb_apbtimer_release_counter(uint32_t counter_index)
 			DEBUG("Enable interrupt failed!\n");
 			return -1;
 		}
-		ret = set_count(counter_index, part_index, 0);
+		ret = set_count(counter_index, (uint8_t)part_index, 0);
 		if (ret != 0) {
 			DEBUG("Set count failed!\n");
 			return -1;
@@ -966,7 +990,7 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_release_counter);
  * @NO{S17E04C02I}
  * @ASIL{B}
  * @brief driver open function, register a counter
- * @param[in] inode: pointer to struct inode
+ * @param[in] apb_inode: pointer to struct inode
  * @param[in] filp: pointer to struct file
  * @param[out] None
  * @retval 0:success, others:failed
@@ -977,14 +1001,14 @@ EXPORT_SYMBOL_GPL(hb_apbtimer_release_counter);
  * @callergraph
  * @design
  */
-static int32_t hb_apbtimer_open(struct inode *inode, struct file *filp)
+static int32_t hb_apbtimer_open(struct inode *apb_inode, struct file *filp)
 {
-	counter_t* counter;
+	counter_t* apb_counter;
 	unsigned long flags;
 	struct comm_irq_param_s *irq_param = NULL;
 
-	if (IS_ERR_OR_NULL((void*)inode)) {
-		DEBUG("Invalid inode");
+	if (IS_ERR_OR_NULL((void*)apb_inode)) {
+		DEBUG("Invalid apb_inode");
 		return -EINVAL;
 	}
 
@@ -993,37 +1017,41 @@ static int32_t hb_apbtimer_open(struct inode *inode, struct file *filp)
 		return -EINVAL;
 	}
 
-	counter = container_of(inode->i_cdev, counter_t, cdev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	apb_counter = container_of(apb_inode->i_cdev, counter_t, cdev);
 
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return -EINVAL;
 	}
 
-	osal_spin_lock_irqsave(&counter->lock, &flags);
+	osal_spin_lock_irqsave(&apb_counter->lock, &flags);
 	/* we can't register a used counter */
-	if ((counter->status & INITIALIZED) == INITIALIZED) {
-		DEBUG("Counter has been used\n");
-		osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	if ((apb_counter->status & INITIALIZED) == INITIALIZED) {
+		DEBUG("apb_counter has been used\n");
+		osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 		return -1;
 	}
 
 	/* let's set the userspace flags */
-	counter->status = USER_SPACE | INITIALIZED;
-	osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	apb_counter->status = (uint32_t)(USER_SPACE | INITIALIZED);
+	osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 
 	/* When we release counter, we have disabled counter,
 	   so we need reopen counter in open function.
 	   notice: we can't enable irq in osal_spin_lock_irqsave. */
-	irq_param = find_irq_param(counter->irq);
+	irq_param = find_irq_param(apb_counter->irq);
 	if (IS_ERR_OR_NULL(irq_param)) {
 		DEBUG("Failed to find irq param\n");
 		return -EINVAL;
 	}
-	osal_enable_irq(counter->irq);
-	filp->private_data = (void*)counter;
-	IOFUNC_NOTIFY_INIT(counter->notify);
-	DEBUG("Counter%u opened.", counter->counter_index);
+	osal_enable_irq(apb_counter->irq);
+	filp->private_data = (void*)apb_counter;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_05
+	IOFUNC_NOTIFY_INIT(apb_counter->notify);
+	DEBUG("apb_counter%u opened.", apb_counter->counter_index);
 	return 0;
 }
 
@@ -1042,31 +1070,32 @@ static int32_t hb_apbtimer_open(struct inode *inode, struct file *filp)
  * @callergraph
  * @design
  */
-static int32_t hb_apbtimer_release(struct inode *inode, struct file *filp)
+static int32_t hb_apbtimer_release(struct inode *apb_inode, struct file *filp)
 {
 	int32_t ret = -1;
-	counter_t* counter;
+	counter_t* apb_counter;
 	unsigned long flags;
 
-	if (IS_ERR_OR_NULL((void*)filp) || IS_ERR_OR_NULL((void*)inode)) {
-		DEBUG("Invalid inode or filp");
+	if (IS_ERR_OR_NULL((void*)filp) || IS_ERR_OR_NULL((void*)apb_inode)) {
+		DEBUG("Invalid apb_inode or filp");
 		return -EINVAL;
 	}
 
-	counter = filp->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	apb_counter = filp->private_data;
 
-	osal_spin_lock_irqsave(&counter->lock, &flags);
+	osal_spin_lock_irqsave(&apb_counter->lock, &flags);
 
 	/* make sure this counter has userspace flags */
-	if ((counter->status & USER_SPACE) == USER_SPACE) {
+	if ((apb_counter->status & USER_SPACE) == USER_SPACE) {
 		/* irqsave can only close local irq, we need disable this irq to gic */
-		osal_disable_irq(counter->irq);
+		osal_disable_irq(apb_counter->irq);
 		DEBUG("Release counter in close situation");
-		ret = hb_apbtimer_release_counter(counter->counter_index);
+		ret = hb_apbtimer_release_counter(apb_counter->counter_index);
 		if (ret != 0)
 			DEBUG("Release counter failed");
 	}
-	osal_spin_unlock_irqrestore(&counter->lock, &flags);
+	osal_spin_unlock_irqrestore(&apb_counter->lock, &flags);
 
 	return ret;
 }
@@ -1075,7 +1104,7 @@ static int32_t hb_apbtimer_release(struct inode *inode, struct file *filp)
  * @NO{S17E04C02I}
  * @ASIL{B}
  * @brief driver poll function
- * @param[in] file: pointer to struct file
+ * @param[in] apb_file: pointer to struct file
  * @param[in] wait: pointer to poll_table
  * @param[out] None
  * @retval success:event id, failed:-EINVAL
@@ -1086,13 +1115,13 @@ static int32_t hb_apbtimer_release(struct inode *inode, struct file *filp)
  * @callergraph
  * @design
  */
-static __poll_t hb_apbtimer_poll(struct file *file, struct poll_table_struct *wait)
+static __poll_t hb_apbtimer_poll(struct file *apb_file, struct poll_table_struct *wait)
 {
 	int32_t ret;
 	__poll_t mask = 0;
-	counter_t* counter;
+	counter_t* apb_counter;
 
-	if (IS_ERR_OR_NULL((void*)file)) {
+	if (IS_ERR_OR_NULL((void*)apb_file)) {
 		DEBUG("Invalid file pointer");
 		return mask;
 	}
@@ -1103,22 +1132,26 @@ static __poll_t hb_apbtimer_poll(struct file *file, struct poll_table_struct *wa
 	}
 
 	/* get this counter info */
-	counter = (counter_t*)file->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	apb_counter = (counter_t*)apb_file->private_data;
 
 	/* check irq flags */
-	if (counter->irq_flag != 0) {
-		mask |= POLLIN;
+	if (apb_counter->irq_flag != 0U) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		mask |= (__poll_t)POLLIN;
 	}
 
-	ret = iofunc_notify(wait->ctp, wait->msg, counter->notify, mask, NULL, NULL);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	ret = iofunc_notify(wait->ctp, wait->msg, apb_counter->notify, (int)mask, NULL, NULL);
 	if (ret != -1) {
 		DEBUG("Iofunc notify failed\n");
 	}
 
 	/* clear irq_flag */
-	counter->irq_flag = 0;
+	apb_counter->irq_flag = 0;
 
-	return ret;
+	return (__poll_t)ret;
 }
 
 
@@ -1144,8 +1177,10 @@ static long hb_apbtimer_compat_ioctl(struct file *filp, uint32_t cmd, ulong args
 	uint64_t real_usecs;
 	timerconfig_t config;
 	struct __kernel_old_timeval elapsed_time, remaining_time;
-	counter_t* counter = filp->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	counter_t* apb_counter = filp->private_data;
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((_IOC_TYPE(cmd) != MAGIC_NUM )|| (IS_ERR_OR_NULL((void*)filp))) {
 		DEBUG("Invalid Input");
 		return -EINVAL;
@@ -1153,12 +1188,13 @@ static long hb_apbtimer_compat_ioctl(struct file *filp, uint32_t cmd, ulong args
 
 	switch (cmd) {
 		case START_COUNTER:
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 			ret = copy_from_user(&config, (timerconfig_t *)args, sizeof(timerconfig_t));
 			if (ret != 0) {
 				DEBUG("Copy from user failed");
 				return -EFAULT;
 			}
-			ret = hb_apbtimer_start_counter(counter->counter_index, &config);
+			ret = hb_apbtimer_start_counter(apb_counter->counter_index, &config);
 			if (ret != 0) {
 				DEBUG("Start counter failed");
 				return -EFAULT;
@@ -1166,14 +1202,15 @@ static long hb_apbtimer_compat_ioctl(struct file *filp, uint32_t cmd, ulong args
 			break;
 
 		case GET_ELAPSEDTIME:
-			ret = hb_apbtimer_get_elapsedtime(counter->counter_index, &real_usecs);
+			ret = hb_apbtimer_get_elapsedtime(apb_counter->counter_index, &real_usecs);
 			if (ret != 0) {
 				DEBUG("Get elapsed time failed");
 				return -EFAULT;
 			}
-			elapsed_time.tv_sec  = div_u64_rem(real_usecs, USEC_PER_SEC,
+			elapsed_time.tv_sec  = (int64_t)div_u64_rem(real_usecs, USEC_PER_SEC,
 				(uint32_t*)(&elapsed_time.tv_usec));
-			ret = copy_to_user((void __user *)args, &elapsed_time, sizeof(elapsed_time));
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			ret = copy_to_user((void __user *)args, (void *)&elapsed_time, sizeof(elapsed_time));
 			if (ret < 0) {
 				DEBUG("copy to user failed");
 				return -EFAULT;
@@ -1181,14 +1218,15 @@ static long hb_apbtimer_compat_ioctl(struct file *filp, uint32_t cmd, ulong args
 			break;
 
 		case GET_REMAININGTIME:
-			ret = hb_apbtimer_get_remainingtime(counter->counter_index, &real_usecs);
+			ret = hb_apbtimer_get_remainingtime(apb_counter->counter_index, &real_usecs);
 			if (ret != 0) {
 				DEBUG("Get remaining time failed");
 				return -EFAULT;
 			}
-			remaining_time.tv_sec  = div_u64_rem(real_usecs, USEC_PER_SEC,
+			remaining_time.tv_sec  = (int64_t)div_u64_rem(real_usecs, USEC_PER_SEC,
 				(uint32_t*)(&remaining_time.tv_usec));
-			ret = copy_to_user((void __user *)args, &remaining_time, sizeof(remaining_time));
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			ret = copy_to_user((void __user *)args, (void *)&remaining_time, sizeof(remaining_time));
 			if (ret < 0) {
 				DEBUG("copy to user failed");
 				return -EFAULT;
@@ -1196,9 +1234,9 @@ static long hb_apbtimer_compat_ioctl(struct file *filp, uint32_t cmd, ulong args
 			break;
 
 		case STOP_COUNTER:
-			ret = hb_apbtimer_stop_counter(counter->counter_index);
+			ret = hb_apbtimer_stop_counter(apb_counter->counter_index);
 			if (ret != 0) {
-				DEBUG("Stop counter failed");
+				DEBUG("Stop apb_counter failed");
 				return -EFAULT;
 			}
 			break;
@@ -1232,6 +1270,7 @@ static long hb_apbtimer_unlocked_ioctl(struct file *filp, uint32_t cmd, ulong ar
 }
 
 /* apbtimer file operations */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 const struct file_operations fops = {
 	.owner = THIS_MODULE,
 	.open = hb_apbtimer_open,
@@ -1246,7 +1285,7 @@ const struct file_operations fops = {
  * @NO{S17E04C02U}
  * @ASIL{B}
  * @brief irq sub handler
- * @param[in] counter: pointer to counter
+ * @param[in] apb_counter: pointer to counter
  * @param[out] None
  * @retval None
  * @data_read None
@@ -1256,41 +1295,41 @@ const struct file_operations fops = {
  * @callergraph
  * @design
  */
-static int32_t hb_apbtimer_irq_sub_handler(counter_t* counter)
+static int32_t hb_apbtimer_irq_sub_handler(counter_t* apb_counter)
 {
 	int32_t ret;
 	uint32_t user_space;
 
 	/* operate the function registeted by kernel module */
-	if (counter->function != NULL)
-		counter->function(counter->data);
+	if (apb_counter->function != NULL)
+		apb_counter->function(apb_counter->data);
 
 	/* in one-shot mode, we need disable counter */
-	if (counter->oneshot_mode == (uint32_t)ONESHOT_MODE) {
-		user_space = counter->status & USER_SPACE;
-		counter->status = user_space | EXPIRED | INITIALIZED;
-		ret = enable_counter(counter->counter_index, 0, DISABLE);
+	if (apb_counter->oneshot_mode == (uint32_t)ONESHOT_MODE) {
+		user_space = (uint32_t)(apb_counter->status & USER_SPACE);
+		apb_counter->status = (uint32_t)(user_space | EXPIRED | INITIALIZED);
+		ret = enable_counter(apb_counter->counter_index, 0, DISABLE);
 		if (ret != 0) {
-			DEBUG("Enable counter failed!\n");
+			DEBUG("Enable apb_counter failed!\n");
 			return -1;
 		}
 
-		DEBUG("Counter Index:%u has entered oneshot mode.\n", counter->counter_index);
+		DEBUG("Counter Index:%u has entered oneshot mode.\n", apb_counter->counter_index);
 	}
 
 #ifdef __linux__
 	/* start tasklet */
-	counter->tasklet.data = (uint64_t)counter;
-	tasklet_schedule(&counter->tasklet);
+	apb_counter->tasklet.data = (uint64_t)apb_counter;
+	tasklet_schedule(&apb_counter->tasklet);
 #endif
 #ifdef __QNX__
 	/* iofunc notify trigger */
-	counter->irq_flag = 1;
-	iofunc_notify_trigger(counter->notify, 1, IOFUNC_NOTIFY_INPUT);
+	apb_counter->irq_flag = 1;
+	iofunc_notify_trigger(apb_counter->notify, 1, IOFUNC_NOTIFY_INPUT);
 #endif
 
 	/* clear interrupt status for next interrupt */
-	ret = clear_interrupt_status(counter->counter_index, 0);
+	ret = clear_interrupt_status(apb_counter->counter_index, 0);
 	if (ret != 0) {
 		DEBUG("Clear interrupt status failed!\n");
 		return -1;
@@ -1316,17 +1355,18 @@ static int32_t hb_apbtimer_irq_sub_handler(counter_t* counter)
  */
 static irqreturn_t hb_apbtimer_irq_handler(int32_t irq, void *data)
 {
-	uint32_t ret;
-	counter_t* counter = (counter_t* )data;
+	int32_t ret;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	counter_t* apb_counter = (counter_t* )data;
 
 	/* make sure we has interrupt status */
-	ret = read_interrupt_status(counter->counter_index, 0);
+	ret = read_interrupt_status(apb_counter->counter_index, 0);
 	if (ret == 0) {
-		DEBUG("Counter Index:%u, interrupt status is wrong.\n", counter->counter_index);
+		DEBUG("Counter Index:%u, interrupt status is wrong.\n", apb_counter->counter_index);
 		return IRQ_NONE;
 	}
 
-	ret = hb_apbtimer_irq_sub_handler(counter);
+	ret = hb_apbtimer_irq_sub_handler(apb_counter);
 	if (ret != 0) {
 		DEBUG("Irq sub handler failed!n");
 		return IRQ_NONE;
@@ -1353,7 +1393,7 @@ static irqreturn_t hb_apbtimer_irq_handler(int32_t irq, void *data)
 static counter_t* hb_apbtimer_pre_init(struct platform_device *pdev, struct device_node *node)
 {
 	int32_t id;
-	counter_t* counter;
+	counter_t* apb_counter;
 	struct resource* res;
 
 	/* parse alias node */
@@ -1364,35 +1404,36 @@ static counter_t* hb_apbtimer_pre_init(struct platform_device *pdev, struct devi
 	}
 
 	/* get counter structure info */
-	counter = get_counter((uint32_t)id);
-	if (IS_ERR_OR_NULL((void*)counter)) {
+	apb_counter = get_counter((uint32_t)id);
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
 		pr_err("Get pointer of counter:%d fail.\n", id);
 		return NULL;
 	}
-	counter->counter_index = id;
+	apb_counter->counter_index = (uint32_t)id;
 
 	/* get counter device name */
-	(void)snprintf(counter->name, sizeof(counter->name), "%s%d", HOBOT_TIMER_NAME, id);
+	(void)snprintf(apb_counter->name, sizeof(apb_counter->name), "%s%d", HOBOT_TIMER_NAME, id);
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	pr_info("resource: 0x%llx-0x%llx\n", (long long unsigned int)res->start, (long long unsigned int)res->end);
 
 	/* do ioremap operation */
-	counter->size = res->end - res->start;
+	apb_counter->size = res->end - res->start;
 #ifdef __linux__
-	counter->base = devm_ioremap_resource(&pdev->dev, res);
+	apb_counter->base = devm_ioremap_resource(&pdev->dev, res);
 #endif
 #ifdef __QNX__
-	counter->base = (void *)mmap_device_io(counter->size, (uint64_t)res->start);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	apb_counter->base = (void *)mmap_device_io(apb_counter->size, (uint64_t)res->start);
 #endif
-	if (IS_ERR_OR_NULL(counter->base)) {
+	if (IS_ERR_OR_NULL(apb_counter->base)) {
 		pr_err("base address error\n");
 		return NULL;
 	}
 	
-	pr_info("iomap base: 0x%pK\n", counter->base);
+	pr_info("iomap base: 0x%pK\n", apb_counter->base);
 
-	return counter;
+	return apb_counter;
 }
 
 /**
@@ -1400,7 +1441,7 @@ static counter_t* hb_apbtimer_pre_init(struct platform_device *pdev, struct devi
  * @ASIL{B}
  * @brief timer irq-init function
  * @param[in] pdev: pointer to platform_device
- * @param[in] counter: pointer to counter_t
+ * @param[in] apb_counter: pointer to counter_t
  * @param[out] None
  * @retval 0:succeses, others:failed
  * @data_read None
@@ -1410,25 +1451,25 @@ static counter_t* hb_apbtimer_pre_init(struct platform_device *pdev, struct devi
  * @callergraph
  * @design
  */
-static int32_t hb_apbtimer_irq_init(struct platform_device *pdev, counter_t* counter)
+static int32_t hb_apbtimer_irq_init(struct platform_device *pdev, counter_t* apb_counter)
 {
 	int32_t ret;
 
-	counter->irq = platform_get_irq(pdev, 0);
-	if (counter->irq == 0) {
+	apb_counter->irq = (uint32_t)platform_get_irq(pdev, 0);
+	if (apb_counter->irq == 0U) {
 		pr_err("IRQ map failed\n");
 		return -EINVAL;
 	}
 
 #ifdef __linux__
-	ret = devm_request_irq(&pdev->dev, counter->irq,
-		hb_apbtimer_irq_handler, IRQF_NO_THREAD, pdev->name, (void*)counter);
+	ret = devm_request_irq(&pdev->dev, apb_counter->irq,
+		hb_apbtimer_irq_handler, IRQF_NO_THREAD, pdev->name, (void*)apb_counter);
 #endif
 #ifdef __QNX__
-	ret = qnx_drv_start_irqthread(counter->irq, pdev->name, hb_apbtimer_irq_handler, (void*)counter);
+	ret = qnx_drv_start_irqthread(apb_counter->irq, pdev->name, hb_apbtimer_irq_handler, (void*)apb_counter);
 #endif
 	if (ret != 0) {
-		pr_err("unable to request IRQ %d\n", counter->irq);
+		pr_err("unable to request IRQ %d\n", apb_counter->irq);
 		return ret;
 	}
 
@@ -1437,22 +1478,22 @@ static int32_t hb_apbtimer_irq_init(struct platform_device *pdev, counter_t* cou
 	 * if counter is used for userspace,
 	 * we need disable irq for irq balance */
 #ifdef __linux__
-	if ((counter->counter_index == 0) || (counter->counter_index == 1)) {
-		counter->status = INITIALIZED;
-		irq_set_affinity(counter->irq, cpumask_of(counter->counter_index * 4));
+	if ((apb_counter->counter_index == 0) || (apb_counter->counter_index == 1)) {
+		apb_counter->status = INITIALIZED;
+		irq_set_affinity(apb_counter->irq, cpumask_of(apb_counter->counter_index * 4));
 	} else {
 #endif
 		osal_msleep(1000);
-		osal_disable_irq(counter->irq);
+		osal_disable_irq(apb_counter->irq);
 #ifdef __linux__
 	}
 #endif
 
-	pr_info("IRQ num: %d\n", counter->irq);
+	pr_info("IRQ num: %d\n", apb_counter->irq);
 
 	/* do part of work during tasklet */
 #ifdef __linux__
-	tasklet_init(&counter->tasklet, hb_counter_tasklet, 0);
+	tasklet_init(&apb_counter->tasklet, hb_counter_tasklet, 0);
 #endif
 
 	return ret;
@@ -1462,7 +1503,7 @@ static int32_t hb_apbtimer_irq_init(struct platform_device *pdev, counter_t* cou
  * @NO{S17E04C02U}
  * @ASIL{B}
  * @brief timer init function
- * @param[in] counter: potiner to struct counter
+ * @param[in] apb_counter: potiner to struct counter
  * @param[out] None
  * @retval None
  * @data_read None
@@ -1472,23 +1513,23 @@ static int32_t hb_apbtimer_irq_init(struct platform_device *pdev, counter_t* cou
  * @callergraph
  * @design
  */
-static void counter_init(counter_t* counter)
+static void counter_init(counter_t* apb_counter)
 {
-	if (IS_ERR_OR_NULL((void*)counter)) {
-		DEBUG("Invalid counter");
+	if (IS_ERR_OR_NULL((void*)apb_counter)) {
+		DEBUG("Invalid apb_counter");
 		return;
 	}
 
 	/* we dont need init the variable in counter structure */
-	osal_spin_init(&counter->lock);
+	osal_spin_init(&apb_counter->lock);
 #ifdef __linux__
-	init_waitqueue_head(&counter->irq_queue);
+	init_waitqueue_head(&apb_counter->irq_queue);
 #endif
 
 	return;
 }
 
-extern int32_t hb_apbtimer_alloc_chardev(counter_t* counter, const char *name);
+extern int32_t hb_apbtimer_alloc_chardev(counter_t* apb_counter, const char *name);
 /**
  * @NO{S17E04C02U}
  * @ASIL{B}
@@ -1503,24 +1544,25 @@ extern int32_t hb_apbtimer_alloc_chardev(counter_t* counter, const char *name);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hb_apbtimer_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
 	uint32_t freq;
-	counter_t* counter;
+	counter_t* apb_counter;
 	struct device* dev = &pdev->dev;
 	struct device_node *node = pdev->dev.of_node;
 
 	/* analysis the device tree */
-	counter = hb_apbtimer_pre_init(pdev, node);
+	apb_counter = hb_apbtimer_pre_init(pdev, node);
 	if (ret != 0) {
 		pr_err("Filed to pre init\n");
 	}
 
 	/* init counter structure */
-	counter_init(counter);
+	counter_init(apb_counter);
 
-	ret = hb_apbtimer_irq_init(pdev, counter);
+	ret = hb_apbtimer_irq_init(pdev, apb_counter);
 	if (ret != 0)
 		return -EINVAL;
 
@@ -1529,29 +1571,29 @@ int32_t hb_apbtimer_probe(struct platform_device *pdev)
 		pr_err("Filed to get clock-frequency\n");
 		return ret;
 	}
-	counter->freq = freq;
+	apb_counter->freq = freq;
 
 #if 0
 	/* set clock */
-	counter->clk_counter = devm_clk_get(&pdev->dev, "clk_apt");
-	if (!IS_ERR_OR_NULL((void*)counter->clk_counter)) {
-		ret = clk_prepare_enable(counter->clk_counter);
+	apb_counter->clk_counter = devm_clk_get(&pdev->dev, "clk_apt");
+	if (!IS_ERR_OR_NULL((void*)apb_counter->clk_counter)) {
+		ret = clk_prepare_enable(apb_counter->clk_counter);
 		if (ret != 0) {
 			pr_err("Enable clock failed.\n");
 			return ret;
 		}
-		clk_set_rate(counter->clk_counter, freq);
-		counter->freq = (uint32_t)clk_get_rate(counter->clk_counter);
+		clk_set_rate(apb_counter->clk_counter, freq);
+		apb_counter->freq = (uint32_t)clk_get_rate(apb_counter->clk_counter);
 	} else {
 		pr_warn("Get clock failed.\n");
-		counter->clk_counter = NULL;
-		counter->freq = 0;
+		apb_counter->clk_counter = NULL;
+		apb_counter->freq = 0;
 		return -1;
 	}
 #endif
 
 	/* create char device */
-	ret = hb_apbtimer_alloc_chardev(counter, counter->name);
+	ret = hb_apbtimer_alloc_chardev(apb_counter, apb_counter->name);
 	if (ret != 0) {
 		pr_err("Failed to alloc chardev\n");
 		return ret;
@@ -1568,12 +1610,12 @@ int32_t hb_apbtimer_probe(struct platform_device *pdev)
 #endif
 
 	/* there is a new counter has been register */
-	dev_set_drvdata(dev, (void*)counter);
-	platform_set_drvdata(pdev, (void*)counter);
+	dev_set_drvdata(dev, (void*)apb_counter);
+	platform_set_drvdata(pdev, (void*)apb_counter);
 	return 0;
 }
 
-extern void hb_apbtimer_free_chardev(counter_t* counter);
+extern void hb_apbtimer_free_chardev(counter_t* apb_counter);
 /**
  * @NO{S17E04C02U}
  * @ASIL{B}
@@ -1588,16 +1630,19 @@ extern void hb_apbtimer_free_chardev(counter_t* counter);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_apbtimer_remove(struct platform_device *pdev)
 {
-	counter_t* counter =(counter_t*)platform_get_drvdata(pdev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	counter_t* apb_counter =(counter_t*)platform_get_drvdata(pdev);
 
-	if (IS_ERR_OR_NULL((void*)counter))
+	if (IS_ERR_OR_NULL((void*)apb_counter))
 		return -EINVAL;
 
 	/* free the resources which are registered in init period, but not need consider devm */
 	//device_remove_file(&pdev->dev, &dev_attr_resource_show);
-	hb_apbtimer_free_chardev(counter);
+	hb_apbtimer_free_chardev(apb_counter);
 
 	return 0;
 }

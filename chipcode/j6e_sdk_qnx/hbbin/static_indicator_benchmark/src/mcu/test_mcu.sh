@@ -1,6 +1,8 @@
 #!/bin/bash
 out_put_file=$1
 
+set -x
+
 mcu_parse() {
     filename="result.log"
     min_ts_min=999999999

@@ -30,6 +30,7 @@
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 hobot_vin_node_probe(struct platform_device *pdev)
 {
 	s32 ret;
@@ -182,23 +183,32 @@ static int32_t hobot_vin_node_runtime_resume(struct device *dev)
 	return 0;
 }
 
-static char vin_of_node[VIN_NODE_MAX_NUM][32] = {"vin_node0", "vin_node1", "vin_node4"};
-
-s32 hobot_vin_node_init(int index)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+void *hobot_vin_node_thread(void *arg)
 {
+
+	u32 index;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct camsys_thread_entity* vin_node_entity = (struct camsys_thread_entity *)arg;
+	static char vin_of_node[VIN_NODE_MAX_NUM][32] = {"vin_node0", "vin_node1", "vin_node4"};
 	struct platform_device *pdev = NULL;
 
-	if (index > VIN_NODE_MAX_NUM) {
+	index = vin_node_entity->index;
+	if ((int)index > VIN_NODE_MAX_NUM) {
 		vio_err("vin_node init index %d not support\n", index);
-		return -ENODEV;
+		return NULL;
 	}
 
 	pdev = qnx_drv_register_device(vin_of_node[index], NULL, hobot_vin_node_probe);
-	if (pdev) {
+	if (pdev != NULL) {
 		vio_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
 	} else {
 		vio_err("Can not find vin_node%d device\n", index);
-		return -ENODEV;
+		return NULL;
 	}
-	return 0;
+
+	vin_node_entity->func_driver_remove = hobot_vin_node_remove;
+	vin_node_entity->pdev[index] = pdev;
+
+	return NULL;
 }

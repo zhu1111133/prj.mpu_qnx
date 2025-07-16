@@ -34,15 +34,17 @@ static int i2c_generic_bus_free(hobot_j6i2c_t *dev)
 	struct i2c_bus_recovery_info *bri = &dev->rinfo;
 	int ret = -EOPNOTSUPP;
 
-	if (bri->get_bus_free)
+	if (bri->get_bus_free != NULL)
 		ret = bri->get_bus_free(dev);
-	else if (bri->get_sda)
-		ret = bri->get_sda(dev);
+	else {
+		if (bri->get_sda != NULL)
+			ret = bri->get_sda(dev);
+	}
 
 	if (ret < 0)
 		return ret;
 
-	return ret ? 0 : -EBUSY;
+	return ret != 0 ? 0 : -EBUSY;
 }
 /*
  * We are generating clock pulses. ndelay() determines durating of clk pulses.
@@ -57,7 +59,7 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 	struct i2c_bus_recovery_info *bri = &dev->rinfo;
 	int i = 0, scl = 1, ret = 0;
 
-	if (bri->prepare_recovery)
+	if (bri->prepare_recovery != NULL)
 		bri->prepare_recovery(dev);
 
 	/*
@@ -69,7 +71,7 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 	 */
 	bri->set_scl(dev, scl);
 	osal_udelay(RECOVERY_NDELAY);
-	if (bri->set_sda)
+	if (bri->set_sda != NULL)
 		bri->set_sda(dev, scl);
 	osal_udelay(RECOVERY_NDELAY / 2);
 
@@ -79,7 +81,7 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 	while (i++ < RECOVERY_CLK_CNT * 2) {
 		if (scl) {
 			/* SCL shouldn't be low here */
-			if (!bri->get_scl(dev)) {
+			if (!(bri->get_scl(dev) != 0)) {
 				dev_err(dev,
 					"SCL is stuck low, exit recovery\n");
 				ret = -EBUSY;
@@ -87,7 +89,8 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 			}
 		}
 
-		scl = !scl;
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_02
+		scl = (int)!(scl != 0);
 		bri->set_scl(dev, scl);
 		/* Creating STOP again, see above */
 		if (scl)  {
@@ -97,7 +100,7 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 			/* Honour minimum tf and thd:dat */
 			osal_udelay(RECOVERY_NDELAY / 2);
 		}
-		if (bri->set_sda)
+		if (bri->set_sda != NULL)
 			bri->set_sda(dev, scl);
 		osal_udelay(RECOVERY_NDELAY / 2);
 
@@ -112,7 +115,7 @@ static int i2c_generic_scl_recovery(hobot_j6i2c_t *dev)
 	if (ret == -EOPNOTSUPP)
 		ret = 0;
 
-	if (bri->unprepare_recovery)
+	if (bri->unprepare_recovery != NULL)
 		bri->unprepare_recovery(dev);
 
 	return ret;
@@ -146,7 +149,7 @@ static void i2c_prepare_recovery(hobot_j6i2c_t *dev)
 		dev_err(dev, "scl gpio %d request faild", bri->scl_gpio);
 	}
 
-	ret = gpio_direction_output(bri->scl_gpio, GPIO_HIGH);
+	ret = gpio_direction_output(bri->scl_gpio, (int32_t)GPIO_HIGH);
 	if (ret) {
 		dev_err(dev, "scl gpio %d set out dir faild", bri->scl_gpio);
 	}
@@ -190,7 +193,7 @@ static int i2c_init_recovery_info(hobot_j6i2c_t *dev)
 {
 	struct i2c_bus_recovery_info *rinfo = &dev->rinfo;
 	int ret;
-	uint32_t tmp[2];
+	uint32_t tmp[2] = {0, 0};
 
 	ret = of_property_read_variable_u32_array(dev->dev.of_node, "i2c-gpios",
 				tmp, 1, 2);
@@ -208,11 +211,12 @@ static int i2c_init_recovery_info(hobot_j6i2c_t *dev)
 	rinfo->unprepare_recovery = i2c_unprepare_recovery;
 
 	dev_info(dev, "running with gpio recovery mode! scl%s",
-		 rinfo->sda_gpio > 0 ? ",sda" : "");
+		 rinfo->sda_gpio > 0u ? ",sda" : "");
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int i2c_init_recovery(hobot_j6i2c_t *dev)
 {
 	struct i2c_bus_recovery_info *bri = &dev->rinfo;
@@ -238,7 +242,7 @@ int i2c_init_recovery(hobot_j6i2c_t *dev)
 		goto err;
 	}
 
-	if (bri->scl_gpio && bri->recover_bus == i2c_generic_scl_recovery) {
+	if (bri->scl_gpio != 0u && bri->recover_bus == i2c_generic_scl_recovery) {
 		bri->get_scl = get_scl_gpio_value;
 		bri->set_scl = set_scl_gpio_value;
 		if (bri->sda_gpio) {
@@ -248,17 +252,19 @@ int i2c_init_recovery(hobot_j6i2c_t *dev)
 			//	bri->set_sda = set_sda_gpio_value;
 			//}
 		}
-	} else if (bri->recover_bus == i2c_generic_scl_recovery) {
-		/* Generic SCL recovery */
-		if (bri->set_scl == NULL || bri->get_scl == NULL) {
-			err_str = "no {get|set}_scl() found";
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
-		}
-		if (bri->set_sda == NULL && bri->get_sda == NULL) {
-			err_str = "either get_sda() or set_sda() needed";
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+	} else {
+		if (bri->recover_bus == i2c_generic_scl_recovery) {
+			/* Generic SCL recovery */
+			if (bri->set_scl == NULL || bri->get_scl == NULL) {
+				err_str = "no {get|set}_scl() found";
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err;
+			}
+			if (bri->set_sda == NULL && bri->get_sda == NULL) {
+				err_str = "either get_sda() or set_sda() needed";
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err;
+			}
 		}
 	}
 

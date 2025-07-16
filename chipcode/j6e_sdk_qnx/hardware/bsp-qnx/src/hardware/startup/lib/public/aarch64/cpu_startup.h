@@ -151,6 +151,14 @@ extern struct aarch64_cpuid	cpuid_d15;
 extern struct aarch64_cpuid	cpuid_d20;
 
 /*
+ * -------------------------------------------------------------------
+ * ARMv9 Cores
+ * -------------------------------------------------------------------
+ */
+
+extern struct aarch64_cpuid cpuid_x2;
+
+/*
  * ------------------------------------------------------------------
  * ARMv8 Cache Callouts
  * ------------------------------------------------------------------
@@ -174,11 +182,14 @@ extern void 				gicv_asinfo(paddr_t gicv, paddr_t banked_gich, paddr_t direct_gi
 extern void					gic_v2_init(paddr_t gicd, paddr_t gicc);
 extern int					gic_v2_num_spis(void);
 extern void					gic_v2_set_intr_trig_mode(int irq, int edge);
-extern struct callout_rtn	interrupt_id_gic_v2;
+extern struct callout_rtn	interrupt_id_gic_v2_ppi;
+extern struct callout_rtn	interrupt_id_gic_v2_spi;
 extern struct callout_rtn	interrupt_eoi_gic_v2;
-extern struct callout_rtn	interrupt_mask_gic_v2;
-extern struct callout_rtn	interrupt_unmask_gic_v2;
-extern struct callout_rtn	interrupt_config_gic_v2;
+extern struct callout_rtn	interrupt_mask_gic_v2_ppi;
+extern struct callout_rtn	interrupt_unmask_gic_v2_ppi;
+extern struct callout_rtn	interrupt_config_gic_v2_ppi;
+extern struct callout_rtn	interrupt_mask_gic_v2_spi;
+extern struct callout_rtn	interrupt_unmask_gic_v2_spi;
 
 /*
  * Note

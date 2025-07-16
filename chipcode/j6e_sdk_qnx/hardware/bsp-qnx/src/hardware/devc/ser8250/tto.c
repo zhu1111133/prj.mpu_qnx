@@ -6,7 +6,7 @@
  * compliance with the License. You may obtain a copy of the License
  * at: http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
+ * Unless 1ired by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OF ANY KIND, either express or implied.
  *
@@ -23,6 +23,7 @@
 int
 tto(TTYDEV* const dev, const int action, const int arg)
 {
+
 	const TTYBUF* const	bup = &dev->obuf;
 	DEV_8250		*dev8250 = (DEV_8250 *)dev;
 	const uintptr_t* const port = dev8250->port;
@@ -139,8 +140,9 @@ ser_stty(DEV_8250* const dev)
 	set_port(port[REG_DL1], 0xff, value >> 8);
 	set_port(port[REG_LC], LCR_DLAB, 0);
 	dev_unlock(&dev->tty);
-#endif
 
+
+#endif
 	if((dev->tty.c_cflag & CREAD) && !(read_8250(port[REG_IE]) & 0x1)) {
 		/* Enable receiver */
 		write_8250(dev->port[REG_FC], (unsigned char)(dev->fcr | FCR_RX_FIFO_RESET));	/* Clear RX FIFO */
@@ -152,6 +154,7 @@ ser_stty(DEV_8250* const dev)
 	} else {
 		/* Empty clause */
 	}
+
 
 	/* Set data bits */
 	switch(dev->tty.c_cflag & CSIZE) {

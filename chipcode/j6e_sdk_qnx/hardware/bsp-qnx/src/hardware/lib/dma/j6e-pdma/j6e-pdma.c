@@ -17,7 +17,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <errno.h>`
+#include <errno.h>
 #include <ctype.h>
 #include <string.h>
 #include <atomic.h>
@@ -64,7 +64,7 @@ static void* dma_hardware_ist(void* const param)
 	uint32_t status;
 	int save_error = EOK;
 	const struct j6e_pdmac_com *const p_dev_pdma = param;
-	int const id = InterruptAttachThread(DMA_INTERRUPT, _NTO_INTR_FLAGS_EXCLUSIVE | _NTO_INTR_FLAGS_NO_UNMASK);
+	int const id = InterruptAttachThread(DMA_INTERRUPT, _NTO_INTR_FLAGS_NO_UNMASK);
 	if (id == -1) {
 		save_error = errno;
 		dwc_dma_slogf(SLOG2_ERROR, "InterruptAttachThread failure:%s", strerror(save_error));
@@ -85,7 +85,6 @@ static void* dma_hardware_ist(void* const param)
 			if (chan_ptr->chan_xfer_ptr == NULL) continue;
 			status = j6e_pdma_chan_irq_read(chan_ptr);
 			if (status == 0u) continue;
-			dwc_dma_slogf(SLOG2_ERROR,"channel[%u]:status =%u\n",i,status);
 			j6e_pdma_chan_irq_clear(chan_ptr, status);
 			struct hobot_xfer_chan_param* chn_xfer_ptr = chan_ptr->chan_xfer_ptr;
 			if(chn_xfer_ptr->event_flag == EVENT_INVALID) continue;
@@ -393,6 +392,7 @@ static void *dwc_dma_channel_attach(const char* const optstring, const struct si
 		j6e_pdma_chan_irq_disable_all(&chan_entry[*channel]);
 	} while (0);
 	errno = save_errno;
+
 	return ((void*)chn_xfer_ptr);
 }
 
@@ -549,15 +549,19 @@ static uint32_t fill_llp_n(
 	const dma_transfer_t* const         tinfo,
 	const struct j6e_pdmac_chan * const chan_ptr,
 	unsigned const                      last_llp,
-	uint32_t const                      dir)
+	uint32_t const                      dir,
+	uint32_t 			    max_frags
+	)
 {
 	uint32_t xfer_size, xfer_count;
 	uint32_t buff_len;
 	uint64_t const llp_ptr_phy = chn_xfer_ptr->llp_array_phy;
 	uint64_t llp;
 	uint32_t sof, dof;
+	uint32_t frag_size;
 	uint32_t const src_data_width = (uint16_t)(tinfo->xfer_unit_size *8 / BURST_SIZE);
 	uint32_t const dst_data_width = (uint16_t)(tinfo->xfer_unit_size *8 / BURST_SIZE);
+
 	sof = (tinfo->src_flags & DMA_ADDR_FLAG_NO_INCREMENT) ? 0u : 1u;   /* Source data width or no increment */
 	dof = (tinfo->dst_flags & DMA_ADDR_FLAG_NO_INCREMENT) ? 0u : 1u;   /* Destination data width or no increment */
 	struct hobot_xfer_params * params = &chn_xfer_ptr->param[frag_idx];
@@ -566,7 +570,7 @@ static uint32_t fill_llp_n(
 	if ((tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) != 0) {
 		params->status |= HOBOT_DMAC_LLI_BLKTFR;
 	}
-	if (last_llp == SHADOWREG_OR_LLI_LAST) {
+	if (last_llp == SHADOWREG_OR_LLI_LAST && (tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) == 0) {
 		params->status |= HOBOT_DMAC_LLI_LAST;
 	}
 	if (dir == MEM_TO_DEV) {
@@ -585,13 +589,15 @@ static uint32_t fill_llp_n(
 		params->dir = DMA_DEV_TO_MEM;
 		buff_len = tinfo->dst_addrs[0].len;
 		if ((tinfo->dst_flags & DMA_ADDR_FLAG_SEGMENTED) != 0) {
-			params->dar = (uint64_t)(tinfo->dst_addrs[0].paddr + (off64_t)(frag_idx * buff_len));
+			frag_size = buff_len / max_frags;
+			params->dar = (uint64_t)(tinfo->dst_addrs[0].paddr + (off64_t)(frag_idx * frag_size));
 		}
 		else {
 			params->dar = (uint64_t)(tinfo->dst_addrs[frag_idx].paddr);
 			buff_len = tinfo->dst_addrs[frag_idx].len;
 		}
 		params->sar = (uint64_t)tinfo->src_addrs->paddr;
+
 	}
 	if (tinfo->xfer_bytes > buff_len) {
 		/* Number of bytes to be transferred per request > destination buffer[i] size */
@@ -602,15 +608,24 @@ static uint32_t fill_llp_n(
 		xfer_size = tinfo->xfer_bytes;              /*burst length in bytes */
 		xfer_count = buff_len / xfer_size;
 	}
-	chn_xfer_ptr->param[frag_idx].block_ts = (((xfer_count * xfer_size) / (tinfo->xfer_unit_size) - 1) & 0xfffu) + 1;
+	if ((tinfo->dst_flags & DMA_ADDR_FLAG_SEGMENTED) != 0) {
+		chn_xfer_ptr->param[frag_idx].block_ts = frag_size;
+	}
+	else{
+		chn_xfer_ptr->param[frag_idx].block_ts = (((xfer_count * xfer_size) / (tinfo->xfer_unit_size) - 1) & 0xfffu) + 1;
+	}
+
+
 	/* llp reg */
 	llp = ((uint64_t)(llp_ptr_phy + (frag_idx + 1) * sizeof(struct hobot_pdma_lli)));// refer to next
+
 	llp_ptr->llp_lo = (uint32_t)(llp & 0xfffffffful); //lli struct llp is refer to next
 	llp_ptr->llp_hi = (uint32_t)(llp >> 32);
 	if (last_llp == SHADOWREG_OR_LLI_LAST) {
 		if ((tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) != 0) {
 			/* refer to the first one */
 			llp = llp_ptr_phy; //
+
 			llp_ptr->llp_lo = (uint32_t)(llp & 0xfffffffful);//description refer to first address
 			llp_ptr->llp_hi = (uint32_t)(llp >> 32);
 		}
@@ -692,7 +707,7 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
 	}
 	for (frag_idx = 0; frag_idx < max_frags; frag_idx++) { //initial per dma llp description
 		buff_off = fill_llp_n(frag_idx, llp_ptr, chn_xfer_ptr, tinfo,
-		chan_ptr, (frag_idx == max_frags - 1), dir);         /* True for last llp */
+					chan_ptr, (frag_idx == max_frags - 1), dir,max_frags);         /* True for last llp */
 		llp_ptr++;
  	}
 	if((buff_off / (tinfo->xfer_unit_size)) > MAX_BLOCK_SIZE) {
@@ -729,6 +744,17 @@ static int dwc_dma_xfer_start(void* const handle)
 	j6e_pdma_chan_irq_clear(chan_ptr, 0xffffffff);
 	j6e_pdma_chan_enable(chan_ptr);
 	//j6e_pdma_chan_dump_reg(chan_ptr);
+	return (0);
+}
+
+int dwc_dma_set_channel_timeout(void* const handle, int32_t timeout)
+{
+	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
+	uint32_t const cidx = chn_info_ptr->chn_number;
+	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(cidx);
+
+	j6e_pdma_chan_set_fifo_timeout(chan_ptr,timeout);
+
 	return (0);
 }
 
@@ -783,6 +809,7 @@ static int32_t parse_init_options(const char * const options, struct j6e_pdmac_c
 	char*    temp_ptr_head = NULL;
 	p_dmac_dev->ist_priority = IST_THREAD_DEFAULT_PRIORITY;
 	int opt ;
+
 	if (options != NULL) {
 		temp_ptr = strdup(options);
 		temp_ptr_head = temp_ptr;

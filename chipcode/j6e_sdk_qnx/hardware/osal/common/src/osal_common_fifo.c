@@ -12,21 +12,21 @@
 
 static inline __attribute__((const)) bool __osal_is_pow_of_two(uint64_t n)
 {
-    return (n != 0 && ((n & (n - 1)) == 0));
+    return ((n != 0UL) && ((n & (n - 1UL)) == 0UL));
 }
 
 #define osal_fifo_min(x,y) ((x)<(y)?(x):(y))
 
-static inline uint32_t __osal_roundup_pow_of_two(uint32_t v)
+static inline uint32_t __osal_roundup_pow_of_two(uint32_t value)
 {
-    v--;
-    v |= v >> 1;
-    v |= v >> 2;
-    v |= v >> 4;
-    v |= v >> 8;
-    v |= v >> 16;
-    v++;
-    return v;
+    value--;
+    value |= value >> 1;
+    value |= value >> 2;
+    value |= value >> 4;
+    value |= value >> 8;
+    value |= value >> 16;
+    value++;
+    return value;
 }
 
 static inline uint32_t __osal_rounddown_pow_of_two(uint32_t n)
@@ -36,7 +36,7 @@ static inline uint32_t __osal_rounddown_pow_of_two(uint32_t n)
 	n |= n >> 4;
 	n |= n >> 8;
 	n |= n >> 16;
-	return (n+1) >> 1;
+	return (n+1U) >> 1;
 }
 
 /*
@@ -44,8 +44,8 @@ static inline uint32_t __osal_rounddown_pow_of_two(uint32_t n)
  */
 static inline uint32_t fifo_unused(osal_fifo_t *fifo)
 {
-	if (fifo->ready == 1)
-		return (fifo->mask + 1) - (fifo->in - fifo->out);
+	if (fifo->ready == 1U)
+		return (fifo->mask + 1U) - (fifo->in - fifo->out);
 	else
 		return 0;
 }
@@ -72,7 +72,7 @@ int32_t osal_cmn_fifo_alloc(osal_fifo_t *fifo, uint32_t size, uint32_t flags)
 	fifo->in = 0;
 	fifo->out = 0;
 
-	if (size < 2) {
+	if (size < 2U) {
 		fifo->data = NULL;
 		fifo->mask = 0;
 		return -EINVAL;
@@ -80,11 +80,11 @@ int32_t osal_cmn_fifo_alloc(osal_fifo_t *fifo, uint32_t size, uint32_t flags)
 
 	fifo->data = osal_kmalloc(size, flags);
 
-	if (!fifo->data) {
+	if (fifo->data == NULL) {
 		fifo->mask = 0;
 		return -ENOMEM;
 	}
-	fifo->mask = size - 1;
+	fifo->mask = size - 1U;
 	fifo->ready = 1;
 
 	return 0;
@@ -129,11 +129,11 @@ int32_t osal_cmn_fifo_init(osal_fifo_t *fifo, void *buffer, uint32_t size)
 	fifo->out = 0;
 	fifo->data = buffer;
 
-	if (size < 2) {
+	if (size < 2U) {
 		fifo->mask = 0;
 		return -EINVAL;
 	}
-	fifo->mask = size - 1;
+	fifo->mask = size - 1U;
 	fifo->ready = 1;
 
 	return 0;
@@ -142,15 +142,16 @@ int32_t osal_cmn_fifo_init(osal_fifo_t *fifo, void *buffer, uint32_t size)
 static void fifo_copy_in(osal_fifo_t *fifo, const void *src,
 			uint32_t len, uint32_t off)
 {
-	uint32_t size = fifo->mask + 1;
+	uint32_t size = fifo->mask + 1U;
 	uint32_t l;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
-
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	memcpy(fifo->data + off, src, l);
-	memcpy(fifo->data, src + l, len - l);
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	memcpy(fifo->data, src + l, (size_t)len - l);
 	/*
 	 * make sure that the data in the fifo is up to date before
 	 * incrementing the fifo->in index counter
@@ -187,15 +188,16 @@ uint32_t osal_cmn_fifo_in(osal_fifo_t *fifo, void *buf, uint32_t len)
 static void fifo_copy_out(osal_fifo_t *fifo, void *dst,
 		uint32_t len, uint32_t off)
 {
-	uint32_t size = fifo->mask + 1;
+	uint32_t size = fifo->mask + 1U;
 	uint32_t l;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
-
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	memcpy(dst, fifo->data + off, l);
-	memcpy(dst + l, fifo->data, len - l);
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	memcpy(dst + l, fifo->data, (size_t)len - l);
 	/*
 	 * make sure that the data is copied before
 	 * incrementing the fifo->out index counter
@@ -247,19 +249,20 @@ static uint32_t fifo_copy_from_user(osal_fifo_t *fifo,
 	const void __user *from, uint32_t len, uint32_t off,
 	uint32_t *copied)
 {
-	uint32_t size = fifo->mask + 1;
+	uint32_t size = fifo->mask + 1U;
 	uint32_t l;
 	uint32_t ret;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
-
-	ret = copy_from_user(fifo->data + off, from, l);
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	ret = (uint32_t)copy_from_user(fifo->data + off, from, l);
 	if (osal_cmn_unlikely(ret)) {
 		ret = ret + len - l;
 	} else {
-		ret = copy_from_user(fifo->data, from + l, len - l);
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		ret = (uint32_t)copy_from_user(fifo->data, from + l, (size_t)len - l);
 	}
 	/*
 	 * make sure that the data in the fifo is up to date before
@@ -313,17 +316,18 @@ static uint32_t fifo_copy_to_user(osal_fifo_t *fifo, void __user *to,
 {
 	uint32_t l;
 	uint32_t ret;
-	uint32_t size = fifo->mask + 1;
+	uint32_t size = fifo->mask + 1U;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
-
-	ret = copy_to_user(to, fifo->data + off, l);
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	ret = (uint32_t)copy_to_user(to, fifo->data + off, l);
 	if (osal_cmn_unlikely(ret)) {
 		ret = ret + len - l;
 	} else {
-		ret = copy_to_user(to + l, fifo->data, len - l);
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		ret = (uint32_t)copy_to_user(to + l, fifo->data, (size_t)len - l);
 	}
 	/*
 	 * make sure that the data is copied before
@@ -379,10 +383,10 @@ int32_t osal_cmn_fifo_copy_to_user(osal_fifo_t *fifo, void __user *to,
  *
  * @return true of initialized or false if not intializaed
  */
-inline bool osal_cmn_fifo_initialized(osal_fifo_t *fifo)
+bool osal_cmn_fifo_initialized(osal_fifo_t *fifo)
 {
 	CHECK_OR_RETURN(fifo != NULL, false);
-	return !!(fifo->mask);
+	return (fifo->mask != 0U);
 }
 
 
@@ -393,10 +397,10 @@ inline bool osal_cmn_fifo_initialized(osal_fifo_t *fifo)
  *
  * @return full size of the fifo
  */
-inline uint32_t osal_cmn_fifo_size(osal_fifo_t *fifo)
+uint32_t osal_cmn_fifo_size(osal_fifo_t *fifo)
 {
-	CHECK_OR_RETURN(fifo != NULL, -EINVAL);
-	return (fifo->mask + 1);
+	CHECK_OR_RETURN(fifo != NULL, (uint32_t)(-EINVAL));
+	return (fifo->mask + 1U);
 }
 
 /**
@@ -404,7 +408,7 @@ inline uint32_t osal_cmn_fifo_size(osal_fifo_t *fifo)
  *
  * @param[in]  fifo: fifo object to operate
  */
-inline void osal_cmn_fifo_reset(osal_fifo_t *fifo)
+void osal_cmn_fifo_reset(osal_fifo_t *fifo)
 {
 	CHECK_OR_RETURN(fifo != NULL, );
 	fifo->in = fifo->out = 0;
@@ -417,9 +421,9 @@ inline void osal_cmn_fifo_reset(osal_fifo_t *fifo)
  *
  * @return data length in the fifo
  */
-inline uint32_t osal_cmn_fifo_len(osal_fifo_t *fifo)
+uint32_t osal_cmn_fifo_len(osal_fifo_t *fifo)
 {
-	CHECK_OR_RETURN(fifo != NULL, -EINVAL);
+	CHECK_OR_RETURN(fifo != NULL, (uint32_t)(-EINVAL));
 	return fifo->in - fifo->out;
 }
 
@@ -430,7 +434,7 @@ inline uint32_t osal_cmn_fifo_len(osal_fifo_t *fifo)
  *
  * @return true of empty or false if not empty
  */
-inline bool osal_cmn_fifo_is_empty(osal_fifo_t *fifo)
+bool osal_cmn_fifo_is_empty(osal_fifo_t *fifo)
 {
 	CHECK_OR_RETURN(fifo != NULL, false);
 	return fifo->in == fifo->out;
@@ -444,7 +448,7 @@ inline bool osal_cmn_fifo_is_empty(osal_fifo_t *fifo)
  *
  * @return true of empty or false if not empty
  */
-inline bool osal_cmn_fifo_is_empty_spinlocked(osal_fifo_t *fifo, osal_spinlock_t *lock)
+bool osal_cmn_fifo_is_empty_spinlocked(osal_fifo_t *fifo, osal_spinlock_t *lock)
 {
 	unsigned long flags;
 	bool ret;
@@ -466,7 +470,7 @@ inline bool osal_cmn_fifo_is_empty_spinlocked(osal_fifo_t *fifo, osal_spinlock_t
  *
  * @return true of full or false if not full
  */
-inline bool osal_cmn_fifo_is_full(osal_fifo_t *fifo)
+bool osal_cmn_fifo_is_full(osal_fifo_t *fifo)
 {
 	CHECK_OR_RETURN(fifo != NULL, false);
 	return osal_cmn_fifo_len(fifo) > fifo->mask;
@@ -483,7 +487,8 @@ inline bool osal_cmn_fifo_is_full(osal_fifo_t *fifo)
  *
  * @retval [0-len] sizeof memory added
  */
-inline uint32_t osal_cmn_fifo_in_spinlocked(osal_fifo_t *fifo, void *buf,
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+uint32_t osal_cmn_fifo_in_spinlocked(osal_fifo_t *fifo, void *buf,
 		uint32_t n, osal_spinlock_t *lock)
 {
 	unsigned long flags;
@@ -511,7 +516,8 @@ inline uint32_t osal_cmn_fifo_in_spinlocked(osal_fifo_t *fifo, void *buf,
  *
  * @retval [0-len] sizeof memory removed
  */
-inline uint32_t osal_cmn_fifo_out_spinlocked(osal_fifo_t *fifo, void *buf,
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+uint32_t osal_cmn_fifo_out_spinlocked(osal_fifo_t *fifo, void *buf,
 		uint32_t n, osal_spinlock_t *lock)
 {
 	unsigned long flags;

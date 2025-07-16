@@ -21,6 +21,12 @@ struct clk *devm_clk_get(struct device *dev, const char *id);
 struct clk *devm_clk_get_optional(struct device *dev, const char *id);
 void devm_clk_release(struct device *dev, void *res);
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+static inline void devm_clk_put(struct device *dev, struct clk *clk)
+{
+}
+
 /*
 static inline struct clk *clk_get(struct device *dev, const char *id)
 {

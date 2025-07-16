@@ -52,7 +52,7 @@ struct hobot_lpwm_cdev_chg_config {
 #define LPWM_CDEV_RST			_IOW(LPWM_CDEV_MAGIC, 0x16, unsigned int)
 #define LPWM_CDEV_PWM_REQUEST		_IOW(LPWM_CDEV_MAGIC, 0x17, unsigned int)
 #define LPWM_CDEV_PWM_FREE		_IOW(LPWM_CDEV_MAGIC, 0x18, unsigned int)
-#define LPWM_CDEV_PWM_APPLY		_IOWR(LPWM_CDEV_MAGIC, 0x19, unsigned int)
+#define LPWM_CDEV_PWM_APPLY		_IOWR(LPWM_CDEV_MAGIC, 0x19, struct hobot_lpwm_cdev_config)
 
 /* VPF VIN module common ops */
 extern int32_t lpwm_open(struct vio_video_ctx *vctx);
@@ -63,6 +63,15 @@ extern int32_t lpwm_change_attr(struct vio_video_ctx *vctx, void *attr);
 extern int32_t lpwm_start(struct vio_video_ctx *vctx);
 extern int32_t lpwm_stop(struct vio_video_ctx *vctx);
 extern int32_t lpwm_reset(struct vio_video_ctx *vctx);
+/* pwm ops */
+extern int32_t hobot_lpwm_request(struct pwm_chip *chip, struct pwm_device *pwm);
+extern void hobot_lpwm_free(struct pwm_chip *chip, struct pwm_device *pwm);
+extern int32_t hobot_lpwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+				const struct pwm_state *state);
+/* char dev file ops */
+extern int lpwm_chip_open(struct inode *pinode, struct file *pfile);
+extern int lpwm_chip_release(struct inode *pinode, struct file *pfile);
+extern long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args);
 
 int32_t lpwm_channel_request(struct hobot_lpwm_ins *lpwm, uint32_t c_id, chip_type_t type);
 int32_t lpwm_channel_free(struct hobot_lpwm_ins *lpwm, uint32_t c_id, chip_type_t type);

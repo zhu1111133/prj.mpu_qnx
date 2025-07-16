@@ -68,7 +68,7 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 #define LOG_LEVEL_VERBOSE		(50)
 
 #define LOG_LEVEL LOG_LEVEL_INFO
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define no_log(fmt, ...)				\
 	do {						\
 		if (false) {				\
@@ -77,24 +77,28 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 	} while (false)
 
 #if LOG_LEVEL >= LOG_LEVEL_ERROR
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...) osal_pr_err("[E:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
 #define pr_err(fmt, ...) no_log(fmt, ##__VA_ARGS__)
 #endif
 
 #if LOG_LEVEL >= LOG_LEVEL_NOTICE
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 # define pr_notice(fmt, ...) osal_pr_err("[N:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
 # define pr_notice(fmt, ...) no_log(fmt, ##__VA_ARGS__)
 #endif
 
 #if LOG_LEVEL >= LOG_LEVEL_WARNING
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...) osal_pr_warn("[W:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
 #define pr_warn(fmt, ...) no_log(fmt, ##__VA_ARGS__)
 #endif
 
 #if LOG_LEVEL >= LOG_LEVEL_INFO
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...) osal_pr_info("[I:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
 #define pr_info(fmt, ...) no_log(fmt, ##__VA_ARGS__)
@@ -103,6 +107,7 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 #if LOG_LEVEL >= LOG_LEVEL_VERBOSE
 # define pr_verbose(fmt, ...) osal_pr_err("[V:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 # define pr_verbose(fmt, ...) no_log(fmt, ##__VA_ARGS__)
 #endif
 
@@ -112,11 +117,11 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 #endif
 
 #if !defined kzalloc
-#define kzalloc osal_kzalloc
+#define kzalloc osal_kzalloc_pmc
 #endif
 
 #if !defined kfree
-#define kfree osal_kfree
+#define kfree osal_kfree_pmc
 #endif
 
 /**
@@ -127,7 +132,7 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
  * returns true if the result is 0, or false for all other
  * cases.
  */
-static inline int osal_atomic_dec_and_test(osal_atomic_t *v)
+static inline bool osal_atomic_dec_and_test(osal_atomic_t *v)
 {
 	return osal_atomic_dec_return(v) == 0;
 }
@@ -142,9 +147,9 @@ struct task_struct {
 };
 
 // task/thread
-#define TASK_RUNNING			0x00000000
-#define TASK_INTERRUPTIBLE		0x00000001
-#define TASK_UNINTERRUPTIBLE		0x00000002
+#define TASK_RUNNING			0x00000000U
+#define TASK_INTERRUPTIBLE		0x00000001U
+#define TASK_UNINTERRUPTIBLE	0x00000002U
 #define A78_FUSA_FIFO_SIZE		128
 #define TASK_NORMAL			(TASK_INTERRUPTIBLE | TASK_UNINTERRUPTIBLE)
 
@@ -154,6 +159,7 @@ static inline struct task_struct *get_task_struct(struct task_struct *t) {
 }
 static inline void put_task_struct(struct task_struct *t) {
 	if (0 == osal_atomic_dec_return(&t->usage)) {
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS] ## violation reason SYSSW_V_21.3_01
 		free(t);
 	}
 }
@@ -163,6 +169,8 @@ static inline bool kthread_should_stop(void) {
 }
 
 static inline struct task_struct* kthread_run(int32_t(*threadfn)(void*), void* data, const char *namefmt, ...) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS] ## violation reason SYSSW_V_21.3_01
 	struct task_struct *t = calloc(sizeof(struct task_struct), 1);
 	get_task_struct(t);
 	osal_thread_init(&t->th, &t->th_attr, threadfn, data);
@@ -174,6 +182,8 @@ static inline struct task_struct* kthread_run(int32_t(*threadfn)(void*), void* d
 
 static inline int kthread_stop(struct task_struct *t) {
 	pthread_join(t->th.handle, NULL);  // not use osal_thread_destory
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	t->__state |= ~TASK_RUNNING;
 	put_task_struct(t);
 	return 0;
@@ -183,6 +193,7 @@ static inline int bl31_log_priv_enable(void)
 {
 	int ret;
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
 	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
 	if(ret != EOK) {
 		printf("res not ok, errno %d\n", errno);
@@ -197,6 +208,7 @@ static inline unsigned long virt_to_phys(uint64_t address)
 	uint64_t paddr = 0;
 	int ret = 0;
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
 	ret = mem_offset64((void*)address, NOFD, 1, (off64_t *) &paddr, NULL);
 	if (ret) {
 		osal_pr_err("virt_to_phys error:%d\n", ret);

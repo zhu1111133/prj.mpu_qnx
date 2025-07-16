@@ -19,6 +19,7 @@
  */
 
 #include <dwc_variant.h>
+#include "hobot_diag.h"
 
 /**
  *  @brief             Read SPI FIFO for 8 bit per word mode.
@@ -184,6 +185,13 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 
     /* Get interrupt status */
     const uint32_t value = dw_read32(spi, DW_SPI_SR);
+    const uint32_t status = dw_read32(spi, DW_SPI_ISR);
+
+#ifdef IRQMISMATCH_CHECK
+    if (status == 0) {
+        diag_send_event_software(spi->module_id, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+    }
+#endif
 
     // Check Interrupt valid
     if ((value & DW_SPI_SR_TX_ERR) != 0) {
@@ -254,7 +262,7 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 int dw_wait(dw_spi_t *const spi)
 {
     struct timespec     timeout;
-    const uint64_t      ns_timeout = spi->xtime_us * 50 * 1000UL;    /* timeout in ns. 50 times for transation time */
+    const uint64_t      ns_timeout = spi->xtime_us * 1000 * 1000UL;    /* timeout in ns. 1000 times for transation time */
     spi_bus_t *const    bus = spi->bus;
     int                 status;
 #ifdef DW_DMA

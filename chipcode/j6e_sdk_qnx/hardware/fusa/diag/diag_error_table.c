@@ -1423,4 +1423,3 @@ uint16_t diag_get_max_errorcod(uint16_t fchm_id)
     }
     return max_code;
 }
-

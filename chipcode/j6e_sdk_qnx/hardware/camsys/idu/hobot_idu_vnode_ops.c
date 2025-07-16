@@ -61,6 +61,7 @@
 static int32_t mipi_csi_tx_pixel_format_to_ide_path_config(uint32_t  fmt,
 							uint32_t *datatype);
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t disp_channel_cfg_log(struct hobot_idu_dev * idu, channel_base_cfg_t *channel)
 {
 	uint32_t flow_id = idu->vnode.flow_id;
@@ -108,6 +109,7 @@ static int32_t disp_channel_cfg_log(struct hobot_idu_dev * idu, channel_base_cfg
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void disp_capture_cfg_log(struct hobot_idu_dev * idu, struct writeback_channel_cfg_s *cfg)
 {
 	uint32_t flow_id = idu->vnode.flow_id;
@@ -214,8 +216,8 @@ static void disp_output_cfg_log(struct hobot_idu_dev * idu, struct output_cfg_s 
 }
 
 // This function is a port of a J5-driven implementation
-static int32_t
-idu_channel_base_cfg_size_check(const struct channel_base_cfg_s *cfg)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t idu_channel_base_cfg_size_check(const struct channel_base_cfg_s *cfg)
 {
 	if ((cfg->width > MAX_FRAME_BUF_WIDTH) ||
 	    (cfg->xposition > MAX_FRAME_OUTPUT_WIDTH) ||
@@ -437,8 +439,8 @@ int32_t idu_capture_to_hbmem(uint32_t format)
 }
 
 // This function is a port of a J5-driven implementation
-static int32_t
-idu_channel_base_cfg_par_check(const struct channel_base_cfg_s *cfg)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t idu_channel_base_cfg_par_check(const struct channel_base_cfg_s *cfg)
 {
 	if (cfg->channel >= (uint32_t)IDU_ICHN_NUM) {
 		IDU_VNODE_ERR("error channel number, exit!!\n");
@@ -701,6 +703,7 @@ static int32_t idu_vsync_disable(struct hobot_idu_vsync *vsync)
 		} else {
 			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 			//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			WRITE_ONCE(vsync->enabled, 0);
 		}
 	}
@@ -725,6 +728,7 @@ static int32_t idu_vsync_enable(struct hobot_idu_vsync *vsync)
 		} else {
 			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 			//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			WRITE_ONCE(vsync->enabled, 1);
 		}
 	}
@@ -795,6 +799,10 @@ void idu_handle_vsync(struct hobot_idu_vsync *vsync)
 	osal_wake_up(&vsync->queue);
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_wait_vsync(struct hobot_idu_vsync *vsync, uint64_t rel_count)
 {
 	int32_t ret, wait = 1;
@@ -804,7 +812,9 @@ int32_t idu_wait_vsync(struct hobot_idu_vsync *vsync, uint64_t rel_count)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	struct idu_subnode *subnode = container_of(vsync, struct idu_subnode, vsync);
+#ifdef __linux__
 	struct hobot_idu_dev *idu = subnode->idu;
+#endif
 
 	if (0 == vsync->enabled) {
 		IDU_VNODE_ERR("[S%d][P%d]Vsync is disabled.\n",
@@ -837,7 +847,10 @@ int32_t idu_wait_vsync(struct hobot_idu_vsync *vsync, uint64_t rel_count)
 #else
 	timeout_ms = IDU_VNODE_WAIT_FE_TIME;
 #endif
-		wait = (int32_t)osal_wait_event_timeout(vsync->queue, (uint64_t)osal_atomic_read(&vsync->count) >= req_seq, timeout_ms);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		wait = (int32_t)osal_wait_event_timeout(vsync->queue, (uint64_t)osal_atomic_read(&vsync->count) >= req_seq, (uint32_t)timeout_ms);
 	}
 	switch (wait) {
 		case 0:
@@ -856,7 +869,7 @@ int32_t idu_wait_vsync(struct hobot_idu_vsync *vsync, uint64_t rel_count)
 			ret = 0;
 			break;
 	}
-	IDU_VNODE_ERR("[S%d][P%d]request done %lld->%lld",
+	IDU_VNODE_DBG("[S%d][P%d]request done %lld->%lld",
 				 subnode->flow_id, subnode->idu->port,
 				 seq, osal_atomic_read(&vsync->count));
 	idu_vsync_put(vsync);
@@ -1103,6 +1116,7 @@ int32_t idu_vpf_streamon(struct vio_video_ctx *vctx)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 {
 	int32_t ret = 0;
@@ -1125,6 +1139,7 @@ static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 			idu->subnode.cap_end = 0;
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_timeout(idu->subnode.cap_done, idu->subnode.cap_end == 1U, IDU_VNODE_WAIT_FE_TIME);
 			if (ret <= 0) {
 				IDU_VNODE_WARN("[P%d]Close wait capture end failed(ret = %d)\n", idu->port, ret);
@@ -1132,6 +1147,7 @@ static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 		} else {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_timeout(idu->subnode.done, idu->subnode.frame_end, IDU_VNODE_WAIT_FE_TIME);
 			if (ret <= 0) {
 				IDU_VNODE_WARN("[P%d]Close wait frame end failed(ret = %d)\n", idu->port, ret);
@@ -1148,6 +1164,7 @@ static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 			idu->subnode.cap_end = 0;
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_timeout(idu->subnode.cap_done, idu->subnode.cap_end == 1U, IDU_VNODE_ONESHOT_WAIT_FE_TIME);
 			if (ret <= 0) {
 				IDU_VNODE_WARN("[P%d]Close wait oneshot capture end failed(ret = %d)\n", idu->port, ret);
@@ -1155,6 +1172,7 @@ static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 		} else {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			ret = osal_wait_event_timeout(idu->subnode.done, idu->subnode.frame_end, IDU_VNODE_ONESHOT_WAIT_FE_TIME);
 			if (ret <= 0) {
 				IDU_VNODE_WARN("[P%d]Close wait oneshot frame end failed(ret = %d)\n", idu->port, ret);
@@ -1173,6 +1191,7 @@ static void idu_vnode_streamoff_prepared(struct hobot_idu_dev *idu)
 	}
 }
 
+extern int32_t hb_ide_wrppaer_reset_dpi(uint32_t id);
 /**
  * @NO{S12E01C11}
  * @ASIL{B}
@@ -1253,12 +1272,12 @@ int32_t idu_vpf_streamoff(struct vio_video_ctx *vctx)
 		(void)idu->dsi_priv->ops.deinit(idu->dsi_priv->port, idu->dsi_priv->regs);	//deinit just write register
 #endif
 
-		// ret = hb_ide_wrppaer_reset_dpi(idu->port);
-		// if (0 !=  ret) {
-		// 	IDU_VNODE_ERR("[S%d][P%d][V%d]Failed to reset dpi (ret = %d).\n",
-		// 			 vnode->flow_id, idu->port, vctx->id, ret);
-		// 	return ret;
-		// }
+		ret = hb_ide_wrppaer_reset_dpi(idu->port);
+		if (0 !=  ret) {
+			IDU_VNODE_ERR("[S%d][P%d][V%d]Failed to reset dpi (ret = %d).\n",
+					 vnode->flow_id, idu->port, vctx->id, ret);
+			return ret;
+		}
 	}
 
 	return ret;
@@ -1368,6 +1387,7 @@ int32_t idu_open(struct vio_video_ctx *vctx, uint32_t rst_en)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_close(struct vio_video_ctx *vctx, uint32_t rst_en)
 {
 	int32_t		      ret = 0;
@@ -1377,20 +1397,19 @@ int32_t idu_close(struct vio_video_ctx *vctx, uint32_t rst_en)
 		IDU_VNODE_ERR("vctx is NULL\n");
 		return -EINVAL;
 	}
-	if (vctx->vdev == NULL) {
-		IDU_VNODE_DBG("vctx->vdev is NULL\n");
-		return 0;
-	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	idu = (struct hobot_idu_dev *)vctx->device;
 	osal_mutex_lock(&idu->mlock);
 	if (0 == osal_atomic_dec_return(&idu->open_cnt)) {
-		ret = idu_vpf_streamoff(vctx);
-		if (0 != ret) {
-			IDU_VNODE_ERR("[S%d][P%d][V%d]OFF IDU stream error.[%d]",
-				idu->vnode.flow_id, idu->port, vctx->id, ret);
+		if (vctx->vdev != NULL) {
+			ret = idu_vpf_streamoff(vctx);
+			if (0 != ret) {
+				IDU_VNODE_ERR("[S%d][P%d][V%d]OFF IDU stream error.[%d]",
+					idu->vnode.flow_id, idu->port, vctx->id, ret);
+			}
 		}
+
 		osal_disable_irq((uint32_t)idu->irq);
 		dc_hw_soft_reset_rd(idu->hw);
 		dc_hw_disable_capture(idu->hw);
@@ -1518,6 +1537,7 @@ void idu_channel_frame_handle(struct vio_subdev *vdev, struct vio_frame *frame)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void idu_frame_work(struct vio_node *vnode)
 {
 	struct idu_subnode   *subnode;
@@ -1622,6 +1642,7 @@ int32_t idu_set_init_attr(struct vio_video_ctx *vctx, unsigned long arg)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_set_channel_attr_ex(struct vio_video_ctx *vctx, struct channel_base_cfg_s *cfg)
 {
 	int32_t ret = 0;
@@ -1656,6 +1677,7 @@ static int32_t idu_set_channel_attr_ex(struct vio_video_ctx *vctx, struct channe
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_set_layer_ctrl_ex(struct vio_video_ctx *vctx, struct layer_ctrl_s *layer_ctrl)
 {
 	int32_t ret = 0;
@@ -1728,7 +1750,8 @@ static int32_t idu_set_layer_cfg_ex(struct vio_video_ctx *vctx, struct layer_ctr
  * @callergraph
  * @design
  */
- //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_ichn_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t			  ret = 0;
@@ -1809,6 +1832,7 @@ int32_t idu_set_ichn_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_ichn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t			   ret = 0;
@@ -1845,7 +1869,7 @@ int32_t idu_set_ichn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 	subnode = subdev->subnode;
 	ichn_cfg = &subnode->idu_cfg.channel_base_cfg[ichn_id];
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	ret = (int32_t)copy_from_user(ichn_cfg, (void __user *)arg,
+	ret = (int32_t)copy_from_user((void *)ichn_cfg, (void __user *)arg,
 			     sizeof(struct channel_base_cfg_s));
 	if (ret) {
 		IDU_VNODE_ERR("[S%d][P%d][V%d]Copy idu%d_ich%d parameter from user failed, ret %d.\n",
@@ -1899,6 +1923,7 @@ static int32_t disp_check_timing_par(const struct disp_timing_s *timing)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_output_cfg_ppcon_check(const struct output_cfg_s *cfg)
 {
 	if (cfg->ppcon1.contrast > MAX_CONTRAST_VAL) {
@@ -2285,6 +2310,7 @@ static int32_t idu_set_ochn_attr_nocheck(struct vio_video_ctx *vctx, struct outp
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t		      ret = 0;
@@ -2320,7 +2346,7 @@ int32_t idu_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 	subnode = subdev->subnode;
 	ochn_cfg = &subnode->idu_cfg.output_cfg;
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	ret = (int32_t)copy_from_user(ochn_cfg, (void __user *)arg,
+	ret = (int32_t)copy_from_user((void *)ochn_cfg, (void __user *)arg,
 			     sizeof(struct output_cfg_s));
 	if (ret) {
 		IDU_VNODE_ERR("[S%d][P%d][V%d]copy ochn attr from user failed.\n",
@@ -2390,6 +2416,7 @@ static int32_t idu_set_attr_output_ex(struct vio_video_ctx *vctx, struct output_
 	return idu_set_ochn_attr_nocheck(vctx, cfg, 1);
 }
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_attr_output(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t	ret = 0;
@@ -2452,6 +2479,7 @@ static int32_t idu_set_attr_timing_ex(struct vio_video_ctx *vctx, struct disp_ti
 	return ret;
 }
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_attr_timing(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t	ret = 0;
@@ -2487,6 +2515,7 @@ int32_t idu_set_attr_timing(struct vio_video_ctx *vctx, unsigned long arg)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_attr_gamma(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t	ret = 0;
@@ -2606,6 +2635,7 @@ __attribute__((unused)) static int32_t idu_set_timing_attr_ex(struct vio_video_c
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_set_upscale_attr_ex(struct vio_video_ctx *vctx, struct upscaling_cfg_s *upscale_cfg)
 {
 	int32_t ret = 0;
@@ -2645,6 +2675,7 @@ static int32_t idu_set_upscale_attr_ex(struct vio_video_ctx *vctx, struct upscal
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_get_upscale_attr_ex(struct vio_video_ctx *vctx, struct upscaling_cfg_s *upscale_cfg)
 {
 	int32_t ret = 0;
@@ -2721,6 +2752,7 @@ int32_t idu_set_ochn_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 		return ret;
 }
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t ret = 0;
@@ -2770,6 +2802,7 @@ int32_t idu_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 	return ret;
 }
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t idu_get_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	int32_t			  ret = 0;
@@ -2809,7 +2842,7 @@ int32_t idu_get_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 			} else {
 				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				copy_ret = copy_to_user((void __user *)arg, &disp_attr_ex, sizeof(disp_attr_ex));
+				copy_ret = copy_to_user((void __user *)arg, (void *)&disp_attr_ex, sizeof(disp_attr_ex));
 				if (copy_ret != 0u) {
 					IDU_VNODE_ERR("%s: failed to copy to user, ret = %d\n", __func__, copy_ret);
 					ret = -EFAULT;

@@ -11,24 +11,6 @@ static struct notifier_block heart_stop_blk;
 static struct dentry *debug_heart = NULL;
 
 extern int32_t heart_send;
-static int acore_mcu_status_show(void *data, u64 *val)
-{
-    return 0;
-}
-
-static int acore_mcu_heart_stop_send(void *data, u64 val)
-{
-    heart_send = A_M_HEART_NOT_ALLOW_SEND;
-    osal_pr_warn("[%s, %d]warn! stop acore to mcu heartbeat send!\n", __func__, __LINE__);
-    return 0;
-}
-
-static int acore_mcu_heart_restart_send(void *data, u64 val)
-{
-    heart_send = A_M_HEART_ALLOW_SEND;
-    osal_pr_warn("[%s, %d]warn! restart acore to mcu heartbeat send!\n", __func__, __LINE__);
-    return 0;
-}
 
 
 
@@ -70,28 +52,6 @@ static int32_t acore_mcu_heart_resume(struct device *dev)
     return 0;
 }
 
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-DEFINE_SIMPLE_ATTRIBUTE(status_attribute, acore_mcu_status_show, NULL, "%llu\n");
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-DEFINE_SIMPLE_ATTRIBUTE(stop_attribute, NULL, acore_mcu_heart_stop_send, "%llu\n");
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-DEFINE_SIMPLE_ATTRIBUTE(restart_attribute, NULL, acore_mcu_heart_restart_send, "%llu\n");
-
-static int32_t acore_mcu_heart_debug_init(void)
-{
-    debug_heart = debugfs_create_dir("AM_heart", NULL);
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    debugfs_create_file("AM_heart_status", 0644, debug_heart, NULL, &status_attribute);
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    debugfs_create_file("AM_heart_stop", 0644, debug_heart, NULL, &stop_attribute);
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    debugfs_create_file("AM_heart_restart", 0644, debug_heart, NULL, &restart_attribute);
-    osal_pr_info("[%s, %d]acore_mcu_heart_debug_init successfully\n", __func__, __LINE__);
-    return 0;
-}
 
 
 static const struct of_device_id of_acore_mcu_heart_match[] = {

@@ -141,6 +141,7 @@ static ssize_t vpf_fps_show(struct device *dev, struct device_attribute *attr, c
 
 	return offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(fps, 0660, vpf_fps_show, vpf_fps_store);/*PRQA S 4501,0636*/
 
 /**
@@ -173,6 +174,7 @@ static ssize_t vpf_fps_stats_show(struct device *dev, struct device_attribute *a
 
 	return offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(fps_stats, 0440, vpf_fps_stats_show, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -242,6 +244,7 @@ static ssize_t vio_delay_store(struct device *dev,
 
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(vio_delay, 0660, vio_delay_show, vio_delay_store);/*PRQA S 4501,0636*/
 
 /**
@@ -342,6 +345,7 @@ static ssize_t vio_drop_info_store(struct device *dev,
 
 	return (ssize_t)len;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(drop_info, 0660, vio_drop_info_show, vio_drop_info_store);
 
 /**
@@ -375,6 +379,7 @@ static ssize_t vpf_drop_stats_show(struct device *dev, struct device_attribute *
 
 	return offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(drop_stats, 0440, vpf_drop_stats_show, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -408,6 +413,7 @@ static ssize_t vio_fmgr_stats_show(struct device *dev, struct device_attribute *
 
 	return offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(fmgr_stats, 0440, vio_fmgr_stats_show, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -440,6 +446,7 @@ static ssize_t vpf_delay_stats_show(struct device *dev, struct device_attribute 
 
 	return offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(delay_stats, 0440, vpf_delay_stats_show, NULL);/*PRQA S 4501,0636*/
 
 /**
@@ -487,6 +494,7 @@ static ssize_t vio_path_stat_show(struct device *dev, struct device_attribute *a
 
 	return (ssize_t)offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(path_stat, 0440, vio_path_stat_show, NULL);
 
 /**
@@ -609,6 +617,7 @@ static ssize_t vio_resource_show(struct device *dev, struct device_attribute *at
 
 	return (ssize_t)offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(vio_resource, 0660, vio_resource_show, vio_resource_store);
 
 /**
@@ -714,6 +723,7 @@ static ssize_t vio_reset_show(struct device *dev, struct device_attribute *attr,
 
 	return (ssize_t)offset;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(vio_reset, 0660, vio_reset_show, vio_reset_store);
 
 /**
@@ -773,7 +783,7 @@ static ssize_t vio_recovery_store(struct device *dev,
 
 	return (ssize_t)len;
 }
-
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(vio_recovery, 0220, NULL, vio_recovery_store);
 
 /**
@@ -847,6 +857,7 @@ s32 vio_debug_create(struct device *dev)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void vio_debug_destroy(struct device *dev)
 {
     sysfs_remove_group(&dev->kobj, &debug_attr_group);

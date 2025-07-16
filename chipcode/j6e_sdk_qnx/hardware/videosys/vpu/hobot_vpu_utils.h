@@ -144,11 +144,6 @@ typedef struct hb_vpu_dev {
 
 	osal_waitqueue_t poll_int_wait_q[MAX_NUM_VPU_INSTANCE];
 	osal_waitqueue_t poll_wait_q[MAX_NUM_VPU_INSTANCE];
-#ifdef __QNX__
-	// notify for poll
-	iofunc_notify_t poll_wait_notify[MAX_NUM_VPU_INSTANCE][3];
-	iofunc_notify_t poll_int_notify[MAX_NUM_VPU_INSTANCE][3];
-#endif
 	int64_t poll_int_event[MAX_NUM_VPU_INSTANCE];
 	int64_t poll_event[MAX_NUM_VPU_INSTANCE];
 	int64_t total_poll[MAX_NUM_VPU_INSTANCE];

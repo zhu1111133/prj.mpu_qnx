@@ -15,17 +15,22 @@
 #include <sys/ioctl.h>
 #include "osal.h"
 #include <libpinctrl.h>
+#include "osal_log_ctx.h"
 
 #undef LOG_TAG
 #define LOG_TAG "libpinctrl"
 #define PINCTL_NAME "/dev/pinctrl"
 
-
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t devm_pinctrl_set(int32_t index, const char *state)
 {
 	int32_t fd = -1;
 	pinctrl_packet_t *pinctrl_packet;
 	int32_t ret;
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	pinctrl_packet = (pinctrl_packet_t *)malloc(sizeof(pinctrl_packet_t));
 	if (pinctrl_packet == NULL) {
 		return -ENOMEM;
@@ -34,17 +39,34 @@ int32_t devm_pinctrl_set(int32_t index, const char *state)
 	fd = open(PINCTL_NAME, O_RDWR);
 	if (fd == -1) {
 		osal_pr_err("open %s\n", PINCTL_NAME);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(pinctrl_packet);
 		return -EINVAL;
 	}
 	pinctrl_packet->index = index;
 	strcpy(pinctrl_packet->state, state);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	ret = ioctl(fd, DCMD_PINCTRL_SET, pinctrl_packet);
+	if (ret == -ENOENT) {
+		osal_pr_info("no pinctrl status %s\n", state);
+		close(fd);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(pinctrl_packet);
+		return ret;
+	}
     if (ret < 0) {
-        osal_pr_err("Check interrupt status failed, ret = %d\n", ret);
-        return -EINVAL;
+        osal_pr_err("Check pinctrl status failed, ret = %d\n", ret);
+		close(fd);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(pinctrl_packet);
+        return ret;
     }
 
 	close(fd);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(pinctrl_packet);
 	return ret;
 }
 

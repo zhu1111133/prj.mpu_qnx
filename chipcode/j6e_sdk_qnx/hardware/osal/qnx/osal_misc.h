@@ -11,6 +11,7 @@
 #include <sys/neutrino.h>
 #include "osal_debug.h"
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 static inline uint32_t osal_get_pid(void)
 {
 	return (uint32_t)getpid();
@@ -21,34 +22,43 @@ static inline uint32_t osal_get_random_u32(void)
 	return (uint32_t)random();
 }
 
-extern uint32_t irq_num_to_irq_id(uint32_t irq);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern uint32_t qnx_drv_enable_irq(uint32_t irq);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern uint32_t qnx_drv_disable_irq(uint32_t irq);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern uint32_t qnx_drv_disable_irq_nosync(uint32_t irq);
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline void osal_enable_irq(uint32_t irq)
 {
-	int ret;
-	ret = InterruptUnmask(0, irq_num_to_irq_id(irq));
-	if (ret != 0)
-		osal_pr_err("osal_enable_irq with irq %d failed, ret:%d\n", irq, ret);
+	qnx_drv_enable_irq(irq);
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static inline void osal_disable_irq(uint32_t irq)
 {
-	int ret;
-	ret = InterruptMask(0, irq_num_to_irq_id(irq));
-	if (ret != 0)
-		osal_pr_err("osal_disable_irq with irq %d failed, ret:%d\n", irq, ret);
+	qnx_drv_disable_irq(irq);
+}
+
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static inline void osal_disable_irq_nosync(uint32_t irq)
+{
+	qnx_drv_disable_irq_nosync(irq);
 }
 
 static inline void osal_panic(const char *fmt, ...)
 {
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_list args;
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(args, fmt);
 
 	osal_pr_err("Panic: ");
 	vprintf(fmt, args);
 	osal_pr_err("\n");
-
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(args);
-
+	//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 	abort();
 }
 

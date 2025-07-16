@@ -17,6 +17,7 @@
  * Range: gdc_dev.c
  * Attention: NA
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static int g_rst_en = 1;
 
 /**
@@ -28,9 +29,16 @@ static int g_rst_en = 1;
 static int g_default_color = 0x008080;
 
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(g_rst_en, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(g_default_color, int, 0644);/*PRQA S 0605,0636,4501*/
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 osal_module_param_define(hobot_gdc, MODULE_PARAM(g_rst_en), MODULE_PARAM(g_default_color));
 
 

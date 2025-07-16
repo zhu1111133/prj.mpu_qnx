@@ -13,6 +13,7 @@ extern const struct mipi_dbg_ops_s mipi_csi_rx_debug_ops;
 extern const struct mipi_dbg_ops_s mipi_csi_tx_debug_ops;
 extern struct mipi_csidbg_s g_cdbg;
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 char *class_s;
 module_param(class_s, charp, 0644); /* PRQA S 0605,0636,4501 */ /* module_param macro */
 /**
@@ -64,6 +65,8 @@ int32_t hobot_mipi_csi_debug_init(void)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void hobot_mipi_csi_debug_exit(void)
 {
 	hobot_mipi_csi_debug_setup(NULL, NULL);

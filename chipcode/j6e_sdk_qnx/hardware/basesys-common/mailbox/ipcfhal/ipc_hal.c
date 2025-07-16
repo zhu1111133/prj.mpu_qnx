@@ -54,11 +54,18 @@
 #include <mbox_platform.h>
 #include <ipc_os.h>
 #include <of_fdt.h>
+#include <radix-tree.h>
 #endif
 
 #include "ipc_hal.h"
 
 #if defined(IPC_QNX)
+#include <sys/procmgr.h>
+#include <sys/iofunc.h>
+#include <sys/resmgr.h>
+#include <sys/dispatch.h>
+#include <sys/mman.h>
+#include <hw/inout.h>
 #define OS_DEV_NAME_LEN	32
 #define TASK_COMM_LEN 16
 
@@ -76,13 +83,8 @@
 #define KERN_INFO	KERN_SOH "6"	/* informational */
 #define KERN_DEBUG	KERN_SOH "7"	/* debug-level messages */
 
-#define loff_t void
 
-struct radix_tree_root {
-	int reserved;
-};
-
-struct cur_st {
+static struct cur_st {
 	char *comm;
 	int static_prio;
 	int normal_prio;
@@ -96,55 +98,13 @@ struct cur_st {
 	.pid = 0,
 };
 
-struct cur_st *current = &current_s;
-static inline pid_t task_pid_nr(struct cur_st *current)
+static struct cur_st *current = &current_s;
+
+static inline pid_t task_pid_nr(struct cur_st *current_param)
 {
-	return current->pid;
+	return current_param->pid;
 }
 
-void *radix_array[MAX_NUM_INSTANCE];
-
-int radix_tree_insert(struct radix_tree_root *root, unsigned long index,
-			void *item)
-{
-	if (index >= MAX_NUM_INSTANCE) {
-		printf("#### ERROR:%s index:%lu too big\n", __func__, index);
-		return 0;
-	}
-
-	radix_array[index] = item;
-	return 0;
-}
-void *radix_tree_lookup(const struct radix_tree_root *root, unsigned long index)
-{
-	if (index >= MAX_NUM_INSTANCE) {
-		printf("#### ERROR:%s index:%lu too big\n", __func__, index);
-		return 0;
-	}
-
-	return radix_array[index];
-}
-void *radix_tree_delete(struct radix_tree_root *root, unsigned long index)
-{
-	void *item = NULL;
-
-	if (index >= MAX_NUM_INSTANCE) {
-		printf("#### ERROR:%s index:%lu too big\n", __func__, index);
-		return 0;
-	}
-
-	item = radix_array[index];
-	radix_array[index] = NULL;
-
-	return item;
-}
-
-#include <sys/procmgr.h>
-#include <sys/iofunc.h>
-#include <sys/resmgr.h>
-#include <sys/dispatch.h>
-#include <sys/mman.h>
-#include <hw/inout.h>
 typedef struct os_dev {
 	dispatch_t *dpp;
 	resmgr_attr_t resmgr_attr;
@@ -157,148 +117,203 @@ typedef struct os_dev {
 	// os_list_t tasks_list;
 } os_dev_t;
 
-static struct platform_device pdev = {0};
+//static struct platform_device pdev = {0};
 
 #elif defined(IPC_LINUX_KERNEL)
 typedef struct device os_dev_t;
 #endif
 
+/**
+* @struct ipc_shm_channel_t
+* ipc share memory channel information
+* @NO{S17E09C06}
+*/
 struct ipc_shm_channel_t {
 	/* task info */
-	pid_t channel_pid;
-	char task_comm[TASK_COMM_LEN];
+	pid_t channel_pid; /**< channel task pid */
+	char task_comm[TASK_COMM_LEN]; /**< channel task name */
 
 	/* dev info */
-	uint32_t users;
-	uint32_t channel_id;
+	uint32_t users; /**< use count */
+	uint32_t channel_id;  /**< channel index */
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-	osal_atomic_t state;
-	osal_mutex_t channel_lock;  /* channel protect lock */
+	osal_atomic_t state; /**< channel state */
+	osal_mutex_t channel_lock;  /**< channel protect lock */
 
 	/* tx */
-	osal_mutex_t txbuf_lock;	/* tx buf protect lock */
+	osal_mutex_t txbuf_lock;	/**< tx buf protect lock */
 
 	/* rx */
-	uint32_t rxfifo_type;
-	osal_fifo_t rxfifo_len;
-	osal_fifo_t rxfifo_data;
-	osal_sem_t sem_read;  /* callback ok completion */
-	osal_spinlock_t rxfifo_lock;	 /* rx fifo callback lock */
+	uint32_t rxfifo_type; /**< rxfifo type */
+	osal_fifo_t rxfifo_len; /**< rxfifo length */
+	osal_fifo_t rxfifo_data; /**< rxfifo date */
+	osal_sem_t sem_read;  /**< callback ok completion */
+	osal_spinlock_t rxfifo_lock;	 /**< rx fifo callback lock */
 
 	/* statistic info */
-	struct ipc_statistic_t datalink_tx;
-	struct ipc_statistic_t datalink_rx;
+	struct ipc_statistic_t datalink_tx; /**< tx count */
+	struct ipc_statistic_t datalink_rx; /**< rx count */
 };
 
+/**
+* @struct ipc_shm_data_t
+* ipc share memory data information
+* @NO{S17E09C06}
+*/
 struct ipc_shm_data_t {
-	uint32_t users;
-	uint32_t instance;  /* instance */
-	uint32_t num_chans;
-	struct ipc_shm_channel_t *channel; // channel
+	uint32_t users; /**< use count */
+	uint32_t instance;  /**< instance index */
+	uint32_t num_chans; /**< channel number */
+	struct ipc_shm_channel_t *channel; /**< channel information */
 
 	/* for debug */
-	struct dentry *debugfs;
-	int32_t rdump;
-	int32_t wdump;
-	int32_t tsdump;
-	uint32_t dumplen;
+	struct dentry *debugfs; /**< debugfs information */
+	int32_t rdump; /**< read dump flag */
+	int32_t wdump; /**< write dump flag */
+	int32_t tsdump; /**< timestamp dump flag */
+	uint32_t dumplen; /**< dump length */
 };
 
+/**
+* @struct ipcfhal_res_t
+* ipc instance device information
+* @NO{S17E09C06}
+*/
 struct ipcfhal_res_t {
-	struct device *dev;
+	struct device *dev; /**< ipc device */
 #ifdef IPC_QNX
-	os_dev_t os_dev;
+	os_dev_t osdev; /**< device for QNX */
 #endif
-	int32_t num_ins;
-	struct ipc_shm_data_t *ipcfhal_ins;
-	struct class *chr_class;
-	struct device *chr_dev;
+	int32_t num_ins; /**< instance number */
+	struct ipc_shm_data_t *ipcfhal_ins; /**< ipc share memory information */
+	struct class *chr_class; /**< char device class */
+	struct device *chr_dev; /**< char device pointer */
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
-	dev_t dev_num;
+	dev_t dev_num; /**< device number */
 #ifdef IPC_LINUX_KERNEL
-	struct cdev hal_cdev;
+	struct cdev hal_cdev; /**< char device for linux OS */
 #endif
-	struct radix_tree_root ipcfhal_tree;
-	osal_mutex_t ioctl_lock;
+	struct radix_tree_root ipcfhal_tree; /**< radix tree root for ipc instance */
+	osal_mutex_t ioctl_lock; /**< ioctl lock */
 };
 
+/**
+* @struct ipcf_ver_check_info
+* ipc version check information
+* @NO{S17E09C06}
+*/
 struct ipcf_ver_check_info {
-	uint32_t major;
-	uint32_t minor;
+	uint32_t major; /**< major version */
+	uint32_t minor; /**< minor version */
 };
 
+/**
+* @struct ipcfhal_file_chan_t
+* ipc device file channel information
+* @NO{S17E09C06}
+*/
 struct ipcfhal_file_chan_t {
-	uint32_t instance;
-	uint32_t channel_id;
-	struct ipc_shm_data_t *ipcfhal_ins;
-	struct ipcfhal_res_t *ipcfhal_dev;
+	uint32_t instance; /**< instance index */
+	uint32_t channel_id; /**< channel index */
+	struct ipc_shm_data_t *ipcfhal_ins; /**< ipc share memory information */
+	struct ipcfhal_res_t *ipcfhal_dev; /**< ipc instance device information */
 };
 
+/**
+* @struct ipcfhal_write_data_t
+* ipc write data information
+* @NO{S17E09C06}
+*/
 struct ipcfhal_write_data_t {
-	int32_t instance;/**< insance id*/
-	uint32_t channel_id;/**< channel id*/
-	uint64_t buffer;/**< data*/
-	uint32_t len;/**< data size*/
+	int32_t instance; /**< insance id */
+	uint32_t channel_id; /**< channel id */
+	uint64_t buffer; /**< data address */
+	uint32_t len; /**< data size */
 #ifdef IPC_QNX
-	char data[0];
+	char data[0]; /**< data */
 #endif
 };
 
+/**
+* @struct ipcfhal_read_data_t
+* ipc read data information
+* @NO{S17E09C06}
+*/
 struct ipcfhal_read_data_t {
-	int32_t instance;/**< insance id*/
-	uint32_t channel_id;/**< channel id*/
-	uint64_t buffer;/**< data*/
-	uint32_t len;/**< data size*/
-	int32_t timeout;/**< timeout*/
-	uint32_t pkg_num;/**< package count in data*/
+	int32_t instance; /**< insance id */
+	uint32_t channel_id; /**< channel id */
+	uint64_t buffer; /**< data address */
+	uint32_t len; /**< data size */
+	int32_t timeout; /**< timeout */
+	uint32_t pkg_num; /**< package count in data */
 #ifdef IPC_QNX
-	char data[0];
+	char data[0]; /**< data */
 #endif
 };
 
+/**
+* @struct ioc_chan_cfg_en
+* ipc ioctl enable information
+* @NO{S17E09C06}
+*/
 struct ioc_chan_cfg_en {
-	uint32_t instance;
-	uint32_t channel_id;
-	uint32_t fifo_size;
-	uint32_t fifo_type;
+	uint32_t instance; /**< insance id */
+	uint32_t channel_id; /**< channel id */
+	uint32_t fifo_size; /**< fifo size */
+	uint32_t fifo_type;  /**< fifo type */
 };
 
+/**
+* @struct ioc_chan_cfg_dis
+* ipc ioctl disable information
+* @NO{S17E09C06}
+*/
 struct ioc_chan_cfg_dis {
-	uint32_t instance;
-	uint32_t channel_id;
+	uint32_t instance; /**< insance id */
+	uint32_t channel_id; /**< channel id */
 };
 
 static int32_t hal_channel_manage_free(struct ipc_shm_data_t *ipcfhal_ins,
 					uint32_t channel_id);
 
 #if defined(IPC_QNX)
-int kstrtoint_from_user(const char __user *s, size_t count, unsigned int base, int32_t *res)
+static int kstrtoint_from_user(const char __user *s, size_t count, unsigned int base, int32_t *res)
 {
 	/* sign, base 2 representation, newline, terminator */
 	char buf[1 + sizeof(int32_t) * 8 + 1 + 1];
 
-	count = min(count, sizeof(buf) - 1);
+	count = min(count, sizeof(buf) - 1U);
 	if (copy_from_user(buf, s, count))
 		return -EFAULT;
 	buf[count] = '\0';
 
-	*res = strtoul(buf, NULL, base);
-	if (*res == ULONG_MAX) {
-		return -1;
+	errno = 0;
+	*res = (int32_t)strtoul(buf, NULL, (int)base);
+	if (*res == (int32_t)ULONG_MAX) {
+		return -EFAULT;
+	}
+
+	if (errno != 0) {
+		osal_pr_err("%s: strtoul error!\n", __func__);
+		return -EFAULT;
 	}
 
 	return 0;
 }
 #endif
 
-static uint32_t bufsiz = 4096;
-module_param(bufsiz, uint, S_IRUGO);
+// static uint32_t bufsiz = 4096;
+// module_param(bufsiz, uint, S_IRUGO);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t rdump = DEV_DUMP_DISABLE;
 module_param(rdump, int, 0644);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t wdump = DEV_DUMP_DISABLE;
 module_param(wdump, int, 0644);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t dumplen = 0;
 module_param(dumplen, uint, 0644);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t tsdump = DEV_DUMP_DISABLE;
 module_param(tsdump, int, 0644);
 
@@ -544,6 +559,7 @@ static const struct file_operations dev_tsdump_ops = {
 #endif
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t dev_get_statistic(struct file *filp, char __user *user_buf,
 				 size_t count, loff_t *ppos)
 {
@@ -621,6 +637,25 @@ static const struct file_operations dev_statistic_ops = {
 	.llseek 	= default_llseek,
 #endif
 };
+
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC debugfs initialization
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 {
@@ -631,7 +666,7 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 	ipcfhal_ins->debugfs = debugfs_create_dir(name, NULL);
 	if (IS_ERR_OR_NULL((const void *)ipcfhal_ins->debugfs)) {
 		shm_err("[%u][x]Create dir[%s] failed, maybe no enable debugfs\n", ipcfhal_ins->instance, name);
-		return 0;
+		return -EFAULT;
 	}
 
 	ipcfhal_ins->rdump = rdump;
@@ -642,7 +677,7 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 		shm_err("[%u][x]Create file[rdump] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
-		return 0;
+		return -EFAULT;
 	}
 
 	ipcfhal_ins->wdump = wdump;
@@ -653,7 +688,7 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 		shm_err("[%u][x]Create file[wdump] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
-		return 0;
+		return -EFAULT;
 	}
 
 	ipcfhal_ins->dumplen = dumplen;
@@ -664,7 +699,7 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 		shm_err("[%u][x]Create file[dumplen] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
-		return 0;
+		return -EFAULT;
 	}
 
 	ipcfhal_ins->tsdump = tsdump;
@@ -675,7 +710,7 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 		shm_err("[%u][x]Create file[tsdump] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
-		return 0;
+		return -EFAULT;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	dentry_pointer = debugfs_create_file("statistic", S_IFREG | S_IRUGO,
@@ -684,12 +719,30 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 		shm_err("[%u][x]Create file[statistic] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
-		return 0;
+		return -EFAULT;
 	}
 
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC debugfs destory
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void dev_debugfs_remove(struct ipc_shm_data_t *ipcfhal_ins)
 {
 	debugfs_remove_recursive(ipcfhal_ins->debugfs);
@@ -698,17 +751,37 @@ static void dev_debugfs_remove(struct ipc_shm_data_t *ipcfhal_ins)
 
 static inline void dev_print_timestamp(char *str, uint32_t ins, uint32_t ch)
 {
-#if defined(IPC_LINUX_KERNEL)
-	struct timespec64 ts;
-	ktime_get_real_ts64(&ts);
+	osal_time_t ts = {0};
+
+	osal_time_get_real(&ts);
 
 	if (str == NULL)
-		shm_info("[%u][%u] %09lld.%09ld", ins, ch, ts.tv_sec, ts.tv_nsec);
+		shm_info("[%u][%u] %09lld.%09ld\n", ins, ch, ts.tv_sec, ts.tv_nsec);
 	else
-		shm_info("[%u][%u] %s: %09lld.%09ld", ins, ch, str, ts.tv_sec, ts.tv_nsec);
-#endif
+		shm_info("[%u][%u] %s: %09lld.%09ld\n", ins, ch, str, ts.tv_sec, ts.tv_nsec);
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC dump data for debug
+ *
+ * @param[in] str: string for dump information
+ * @param[in] buf: ipc data buffer
+ * @param[in] len: ipc data length
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void ipcf_dump_data(char *str, uint8_t *buf, uint32_t len)
 {
 	uint32_t i = 0, j = 0;
@@ -749,6 +822,24 @@ static void ipcf_dump_data(char *str, uint8_t *buf, uint32_t len)
 	return;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC shared memory channel initialization
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void hal_ipc_shm_channel_init(struct ipc_shm_data_t *ipcfhal_ins)
 {
 	ipcfhal_ins->users++;
@@ -764,6 +855,23 @@ static void hal_ipc_shm_channel_init(struct ipc_shm_data_t *ipcfhal_ins)
 	}
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC shared memory channel free
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @return None
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void hal_ipc_shm_channel_free(struct ipc_shm_data_t *ipcfhal_ins)
 {
 	int32_t retval = 0;
@@ -783,6 +891,28 @@ static void hal_ipc_shm_channel_free(struct ipc_shm_data_t *ipcfhal_ins)
 	ipcfhal_ins->channel = NULL;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC channel initialization
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ * @param[in] channel_id: ipc channel index
+ * @param[in] fifo_size: ipc fifo size
+ * @param[in] fifo_type: ipc fifo type
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 					 uint32_t channel_id, uint32_t fifo_size,
 					 uint32_t fifo_type)
@@ -791,6 +921,7 @@ static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 	struct task_struct *task = current;
 #endif
 	struct ipc_shm_channel_t *channel = &ipcfhal_ins->channel[channel_id];
+	unsigned long spinlock_flags = 0;
 
 	osal_mutex_lock(&ipcfhal_ins->channel[channel_id].channel_lock);
 	if (osal_atomic_read(&channel->state) != 0) {
@@ -810,7 +941,7 @@ static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 	snprintf(channel->task_comm, TASK_COMM_LEN, "channel-%d", channel_id);
 	channel->channel_pid = 0;
 #endif
-	
+
 	channel->rxfifo_type = fifo_type;
 
 	if (fifo_size == 0U) {
@@ -839,8 +970,11 @@ static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 		osal_mutex_unlock(&channel->channel_lock);
 		return -ENOMEM;
 	}
-
+	/*init sem read*/
+	osal_spin_lock_irqsave(&channel->rxfifo_lock, &spinlock_flags);
+	osal_sema_init(&channel->sem_read, 0);//init sem to 0
 	osal_atomic_set(&channel->state, 1); /* enable channel */
+	osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
 	osal_mutex_unlock(&channel->channel_lock);
 	shm_info("[%u][%u] %s(%d) channel register success.\n",
 			ipcfhal_ins->instance, channel->channel_id,
@@ -848,6 +982,26 @@ static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 
 	return 0;
 }
+
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC channel free
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ * @param[in] channel_id: ipc channel index
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hal_channel_manage_free(struct ipc_shm_data_t *ipcfhal_ins,
 					uint32_t channel_id)
@@ -884,10 +1038,6 @@ static int32_t hal_channel_manage_free(struct ipc_shm_data_t *ipcfhal_ins,
 	/*free write res*/
 	osal_mutex_unlock(&channel->txbuf_lock);
 
-	/*free read res*/
-	osal_sema_up(&channel->sem_read);//wake osal_sema_up sem_read, init to 0
-	osal_sema_init(&channel->sem_read, 0);
-
 	/*channel member reset*/
 	channel->channel_id = 0;
 	memset(channel->task_comm, 0, TASK_COMM_LEN);
@@ -903,6 +1053,26 @@ static int32_t hal_channel_manage_free(struct ipc_shm_data_t *ipcfhal_ins,
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Get ipc shared memory information by instance index
+ *
+ * @param[in] ipcfhal_dev: ipc instance device
+ * @param[in] instance: ipc instance index
+ * @param[in] channel_id: ipc channel index
+ *
+ * @return ipc shared memory information pointer
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static struct ipc_shm_data_t *get_ipcfhal_ins_byins(struct ipcfhal_res_t *ipcfhal_dev,
 						uint32_t instance, uint32_t channel_id)
 {
@@ -943,6 +1113,29 @@ static struct ipc_shm_data_t *get_ipcfhal_ins_byins(struct ipcfhal_res_t *ipcfha
 	return ipcfhal_ins;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC check callback parameter
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ * @param[in] instance: ipc instance index
+ * @param[in] chan_id: ipc channel index
+ * @param[in] buf: ipc data buffer
+ * @param[in] size: ipc data size
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t check_callback_param(struct ipc_shm_data_t *ipcfhal_ins, int32_t instance, int32_t chan_id,
 				    uint8_t *buf, uint64_t size)
 {
@@ -968,6 +1161,29 @@ static int32_t check_callback_param(struct ipc_shm_data_t *ipcfhal_ins, int32_t 
 
 	return 0;
 }
+
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Put ipc data to fifo
+ *
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ * @param[in] instance: ipc instance index
+ * @param[in] chan_id: ipc channel index
+ * @param[in] buf: ipc data buffer
+ * @param[in] size: ipc data size
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t instance, int32_t chan_id,
 			       uint8_t *buf, uint64_t size)
@@ -1015,7 +1231,6 @@ static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t insta
 		channel->datalink_rx.datalen += size;
 	}
 
-	osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
 	if (save_sta) {
 		shm_dbg("[%d][%d] success fifo in len %llu\n", instance, chan_id, size);
 		osal_sema_up(&channel->sem_read);
@@ -1025,10 +1240,34 @@ static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t insta
 		shm_log_ratelimited(KERN_NOTICE, "[%d][%d] failed fifo in len %lu avail %u cnt %u.\n",
 					instance, chan_id, size, avail, channel->datalink_rx.err_cb);
 	}
+	osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
 
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC receive data callback function
+ *
+ * @param[in] userdata: ipc instance shared memory information
+ * @param[in] instance: ipc instance index
+ * @param[in] chan_id: ipc channel index
+ * @param[in] buf: ipc data buffer
+ * @param[in] size: ipc data size
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void data_callback(uint8_t *userdata, int32_t instance, int32_t chan_id,
 			  uint8_t *buf, uint64_t size)
 {
@@ -1062,7 +1301,6 @@ static void data_callback(uint8_t *userdata, int32_t instance, int32_t chan_id,
 	}
 
 	/* for debug */
-#if defined(IPC_LINUX_KERNEL)
 	shm_dbg("rdump:%d, ch:%d\n", ipcfhal_ins->rdump, chan_id);
 	if (ipcfhal_ins->rdump == chan_id) {
 		if (0UL < ipcfhal_ins->dumplen && ipcfhal_ins->dumplen < size) {
@@ -1075,7 +1313,6 @@ static void data_callback(uint8_t *userdata, int32_t instance, int32_t chan_id,
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ipcf_dump_data("callback rx", buf, (int32_t)dump_len);
 	}
-#endif
 
 	retval = hb_ipc_release_buf(instance, chan_id, buf);
 	if (retval < 0) {
@@ -1095,6 +1332,28 @@ err_release_buf:
 	}
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC check write parameter
+ *
+ * @param[in] data: ipc write data
+ * @param[in] hal_file_chan: ipc dev file channel information
+ * @param[in] buf: ipc data buffer
+ * @param[in] count: ipc data size
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct ipcfhal_file_chan_t *hal_file_chan,
 				 const char __user * buf, size_t count)
 {
@@ -1120,7 +1379,7 @@ static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct ipcfh
 	}
 #endif
 
-	ins = data->instance;
+	ins = (uint32_t)data->instance;
 	ch = data->channel_id;
 	/* param check */
 	if (ins >= (uint32_t)IPCF_INS_NUM_MAX ||
@@ -1164,6 +1423,26 @@ static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct ipcfh
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC write data to buffer
+ *
+ * @param[in] data: ipc write data
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_shm_data_t *ipcfhal_ins)
 {
 	int32_t retval = 0;
@@ -1174,10 +1453,11 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
 
-	ins = data->instance;
+	ins = (uint32_t)data->instance;
 	ch = data->channel_id;
 	len = data->len;
 #if defined(IPC_QNX)
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	data->buffer = (uint64_t)data->data;
 #endif
 
@@ -1204,6 +1484,7 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 		return -EPERM;
 	}
 #else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	memcpy(tx_buf, (uint8_t*)data->buffer, len);
 #endif
 
@@ -1220,7 +1501,6 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 	channel->datalink_tx.datalen += len;
 
 	/*for debug */
-#if defined(IPC_LINUX_KERNEL)
 	if (ipcfhal_ins->wdump == (int32_t)ch) {
 		shm_info("[%u][%u] tx size %u\n", ins, ch, len);
 		if (0U < ipcfhal_ins->dumplen && ipcfhal_ins->dumplen < len) {
@@ -1231,16 +1511,37 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 		}
 		ipcf_dump_data("tx data", tx_buf, dump_len);
 	}
-#endif
 
 	return retval;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC share memory write function
+ *
+ * @param[in] hal_file_chan: ipc dev file channel information
+ * @param[in] buf: ipc data buffer
+ * @param[in] count: ipc data size
+ * @param[in] ppos: write position
+ *
+ * @return size of the data write successfully
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static ssize_t _hal_ipc_shm_write(struct ipcfhal_file_chan_t *hal_file_chan, const char __user * buf,
 				size_t count, loff_t *ppos)
 {
 	int32_t retval = 0;
+#if defined(IPC_LINUX_KERNEL)
 	struct ipcfhal_write_data_t data = {0};
+#endif
 	struct ipcfhal_write_data_t *pdata = NULL;
 	uint32_t ins, ch, len;
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;
@@ -1251,6 +1552,7 @@ static ssize_t _hal_ipc_shm_write(struct ipcfhal_file_chan_t *hal_file_chan, con
 #if defined(IPC_LINUX_KERNEL)
 	pdata = &data;
 #elif defined(IPC_QNX)
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	pdata = (struct ipcfhal_write_data_t *)buf;
 #endif
 
@@ -1261,7 +1563,7 @@ static ssize_t _hal_ipc_shm_write(struct ipcfhal_file_chan_t *hal_file_chan, con
 		return retval;
 	}
 
-	ins = pdata->instance;
+	ins = (uint32_t)pdata->instance;
 	ch = pdata->channel_id;
 	len = pdata->len;
 
@@ -1294,6 +1596,28 @@ static ssize_t _hal_ipc_shm_write(struct ipcfhal_file_chan_t *hal_file_chan, con
 	return len;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC check read parameter
+ *
+ * @param[in] data: ipc write data
+ * @param[in] hal_file_chan: ipc dev file channel information
+ * @param[in] buf: ipc data buffer
+ * @param[in] count: ipc data size
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct ipcfhal_file_chan_t *hal_file_chan,
 				char __user *buf, size_t count)
 {
@@ -1301,6 +1625,7 @@ static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct ipcfhal
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	struct ipcfhal_read_data_t *usr_data = (struct ipcfhal_read_data_t *)buf;
 
 	/* copy data info from user space write() */
@@ -1323,9 +1648,10 @@ static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct ipcfhal
 
 	shm_dbg("usr_data:ins:%d, ch:%d\n", usr_data->instance, usr_data->channel_id);
 
-	ins = data->instance;
+	ins = (uint32_t)data->instance;
 	ch = data->channel_id;
 #if defined(IPC_QNX)
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	data->buffer = (uint64_t)data->data;
 #endif
 
@@ -1371,6 +1697,27 @@ static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct ipcfhal
 
 	return 0;
 }
+
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC read data to buffer
+ *
+ * @param[in] data: ipc read data information
+ * @param[in] ipcfhal_ins: ipc instance shared memory information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ * @retval ">0": size of the data read
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_data_t *ipcfhal_ins)
 {
@@ -1382,7 +1729,7 @@ static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
 
-	ins = data->instance;
+	ins = (uint32_t)data->instance;
 	ch = data->channel_id;
 	len = data->len;
 	channel = &ipcfhal_ins->channel[ch];
@@ -1418,7 +1765,7 @@ static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_
 		// 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 		// 	kfifo_skip(&channel->rxfifo_data);
 		// }
-		osal_fifo_skip_n(&channel->rxfifo_data, frame_len);
+		osal_fifo_skip_n(&channel->rxfifo_data, (uint32_t)frame_len);
 
 		shm_log_ratelimited(KERN_ERR, "[%u][%u] %s(%d) rx fifo data len too long, throw it,\n\
 				data.len[%u] < frame_len[%lu].\n",
@@ -1435,11 +1782,34 @@ static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_
 	return (retval < 0) ? retval : (int32_t)copied;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC share memory read function
+ *
+ * @param[in] hal_file_chan: ipc dev file channel information
+ * @param[out] buf: ipc data buffer
+ * @param[in] count: ipc data size
+ * @param[in] ppos: read position
+ *
+ * @return size of the data read
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t _hal_ipc_shm_read(struct ipcfhal_file_chan_t *hal_file_chan, char __user *buf,
 				size_t count, loff_t *ppos)
 {
 	int32_t retval = 0;
+#if defined(IPC_LINUX_KERNEL)
 	struct ipcfhal_read_data_t data = {0,0,0,0,0,0};
+#endif
 	struct ipcfhal_read_data_t *pdata = NULL;
 	uint32_t ins, ch;
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;
@@ -1460,7 +1830,7 @@ static ssize_t _hal_ipc_shm_read(struct ipcfhal_file_chan_t *hal_file_chan, char
 		return retval;
 	}
 
-	ins = pdata->instance;
+	ins = (uint32_t)pdata->instance;
 	ch = pdata->channel_id;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -1536,6 +1906,24 @@ static ssize_t _hal_ipc_shm_read(struct ipcfhal_file_chan_t *hal_file_chan, char
 	return retval;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Check version function for ioctl
+ *
+ * @param[in] pver: ipc code version information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t ioctl_check_version(struct ipcf_ver_check_info __user* pver)
 {
 	int32_t ret = 0;
@@ -1560,6 +1948,26 @@ static int32_t ioctl_check_version(struct ipcf_ver_check_info __user* pver)
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Enable channel function for ioctl
+ *
+ * @param[in] arg: information from app
+ * @param[in] hal_file_chan: ipc dev file channel information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ioctl_enable_channel(unsigned long arg, struct ipcfhal_file_chan_t *hal_file_chan)
 {
 	int32_t	retval = 0;
@@ -1567,7 +1975,7 @@ static int32_t ioctl_enable_channel(unsigned long arg, struct ipcfhal_file_chan_
 	struct ioc_chan_cfg_en chn_cfg;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
+	if (copy_from_user((void *)&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
 		shm_err("[%u][x] %s(%d) ioctl enable ipcf message invalid\n",
 			hal_file_chan->instance, current->comm, task_pid_nr(current));
 		return -EFAULT;
@@ -1603,6 +2011,26 @@ static int32_t ioctl_enable_channel(unsigned long arg, struct ipcfhal_file_chan_
 	return retval;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Disable channel function for ioctl
+ *
+ * @param[in] arg: information from app
+ * @param[in] hal_file_chan: ipc dev file channel information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ioctl_disable_channel(unsigned long arg, struct ipcfhal_file_chan_t *hal_file_chan)
 {
 	int32_t	retval = 0;
@@ -1610,7 +2038,7 @@ static int32_t ioctl_disable_channel(unsigned long arg, struct ipcfhal_file_chan
 	struct ioc_chan_cfg_dis chn_cfg;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
+	if (copy_from_user((void *)&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
 		shm_err("[%u][x] %s(%d) ioctl disable ipcf message invalid\n",
 			hal_file_chan->instance, current->comm, task_pid_nr(current));
 		return -EFAULT;
@@ -1646,11 +2074,29 @@ static int32_t ioctl_disable_channel(unsigned long arg, struct ipcfhal_file_chan
 	return retval;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Dispatch function for ioctl
+ *
+ * @param[in] hal_file_chan: ipc dev file channel information
+ * @param[in] cmd: ioctl command from app
+ * @param[in] arg: information from app
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static long _hal_ipc_shm_ioctl(struct ipcfhal_file_chan_t *hal_file_chan, uint32_t cmd, unsigned long arg)
 {
 	int32_t	retval = 0;
-	int ret = 0;
-	// iofunc_attr_t *ioattr = &(hal_file_chan->ipcfhal_dev->os_dev.attr_base);
 
 	if (hal_file_chan->ipcfhal_dev == NULL) {
 		shm_err("[x][x] ipcfhal file get ipcfhal_dev failed\n");
@@ -1691,22 +2137,24 @@ static long _hal_ipc_shm_ioctl(struct ipcfhal_file_chan_t *hal_file_chan, uint32
 	}
 
 	case IPCF_IO_DATA_READ: {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		char *buf = (char*)arg;
 		size_t nbytes = sizeof(struct ipcfhal_read_data_t);
 		shm_dbg("ioctl IPCF_IO_DATA_READ:0x%x\n", IPCF_IO_DATA_READ);
 
-		retval = _hal_ipc_shm_read(hal_file_chan, buf, nbytes, NULL);
+		retval = (int32_t)_hal_ipc_shm_read(hal_file_chan, buf, nbytes, NULL);
 		shm_dbg("read ioctl ret:%ld bytes\n", retval);
 
 		break;
 	}
 
 	case IPCF_IO_DATA_WRITE: {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		char *buf = (char*)arg;
 		size_t nbytes = sizeof(struct ipcfhal_write_data_t);
 		shm_dbg("ioctl IPCF_IO_DATA_WRITE:0x%x\n", IPCF_IO_DATA_WRITE);
 
-		retval = _hal_ipc_shm_write(hal_file_chan, buf, nbytes, NULL);
+		retval = (int32_t)_hal_ipc_shm_write(hal_file_chan, buf, nbytes, NULL);
 		shm_dbg("write ioctl ret:%lu bytes\n", retval);
 
 		break;
@@ -1774,6 +2222,7 @@ static long hal_ipc_shm_ioctl(struct file *filp, uint32_t cmd, unsigned long arg
 	return retval;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hal_ipc_shm_open(struct inode *inode, struct file *filp)
 {
@@ -2013,6 +2462,27 @@ static int hal_ipc_shm_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T 
 #endif
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Ioctl function register for ipc resmgr
+ *
+ * @param[in] ctp: ipc resmgr context pointer
+ * @param[in] msg: ipc ioctl message
+ * @param[in] ocb: ipc open control block
+ *
+ * @retval ">=0": resmgr return value pointer
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int hal_ipc_shm_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 {
 	long retval = 0;
@@ -2024,9 +2494,10 @@ static int hal_ipc_shm_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 	shm_dbg("ioctl\n");
 
 	retval = iofunc_devctl_default(ctp, msg, ocb);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (retval != _RESMGR_DEFAULT) {
 		shm_err("iofunc devctrl failed\n");
-		return retval;
+		return (int)retval;
 	}
 
 	if (ocb->reserved == NULL) {
@@ -2034,8 +2505,9 @@ static int hal_ipc_shm_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		return -EFAULT;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	hal_file_chan = (struct ipcfhal_file_chan_t *)ocb->reserved;
-	ioattr = &(hal_file_chan->ipcfhal_dev->os_dev.attr_base);
+	ioattr = &(hal_file_chan->ipcfhal_dev->osdev.attr_base);
 
 	shm_dbg("ioctl: cmd:0x%x\n", msg->i.dcmd);
 
@@ -2043,28 +2515,59 @@ static int hal_ipc_shm_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 	if (ret != EOK)
 		osal_pr_err("iofunc_attr_unlock failed\n");
 
-	retval = _hal_ipc_shm_ioctl(hal_file_chan, msg->i.dcmd, (uint64_t)_DEVCTL_DATA(msg->i));
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	retval = _hal_ipc_shm_ioctl(hal_file_chan, (uint32_t)msg->i.dcmd, (uint64_t)_DEVCTL_DATA((msg->i)));
 
 	ret = iofunc_attr_lock(ioattr);
 	if (ret != EOK)
 		osal_pr_err("iofunc_attr_lock failed\n");
 
-	d_size = msg->i.nbytes;
+	d_size = (uint16_t)msg->i.nbytes;
 
 	memset(&msg->o, 0, sizeof(msg->o));
-	msg->o.ret_val = retval;
+	msg->o.ret_val = (int)retval;
 	msg->o.nbytes = d_size;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return(_RESMGR_PTR(ctp, &msg->o, sizeof(msg->o) + d_size));
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Open function register for ipc resmgr
+ *
+ * @param[in] ctp: ipc resmgr context pointer
+ * @param[in] msg: ipc ioctl message
+ * @param[in] handle: ipc resmgr handle
+ * @param[in] extra: ipc open extra information
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hal_ipc_shm_open(resmgr_context_t *ctp, io_open_t *msg,
 		RESMGR_HANDLE_T *handle, void *extra)
 {
 	struct ipcfhal_file_chan_t *hal_file_chan = NULL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	struct os_dev *dev = (struct os_dev *)container_of(handle, struct os_dev, attr_base);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	struct ipcfhal_res_t *ipcfhal_dev = (struct ipcfhal_res_t *)container_of(dev,
-								 struct ipcfhal_res_t, os_dev);
+								 struct ipcfhal_res_t, osdev);
 	iofunc_ocb_t *ocb;
 	int32_t ret;
 
@@ -2075,6 +2578,8 @@ static int32_t hal_ipc_shm_open(resmgr_context_t *ctp, io_open_t *msg,
 		return EINVAL;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	ocb = (iofunc_ocb_t *)calloc (1, sizeof(iofunc_ocb_t));
 	if (ocb == NULL) {
 		shm_err("Can't bpu user ocb  mem");
@@ -2083,6 +2588,7 @@ static int32_t hal_ipc_shm_open(resmgr_context_t *ctp, io_open_t *msg,
 
 	ret = iofunc_ocb_attach(ctp, msg, ocb, handle, NULL);
 	if (ret != 0) {
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(ocb);
 		shm_err("Attach ocb Failed!!\n");
 		return ret;
@@ -2109,6 +2615,26 @@ static int32_t hal_ipc_shm_open(resmgr_context_t *ctp, io_open_t *msg,
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief Release function register for ipc resmgr
+ *
+ * @param[in] ctp: ipc resmgr context pointer
+ * @param[in] reserved: reserved information
+ * @param[in] ocb: ipc open control block
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hal_ipc_shm_release(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *ocb)
 {
@@ -2135,20 +2661,79 @@ static int32_t hal_ipc_shm_release(resmgr_context_t *ctp, void *reserved, RESMGR
 	ocb->reserved = NULL;
 
 	iofunc_ocb_detach(ctp, ocb);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(ocb);
 
 	return retval;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t hal_ipc_common_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb)
+{
+	int rc = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct ipcfhal_file_chan_t * hal_file_chan = (struct ipcfhal_file_chan_t *)ocb->reserved;
+	uint32_t ins, ch;
+	struct ipc_shm_channel_t *channel;
+	unsigned long spinlock_flags = 0;
 
+	rc = iofunc_unblock_default(ctp, msg, ocb);
+
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if (rc != _RESMGR_DEFAULT) {
+		return rc;
+	}
+
+	if (hal_file_chan == NULL) {
+		shm_err("[x][x] ipcfhal file no opend, please open it\n");
+		return -EFAULT;
+	}
+
+	ins = hal_file_chan->instance;
+	ch = hal_file_chan->channel_id;
+	channel = &hal_file_chan->ipcfhal_ins->channel[ch];
+	shm_info("[%u][%u] ipcfhal unblock up sem\n", ins, ch);
+	/* Judge whether channel has free*/
+	osal_spin_lock_irqsave(&channel->rxfifo_lock, &spinlock_flags);
+	if (osal_atomic_read(&channel->state) == 0) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		shm_err("[%u][%u] channel is not enable\n", ins, ch);
+		osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
+		return -EINVAL;
+	}
+	osal_sema_up(&channel->sem_read);
+	osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
+	shm_info("[%u][%u] ipcfhal unblock exit\n", ins, ch);
+
+	return EOK;
+}
+
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC char device initialization
+ *
+ * @param[in] ipcfhal_dev: ipc instance device
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 {
-	struct os_dev *dev = &ipcfhal_dev->os_dev;
-	int32_t ret;
+	struct os_dev *dev = &ipcfhal_dev->osdev;
 	char dev_path[OS_DEV_NAME_LEN + 8];
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
 
-	if (-1 == ThreadCtl(_NTO_TCTL_IO, 0)) {
+	if (-1 == ThreadCtl(_NTO_TCTL_IO, NULL)) {
 		(void)osal_pr_err("[%s]: ThreadCtl failed\n", __func__);
 		return -EIO;
 	}
@@ -2164,14 +2749,15 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 		return -EINVAL;
 	}
 
-	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &dev->connect_funcs,
-					_RESMGR_IO_NFUNCS, &dev->io_funcs);
+	iofunc_func_init((uint32_t)_RESMGR_CONNECT_NFUNCS, &dev->connect_funcs,
+					(uint32_t)_RESMGR_IO_NFUNCS, &dev->io_funcs);
 
 	dev->connect_funcs.open = hal_ipc_shm_open;
 	dev->io_funcs.read = hal_ipc_shm_read;
 	dev->io_funcs.write = hal_ipc_shm_write;
 	dev->io_funcs.devctl = hal_ipc_shm_ioctl;
 	dev->io_funcs.close_ocb = hal_ipc_shm_release;
+	dev->io_funcs.unblock = hal_ipc_common_unblock;
 
 	snprintf(dev_path, sizeof(dev_path), "/dev/%s", IPCF_CHRDEV_NAME);
 
@@ -2179,7 +2765,7 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 	dev->resmgr_attr.nparts_max = 1;
 	dev->resmgr_attr.msg_max_size = IPCF_MAX_MSG_SIZE;
 
-	iofunc_attr_init(&dev->attr_base, S_IFCHR | 0666, 0, 0);
+	iofunc_attr_init(&dev->attr_base, (uint32_t)S_IFCHR | (uint32_t)0666, NULL, NULL);
 
 	dev->device_id = resmgr_attach(dev->dpp, &dev->resmgr_attr, dev_path, _FTYPE_ANY, 0,
 				&dev->connect_funcs, &dev->io_funcs, &dev->attr_base);
@@ -2191,10 +2777,15 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 
 	memset(&pool_attr, 0, sizeof(pool_attr));
 	pool_attr.handle = dev->dpp;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.context_alloc = (void *)dispatch_context_alloc;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.block_func = (void *)dispatch_block;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.unblock_func = (void *)dispatch_unblock;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.handler_func = (void *)dispatch_handler;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.context_free = (void *)dispatch_context_free;
 	pool_attr.lo_water = 2;
 	pool_attr.hi_water = 10;
@@ -2220,6 +2811,26 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 }
 #endif
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC device resource get function
+ *
+ * @param[in] pdev: ipc platform device
+ * @param[in] ipcfhal_node: ipc device node in device tree
+ * @param[in] ipcfhal_dev: ipc instance device
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -2313,7 +2924,7 @@ static int32_t get_ipcfhal_dev_resource(struct platform_device *pdev,
 		}
 
 #if defined(IPC_QNX)
-		if (!is_instance_enabled(instance)) {
+		if (!is_instance_enabled((int32_t)instance)) {
 			shm_info("instance:%d skip init\n", instance);
 			of_node_put(ipc_node);
 			continue;
@@ -2407,6 +3018,24 @@ static int32_t get_ipcfhal_dev_resource(struct platform_device *pdev,
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC device resource free function
+ *
+ * @param[in] ipcfhal_dev: ipc instance device
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t free_ipcfhal_dev_resource(struct ipcfhal_res_t *ipcfhal_dev)
 {
 	struct ipc_shm_data_t *ipcfhal_ins;
@@ -2424,6 +3053,26 @@ static int32_t free_ipcfhal_dev_resource(struct ipcfhal_res_t *ipcfhal_dev)
 	return 0;
 }
 
+/**
+ * @NO{S17E09C06I}
+ * @ASIL{B}
+ * @brief IPC driver probe function
+ *
+ * @param[in] pdev: ipc platform device
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hb_ipcfhal_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -2457,6 +3106,24 @@ int32_t hb_ipcfhal_probe(struct platform_device *pdev)
 	return ret;
 }
 
+/**
+ * @NO{S17E09C06U}
+ * @ASIL{B}
+ * @brief IPC driver remove function
+ *
+ * @param[in] pdev: ipc platform device
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int32_t hb_ipcfhal_remove(struct platform_device *pdev)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02

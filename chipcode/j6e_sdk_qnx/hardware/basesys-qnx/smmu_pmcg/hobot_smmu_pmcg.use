@@ -1,0 +1,8 @@
+Hobot SMMU PMCG.
+
+Syntax
+%C  &
+
+Examples:
+
+    hobot_smmu_pmcg &

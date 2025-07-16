@@ -165,6 +165,7 @@ struct idu_stl_priv_s {
 	osal_sem_t fusa_sem;
 	uint64_t fusa_status;
 	osal_atomic_t fusa_enable;
+	osal_spinlock_t fusa_lock;
 };
 
 #endif

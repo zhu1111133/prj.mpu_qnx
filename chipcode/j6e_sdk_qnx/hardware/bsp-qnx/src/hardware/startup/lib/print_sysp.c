@@ -40,6 +40,7 @@
 
 
 #define NUM_ELTS(__array)	(sizeof(__array)/sizeof(__array[0]))
+#define MAX_BUFF_SIZE		80U
 
 #include "print_sysp.h"
 
@@ -69,14 +70,15 @@ print_strings(void) {
 	char		*start = p;
 	unsigned	off;
 	unsigned	len;
-	char		buff[80];
+	char		buff[MAX_BUFF_SIZE];
 
 	kprintf(" ");
 	off = 1;
 	while(*p != '\0') {
-		PSP_SPRINTF(buff, " [%d]'%s'", (unsigned)(p - start), p);
-		len = strlen(buff);
-		if((off + len) >= 80) {
+		PSP_SNPRINTF(buff, MAX_BUFF_SIZE, " [%d]'%s'", (unsigned)(p - start), p);
+		buff[MAX_BUFF_SIZE - 1] = '\0';
+		len = (unsigned)strlen(buff);
+		if((off + len) >= MAX_BUFF_SIZE) {
 			kprintf("\n ");
 			off = 1;
 		}

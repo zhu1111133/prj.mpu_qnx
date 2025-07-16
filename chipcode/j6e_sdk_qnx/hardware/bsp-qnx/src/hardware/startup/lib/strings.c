@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright 2008, QNX Software Systems. 
+ * Copyright 2008, 2024, BlackBerry Limited.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License"). You 
  * may not reproduce, modify or distribute this software except in 
@@ -44,7 +44,8 @@ find_typed_string(int type_index) {
 
 int
 del_typed_string(int type_index) {
-	char	*p = lsp.typed_strings.p->data;
+	void	* const ptr = lsp.typed_strings.p;
+	char	*p = ptr;
 	int		i;
 	int		j;
 	int		end;

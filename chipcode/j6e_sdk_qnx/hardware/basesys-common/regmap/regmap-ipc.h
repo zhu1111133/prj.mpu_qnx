@@ -3,7 +3,7 @@
  *
  * @NO{S18E15C01}
  *
- * @ASIL{D}
+ * @ASIL{B}
  *
  * COPYRIGHT NOTICE
  * Copyright 2023 Horizon Robotics, Inc.
@@ -28,7 +28,7 @@
 #include <osal.h>
 
 /**
- * @enum regmap_ipc_config
+ * @struct regmap_ipc_config
  * Describe config head of regmap ipc share memory
  * @NO{S18E15C01}
  */
@@ -48,7 +48,7 @@ struct regmap_ipc_config {
 };
 
 /**
- * @enum regmap_ipc_entry
+ * @struct regmap_ipc_entry
  * Describe the format for regmap entry, stored information for communication
  * @NO{S18E15C01}
  */
@@ -71,7 +71,7 @@ struct regmap_ipc_entry {
 };
 
 /**
- * @enum regmap_ipc_request_timestamp
+ * @struct regmap_ipc_request_timestamp
  * Describe the format for timestamp, stored information for processing time
  * @NO{S18E15C01}
  */
@@ -91,7 +91,7 @@ struct regmap_ipc_request_timestamp {
 #define REGMAP_IPC_TIMESTAMP_SIZE (4U)
 
 /**
- * @enum regmap_share_mem
+ * @struct regmap_share_mem
  * Describe the format of regmap ipc share memory structure.
  * @NO{S18E15C01}
  */
@@ -103,7 +103,7 @@ struct regmap_share_mem {
 };
 
 /**
- * @enum regmap_share_mem_debug_info
+ * @struct regmap_share_mem_debug_info
  * Describe the format of regmap ipc share memory debug information.
  * @NO{S18E15C01}
  */

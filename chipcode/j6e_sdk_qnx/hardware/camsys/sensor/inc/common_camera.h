@@ -26,6 +26,7 @@
 #define FIRMWARE_CAMERA_NUMBER 16u
 
 //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 const static uint32_t rgbir_4x4_to_rggb[8] = {(uint32_t)BAYER_RGGB_START_GBRG, (uint32_t)BAYER_RGGB_START_BGGR,
 									(uint32_t)BAYER_RGGB_START_GBRG, (uint32_t)BAYER_RGGB_START_BGGR,
 									(uint32_t)BAYER_RGGB_START_RGGB, (uint32_t)BAYER_RGGB_START_GRBG,

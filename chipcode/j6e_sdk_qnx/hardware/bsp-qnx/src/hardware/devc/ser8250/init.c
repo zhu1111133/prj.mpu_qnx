@@ -195,6 +195,28 @@ ser_detach_intr(DEV_8250 *dev)
 	dev->intr = _NTO_INTR_SPARE;
 }
 
+void *
+stl_init_func(void *arg)
+{
+	DEV_8250 *dev = (DEV_8250 *)arg;
+
+	sleep(1);
+
+	/* Setting 8250 serial device stl module id */
+	if (dev->phy_port == 0x394B0000) {
+	    dev->module_id = ModuleId_Uart0;
+	} else if (dev->phy_port == 0x394A0000) {
+	    dev->module_id = ModuleId_Uart1;
+	} else if (dev->phy_port == 0x394C0000) {
+	    dev->module_id = ModuleId_Uart2;
+	} else if (dev->phy_port == 0x394D0000) {
+        dev->module_id = ModuleId_Uart3;
+	} else {
+		slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "Unknown 8250 serial device");
+	}
+
+	hobot_8250_stl_init(dev);
+}
 
 DEV_8250 *
 create_device(const TTYINIT* const dip)
@@ -263,7 +285,7 @@ create_device(const TTYINIT* const dip)
 
 	dev->tty.baud = dip->baud;
 	dev->tty.fifo = dip->fifo;
-
+	dev->phy_port = dip->port;
 	port = mmap_device_io(
 		(sizeof(dev->port) / sizeof(dev->port[0])) << dip->port_shift, dip->port);
 	for(i = 0; i < sizeof(dev->port) / sizeof(dev->port[0]); ++i) {
@@ -280,6 +302,8 @@ create_device(const TTYINIT* const dip)
 	dev->tty.c_lflag = dip->c_lflag;
 	dev->tty.c_oflag = dip->c_oflag;
 	dev->tty.verbose = dip->verbose;
+
+	dev->dma_channel = dip->reserved2;
 
 	/* Initialize termios cc codes to an ANSI terminal. */
 	ttc(TTC_INIT_CC, &dev->tty, 0);
@@ -298,18 +322,7 @@ create_device(const TTYINIT* const dip)
 	 */
 	clear_device(dev->port);
 
-	if (dip->port == 0x394B0000) {
-	    dev->module_id = ModuleId_Uart0;
-	} else if (dip->port == 0x394A0000) {
-	    dev->module_id = ModuleId_Uart1;
-	} else if (dip->port == 0x394C0000) {
-	    dev->module_id = ModuleId_Uart2;
-	} else if (dip->port == 0x394D0000) {
-        dev->module_id = ModuleId_Uart3;
-	} else {
-
-	}
-	hobot_8250_stl_init(dev);
+	pthread_create(NULL, NULL, stl_init_func, (void *)dev);
 
 	return (dev);
 }
@@ -343,6 +356,9 @@ enable_device(DEV_8250 *dev)
 			ser_stty(dev);
 		}
 
+		if(dev->dma_channel > 0)
+			serial8250_request_dma(dev);
+
 		if(ser_attach_intr(dev) == -1) {
 			free_device(dev);
 			return (-1);
@@ -352,6 +368,7 @@ enable_device(DEV_8250 *dev)
 #if defined(VARIANT_dw)
 	dw8250_init(dev);
 #endif
+
 
 	/* Extract the RX FIFO trigger level */
 	dev->rx_fifo = (unsigned char)(dev->tty.fifo & FCR_RX_TRIG_MASK);

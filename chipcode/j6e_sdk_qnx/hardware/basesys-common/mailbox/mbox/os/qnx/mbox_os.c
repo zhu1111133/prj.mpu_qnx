@@ -46,7 +46,7 @@
 #define MBOX_TOOL_LEN (128)/**< mbox tool row length*/
 #define MBOX_TOOL_OFFSET (2)/**< mbox tool offset row*/
 #define IPCM1_CHAN_OFFSET (3)/**< mbox channel offset row*/
-#define MAX_FLUSH_TIMEOUT (50lu)/**< mbox flush ack timeout max value, ms*/
+#define MAX_FLUSH_TIMEOUT (100lu)/**< mbox flush ack timeout max value, ms*/
 #define MBOX_FUSA_STL/**< FUSA STL*///FPGA no supoort fusa
 #define WAIT_SUSPEND_TIME (50u)/**< mbox wait suspend time*/
 #define DUMP_OFFSET(x,y) (((x) * 0x80u) + ((y) * 4u))/**< mbox send channel dump offset*/
@@ -132,15 +132,14 @@ struct hb_pl320_dev {
 	char *name;
 };
 
-struct hb_pl320_dev *hb_pl320_devs[NUM_IPCM];
-
+static struct hb_pl320_dev *hb_pl320_devs[NUM_IPCM];
 
 #ifdef MBOX_TOOL
 static ssize_t hb_pl320_tool_show(struct sysfs *sys, const char *name, char *buf, uint32_t len);
 static ssize_t hb_pl320_tool_store(struct sysfs *sys, const char *name, char *buf, uint32_t len);
 #endif
 
-int devm_mbox_controller_register(struct device *dev, struct mbox_controller *mbox)
+static int devm_mbox_controller_register(struct device *dev, struct mbox_controller *mbox)
 {
 	int err = 0;
 
@@ -155,25 +154,26 @@ int devm_mbox_controller_register(struct device *dev, struct mbox_controller *mb
 
 static inline const char *os_devname(struct hb_pl320_dev *dev)
 {
-	if (dev && dev->name) {
+	if ((dev != NULL) && (dev->name != NULL)) {
 		return dev->name;
 	} else {
 		return "unknown";
 	}
 }
 
-int device_create_file(void *dev_arg)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int device_create_file(void *dev_arg)
 {
 #ifdef MBOX_TOOL
 	struct sysfs *sys = NULL;
 	struct sysfs_node *sys_node = NULL;
-	struct device *dev = dev_arg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	struct device *dev = (struct device *)dev_arg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct hb_pl320_dev *mbox_pm = (struct hb_pl320_dev *)dev_get_drvdata(dev);
 	int ret = 0;
 	char *mbox_tool_name[] = {"29f00000.mailbox0", "29f01000.mailbox1"};
 	uint32_t ipcm_id = mbox_pm->mbox->ipcm_id;
-
-	mbox_err("ipcm_id:%d, name:%s\n", ipcm_id, mbox_tool_name[ipcm_id]);
 
 	sys = &mbox_pm->sys;
 	sys_node = &mbox_pm->sys_node;
@@ -200,7 +200,9 @@ int device_create_file(void *dev_arg)
 	sys_node = &mbox_pm->sys_node;
 	sys_node->name = "mbox_tool";
 	sys_node->isdir = 0;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	sys_node->func.show = hb_pl320_tool_show;
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	sys_node->func.store = hb_pl320_tool_store;
 
 	ret = os_sysfs_create_file(sys, sys_node);
@@ -212,12 +214,12 @@ int device_create_file(void *dev_arg)
 	return 0;
 }
 
-int device_remove_file(struct hb_pl320_dev *pdev)
-{
-	// os_sysfs_exit(sys);
-
-	return 0;
-}
+//static int device_remove_file(struct hb_pl320_dev *pdev)
+//{
+//	// os_sysfs_exit(sys);
+//
+//	return 0;
+//}
 
 /*mailbox debug parameter*/
 // static int g_enable_timestamp = -1;
@@ -230,6 +232,25 @@ static inline uint8_t *os_get_ipcmbase(struct mbox_chan_cfg *mchan)
 
 	return mbox->base;
 }
+
+/**
+ * @ASIL{B}
+ * @NO{S17E09C06I}
+ * @brief cfg transfer flags to mailbox channel
+ *
+ * @param[in] chan:  mailbox channel
+ * @param[in] trans_flags: trnasfer flags
+ *
+ * @retval "0": success
+ * @retval "!0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_mbox_cfg_trans_flags(struct mbox_chan *chan, int32_t trans_flags)
 {
@@ -345,6 +366,7 @@ static int get_ack_softirq(uint8_t *ipcmbase,struct mbox_chan *chan,
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int hb_mbox_softirq(int irq, void *arg)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -356,6 +378,7 @@ static int hb_mbox_softirq(int irq, void *arg)
 	struct hb_pl320_dev *mbox_pm;
 	// struct timespec64 soft_start_time, soft_end_time;
 	osal_atomic_t *refcnt;
+	int32_t stl_ret = 0;
 
 	// if (irq == g_enable_timestamp) {
 	// 	ktime_get_real_ts64(&soft_start_time);
@@ -366,7 +389,7 @@ static int hb_mbox_softirq(int irq, void *arg)
 	if (chan == NULL || chan->con_priv== NULL) {
 		mbox_dbg("invalid parameter\n");
 
-		return IRQ_NONE;
+		return (int)IRQ_NONE;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	mchan = (struct mbox_chan_cfg *)chan->con_priv;
@@ -385,12 +408,32 @@ static int hb_mbox_softirq(int irq, void *arg)
 		com_get_sendreg(ipcmbase, mchan->recv_mbox_id), mchan, chan, arg);
 	if (get_recv_softirq(ipcmbase, mbox_pm, chan, sync_flag) < 0) {
 		osal_atomic_dec(refcnt);
-		return IRQ_HANDLED;
+
+#ifdef MBOX_FUSA_STL
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		stl_ret = diag_send_event_software(mbox_pm->fusa_module_id, EventId_IrqMismatch,
+							(uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+		if (stl_ret < 0) {
+			mbox_err("mbox channel interrupt checking diag report error, irq chan is %d\n",
+				mchan->recv_mbox_id);
+		}
+#endif
+		return (int)IRQ_HANDLED;
 	}
 
 	if (get_ack_softirq(ipcmbase, chan, sync_flag, spin_flag) < 0) {
 		osal_atomic_dec(refcnt);
-		return IRQ_HANDLED;
+
+#ifdef MBOX_FUSA_STL
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		stl_ret = diag_send_event_software(mbox_pm->fusa_module_id, EventId_IrqMismatch,
+							(uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+		if (stl_ret < 0) {
+			mbox_err("mbox channel interrupt checking diag report error, irq chan is %d\n",
+				mchan->recv_mbox_id);
+		}
+#endif
+		return (int)IRQ_HANDLED;
 	}
 
 	osal_atomic_dec(refcnt);
@@ -402,7 +445,7 @@ static int hb_mbox_softirq(int irq, void *arg)
 	// 		soft_end_time.tv_sec, soft_end_time.tv_nsec);
 	// }
 
-	return IRQ_HANDLED;
+	return (int)IRQ_HANDLED;
 }
 
 static irqreturn_t hb_mbox_handler(int32_t irq, void *arg)
@@ -417,6 +460,7 @@ static irqreturn_t hb_mbox_handler(int32_t irq, void *arg)
 	return IRQ_WAKE_THREAD;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int pl320_send_data(struct mbox_chan *chan, void *data)
 {
 	struct mbox_chan_cfg *mchan;
@@ -459,7 +503,7 @@ static int pl320_send_data(struct mbox_chan *chan, void *data)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	(void)os_write_register(data_addr + (uint32_t)(NUM_DATA - 1U) * sizeof(uint32_t), mchan->send_mbox_id);
-	
+
 	mbox_dbg("info: pl320 send chan :%d\n", mchan->send_mbox_id);
 	(void)com_tx_notify(ipcmbase, mchan->send_mbox_id);
 	mbox_dbg("info: pl320 senddata success\n");
@@ -467,6 +511,7 @@ static int pl320_send_data(struct mbox_chan *chan, void *data)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int pl320_startup(struct mbox_chan *chan)
 {
 	int32_t err;
@@ -522,6 +567,7 @@ static int pl320_startup(struct mbox_chan *chan)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void pl320_shutdown(struct mbox_chan *chan)
 {
 	int32_t err;
@@ -608,8 +654,7 @@ static int32_t pl320_flush(struct mbox_chan *chan, unsigned long timeout)
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	// expire = msecs_to_jiffies(timeout) + jiffies;
-	expire = 100;
-	
+	expire = timeout;
 	for (;;) {
 		/* check ack */
 		err = flush_mbox(mchan);
@@ -617,7 +662,7 @@ static int32_t pl320_flush(struct mbox_chan *chan, unsigned long timeout)
 			break;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		osal_msleep(1);
-		if (expire <= 0) {
+		if (--expire <= 0U) {
 			err = -ETIME;
 			mbox_err("wait ack timeout %ld\n", timeout);
 			break;
@@ -643,8 +688,10 @@ struct mbox_chan_ops pl320_chan_ops = {
 };
 
 #ifdef MBOX_TOOL
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t hb_pl320_tool_show(struct sysfs *sys, const char *name, char *buf, uint32_t len)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct device *dev = (struct device *)sys->priv;
 	struct hb_pl320_dev *mbox_pm = NULL;
 	struct pl320_mbox *mbox = NULL;
@@ -789,28 +836,35 @@ static struct mbox_chan *pl320_chan_xlate(struct mbox_controller *controller,
 	return chan;
 }
 
-void *mbox_irq_thread(void *data)
+static void *mbox_irq_thread(void *data)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mbox_chan *chan = (struct mbox_chan *)data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mbox_chan_cfg *chan_cfg = (struct mbox_chan_cfg *)chan->con_priv;
 	int32_t id;
-	struct sched_param param;
+	struct sched_param param = {0};
 
-	id = InterruptAttachThread(chan_cfg->irq, _NTO_INTR_FLAGS_NO_UNMASK);
+	char th_name[16];
+	(void)snprintf(th_name, sizeof(th_name), "mbox_irq-%d", chan_cfg->local_id);
+	(void)pthread_setname_np(0, th_name);
+
+	id = InterruptAttachThread((int)chan_cfg->irq, _NTO_INTR_FLAGS_NO_UNMASK);
 	if (id == -1) {
 		mbox_err("mbox: Failed to InterruptAttachThread of irq:%d", chan_cfg->irq);
 		return NULL;
 	}
 
-	param.sched_priority = 240;
+	param.sched_priority = OSAL_THREAD_PRI_IRQ;
 	(void)sched_setscheduler(0, SCHED_FIFO, &param);
 
 	mbox_dbg("mbox chan:%d irq:%d attach success\n", chan_cfg->local_id, chan_cfg->irq);
 
 	for (;;) {
 		mbox_dbg("wait irq %d\n", chan_cfg->irq);
-		int const rc = InterruptWait(_NTO_INTR_WAIT_FLAGS_UNMASK |
-						_NTO_INTR_WAIT_FLAGS_FAST, NULL);
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		int const rc = InterruptWait((int)(_NTO_INTR_WAIT_FLAGS_UNMASK |
+						_NTO_INTR_WAIT_FLAGS_FAST), NULL);
 		mbox_dbg("get  irq %d\n", chan_cfg->irq);
 
 		if (rc == -1) {
@@ -818,8 +872,8 @@ void *mbox_irq_thread(void *data)
 			break;
 		}
 
-		if (hb_mbox_handler(chan_cfg->irq, NULL) == IRQ_WAKE_THREAD) {
-			hb_mbox_softirq(chan_cfg->irq, chan);
+		if (hb_mbox_handler((int32_t)chan_cfg->irq, NULL) == IRQ_WAKE_THREAD) {
+			hb_mbox_softirq((int)chan_cfg->irq, chan);
 		}
 	}
 
@@ -828,18 +882,20 @@ void *mbox_irq_thread(void *data)
 
 int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 {
+	int32_t ret = 0;
 	struct pl320_mbox *mbox = NULL;
 	struct mbox_chan_cfg *mchan;
 	uint32_t index = spec->args[MBOX_CHAN_ID];
 
 	mbox_dbg("mbox_id:%u, index:%u\n", mbox_id, index);
 
-	if (!hb_pl320_devs[mbox_id]) {
+	if (hb_pl320_devs[mbox_id] == NULL) {
 		mbox_err("mbox_id:%u is not init.\n", mbox_id);
 		return -EINVAL;
 	}
 
 	mbox = hb_pl320_devs[mbox_id]->mbox;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	mchan = (struct mbox_chan_cfg *)mbox->chan[index].con_priv;
 
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
@@ -849,7 +905,10 @@ int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 		mbox_dbg("mbox_info irq %d, devname, chan_idx:%d arg %pK\n",
 			mchan->irq, index, &mbox->chan[index]);
 
-		pthread_create(&mchan->pthread, NULL, mbox_irq_thread, &mbox->chan[index]);
+		ret = pthread_create(&mchan->pthread, NULL, mbox_irq_thread, &mbox->chan[index]);
+		if (ret < 0) {
+			return ret;
+		}
 	}
 
 	// err = devm_request_threaded_irq(dev, mchan->irq,
@@ -906,11 +965,12 @@ static int32_t get_mbox_irq_resource(struct platform_device *pdev, struct pl320_
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		osal_mutex_init(&mchan->client_lock);
 	}
-
+	//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 	return 0;
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_mbox *mbox)
 {
 	int32_t err;
@@ -978,10 +1038,10 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 		return -ENODEV;
 	}
 
-	mbox_dbg("platform_get_resource:start:0x%x, size:0x%x\n",res->start, res->end - res->start + 1);
+	mbox_dbg("platform_get_resource:start:0x%x, size:0x%x\n",res->start, res->end - res->start + 1U);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	mbox->base =(uint8_t *)osal_iomap(res->start, res->end - res->start + 1);
+	mbox->base =(uint8_t *)osal_iomap(res->start, res->end - res->start + 1U);
 	if (mbox->base == NULL) {
 		dev_err(dev, "ioremap failed\n");
 
@@ -1015,6 +1075,9 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 	return 0;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_pl320_probe(struct platform_device *pdev)
 {
 	int32_t err;

@@ -28,9 +28,6 @@ extern "C" {
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
 
-typedef uint16_t fdt16_t;
-typedef uint32_t fdt32_t;
-typedef uint64_t fdt64_t;
 
 #if defined(FDT_DEBUG)
 #define fdt_dbg(fmt, ...) osal_pr_debug("fdt dbg : %s(%d):"fmt, __func__, __LINE__, ##__VA_ARGS__)
@@ -41,7 +38,7 @@ typedef uint64_t fdt64_t;
 #endif
 
 #define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
+	bool __ret_warn_on = !!(condition);			\
 	if (__ret_warn_on)				\
 		osal_pr_warn("assertion failed at %s:%d\n",	\
 				__FILE__, __LINE__);		\
@@ -49,14 +46,14 @@ typedef uint64_t fdt64_t;
 })
 
 #define WARN(condition, format...) ({					\
-	int __ret_warn_on = !!(condition);				\
+	bool __ret_warn_on = !!(condition);				\
 	if (__ret_warn_on)					\
 		osal_pr_warn(format);			\
 	__ret_warn_on;					\
 })
 
 #define WARN_ON_ONCE(condition) ({				\
-	int __ret_warn_on = !!(condition);			\
+	bool __ret_warn_on = !!(condition);			\
 	if (__ret_warn_on)				\
 		osal_pr_err("WARN_ON_ONCE\n");	\
 	__ret_warn_on;				\
@@ -107,7 +104,7 @@ struct of_phandle_iterator {
 	/* Current position state */
 	const __be32 *cur;
 	uint32_t cur_count;
-	phandle phandle;
+	phandle p_handle;
 	struct device_node *node;
 };
 
@@ -145,20 +142,20 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 
 static inline const char *kbasename(const char *path)
 {
-	const char *tail = strrchr(path, '/');
-
-	return tail ? tail + 1 : path;
+	const char *tail = strrchr(path, (int)'/');
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	return (tail != NULL) ? tail + 1 : path;
 }
 
 static inline u32 __hash_32_generic(u32 val)
 {
-	return val * GOLDEN_RATIO_32;
+	return val * (u32)GOLDEN_RATIO_32;
 }
 
 static inline u32 hash_32(u32 val, unsigned int bits)
 {
 	/* High bits are more random, so use them. */
-	return __hash_32_generic(val) >> (32 - bits);
+	return __hash_32_generic(val) >> (32U - bits);
 }
 
 static inline int of_node_check_flag(const struct device_node *n, unsigned long flag)
@@ -172,7 +169,7 @@ static inline bool of_property_read_bool(const struct device_node *np,
 {
 	struct property *prop = of_find_property(np, propname, NULL);
 
-	return prop ? true : false;
+	return (prop != NULL) ? true : false;
 }
 
 #ifdef __cplusplus

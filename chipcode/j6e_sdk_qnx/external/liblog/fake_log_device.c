@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2008 The Android Open Source Project
- * Copyright (C) 2023 Horizon Robotics
+ * Copyright 2023, Horizon Robotics Modified it for log use
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -513,7 +513,7 @@ static void showLog(LogState *state,
 		}
 		numLines -= 1;
 	}
-    
+
 	/*
 	 * Write the entire message to the log file with a single writev_l() call.
 	 * We need to use this rather than a collection of printf()s on a FILE*
@@ -666,7 +666,7 @@ static void setRedirects()
 {
 	const char *ws;
 
-	/* 
+	/*
 	 * Wrapsim sets this environment variable on children that it's
 	 * created using its LD_PRELOAD wrapper.
 	 */

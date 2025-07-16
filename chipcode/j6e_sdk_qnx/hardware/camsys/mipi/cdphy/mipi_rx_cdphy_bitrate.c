@@ -198,6 +198,7 @@ static struct brate_cfg_func_table_t cphy_hs_receiver_registers[] = {
  * @param bitrate target bitrate per lane/trio
  * @return [-1] fail, [other positive value] field value
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t mipi_cdphy_find_val_of_bitrate(uint8_t id, struct brate_table_t *tbl,
 		uint32_t tbl_size, uint32_t bitrate)
 {
@@ -272,6 +273,7 @@ static int32_t mipi_rx_cdphy_update_reg_table(uint8_t id, void *phy_regbase, str
 }
 #endif
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 int32_t mipi_rx_cdphy_update_bitrate_setting(uint8_t id, uint32_t is_cphy, void *phy_regbase, struct cdphy_param_t *tbl,
 	uint32_t tbl_size, uint32_t bitrate)

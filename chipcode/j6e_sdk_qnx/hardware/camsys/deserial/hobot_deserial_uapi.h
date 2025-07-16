@@ -114,10 +114,6 @@ typedef enum deserial_op_type_e {
 typedef struct deserial_op_info_s {
 	int32_t type;
 	int32_t data;
-#ifdef __QNX__
-	uint32_t op_state;
-	void* op_info;
-#endif
 	int32_t reserved[2];
 } deserial_op_info_t;
 
@@ -138,7 +134,6 @@ typedef struct deserial_op_info_s {
 #define DESERIAL_STATE_CHECK    _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 12U, uint32_t)
 #define DESERIAL_STATE_CONFIRM  _IOW((uint32_t)DESERIAL_IOC_MAGIC, 13U, uint32_t)
 #define DESERIAL_STATE_CLEAR    _IOW((uint32_t)DESERIAL_IOC_MAGIC, 14U, uint32_t)
-#define DESERIAL_STREAM_ONGOING _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 15U, uint32_t)
 
 /**
  * @def DESERIAL_IONAMES

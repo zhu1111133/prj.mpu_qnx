@@ -109,10 +109,17 @@ static char isp_of_node[ISP_MAX_NUM][32] = {"isp", "isp_hw1"};
 
 void *isp_thread(void *arg)
 {
+	u32 index;
 	int ret = 0;
 	char path[128];
-	uint32_t index = *(uint32_t *)arg;
 	struct platform_device *pdev = NULL;
+	struct camsys_thread_entity* isp_entity = (struct camsys_thread_entity *)arg;
+	if (isp_entity == NULL) {
+		vio_err("isp_entity is null\n");
+		return NULL;
+	}
+
+	index = isp_entity->index;
 	ret = snprintf(path, sizeof(path), "/sys/class/vps/isp%d_src/", index);
 	if (ret > 0) {
 		pdev = qnx_drv_register_device_sysfs(isp_of_node[index], NULL, isp_platform_probe, path);
@@ -122,5 +129,7 @@ void *isp_thread(void *arg)
 			LOG(LOG_ERR, "Can not find pym%d device\n", index);
 		}
 	}
+	isp_entity->func_driver_remove = fw_module_remove;
+	isp_entity->pdev[index]= pdev;
 	return ((void *)0);
 }

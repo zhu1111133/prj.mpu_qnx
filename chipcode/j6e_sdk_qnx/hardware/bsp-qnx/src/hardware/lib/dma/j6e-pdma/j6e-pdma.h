@@ -16,6 +16,8 @@
 #ifndef J6_DMA_H
 #define J6_DMA_H
 #include <stdbool.h>
+#include <stdint.h>
+#include <hw/dma.h>
 #define DWC_PDMA_BASE                   (0x39090000ul)
 #define DWC_PDMA_OFFSET_CHAN            (0x1000ul)
 #define DWC_DMAC_SIZE                   (0x10000ul)
@@ -139,6 +141,9 @@
 #define PDMA_COM_OUTSTANDING_OFFSET     (19U)
 #define PDMAC_ENABLE                    (0x7ffffU | (0u << PDMA_COM_OUTSTANDING_OFFSET) | (1u << PDMA_COM_IGNORE_RSP_ERR_OFFSET))
 #define PDMAC_IRQ_ENABLE                (0x7ffffU)
+
+#define PDMA_TIME_BASE	(8U)
+
 
 struct hobot_pdma_lli1 {
 	uint32_t mem_adr_lo;         //0x0
@@ -323,7 +328,10 @@ void j6e_pdma_chan_irq_enable_mask(struct j6e_pdmac_chan *const j6e_chan, const 
 void j6e_pdma_chan_dump_reg(struct j6e_pdmac_chan *const j6e_chan);
 int32_t j6e_pdma_chan_abort(struct j6e_pdmac_chan *const j6e_chan);
 int32_t j6e_pdma_chan_set_ctrl(const struct hobot_xfer_params * const params, uint32_t * const ch_ctrl);
-uint16_t calc_crc(const uint64_t addr, const bool addr_fix, const uint32_t step, const uint32_t block_ts);
+int dwc_dma_set_channel_timeout(void* const handle, int32_t timeout);
+uint16_t hb_pdma_chan_crc_axi(uint64_t addr, uint32_t burst_length, uint32_t block_ts);
+uint16_t hb_pdma_chan_crc_apb(uint64_t addr, uint32_t addr_fix, uint32_t apb_vld, uint32_t block_ts);
+
 
 inline void j6e_dmac_chan_iowrite32(struct j6e_pdmac_chan *const j6e_chan, const uint32_t reg, const uint32_t val)
 {
@@ -347,11 +355,11 @@ inline void j6e_pdma_chan_irq_disable_all(struct j6e_pdmac_chan * const j6e_chan
 
 inline uint16_t j6e_pdma_chan_crc_axi(const uint64_t addr, const uint32_t burst_length, const uint32_t block_ts)
 {
-	return calc_crc(addr, false, BIT(burst_length) * 8 + 1, block_ts);
+	return hb_pdma_chan_crc_axi(addr, burst_length, block_ts);
 }
 
 inline uint16_t j6e_pdma_chan_crc_apb(const uint64_t addr, const bool addr_fix, const uint32_t apb_vld, const uint32_t block_ts)
 {
-	return calc_crc(addr, addr_fix, apb_vld, block_ts);
+	return hb_pdma_chan_crc_apb(addr, addr_fix, apb_vld, block_ts);
 }
 #endif

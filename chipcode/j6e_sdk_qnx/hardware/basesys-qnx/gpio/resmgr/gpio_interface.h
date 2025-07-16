@@ -7,6 +7,8 @@
 #ifndef SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_INTERFACE_j6_H_
 #define SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_INTERFACE_j6_H_
 
+#include "gpio_resmgr.h"
+
 struct gpio_reg {
 	uint32_t dr;                // data register
 	uint32_t ddr;               // data direction register, 0 Input, 1 Output
@@ -48,6 +50,7 @@ int32_t j6_gpio_request(void *gpio_res, uint32_t gpio, void *gpio_request_head);
 int32_t j6_gpio_free(void *gpio_res, uint32_t gpio, void *gpio_request_head);
 int32_t j6_gpio_intr_clear(void *gpio_res, uint32_t gpio);
 int32_t j6_gpio_irq_status(void *gpio_res, uint32_t gpio);
-int32_t j6_attach_connect(void *gpio_res, uint32_t gpio, uint32_t gpio_num);
+int32_t j6_attach_connect(void *gpio_res, uint32_t gpio, uint32_t gpio_num, uint32_t index,  gpio_file_t *gpio_file);
+int32_t j6_attach_disconnect(void *gpio_res, uint32_t gpio, uint32_t index, gpio_file_t *pio_file);
 #endif // SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_INTERFACE_j6_H_
 

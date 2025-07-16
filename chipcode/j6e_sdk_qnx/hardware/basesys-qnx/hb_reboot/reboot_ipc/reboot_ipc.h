@@ -8,8 +8,11 @@
  * @NO{S15E05C01}
  * @ASIL{B}
  */
+#ifndef __REBOOT_IPC_H__
+#define __REBOOT_IPC_H__
 
 #include <osal.h>
 
-extern int32_t hb_reboot_reason_probe(struct platform_device *pdev);
 int32_t reboot_ipc_qga_probe(struct platform_device *pdev);
+
+#endif

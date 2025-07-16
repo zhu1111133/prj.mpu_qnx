@@ -526,10 +526,6 @@ typedef enum sensor_event_type_e {
 typedef struct sensor_event_info_s {
         int32_t type;
         int32_t data;
-#ifdef __QNX__
-				uint32_t ev_state;
-				void* ev_info;
-#endif
         int32_t reserved[2];
 } sensor_event_info_t;
 
@@ -820,11 +816,13 @@ typedef struct sensor_ctrl_result_s {
 #define IQ_CALIB_NUM_LENGTH (100u) /**< calibration name length */
 #define IQ_CALIBRATION_TOTAL_SIZE (500u) /**< calibration lut cols total size */
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 typedef struct LookupTable {
 	void *ptr;
 	uint16_t rows;
 	uint16_t cols;
 	uint16_t width;
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 } LookupTable;
 
 /**

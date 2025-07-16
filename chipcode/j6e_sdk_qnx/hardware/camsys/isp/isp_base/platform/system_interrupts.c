@@ -121,7 +121,7 @@ static int isp_button_half_thread(void *data)
 
 		isp_interrupt_work_put_free_node(p_hw_ctx, isp_ctx_work_item_node);
 	}
-
+#ifdef __linux__
 	if (!osal_mutex_trylock(&p_isp_ctx->interrupt_ctx_mutex)) {
 		LOG(LOG_NOTICE, "[hw%d][slot%d]isp_button_half_thread stop", p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id);
 		return 0;
@@ -129,6 +129,7 @@ static int isp_button_half_thread(void *data)
 
 	memset(&p_hw_ctx->isp_fw_interrupt_thread[acamera_isp_ctx_ptr->slot_id], 0, sizeof(osal_thread_t));
 	osal_mutex_unlock(&p_isp_ctx->interrupt_ctx_mutex);
+#endif
 	LOG(LOG_NOTICE, "[hw%d][slot%d]isp_button_half_thread stop", p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id);
 	return 0;
 }
@@ -341,6 +342,16 @@ static irqreturn_t system_interrupt_handler(int irq, void *dev_id)
 	LOG(LOG_NOTICE, "hw_id = %d, w_item->data.slot = %d, stats = %#x, mcfe= %#x, sof= %#x, eof= %#x", p_hw_ctx->hw_id,
 	    isp_work_item_node->stWork.data.slot, isp_work_item_node->stWork.data.regs.stats,
 	    isp_work_item_node->stWork.data.regs.mcfe, isp_work_item_node->stWork.data.regs.sof, isp_work_item_node->stWork.data.regs.eof);
+
+	if (isp_work_item_node->stWork.data.regs.mcfe == 0u &&
+			isp_work_item_node->stWork.data.regs.sof == 0u &&
+			isp_work_item_node->stWork.data.regs.eof == 0u) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Invalid interrupt",
+				p_hw_ctx->hw_id,
+				isp_work_item_node->stWork.data.slot);
+		(void)diag_send_event_software(((ISP0_HW_ID == p_hw_ctx->hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+	}
+
 	update_fe_start_frame_id(p_hw_ctx->hw_id, isp_work_item_node, isp_work_item_node->stWork.data.slot, isp_work_item_node->stWork.data.regs);
 	interlock_check_manual_sched(p_hw_ctx->hw_id);
 
@@ -403,6 +414,10 @@ static irqreturn_t system_interrupt_fusa_handler(int irq, void *dev_id)
 
 	/* step-2: Read interrupt ISP registers.*/
 	stats = acamera_frontend_interrupts_stats_status_read(phy_addr_isp(p_hw_ctx->hw_id)) & ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_FIELD_MASK;
+	if (stats == 0u) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Invalid fusa interrupt", p_hw_ctx->hw_id, slot_id);
+		(void)diag_send_event_software(((ISP0_HW_ID == p_hw_ctx->hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+	}
 
 	/* step-3: clear interrupt ISP fusa stats registers.*/
 	acamera_frontend_interrupts_stats_clear_write(phy_addr_isp(p_hw_ctx->hw_id), stats);
@@ -472,6 +487,9 @@ int system_interrupts_init(uint32_t hw_id)
 							p_hw_ctx->isp_irq.irq_flags,
 							p_hw_ctx->isp_hw_name,
 							(void *)p_hw_ctx);
+#ifdef __QNX__
+			qnx_drv_set_irq_priority(p_hw_ctx->isp_irq.irq_num[i], ISP_INTER_SCHED_PRIORITY);
+#endif
 		} else {
 			snprintf(p_hw_ctx->isp_irq.isp_fusa_irq_name, ISP_FUSA_IRQ_NAME_LEN, ISP_FUSA_IRQ_NAME, hw_id);
 			rc = devm_request_irq(dev, p_hw_ctx->isp_irq.irq_num[i], &system_interrupt_fusa_handler,

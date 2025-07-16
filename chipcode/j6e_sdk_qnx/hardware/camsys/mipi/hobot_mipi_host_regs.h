@@ -155,11 +155,13 @@
 #define REG_MIPI_HOST_INT_FORCE_ECC_CORRECT    (0x2D8)
 #define REG_MIPI_HOST_INT_ST_FAP_PHY_FATAL     (0x360)
 #define REG_MIPI_HOST_INT_MSK_FAP_PHY_FATAL    (0x364)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_PHY_FATAL  (0x368)
 #define REG_MIPI_HOST_INT_ST_FAP_PKT_FATAL     (0x370)
 #define REG_MIPI_HOST_INT_MSK_FAP_PKT_FATAL    (0x374)
 #define REG_MIPI_HOST_INT_FORCE_FAP_PKT_FATAL  (0x378)
 #define REG_MIPI_HOST_INT_ST_FAP_PHY           (0x390)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_MSK_FAP_PHY          (0x394)
 #define REG_MIPI_HOST_INT_FORCE_FAP_PHY        (0x398)
 #define REG_MIPI_HOST_INT_ST_FAP_LINE          (0x3b0)
@@ -167,15 +169,19 @@
 #define REG_MIPI_HOST_INT_FORCE_FAP_LINE       (0x3b8)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI           (0x3c0)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI          (0x3c4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI        (0x3c8)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI2          (0x3d0)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI2         (0x3d4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI2       (0x3d8)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI3          (0x3e0)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI3         (0x3e4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI3       (0x3e8)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI4          (0x3f0)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI4         (0x3f4)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI4       (0x3f8)
 #define REG_MIPI_HOST_INT_ST_FAP_BNDRY_FRAME_FATAL (0x420)
 #define REG_MIPI_HOST_INT_MSK_FAP_BNDRY_FRAME_FATAL (0x424)
@@ -221,15 +227,19 @@
 #define REG_MIPI_HOST_INT_FORCE_AP_IPI8        (0x558)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI5          (0x560)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI5         (0x564)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI5       (0x568)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI6          (0x570)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI6         (0x574)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI6       (0x578)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI7          (0x580)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI7         (0x584)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI7       (0x588)
 #define REG_MIPI_HOST_INT_ST_FAP_IPI8          (0x590)
 #define REG_MIPI_HOST_INT_MSK_FAP_IPI8         (0x594)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define REG_MIPI_HOST_INT_FORCE_FAP_IPI8       (0x598)
 
 #endif //__HOBOT_MIPI_HOST_REGS_H__

@@ -33,39 +33,66 @@ struct hobot_board_info {
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_board_info board_of_id[] = {
-        /* J6E Midtrim */
-        {"0x42", "J6E", "Midtrim", "rc", "A"},
-        {"0x44", "J6E", "Midtrim", "rc", "A"},
-        {"0x45", "J6E", "Midtrim", "rc", "A"},
-        {"0x46", "J6E", "Midtrim", "rc", "A"},
-        {"0x47", "J6E", "Midtrim", "rc", "A"},
-        {"0x4C", "J6E", "Midtrim", "rc", "B"},
-        {"0x4D", "J6E", "Midtrim", "rc", "B"},
-        /* J6M Midtrim */
-        {"0x4E", "J6M", "Midtrim", "rc", "A"},
-        {"0x4F", "J6M", "Midtrim", "rc", "B"},
-        {"0x52", "J6M", "Midtrim", "rc", "A"},
-        {"0x53", "J6M", "Midtrim", "rc", "B"},
-        {"0x54", "J6M", "Midtrim", "rc", "B"},
+	/* J6E Midtrim */
+	{"0x42", "J6E", "MPC4", "rc", "A"},
+	{"0x44", "J6E", "MPC4", "rc", "A"},
+	{"0x45", "J6E", "MPC4", "rc", "A"},
+	{"0x46", "J6E", "MPC4", "rc", "A"},
+	{"0x47", "J6E", "MPC4", "rc", "A"},
+	{"0x4C", "J6E", "MPC4", "rc", "B"},
+	{"0x4D", "J6E", "MPC4", "rc", "B"},
 };
 
-#define J6X_BOOT_FLAGS_BASE 0xa0000000
-#define J6X_BOOT_FLAGS_ADC_CH0 0x214
-#define J6X_BOOT_FLAGS_ADC_CH1 0x218
-#define VAL_TO_CHAR(v) (((v) >= 0 && (v) <= 15) ? ((v) < 10 ? '0' + (v) : 'A' + ((v) - 10)) : '?')
+#define J6X_BOOT_FLAGS_BASE 0xa0000000U
+#define J6X_BOOT_FLAGS_ADC_CH0 0x214U
+#define J6X_BOOT_FLAGS_ADC_CH1 0x218U
+#define VAL_TO_CHAR(v) (((v) >= (uint8_t)0 && (v) <= (uint8_t)15) ? ((v) < (uint8_t)10 ? '0' + (v) : 'A' + ((v) - (uint8_t)10)) : '?')
+
+#define CPUSYS0_CFG_BASE 0x30080000U
+#define CGM_CORE_CFG 0x20U
+#define CGM_CORE_MASK 0x7U
+#define CGM_CORE_EN_BIT (1U << 15U)
 
 /*
  * Calculate the core frequency (in MHz).
  *
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_04
 uint32_t aarch64_cpuspeed(void)
 {
 	uint8_t ch0, ch1;
 	char boardid[8];
-	int arrsize = (sizeof(board_of_id) / sizeof((board_of_id)[0]));
-	int i;
+	uint32_t arrsize = (uint32_t)(sizeof(board_of_id) / sizeof((board_of_id)[0]));
+	uint32_t i;
 	char *soc_name = "";
 	uint32_t freq_MHZ = 0;
+	uint32_t cgm_core_cfg = 0;
+	uint32_t cgm_core = 0;
+
+	cgm_core_cfg = in32(CPUSYS0_CFG_BASE + CGM_CORE_CFG);
+
+	if ((CGM_CORE_EN_BIT & cgm_core_cfg) != 0U) {
+		cgm_core = cgm_core_cfg & CGM_CORE_MASK;
+	}
+
+	switch (cgm_core) {
+	case 0:
+		freq_MHZ = 26;
+		break;
+	case 1:
+	case 2:
+		freq_MHZ = 1500;
+		break;
+	case 3:
+		freq_MHZ = 1800;
+		break;
+	case 4:
+		freq_MHZ = 2000;
+		break;
+	default:
+		freq_MHZ = 1500;
+		break;
+	}
 
 	ch0 = in8(J6X_BOOT_FLAGS_BASE + J6X_BOOT_FLAGS_ADC_CH0);
 	ch1 = in8(J6X_BOOT_FLAGS_BASE + J6X_BOOT_FLAGS_ADC_CH1);
@@ -74,25 +101,16 @@ uint32_t aarch64_cpuspeed(void)
 	boardid[1] = 'x';
 	boardid[2] = VAL_TO_CHAR(ch0);
 	boardid[3] = VAL_TO_CHAR(ch1);
-	boardid[4] = 0;
+	boardid[4] = '\0';
 
-	for (i = 0; i < arrsize; i++) {
-		if (!strcmp(board_of_id[i].code, boardid)) {
+	for (i = 0U; i < arrsize; i++) {
+		if (strcmp(board_of_id[i].code, boardid) == 0) {
 			soc_name = board_of_id[i].soc_name;
 			break;
 		}
 	}
 
-	kprintf("boardid:%s, soc_name:%s\n", boardid, soc_name);
-
-	if (!strcmp(soc_name, "J6E")) {
-		freq_MHZ = 1500;
-	} else if (!strcmp(soc_name, "J6M")) {
-		freq_MHZ = 2000;
-	} else {
-		kprintf("warning: failed to get boardid, set cpuseepd to 1.5GHZ, maybe incorrect!\n");
-		freq_MHZ = 1500;
-	}
+	kprintf("boardid:%s, soc_name:%s, cpu_freq:%dMHz\n", boardid, soc_name, freq_MHZ);
 
 	return freq_MHZ;
 }

@@ -172,6 +172,7 @@ int ion_heap_pages_zero(struct page *heap_page, size_t size, pgprot_t pgprot)
 	return ion_heap_sglist_zero(&sg, 1, pgprot);
 }
 #else
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int ion_heap_pages_zero(struct ion_heap *heap, struct page *heap_page, size_t size)
 {
 	/*If you don't specify either MAP_PRIVATE or MAP_SHARED, mmap() returns MAP_FAILED and sets errno to EINVA*/

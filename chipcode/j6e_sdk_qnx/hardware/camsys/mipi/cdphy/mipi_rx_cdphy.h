@@ -101,6 +101,11 @@ int32_t mipi_rx_cdphy_dphy_initialize(uint8_t id, uint8_t rx_id, void *regbase, 
 		uint16_t mipiclk, uint16_t lane, uint16_t settle);
 
 /**
+ * @brief  Initialize the rx  cdphy updata param mutex lock.
+ */
+void mipi_rx_cdphy_lock_init();
+
+/**
  * @brief mipi_rx_cdphy_cphy_initialize, phy init function pointer, support DPHY, CDPHY-DPHY, CDPHY-CPHY
  * @param id MIPI ID
  * @param rx_id rx cdphy ID

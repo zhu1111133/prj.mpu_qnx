@@ -56,6 +56,7 @@ struct pps_device {
 	struct cdev cdev;
 #endif
 #ifdef __QNX__
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     struct qnx_cdev cdev;
 #endif
 	struct device *dev;
@@ -63,12 +64,6 @@ struct pps_device {
 	osal_spinlock_t lock;
 	osal_mutex_t pps_idr_lock;
 };
-
-/*
- * Global variables
- */
-
-extern const struct attribute_group *pps_groups[];
 
 /*
  * Internal functions.
@@ -89,14 +84,12 @@ extern struct pps_device *pps_register_source(
 extern void pps_unregister_source(struct pps_device *pps);
 extern void pps_event(struct pps_device *pps,
 		struct pps_event_time *ts, int event, void *data);
-/* Look up a pps_device by magic cookie */
-struct pps_device *pps_lookup_dev(void const *cookie);
 
 static inline void timespec_to_pps_ktime(struct pps_ktime *kt,
 		struct timespec ts)
 {
 	kt->sec = ts.tv_sec;
-	kt->nsec = ts.tv_nsec;
+	kt->nsec = (s32)ts.tv_nsec;
 }
 
 static inline void pps_get_ts(struct pps_event_time *ts)

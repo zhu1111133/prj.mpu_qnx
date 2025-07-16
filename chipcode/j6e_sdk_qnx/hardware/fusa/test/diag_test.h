@@ -9,16 +9,20 @@
 #ifndef DRIVERS_SOC_HOBOT_FUSA_DIAG_TEST_H_
 #define DRIVERS_SOC_HOBOT_FUSA_DIAG_TEST_H_
 
+#ifdef __linux__
 #include <linux/completion.h>
 #include <linux/hobot_diag.h>
+#else
+#include <hobot_diag.h>
+#endif
 
 #define DIAG_TEST_IOC_MAGIC  'd'
 
-#define IOCS_DIAG_SEND_SW_TEST  _IOW(DIAG_TEST_IOC_MAGIC, 1, int)
-#define IOCS_DIAG_SEND_HW_TEST  _IOW(DIAG_TEST_IOC_MAGIC, 21, int)
-#define IOCS_DIAG_SEND_SW_HW_TEST  _IOW(DIAG_TEST_IOC_MAGIC, 22, int)
-#define IOCS_DIAG_MORE_THREAD_SW_HW_TEST  _IOW(DIAG_TEST_IOC_MAGIC, 23, int)
-#define IOCS_TRANSFER_TEST  _IOW(DIAG_TEST_IOC_MAGIC, 24, int)
+#define IOCS_DIAG_SEND_SW_TEST  			_IOWR(DIAG_TEST_IOC_MAGIC, 1, int)
+#define IOCS_DIAG_SEND_HW_TEST  			_IOWR(DIAG_TEST_IOC_MAGIC, 21, int)
+#define IOCS_DIAG_SEND_SW_HW_TEST  			_IOWR(DIAG_TEST_IOC_MAGIC, 22, int)
+#define IOCS_DIAG_MORE_THREAD_SW_HW_TEST  	_IOWR(DIAG_TEST_IOC_MAGIC, 23, int)
+#define IOCS_TRANSFER_TEST  				_IOWR(DIAG_TEST_IOC_MAGIC, 24, int)
 
 #define SELFTEST_SIZE 4
 
@@ -36,6 +40,17 @@ struct diag_test_arg{
 	uint16_t thread_num;
 	uint16_t process_num;
 };
+
+#ifdef __QNX__
+struct kobj_attribute {
+	struct attribute attr;
+	ssize_t (*show)(struct kobject *kobj, struct kobj_attribute *attr,
+			char *buf);
+	ssize_t (*store)(struct kobject *kobj, struct kobj_attribute *attr,
+			 const char *buf, size_t count);
+};
+#endif
+extern int32_t __init diag_test_init(void);
 
 #endif //DRIVERS_SOC_HOBOT_FUSA_DIAG_TEST_TOOL_H_
 

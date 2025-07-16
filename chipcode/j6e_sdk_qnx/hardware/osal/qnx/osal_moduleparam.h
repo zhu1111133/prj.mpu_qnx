@@ -10,7 +10,7 @@ struct qnx_param {
 	void *arg;
 };
 
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_module_param(_name, type, _perm) \
 	static struct qnx_param _name##_qnx_param =\
 		{ \
@@ -20,8 +20,9 @@ struct qnx_param {
 			.perm = _perm, \
 			.arg = &_name,	\
 		}
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define MODULE_PARAM(x) &x##_qnx_param
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define BUILD_MODULE_PARAM_GRP(module_name, ...) \
 	static struct qnx_param *module_name##_param_grp[] = \
 		{   \
@@ -30,7 +31,7 @@ struct qnx_param {
 		}
 
 
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_module_param_define(module_name, ...)  \
 	BUILD_MODULE_PARAM_GRP(module_name, __VA_ARGS__);   \
 	void module_name##_qnx_param_init() {   \
@@ -42,7 +43,7 @@ struct qnx_param {
 		}   \
 	}
 
-
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #define osal_module_param_init(module_name)  \
 	extern void module_name##_qnx_param_init();  \
 	module_name##_qnx_param_init()

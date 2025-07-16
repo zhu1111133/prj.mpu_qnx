@@ -31,6 +31,9 @@
 #include "pinctrl-hobot.h"
 #include "pinctrl-osdep.h"
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 uint32_t gpio_num = 512;
 /* Define pins for peri */
 static const struct pinctrl_pin_desc j6e_pins_peri[] = {
@@ -722,6 +725,10 @@ int32_t j6e_pinctrl_probe(struct platform_device *pdev)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int gpio_dts_parse(struct platform_device *pdev)
 {
 	struct device_node *np, *sub_np;
@@ -734,8 +741,9 @@ int gpio_dts_parse(struct platform_device *pdev)
 	struct device_node *p;
 	phandle parent;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	range = osal_kzalloc(sizeof(*range), OSAL_KMALLOC_KERNEL);
-	if (!range) {
+	if (range == NULL) {
 		osal_pr_err("failed to allocate pin ranges\n");
 		return -ENOMEM;
 	}
@@ -744,24 +752,28 @@ int gpio_dts_parse(struct platform_device *pdev)
 	if (res == NULL) {
 		osal_pr_err("Can't get gpio resource error\n");
 		ret = -ENODEV;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
 	}
 	sprintf(buffer, "%lx.gpio", res->start);
 	sub_np = np->child;
-	if (!sub_np) {
+	if (sub_np == NULL) {
         osal_pr_err("Failed to find gpio-controller node\n");
         ret = -ENODEV;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
     }
 
 	ret = of_property_read_u32(sub_np, "snps,nr-gpios", &range->npins);
     if (ret) {
         osal_pr_err("Failed to read snps,nr-gpios property\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
     }
 	ret = of_property_read_u32_index(sub_np, "gpio-ranges", 2, &range->pin_base);
 	if (ret) {
         osal_pr_err("Failed to read snps,nr-gpios property\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
     }
 	osal_pr_info("buffer %s\n", buffer);
@@ -771,19 +783,20 @@ int gpio_dts_parse(struct platform_device *pdev)
 	if((of_property_read_u32_index(sub_np, "gpio-ranges", 0, &parent))) {
 		osal_pr_err("of_property_read_u32_index 0 failed\n");
 		ret = -ENOTSUP;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
 	}
 	p = of_find_node_by_phandle(parent);
-	if (!(p && p->dev)) {
+	if (!((p != NULL) && (p->dev != NULL))) {
 		osal_pr_err("of_find_node_by_phandle failed\n");
 		ret = -ENOTSUP;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto error;
 	}
 
 	range->id = 0;
 	range->name = strdup(buffer);
 	range->base = gpio_num - range->npins;
-	range->pin_base = range->pin_base;
 	gpio_num = gpio_num - range->npins;
 	pctrl = (struct pinctrl_dev *)dev_get_drvdata(p->dev);
 	pinctrl_add_gpio_range(pctrl, range);
@@ -793,6 +806,7 @@ error:
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void* j6e_pinctrl_init(void *arg)
 {
 	struct platform_device *pdev = NULL;

@@ -92,7 +92,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  enable
  */
-#define ENABLE				1
+#define ENABLE				1U
 
 /**
  * @def DISABLE
@@ -100,13 +100,13 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  disable
  */
-#define DISABLE				0
+#define DISABLE				0U
 
-#define COUNTER_NUM			28
+#define COUNTER_NUM			28U
 
-#define NAME_LENGTH			20
+#define NAME_LENGTH			20U
 
-#define PART_NUM			2
+#define PART_NUM			2U
 
 /**
  * @def REG_OFFSET
@@ -114,7 +114,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  register offest
  */
-#define REG_OFFSET			0x14
+#define REG_OFFSET			0x14U
 
 #define REG_OFFSET_MAX			0x28
 
@@ -124,7 +124,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  load count register
  */
-#define TIMER_LOAD_COUNT(n)		(0x00 + REG_OFFSET * n)
+#define TIMER_LOAD_COUNT(n)		(0x00U + REG_OFFSET * n)
 
 
 /**
@@ -133,7 +133,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  current value register
  */
-#define TIMER_CURRENT_VALUE(n)		(0x04 + REG_OFFSET * n)
+#define TIMER_CURRENT_VALUE(n)		(0x04U + REG_OFFSET * n)
 
 
 /**
@@ -142,7 +142,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  controller register
  */
-#define TIMER_CONTROL_REG(n)		(0x08 + REG_OFFSET * n)
+#define TIMER_CONTROL_REG(n)		(0x08U + REG_OFFSET * n)
 
 
 /**
@@ -151,7 +151,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  clear interrupt register
  */
-#define TIMER_EOI(n)			(0x0c + REG_OFFSET * n)
+#define TIMER_EOI(n)			(0x0cU + REG_OFFSET * n)
 
 
 /**
@@ -160,7 +160,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  interrupt status register
  */
-#define TIMER_INT_STATUS(n)		(0x10 + REG_OFFSET * n)
+#define TIMER_INT_STATUS(n)		(0x10U + REG_OFFSET * n)
 
 /**
  * @def TIMER_ENABLE
@@ -249,7 +249,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  timer status:uninitialized
  */
-#define UNINITIALIZED			0
+#define UNINITIALIZED			0U
 
 /**
  * @def INITIALIZED
@@ -354,7 +354,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  timer64 try cycle count
  */
-#define TIMER64_CYCLE_COUNT			3
+#define TIMER64_CYCLE_COUNT			3U
 
 /**
  * @def LOWER_COUNTER_INDEX
@@ -362,7 +362,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  the lower index of counter64
  */
-#define LOWER_COUNTER_INDEX			0
+#define LOWER_COUNTER_INDEX			0U
 
 /**
  * @def HIGHER_COUNTER_INDEX
@@ -370,7 +370,7 @@ struct __kernel_old_timeval {
  * @NO{S17E04C02}
  * @brief  the higher index of counter64
  */
-#define HIGHER_COUNTER_INDEX			1
+#define HIGHER_COUNTER_INDEX			1U
 
 #define APBTIMER_MAX	2
 
@@ -383,15 +383,19 @@ struct __kernel_old_timeval {
 #endif
 
 #ifndef pr_err
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...)	(void)osal_pr_err("[E|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_warn
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...)	(void)osal_pr_warn("[W|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_dbg
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_dbg(fmt, ...)	(void)osal_pr_debug("[D|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 #ifndef pr_info
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...)	(void)osal_pr_info("[I|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
 
@@ -401,6 +405,7 @@ struct __kernel_old_timeval {
 	osal_pr_err("%s, %s, %d. " format "\n", __FILE__, __func__, __LINE__,	\
 		##__VA_ARGS__)
 #else
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define DEBUG(format, ...) osal_pr_err(format "\n", ##__VA_ARGS__)
 #endif
 
@@ -462,11 +467,13 @@ typedef struct counter {
 	void __iomem *base;			/**< register base address */
 	uint32_t freq;				/**< clock frequency */
 	//struct clk *clk_counter;		/**< clock info */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct device *device;			/**< device data of apb timer */
 #ifdef __linux__
 	struct cdev cdev;			/**< cdev data of apb timer */
 #endif
 #ifdef __QNX__
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;			/**< cdev data of apb timer */
 #endif
 	ulong size;				/**< the register size of every apb-timer instance */
@@ -478,6 +485,7 @@ typedef struct counter {
 	uint32_t status;			/**< counter status */
 	uint32_t counter_index;			/**< counter index */
 	uint32_t user_mode;			/**< 0:free_mode, 1:user_mode */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t oneshot_mode;			/**< 0:periodic_mode, 1:oneshot_mode */
 	uint32_t interrput_mode;		/**< 0:interrupt enable, 1:interrupt disable */
 	uint64_t usecs;				/**< usseconds */
@@ -499,6 +507,7 @@ typedef struct counter {
  * @brief  config info structure
  */
 typedef struct timerconfig {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t running_mode;			/**< 0:oneshot&userdefined; 2:peridoc&userdefined; 3:peridoc&freerunning */
 	uint32_t interrupt_mode;		/**< 0:disable interrupt; 1:enable interrupt */
 	struct __kernel_old_timeval timeval;	/**< usecconds */
