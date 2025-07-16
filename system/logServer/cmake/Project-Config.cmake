@@ -101,8 +101,13 @@ function(set_vrte_path)
         if (("${TARGET_PLATFORMS_OS}" MATCHES "qnx_aarch64" ))
             set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_qnx/prebuilds/${TARGET_PLATFORMS_OS}/sdk/ CACHE STRING "vrte sdk root path" PARENT_SCOPE)
             set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool_qnx8/ CACHE STRING "vrte tool path" PARENT_SCOPE)
+<<<<<<< HEAD
             set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6b_single_machine/interfaces PARENT_SCOPE)
             set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6b_single_machine/executable/ PARENT_SCOPE)
+=======
+            set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/interfaces PARENT_SCOPE)
+            set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/executable/ PARENT_SCOPE)
+>>>>>>> 4c7eb3c07 (MPCGIV-2908 folder name to qnx)
         elseif (("${TARGET_PLATFORMS_OS}" MATCHES "linux_aarch64" ))
         # j6e linux
             set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_linux/prebuilds/${TARGET_PLATFORMS_OS}/sdk/ CACHE STRING "vrte sdk root path" PARENT_SCOPE)
@@ -116,8 +121,13 @@ function(set_vrte_path)
         if (("${TARGET_PLATFORMS_OS}" MATCHES "qnx_aarch64" ))
             set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_qnx/prebuilds/${TARGET_PLATFORMS_OS}/sdk/ CACHE STRING "vrte sdk root path" PARENT_SCOPE)
             set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool_qnx8/ CACHE STRING "vrte tool path" PARENT_SCOPE)
+<<<<<<< HEAD
             set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6b_single_machine/interfaces PARENT_SCOPE)
             set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6b_single_machine/executable/ PARENT_SCOPE)
+=======
+            set(ARXML_INTERFACE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/interfaces PARENT_SCOPE)
+            set(ARXML_EXECUTABLE_ROOT_PATH ${RB_CFG_PATH}/j6e_single_machine/executable/ PARENT_SCOPE)
+>>>>>>> 4c7eb3c07 (MPCGIV-2908 folder name to qnx)
         elseif (("${TARGET_PLATFORMS_OS}" MATCHES "linux_aarch64" ))
         # j6M linux
             set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_linux/prebuilds/${TARGET_PLATFORMS_OS}/sdk/ CACHE STRING "vrte sdk root path" PARENT_SCOPE)

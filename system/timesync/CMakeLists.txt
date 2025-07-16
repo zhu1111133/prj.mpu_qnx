@@ -97,7 +97,11 @@ else(ENABLE_BUILD_IN_PROJ)
         message("qnx") 
         set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_qnx/prebuilds/${TARGET_PLATFORMS_OS}/sdk/ CACHE STRING "vrte sdk root path")
         set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool_qnx8/ CACHE STRING "vrte tool path")
+<<<<<<< HEAD
         set(J6E_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
+=======
+        set(J6E_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6e_sdk_qnx)
+>>>>>>> 4c7eb3c07 (MPCGIV-2908 folder name to qnx)
         set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/qnx_${TARGET_PLATFORMS_OS}/libHBre/)
         set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/qnx_${TARGET_PLATFORMS_OS}/libHBre/)
     endif()
