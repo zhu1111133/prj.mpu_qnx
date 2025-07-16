@@ -86,7 +86,7 @@ pipeline {
                                 sh label: 'for coverity debug', script: '''#!/usr/bin/env bash
                                     set -eux -o pipefail
                                     sed -i 's|vrteb\\.sh.*|& --c "--trace-expand" --c "--trace-redirect=cmake_trace.txt"|' "chipcode/j6e_sdk_qnx/boschadpter/packages/diag/do_build.sh"
-                                    sed -i '209s/TIMEOUT 10/TIMEOUT 100/' "autosar_adaptive/vrte_tool_r2408_qnx8/cmake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake"
+                                    sed -i '209s/TIMEOUT 10/TIMEOUT 100/' "autosar_adaptive/vrte_tool_qnx8/cmake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake"
                                     sed -i '210a \\
                                     message(WARNING \\
                                         "=============================================================\\\\n" \\
@@ -96,7 +96,7 @@ pipeline {
                                         "==== output 1 ===\\\\n\${output}\\\\n==== output 2 ===\\\\n" \\
                                         "==== result 1 ===\\\\n\${result}\\\\n==== result 2 ===\\\\n"  \\
                                         "=============================================================\\\\n"  \\
-                                    )' "autosar_adaptive/vrte_tool_r2408_qnx8/cmake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake"
+                                    )' "autosar_adaptive/vrte_tool_qnx8/cmake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake"
                                 '''
                             }
                         }

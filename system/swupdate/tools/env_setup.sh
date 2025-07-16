@@ -59,7 +59,7 @@ if [ "$CUSTOMER_NAME" = "jetour" ]; then
     if [ "$TARGET_OS" = "qnx" ]; then
     
         QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/
-        VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool_r2408_qnx8/
+        VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool_qnx8/
         VRTE_ROOT=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_qnx
         VRTE_SDK_PATH=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/
         RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE
