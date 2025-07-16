@@ -15,6 +15,7 @@
 #include "hb_vdsp_log.h"
 #include "hb_time_sync.h"
 #include "hb_hwspinlock.h"
+#include "dsp_log.h"
 
 #define HOBOT_LOG_BUFFER (256U)
 #define DSP_FORMAT       "[DSP%d-%c]["
@@ -22,15 +23,6 @@
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define HB_SECTION_T(S)  __attribute__((__section__(#S)))
 #define HB_LOGMEM        HB_SECTION_T(.logbuffer)
-
-/**
- * Purpose: Store log data in the logbuffer section
- * Value: NA
- * Range: NA
- * Attention: NA
- */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static uint8_t HB_LOGMEM log_shmem[DSP_LOG_SIZE] = {0};
 
 /**
  * Purpose: Key word for different log level
@@ -57,6 +49,7 @@ static inline uint32_t vdsp_log_round_up(uint32_t n_div_round_up, uint32_t dcoun
 
 static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 {
+	static uint8_t *log_shmem = (uint8_t*)&_logbuffer_start;
 	uint8_t *p;
 	uint32_t write_index = 0, pos, free_log, ps;
 	uint32_t len, need_write;

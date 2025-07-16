@@ -16,7 +16,7 @@ there are some options to control build behiver, can found at script(scripts/fun
 to special vdsp id for firmware, default is '0'; support list: 0,1
 
 - VDSP_BTYPE
-to special vdsp build type, default is 'release'; support list: debug,release,releaseO3
+to special vdsp build type, default is 'debug'; support list: debug,release,releaseO3
 
 - VDSP_TC
 whether build to support test case, default is 'yes'; support list: yes,no

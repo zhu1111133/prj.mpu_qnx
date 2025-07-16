@@ -120,6 +120,7 @@
 #define HB_MODULE_ERROR_FAULT -2
 
 #define DDR_MAINTAIN_PSTORE_BIT (0)
+#define DDR_MARCH_TEST_BIT (1)
 
 /*======================================================================================================================
  *                                        DDR VERSION INFO
