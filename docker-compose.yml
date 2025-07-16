@@ -75,16 +75,11 @@ services:
         # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
         # Otherwise docker will create missing folders/files as root user
             - ${HOME}/.vscode-server:${HOME}/.vscode-server
-            # - ${HOME}/.mpc4/conan:${HOME}/.conan
-            # - ${HOME}/.mpc4/conan2:${HOME}/.conan2
-            - ${HOME}/.mpc4/conan_debugging:${HOME}/.conan_debugging
             - ${HOME}/.mpc4/ccache:${HOME}/.cache/ccache
             - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
             - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
-            # Hint for Windows users: issue with volumes in case the HOME = %USERPROFILE% -> recursive ENV Variables are not evaluated
-            # Soloution: delete system environment variable HOME and set it as user variable HOME = C:\Users\<username>
             - ${HOME}/.qnx:${HOME}/.qnx
-            - ${HOME}/.ssh:${HOME}/.ssh
+            - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
             - ${HOME}/.gnupg:${HOME}/.gnupg
 
             - ${HOME}/.netrc:${HOME}/.netrc
@@ -113,5 +108,5 @@ services:
             - USER=${USER:-}
             - PASSWORD=${PASSWORD:-}
             - TERM=xterm-256color
-            - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
+
 

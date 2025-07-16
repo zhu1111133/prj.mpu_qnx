@@ -37,8 +37,7 @@ touch ~/.gitconfig
 touch ~/.netrc
 
 chmod 600 ~/.netrc
-chmod 600 ~/.bashrc
-chmod 600 ~/.bashrc_aliases
+
 
 ## Get the docker image version from containers.yml
 DOCKER_BASE_IMAGE=$(echo $(cat .pipelines/vars/containers.yml) | grep -oP '(?<=name: buildContainer value: ")[^"]+')

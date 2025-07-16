@@ -11,28 +11,7 @@ set -Eeuo pipefail
 
 SCRIPTDIR=$(dirname "$0")
 
-USER_ID="${USER_ID:-$(id -u)}"
-USER_NAME="${USER_NAME:-user}"
-GROUP_ID="${GROUP_ID:-$(id -g)}"
-GROUP_NAME="${GROUP_NAME:-${USER_NAME}}"
 
-# Check if ~/.local exists, create if it doesn't
-if [ ! -d ~/.local/ ]; then
-    mkdir ~/.local/
-fi
-rm -rf ~/.local/build-python3-env
-ln -sf /root/.local/build-python3-env ~/.local/
-
-# Setup pre-commit hooks
-pre-commit install
-pre-commit install --hook-type commit-msg
-
-# Activate python environment for build and do conan login
-source /root/.local/build-python3-env/bin/activate
-if [ "$CONAN_HOME" = "~/.conan2" ]; then
-    CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
-else
-    ${SCRIPTDIR}/setup_conan.sh
-fi
-
+# Load environment variables for python env
+ln -sf /build-python3-env $HOME/.local
 
