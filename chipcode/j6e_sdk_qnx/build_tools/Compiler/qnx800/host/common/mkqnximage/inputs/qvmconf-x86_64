@@ -1,5 +1,5 @@
 hypervisor/guest/guest.conf = {
-system qnx7-x86-guest
+system mkqnximage-guest
 
 ram 0xa0000
 rom 0xc0000,0x40000
@@ -38,7 +38,8 @@ vdev pckeyboard
         name pckeyboard_0
 
 vdev virtio-net
-        name p2p
+        name network
+        peerfeats 0x0382
         peer /dev/vdevpeers/vp0
 
 vdev virtio-blk

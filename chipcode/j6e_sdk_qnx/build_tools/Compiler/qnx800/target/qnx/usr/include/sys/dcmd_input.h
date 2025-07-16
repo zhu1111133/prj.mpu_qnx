@@ -321,8 +321,3 @@ struct _device_state {
 __END_DECLS
 
 #endif
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/dcmd_input.h $ $Rev: 971130 $")
-#endif

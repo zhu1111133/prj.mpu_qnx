@@ -1,0 +1,55 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "addon",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.nxp_imx8m_cpu/3.0.0.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1395",
+      "digestSHA512": "Na5etHHV0y3/o8dE4jfZ8o45TrPbPvZf3p3u1sIDbOXsnbV+j2ubGTMRaqJxUvF6PnGvxCN5104PhNVj30v4hA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.nxp_imx8m_cpu/3.0.0.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "223",
+      "digestSHA512": "cnn+PFHUshqssZJR6cc5wKNEon5+A3iEid9Hwk1DReC8NIf573DDI+y3VIjpOHnpPUW0j9ZPVniZGn4r1t5TMQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-nxp-imx8m-cpu.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "685752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EQMRo9/VaMdwlYuEHIvifi+XL1gvKEBqyz6g/H4adThsQze41Tirc1BTLtYGIUYSdZ8UU5Inyd5Ealn/qeRBng=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-nxp-imx8m-cpu.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "137800",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Rg/Mh5rQb8XIbxv44FyBKRPpHuaH2l5MPCkWsBVR0SGiJItptlKmI5PQER9zGDwRorO/gzpc6f2TOIr2JbmsBg==",
+      "buildID": "f5711106ceb085e991a64644726efb5f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.nxp_imx8m_cpu/3.0.0.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-nxp-imx8m-cpu.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "137720",
+      "linkto": "pci_hw-nxp-imx8m-cpu.so.3.0",
+      "digestSHA512": "8oEhNydtt9B/pPkM3b0yKSTv1HBUEf79OY8QYv+067gSfWT7gCdSwVfe0wESHsQFHDeQUV+8Vg9ihzvrro4KAw=="
+    }
+  ]
+}

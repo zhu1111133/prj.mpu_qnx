@@ -212,7 +212,7 @@ function build_docker()
 		[[ -e "/var/log/client_library_sdk/ecupkiclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/ecupkiclient.log:/var/log/client_library_sdk/ecupkiclient.log")
 	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}/../../":"${HR_TOP_DIR}/../../"  "${OPT_VOLUME[@]}"  -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
 	sleep 60
-    (set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
+	(set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
 	(set -x; docker exec -u "$(whoami)" -t "${container_name}" /bin/bash -c "${container_cmd}")
 
 	docker_cleanup
@@ -341,7 +341,7 @@ function build_symbols
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/lib ${TARGET_PRODUCT_DIR}/symbols/basesystem/
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/bin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
 	cp -raf ${HR_TOP_DIR}/install/aarch64le/sbin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-
+	cp ${HR_TOP_DIR}/hardware/minsys-qnx/images/*.sym ${TARGET_PRODUCT_DIR}/symbols/basesystem/sbin/
 }
 
 function build_misc
@@ -353,6 +353,49 @@ function build_misc
 	fi
 	${HB_PKG_MISC_TOOLS_PATH}/xmodem_tools/build.sh
 }
+
+function build_flash_disk_for_project
+{
+	if [[ "$HR_BASE_BOARD_TYPE" == "zeekr" ]];then
+	# For Zeekr project
+		partitions.py -m disk_nor_recovery_J6M_Zeekr_A -i = --base ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_A.img  \
+				--base_diff SBL_r_J6M_Zeekr_A,MCU_r_J6M_Zeekr_A  \
+				--out ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_A_new.img
+		mv ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_A_new.img ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_A.img
+		partitions.py -m disk_nor_normal_J6M_Zeekr_A -i = --base ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_A.img  \
+				--base_diff fpt_J6M_Zeekr_A,disk_nor_recovery_J6M_Zeekr_A,SBL_J6M_Zeekr_A,MCU_a_J6M_Zeekr_A  \
+				--out ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_A_new.img
+		mv ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_A_new.img ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_A.img
+
+		partitions.py -m disk_nor_recovery_J6M_Zeekr_B -i = --base ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_B.img  \
+				--base_diff SBL_r_J6M_Zeekr_B,MCU_r_J6M_Zeekr_B  \
+				--out ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_B_new.img
+		mv ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_B_new.img ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_B.img
+		partitions.py -m disk_nor_normal_J6M_Zeekr_B -i = --base ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_B.img  \
+				--base_diff fpt_J6M_Zeekr_B,disk_nor_recovery_J6M_Zeekr_B,SBL_J6M_Zeekr_B,MCU_a_J6M_Zeekr_B  \
+				--out ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_B_new.img
+		mv ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_B_new.img ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_B.img
+
+		partitions.py -m disk_nor_recovery_J6M_Zeekr_C -i = --base ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_C.img  \
+				--base_diff SBL_r_J6M_Zeekr_C,MCU_r_J6M_Zeekr_C  \
+				--out ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_C_new.img
+		mv ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_C_new.img ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_C.img
+		partitions.py -m disk_nor_normal_J6M_Zeekr_C -i = --base ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_C.img  \
+				--base_diff fpt_J6M_Zeekr_C,disk_nor_recovery_J6M_Zeekr_C,SBL_J6M_Zeekr_C,MCU_a_J6M_Zeekr_C  \
+				--out ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_C_new.img
+		mv ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_C_new.img ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_C.img
+
+		partitions.py -m disk_nor_recovery_J6M_Zeekr_D -i = --base ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_D.img  \
+				--base_diff SBL_r_J6M_Zeekr_D,MCU_r_J6M_Zeekr_D  \
+				--out ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_D_new.img
+		mv ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_D_new.img ${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery_J6M_Zeekr_D.img
+		partitions.py -m disk_nor_normal_J6M_Zeekr_D -i = --base ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_D.img  \
+				--base_diff fpt_J6M_Zeekr_D,disk_nor_recovery_J6M_Zeekr_D,SBL_J6M_Zeekr_D,MCU_a_J6M_Zeekr_D  \
+				--out ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_D_new.img
+		mv ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_D_new.img ${PRODUCT_IMAGE_DIR}/disk/flash_disk_J6M_Zeekr_D.img
+	fi
+}
+
 function build_img
 {
 	if [[ "$1" == "--help" ]]; then
@@ -367,6 +410,8 @@ function build_img
 	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 
 	partitions.py -m "$1"
+
+	build_flash_disk_for_project
 
 	finish_build
 }
@@ -392,147 +437,23 @@ function build_otapackage
 	fi
     echo "==========Start begin otapackage==========="
 	case "$1" in
-		"all")
-			echo "create all_in_one.zip "
-			mk_otapackage.py sys_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			mk_otapackage.py sys_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full.zip "
-			mk_otapackage.py full_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full_signed.zip "
-			mk_otapackage.py full_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"sys")
-			echo "create all_in_one.zip "
-			mk_otapackage.py sys_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"full")
-			echo "create all_in_one_full.zip "
-			mk_otapackage.py full_pkg \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-
-			echo "create all_in_one_full_signed.zip "
-			mk_otapackage.py full_pkg_signed \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+		"all" | "sys" | "full" | "sys_inc" | "non_pcv" | "non_pcv_signed")
+			mk_otapackage.py "${@}"
 			;;
 		"app")
-			mk_otapackage.py app_pkg \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--app_dir "${DEPLOY_APP_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py app_pkg "${@:2}"
 			;;
 		"middleware")
-			mk_otapackage.py middleware_pkg \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--middleware_dir "${DEPLOY_MIDDLEWARE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py middleware_pkg "${@:2}"
 			;;
 		"app_inc")
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-
-			echo "create app_inc.zip "
-			mk_otapackage.py app_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--app_dir "${DEPLOY_APP_DIR}_inc/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py app_pkg_inc "${@:2}"
 			;;
 		"middleware_inc")
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-			echo "create middleware_inc.zip "
-			mk_otapackage.py middleware_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--middleware_dir "${DEPLOY_MIDDLEWARE_DIR}/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
-			;;
-		"sys_inc")
-			echo "create all_in_one_inc.zip "
-			if [ -z "$2" ]; then
-				echo "Error: Old ota package path argument is missing."
-				exit 1
-			fi
-			mk_otapackage.py sys_pkg_inc \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--old_pkg $2 \
-				--diffpatch_dir "${SRC_OTA_TOOLS_DIR}"/ota_diff_tool \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py middleware_pkg_inc "${@:2}"
 			;;
 		"clone")
-			echo "create clone.zip "
-			mk_otapackage.py pkg_signed_clone \
-				--partition_file "${PRODUCT_IMAGE_DIR}/${GPT_CONFIG##*/}" \
-				--ota_process "${DEPLOY_OTAPACK_DIR}"/tools/ota_process \
-				--image_dir "${PRODUCT_IMAGE_DIR}/" \
-				--prepare_dir "${DEPLOY_OTAPACK_DIR}/" \
-				--sign_key "${SRC_OTA_TOOLS_DIR}"/keys/private_key.pem \
-				--out_dir "${PRODUCT_OTA_DIR}/"
+			mk_otapackage.py clone_pkg_signed "${@:2}"
 			;;
 		"help")
 			print_help
@@ -600,6 +521,7 @@ function build_cleanall
 	echo "==========Start clean all module==========="
 
 
+	bash ${HR_TOP_DIR}/optee/build.sh clean
 	bash ${HR_TOP_DIR}/uboot/build.sh clean
 
 	# save PATH
@@ -725,6 +647,13 @@ function build_all
 
 	paral_build.py build all
 
+        if type -t strip_vrte_binary_files &> /dev/null && [ -n "$VRTE_TOOL_ROOT" ]; then
+            strip_vrte_binary_files
+        fi
+	
+	# print compile warning
+	print_warning
+
 	# make image
 	build_img all
 
@@ -732,6 +661,20 @@ function build_all
 
 	build_symbols
 	build_misc
+	# print img pack warning
+	print_warning
+
+	# finish
+	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
+	echo "******************************"
+	echo "* Log path: "
+	echo "* Compile log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 2 | tail -n 1)"
+	echo "* img package log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 1)"
+	echo "* Package log path: $(ls -td "${OUTPUT_LOG_DIR}"/package.log)"
+	echo "******************************"
+	echo "******************************"
+	echo "       build all OK !!!"
+	echo "******************************"
 }
 
 # build disk projects
@@ -767,6 +710,8 @@ function build_disk
 	build_toolchain
 
 	paral_build.py build all
+	# print compile warning
+	print_warning
 
 	# make image
 	build_img disk
@@ -775,6 +720,20 @@ function build_disk
 
 	build_symbols
 	build_misc
+	# print img pack warning
+	print_warning
+
+    # finish
+	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
+    echo "******************************"
+    echo "* Log path: "
+	echo "* Compile log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 2 | tail -n 1)"
+	echo "* img package log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 1)"
+    echo "* Package log path: $(ls -td "${OUTPUT_LOG_DIR}"/package.log)"
+    echo "******************************"
+    echo "******************************"
+    echo "       build all OK !!!"
+    echo "******************************"
 }
 
 ####################################entry to build##########################################

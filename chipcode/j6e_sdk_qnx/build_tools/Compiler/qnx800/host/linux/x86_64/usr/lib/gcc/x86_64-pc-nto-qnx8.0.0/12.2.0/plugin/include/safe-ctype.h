@@ -120,6 +120,7 @@ extern const unsigned char  _sch_tolower[256];
    So we include ctype.h here and then immediately redefine its macros.  */
 
 #include <ctype.h>
+#if !defined(__QNX__)
 #undef isalpha
 #define isalpha(c) do_not_use_isalpha_with_safe_ctype
 #undef isalnum
@@ -146,5 +147,6 @@ extern const unsigned char  _sch_tolower[256];
 #define toupper(c) do_not_use_toupper_with_safe_ctype
 #undef tolower
 #define tolower(c) do_not_use_tolower_with_safe_ctype
+#endif
 
 #endif /* SAFE_CTYPE_H */

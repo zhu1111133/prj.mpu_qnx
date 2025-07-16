@@ -46,6 +46,9 @@ export PYTHONPATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_KBUILD_TOOLS_DIR}":\
 "${PYTHONPATH}"
 
+# secure tools part
+export SECURE_PATH=${SRC_HOBOT_TOOLS_DIR}/secure_tools/
+
 export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_PARTITION_TOOLS_DIR}":\
 "${SRC_SDK_TOOLS_DIR}":\
@@ -53,6 +56,7 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SRC_MISC_TOOLS_DIR}":\
 "${SRC_BEAR_TOOLS_DIR}":\
 "${SRC_ROOTFS_DIR}/source/scripts/":\
+"${SECURE_PATH}":\
 "${PATH}"
 
 export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"

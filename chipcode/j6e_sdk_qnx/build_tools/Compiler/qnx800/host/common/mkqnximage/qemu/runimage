@@ -114,7 +114,19 @@ elif [ "$OPT_ARCH" = "aarch64le" ]; then
         num_cpu=1
     fi
 
-    machine_args=(-machine virt-4.2 -cpu cortex-a57 -smp $num_cpu)
+    ## see 'opt_scripts/opt_aarch64_version'
+    if [ "$OPT_AARCH64_VERSION" == "8" ]; then
+        aarch64_machine="virt-4.2"
+        aarch64_cpu="cortex-a57"
+    elif [ "$OPT_AARCH64_VERSION" == "8.2" ]; then
+        aarch64_machine="virt-7.2"
+        aarch64_cpu="cortex-a76"
+    elif [ "$OPT_AARCH64_VERSION" == "9" ]; then
+        aarch64_machine="virt-8.2"
+        aarch64_cpu="cortex-a710"
+    fi
+
+    machine_args=(-machine $aarch64_machine -cpu $aarch64_cpu -smp $num_cpu)
 
     random_args=(-object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-device,rng=rng0)
     network_args=(-netdev bridge,br=$INTF,id=net0 -device virtio-net-device,netdev=net0,mac=$OPT_MACADDR)
@@ -145,6 +157,7 @@ if [ ${headless} = 1 ]; then
 fi
 
 command=($qemu_bin ${machine_args[@]} ${memory_args[@]} ${disk_args[@]} ${network_args[@]} ${std_args[@]} ${boot_args[@]} ${console_args[@]} ${random_args[@]} ${graphics_args[@]} ${QEMU_OPTIONS})
+echo "QEMU Command: ${command[@]}"
 
 if [ ${headless} = 1 ]; then
     ${command[@]} >/dev/null </dev/null &

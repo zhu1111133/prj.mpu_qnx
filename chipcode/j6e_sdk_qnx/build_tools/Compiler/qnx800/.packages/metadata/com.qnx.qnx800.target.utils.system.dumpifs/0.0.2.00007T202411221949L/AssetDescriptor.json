@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.system.dumpifs/0.0.2.00007T202411221949L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1268",
+      "digestSHA512": "45fTLk8OaE/rXZdg0GhpFoP4UjR7YrJHrtBC6EfjqSg3mvjUENDsN9ZNybzec0DS1RFgsgKhVx9MKs0eln9EVA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.system.dumpifs/0.0.2.00007T202411221949L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "174",
+      "digestSHA512": "2vBL+CiVVAKHsqvQdyIHW2GGZGU+r6COb1w62R+tN+IY/+0gtyS806gUgGwDIOwgpeNm4pZGkdiySxqb8mdwrg=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/dumpifs.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "206704",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Jg6Fy+7YPYbKD4kZpPmcihOGmq2e9uW7sxxGfzsDS/E+UE05ptLgcqnd3saXppYC3t/NMeMhECfp+cAT6sZvJA=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/dumpifs",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "55336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ULC3P/RXko29R59fzHxNE0cpDlDA80sBa5xgwv6hM24VqNTViOYeANIYbFHx+pma1jYwJWMyL8awwC54JiDUMg==",
+      "buildID": "5e77bfbbe7c65ae36b97f2f232af5178",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/dumpifs.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "206272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bPfKSEG8noRq5u0JMmmAXbSH6fLHbL1ylegvwwpKZFEGMKxVDTyiFtDQsH/ffd84EWl1aaVwwHqwYZM1D25NLQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/dumpifs",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "56792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XpfjTlo0SDBtgvqw5wGU+XQPjZkQyN864Rvx14JzJlODker6UI2RFfA7g7h6z0hawdibC+bmObbexnlgZQw4GQ==",
+      "buildID": "4e6e628601d7d4883b31f8f6f574f852",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.system.dumpifs/0.0.2.00007T202411221949L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "162",
+      "digestSHA512": "FI6nWsFRh17QKP3Xedk28nGZVNbwSUlcT2FWSn0mt3KR3zidRntj8OTYgVU89FrjMWSkE2yqK3iNVcps3+yGUw=="
+    }
+  ]
+}

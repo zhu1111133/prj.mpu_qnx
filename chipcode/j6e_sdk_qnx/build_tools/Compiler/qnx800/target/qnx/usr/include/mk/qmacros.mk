@@ -470,6 +470,14 @@ define ADD_PINFO
     @$(subst PINFO, $(ECHO_HOST) >>$(pinfo_name), $(PINFO))
 endef
 
+# Override target building behaviour for Coverity as we don't need to build the final binary nor link
+# to any libraries
+ifneq ($(OVERRIDE_COVERITY_TOOLCHAIN),)
+define TARGET_BUILD
+	$(RM_HOST) $@
+	touch $@
+endef
+else
 define TARGET_BUILD
 	$(PRE_BUILD)
 	$(RM_HOST) $@
@@ -478,6 +486,7 @@ define TARGET_BUILD
 	$(if $(filter-out AR, $(BUILD_TYPE)), $(ADD_USAGE))
 	$(POST_BUILD)
 endef
+endif # coverity
 
 define TARGET_INSTALL_LINKS
 	-$(foreach ver, $(VERSION_TAG_$(BUILD_TYPE)), $(LN_HOST) $(BUILDNAME)$(ver) $(INSTALL_DIRECTORY)/$(BUILDNAME))
@@ -528,7 +537,7 @@ endef
 
 define TARGET_HINSTALL
 	$(PRE_HINSTALL)
-	@-$(foreach dir, $(PUBLIC_INCVPATH), $(foreach file, $(shell $(FL_HOST) $(dir)), $(CP_HOST) $(file) $(INSTALL_ROOT_HDR)/$(patsubst $(dir)/%,%,$(file))$(NEWLINE)))
+	-$(foreach dir, $(PUBLIC_INCVPATH), $(foreach file, $(shell $(FL_HOST) $(dir)), $(CP_HOST) $(file) $(INSTALL_ROOT_HDR)/$(patsubst $(dir)/%,%,$(file))$(NEWLINE)))
 	$(POST_HINSTALL)
 endef
 
@@ -540,7 +549,7 @@ endef
 
 define TARGET_CINSTALL
 	$(PRE_CINSTALL)
-	@-$(foreach dir, $(CONFIG_PATH), $(foreach file, $(shell $(FL_HOST) $(dir)), $(CP_HOST) $(file) $(INSTALL_ROOT_$(OS))/$(patsubst $(dir)/%,%,$(file));))
+	-$(foreach dir, $(CONFIG_PATH), $(foreach file, $(shell $(FL_HOST) $(dir)), $(CP_HOST) $(file) $(INSTALL_ROOT_$(OS))/$(patsubst $(dir)/%,%,$(file));))
 	$(POST_CINSTALL)
 endef
 

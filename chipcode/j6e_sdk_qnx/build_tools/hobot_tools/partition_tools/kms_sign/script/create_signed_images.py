@@ -7,9 +7,11 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import re
 
 current_script_dir = Path(__file__).resolve().parent
 image_configs = os.path.join(current_script_dir, "../configs/image_configs.json")
+env_pattern = re.compile(r'\$\{(\w+)\}')
 
 ## SBL_SIGN_LIST
 ## RAW_IMG DEPLOY_SIGNED_IMG LOAD_ADDRESS
@@ -18,14 +20,29 @@ image_configs = os.path.join(current_script_dir, "../configs/image_configs.json"
 ## UBOOT_SIGN_LIST
 # ## PARTITION_NAME IMAGE_NAME IMAGE_SIZE ALGORITHM VBMETA_IMAGE
 
+def resolve_env_vars(obj):
+    if isinstance(obj, dict):
+        return {k: resolve_env_vars(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [resolve_env_vars(item) for item in obj]
+    elif isinstance(obj, str):
+        return env_pattern.sub(lambda m: os.getenv(m.group(1), m.group(0)), obj)
+    else:
+        return obj
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Generate Acore KMS Signed Images")
     parser.add_argument("--deploy_path", required=True, help="Deploy Path")
     parser.add_argument("--image_path", required=True, help="Product Image Path")
-    parser.add_argument("--pincode", nargs="?", default="000000", help="SmartCard Pincode")
-    parser.add_argument("--oem", nargs="?", default="jetour", required=True, help="OEM Name")
-    parser.add_argument("--kms_sign", nargs="?", default="n", required=True, help="Kms Sign")
+    parser.add_argument(
+        "--pincode", nargs="?", default="xxxxxx", help="SmartCard Pincode"
+    )
+    parser.add_argument(
+        "--oem", nargs="?", default="jetour", required=True, help="OEM Name"
+    )
+    parser.add_argument(
+        "--kms_sign", nargs="?", default="n", required=True, help="Kms Sign"
+    )
     parser.add_argument("--image_name", required=True, help="Image Name")
     return parser.parse_args()
 
@@ -74,7 +91,6 @@ def sign_spl_sub_images(args, configs):
     else:
         print("image:", args.image_name, "not in config file!")
         return -1
-
 
 
 def sign_uboot_sub_images(args, configs):
@@ -129,12 +145,14 @@ if __name__ == "__main__":
     args = parse_args()
 
     # print("All arguments:", vars(args))
-    if args.kms_sign == "n" or args.pincode == "000000":
+    if args.kms_sign == "n" or args.pincode == "xxxxxx":
         print("KMS_SIGN is Disable, Do Nothing")
         sys.exit(0)
 
     with open(image_configs, "r") as config_file:
-        configs = json.load(config_file)
+        raw_configs = json.load(config_file)
+
+    configs = resolve_env_vars(raw_configs)
 
     if args.oem not in configs:
         print("OEM ID are not supported for KMS!")

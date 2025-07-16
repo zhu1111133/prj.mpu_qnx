@@ -1,7 +1,0 @@
-JOB_NAME=800-Tools_libbacktrace
-BUILD_NUMBER=19
-CODE LOCATION=git@gitlab.rim.net:qnx/tools/libbacktrace.git
-
-CODE REVISION=e8e5a2e1ea18fd65b2899e344f878bf095fcb59a
-
-GIT BRANCH=origin/qnx/8.0.0/main

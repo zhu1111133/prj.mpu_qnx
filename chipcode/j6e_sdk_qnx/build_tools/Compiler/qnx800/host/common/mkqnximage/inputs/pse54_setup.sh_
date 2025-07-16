@@ -17,13 +17,13 @@ echo Running from $PWD
 
 CPU=`uname -p`
 
-if [ ! -e /system/xbin/nondev ]; then
+if [ ! -e /system/bin/nondev ]; then
    . /system/etc/profile
    export HOME=/data/home/root
    here=`pwd`
    cd /data/home/vsx/qnx/nondev/${OPT_ARCH}/o
    make
-   cp nondev /system/xbin
+   cp nondev /system/bin
    nondev &
    cd $here
 fi
@@ -59,7 +59,7 @@ make -C ../src/tet3 install
 find . -name '*.sh' | xargs chmod a+x
 HOME=`pwd`
 sed -i -e "{
-    s!^PATH=.*!PATH=\"/data/home/vsx/vsx4/BIN:/data/home/vsx/src/tet3/tcc:/data/home/vsx/vsx4/bin:/proc/boot:/system/xbin:/data/opt/qnx/host/usr/bin:/testresources/bin\"!
+    s!^PATH=.*!PATH=\"/data/home/vsx/vsx4/BIN:/data/home/vsx/src/tet3/tcc:/data/home/vsx/vsx4/bin:/proc/boot:/system/bin:/data/opt/qnx/host/usr/bin:/testresources/bin\"!
     s!^INCDIRS.*!INCDIRS=\"$QNX_TARGET/usr/include\"!
     s!^CC.*!CC=\"qcc -g\"!
 }" SRC/vsxparams

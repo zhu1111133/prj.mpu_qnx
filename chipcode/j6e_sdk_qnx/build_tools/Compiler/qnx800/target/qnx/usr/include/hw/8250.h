@@ -1,25 +1,25 @@
 /*
- * $QNXLicenseC:
- * Copyright 2008, QNX Software Systems. 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"). You 
- * may not reproduce, modify or distribute this software except in 
- * compliance with the License. You may obtain a copy of the License 
- * at: http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" basis, 
+ * Copyright (c) 2008, 2023, BlackBerry Limited.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"). You
+ * may not reproduce, modify or distribute this software except in
+ * compliance with the License. You may obtain a copy of the License
+ * at: http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OF ANY KIND, either express or implied.
  *
- * This file may contain contributions from others, either as 
- * contributors under the License or as licensors under other terms.  
- * Please review this entire file for other proprietary rights or license 
- * notices, as well as the QNX Development Suite License Guide at 
+ * This file may contain contributions from others, either as
+ * contributors under the License or as licensors under other terms.
+ * Please review this entire file for other proprietary rights or license
+ * notices, as well as the QNX Development Suite License Guide at
  * http://licensing.qnx.com/license-guide/ for other information.
- * $
  */
 
-#include <sys/srcversion.h>
+
+#ifndef __8250_H_
+#define __8250_H_
 
 /*
  * Definitions for an 8250 style serial device
@@ -91,7 +91,7 @@
 #define MSR_RING		0x40
 #define MSR_DCD			0x80
 
-/* Bit definitions for modem status (REG_FC) */
+/* Bit definitions for FIFO control (REG_FC) */
 #define FCR_FIFO_ENABLE		0x01
 #define FCR_RX_FIFO_RESET	0x02
 #define FCR_TX_FIFO_RESET	0x04
@@ -99,12 +99,7 @@
 #define FCR_RX_TRIG_4		0x40
 #define FCR_RX_TRIG_8		0x80
 #define FCR_RX_TRIG_14		0xC0
+#define FCR_RX_TRIG_SHIFT	0x06
+#define FCR_RX_TRIG_MASK	0x03
 
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-#ifdef __ASM__
-__SRCVERSION "$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devc/public/hw/8250.h $ $Rev: 871439 $"
-#else
-__SRCVERSION( "$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devc/public/hw/8250.h $ $Rev: 871439 $" )
-#endif
-#endif
+#endif /* __8250_H_ */

@@ -715,8 +715,3 @@
 #define KEYCODE_COMBINING_DOUBLE_INVERTED_BREVE                 UCS_COMBINING_DOUBLE_INVERTED_BREVE
 
 #endif
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/keycodes.h $ $Rev: 961069 $")
-#endif

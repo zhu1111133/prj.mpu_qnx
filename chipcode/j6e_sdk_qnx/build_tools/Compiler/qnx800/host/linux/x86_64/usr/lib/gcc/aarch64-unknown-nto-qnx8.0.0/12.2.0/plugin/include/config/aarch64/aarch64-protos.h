@@ -751,11 +751,11 @@ const unsigned int AARCH64_BUILTIN_CLASS = (1 << AARCH64_BUILTIN_SHIFT) - 1;
 class aarch64_simd_switcher
 {
 public:
-  aarch64_simd_switcher (unsigned int extra_flags = 0);
+  aarch64_simd_switcher (uint64_t extra_flags = 0);
   ~aarch64_simd_switcher ();
 
 private:
-  unsigned long m_old_isa_flags;
+  uint64_t m_old_isa_flags;
   bool m_old_general_regs_only;
 };
 

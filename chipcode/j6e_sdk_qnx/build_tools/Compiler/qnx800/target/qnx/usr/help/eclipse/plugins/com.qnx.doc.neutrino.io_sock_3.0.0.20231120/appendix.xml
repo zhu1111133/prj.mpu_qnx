@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<?NLS TYPE="org.eclipse.help.toc"?>
-<toc topic="topic/native_drvr.html"><topic label="Writing Network Drivers for io-sock" href="topic/native_drvr.html"/><topic label="A Hardware-Independent Sample Driver" href="topic/native_drvr_sample.html"/><topic label="Adding PTP into io-sock Network Drivers" href="topic/add_ptp_driver.html"/><topic label="Performance Tuning" href="topic/networking_performance_tuning.html"><topic label="Reducing startup time" href="topic/reduce_startup.html"/><topic label="Improving throughput" href="topic/improve_performance.html"/></topic></toc>

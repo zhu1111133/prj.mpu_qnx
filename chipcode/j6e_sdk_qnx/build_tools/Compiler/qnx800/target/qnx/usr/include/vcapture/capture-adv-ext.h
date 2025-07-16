@@ -146,5 +146,5 @@ enum adv748x_output_iface {
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/graphics/branches/release-4.0.1/hardware/capture/public/public/vcapture/capture-adv-ext.h $ $Rev: 976553 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/graphics/branches/release-4.0.2/hardware/capture/public/public/vcapture/capture-adv-ext.h $ $Rev: 976553 $")
 #endif

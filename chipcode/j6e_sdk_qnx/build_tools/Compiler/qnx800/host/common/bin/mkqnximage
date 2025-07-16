@@ -599,6 +599,7 @@ function read_extra_options()
     SYS_INODES=$OPT_SYS_INODES
     DATA_INODES=$OPT_DATA_INODES
     EXTRA_PROC_OPTIONS=
+    EXTRA_STARTUP_OPTIONS=
 
     rm -f output/option_files/definitions.options
 
@@ -615,6 +616,7 @@ function read_extra_options()
         BUILD_SCRIPT=
         GENERATE_SCRIPT=
         PROC_OPTIONS=
+        STARTUP_OPTIONS=
         EXTRA_FILE_PREFIX=
         if [ -e "${opt_file}" ]; then
             . "${opt_file}"
@@ -634,6 +636,9 @@ function read_extra_options()
         DATA_INODES=$(($DATA_INODES + $EXTRA_DATA_INODES))
         if [ -n "$PROC_OPTIONS" ]; then
             EXTRA_PROC_OPTIONS="$EXTRA_PROC_OPTIONS $PROC_OPTIONS"
+        fi
+        if [ -n "$STARTUP_OPTIONS" ]; then
+            EXTRA_STARTUP_OPTIONS="$EXTRA_STARTUP_OPTIONS $STARTUP_OPTIONS"
         fi
         if [ -n "$EXTRA_FILE_PREFIX" ]; then
             group_list=("${group_list[@]}" "${EXTRA_FILE_PREFIX[@]}")
@@ -670,6 +675,7 @@ function read_extra_options()
     echo "#define __DATA_INODES__ $DATA_INODES" >>output/option_files/definitions.options
     echo "#define __TOOL_DIR__ $TOOL_DIR" >>output/option_files/definitions.options
     echo "#define __EXTRA_PROC_OPTIONS__ $EXTRA_PROC_OPTIONS" >>output/option_files/definitions.options
+    echo "#define __EXTRA_STARTUP_OPTIONS__ $EXTRA_STARTUP_OPTIONS" >>output/option_files/definitions.options
 }
 
 function generate_shadow_file()

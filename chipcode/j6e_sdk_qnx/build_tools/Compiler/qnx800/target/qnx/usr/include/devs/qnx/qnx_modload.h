@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright 2016, QNX Software Systems. All Rights Reserved.
+ * Copyright 2016-2024, QNX Software Systems. All Rights Reserved.
  *
  * You must obtain a written license from and pay applicable license fees to QNX
  * Software Systems before you may reproduce, modify or distribute this software,
@@ -17,11 +17,6 @@
 
 #ifndef SYS_QNX_QNX_MODLOAD_H_
 #define SYS_QNX_QNX_MODLOAD_H_
-
-#include <sys/dispatch.h>
-#include <sys/linker.h>
-
-struct dl_phdr_info;
 
 /*
  * API Verison-------------------------++
@@ -77,28 +72,9 @@ _Static_assert(IOSOCK_VERSION_MIN <= IOSOCK_VERSION_CUR, "Bad IOSOCK_VERSION_*")
 #define IOSOCK_MODULE_VER_SYM_INIT {IOSOCK_VERSION_CUR, IOSOCK_VERSION_MIN,\
     IOSOCK_TYPE_GENERIC, IOSOCK_FLAG_INVARIANTS}
 
-int modload_init(resmgr_attr_t *resmgr_attr);
-int modload_fini(void);
-int modload_module_load(modload_mod_type_t type, char *path, char *opts);
-int modload_module_unload(io_mount_t *msg,
-    RESMGR_HANDLE_T *handle,
-    io_mount_extra_t *extra);
-int modload_device_add(device_t dev);
-int modload_device_remove(device_t dev);
-int modload_is_bus_pnp(device_t dev);
-int modload_is_qnxdev_pnp(const char * qnxdev);
-void modload_linker_link_mod(linker_file_t lf,
-    struct modload_mod_entry *mod_entry);
-void modload_linker_unlink_mod(linker_file_t lf,
-    struct modload_mod_entry *mod_entry);
-void modload_linker_add_classname(linker_file_t lf, const char *name);
-void modload_mnt_lock(void);
-void modload_mnt_unlock(void);
-void modload_print_file(const struct dl_phdr_info *info, const char *label);
-
 #endif /* SYS_QNX_QNX_MODLOAD_H_ */
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/qnx/qnx_modload.h $ $Rev: 4668 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/qnx/qnx_modload.h $ $Rev: 4846 $")
 #endif

@@ -297,10 +297,6 @@ extern const resmgr_io_funcs_t *_resmgr_iofuncs(resmgr_context_t *__ctp, struct 
 extern const resmgr_io_funcs_t *resmgr_iofuncs(resmgr_context_t *__ctp);
 extern int resmgr_ocb_iofuncs(resmgr_context_t * const ctp, void** ocb, const resmgr_io_funcs_t** iofuncs);
 
-extern int _resmgr_handle_grow(unsigned __min);
-extern int resmgr_handle_grow(unsigned __min);
-extern int resmgr_handle_tune(int __min_handles, int __min_clients, int __max_client_handles,
-							  int *__min_handles_old, int *__min_clients_old, int *__max_client_handles_old);
 extern int resmgr_unbind(resmgr_context_t *__ctp);
 extern int _resmgr_unbind(struct _msg_info_hdr *__rep);
 extern int _resmgr_detach_id(resmgr_context_t *__ctp, int __id, unsigned __flags);

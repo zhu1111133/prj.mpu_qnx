@@ -148,4 +148,12 @@ int smmu_mapping_add(struct smmu_object *__sop,
 			unsigned __flags, pid_t __pid, unsigned __num_entries,
 			const struct smmu_map_entry *__entries, _Uint64t __target);
 
+int smmu_mapping_add_without_invalid(struct smmu_object *__sop,
+			unsigned __flags, pid_t __pid, unsigned __num_entries,
+			const struct smmu_map_entry *__entries, _Uint64t __target);
+
+int smmu_mapping_invalid(struct smmu_object *__sop,
+			unsigned __flags, pid_t __pid, unsigned __num_entries,
+			const struct smmu_map_entry *__entries, _Uint64t __target);
+
 #endif

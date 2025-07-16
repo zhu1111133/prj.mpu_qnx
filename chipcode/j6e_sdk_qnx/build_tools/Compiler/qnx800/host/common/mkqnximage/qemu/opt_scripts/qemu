@@ -6,14 +6,14 @@ function validate()
 {
 	status=0
 	if [ "${OPT_ARCH}" = x86_64 ]; then
-		if ! check_dependency lib/dll/pci/pci_hw-Intel_x86.so "--type=qemu --arch=${OPT_ARCH} requires the \"PCI HW Module x86\" package"; then
+		if ! check_dependency lib/dll/pci/pci_hw-Intel_x86.so "--type=qemu --arch=${OPT_ARCH} requires the \"Connectivity - PCI HW Module x86\" package"; then
 			status=1
 		fi
-		if ! check_dependency lib/dll/devs-vtnet_pci.so '--type=qemu option requires the "Virtualization Drivers" package'; then
+		if ! check_dependency lib/dll/devs-vtnet_pci.so '--type=qemu option requires the "Networking - io-sock Virtio Drivers" package'; then
 			status=1
-		fi		
+		fi
 	elif [ "$OPT_ARCH" == "aarch64le" ]; then
-		if ! check_dependency lib/dll/devs-vtnet_mmio.so '--type=qemu option requires the "Virtualization Drivers" package'; then
+		if ! check_dependency lib/dll/devs-vtnet_mmio.so '--type=qemu option requires the "Networking - io-sock Virtio Drivers" package'; then
 			status=1
 		fi
 	fi

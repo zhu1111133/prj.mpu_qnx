@@ -28,7 +28,7 @@ function validate() {
             return 1
         fi
         if [ ! -e $QNX_TARGET/$OPT_ARCH/sbin/qfimd ]; then
-            echo '--qfim=yes requires the "Security - Framework for Integrity Measurement (QFIM)" package'
+            echo '--qfim=yes requires the "Internal - Security - Framework for Integrity Measurement (QFIM)" package'
             return 1
         fi
         ;;
@@ -67,7 +67,7 @@ EOF
 #############################################
 ### QFIM
 #############################################
-xbin/qfim=bin/qfim
+bin/qfim=bin/qfim
 EOF
 
         cat > output/option_files/slm.opt_qfim <<"EOF"

@@ -10,7 +10,7 @@ BASEVER, DATESTAMP, DEVPHASE, and REVISION are defined by the
 Makefile.  */
 
 #define version_string "12.2.0"
-#define pkgversion_string "(QNX8.0.0-r1743-21) "
+#define pkgversion_string "(QNX8.0.0-rc240b01981e3f0ff1a5e1d2c93b54b9300381e44-102) "
 
 /* This is the location of the online document giving instructions for
 reporting bugs.  If you distribute a modified version of GCC,

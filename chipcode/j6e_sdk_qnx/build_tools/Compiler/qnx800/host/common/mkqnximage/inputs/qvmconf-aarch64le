@@ -1,5 +1,5 @@
 hypervisor/guest/guest.conf = {
-system qnx-guest-1
+system mkqnximage-guest
 
 unsupported instruction ignore
 unsupported reference ignore
@@ -27,11 +27,9 @@ vdev virtio-net
         loc 0x1c0c0000
         intr gic:40
         peer /dev/vdevpeers/vp0
-        #Refer to documentation to choose an appropriate value here
-	    # Use 0 here to work around an issue with io-pkt's bridge interface
-        peerfeats 0
+        peerfeats 0x0382
 	    #Name required for virtio-net
-        name p2p
+        name network
 
 vdev virtio-blk
         loc 0x1c0d0000

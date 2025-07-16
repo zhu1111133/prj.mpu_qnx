@@ -15,11 +15,10 @@ function help()
     brief
     if [ -n "$HAVE_QVM" ]; then
         cat <<EOF
-    Set to the path of a mkqnximage directory (like the one you're probably in now) containing
-    a guest OS to include.  If you want to include some other type of image, you'll have to
-    add it yourself by updating local/data_files.custom though this might be a useful way to
-    get started.  You'll likely need to increase the size of the data partition with the
-    --data_size option if you use this.
+    Set to the path of a mkqnximage directory (like the one you're probably in
+    now) containing a guest OS to include.  If you want to include some other
+    type of image, you'll have to add it yourself by updating
+    local/data_files.custom though this might be a useful way to get started.
 
     This option is ignored if qvm option is no.
 EOF
@@ -46,14 +45,14 @@ hypervisor/guest/ifs.bin=__OPT_GUEST__/output/ifs.bin
 hypervisor/guest/disk-qvm=__OPT_GUEST__/output/disk-qvm
 [perms=555] /hypervisor/start_guest = {
 #!/bin/sh
-echo "Setting up block devices for guest"
-devb-loopback loopback blksz=512,prefix=qvmdisk,fd=/data/hypervisor/guest/disk-qvm
+if [ ! -e /dev/qvmdisk0 ]; then
+   echo "Setting up block devices for guest"
+   devb-loopback loopback blksz=512,prefix=qvmdisk,fd=/data/hypervisor/guest/disk-qvm
 
-echo "Setting up networking devices for guest"
-mount -T io-pkt -o peer=/dev/qvm/qnx-guest/p2p,bind=/dev/vdevpeers/vp0 devnp-vdevpeer-net.so
-ifconfig vp0 up
-ifconfig bridge0 create
-brconfig bridge0 add __NETDEVICE__ up add vp0 up
+   echo "Setting up networking devices for guest"
+   ifconfig vp0 create 192.168.10.1/24 up
+   vpctl vp0 peer=/dev/qvm/mkqnximage-guest/network bind=/dev/vdevpeers/vp0
+fi
 qvm__SAFETY__ @/data/hypervisor/guest/guest.conf
 }
 EOF

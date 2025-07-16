@@ -98,8 +98,3 @@ extern PANEL_EXPORT(void)    NCURSES_SP_NAME(update_panels) (SCREEN*);
 #endif /* NCURSES_PANEL_H_incl */
 
 /* end of panel.h */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/dist/panel/panel.h $ $Rev: 4090 $")
-#endif

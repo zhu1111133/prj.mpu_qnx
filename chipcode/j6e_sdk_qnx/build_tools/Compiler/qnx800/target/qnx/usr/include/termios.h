@@ -287,6 +287,7 @@ extern speed_t cfgetispeed(const struct termios * __termios_p);
 extern speed_t cfgetospeed(const struct termios * __termios_p);
 extern int     cfsetispeed(struct termios * __termios_p, speed_t __speed);
 extern int     cfsetospeed(struct termios * __termios_p, speed_t __speed);
+extern int     cfsetspeed(struct termios * __termios_p, speed_t __speed);
 extern int     tcdrain(int __fildes);
 extern int     tcflow(int __fildes, int __action);
 extern int     tcflush(int __fildes, int __queue_selector);

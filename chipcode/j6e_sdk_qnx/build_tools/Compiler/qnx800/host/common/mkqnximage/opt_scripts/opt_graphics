@@ -24,7 +24,7 @@ function validate() {
             if ! check_dependency sbin/screen '--graphics=yes requires the "Screen Base Graphics" package'; then
                 status=1
             fi
-            if ! check_dependency bin/screencmd '--graphics=yes requires the "Screen Utilities" package'; then
+            if ! check_dependency bin/screencmd '--graphics=yes requires the "Screen Base Graphics" package'; then
                 status=1
             fi
         fi
@@ -52,18 +52,18 @@ function configure()
 ######################################################
 [perms=0444] fonts=usr/share/fonts
 [perms=0444] etc/fontconfig/fonts.conf=${TOOL_DIR}/inputs/fonts.conf
-xbin/fc-cache=bin/fc-cache
+bin/fc-cache=bin/fc-cache
 
 ######################################################
 ### Graphics - Screen
 ######################################################
-/xbin/screen=sbin/screen
-/xbin/screencmd=bin/screencmd
-/xbin/screeninfo=bin/screeninfo
-/xbin/hidview=sbin/hidview
+/bin/screen=sbin/screen
+/bin/screencmd=bin/screencmd
+/bin/screeninfo=bin/screeninfo
+/bin/hidview=sbin/hidview
 
-/xbin/gles2-gears=usr/bin/gles2-gears
-/xbin/sw-vsync=usr/bin/sw-vsync
+/bin/gles2-gears=usr/bin/gles2-gears
+/bin/sw-vsync=usr/bin/sw-vsync
 
 ########################################
 ## libraries
@@ -117,7 +117,7 @@ xbin/fc-cache=bin/fc-cache
 /lib/dll/devh-ps2ser.so=lib/dll/devh-ps2ser.so
 /lib/dll/devh-ps2ser-vm.so=lib/dll/devh-ps2ser-vm.so
 /lib/libvmmouse.so.1=lib/libvmmouse.so.1
-/xbin/io-hid=sbin/io-hid
+/bin/io-hid=sbin/io-hid
 /graphics/keyboard/en_US_101.kbd=usr/share/keyboard/en_US_101.kbd
 
 #if defined(__GRAPHICS_VMWGFX_DRM__)

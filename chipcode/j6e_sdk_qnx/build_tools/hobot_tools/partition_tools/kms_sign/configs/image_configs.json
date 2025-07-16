@@ -24,8 +24,8 @@
             "bl31_r.img"
         ],
         "optee": [
-            "optee/debug/tee-pager_v2.bin",
-            "optee/debug/tee-pager_v2.img.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.img.bin",
             "0xA2000000",
             "1",
             "0",
@@ -35,8 +35,8 @@
             "optee.img"
         ],
         "optee_r": [
-            "optee/debug/tee-pager_v2.bin",
-            "optee/debug/tee-pager_v2.img.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.img.bin",
             "0xA2000000",
             "1",
             "0",
@@ -137,8 +137,8 @@
             "bl31_r.img"
         ],
         "optee": [
-            "optee/debug/tee-pager_v2.bin",
-            "optee/debug/tee-pager_v2.img.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.img.bin",
             "0xA2000000",
             "1",
             "0",
@@ -148,8 +148,8 @@
             "optee.img"
         ],
         "optee_r": [
-            "optee/debug/tee-pager_v2.bin",
-            "optee/debug/tee-pager_v2.img.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.bin",
+            "optee/${RB_BUILD_TYPE}/tee-pager_v2.img.bin",
             "0xA2000000",
             "1",
             "0",
@@ -214,7 +214,7 @@
             "62914560",
             "SHA256_RSA4096",
             "vbmeta.img",
-            "../keys/jetour/spl_series.pubkey.pem"
+            "../keys/zeekr/spl_series.pubkey.pem"
         ],
         "vbmeta_r": [
             "boot",
@@ -222,7 +222,7 @@
             "59768832",
             "SHA256_RSA4096",
             "vbmeta_r.img",
-            "../keys/jetour/spl_series.pubkey.pem"
+            "../keys/zeekr/spl_series.pubkey.pem"
         ]
     }
 }

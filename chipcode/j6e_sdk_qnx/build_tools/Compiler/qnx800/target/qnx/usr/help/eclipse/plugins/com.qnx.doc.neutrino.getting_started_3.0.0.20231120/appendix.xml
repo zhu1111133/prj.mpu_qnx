@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<?NLS TYPE="org.eclipse.help.toc"?>
-<toc label="Getting Started with the QNX Neutrino" topic="topic/examples.html"><topic label="Sample Programs" href="topic/examples.html"><topic label="atoz.c" href="topic/examples_atoz.c.html"/><topic label="time1.c" href="topic/examples_time1.c.html"/><topic label="tp1.c" href="topic/examples_tp1.c.html"/><topic label="tt1.c" href="topic/examples_tt1.c.html"/></topic><topic label="Glossary" href="topic/s3_glossary.html"/></toc>

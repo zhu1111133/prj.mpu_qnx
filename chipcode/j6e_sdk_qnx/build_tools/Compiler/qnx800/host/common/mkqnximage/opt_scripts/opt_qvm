@@ -47,12 +47,19 @@ function configure()
 {
     rm -f output/option_files/*.opt_qvm
     if [ "$OPT_QVM" = yes ]; then
+		cat >output/option_files/options.opt_qvm <<EOF
+STARTUP_OPTIONS="-Q enable"
+EOF
+		cat >output/option_files/definitions.opt_qvm <<EOF
+#define __IOSOCK_QVM_OPTIONS__ -m vdevpeer-net
+EOF
         cat >output/option_files/system_files.opt_qvm <<EOF
 #############################################
 ### Hypervisor  --qvm=yes
 #############################################
-/xbin/qvm-check=bin/qvm-check
-/xbin/qvm__SAFETY__=sbin/qvm__SAFETY__
+/bin/qvm-check=bin/qvm-check
+/bin/qvm__SAFETY__=sbin/qvm__SAFETY__
+/bin/vpctl=sbin/vpctl
 #if defined(OPT_ARCH_x86_64)
 /lib/dll/vdev-8259__SAFETY__.so=lib/dll/vdev-8259__SAFETY__.so
 /lib/dll/vdev-hpet__SAFETY__.so=lib/dll/vdev-hpet__SAFETY__.so
@@ -74,7 +81,7 @@ function configure()
 /lib/dll/vdev-virtio-blk__SAFETY__.so=lib/dll/vdev-virtio-blk__SAFETY__.so
 /lib/dll/vdev-virtio-console__SAFETY__.so=lib/dll/vdev-virtio-console__SAFETY__.so
 /lib/dll/vdev-virtio-net__SAFETY__.so=lib/dll/vdev-virtio-net__SAFETY__.so
-/lib/dll/devnp-vdevpeer-net.so=lib/dll/devnp-vdevpeer-net.so
+/lib/dll/mods-vdevpeer-net.so=lib/dll/mods-vdevpeer-net.so
 /lib/libfdt.so=usr/lib/libfdt.so
 EOF
     fi

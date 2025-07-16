@@ -132,6 +132,8 @@ extern char *_strupr(char *__string);
 
 extern int straddstr(const char *__str, int __len, char **__pbuf, size_t *__pmaxbuf);
 extern errno_t memset_s(void *v, rsize_t smax, int c, rsize_t n);
+extern void *memmem(void const *__buf, size_t __buflen,
+                    void const *__pattern, size_t __patternlen);
 
 #endif
 

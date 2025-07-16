@@ -1523,8 +1523,3 @@ SOFTWARE.
 #define Pk_lefttack                                    0xbdc
 #define Pk_righttack                                   0xbfc
 #endif /* Pk_APL */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/PkKeyDef.h $ $Rev: 811496 $")
-#endif

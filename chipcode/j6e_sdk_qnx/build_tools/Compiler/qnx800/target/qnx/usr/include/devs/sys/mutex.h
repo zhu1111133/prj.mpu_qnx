@@ -359,12 +359,14 @@ void	thread_unlock_(struct thread *, const char *, int);
 
 #define __mtx_lock(mp, tid, opts, file, line) do {			\
 	int ret;							\
-	ret = pthread_mutex_lock(&(mp)->mtx_plock);			\
-	if (ret != EOK) {						\
-		PTHREAD_PANIC("__mtx_lock(pthread_mutex_lock): %d",	\
-		      ret, file, line);					\
+	if (!SCHEDULER_STOPPED()) {					\
+		ret = pthread_mutex_lock(&(mp)->mtx_plock);		\
+		if (ret != EOK) {					\
+			PTHREAD_PANIC("__mtx_lock(pthread_mutex_lock): %d", \
+			    ret, file, line);				\
+		}							\
+		TD_LOCKS_INC(curthread);				\
 	}								\
-	TD_LOCKS_INC(curthread);					\
 } while (0)
 #endif /* __QNXNTO__ */
 
@@ -430,25 +432,31 @@ void	thread_unlock_(struct thread *, const char *, int);
 #else /* !__QNXNTO__ */
 #define __mtx_lock_spin(mp, tid, opts, file, line) do {			\
 	int ret;							\
-	ret = pthread_mutex_lock(&(mp)->mtx_plock);			\
-	if (ret != EOK) {						\
-		PTHREAD_PANIC("__mtx_lock_spin(pthread_mutex_lock): %d",\
-		      ret, file, line);					\
+	if (!SCHEDULER_STOPPED()) {					\
+		ret = pthread_mutex_lock(&(mp)->mtx_plock);		\
+		if (ret != EOK) {					\
+			PTHREAD_PANIC("__mtx_lock_spin(pthread_mutex_lock): %d", \
+			    ret, file, line);				\
+		}							\
 	}								\
 } while (0)
 #define __mtx_trylock_spin(mp, tid, opts, file, line) __extension__  ({	\
 	int ret;							\
-	ret = pthread_mutex_trylock(&(mp)->mtx_plock);			\
-	/* FBSD locks return 1 when successfully locked */		\
-	/* pthread_mutex_trylock returns EOK(zero) */			\
-	/* invert return code */					\
-	if (ret == EOK) {						\
-		ret = 1; /* Locked */					\
-	} else if (ret == EBUSY) {					\
-		ret = 0; /* Busy */					\
+	if (!SCHEDULER_STOPPED()) {					\
+		ret = pthread_mutex_trylock(&(mp)->mtx_plock);		\
+		/* FBSD locks return 1 when successfully locked */	\
+		/* pthread_mutex_trylock returns EOK(zero) */		\
+		/* invert return code */				\
+		if (ret == EOK) {					\
+			ret = 1; /* Locked */				\
+		} else if (ret == EBUSY) {				\
+			ret = 0; /* Busy */				\
+		} else {						\
+			PTHREAD_PANIC("__mtx_trylock_spin(pthread_mutex_trylock): %d", \
+			    ret, file, line);				\
+		}							\
 	} else {							\
-		PTHREAD_PANIC("__mtx_trylock_spin(pthread_mutex_trylock): %d",\
-		      ret, file, line);					\
+		ret = 1;						\
 	}								\
 	ret;								\
 })
@@ -466,12 +474,14 @@ void	thread_unlock_(struct thread *, const char *, int);
 #else /* !__QNXNTO__ */
 #define __mtx_unlock(mp, tid, opts, file, line) do {			\
 	int ret;							\
-	ret = pthread_mutex_unlock(&(mp)->mtx_plock);			\
-	if (ret != EOK) {						\
-		PTHREAD_PANIC("__mtx_unlock(pthread_mutex_unlock): %d",	\
-		      ret, file, line);					\
+	if (!SCHEDULER_STOPPED()) {					\
+		ret = pthread_mutex_unlock(&(mp)->mtx_plock);		\
+		if (ret != EOK) {					\
+			PTHREAD_PANIC("__mtx_unlock(pthread_mutex_unlock): %d",	\
+			    ret, file, line);				\
+		}							\
+		TD_LOCKS_DEC(curthread);				\
 	}								\
-	TD_LOCKS_DEC(curthread);					\
 } while (0)
 #endif /* __QNXNTO__ */
 
@@ -510,10 +520,12 @@ void	thread_unlock_(struct thread *, const char *, int);
 #else /* !__QNXNTO__ */
 #define __mtx_unlock_spin(mp) do {					\
 	int ret;							\
-	ret = pthread_mutex_unlock(&(mp)->mtx_plock);			\
-	if (ret != EOK) {						\
-		PTHREAD_PANIC("__mtx_unlock_spin(pthread_mutex_unlock): %d",\
-		      ret, LOCK_FILE, LOCK_LINE);			\
+	if (!SCHEDULER_STOPPED()) {					\
+		ret = pthread_mutex_unlock(&(mp)->mtx_plock);		\
+		if (ret != EOK) {					\
+			PTHREAD_PANIC("__mtx_unlock_spin(pthread_mutex_unlock): %d", \
+			    ret, LOCK_FILE, LOCK_LINE);			\
+		}							\
 	}								\
 } while (0)
 #endif /* __QNXNTO__ */
@@ -748,5 +760,5 @@ struct mtx_args {
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/mutex.h $ $Rev: 4616 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/mutex.h $ $Rev: 4774 $")
 #endif

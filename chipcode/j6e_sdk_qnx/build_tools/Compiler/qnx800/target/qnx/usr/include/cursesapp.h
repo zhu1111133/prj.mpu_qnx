@@ -189,8 +189,3 @@ public:
 };
 
 #endif /* NCURSES_CURSESAPP_H_incl */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/dist/c++/cursesapp.h $ $Rev: 4090 $")
-#endif

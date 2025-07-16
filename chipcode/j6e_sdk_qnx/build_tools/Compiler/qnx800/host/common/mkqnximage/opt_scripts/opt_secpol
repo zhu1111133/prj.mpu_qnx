@@ -33,7 +33,7 @@ function validate() {
         exit 1
     fi
     if [ "$OPT_SECPOL" != "no" -a ! -e $QNX_TARGET/$OPT_ARCH/bin/secpolgenerate ]; then
-        echo '--secpol option requires the "Security policy support" package'
+        echo '--secpol option requires the "Security - Security Policy - Support" package'
         exit 1
     fi
     exit 0
@@ -94,7 +94,7 @@ expandfs.sh
 EOF
 
     cat >>$SECPOLGEN_FILE2 <<EOF
-mount -t qnx6 -r __DATA_PART__ /data
+mount -t qnx6 -r __DATA_PART__ __DATA_MOUNT_PT__
 slay slogger2
 
 secpolgenerate -vl -t 100 -S /data/var/secpol/secpol.bin -c /data/var/secpol/config -s /data/var/secpol/saved-state
@@ -136,10 +136,10 @@ EOF
 #############################################
 # Note permissions are deliberately generous.  Secpolgenerate is intended only
 # for development systems and configuration should be easily changed
-[gid=0 uid=0 dperms=777 type=dir] /var/secpol
+[gid=0 uid=0 dperms=777 type=dir] var/secpol
 
 # If using secpolgenerate, we want to include a config file on a writable partition
-[gid=0 uid=0 dperms=666] /var/secpol/config {
+[gid=0 uid=0 dperms=666] var/secpol/config {
 $default_restrict
 option deny_read_exec
 #if ! defined(OPT_ABLELOCK_yes)
@@ -151,7 +151,7 @@ ability path_trust protect
 type console_t unrestricted
 }
 
-[gid=0 uid=0 dperms=666] /var/secpol/saved-state = output/build/saved-state
+[gid=0 uid=0 dperms=666] var/secpol/saved-state = output/build/saved-state
 EOF
 }
 
@@ -197,7 +197,7 @@ function configure_rootish_user()
 #define __ROOTISH_ID__       1001
 #define __PRE_ROOTISH_ID__   1002
 EOF
-    
+
     cat >>output/option_files/data_files.opt_secpol <<EOF
 [uid=__PRE_ROOTISH_ID__ gid=__PRE_ROOTISH_ID__ perms=600 dperms=700]
 [type=dir acl=u:__SSHD_ID__:x] home/prerootish
@@ -220,8 +220,8 @@ EOF
     # creates a process with an intermediate UID that is then switched to the real
     # one (the second entry) by secpollaunch.
     cat >>output/option_files/passwd_file.opt_secpol <<EOF
-rootish:x:__PRE_ROOTISH_ID__:__PRE_ROOTISH_ID__:Pre-Rootish:/data/home/prerootish:/system/xbin/splsh
-rootish:x:__ROOTISH_ID__:__ROOTISH_ID__:Rootish:/data/home/rootish:/system/xbin/false
+rootish:x:__PRE_ROOTISH_ID__:__PRE_ROOTISH_ID__:Pre-Rootish:/data/home/prerootish:/system/bin/splsh
+rootish:x:__ROOTISH_ID__:__ROOTISH_ID__:Rootish:/data/home/rootish:/system/bin/false
 EOF
     mkshadow -u rootish -p rootish -o output/option_files/shadow_file.opt_secpol
 }
@@ -232,8 +232,8 @@ function configure_launcher()
     cat >>output/option_files/system_files.opt_secpol <<EOF
 [type=link] launcher/pidin = __IFS_PATH__/secpollaunch
 # Something to act as the shell for rootish. It has a different name
-[type=link] xbin/splsh = __IFS_PATH__/secpollaunch
-[perms=555] xbin/rootish_allowed = {
+[type=link] bin/splsh = __IFS_PATH__/secpollaunch
+[perms=555] bin/rootish_allowed = {
 #!/bin/sh
 # This script controls the ability for rootish to log in. This version simply
 # looks for the existence of a file. A real one might check some token that can
@@ -255,13 +255,13 @@ EOF
     cat >>output/option_files/ifs_files.opt_secpol <<EOF
 secpollaunch-rootish_t.cfg = {
 [pidin]
-    cmd = /system/xbin/pidin %*
+    cmd = /system/bin/pidin %*
     type = rootish_pidin_t
 }
 secpollaunch-pre_rootish_t.cfg = {
 [global]
     type = rootish_t
-    launch_if = cmd /system/xbin/rootish_allowed
+    launch_if = cmd /system/bin/rootish_allowed
     dir = /data/home/rootish
     creds = __ROOTISH_ID__:__ROOTISH_ID__
     set_env = HOME=/data/home/rootish USER=rootish LOGNAME=rootish
@@ -320,7 +320,7 @@ function configure()
     fi
 
     configure_pam
-    
+
     exit 0
 }
 

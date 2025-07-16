@@ -62,7 +62,7 @@ typedef __OFF64_T   off64_t;
 
 #define BUFSIZ          1024        /*  Default buffer size                 */
 #define _NFILES         16          /*  minimum guaranteed open files       */
-#define FILENAME_MAX    255
+#define FILENAME_MAX    __PATH_MAX  /*  size of array needed to hold longest file name string */
 
 #define _IOFBF      0   /* full buffering */
 #define _IOLBF      1   /* line buffering */

@@ -96,10 +96,24 @@ struct pollfd {
 #define	INFTIM		-1
 #endif
 
+#if defined(__TIMESPEC)
+__TIMESPEC;
+#undef __TIMESPEC
+#endif
+
+#if defined(__SIGSET_T)
+typedef __SIGSET_T  sigset_t;
+#undef __SIGSET_T
+#endif
+
+
 #ifndef _KERNEL
 
 __BEGIN_DECLS
 int	poll __P((struct pollfd *, nfds_t, int));
+int ppoll(struct pollfd fds[], nfds_t nfds,
+	   const struct	timespec * __restrict timeout,
+	   const sigset_t * __restrict newsigmask);
 __END_DECLS
 
 #endif /* _KERNEL */

@@ -317,5 +317,5 @@ enum img_value_type {
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/trunk/lib/img/lib/public/img/img.h $ $Rev: 844835 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/release/lib/img/lib/public/img/img.h $ $Rev: 844835 $")
 #endif

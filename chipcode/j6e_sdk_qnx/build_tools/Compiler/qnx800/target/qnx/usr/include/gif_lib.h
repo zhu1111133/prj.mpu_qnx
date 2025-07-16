@@ -304,5 +304,5 @@ extern void GifDrawBoxedText8x8(SavedImage *Image,
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/trunk/lib/gif/giflib-5.2.1/public/gif_lib.h $ $Rev: 927928 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/release/lib/gif/giflib-5.2.1/public/gif_lib.h $ $Rev: 927928 $")
 #endif

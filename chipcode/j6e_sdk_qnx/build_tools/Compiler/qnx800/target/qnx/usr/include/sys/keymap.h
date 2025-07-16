@@ -150,8 +150,3 @@ int kmap_get_kmap_data_by_number(int nKbd, p_kmap_data * ppData);
 int kmap_get_active_switcher();
 
 #endif /* __KEYMAP_H_INCLUDED                                                       */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/keymap.h $ $Rev: 811496 $")
-#endif
