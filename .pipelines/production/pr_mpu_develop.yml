@@ -98,7 +98,6 @@ stages:
           - script: |
               .devcontainer/initialize-command.sh
               docker compose build --pull build-env
-              docker compose run --rm build-env ".devcontainer/post-start-command.sh"
             displayName: Start Docker container
             env:
               ARTIFACTORY_TOKEN: $(technical-user-token-bdc-artifactory)
@@ -109,7 +108,7 @@ stages:
           - script: |
               echo "Starting the build process..."
               # ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
+              docker compose run build-env "./build.sh -P jetour_qnx"
             displayName: 'Execute build script'
 
           - script: |
@@ -139,3 +138,9 @@ stages:
               path: '$(Build.ArtifactStagingDirectory)/output.tar.gz'
               artifact: 'BuildOutput'
             displayName: 'Publish build artifact'
+
+          # Stop and remove the container using docker compose
+          - script: |
+              docker compose -f $(Build.SourcesDirectory)/docker-compose.yml down
+            displayName: 'Stop and remove Docker container'
+            condition: always()

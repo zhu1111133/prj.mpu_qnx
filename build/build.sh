@@ -1,5 +1,8 @@
 #!/bin/bash
 set -e
+
+source ${ROOT_PATH}/.devcontainer/post-start-command.sh
+
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
