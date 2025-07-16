@@ -98,7 +98,7 @@ stages:
           - script: |
               .devcontainer/initialize-command.sh
               docker compose build --pull build-env
-              docker compose run --rm dev-env ".devcontainer/post-start-command.sh"
+              docker compose run --rm build-env ".devcontainer/post-start-command.sh"
             displayName: Start Docker container
             env:
               ARTIFACTORY_TOKEN: $(technical-user-token-bdc-artifactory)
