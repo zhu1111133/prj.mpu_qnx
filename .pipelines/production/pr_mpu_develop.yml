@@ -86,6 +86,17 @@ stages:
               echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
               echo "$(technical-user-token-bdc-artifactory)" | docker login artifactory.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
             displayName: "Docker registry login"
+          
+          - script: |
+              .devcontainer/initialize-command.sh
+              docker compose build --pull dev-env
+              docker compose run --rm dev-env ".devcontainer/post-start-command.sh"
+            displayName: Start Docker container
+            env:
+              ARTIFACTORY_TOKEN: $(technical-user-token-bdc-artifactory)
+              ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory)
+              ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+              USER: $(technical-user-name)
 
           - script: |
               echo "Download license file"
