@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -321,6 +321,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -371,14 +378,25 @@
   <section id="system-dts">
 <h1 id="j6-bringup-board-configure-kernel-dts-config--page-root"><span class="section-number">1.5. </span>System dts的定义和适配<a class="headerlink" href="#j6-bringup-board-configure-kernel-dts-config--page-root" title="Link to this heading">¶</a></h1>
 <p>$TOPDIR/hbbin/qnxdts/hobot-j6e-soc.dtsi为我们对j6芯片的基本配置，可引用后对有需要的部分进行修改，可以参考已有单板，如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/dts-v1/<span class="p">;</span>
-<span class="c1">#include "hobot-j6e-soc.dtsi"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>/dts-v1/<span class="p">;</span>
 
-...
+<span class="w">    </span><span class="c1">#include "hobot-j6e-soc.dtsi"</span>
+
+<span class="w">    </span>...
+<span class="p">&amp;</span>video_port0<span class="o">{</span>
+<span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">    </span>io-ext-reset-hog<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>gpio-hog<span class="p">;</span>
+<span class="w">        </span><span class="nv">gpios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>GPIO_ACTIVE_HIGH&gt;<span class="p">;</span>
+<span class="w">        </span>output-high<span class="p">;</span>
+<span class="w">        </span>line-name<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"io-ext-reset"</span><span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+
 /<span class="w"> </span><span class="o">{</span>
-<span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6e-matrixA"</span><span class="p">;</span>
-<span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Horizon Robotics J6E MatrixA Development Board"</span><span class="p">;</span>
-...
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6e-matrix"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Horizon Robotics J6E Matrix Development Board"</span><span class="p">;</span>
+<span class="w">  </span>...
 </pre></div>
 </div>
 </section>

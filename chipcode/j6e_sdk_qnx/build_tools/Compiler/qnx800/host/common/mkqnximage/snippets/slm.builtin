@@ -132,7 +132,7 @@
 
   <SLM:component name="ssh">
     <SLM:depend>network-init</SLM:depend>
-    <SLM:command launch="pathname">/system/xbin/sshd</SLM:command>
+    <SLM:command launch="pathname">/system/bin/sshd</SLM:command>
     <SLM:args>-f /system/etc/ssh/sshd_config -D</SLM:args>
     SLMTYPE_P(ssh_t)
   </SLM:component>

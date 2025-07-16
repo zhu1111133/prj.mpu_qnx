@@ -189,6 +189,8 @@ static inline _Uint64t __timespec2nsec(const struct timespec *const __ts)
 }
 # define timespec2nsec(__ts) __timespec2nsec((__ts))
 # define TIMESPEC_VALID(__ts) (((__ts)->tv_nsec >= 0) && ((__ts)->tv_nsec < 1000000000L))
+
+extern void timespecadd(__const struct timespec *a, __const struct timespec *b, struct timespec *result);
 #endif
 
 struct  tm {

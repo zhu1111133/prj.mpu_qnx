@@ -42,15 +42,16 @@ Picocom
 ssh控制台使用
 ----------------
 
-板上系统默认开启ssh服务，需要配置网络，用ssh工具登录。
+板上系统需要开启ssh服务和配置网络，用ssh工具登录。
 
-如果需要配置网络可以参考下面的操作：
+开启ssh服务和配置网络可以参考下面的操作：
 
 .. code:: shell
 
         ifconfig dwceqos1 inet XX.XX.XX.XX netmask xxx.xxx.xxx.xxx   # 设置IP和掩码
         ifconfig dwceqos1 ether xx.xx.xx.xx.xx.xx                    # 设置mac地址
         route add default xx.xx.xx.xx                                # 设置网关
+        start_sshd                                                   # 启动sshd服务
 
 板上查看ip地址：
 

@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -490,6 +490,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -616,7 +623,7 @@
             
   <section id="id1">
 <h1 id="j6-media-debug-camera-development-j6-media-debug-camera-deverlopment-sensor-guide-bringup--page-root"><span class="section-number">1.4.4. </span>模组点亮<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-deverlopment-sensor-guide-bringup--page-root" title="Link to this heading">¶</a></h1>
-<p>上述都为Sensor点亮接入的前期准备，本节则为接入调试的具体实操。</p>
+<p>上述章节都为Sensor点亮接入的前期准备，本节则为接入调试的具体实操。</p>
 <p>本节的目标为点亮接入一颗新模组，调试并取得正确的RAW/YUV图，具体如下。</p>
 <p>假定新模组名为 <strong>demoSnr</strong> ，即需实现一个新的驱动库: <strong>libdemoSnr.so</strong>。</p>
 <p>如果新模组要用解串器 <strong>demoDes</strong> ，还需实现一个新的DES库: <strong>libdemoDes.so</strong>。</p>
@@ -673,14 +680,14 @@
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>下文中默认以Matrix6E/M上RX0(I2C0)上接入Camera为例进行，实际请根据硬件做相应配置，主要影响的配项:</p>
-<p><strong>RX</strong> 号配置: cam json中: CIM json中**rx_index**。</p>
-<p><strong>DES内Link</strong> 号配置: cam json中: port_#下的deserial_port及CIM json中**vc_index**。</p>
+<p><strong>RX</strong> 号配置: cam json中: CIM json中 <strong>rx_index</strong>。</p>
+<p><strong>DES内Link</strong> 号配置: cam json中: port_#下的deserial_port及CIM json中 <strong>vc_index</strong>。</p>
 </div>
 <p><strong>GPIO连接与状态</strong></p>
 <p>DES与J6之间有GPIO连接，在调试前需确认部分GPIO的状态，如下：</p>
 <p>DES的 <strong>PWDNB</strong>: 需要输出1，使其工作。</p>
 <p>POC的 <strong>EN</strong> (若有): 需要输出1，使Sensor有供电。</p>
-<p>J6上各GPIO对应的索引请参考GPIO相关描述文档。</p>
+<p>J6上各GPIO对应的索引根据实际硬件连接确认。</p>
 <p>可通过命令操作GPIO：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 输出GPIO: GPIO456=1</span>
  <span class="n">root</span><span class="nd">@hobot</span><span class="p">:</span><span class="o">/</span><span class="c1"># gpio_debug -g 456 0 1</span>
@@ -1103,7 +1110,7 @@ uint8_t demoDes_demoSer_stream_on[] = {
 <p class="admonition-title">备注</p>
 <p>上述仅为伪代码，实际配置可从上述供应商处获得，或参考SerDes厂家提供的Demo配置及数据手册进行配置。</p>
 </div>
-<p>关于SerDes的配置，不在本文档中详细描述，请参考现有sensor库实现与SerDes手册文档。.</p>
+<p>关于SerDes的配置，不在本文档中详细描述，请参考现有sensor库实现与SerDes手册文档。</p>
 </section>
 </section>
 <section id="id7">
@@ -1425,7 +1432,7 @@ uint8_t demoDes_demoSer_stream_on[] = {
 <blockquote>
 <div><ul class="simple">
 <li><p>sensor库只需下发该机制定义的配置结构(tuning_data)。</p></li>
-<li><p>可参考的实现有: ar0820std,ar0233std.</p></li>
+<li><p>可参考的实现有: ar0820std,ar0233std。</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -2135,7 +2142,7 @@ EOF
 <li><p>src/sensor/demoSnr/inc/demoSnr_setting.h</p></li>
 <li><p>src/sensor/demoSnr/demoSnr_utility.c</p></li>
 </ul>
-<p>其中.h文件中存放的是配置序列，而.c文件则为sensor库的实现及对使用配置进行实际配置的实现，此处需要根据上述准备好的实际sensor与serdes配置填充到对应的配置数组中，之后再.c对应API实现中使用配置。</p>
+<p>其中.h文件中存放的是配置序列，而.c文件则为sensor库的实现及对使用配置进行实际配置的实现，此处需要根据上述准备好的实际sensor与serdes配置填充到对应的配置数组中，之后在.c对应API实现中使用配置。</p>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>上述示例中将配置以uint32_t数组形式存放，再使用vin_write_array()函数去写入。</p>
@@ -2340,9 +2347,7 @@ EOF
 </section>
 <section id="vpm-config-json">
 <h3 id="vpm-config-json"><span class="section-number">1.4.4.4.2. </span>vpm_config.json<a class="headerlink" href="#vpm-config-json" title="Link to this heading">¶</a></h3>
-<blockquote>
-<div><p>此处不赘述，其内配置主要关注以下参数。</p>
-</div></blockquote>
+<p>此处不赘述，其内配置主要关注以下参数。</p>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>使用不同的RX接入，则对应RX的配置:</p>
@@ -2655,8 +2660,8 @@ EOF
 <section id="isp">
 <h3 id="isp"><span class="section-number">1.4.4.6.4. </span>ISP状态查看<a class="headerlink" href="#isp" title="Link to this heading">¶</a></h3>
 <p>对于接入有使用ISP设备的场景，可通过ISP状态查看确认Sensor接入是否正常。</p>
-<p>ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当前配置与运行状态:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ISP0状态查看: 8个pipe</span>
+<p>ISP0及ISP1提供有运行状态查看节点，用于调试使用，可查看当前配置与运行状态：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ISP0状态查看: 12个slot</span>
 
 <span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">hb_isp</span>
 
@@ -2673,7 +2678,7 @@ EOF
 </div>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
-<p>每个ISP有12个ctx，在vmp_config.json内配置ctx_id使用，与CIM有一定对应关系:</p>
+<p>每个ISP有12个ctx，在vmp_config.json内配置ctx_id使用，与CIM有一定对应关系：</p>
 <p>0~3 – CIM的online的通路，由CIM配置中的isp_ch0~isp_ch3选通，并由VPM配置选用。</p>
 <p>4~11 – CIM的offline通路，由VPM配置 上的ctx_id选用。</p>
 </div>
@@ -2681,8 +2686,8 @@ EOF
 <section id="fps">
 <h3 id="fps"><span class="section-number">1.4.4.6.5. </span>帧率FPS统计<a class="headerlink" href="#fps" title="Link to this heading">¶</a></h3>
 <p>图像数据流从SENSOR输出到内部VPS，各设备节点上都提供有帧率统计功能。</p>
-<p>对于SENSOR接入调试，主要关注CIM的帧率信息:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 帧率信息:</span>
+<p>对于SENSOR接入调试，主要关注CIM的帧率信息：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 帧率信息：</span>
 
 <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">class</span><span class="o">/</span><span class="n">vps</span><span class="o">/</span><span class="n">flow</span><span class="o">/</span><span class="n">fps</span>
 </pre></div>
@@ -2752,7 +2757,7 @@ EOF
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>对于已运行过的程序，其log信息会自动保存如下目录，可供查历史问题使用:</p>
-<p>/tmp/slogger2/</p>
+<p>/log/usr/</p>
 </div>
 </section>
 <section id="id16">

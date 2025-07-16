@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -413,6 +413,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -483,8 +490,7 @@
 <li><p>config_index</p></li>
 <li><p>extra_mode</p></li>
 </ul>
-<p>在主架构中，只定义了该2个配置项可通过json解析获取，并直接传递给sensor库使用，此处std驱动库对其定义进行了约束。期望后续模组点亮可按标准化实现，以降低学习使用与沟通成本，详见 <a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#sensore-lib-realization"><span class="std std-ref">统一Sensor库实现</span></a> 。</p>
-<hr class="docutils"/>
+<p>在主架构中，只定义了以上两个配置项可通过json解析获取，并直接传递给sensor库使用，此处std驱动库对其定义进行了约束。期望后续模组点亮可按标准化实现，以降低学习使用与沟通成本，详见 <a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#sensore-lib-realization"><span class="std std-ref">统一Sensor库实现</span></a> 。</p>
 <p>在系统测试目录内置了部分默认配置，用于camera接入测试直接使用，该配置可直接运行使用，供测试参考，详见: <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample.html"><span class="doc">camera sample</span></a>。
 默认case参考</p>
 <p>对于非std的驱动库，其配置字段 config_index 与 extra_mode 为差异化设计，继承原驱动使用时可参考如下配置说明:</p>
@@ -535,7 +541,7 @@
 <p><img alt="image30" src="../../_images/image31.jpeg"/></p>
 <p>注意事项:</p>
 <ul class="simple">
-<li><p>无serdes的loopback: J6上无对应场景，可忽略。</p></li>
+<li><p>无SerDes的loopback: J6上无对应场景，可忽略。</p></li>
 <li><p>DTS回灌: 使用deserial为ds954(0x3d)/ds960(0x30)。</p></li>
 <li><p>TX0/TX1的loopback: 使用serial为max9295e/max96717(0x40)，deserial为max9296(0x48)/max96712(0x29)。</p></li>
 <li><p>对于ISP回灌，需注意可通过format与sensor_clk来修改相应参数配置。</p></li>

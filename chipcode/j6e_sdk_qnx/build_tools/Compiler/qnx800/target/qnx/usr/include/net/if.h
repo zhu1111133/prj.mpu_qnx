@@ -171,6 +171,10 @@ struct if_data {
 #define	IFF_RENAMING	0x400000	/* (n) interface is being renamed */
 #define	IFF_NOGROUP	0x800000	/* (n) interface is not part of any groups */
 #define	IFF_NETLINK_1	0x1000000	/* (n) used by netlink */
+#ifdef __QNXNTO__
+#define	IFF_BRIDGELRO	0x10000000	/* (n) allow enable LRO in bridge */
+#define	IFF_VLANMULTI	0x20000000	/* (n) allow program multicast address with VLAN id into HW */
+#endif /* __QNXNTO__ */
 
 /*
  * Old names for driver flags so that user space tools can continue to use
@@ -632,5 +636,5 @@ __END_DECLS
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/net/if.h $ $Rev: 4616 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/net/if.h $ $Rev: 4857 $")
 #endif

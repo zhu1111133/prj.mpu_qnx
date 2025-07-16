@@ -35,7 +35,7 @@ function configure()
 #############################################
 ### Perl
 #############################################
-xbin/perl=usr/bin/perl
+bin/perl=usr/bin/perl
 lib/perl5=usr/lib/perl5
 EOF
 		# Perl has some hardcoded paths

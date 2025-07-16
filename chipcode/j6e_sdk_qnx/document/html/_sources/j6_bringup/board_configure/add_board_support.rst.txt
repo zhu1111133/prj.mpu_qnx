@@ -7,19 +7,19 @@ Build系统建立一个board支持
 
 .. code:: bash
 
-	.
-	└── device
-		├── common
-		└── horizon
-			└── j6
-		        ├── defconfig
-		        ├── extqnx
-		        ├── kconfigs
-		        └── partition_config_files
+    .
+    └── device
+        ├── common
+        └── horizon
+            └── j6
+                ├── defconfig
+                ├── extqnx
+                ├── kconfigs
+                └── partition_config_files
 
 以matrix为例，如下：
 
-1.新增device/horizon/j6/defconfig/j6e_matrix_defconfig，里面包含很多编译宏的定义，部分内容如下：
+1.新增device/horizon/j6/defconfig/j6e_debug_defconfig，里面包含很多编译宏的定义，部分内容如下：
 
 .. code:: bash
 
@@ -34,7 +34,7 @@ Build系统建立一个board支持
 	export HR_BASE_BOARD_TYPE="matrix"
 
 
-2.修改device/horizon/j6/extqnx/j6e_extqnx extqnx镜像加载配置文件，文件头和新增的镜像加载选项如下：
+2.修改device/horizon/j6/extqnx/extqnx.conf镜像加载配置文件，文件头和新增的镜像加载选项如下：
 
 .. code:: bash
 
@@ -59,17 +59,20 @@ Build系统建立一个board支持
 .. code:: bash
 
 	kconfigs/
-	├── board_kconfig
-	├── out_dir_Kconfig
-	├── package_Kconfig
-	├── partition_Kconfig
-	├── project_Kconfig
-	├── sample_Kconfig
-	├── src_dir_Kconfig
-	├── out_dir_Kconfig
-	└── toolchain_Kconfig
+        ├── board_Kconfig
+        ├── hardware_Kconfig
+        ├── out_dir_Kconfig
+        ├── package_Kconfig
+        ├── package_Kconfig.qnx
+        ├── partition_Kconfig
+        ├── project_Kconfig
+        ├── sample_Kconfig
+        ├── sample_Kconfig.qnx
+        ├── src_dir_Kconfig
+        └── toolchain_Kconfig
 
 
-4.修改设备对应的\*gpt.conf，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 :ref:`分区表的修改`
+
+4.修改设备对应的\*gpt.json，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 :ref:`分区表的修改`
 
 5.修改hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh，增加或删除需要变化的分区。

@@ -41,38 +41,11 @@ vio full link sample
 
 sample代码位置在SDK工程目录 ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample``。
 
-目录结构如下：
-
-.. code-block:: bash
-
-    vio_full_link_sample/
-        ├── Kconfig
-        ├── Makefile
-        ├── Makefile.in
-        ├── cfg                              # JSON files
-        ├── lib                              # dynamic libraries
-        |   ├── libhbucp.so
-        |   └── ...
-        ├── res
-        |   └── fcos.hbm                     # model hbm file
-        └── src
-            ├── include
-            ├── utils                        # utility codes
-            |   ├── bpu_dnn.cpp
-            |   ├── codec_venc.c
-            |   └── ...
-            ├── vio_full_link_sample.c       # core code
-            ├── run_vio_full_link_sample.sh  # sample execution script
-            ├── run_vio_full_link_sample_4V.sh  # sample execution script
-            ├── run_vio_full_link_sample_7V.sh  # sample execution script
-            └── Makefile
-
 
 根目录包含 ``Kconfig`` 和外部接口的 ``Makefile``， ``Kconfig`` 用于控制本sample是否加入整体编译；
 根目录中的cfg目录包含本sample用到的JSON配置文件；
 lib目录包含本sample用到的动态库；res目录包含本sample用到的hbm模型文件。
 
-src目录下的 ``Makefile`` 用于src目录下的编译；
 ``vio_full_link_sample.c`` 是main入口的所在文件；
 ``run_vio_full_link_sample.sh`` ``run_vio_full_link_sample_4V.sh`` ``run_vio_full_link_sample_7V.sh`` 是本sample在板端的运行脚本；
 src目录中的include目录为头文件所在目录；utils目录包含一些功能性代码。
@@ -365,9 +338,6 @@ sample编译依赖的库：
 
 	LIBS += -lbpu -ldnn -lopencv_world -lhlog -lhbucp
 
-.. note::
-
-    当前本sample中使用的dnn版本： **ucp_j6-v3.0.6_daily040101815**
 
 使能MM&Codec编译依赖的库：
 
@@ -389,7 +359,7 @@ sample编译依赖的库：
     # 编译本sample:
     bdm libvio-full-link-sample
     # 输出文件:
-    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample
+    {sdk_dir}install/aarch64le/sample/S83_Sample/S83E06_Tros/vio_full_link_sample
 
 
 运行
@@ -458,7 +428,7 @@ Matrix 6E/M
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/run_vio_full_link_sample.sh
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_vio_full_link_sample.sh
 
 或使用完整指令：
 
@@ -474,7 +444,7 @@ Matrix 6E/M
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/run_vio_full_link_sample_4V.sh
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_vio_full_link_sample_4V.sh
 
 或使用完整指令：
 
@@ -490,7 +460,7 @@ Matrix 6E/M
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/run_vio_full_link_sample_7V.sh
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_vio_full_link_sample_7V.sh
 	
 或使用完整指令：
 
@@ -580,7 +550,7 @@ sample运行时的主要执行日志如下：
 
 .. code:: bash
 
-	root@hobot:~# bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/run_vio_full_link_sample_4V.sh
+	root@hobot:~# bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_vio_full_link_sample_4V.sh
 	[DNN] HBTL_EXT_DNN log level:3
 	[UCP]: log level = 3
 	[UCP]: UCP version = 3.0.6
@@ -659,11 +629,11 @@ sample运行时的主要执行日志如下：
 
 当满足 ``-l`` 或 ``-t`` 参数指定的条件后，sample将自动退出运行，也可通过 ``Ctrl+C`` 手动结束运行。
 
-拿1V举例，Dump的YUV图像以及VPU硬件编码输出的H265视频保存在当前目录下：
+以1V场景为例，Dump的YUV图像以及VPU硬件编码输出的H265视频保存在当前目录下：
 
 .. image:: media/vio_full_link_sample/saved_yuv.png
 
-拿1V举例，查看H265视频：
+以1V场景为例，查看H265视频：
 
 .. image:: media/vio_full_link_sample/saved_codec.png
 

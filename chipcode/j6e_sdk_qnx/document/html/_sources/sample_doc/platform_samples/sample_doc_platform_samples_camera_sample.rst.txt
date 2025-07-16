@@ -20,11 +20,11 @@ camera sample
 
 |image1|
 
-上为简要硬件结构及数据流向图，默认数据从MIPI RX接入后由CIM模块下DDR即可完成基础数据通路接入验证，可将该数据直接dump到文件系统，通过查看数据文件验证Camera接入数据的正确性。
+以上为简要硬件结构及数据流向图，默认数据从MIPI RX接入后由CIM模块下DDR即可完成基础数据通路接入验证，可将该数据直接dump到文件系统，通过查看数据文件验证Camera接入数据的正确性。
 
 此处仅标注使用了1个MIPI RX接口作为示意，但实际并不限于1个RX，也不限于哪个RX，可支持任意RX及组合方式的接入验证。
 
-为便于查看Camera接入数据，该sample可选支持使用hbplayer工具在线查看数据流。
+为便于查看Camera接入数据，该sample支持使用hbplayer工具在线查看数据流。
 
 代码位置与目录结构
 >>>>>>>>>>>>>>>>>>
@@ -228,21 +228,20 @@ RX4  A-D      SENSING-ISX031 Fov190 1920x1536 YUV422
 
 .. code:: bash
 
-        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -h
-        Usage: camera_sample [-c/-v/-p/-M/-t/-d/-s/-l/-r/-E/-V/-h]
-          -c --cam_config    camera config json file path
-          -v --vio_config    vio config json file path
-          -p --vflow_pipe    vio pipe number, default auto
-          -M --vflow_mask    vio pipe mask, default auto
-          -t --type          enable datatype: #/b#/#p#/b#p#, b-bit, p-pipe
-          -d --dump          enable dump: >0 as count, <0 as add
-          -s --show          enable hbplayer show for frame: 1 for every
-          -S --show_port     enable hbplayer show with port: 0 as default
-          -l --log           enable log info show: b0-fps,b1-get,b2-info,b3-detail,b4-show
-          -r --run_time      time second to run, 0 forever
-          -E --diag_event    set event callback of diag
-          -V --version       get the version info
-          -h --help          show this help tips
+		/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -h
+		Usage: camera_sample [-c/-v/-p/-M/-t/-d/-s/-l/-r/-V/-h]
+  			-c --cam_config    camera config json file path
+  			-v --vio_config    vio config json file path
+  			-p --vflow_pipe    vio pipe number, default auto
+  			-M --vflow_mask    vio pipe mask, default auto
+  			-t --type          enable datatype: #/b#/#p#/b#p#, b-bit, p-pipe
+  			-d --dump          enable dump: >0 as count, <0 as add
+  			-s --show          enable hbplayer show for frame: 1 for every
+  			-S --show_port     enable hbplayer show with port: 0 as default
+  			-l --log           enable log info show: b0-fps,b1-get,b2-info,b3-detail,b4-show
+  			-r --run_time      time second to run, 0 forever
+  			-V --version       get the version info
+  			-h --help          show this help tips
 
 运行结果说明
 >>>>>>>>>>>>
@@ -287,10 +286,10 @@ RX4  A-D      SENSING-ISX031 Fov190 1920x1536 YUV422
 
 .. code:: text
 
-        -------------------------------------------------------------------
-        Flow0 FPS
-        -------------------------------------------------------------------
-        vin0 ctx 0: \| ich0 25 \| och0 25 \| och3 0 \| och4 0 \|
+		------------------------------------------------------------------
+					Flow0 FPS
+		------------------------------------------------------------------
+		vin0 ctx 0: | ich0  25 | och0  25 | och1   0 | och3   0 | och4   0 |
 
 
 注意事项

@@ -23,10 +23,10 @@ GOP结构表可定义一组周期性的GOP结构，该GOP结构将用于整个�
 +----------------+------------------------------------------------------------------------------+
 | Element        | Description                                                                  |
 +----------------+------------------------------------------------------------------------------+
-| Type           | Slice type（I，P）                                                           |
+| Type           | Slice type(I,P,B)                                                            |
 +----------------+------------------------------------------------------------------------------+
 | POC            | Display order of the frame within a                                          |
-|                | GOP，ranging from 1 to GOP size                                              |
+|                | GOP,ranging from 1 to GOP size                                               |
 +----------------+------------------------------------------------------------------------------+
 | QPoffset       | A quantization parameter of the picture in the                               |
 |                | custom GOP                                                                   |
@@ -36,7 +36,7 @@ GOP结构表可定义一组周期性的GOP结构，该GOP结构将用于整个�
 +----------------+------------------------------------------------------------------------------+
 | temporal_id    | Temporal layer of the frame. A frame cannot                                  |
 |                | predict from a frame with a higher temporal                                  |
-|                | id(0~6).                                                                     |
+|                | id(0~6)                                                                      |
 +----------------+------------------------------------------------------------------------------+
 | 1st_ref_POC    | The POC of the 1st reference picture of L0                                   |
 +----------------+------------------------------------------------------------------------------+
@@ -46,6 +46,7 @@ GOP结构表可定义一组周期性的GOP结构，该GOP结构将用于整个�
 |                | compression efficiency it is recommended that reference_L1 have              |
 |                | a different POCfrom reference_L0                                             |
 +----------------+------------------------------------------------------------------------------+
+
 
 GOP预置结构
 ^^^^^^^^^^^^^^
@@ -262,7 +263,7 @@ JPEG编解码限制
 
 - JPEG/MJPEG编码时，当输入为yuv420和yuv422格式时，要求输入的宽16对齐，输入的高8对齐，当输入为yuv440、yuv444和yuv400格式时，要求输入的宽和高8对齐，如果同时crop，要求输入的x和y坐标8对齐；
 
-- JPEG/MJPEG编码同时旋转90/270，当输入为yuv420格式时，要求输入的宽16对齐，高8对齐，当输入的格式为yuv422和yuv440时，要求输入的宽16对齐，输入的高16对齐，当输入的格式为yuv444和yuv400时，要求输入的宽和高8对齐，如果同时crop，当输入为yuv420格式时，要求crop的宽16对齐，
+- JPEG/MJPEG编码同时旋转90/270，当输入为yuv420格式时，要求输入的宽16对齐，高8对齐，当输入的格式为yuv422和yuv440时，要求输入的宽16对齐，输入的高16对齐，当输入的格式为yuv444和yuv400时，要求输入的宽和高8对齐，如果同时crop，当输入为yuv420格式时，要求crop的宽16对齐。
 
 crop的高8对齐，当输入的格式为yuv422和yuv440时，要求crop的宽16对齐，crop的高16对齐，当输入的格式为yuv444和yuv400时，要求crop的宽和高8对齐；
 
@@ -272,7 +273,7 @@ crop的高8对齐，当输入的格式为yuv422和yuv440时，要求crop的宽16
 
 - JPEG/MJPEG解码时，旋转或镜像不能和Crop同时工作；
 
-- JPEG/MJPEG解码时，输出buffer的宽高要求和输入格式的MCU
+- JPEG/MJPEG解码时，输出buffer的宽高要求和输入格式的MCU。
 
 width和height对齐，如果使能了Crop，crop的参数（包括起始坐标和宽高）需要和输入格式的MCU
 width和height对齐；（MCU size for 420: 16x16, 422: 16x8, 440: 8x16, 400: 8x8, 444: 8x8.）
@@ -281,7 +282,7 @@ width和height对齐；（MCU size for 420: 16x16, 422: 16x8, 440: 8x16,
 
 - JPEG/MJPEG解码只支持MC_FEEDING_MODE_FRAME_SIZE模式；
 
-- JPEG编码时，如果用户指定bitstream buffer得size，需要额外分配4k大小。
+- JPEG编码时，如果用户指定bitstream buffer得size，需要额外分配4k大小；
 
 - JPEG编码时，由于编码器内部处理以16x16为单元做编码处理，当待编码数据为非16x16对齐时，编码完的数据最后一部分填充的部分会存在差异，但是不会影响有效数据，这个是硬件限制；因此做md5比较时需要注意这点。
 
@@ -294,7 +295,7 @@ hb_mm_mc_get_descriptor
 【函数声明】
 
 const media_codec_descriptor_t*hb_mm_mc_get_descriptor(media_codec_id_t
-codec_id);
+codec_id)
 
 【参数描述】
 
@@ -312,7 +313,7 @@ codec_id);
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -351,7 +352,7 @@ encoder, media_codec_context_t \*context)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -397,7 +398,7 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -922,7 +923,7 @@ media_codec_buffer_t \*buffer, hb_s32 timeout)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
 
@@ -1266,7 +1267,7 @@ mc_video_longterm_ref_mode_t \*params)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -2094,7 +2095,7 @@ hb_mm_mc_get_entropy_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_get_entropy_config(media_codec_context_t \*context, mc_h264_entropy_params_t \*params);
+hb_s32 hb_mm_mc_get_entropy_config(media_codec_context_t \*context, mc_h264_entropy_params_t \*params)
 
 【参数描述】
 
@@ -2127,7 +2128,7 @@ hb_mm_mc_set_entropy_config
 
 【函数声明】
 
-extern hb_s32 hb_mm_mc_set_entropy_config(media_codec_context_t \*context, const mc_h264_entropy_params_t \*params);
+extern hb_s32 hb_mm_mc_set_entropy_config(media_codec_context_t \*context, const mc_h264_entropy_params_t \*params)
 
 【参数描述】
 
@@ -2389,7 +2390,7 @@ hb_mm_mc_get_smart_bg_enc_config
 
 【函数声明】
 
-extern hb_s32 hb_mm_mc_get_smart_bg_enc_config(media_codec_context_t \*context, mc_video_smart_bg_enc_params_t \*params);
+extern hb_s32 hb_mm_mc_get_smart_bg_enc_config(media_codec_context_t \*context, mc_video_smart_bg_enc_params_t \*params)
 
 【参数描述】
 
@@ -2420,7 +2421,7 @@ hb_mm_mc_set_smart_bg_enc_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_set_smart_bg_enc_config(media_codec_context_t \*context, const mc_video_smart_bg_enc_params_t \*params);
+hb_s32 hb_mm_mc_set_smart_bg_enc_config(media_codec_context_t \*context, const mc_video_smart_bg_enc_params_t \*params)
 
 【参数描述】
 
@@ -2651,7 +2652,7 @@ hb_mm_mc_get_mode_decision_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_get_mode_decision_config(media_codec_context_t \*context, mc_video_mode_decision_params_t \*params);
+hb_s32 hb_mm_mc_get_mode_decision_config(media_codec_context_t \*context, mc_video_mode_decision_params_t \*params)
 
 【参数描述】
 
@@ -2682,7 +2683,7 @@ hb_mm_mc_set_mode_decision_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_set_mode_decision_config(media_codec_context_t \*context, const mc_video_mode_decision_params_t \*params);
+hb_s32 hb_mm_mc_set_mode_decision_config(media_codec_context_t \*context, const mc_video_mode_decision_params_t \*params)
 
 【参数描述】
 
@@ -2746,7 +2747,7 @@ mc_user_data_buffer_t \*params , hb_s32 timeout)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -3469,7 +3470,7 @@ mc_mjpeg_enc_params_t \*params)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -3601,7 +3602,7 @@ mc_jpeg_enc_params_t \*params)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -3737,7 +3738,7 @@ hb_s32 hb_mm_mc_get_fd(media_codec_context_t \* context, hb_s32 \*fd)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -4022,7 +4023,7 @@ pipeline, hb_s32 channel_port_id)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -4106,7 +4107,7 @@ range模式，如果设置limit range需要显式调用hb_mm_mc_set_vui_config�
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -4398,7 +4399,7 @@ hb_mm_mc_get_3dnr_enc_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t \*context, mc_video_3dnr_enc_params_t \*params);
+hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t \*context, mc_video_3dnr_enc_params_t \*params)
 
 【参数描述】
 
@@ -4426,7 +4427,7 @@ hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t \*context, mc_video_3d
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -4683,7 +4684,7 @@ hb_mm_mc_set_3dnr_enc_config
 
 【函数声明】
 
-hb_s32 hb_mm_mc_set_3dnr_enc_config(media_codec_context_t \*context,	const mc_video_3dnr_enc_params_t \*params);
+hb_s32 hb_mm_mc_set_3dnr_enc_config(media_codec_context_t \*context,	const mc_video_3dnr_enc_params_t \*params)
 
 【参数描述】
 
@@ -4819,7 +4820,7 @@ mc_audio_encode_param_t \*encoder)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -4923,7 +4924,7 @@ mc_audio_decode_param_t \*decoder)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #include "hb_media_codec.h"
     #include "hb_media_error.h"
@@ -5508,7 +5509,7 @@ mc_inter_status_t
 
 【描述】
 
-定义media codec内部状态信息
+定义media codec内部状态信息。
 
 【定义】
 
@@ -5700,7 +5701,7 @@ hb_s32 hb_mm_mx_get_default_context(media_muxer_context_t \*context)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
 
     #ifdef __cplusplus
     extern "C" {
@@ -5797,7 +5798,6 @@ hb_s32 hb_mm_mx_get_default_context(media_muxer_context_t \*context)
         }
     
         AVPacket pkt = {0};
-        int64_t v_next_pts = 0, a_next_pts = 0;
         while (!doAudioExit || !doVideoExit) {
             if ((!doVideoExit) && (doAudioExit ||
                 hb_mm_mx_compare_ts(&muxerCtx, v_next_pts,
@@ -6073,7 +6073,7 @@ hb_s32 hb_mm_mx_probe_stream(hb_string input_file_name)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
     
     #ifdef __cplusplus
     extern "C" {
@@ -6100,7 +6100,7 @@ hb_mm_mx_repair_stream
 【函数声明】
 
 hb_s32 hb_mm_mx_repair_stream(hb_string input_file_name, hb_string
-output_file_name)；
+output_file_name)
 
 【参数描述】
 
@@ -6120,7 +6120,7 @@ output_file_name)；
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
     
     #ifdef __cplusplus
     extern "C" {
@@ -6306,7 +6306,7 @@ hb_s32 hb_mm_mr_get_default_context(media_recorder_context_t \*context)
 
 【代码示例】
 
-.. code:: shell
+.. code:: C
     
     #include "hb_media_error.h"
     #include "hb_media_recorder.h"
@@ -6830,7 +6830,7 @@ mr_audio_encoder_params_t \*params)
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
     
     #include "hb_media_error.h"
     #include "hb_media_recorder.h"
@@ -7220,7 +7220,7 @@ hb_s32 hb_mm_mr_get_mr_video_source_ex(media_recorder_context_t
 
 【示例代码】
 
-.. code:: shell
+.. code:: C
     
     #include "hb_media_error.h"
     #include "hb_media_recorder.h"

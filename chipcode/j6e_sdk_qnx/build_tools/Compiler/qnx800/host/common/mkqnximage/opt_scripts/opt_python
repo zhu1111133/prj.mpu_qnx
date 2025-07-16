@@ -40,7 +40,7 @@ function find_python() {
 function validate() {
     if [ "$OPT_PYTHON" = yes ]; then
         if ! find_python; then
-            echo '--python=yes option requires the "Utilities - Python 3.8" package'
+            echo '--python=yes option requires the "Utilities - Python 3.11 (QNX OS)" package'
             exit 1
         fi
         exit 0
@@ -66,8 +66,8 @@ function configure()
 #############################################
 ### Python
 #############################################
-xbin/python3=usr/bin/${PYTHON}
-[type=link] xbin/python=python3
+bin/python3=usr/bin/${PYTHON}
+[type=link] bin/python=python3
 lib/lib${PYTHON}.so.1.0=usr/lib/lib${PYTHON}.so.1.0
 lib/${PYTHON}=output/option_files/opt_python_pyc/pyc
 lib/${PYTHON}/lib-dynload=usr/lib/${PYTHON}/lib-dynload

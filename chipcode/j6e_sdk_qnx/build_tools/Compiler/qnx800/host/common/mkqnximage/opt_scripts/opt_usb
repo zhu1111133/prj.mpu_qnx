@@ -32,7 +32,7 @@ function configure()
 #define __IO_USB_OTG_OPTIONS__ -d hcd-uhci -d hcd-ehci -d hcd-xhci
 EOF
         cat >output/option_files/system_files.opt_usb <<EOF
-xbin/io-usb-otg=sbin/io-usb-otg
+bin/io-usb-otg=sbin/io-usb-otg
 lib/dll/devu-hcd-xhci.so=lib/dll/devu-hcd-xhci.so
 lib/dll/devu-hcd-ehci.so=lib/dll/devu-hcd-ehci.so
 lib/dll/devu-hcd-uhci.so=lib/dll/devu-hcd-uhci.so

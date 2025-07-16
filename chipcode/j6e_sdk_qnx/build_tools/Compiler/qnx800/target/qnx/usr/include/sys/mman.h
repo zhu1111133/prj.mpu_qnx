@@ -180,7 +180,7 @@ __BEGIN_DECLS
 #if defined(__EXT_QNX)
 
 #if defined(__X86_64__)
-	#define __PAGESIZE 0x1000
+	#define __PAGESIZE ((size_t)0x1000)
 #elif defined(__aarch64__)
 	extern size_t __page_size;
 	#define __PAGESIZE (__page_size)

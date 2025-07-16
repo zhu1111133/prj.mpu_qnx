@@ -232,9 +232,11 @@ enum _io_connect_extra_type {
 #define _IO_FLAG_MASK				0x00000007  /* permission mask */
 
 /* struct _io_connect eflag */
-#define _IO_CONNECT_EFLAG_DIR		0x01	/* Path referenced a directory    */
-#define _IO_CONNECT_EFLAG_DOT		0x02	/* Last component was . or ..     */
-#define _IO_CONNECT_EFLAG_DOTDOT	0x04	/* Last component was ..          */
+#define _IO_CONNECT_EFLAG_DIR			0x01	/* Path referenced a directory    */
+#define _IO_CONNECT_EFLAG_DOT			0x02	/* Last component was . or ..     */
+#define _IO_CONNECT_EFLAG_DOTDOT		0x04	/* Last component was ..          */
+#define _IO_CONNECT_EFLAG_SYSTEM_ABS	0x08	/* System absolute path           */
+#define _IO_CONNECT_EFLAG_PATH_NEEDED	0x10	/* Client needs resolved path	  */
 
 /*
  * return status from connect (These are continuation cases that

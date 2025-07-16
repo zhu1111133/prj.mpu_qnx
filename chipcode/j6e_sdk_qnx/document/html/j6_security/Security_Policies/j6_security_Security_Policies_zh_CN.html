@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -309,6 +309,14 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.4. Security Policies模式</a>
         </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.5. Security Policies策略更新</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">6.5.1. 更新策略文件</a>
+        </li>
+        <li class="md-nav__item"><a href="#initrc" class="md-nav__link">6.5.2. 更新initrc配置</a>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
       <ul class="md-nav__list"> 
@@ -361,6 +369,27 @@
     
       <a href="#id6" class="md-nav__link">6.4. Security Policies模式</a>
       
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">6.5. Security Policies策略更新</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">6.5.1. 更新策略文件</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#initrc" class="md-nav__link">6.5.2. 更新initrc配置</a>
+      
+    
+    </li></ul>
     
     </li></ul>
     
@@ -426,6 +455,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -485,6 +521,14 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.4. Security Policies模式</a>
         </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.5. Security Policies策略更新</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">6.5.1. 更新策略文件</a>
+        </li>
+        <li class="md-nav__item"><a href="#initrc" class="md-nav__link">6.5.2. 更新initrc配置</a>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
               </div>
@@ -525,23 +569,26 @@
 <h2 id="security-policies"><span class="section-number">6.2.1. </span>开启Security Policies<a class="headerlink" href="#security-policies" title="Link to this heading">¶</a></h2>
 <p>1.打开Security Policies服务</p>
 <p>Security Policies需要使用的软件有secpol、secpolgenerate、secpollaunch、secpolmonitor、secpolpush以及相应的动态库。这些软件已经完成了集成。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image1.png"/>
-<p>在J6X源码的hardware/minsys-qnx/images/hobot_j6e.build当中的启动逻辑中去除secpolpush的注释，即可开启Security Policies。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image2.png"/>
+<p>QNX上Security Policies功能对于initrc存在依赖，需要开启相应功能。</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image112.png"/>
+<p>默认情况下，Security Policies就是处于开启状态。</p>
 <p>2.重新编译J6X完整镜像</p>
-<p>参考 <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build环境建立</span></a> 重新编译J6X完整镜像。</p>
+<p>参考 <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html#id1"><span class="std std-ref">Build环境建立</span></a> 重新编译J6X完整镜像。</p>
 <p>3.烧写J6X完整镜像至开发板</p>
 <p>参考 <a class="reference internal" href="../../j6_dvb_user/j6_dvb_user_image_burning.html"><span class="doc">镜像烧写工具使用</span></a> 将以上编译好的J6X完整镜像，烧写至开发板中。</p>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">6.2.2. </span>关闭Security Policies<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>默认情况下，Security Policies就是处于关闭状态。</p>
+<p>在J6X源码的hardware/minsys-qnx/images/hobot_j6e.build当中的启动逻辑中增加对于secpolgenerate的注释，将testinitrc的-m参数修改为0。</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image213.png"/>
+<p>并且将hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc当中的service secpolpush /bin/secpolpush删除，即可关闭Security Policies。</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image311.png"/>
 <p>开启Security Policies后，只能重新使用未开启Security Policies的镜像升级后，才能够关闭Security Policies。</p>
 </section>
 </section>
 <section id="id5">
 <h1 id="id5"><span class="section-number">6.3. </span>默认Security Policies策略<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h1>
-<p>在hbre/hbutils/security_policies目录下，提供了一个基本的不限制权限的Security Policies策略。在系统编译时，该策略会被编译，保存到/proc/boot/secpol.bin下，作为默认策略进行工作。</p>
+<p>在hbre/hbutils/security_policies目录下，提供了由一系列覆盖所有客户不需要客户二次开发的开机进程的policy策略文件以及一个不限制权限的default策略文件构成的Security Policies策略。在系统编译时，该策略会被编译，保存到/proc/boot/secpol.bin下，作为默认策略进行工作。</p>
 <p>策略的加载过程如下：</p>
 <p>1.J6X源码编译阶段，编译policy.txt，将生成secpol.bin文件。</p>
 <p>2.J6X rootfs制作阶段，会将secpol.bin文件放到/proc/boot/secpol.bin路径下。</p>
@@ -549,9 +596,47 @@
 </section>
 <section id="id6">
 <h1 id="id6"><span class="section-number">6.4. </span>Security Policies模式<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h1>
-<p>Security Policies除了权限控制外，还提供了一些调试的功能。可以使用secpolgenerate开启。</p>
+<p>Security Policies除了权限控制外，还提供了一些调试的功能。可以使用secpolgenerate开启。目前默认开启了secpolgenerate进行调试，调试完成后可以关闭secpolgenerate的开机启动。</p>
 <p>执行secpolgenerate后，会在/dev/secpolgenerate/errors下打印当前策略下从现在起执行过程中出现的权限错误，并且会阻止错误执行。</p>
 <p>执行secpolgenerate -u -t 30后，会在/dev/secpolgenerate/policy下打印当前策略下从现在起执行过程中另外使用的权限，并且不会影响程序执行。</p>
+<p>对于打印的权限问题，可以更新到策略文件中，避免错误的出现。</p>
+</section>
+<section id="id7">
+<h1 id="id7"><span class="section-number">6.5. </span>Security Policies策略更新<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h1>
+<section id="id8">
+<h2 id="id8"><span class="section-number">6.5.1. </span>更新策略文件<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>在hbre/hbutils/security_policies放置着目前使用的策略文件，其中提供的default策略文件作为一个不限制权限的策略文件，主要是用于测试程序、命令行运行以及需要客户二次开发的进程运行使用。在完成各个权限配置，没有default权限需求后需要关闭该进程。只需要在Makefile当中删除default的编译。变更为如下内容：</p>
+<blockquote>
+<div><div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">OUT_DIR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">$(</span>OUTPUT_BUILD_DIR<span class="k">)</span>/hbre/security_policies
+
+<span class="nf">.PHONY</span><span class="o">:</span><span class="w"> </span><span class="n">build</span> <span class="n">install</span> <span class="n">clean</span>
+
+<span class="nf">build</span><span class="o">:</span>
+
+<span class="nf">all</span><span class="o">:</span>
+<span class="nf">install</span><span class="o">:</span>
+<span class="w">   </span><span class="k">$(</span>Q<span class="k">)</span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">OUT_DIR</span><span class="si">}</span>
+<span class="w">   </span>secpolcompile<span class="w"> </span>-o<span class="w"> </span><span class="si">${</span><span class="nv">OUT_DIR</span><span class="si">}</span>/secpol.bin<span class="w"> </span>policy
+<span class="w">   </span><span class="k">$(</span>Q<span class="k">)</span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">SRC_INSTALL_DIR</span><span class="si">}</span>/proc/boot/
+
+<span class="w">   </span><span class="k">$(</span>Q<span class="k">)</span>install<span class="w"> </span>-d<span class="w"> </span><span class="si">${</span><span class="nv">SRC_INSTALL_DIR</span><span class="si">}</span>/proc/boot/
+<span class="w">   </span>install<span class="w"> </span><span class="k">$(</span>OUT_DIR<span class="k">)</span>/*<span class="w"> </span><span class="si">${</span><span class="nv">SRC_INSTALL_DIR</span><span class="si">}</span>/proc/boot/
+
+<span class="nf">clean</span><span class="o">:</span>
+<span class="w">   </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="k">$(</span>OUT_DIR<span class="k">)</span>/*
+</pre></div>
+</div>
+</div></blockquote>
+<p>当增加了新的策略文件后，只需要在Makefile当中加上对于新增的策略文件编译即可将新增的策略文件编译到系统策略当中去。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如果当前为default类型的进程更新了类型或者新增了进程，配置了新的类型，修改了当前使用进程的访问文件等，可能会需要增加地平线提供进程的访问策略，需要根据调试模式信息更新相应的策略内容。</p>
+</div>
+</section>
+<section id="initrc">
+<h2 id="initrc"><span class="section-number">6.5.2. </span>更新initrc配置<a class="headerlink" href="#initrc" title="Link to this heading">¶</a></h2>
+<p>更新了策略之后，要使开机进程增加对应安全类型的限制，需要在hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc的相应的服务当中增加type参数，内容为安全类型名称，用以在启动进程时配置进程的安全类型。</p>
+</section>
 </section>
 
 

@@ -2,16 +2,17 @@
 import json
 import os
 import sys
+import copy
 import zipfile
 import logging
 import argparse
 import shutil
 import hashlib
+import traceback
 import subprocess
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import padding
-from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
+from parse_env import env_setup
+from paral_build import paral
 
 class HBOTAError(Exception):
     """Application-specific errors.
@@ -27,17 +28,35 @@ class HBOTAError(Exception):
         Exception.__init__(self, message)
 
 
-def run_shell(cmdline):
-    logging.info(' '.join(cmdline))
+def run_shell(pkg, cmdline, shell_flg=False):
+    pkg.info("{}".format(cmdline))
     done_proc = subprocess.run(
-        cmdline, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    logging.info(done_proc.stdout.decode())
+        cmdline, shell=shell_flg, stdout=pkg.log_fd, stderr=pkg.log_fd)
+    if done_proc.returncode != 0:
+        pkg.error(f"{cmdline} run failed")
+        raise ValueError(
+            f"\"{cmdline}\" run failed, returncode \
+                {done_proc.returncode}".replace('\t', '    ')
+            .replace('  ', ''))
     return done_proc
 
 
+def cal_md5_file_by_chunk(file_path, chunk_size=32 * 1024 * 1024):  # 32MB
+    md5_hash = hashlib.md5()
+
+    with open(file_path, 'rb') as f:
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            md5_hash.update(chunk)
+
+    return md5_hash.hexdigest()
+
+
 def get_file_md5(file_path, withsign=False):
-    buf = open(file_path, 'rb').read()
     if (withsign is True):
+        buf = open(file_path, 'rb').read()
         total_len = len(buf)
         chunk_size = 2 * 1024 * 1024
         signature_length = 2 * 1024
@@ -52,10 +71,9 @@ def get_file_md5(file_path, withsign=False):
                 data_chunk = buf[cur_pos:cur_pos + chunk_size]
                 cur_pos += chunk_size + signature_length
                 new_buffer += data_chunk
+        return hashlib.md5(new_buffer).hexdigest()
     else:
-        new_buffer = buf
-
-    return hashlib.md5(new_buffer).hexdigest()
+        return cal_md5_file_by_chunk(file_path)
 
 
 def get_old_sys_version(old_dir):
@@ -66,22 +84,6 @@ def get_old_sys_version(old_dir):
     with open(old_data_file, 'r') as f:
         old_data = json.load(f)
     return old_data['sys_version']
-
-
-def sigh_pkg(pkg, key_file):
-    with open(key_file, "rb") as f:
-        key_data = f.read()
-        pkey = load_pem_private_key(key_data, password=None)
-
-    with open(pkg, 'rb') as f:
-        pkg_data = f.read()
-
-    signature = pkey.sign(pkg_data, padding.PKCS1v15(), hashes.SHA256())
-    sigh_file = os.path.join(os.path.dirname(
-        pkg), os.path.basename(pkg).split('.')[0] + '.signature')
-
-    with open(sigh_file, "wb") as signature_file:
-        signature_file.write(signature)
 
 
 def compress_zip(out_file, files_list):
@@ -122,80 +124,233 @@ def compress_zip(out_file, files_list):
             zf.write(files_list, files_list[files_list.rfind("/") + 1:])
 
 
-def uncompress_zip(ori_file, out_dir):
-    if not os.path.exists(out_dir):
-        os.makedirs(out_dir)
+def uncompress_zip(pkg, ori_file, out_dir):
     try:
         command = ['unzip', '-o', ori_file, '-d', out_dir]
-        if run_shell(command).returncode != 0:
+        if run_shell(pkg, command).returncode != 0:
             logging.error("unzip failed")
             sys.exit(-1)
-    except Exception:
-        logging.error(f"pkg {ori_file} uncompress failed")
+    except Exception as e:
+        logging.error(f"pkg {ori_file} uncompress failed {e}")
         sys.exit(-1)
 
 
-class HBOTAPKG(object):
-    def __init__(self, sign_key=None) -> None:
-        self.image_dir = None
-        self.sign_key = sign_key
-        self.inc = False
-        self.app_middleware = False
-        self.repack = False
-        self.is_secure = False
-        self.medium = ['nor', 'emmc']
-        self.conf_d = {}
-        self.add_file = None
-        self.old_dir = None
-        self.diffpatch_dir = None
-        self.clone = None
-        self.black_list_sys_signed = ['middleware', 'app', 'app_param']
-        self.black_list_sys = (['middleware', 'app', 'app_param',
-                                'HSM_FW', 'HSM_RCA', 'keyimage'])
-        self.black_list_full_signed = ['app_param']
-        self.black_list_full = (['app_param',
-                                 'HSM_FW', 'HSM_RCA', 'keyimage'])
-        self.black_list_emmc_clone = (['uboot', 'boot', 'vbmeta', 'system',
-                                       'basesystem', 'system_verity',
-                                       'middleware', 'app_param'])
-        self.black_list_flash_clone = (['spl'])
-        self.json_name = "data.json"
-
-    def ota_unpack(self, ota_pkg, out_dir):
-        if not os.path.isfile(ota_pkg):
-            logging.error(f"package {ota_pkg} not exits")
+class hb_ota_build(paral):
+    # thread entry is action() in paral build class
+    def __init__(self, cmd, ota_conf="${OTA_CONFIG_FILE}"):
+        ota_conf = os.path.expandvars(ota_conf)
+        if not os.path.isfile(ota_conf):
+            logging.error(f"ota config file {ota_conf} not exits")
             sys.exit(-1)
-        uncompress_zip(ota_pkg, out_dir)
 
-    def gen_gpt_conf(self, prepare_dir):
-        """
-        @description: Generate ota version infornation file and gpt config file
-        ---------
-        @param: Dictionary after partition table resolution
-        -------
-        @Returns: None
-        -------
-        """
-        ota_gpt = prepare_dir + "/gpt.conf"
-        with open(ota_gpt, 'w') as f:
-            for i, m in enumerate(self.medium):
-                for part_name, part_conf in self.conf_d[m].items():
-                    if part_conf['base_name'] \
-                       not in self.black_list_flash_clone:
-                        f.write(
-                            f"{part_name}:{part_conf['start']}:\
-{part_conf['end']}:{i}\n")
-        return [ota_gpt]
+        with open(ota_conf, "r") as f:
+            conf = json.load(f)
 
-    def get_diff_img(self, old_img, new_img, inc_img):
-        diff_tool = self.diffpatch_dir + "/hdiffz"
-        patch_tool = self.diffpatch_dir + "/hpatchz"
+        self.env = env_setup(conf["config"])
+
+        os.makedirs(self.env["out_dir"], exist_ok=True)
+        # part img
+        with open(os.path.expandvars(self.env["part_info"]), "r") as f:
+            self.part_info = json.load(f)
+
+        # parse part info and get all pkgs
+        self.sets = self.parse_conf(conf)
+
+        pkg_cmd = cmd["pkgs"]
+        pkg_set = {}
+        if pkg_cmd in conf["group"].keys():
+            for key in conf["group"][pkg_cmd]:  # build pkgname by group
+                pkg_set[key] = self.sets[key]
+        elif pkg_cmd in self.sets.keys():  # just build one ota pkg by pkgname
+            pkg_set[pkg_cmd] = self.sets[pkg_cmd]
+        else:  # for build one part ota pkg
+            if pkg_cmd.endswith("_pkg"):
+                part_name = pkg_cmd[:-len("_pkg")]
+                pkg_set[pkg_cmd] = copy.deepcopy(self.sets["module_pkg"])
+            elif pkg_cmd.endswith("_pkg_inc"):
+                part_name = pkg_cmd[:-len("_pkg_inc")]
+                pkg_set[pkg_cmd] = copy.deepcopy(self.sets["module_pkg_inc"])
+            else:
+                logging.error("invalid module {}".format(pkg_cmd))
+                sys.exit(-1)
+
+            self.parse_module(pkg_set[pkg_cmd], part_name)
+            pkg_set[pkg_cmd]["name"] = pkg_cmd
+            pkg_set[pkg_cmd]["part_name"] = part_name
+
+        # check cmd and set parameter from input
+        self.check_cmd(pkg_set, cmd)
+        self.dump_config(pkg_set)
+        super().__init__("all", pkg_set)
+
+    def dump_config(self, pkg_set):
+        # dump all pkgs for debug
+        out_file = self.env["out_dir"] + "/pkgs.json"
+        with open(out_file, "w") as f:
+            json.dump(self.sets, f, indent=4)
+
+        # dump pkgs that will pack
+        out_file = self.env["out_dir"] + "/pkg_cur.json"
+        with open(out_file, "w") as f:
+            json.dump(pkg_set, f, indent=4)
+
+    def parse_module(self, pkg, part_name):
+        part_ok = False
+        # check part_name is valid
+        for key, attr in self.part_info.items():
+            if key in ["global"]:
+                continue
+            for name, part in attr.items():
+                if part_name == part["base_name"]:
+                    part_ok = True
+                    break
+            if part_ok:
+                break
+
+        if not part_ok:
+            logging.error(f"invalid part name {part_name}")
+            sys.exit(-1)
+
+        # replace {part_name} in part pkg to real part_name
+        for key in pkg.keys():
+            attr = pkg[key]
+            if isinstance(attr, str):
+                pkg[key] = attr.replace("{part_name}", part_name)
+            elif isinstance(attr, list):
+                l1 = []
+                for it in attr:
+                    l1.append(it.replace("{part_name}", part_name))
+                pkg[key] = l1
+
+    def check_cmd(self, pkg_set, cmd):
+        for pkey, pkg in pkg_set.items():
+            for key, attr in pkg.items():
+                if attr in ["[input]"]:
+                    if not cmd.get(key, None):
+                        logging.error("pkg {} need args {}\
+                                      ".format(pkg["name"], key))
+                        sys.exit(-1)
+            for key, attr in cmd.items():
+                if key not in pkg.keys():
+                    continue
+                pkg[key] = attr
+            if pkey in ["repack"]:
+                pkg["prepare_dir"] = pkg["image_dir"]
+
+    def parse_conf(self, conf):
+        tmp_node = conf["tmp_node"]
+
+        pkg_set = {}
+        for key, mod in conf["modules"].items():
+            pkg = copy.deepcopy(tmp_node)
+            pkg["name"] = key
+            for akey, attr in mod.items():
+                pkg[akey] = attr
+            pkg["prepare_dir"] = self.env["prepare_dir"] + pkg["prepare_dir"]
+            pkg["old_dir"] = self.env["prepare_dir"] + pkg["old_dir"]
+
+            if pkg["image_dir"] != "[input]":
+                if pkg["inc"]:  # inc pkg get img from unpack
+                    pkg["image_dir"] = pkg["prepare_dir"]
+                else:
+                    pkg["image_dir"] = self.env["image_dir"] + \
+                                       pkg["image_dir"]
+            pkg["out"] = self.env["out_dir"] + pkg["out"]
+            pkg["data"]['antirollbackUpdate_host'] =\
+                self.part_info['global']['antirollbackUpdate_host']
+            pkg["data"]['antirollbackUpdate_hsm'] =\
+                self.part_info['global']['antirollbackUpdate_hsm']
+            pkg["data"]['backup_dir'] =\
+                self.part_info['global']['backup_dir']
+            if not pkg["inc"] and not pkg["repack"]:
+                pkg["data"]['sys_version'] = \
+                    self.part_info['global']['sys_version']
+            pkg["data"]['ab_sync'] = self.part_info['global']['ab_sync']
+            pkg["data"]['update_partition'] = []
+            pkg["data"]['nor_sign'] = pkg["is_secure"]
+            if pkg.get("non_pcv", False):
+                pkg["data"]['non_pcv'] = pkg.get("non_pcv", False)
+            pkg["data"]['partition_info'] = {}
+
+            pkg_set[key] = pkg
+
+        return pkg_set
+
+    # thread pkg entry
+    def action(self, pkg, operate=None) -> int:
+        if pkg["name"] in ["unpack"]:
+            self.unpack(pkg, pkg["ota_pkg"], pkg["out"])
+            return 0
+
+        os.makedirs(pkg["prepare_dir"], exist_ok=True)
+        if pkg["inc"]:  # unpack old pkg and new pkg first for inc pkg
+            self.unpack(pkg, pkg["old_pkg"], pkg["old_dir"])
+            self.unpack(pkg, pkg["ota_pkg"], pkg["prepare_dir"])
+        else:
+            if os.path.isfile(pkg["out"]):
+                os.remove(pkg["out"])
+            out_dir = os.path.dirname(pkg["out"])
+            os.makedirs(out_dir, exist_ok=True)
+
+        if pkg["raw_dir"] != "":
+            self.mk_img(pkg, pkg["raw_dir"], pkg["prepare_dir"])
+
+        # start make ota pkg
+        self.mk_ota_pkg(pkg)
+        return 0
+
+    def mk_img(self, pkg, raw_dir, out_dir):
+        if not os.path.isdir(raw_dir):
+            pkg.error(f"{raw_dir} is not exists")
+            sys.exit(-1)
+        if not os.path.isdir(out_dir):
+            os.makedirs(out_dir)
+        part_size = 0
+
+        part_name = pkg["part_name"]
+        for _, m in enumerate(self.env["medium"]):
+            for key, part in self.part_info[m].items():
+                if part['base_name'] == part_name:
+                    part_size = part['size']
+                    break
+        if part_size == 0:
+            pkg.error(f"partition name {part_name} is not exists")
+            sys.exit(-1)
+        out_img = os.path.join(out_dir, part_name + ".img")
+        mk_img_cmd = ['make_ext4fs', '-l', str(part_size), '-L', part_name,
+                      out_img, raw_dir]
+        if run_shell(pkg, mk_img_cmd).returncode != 0:
+            pkg.error(f"make {out_img} failed")
+            sys.exit(-1)
+        repair_img_cmd = ['fsck.ext4', '-fy', out_img, ' > /dev/null 2>&1']
+        os.system(' '.join(repair_img_cmd))
+        check_repair_cmd = ['fsck.ext4', '-nf', out_img]
+        if run_shell(pkg, check_repair_cmd).returncode != 0:
+            pkg.error(f"check repair {out_img} failed")
+            sys.exit(-1)
+
+    def unpack(self, pkg, ota_pkg, out_dir):
+        pkg.info("{} -> {}".format(ota_pkg, out_dir))
+
+        if not os.path.isfile(ota_pkg):
+            pkg.error(f"package {ota_pkg} not exits")
+            sys.exit(-1)
+
+        if os.path.isdir(out_dir):
+            shutil.rmtree(out_dir)
+        os.makedirs(out_dir, exist_ok=True)
+
+        uncompress_zip(pkg, ota_pkg, out_dir)
+
+    def get_diff_img(self, pkg, old_img, new_img, inc_img):
+        diff_tool = self.env["diffpatch_dir"] + "/hdiffz"
+        patch_tool = self.env["diffpatch_dir"] + "/hpatchz"
         if not os.path.isfile(diff_tool) or not os.path.isfile(patch_tool):
             logging.error(
                 f"diff_patch tools dir {self.diffpatch_dir} is not exists")
             sys.exit(-1)
         diff_cmd = [diff_tool, old_img, new_img, inc_img, "-s-1k"]
-        if run_shell(diff_cmd).returncode != 0:
+        if run_shell(pkg, diff_cmd).returncode != 0:
             print(f"diff {old_img} and {new_img} failed")
             sys.exit(-1)
 
@@ -204,1161 +359,243 @@ class HBOTAPKG(object):
         if os.path.isfile(check_img):
             os.remove(check_img)
         patch_cmd = [patch_tool, old_img, inc_img, check_img]
-        if run_shell(patch_cmd).returncode != 0 or \
+        if run_shell(pkg, patch_cmd).returncode != 0 or \
                 get_file_md5(new_img) != get_file_md5(check_img):
             print(f"patch {old_img} and {inc_img} failed")
             sys.exit(-1)
 
-    def add_part_info(self, part_name, part_conf, prepare_dir):
-        image_list = []
-        if not part_conf['ota_is_update']:
-            return None, None
-        if part_conf.get('part_type', None):
-            if (part_conf['part_type'] == "AB" and
-                    self.conf_d['global']['AB_part_b'] in part_name):
-                return None, None
-            elif (part_conf['part_type'] == "BAK" and
-                  not part_name.endswith(self.conf_d['global']
-                                         ['BAK_part_bak'])):
-                return None, None
-        part_info = {}
-        part_info["md5sum"] = {}        # [old, new] if inc pkg
-        part_info["md5_scope"] = {}     # [old, new] if inc pkg
-        part_info["medium"] = part_conf['medium']
-        part_info["part_type"] = part_conf['part_type']
-        part_info["have_anti_ver"] = part_conf['have_anti_ver']
-        if self.clone == "clone":
-            part_info["upgrade_method"] = "clone"
-        else:
-            if part_conf['ota_update_mode']:
-                part_info["upgrade_method"] = part_conf['ota_update_mode']
-            else:
-                part_info["upgrade_method"] = "image"
+    def add_part_info(self, pkg, part):
+        if part["out"] in ["empty"]:
+            return None
+        if part["nose_support"]:
+            if pkg["is_secure"] and not part["secure"]:
+                return None
+            if not pkg["is_secure"] and part["secure"]:
+                return None
 
-        if part_conf['raw_img_list']:
-            for raw_img in part_conf['raw_img_list']:
-                parts = raw_img.split(':')
-                raw_img_suffix = parts[2] if len(parts) > 2 else ""
-                imgname_mid = (part_conf['base_name'] + "_" +
-                               raw_img_suffix)
-                if self.is_secure and part_info["medium"] == 'nor':
-                    imgname = imgname_mid + "_signed.img"
-                    part_img = (self.image_dir + "/ota_signed_img/" +
-                                part_conf['base_name'] + "_" +
-                                raw_img_suffix + "_signed.img")
-                    if not os.path.exists(part_img):
-                        part_img = (self.image_dir + "/" +
-                                    part_conf['base_name'] + "_" +
-                                    raw_img_suffix + "_signed.img")
-                    imgsize = os.path.getsize(part_img)
-                    imgsize -= ((imgsize // (2*1024*1024 + 2*1024 + 1) + 1)
-                                * (2*1024))
-                    with_sign = True
-                    part_info["imgname"] = (part_conf['base_name']
-                                            + "_${board_name}_signed.img")
-                else:
-                    imgname = imgname_mid + ".img"
-                    part_img = (self.image_dir + "/" +
-                                part_conf['base_name'] + "_" +
-                                raw_img_suffix + ".img")
-                    imgsize = os.path.getsize(part_img)
-                    part_info["imgname"] = (part_conf['base_name']
-                                            + "_${board_name}.img")
-                    with_sign = False
-
-                part_info["md5sum"][imgname] = \
-                    get_file_md5(part_img, with_sign)
-                part_info["md5_scope"][imgname] = imgsize
-                image_list.append(part_img)
-            return part_info, image_list
-
-        part_img = self.image_dir + "/" + part_conf['base_name'] + ".img"
-        if (part_conf['part_type'] == "PERMANENT"):
-            return None, None
-            # sys.exit(-1)
-        if self.inc and part_info["upgrade_method"] == "image_diff" \
-           and part_info["medium"] != 'nor':
-            if (not os.path.isfile(part_img)):
-                logging.warning(f"{part_img} not exits")
-                return None, None
-            part_info["imgname"] = part_conf['base_name'] + '_inc.img'
-            old_img = self.old_dir + "/" + part_conf['base_name'] + ".img"
-            old_img_name = "old_" + part_conf['base_name'] + '_inc.img'
-            if not os.path.isfile(old_img):
-                logging.error("Invalid package, cannot find old_img")
-                sys.exit(-1)
-            part_info["md5sum"][old_img_name] = get_file_md5(old_img)
-            part_info["md5_scope"][old_img_name] = \
-                os.path.getsize(old_img)
-            diff_img = prepare_dir + "/" + part_conf['base_name'] + "_inc.img"
-            self.get_diff_img(old_img, part_img, diff_img)
-            image_list.append(diff_img)
-        elif self.is_secure and part_info["medium"] == 'nor':
-            part_img = (self.image_dir + "/ota_signed_img/" +
-                        part_conf['base_name'] + "_signed.img")
-            if not os.path.exists(part_img):
-                part_img = (self.image_dir + "/" + part_conf['base_name']
-                            + "_signed.img")
-            if (not os.path.isfile(part_img)):
-                logging.warning(f"{part_img} not exits")
-                return None, None
-            part_info["imgname"] = part_conf['base_name'] + '_signed.img'
-            image_list.append(part_img)
-        else:
-            if (not os.path.isfile(part_img)):
-                logging.warning(f"{part_img} not exits")
-                return None, None
-            part_info["imgname"] = part_conf['base_name'] + '.img'
-            if part_conf['base_name'] == 'SBL':
-                part_img = self.image_dir + "/" + part_conf['base_name'] +\
-                           "_nose.img"
-                part_info["imgname"] = part_conf['base_name'] + '_nose.img'
-
-            image_list.append(part_img)
-
-        imgsize = os.path.getsize(part_img)
-        if self.is_secure and part_info["medium"] == 'nor':
-            imgsize -= ((imgsize // (2*1024*1024 + 2*1024 + 1) + 1) *
-                        (2*1024))
+        # only nor part secure img have special ota signed name
+        if pkg["is_secure"] and part["medium"] in ["nor"]:
             with_sign = True
+            out_img = part["out"][:-len(".img")] + "_signed.img"
+            img_name = os.path.basename(out_img)
+            if pkg["inc"]:
+                out_img = pkg["image_dir"] + "/" + img_name
+            else:  # secure ota put img in ota_signed_img
+                out_img = pkg["image_dir"] + "/" +\
+                          pkg["medium_dir"]["nor"] + "/" + img_name
+                if not os.path.isfile(out_img):
+                    out_img = pkg["image_dir"] + "/" + img_name
+
+            # repack and inc pkg only pack img they have
+            if pkg["repack"] or pkg["inc"]:
+                if not os.path.isfile(out_img):
+                    return None
+            imgsize = os.path.getsize(out_img)
+            imgsize -= ((imgsize // (2*1024*1024 + 2*1024 + 1) + 1)
+                        * (2*1024))
+            if part["multi_img"]:  # for part like MCU
+                imgname = part["base_name"]
+                imgname += "_${board_name}_signed.img"
+            elif part["multi_key"]:
+                imgname = part["base_name"]
+                imgname += "%s_signed.img"
+            else:
+                imgname = img_name
         else:
             with_sign = False
-        part_info["md5sum"][part_info["imgname"]] = \
-            get_file_md5(part_img, with_sign)
-        part_info["md5_scope"][part_info["imgname"]] = imgsize
+            out_img = part["out"]
+            img_name = os.path.basename(out_img)
+            out_img = pkg["image_dir"] + "/" + img_name
+            if pkg["repack"] or pkg["inc"]:
+                if not os.path.isfile(out_img):
+                    return None
+            imgsize = os.path.getsize(out_img)
 
-        if part_conf['ota_more_image']:
-            for raw_img in part_conf['ota_more_image']:
-                if self.is_secure and part_info["medium"] == 'nor':
-                    part_img = (self.image_dir + "/ota_signed_img/"
-                                + raw_img + '_signed.img')
-                    if not os.path.exists(part_img):
-                        part_img = (self.image_dir + "/"
-                                    + raw_img + '_signed.img')
-                    if (not os.path.isfile(part_img)):
-                        logging.warning(f"{part_img} not exits")
-                        return None, None
+            if part["multi_img"]:
+                imgname = part["base_name"]
+                imgname += "_${board_name}.img"
+            elif part["multi_key"]:
+                imgname = part["base_name"]
+                imgname += "%s.img"
+            else:
+                imgname = img_name
 
-                    imgsize = os.path.getsize(part_img)
-                    imgsize -= ((imgsize // (2*1024*1024 + 2*1024 + 1) + 1)
-                                    * (2*1024))
-                    with_sign = True
-                    imgname = raw_img + "_signed.img"
-                    part_info["imgname"] = imgname
-                    part_info["imgname"] = (part_conf['base_name']
-                                            + "%s_signed.img")
-                    part_info["md5sum"][imgname] = \
-                        get_file_md5(part_img, with_sign)
-                    part_info["md5_scope"][imgname] = imgsize
-                    image_list.append(part_img)
+        if pkg["upgrade_method"]:
+            ota_update_mode = pkg["upgrade_method"]
+        elif pkg["inc"] and part["size"] > 1024 * 1024 * 10:
+            ota_update_mode = "image_diff"
+        else:
+            ota_update_mode = part['ota_update_mode']
+        pbase_name = part["base_name"]
+        # this is for multi img part like mcu and keyimage
+        if pbase_name not in pkg["data"]["update_partition"]:
+            part_info = {}
+            part_info["md5sum"] = {}        # [old, new] if inc pkg
+            part_info["md5_scope"] = {}     # [old, new] if inc pkg
+            part_info["medium"] = part['medium']
+            part_info["part_type"] = part['part_type']
+            part_info["have_anti_ver"] = part['have_anti_ver']
+            part_info["upgrade_method"] = ota_update_mode
+            part_info["imgname"] = imgname
+            pkg["data"]["partition_info"][pbase_name] = part_info
+            pkg["data"]["update_partition"].append(pbase_name)
+        else:
+            part_info = pkg["data"]["partition_info"][pbase_name]
 
-        return part_info, image_list
+        if pkg["inc"] and ota_update_mode == "image_diff" \
+           and part_info["medium"] != 'nor':
+            old_img = pkg["old_dir"] + "/" + img_name
+            part_img = pkg["prepare_dir"] + "/" + img_name
+            old_img_name = "old_" + part["base_name"] + "_inc.img"
+            new_img_name = part["base_name"] + "_inc.img"
+            part_info["imgname"] = part['base_name'] + '_inc.img'
+            part_info["md5sum"][old_img_name] = get_file_md5(old_img)
+            part_info["md5sum"][new_img_name] = get_file_md5(part_img)
+            part_info["md5_scope"][old_img_name] = os.path.getsize(old_img)
+            part_info["md5_scope"][new_img_name] = os.path.getsize(part_img)
+            diff_img = pkg["prepare_dir"] + "/" + part['base_name'] + \
+                "_inc.img"
+            self.get_diff_img(pkg, old_img, part_img, diff_img)
+            out_img = diff_img
+        else:
+            part_info["md5_scope"][img_name] = imgsize
+            part_info["md5sum"][img_name] = get_file_md5(out_img, with_sign)
+            pkg.info("ota img {} md5 {}\
+                ".format(out_img, part_info["md5sum"][img_name]))
 
-    def gen_data_conf_and_add_img(self, prepare_dir):
+        return out_img
+
+    def update_inc_flag(self, pkg):
+        if not pkg["inc"]:
+            return
+        old_data_json = pkg["old_dir"] + "/" + pkg["data_json"]
+        with open(old_data_json, "r") as f:
+            old_data = json.load(f)
+
+        for key in self.env["inc_sync"]:
+            pkg["data"][key] = old_data[key]
+
+    def update_gpt_conf(self, pkg, gpt_file):
+        if not len(pkg["gpt_baclk_list"]):
+            return
+
+        with open(gpt_file, 'r') as f:
+            lines = f.readlines()
+
+        for part in pkg["gpt_baclk_list"]:
+            lines = [line for line in lines if part not in line]
+
+        with open(gpt_file, 'w') as f:
+            f.writelines(lines)
+
+    def gen_data_conf_and_add_img(self, pkg):
         """
         @description: Generate warning information file
         ---------
         @param:
-            file_path: info file path
-            uptime: part upgrade time
+            pkg: ota pkg module
         -------
         @Returns: None
         -------
         """
         file_list = []
-        data_json = {}
-        ota_data = os.path.join(prepare_dir, self.json_name)
-        data_json['antirollbackUpdate_host'] =\
-            self.conf_d['global']['antirollbackUpdate_host']
-        data_json['antirollbackUpdate_hsm'] =\
-            self.conf_d['global']['antirollbackUpdate_hsm']
-        data_json['backup_dir'] =\
-            self.conf_d['global']['backup_dir']
-        if not self.inc and not self.repack and not self.app_middleware:
-            data_json['sys_version'] = self.conf_d['global']['sys_version']
-        data_json['ab_sync'] = self.conf_d['global']['ab_sync']
-        data_json['update_partition'] = []
-        data_json['nor_sign'] = self.is_secure
+        if pkg["repack"] or pkg["inc"]:
+            partition_file = pkg["prepare_dir"] + "/" + \
+                             os.path.basename(self.env["partition_file"])
+        else:
+            partition_file = self.env["partition_file"]
 
+        if not os.path.isfile(partition_file):
+            pkg.error(f"partition file {partition_file} not exist")
+            sys.exit(-1)
+
+        ota_data = pkg["prepare_dir"] + "/" + pkg["data_json"]
+        gpt_file = pkg["prepare_dir"] + "/" + os.path.basename(partition_file)
+        if partition_file != gpt_file:
+            shutil.copyfile(partition_file, gpt_file)
+        file_list.append(gpt_file)
         file_list.append(ota_data)
-        partition_info = {}
-        for _, m in enumerate(self.medium):
-            for part_name, part_conf in self.conf_d[m].items():
-                part_info, image_list = self.add_part_info(
-                    part_name, part_conf, prepare_dir)
-                if part_info:
-                    partition_info[part_conf['base_name']] = part_info
-                    data_json['update_partition'].append(
-                        part_conf['base_name'])
-                    if part_info["upgrade_method"] != "clone":
-                        file_list += image_list
-        data_json['partition_info'] = partition_info
-        data_json = json.dumps(data_json, indent=4, separators=(',', ': '))
+        for _, m in enumerate(self.env["medium"]):
+            for part_name, part in self.part_info[m].items():
+                # only add part in white_list if white_list is not empty
+                if len(pkg["white_list"]) and \
+                   part["base_name"] not in pkg["white_list"]:
+                    continue
+                # pass part in black list and black medium
+                if part["base_name"] in pkg["black_list"] or \
+                   part["medium"] in pkg["black_medium"]:
+                    continue
+                file = self.add_part_info(pkg, part)
+                if file and not pkg["noimg"]:
+                    file_list.append(file)
+        file_list.append(self.env["ota_process"])
+        # dump data.json
         with open(ota_data, 'w') as f:
-            f.write(data_json)
+            json.dump(pkg["data"], f, indent=4)
+
+        # del part info from gpt.conf if in gpt_black_list
+        self.update_gpt_conf(pkg, gpt_file)
+
         return file_list
 
-    def part_file_parse(self, partition_file):
-        if not os.path.isfile(partition_file):
-            logging.error(f"partition file {partition_file} is not exists")
-        with open(partition_file, 'r') as ff:
-            self.conf_d = json.load(ff)
-
-    def mk_img(self, dir, out_dir, part_name):
-        if not os.path.isdir(dir):
-            logging.error(f"{dir} is not exists")
-            sys.exit(-1)
-        if not os.path.isdir(out_dir):
-            os.makedirs(out_dir)
-        part_size = 0
-        for _, m in enumerate(self.medium):
-            for _, part_conf in self.conf_d[m].items():
-                if part_conf['base_name'] == part_name:
-                    part_size = part_conf['size']
-                    break
-        if part_size == 0:
-            logging.error(f"partition name {part_name} is not exists")
-            sys.exit(-1)
-        out_img = os.path.join(out_dir, part_name + ".img")
-        mk_img_cmd = ['make_ext4fs', '-l', str(part_size), '-L', part_name,
-                      out_img, dir]
-        if run_shell(mk_img_cmd).returncode != 0:
-            logging.error(f"make {out_img} failed")
-            sys.exit(-1)
-        repair_img_cmd = ['fsck.ext4', '-fy', out_img, ' > /dev/null 2>&1']
-        os.system(' '.join(repair_img_cmd))
-        check_repair_cmd = ['fsck.ext4', '-nf', out_img]
-        if run_shell(check_repair_cmd).returncode != 0:
-            logging.error(f"check repair {out_img} failed")
-            sys.exit(-1)
-
-    def handle_app_middleware_img(self, _dir, part_name):
-        if not _dir:
+    def run_cmd(self, pkg, cmd_list):
+        if not cmd_list or len(cmd_list) == 0:
             return
-        if os.path.isfile(_dir) and _dir.endswith(".img"):
-            shutil.copy(_dir, self.image_dir)
-        elif os.path.isdir(_dir):
-            self.mk_img(_dir, self.image_dir, part_name)
-        else:
-            logging.error("image or dir error")
+
+        img = pkg["out"]
+        if not os.path.isfile(img):
             sys.exit(-1)
 
-    def mk_common_pkg(self, prepare_dir, ota_pkg):
-        if self.inc is True:
-            self.update_inc_flag(self.old_dir, self.image_dir, "ab_sync")
+        for cmd in cmd_list:
+            cmd = cmd.replace("{out_img}", img)
+            run_shell(pkg, cmd, True)
 
-        compress_file_list = self.gen_gpt_conf(prepare_dir) + \
-            self.gen_data_conf_and_add_img(prepare_dir)
+    def mk_ota_pkg(self, pkg):
+        # sync data json from old pkg
+        self.update_inc_flag(pkg)
 
-        if not os.path.isfile(self.add_file):
-            logging.error("please compile otaupdate code")
-            sys.exit(-1)
-        compress_file_list.append(self.add_file)
-
-        out_dir = os.path.dirname(ota_pkg)
-        if not os.path.exists(out_dir):
-            os.makedirs(out_dir)
-        if os.path.isfile(ota_pkg):
-            os.remove(ota_pkg)
+        compress_file_list = self.gen_data_conf_and_add_img(pkg)
 
         pkg_info = '\n'
         for c_file in compress_file_list:
             pkg_info += f"\t adding: {os.path.basename(c_file)}\n"
-        logging.info(pkg_info)
-
-        compress_zip(ota_pkg, compress_file_list)
-        sigh_pkg(ota_pkg, self.sign_key)
-
-    def mk_repack(self, ota_process, prepare_dir, out_dir):
-        self.repack = True
-        prepare_dir = prepare_dir
-        ota_pkg = out_dir + "/all_in_one_repack.zip"
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_sys_pkg(self, ota_process, app_dir, middleware_dir, app_param_dir,
-                   param_update,  prepare_dir, out_dir):
-        prepare_dir = prepare_dir + "/all_in_one/"
-        ota_pkg = out_dir + "/all_in_one.zip"
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_sys:
-                    self.conf_d[m][key]['ota_is_update'] = False
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_sys_pkg_signed(self, ota_process, app_dir, middleware_dir,
-                          app_param_dir,  param_update,
-                          prepare_dir, out_dir):
-        self.is_secure = True
-
-        prepare_dir = prepare_dir + "/all_in_one_signed"
-        ota_pkg = out_dir + "/all_in_one_signed.zip"
-
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_sys_signed:
-                    self.conf_d[m][key]['ota_is_update'] = False
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_mcu_pkg(self, ota_process, app_dir, middleware_dir, app_param_dir,
-                   param_update,  prepare_dir, out_dir):
-        prepare_dir = prepare_dir + "/mcu_all_in_one/"
-        ota_pkg = out_dir + "/mcu_all_in_one.zip"
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            print("medium:")
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                print(self.conf_d[m].items())
-                print("basename:%s", part_conf['base_name'])
-                if m == "emmc":
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    self.conf_d[m][key]['ota_is_update'] = True
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_mcu_pkg_signed(self, ota_process, app_dir, middleware_dir,
-                          app_param_dir,  param_update,
-                          prepare_dir, out_dir):
-        self.is_secure = True
-
-        prepare_dir = prepare_dir + "/mcu_all_in_one_signed"
-        ota_pkg = out_dir + "/mcu_all_in_one_signed.zip"
-
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if m == "emmc":
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    self.conf_d[m][key]['ota_is_update'] = True
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_sys_pkg_signed_inc(self, old_pkg, diffpatch_dir, ota_process,
-                              app_dir, middleware_dir, app_param_dir,
-                              param_update, prepare_dir, out_dir):
-        self.is_secure = True
-
-        prepare_dir_inc = prepare_dir + "/all_in_one_signed_inc/"
-        ota_pkg = out_dir + "/all_in_one_signed_inc.zip"
-        old_dir = prepare_dir + "/all_in_one_signed_old/"
-        if os.path.exists(prepare_dir_inc):
-            shutil.rmtree(prepare_dir_inc)
-        os.makedirs(prepare_dir_inc)
-        if not os.path.isfile(old_pkg):
-            logging.error(f"package {old_pkg} not exits")
-            sys.exit(-1)
-        uncompress_zip(old_pkg, old_dir)
-
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_sys_signed:
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    if self.conf_d[m][key]['ota_is_update']:
-                        if part_conf['size'] > 1024 * 1024 * 10:
-                            self.conf_d[m][key]['ota_update_mode'] = \
-                                    "image_diff"
-                        else:
-                            self.conf_d[m][key]['ota_update_mode'] = "image"
-
-        self.add_file = ota_process
-        self.old_dir = old_dir
-        self.inc = True
-        self.diffpatch_dir = diffpatch_dir
-        self.mk_common_pkg(prepare_dir_inc, ota_pkg)
-
-    def mk_full_pkg(self, ota_process, app_dir, middleware_dir, app_param_dir,
-                    param_update,  prepare_dir, out_dir):
-        prepare_dir = prepare_dir + "/all_in_one_full/"
-        ota_pkg = out_dir + "/all_in_one_full.zip"
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_full:
-                    self.conf_d[m][key]['ota_is_update'] = False
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_full_pkg_signed(self, ota_process, app_dir, middleware_dir,
-                           app_param_dir,  param_update,
-                           prepare_dir, out_dir):
-        self.is_secure = True
-
-        prepare_dir = prepare_dir + "/all_in_one_full_signed"
-        ota_pkg = out_dir + "/all_in_one_full_signed.zip"
-
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_full_signed:
-                    self.conf_d[m][key]['ota_is_update'] = False
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_full_pkg_sign_inc(self, old_pkg, diffpatch_dir, ota_process,
-                             app_dir, middleware_dir, app_param_dir,
-                             param_update, prepare_dir, out_dir):
-        self.is_secure = True
-
-        prepare_dir_inc = prepare_dir + "/all_in_one_full_signed_inc/"
-        ota_pkg = out_dir + "/all_in_one_full_signed_inc.zip"
-        old_dir = prepare_dir + "/all_in_one_full_signed_old/"
-        if os.path.exists(prepare_dir_inc):
-            shutil.rmtree(prepare_dir_inc)
-        os.makedirs(prepare_dir_inc)
-        if not os.path.isfile(old_pkg):
-            logging.error(f"package {old_pkg} not exits")
-            sys.exit(-1)
-        uncompress_zip(old_pkg, old_dir)
-
-        # self.handle_app_middleware_img(app_dir, "app")
-        # self.handle_app_middleware_img(middleware_dir, "middleware")
-        # if app_param_dir:
-        #     self.mk_app_param_pkg(self, param_update,
-        #                           app_param_dir, self.image_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_full_signed:
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    if self.conf_d[m][key]['ota_is_update']:
-                        if part_conf['size'] > 1024 * 1024 * 10:
-                            self.conf_d[m][key]['ota_update_mode'] = \
-                                    "image_diff"
-                        else:
-                            self.conf_d[m][key]['ota_update_mode'] = "image"
-
-        self.add_file = ota_process
-        self.old_dir = old_dir
-        self.inc = True
-        self.diffpatch_dir = diffpatch_dir
-        self.mk_common_pkg(prepare_dir_inc, ota_pkg)
-
-    def mk_app_middleware_pkg(self, ota_process, _dir, part_name, prepare_dir,
-                              out_dir):
-        ota_pkg = out_dir + f"/{part_name}.zip"
-        prepare_dir = prepare_dir + f"/{part_name}/"
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-
-        if os.path.isfile(_dir) and _dir.endswith(".img"):
-            img = _dir
-        elif os.path.isdir(_dir):
-            img = prepare_dir + f"{part_name}.img"
-            self.mk_img(_dir, prepare_dir, part_name)
-        else:
-            logging.error("image or dir error")
-            sys.exit(-1)
-
-        self.image_dir = os.path.dirname(img)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['base_name'] != part_name:
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    self.conf_d[m][key]['ota_is_update'] = True
-
-        self.app_middleware = True
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-    def mk_app_middleware_pkg_inc(self, old_pkg, ota_process, _dir, part_name,
-                                  diffpatch_dir, prepare_dir, out_dir):
-        old_dir = prepare_dir + f"/{part_name}_old"
-        prepare_inc_dir = prepare_dir + f"/{part_name}_inc"
-        ota_pkg = out_dir + f"/{part_name}_inc.zip"
-        if os.path.exists(prepare_inc_dir):
-            shutil.rmtree(prepare_inc_dir)
-        os.makedirs(prepare_inc_dir)
-        if not os.path.isfile(old_pkg):
-            logging.error(f"package {old_pkg} not exits")
-            sys.exit(-1)
-        uncompress_zip(old_pkg, old_dir)
-
-        if os.path.isfile(_dir) and _dir.endswith(".img"):
-            img = _dir
-        elif os.path.isdir(_dir):
-            prepare_full_dir = prepare_dir + f"/{part_name}/"
-            img = prepare_full_dir + f"{part_name}.img"
-            self.mk_img(_dir, prepare_full_dir, part_name)
-        else:
-            logging.error("image or dir error")
-            sys.exit(-1)
-        self.image_dir = os.path.dirname(img)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['base_name'] != part_name:
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    if self.conf_d[m][key]['ota_is_update']:
-                        if part_conf['size'] > 1024 * 1024 * 10:
-                            self.conf_d[m][key]['ota_update_mode'] = \
-                                    "image_diff"
-                        else:
-                            self.conf_d[m][key]['ota_update_mode'] = "image"
-
-        self.old_dir = old_dir
-        self.inc = True
-        self.add_file = ota_process
-        self.diffpatch_dir = diffpatch_dir
-        self.mk_common_pkg(prepare_inc_dir, ota_pkg)
-
-    def mk_app_param_pkg(self, ota_process, param_update, param_dir, out_dir):
-        ota_pkg = out_dir + "/app_param.zip"
-        compress_file_list = [param_update]
-        if not os.path.isfile(param_update):
-            logging.error("please add app_param update script")
-            sys.exit(-1)
-        if not os.path.isdir(param_dir):
-            logging.error("app_param is not exists")
-            sys.exit(-1)
-        compress_file_list.append(param_dir)
-        if not os.path.exists(out_dir):
-            os.makedirs(out_dir)
-        if os.path.isfile(ota_pkg):
-            os.remove(ota_pkg)
-
-        compress_file_list.append(ota_process)
-        pkg_info = '\n'
-        for c_file in compress_file_list:
-            pkg_info += f"\t adding: {os.path.basename(c_file)}\n"
-        logging.info(pkg_info)
-
-        compress_zip(ota_pkg, compress_file_list)
-        sigh_pkg(ota_pkg, self.sign_key)
-
-    def extract_prop_from_json(self, file_path, name):
-        try:
-            with open(file_path, 'r', encoding='utf-8') as file:
-                data = json.load(file)
-                value = data.get(name)
-                return value
-        except FileNotFoundError:
-            print(f"Error: The file {file_path} was not found.")
-            return None
-        except json.JSONDecodeError:
-            print(f"Error: The file {file_path} is not a valid JSON file.")
-            return None
-        except Exception as e:
-            print(f"An unexpected error occurred: {e} \
-                while getting {name} from {file_path}")
-            return None
-
-    def update_conf_d_global(self, name, value):
-        self.conf_d['global'][name] = value
-
-    def get_json_path(self, dirname):
-        return os.path.join(dirname, self.json_name)
-
-    def update_inc_flag(self, old_dir, new_dir, prop_name):
-        new_value = self.extract_prop_from_json(
-                        self.get_json_path(new_dir), prop_name)
-        self.update_conf_d_global(prop_name, new_value)
-
-    def mk_full_pkg_signed_clone(self, ota_process, app_dir, middleware_dir,
-                                 app_param_dir,  param_update,
-                                 prepare_dir, out_dir):
-        self.is_secure = True
-        self.clone = "clone"
-
-        prepare_dir = prepare_dir + "/all_in_one_clone"
-        ota_pkg = out_dir + "/clone.zip"
-
-        if os.path.exists(prepare_dir):
-            shutil.rmtree(prepare_dir)
-        os.makedirs(prepare_dir)
-        for _, m in enumerate(self.medium):
-            for key, part_conf in self.conf_d[m].items():
-                if part_conf['part_type'] == 'PERMANENT':
-                    continue
-                if part_conf['base_name'] in self.black_list_emmc_clone or \
-                   part_conf['medium'] == 'nor':
-                    self.conf_d[m][key]['ota_is_update'] = False
-                else:
-                    self.conf_d[m][key]['ota_is_update'] = True
-
-        self.add_file = ota_process
-        self.mk_common_pkg(prepare_dir, ota_pkg)
-
-
-class OTA_PKG_Tool(object):
-    def __init__(self) -> None:
-        pass
-
-    def _add_common_args(self, sub_parser):
-        sub_parser.add_argument('--sign_key',
-                                help='Path to RSA private key file',
-                                metavar='KEY',
-                                required=False)
-        sub_parser.add_argument('--prepare_dir',
-                                help='Path to prepare package dir')
-        sub_parser.add_argument('--out_dir',
-                                help='Path to OTA package out dir')
-
-    def run(self, argv):
-        parser = argparse.ArgumentParser(description='HB OTA package tool')
-        subparsers = parser.add_subparsers(title='subcommands')
-
-        # unpack
-        sub_parser = subparsers.add_parser('unpack',
-                                           help='make OTA system package')
-        sub_parser.add_argument('--ota_pkg',
-                                help='Path to old OTA system package')
-        sub_parser.add_argument('--out_dir',
-                                help='Path to unpack dir')
-        sub_parser.set_defaults(func=self.ota_unpack)
-
-        # repack
-        sub_parser = subparsers.add_parser('repack',
-                                           help='make OTA system package')
-        sub_parser.add_argument('--ota_process',
-                                default="./ota_process",
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.ota_repack)
-
-        # sys package
-        sub_parser = subparsers.add_parser('sys_pkg',
-                                           help='make OTA system package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_sys_pkg)
-
-        # sys package signed
-        sub_parser = subparsers.add_parser('sys_pkg_signed',
-                                           help='make OTA sys signed package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_sys_pkg_signed)
-
-        # mcu package
-        sub_parser = subparsers.add_parser('mcu_pkg',
-                                           help='make mcu package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_mcu_pkg)
-
-        # mcu package signed
-        sub_parser = subparsers.add_parser('mcu_pkg_signed',
-                                           help='make mcu signed package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_mcu_pkg_signed)
-
-        # sys difference package
-        sub_parser = subparsers.add_parser('sys_pkg_signed_inc',
-                                           help="make OTA system difference\
-package")
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--old_pkg',
-                                help='Path to old OTA sys package')
-        sub_parser.add_argument('--app_dir',
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                help='Path to app param updating script')
-        sub_parser.add_argument('--diffpatch_dir',
-                                help='Path to old OTA hdiffpatch tools dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_sys_pkg_signed_inc)
-
-        # full package
-        sub_parser = subparsers.add_parser('full_pkg',
-                                           help='make OTA full package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_full_pkg)
-
-        # full package signed
-        sub_parser = subparsers.add_parser('full_pkg_signed',
-                                           help='make OTA full package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_full_pkg_signed)
-
-        # full difference package
-        sub_parser = subparsers.add_parser('full_pkg_signed_inc',
-                                           help="make OTA full difference\
-package")
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--old_pkg',
-                                help='Path to old OTA full package')
-        sub_parser.add_argument('--app_dir',
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                help='Path to app param updating script')
-        sub_parser.add_argument('--diffpatch_dir',
-                                help='Path to old OTA hdiffpatch tools dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_full_pkg_sign_inc)
-
-        # middleware package
-        sub_parser = subparsers.add_parser('middleware_pkg',
-                                           help='make OTA middleware package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--middleware_dir',
-                                help='Path to middleware dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_middleware_pkg)
-
-        # middleware difference package
-        sub_parser = subparsers.add_parser('middleware_pkg_inc',
-                                           help='make OTA middleware\
-difference package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--middleware_dir',
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--old_pkg',
-                                help='Path to old OTA middleware package')
-        sub_parser.add_argument('--diffpatch_dir',
-                                help='Path to old OTA hdiffpatch tools dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_middleware_pkg_inc)
-
-        # app package
-        sub_parser = subparsers.add_parser('app_pkg',
-                                           help='make OTA app package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--app_dir',
-                                help='Path to app dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_app_pkg)
-
-        # app difference package
-        sub_parser = subparsers.add_parser('app_pkg_inc',
-                                           help='make OTA app difference\
-package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--app_dir',
-                                help='Path to app dir')
-        sub_parser.add_argument('--old_pkg',
-                                help='Path to old OTA app package')
-        sub_parser.add_argument('--diffpatch_dir',
-                                help='Path to old OTA hdiffpatch tools dir')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_app_pkg_inc)
-
-        # app param package
-        sub_parser = subparsers.add_parser('app_param_pkg',
-                                           help='make OTA app param package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--app_param',
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                help='Path to app param updating script')
-        sub_parser.add_argument('--sign_key',
-                                help='Path to RSA private key file',
-                                metavar='KEY',
-                                required=False)
-        sub_parser.add_argument('--out_dir',
-                                help='Path to OTA package out dir')
-        sub_parser.set_defaults(func=self.mk_app_param_pkg)
-
-        # full package signed clone
-        sub_parser = subparsers.add_parser('pkg_signed_clone',
-                                           help='make OTA full package')
-        sub_parser.add_argument('--ota_process',
-                                help='Path to OTA process')
-        sub_parser.add_argument('--partition_file',
-                                help='Path to Partition table file')
-        sub_parser.add_argument('--image_dir',
-                                help='Path to all image dir')
-        sub_parser.add_argument('--app_dir',
-                                default=None,
-                                help='Path to app dir')
-        sub_parser.add_argument('--middleware_dir',
-                                default=None,
-                                help='Path to middleware dir')
-        sub_parser.add_argument('--app_param',
-                                default=None,
-                                help='Path to app param dir')
-        sub_parser.add_argument('--param_update',
-                                default=None,
-                                help='Path to app param updating script')
-        self._add_common_args(sub_parser)
-        sub_parser.set_defaults(func=self.mk_full_pkg_signed_clone)
-
-        # Parameter parsing
-        args = parser.parse_args(argv[1:])
-        try:
-            if argv[1] == "unpack":
-                self.ota_pkg = HBOTAPKG()
-            else:
-                self.ota_pkg = HBOTAPKG(args.sign_key)
-            args.func(args)
-        except HBOTAError as e:
-            sys.stderr.write('{}: {}\n'.format(argv[0], e.message))
-            sys.exit(1)
-
-    def ota_unpack(self, args):
-        logging.info("unpack ota package")
-        self.ota_pkg.ota_unpack(args.ota_pkg, args.out_dir)
-
-    def ota_repack(self, args):
-        logging.info("generate package all_in_one_repack")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_repack(args.ota_process, args.prepare_dir,
-                               args.out_dir)
-
-    def mk_sys_pkg(self, args):
-        logging.info("generate package all_in_one")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_sys_pkg(args.ota_process, args.app_dir,
-                                args.middleware_dir, args.app_param,
-                                args.param_update, args.prepare_dir,
-                                args.out_dir)
-        logging.info("package all_in_one generation completed")
-
-    def mk_sys_pkg_signed(self, args):
-        logging.info("generate package all_in_one_signed")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_sys_pkg_signed(args.ota_process, args.app_dir,
-                                       args.middleware_dir, args.app_param,
-                                       args.param_update, args.prepare_dir,
-                                       args.out_dir)
-        logging.info("package mk_sys_pkg_signed generation completed")
-
-    def mk_mcu_pkg(self, args):
-        logging.info("generate package mcu_all_in_one")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_mcu_pkg(args.ota_process, args.app_dir,
-                                args.middleware_dir, args.app_param,
-                                args.param_update, args.prepare_dir,
-                                args.out_dir)
-        logging.info("package mcu_all_in_one generation completed")
-
-    def mk_mcu_pkg_signed(self, args):
-        logging.info("generate package mcu_all_in_one_signed")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_mcu_pkg_signed(args.ota_process, args.app_dir,
-                                       args.middleware_dir, args.app_param,
-                                       args.param_update, args.prepare_dir,
-                                       args.out_dir)
-        logging.info("package mcu_all_in_one_signed generation completed")
-
-    def mk_sys_pkg_signed_inc(self, args):
-        logging.info("generate package all_in_one_inc")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_sys_pkg_signed_inc(args.old_pkg, args.diffpatch_dir,
-                                           args.ota_process, args.app_dir,
-                                           args.middleware_dir, args.app_param,
-                                           args.param_update, args.prepare_dir,
-                                           args.out_dir)
-        logging.info("package all_in_one_inc generation completed")
-
-    def mk_full_pkg(self, args):
-        logging.info("generate package all_in_one_full")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_full_pkg(args.ota_process, args.app_dir,
-                                 args.middleware_dir, args.app_param,
-                                 args.param_update, args.prepare_dir,
-                                 args.out_dir)
-        logging.info("package all_in_one_full generation completed")
-
-    def mk_full_pkg_signed(self, args):
-        logging.info("generate package all_in_one_full")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_full_pkg_signed(args.ota_process, args.app_dir,
-                                        args.middleware_dir, args.app_param,
-                                        args.param_update, args.prepare_dir,
-                                        args.out_dir)
-        logging.info("package mk_full_pkg_signed generation completed")
-
-    def mk_full_pkg_sign_inc(self, args):
-        logging.info("generate package all_in_one_full_inc")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_full_pkg_sign_inc(args.old_pkg, args.diffpatch_dir,
-                                          args.ota_process, args.app_dir,
-                                          args.middleware_dir, args.app_param,
-                                          args.param_update, args.prepare_dir,
-                                          args.out_dir)
-        logging.info("package all_in_one_full_inc generation completed")
-
-    def mk_middleware_pkg(self, args):
-        logging.info("generate package middleware")
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_app_middleware_pkg(args.ota_process,
-                                           args.middleware_dir, "middleware",
-                                           args.prepare_dir, args.out_dir)
-        logging.info("package middleware generation completed")
-
-    def mk_middleware_pkg_inc(self, args):
-        logging.info("generate package middleware_inc")
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_app_middleware_pkg_inc(args.old_pkg, args.ota_process,
-                                               args.middleware_dir,
-                                               "middleware",
-                                               args.diffpatch_dir,
-                                               args.prepare_dir,
-                                               args.out_dir)
-        logging.info("package middleware_inc generation completed")
-
-    def mk_app_pkg(self, args):
-        logging.info("generate package app")
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_app_middleware_pkg(args.ota_process, args.app_dir,
-                                           "app", args.prepare_dir,
-                                           args.out_dir)
-        logging.info("package app generation completed")
-
-    def mk_app_pkg_inc(self, args):
-        logging.info("generate package app_inc")
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_app_middleware_pkg_inc(args.old_pkg, args.ota_process,
-                                               args.app_dir, "app",
-                                               args.diffpatch_dir,
-                                               args.prepare_dir, args.out_dir)
-        logging.info("package app_inc generation completed")
-
-    def mk_app_param_pkg(self, args):
-        logging.info("generate package app_param")
-        self.ota_pkg.mk_app_param_pkg(args.ota_process, args.param_update,
-                                      args.app_param, args.out_dir)
-        logging.info("package app_param generation completed")
-
-    def mk_full_pkg_signed_clone(self, args):
-        logging.info("generate package clone.zip")
-        self.ota_pkg.image_dir = args.image_dir
-        self.ota_pkg.part_file_parse(args.partition_file)
-        self.ota_pkg.mk_full_pkg_signed_clone(args.ota_process, args.app_dir,
-                                              args.middleware_dir,
-                                              args.app_param,
-                                              args.param_update,
-                                              args.prepare_dir,
-                                              args.out_dir)
-        logging.info("package clone generation completed")
-
+        pkg.info(pkg_info)
+
+        compress_zip(pkg["out"], compress_file_list)
+
+        self.run_cmd(pkg, pkg["post_cmd"])
+
+
+def main(argv):
+    try:
+        cmd = {"pkgs": "all"}
+        cmd["pkgs"] = argv[1]  # args[1] is pkgs name, other is cmdline
+        for para, val in zip(argv[2::2], argv[3::2]):
+            if not para.startswith("--"):
+                logging.error("param error")
+                sys.exit(-1)
+            cmd[para[2:]] = val
+        ota_pkg = hb_ota_build(cmd)
+        ota_pkg()
+    except (BaseException, Exception) as e:
+        logging.error(e)
+        logging.error(e.__traceback__.tb_frame.f_globals["__file__"])
+        logging.error(e.__traceback__.tb_lineno)
+        traceback.print_exc()
+        if os.path.isfile(os.getenv('OUTPUT_LOG_DIR') +
+                          "/ota.log"):
+            with open(os.getenv('OUTPUT_LOG_DIR') + "/ota.log",
+                      'r') as f:
+                print(f.read())
+        sys.exit(-1)
 
 if __name__ == '__main__':
+    ota_log = os.getenv('OUTPUT_LOG_DIR') + "/ota.log"
+    if os.path.isfile(ota_log):
+        os.remove(ota_log)
     logging.basicConfig(level=logging.INFO,
-                        # filename=os.getenv('OUTPUT_LOG_DIR') +
-                        # "/package.log",
-                        # filemode="a",
+                        filename=ota_log,
+                        filemode="a",
                         format="%(asctime)s - %(filename)s - %(funcName)s \
 - %(levelname)s - %(message)s")
-    tool = OTA_PKG_Tool()
-    tool.run(sys.argv)
+    main(sys.argv)

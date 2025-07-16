@@ -84,8 +84,8 @@ function configure()
 
 			if [ "$OPT_BOOT_MODE" = "other" ]; then
 				cat >output/option_files/system_files.standard <<EOF
-xbin/mdnsd=usr/sbin/mdnsd
-xbin/dns-sd=usr/bin/dns-sd
+bin/mdnsd=usr/sbin/mdnsd
+bin/dns-sd=usr/bin/dns-sd
 lib/__LIBDNS_SD__=usr/lib/__LIBDNS_SD__
 EOF
 				cat >output/option_files/data_files.standard <<EOF
@@ -102,7 +102,7 @@ EOF
 pinger
 EOF
 				cat >output/option_files/system_files.standard <<EOF
-[perms=555] xbin/pinger={
+[perms=555] bin/pinger={
 #!/bin/sh
 # Script to ping all interfaces of our host as a means of getting our own address into the arp cache
 if ! ifconfig | grep 'inet .*broadcast' | grep -v 0.0.0.0 >/dev/null; then
@@ -143,7 +143,7 @@ generate_file ${TOOL_DIR}/inputs/systemupdate.sh
 EOF
 			cat >>output/option_files/system_files.standard <<EOF
 etc/systemupdate.sh=output/build/systemupdate.sh
-xbin/diskimage=usr/bin/diskimage
+bin/diskimage=usr/bin/diskimage
 EOF
 			cat >>output/option_files/ifs_files.standard <<EOF
 sbin/shutdown

@@ -37,25 +37,27 @@
 
 
 #define	PCIR_COMMAND	0x04
-#define PCIM_CMD_BUSMASTEREN	0x0004
+#define	PCIM_CMD_PORTEN         0x0001
+#define	PCIM_CMD_MEMEN          0x0002
+#define	PCIM_CMD_BUSMASTEREN	0x0004
 #define	PCIM_CMD_MWRICEN	0x0010
-#define PCIR_STATUS	0x06
-#define PCIM_STATUS_INTxSTATE	0x0008
+#define	PCIR_STATUS	0x06
+#define	PCIM_STATUS_INTxSTATE	0x0008
 #define	PCIR_REVID	0x08
 #define	PCIR_CACHELNSZ	0x0c
-#define PCIR_LATTIMER	0x0d
+#define	PCIR_LATTIMER	0x0d
 #define	PCIR_HDRTYPE	0x0e
 #define	PCIR_SUBVEND_0	0x2c
 #define	PCIR_SUBDEV_0	0x2e
 
 #define	PCIR_BARS	0x10
 #define	PCIR_BAR(x)	(PCIR_BARS + (x) * 4)
-#define PCIR_BAR2IDX(x)	(((x) - PCIR_BARS) / 4)
-#define PCI_BAR_IO(x)	(((x) & PCIM_BAR_SPACE) == PCIM_BAR_IO_SPACE)
-#define PCI_BAR_MEM(x)	(((x) & PCIM_BAR_SPACE) == PCIM_BAR_MEM_SPACE)
-#define PCIM_BAR_SPACE	0x00000001
-#define PCIM_BAR_MEM_SPACE	0
-#define PCIM_BAR_IO_SPACE	1
+#define	PCIR_BAR2IDX(x)	(((x) - PCIR_BARS) / 4)
+#define	PCI_BAR_IO(x)	(((x) & PCIM_BAR_SPACE) == PCIM_BAR_IO_SPACE)
+#define	PCI_BAR_MEM(x)	(((x) & PCIM_BAR_SPACE) == PCIM_BAR_MEM_SPACE)
+#define	PCIM_BAR_SPACE	0x00000001
+#define	PCIM_BAR_MEM_SPACE	0
+#define	PCIM_BAR_IO_SPACE	1
 #define	PCIR_CIS	0x28
 
 #define	PCIR_VENDOR	0x00
@@ -71,13 +73,13 @@
 #define	PCICAP_NEXTPTR	0x1
 
 /* Define the FreeBSD PCI capabilities across to the QNX ones */
-#define PCIY_PMG	CAPID_PMI
-#define PCIY_VPD	CAPID_PCIe_SN
-#define PCIY_MSI	CAPID_MSI
-#define PCIY_EXPRESS	CAPID_PCIe
-#define PCIY_MSIX	CAPID_MSIX
-#define PCIY_PCIAF	CAPID_AF
-#define PCIY_VENDOR	CAPID_VEND
+#define	PCIY_PMG	CAPID_PMI
+#define	PCIY_VPD	CAPID_PCIe_SN
+#define	PCIY_MSI	CAPID_MSI
+#define	PCIY_EXPRESS	CAPID_PCIe
+#define	PCIY_MSIX	CAPID_MSIX
+#define	PCIY_PCIAF	CAPID_AF
+#define	PCIY_VENDOR	CAPID_VEND
 
 /* PCI power manangement */
 #define	PCIR_POWER_CAP		0x2
@@ -351,5 +353,5 @@
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/qnx-dev/dev/pci/pcireg.h $ $Rev: 3387 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/qnx-dev/dev/pci/pcireg.h $ $Rev: 4831 $")
 #endif

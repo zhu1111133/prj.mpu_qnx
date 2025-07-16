@@ -1,0 +1,16 @@
+常见问题
+==========
+
+FAQ001: J6X GPU的算力是多少
+---------------------------
+
+J6E/M：
+
+1. glmark2跑分约为1567分（--off-screen, size=800x600）。
+
+FAQ002: OpenGL ES如何与hbmem进行交互，实现零拷贝
+------------------------------------------------
+
+OpenGL ES“零拷贝”功能的关键在于EGLImage。可先创建screen pixmap，然后通过eglCreateImage接口创建EGLImage，
+最后通过glEGLImageTargetTexture2DOES拓展接口将EGLImage绑定到纹理上。有了纹理之后就可对其进行读写操作，具体可参考
+QNX GPU sample代码。

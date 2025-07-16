@@ -30,7 +30,7 @@ API 接口数据描述
 	 * @ASIL{B}
 	 * @brief Report event
 	 *
-	 * @param[in] module_id:(range: 0x0FFF - 0xFFFF)
+	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
 	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
 	 * @param[out] None
@@ -53,7 +53,7 @@ API 接口数据描述
 	 * @ASIL{B}
 	 * @brief Report event with payload
 	 *
-	 * @param[in] module_id:(range: 0x0FFF - 0xFFFF)
+	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
 	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
 	 * @param[in] payload: payload info
@@ -89,7 +89,7 @@ int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_
 
 【参数描述】
 
-- [IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。
+- [IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。
 
 - [IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。
 
@@ -139,7 +139,7 @@ int32_t hb_diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_
 
 【参数描述】
 
-- [IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。
+- [IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。
 
 - [IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。
 

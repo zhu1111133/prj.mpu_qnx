@@ -61,5 +61,5 @@ typedef unsigned char boolean;
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/trunk/lib/jpeg/public/jconfig.h $ $Rev: 923338 $")
+__SRCVERSION("$URL: http://svn.ott.qnx.com/product/imaging/branches/8.0.0/release/lib/jpeg/public/jconfig.h $ $Rev: 923338 $")
 #endif

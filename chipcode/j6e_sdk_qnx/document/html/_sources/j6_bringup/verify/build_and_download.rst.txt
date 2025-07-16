@@ -4,6 +4,7 @@
 编译/烧写细节可参考 :doc:`系统软件开发手册 <../../j6_sysdev/build/j6_sysdev_build>`，基本命令如下：
 
 编译：
+在编译qnx镜像前，请先参考qnx官方说明安装好lisence。
 
 .. code:: bash
 

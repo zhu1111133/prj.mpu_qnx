@@ -494,39 +494,24 @@ typedef _Uintptrt				_uintptr;
 			_Uint64t					interval_nsec;	\
 		}
 
-/* <STAN_MACRO1/> */
-#define __TIMER_INFO_PREFIX  		\
-		struct _itimer		itime;	\
-		struct _itimer		otime;	\
-		_Uint32t			flags;	\
-		_Int32t				tid;	\
-		_Int32t				notify;	\
-		clockid_t			clockid;\
-		_Uint32t			overruns;
-
-#define __TIMER_INFO32						\
-		{									\
-			__TIMER_INFO_PREFIX				\
-			struct sigevent event;			\
-		}
-
-#define __TIMER_INFO						\
-		{									\
-			__TIMER_INFO_PREFIX				\
-			struct sigevent event;			\
-		}
-
-#define __TIMER_INFO64						\
-		{									\
-			__TIMER_INFO_PREFIX				\
-			struct sigevent event;			\
-		}
-
+#define __TIMER_INFO							\
+	{											\
+		struct _itimer		itime;				\
+		struct _itimer		otime;				\
+		_Uint32t			flags;				\
+		_Int32t				tid;				\
+		_Int32t				notify;				\
+		clockid_t			clockid;			\
+		_Uint32t			overruns;			\
+		struct sigevent     event;				\
+	}
 
 /* <STAN_MACRO1/> */
 #define __SA_ACTION_FUNC_T	\
 		struct _siginfo;	\
 		typedef void __sa_action_func_t(int, struct _siginfo *, void *); \
+
+#define __PATH_MAX 1024
 
 #include _NTO_HDR_(_packpop.h)
 

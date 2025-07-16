@@ -33,7 +33,7 @@ function configure()
 #############################################
 ### Cryptodev
 #############################################
-xbin/devcrypto=bin/devcrypto
+bin/devcrypto=bin/devcrypto
 lib/dll/devcr-openssl.so=lib/dll/devcr-openssl.so
 lib/libdevcr-ioctl.so.1=lib/libdevcr-ioctl.so.1
 EOF

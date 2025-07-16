@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -448,6 +448,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -839,7 +846,7 @@ OP-TEE中的软件算法库为libtomcrypt。</p>
 <p>J6X
 ARM-CE提供了AES和SHA算法，运算速度较快，但会消耗CPU资源。可以用在一些对性能要求高，安全性要求较低的场景下。用户可以使用libarmce开源库来调用此类算法，链接库-larmce。</p>
 <p>调用流程如下：</p>
-<img alt="" class="align-center" src="../../_images/image011.png"/>
+<img alt="" class="align-center" src="../../_images/image01.png"/>
 <p>libarmce是OS kernel推荐的用户层访问接口。</p>
 <p>使用示例如下：</p>
 <section id="id4">
@@ -1287,10 +1294,7 @@ API不支持的算法，例如：SM9、ECIES等。</p>
 <tr class="row-even"><td><p>void hb_skcipher_destroy(struct hb_crypto_st *context);</p></td>
 <td><p>context: CA crypto context</p></td>
 <td><p>None</p></td>
-<td><blockquote>
-<div><p>free resources and close the connection with TEE</p>
-</div></blockquote>
-</td>
+<td><p>free resources and close the connection with TEE</p></td>
 </tr>
 <tr class="row-odd"><td><p>TEEC_Result hb_skcipher_init(struct hb_crypto_st *context, const hb_skcipher_config *cipher_config);</p></td>
 <td><p>context：CA crypto context、cipher_config： ciphering init configure</p></td>

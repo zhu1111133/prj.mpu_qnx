@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -452,6 +452,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -614,7 +621,7 @@
 </section>
 <section id="tuning-bin">
 <h2 id="tuning-bin"><span class="section-number">1.4.3.2. </span>tuning_bin<a class="headerlink" href="#tuning-bin" title="Link to this heading">¶</a></h2>
-<p>上述camera_samplet主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， <strong>建议已熟悉Camera功能并进行Tuning适配时使用</strong> 。</p>
+<p>上述camera_sample主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， <strong>建议已熟悉Camera功能并进行Tuning适配时使用</strong> 。</p>
 <p>该tuning_bin具备相对较完整的ISP功能支持，但同时也依赖更多模块。</p>
 <table>
 <thead>
@@ -656,7 +663,7 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>tuning_bin还具备其他测试功能，本文中不详细讨论，有兴趣可直接查看源码。</p>
-<p>Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明见下文。</p>
+<p>Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明 <a class="reference internal" href="#tuning-script"><span class="std std-ref">见下文</span></a>。</p>
 </div>
 </section>
 <section id="dump-server">
@@ -691,8 +698,8 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 <td><p>hb_tool_server.c 查看具体实现</p></td>
 </tr>
 <tr class="row-odd"><td><p>部署位置</p></td>
-<td><p>/usr/hobot/lib/</p></td>
-<td><p>应用层库文件，位于usr分区</p></td>
+<td><p>/system/lib/</p></td>
+<td><p>应用层库文件，位于system分区</p></td>
 </tr>
 <tr class="row-even"><td><p>基本原理</p></td>
 <td><p>取图，通过网络通信发送</p></td>
@@ -707,7 +714,7 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 </section>
 <section id="hbplayer-exe">
 <span id="hbplayer"></span><h3 id="hbplayer-exe"><span class="section-number">1.4.3.3.2. </span>hbplayer.exe<a class="headerlink" href="#hbplayer-exe" title="Link to this heading">¶</a></h3>
-<p>hobotplayer获取: 请联系AE提供.</p>
+<p>hobotplayer获取: 请联系AE提供。</p>
 <p>安装：直接解压上述压缩包即可。</p>
 <p>运行：hobotplayer.exe</p>
 <ul class="simple">
@@ -715,7 +722,7 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 </ul>
 <p>camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，为yuv查看方式。</p>
 <p>直接使用hobotplayer配置IP后连接:</p>
-<p><img alt="image25" src="../../../_images/image273.png"/></p>
+<p><img alt="image25" src="../../../_images/image27.png"/></p>
 <p>正常连接后，运行打印如下(下同不再赘述)，hobotplayer主窗口将有正常显示。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">dump_server_thread_start</span><span class="p">[</span><span class="mi">286</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">wait</span> <span class="n">new</span> <span class="n">socket</span> <span class="n">connect</span><span class="o">.</span>
 
@@ -726,21 +733,21 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 <li><p>raw查看</p></li>
 </ul>
 <p>仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hobotplayer连接：</p>
-<p><img alt="image26" src="../../../_images/image283.png"/></p>
+<p><img alt="image26" src="../../../_images/image28.png"/></p>
 <p>正常连接后，可在主窗口看到yuv数据，在弹出的小窗口可看到raw数据。</p>
 <ul class="simple">
 <li><p>查看dump RAW</p></li>
 </ul>
 <p>除上述动态查看流的方式外，上文中camera_sample场景中，dump的RAW图数据，也可通过该工具查看。</p>
-<p><img alt="image27" src="../../../_images/image294.png"/></p>
+<p><img alt="image27" src="../../../_images/image29.png"/></p>
 </section>
 </section>
 <section id="tuning">
-<h2 id="tuning"><span class="section-number">1.4.3.4. </span>tuning脚本<a class="headerlink" href="#tuning" title="Link to this heading">¶</a></h2>
+<span id="tuning-script"></span><h2 id="tuning"><span class="section-number">1.4.3.4. </span>tuning脚本<a class="headerlink" href="#tuning" title="Link to this heading">¶</a></h2>
 <p>tuning脚本是为ISP tuning各类模组构建的统一入口，采用菜单形式供使用。</p>
 <p>其主要由2个脚本及一些配置文件构成：</p>
 <ul class="simple">
-<li><p><strong>run_tuning.sh</strong> – 统一入口脚本</p></li>
+<li><p>run_tuning.sh – 统一入口脚本</p></li>
 <li><p>tuning_menu.sh – 各模组的菜单引用配置</p></li>
 </ul>
 <p>该tuning脚本作为模组点亮验证的主要工具，默认部署在板侧位置: /app/utils/tuning_tool/scripts/run_tuning.sh</p>
@@ -751,16 +758,19 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 
 <span class="c1"># 默认将弹出已支持的模组选项菜单：按提示选择即可</span>
 
-<span class="n">Hostname</span><span class="p">:</span> <span class="n">hobot</span>
+<span class="n">Hostname</span><span class="p">:</span> <span class="n">localhost</span>
 <span class="n">Folder</span><span class="p">:</span> <span class="n">matrix</span>
-<span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">item</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">7</span><span class="p">:</span>
+<span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">item</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">10</span><span class="p">:</span>
  <span class="o">@</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">AR0233_RGGB</span>
    <span class="mi">2</span> <span class="o">-</span> <span class="n">AR0820_RGGB</span>
    <span class="mi">3</span> <span class="o">-</span> <span class="n">Feedback</span>
-   <span class="mi">4</span> <span class="o">-</span> <span class="n">OV2311_RGGB</span>
-   <span class="mi">5</span> <span class="o">-</span> <span class="n">OVX3C_RGGB</span>
-   <span class="mi">6</span> <span class="o">-</span> <span class="n">OVX8B_RGGB</span>
-   <span class="mi">7</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
+   <span class="mi">4</span> <span class="o">-</span> <span class="n">IMX623_RGGB</span>
+   <span class="mi">5</span> <span class="o">-</span> <span class="n">IMX728_RCCG</span>
+   <span class="mi">6</span> <span class="o">-</span> <span class="n">IMX728_RGGB</span>
+   <span class="mi">7</span> <span class="o">-</span> <span class="n">OV2311_RGGB</span>
+   <span class="mi">8</span> <span class="o">-</span> <span class="n">OVX3C_RGGB</span>
+   <span class="mi">9</span> <span class="o">-</span> <span class="n">OVX8B_RGGB</span>
+   <span class="mi">10</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
 <span class="o">-&gt;</span>
 </pre></div>
 </div>
@@ -776,7 +786,7 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 
 <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">1</span>
 
-<span class="n">Hostname</span><span class="p">:</span> <span class="n">hobot</span>
+<span class="n">Hostname</span><span class="p">:</span> <span class="n">local</span>
 <span class="n">Folder</span><span class="p">:</span> <span class="n">matrix</span>
 <span class="o">&lt;&lt;</span> <span class="n">item</span><span class="p">:</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">AR0820_RGGB</span>
 <span class="o">&lt;&lt;</span> <span class="n">module</span><span class="p">:</span> <span class="mi">3</span> <span class="o">-</span> <span class="n">Pwl12_GA_Fov120</span>
@@ -799,9 +809,9 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 <section id="raw">
 <h3 id="raw"><span class="section-number">1.4.3.4.2. </span>RAW运行<a class="headerlink" href="#raw" title="Link to this heading">¶</a></h3>
 <p>默认查看yuv数据流，要查看raw数据，可通过命令行参数a修改：之后可用hbplayer查看RAW。</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 直接索引菜单加参数a运行: 7 5 a13</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 直接索引菜单加参数a运行: 9 5 a13</span>
 
-<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span> <span class="mi">7</span> <span class="mi">5</span> <span class="n">a13</span>
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span> <span class="mi">9</span> <span class="mi">5</span> <span class="n">a13</span>
 </pre></div>
 </div>
 </section>
@@ -822,9 +832,8 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 
 <span class="c1"># 示例有: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR</span>
 
-<span class="mi">0</span> <span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">4</span> <span class="mi">5</span> <span class="mi">6</span> <span class="mi">7</span> <span class="mi">8</span> <span class="mi">9</span> <span class="n">a</span> <span class="n">b</span> <span class="n">c</span> <span class="n">d</span> <span class="n">e</span> <span class="n">f</span>
-
-<span class="mi">00</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+     <span class="mi">0</span>  <span class="mi">1</span>  <span class="mi">2</span>  <span class="mi">3</span>  <span class="mi">4</span>  <span class="mi">5</span>  <span class="mi">6</span>  <span class="mi">7</span>  <span class="mi">8</span>  <span class="mi">9</span>  <span class="n">a</span>  <span class="n">b</span>  <span class="n">c</span>  <span class="n">d</span>  <span class="n">e</span>  <span class="n">f</span>
+<span class="mi">00</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
 
 <span class="mi">10</span><span class="p">:</span> <span class="mi">10</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
 
@@ -849,18 +858,17 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 i2cdump -y -f 0 0x28
 
 # 有:
+No size specified (using byte-data access)
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX    .?!?...?..XXXXXX
 
-0 1 2 3 4 5 6 7 8 9 a b c d e f 0123456789abcdef
+10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 
-00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
-
-10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
-
-20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 
 ...
 
-f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 </pre></div>
 </div>
 </section>

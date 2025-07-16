@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -396,6 +396,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -1077,14 +1084,12 @@
 </tbody>
 </table>
 <table>
-<thead>
-<tr class="row-odd"><th class="head"><p>ISP 输出格式（”isp_dma_output_format”）</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
 <tbody>
+<tr class="row-odd"><td><p>isp_dma_output_format</p></td>
+<td><p>说明</p></td>
+</tr>
 <tr class="row-even"><td><p>0（AXI_OUTPUT_MODE_DISABLE）</p></td>
-<td><p>关掉ISP 数据输出</p></td>
+<td><p>关掉ISP数据输出</p></td>
 </tr>
 <tr class="row-odd"><td><p>1（AXI_OUTPUT_MODE_RGB888）</p></td>
 <td><p>输出RGB888模式</p></td>
@@ -1105,19 +1110,19 @@
 <td><p>输出RAW24数据</p></td>
 </tr>
 <tr class="row-odd"><td><p>7（AXI_OUTPUT_MODE_YUV444）</p></td>
-<td><p>输出YUV444数据（NV24）</p></td>
+<td><p>输出YUV444数据</p></td>
 </tr>
 <tr class="row-even"><td><p>8（AXI_OUTPUT_MODE_YUV422）</p></td>
-<td><p>输出YUV422数据（NV16）</p></td>
+<td><p>输出YUV422数据</p></td>
 </tr>
 <tr class="row-odd"><td><p>9（AXI_OUTPUT_MODE_YUV420）</p></td>
-<td><p>输出YUV420数据（NV12）</p></td>
+<td><p>输出YUV420数据</p></td>
 </tr>
 <tr class="row-even"><td><p>10（AXI_OUTPUT_MODE_IR8）</p></td>
-<td><p>输出IR8数据（注：暂不支持该类型获取）</p></td>
+<td><p>输出IR8数据 (注：VPS暂不支持该类型获取)</p></td>
 </tr>
 <tr class="row-odd"><td><p>11（AXI_OUTPUT_MODE_YUV420_RAW12）</p></td>
-<td><p>同时输出YUV420+RAW12数据（RAW数据放在Buf结构最后一个plane，见buf结构信息）</p></td>
+<td><p>同时输出YUV420+RAW12数据（RAW数据放在buf结构最后一个plane，见buf结构信息）</p></td>
 </tr>
 <tr class="row-even"><td><p>12（AXI_OUTPUT_MODE_YUV422_RAW12）</p></td>
 <td><p>同时输出YUV422+RAW12数据</p></td>
@@ -1127,6 +1132,15 @@
 </tr>
 <tr class="row-even"><td><p>14（AXI_OUTPUT_MODE_YUV422_RAW16）</p></td>
 <td><p>同时输出YUV422+RAW16数据</p></td>
+</tr>
+<tr class="row-odd"><td><p>15（AXI_OUTPUT_MODE_RAW16_LSB）</p></td>
+<td><p>RAW16输出，数据格式为高位补零，有效数据低位对齐</p></td>
+</tr>
+<tr class="row-even"><td><p>16（AXI_OUTPUT_MODE_YUV420_RAW16_LSB）</p></td>
+<td><p>同时输出YUV420和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐</p></td>
+</tr>
+<tr class="row-odd"><td><p>17（AXI_OUTPUT_MODE_YUV422_RAW16_LSB）</p></td>
+<td><p>同时输出YUV422和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐</p></td>
 </tr>
 </tbody>
 </table>

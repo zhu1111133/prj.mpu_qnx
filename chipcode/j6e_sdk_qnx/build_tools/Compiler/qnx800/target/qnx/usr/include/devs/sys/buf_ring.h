@@ -369,5 +369,5 @@ void buf_ring_free(struct buf_ring *br, struct malloc_type *type);
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/buf_ring.h $ $Rev: 4616 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/buf_ring.h $ $Rev: 4919 $")
 #endif

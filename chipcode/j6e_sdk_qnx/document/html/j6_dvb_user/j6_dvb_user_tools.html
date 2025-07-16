@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -433,6 +433,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -636,18 +643,10 @@
 <span id="bpu-radio-tool"></span><h2 id="bpu"><span class="section-number">5.2. </span>BPU 使用率测试工具<a class="headerlink" href="#bpu" title="Link to this heading">¶</a></h2>
 <section id="id2">
 <h3 id="id2"><span class="section-number">5.2.1. </span>工具位置以及所包含文件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>本工具位于 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build 环境建立</span></a> 中J6X全量代码编译产物的 <code class="docutils literal notranslate"><span class="pre">./out/release-gcc_12.2-64/target/product/tools/power_consumption_benchmark_tool.7z</span></code>。</p>
+<p>本工具位于 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html#id1"><span class="std std-ref">Build 环境建立</span></a> 中J6X全量代码编译产物的 <code class="docutils literal notranslate"><span class="pre">./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.tar.gz</span></code>。</p>
 <p>以上软件包，解压至板端/map/benchmark_tool目录下，其中BPU工具存放在/map/benchmark_tool/bpu目录，具体目录结构如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool/bpu#<span class="w"> </span>ls<span class="w"> </span>-al
-total<span class="w"> </span><span class="m">64232</span>
-drwxr-xr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">     </span><span class="m">4096</span><span class="w"> </span>Sep<span class="w">  </span><span class="m">5</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>.
-drwx------<span class="w"> </span><span class="m">10</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">     </span><span class="m">4096</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">27</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>..
--rwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">  </span><span class="m">1660560</span><span class="w"> </span>Aug<span class="w">  </span><span class="m">9</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>bpu_os_test
--rwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">   </span><span class="m">212992</span><span class="w"> </span>Aug<span class="w">  </span><span class="m">9</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>input_1.bin
--rwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">   </span><span class="m">106496</span><span class="w"> </span>Aug<span class="w">  </span><span class="m">9</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>input_2.bin
-drwxr-xr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">     </span><span class="m">4096</span><span class="w"> </span>Aug<span class="w">  </span><span class="m">9</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>lib
--rwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">     </span><span class="m">3022</span><span class="w"> </span>Sep<span class="w">  </span><span class="m">5</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>run.sh
--rwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w"> </span><span class="m">63766544</span><span class="w"> </span>Aug<span class="w">  </span><span class="m">9</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span>yolov3.hbm
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool/bpu#<span class="w"> </span>ls
+bpu_os_test<span class="w">  </span>input_1.bin<span class="w">  </span>input_2.bin<span class="w">  </span>lib<span class="w">  </span>run.sh<span class="w">  </span>yolov3.hbm
 </pre></div>
 </div>
 <p>用法：</p>
@@ -659,30 +658,35 @@ drwxr-xr-x<span class="w">  </span><span class="m">2</span><span class="w"> </sp
 root@hobot:/map/benchmark_tool/bpu#<span class="w"> </span>sh<span class="w"> </span>run.sh<span class="w"> </span>-r<span class="w"> </span><span class="m">90</span>
 </pre></div>
 </div>
-<p>注：-r 数值为预设的BPU占用率，范围是5-100，超过此范围会报输入错误。可以通过hrut_somstatus命令查看实际的BPU占用率。（实际使用过程中，出现与设置阈值+-5%的抖动为正常现象）</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark/bpu#<span class="w"> </span>sh<span class="w"> </span>run.sh<span class="w"> </span>-r<span class="w"> </span><span class="m">100</span>
+<p>注：-r 数值为预设的BPU占用率，范围是5-100，超过此范围会报输入错误。（hrut_somstatus中可以查看占用率，实际使用过程中，出现与设置阈值+-5%的抖动为正常现象）</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark/bpu#<span class="w"> </span>sh<span class="w"> </span>run.sh<span class="w"> </span>-r<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="p">&amp;</span>
 <span class="c1">#启动新的ssh终端查看对应group的占用值</span>
 root@hobot:~#<span class="w"> </span><span class="nv">hrut_somstatus</span>
 <span class="o">=====================</span><span class="nv">1</span><span class="o">=====================</span>
 temperature--&gt;
-<span class="w">        </span>pvt_cmn_pvtc1_t1<span class="w"> </span>:<span class="w"> </span><span class="m">36</span>.893<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
-<span class="w">        </span>pvt_cmn_pvtc1_t2<span class="w"> </span>:<span class="w"> </span><span class="m">36</span>.342<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
-<span class="w">        </span>pvt_mcu_pvtc1_t1<span class="w"> </span>:<span class="w"> </span><span class="m">39</span>.283<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
-<span class="w">        </span>pvt_mcu_pvtc1_t2<span class="w"> </span>:<span class="w"> </span><span class="m">39</span>.099<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
-<span class="w">        </span>pvt_bpu_pvtc1_t1<span class="w"> </span>:<span class="w"> </span><span class="m">39</span>.834<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
+<span class="w">        </span>pvt_cmn_t1<span class="w"> </span>:<span class="w"> </span><span class="m">51</span>.065<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
+<span class="w">        </span>pvt_cmn_t2<span class="w"> </span>:<span class="w"> </span><span class="m">51</span>.616<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
+<span class="w">        </span>pvt_mcu_t1<span class="w"> </span>:<span class="w"> </span><span class="m">48</span>.675<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
+<span class="w">        </span>pvt_mcu_t2<span class="w"> </span>:<span class="w"> </span><span class="m">48</span>.491<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
+<span class="w">        </span>pvt_bpu_t1<span class="w"> </span>:<span class="w"> </span><span class="m">50</span>.697<span class="w"> </span><span class="o">(</span>C<span class="o">)</span>
 voltage--&gt;
-<span class="w">        </span>FAKE<span class="w">     </span>:<span class="w"> </span><span class="m">100</span>.0<span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
-<span class="w">        </span>VDDQ_DDR2<span class="w"> </span>:<span class="w"> </span><span class="m">492</span>.0<span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
-<span class="w">        </span>VDD_MCU<span class="w">  </span>:<span class="w"> </span><span class="m">742</span>.0<span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>FAKE<span class="w"> </span>:<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>VDDQ_DDR2<span class="w"> </span>:<span class="w"> </span><span class="m">487</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>VDD_MCU<span class="w"> </span>:<span class="w"> </span><span class="m">742</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
 
 <span class="w">        </span>......
 
-<span class="w">        </span>MCU_PVTC1_V15<span class="w"> </span>:<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
-<span class="w">        </span>MCU_PVTC1_V16<span class="w"> </span>:<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>MCU_PVTC1_V14<span class="w"> </span>:<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>MCU_PVTC1_V15<span class="w"> </span>:<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
+<span class="w">        </span>MCU_PVTC1_V16<span class="w"> </span>:<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>mV<span class="o">)</span>
 cpu<span class="w"> </span>frequency--&gt;
-<span class="w">                </span>min<span class="w">   </span>cur<span class="w">     </span>max
-<span class="w">        </span>policy0:<span class="w"> </span><span class="m">1500000000</span><span class="w">     </span><span class="m">2000000000</span><span class="w">      </span><span class="m">2000000000</span>
-<span class="w">        </span>policy4:<span class="w"> </span><span class="m">1500000000</span><span class="w">     </span><span class="m">2000000000</span><span class="w">      </span><span class="m">2000000000</span>
+<span class="w">                        </span>cur<span class="w">     </span>max
+<span class="w">        </span>Processor1:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
+<span class="w">        </span>Processor2:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
+<span class="w">        </span>Processor3:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
+<span class="w">        </span>Processor4:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
+<span class="w">        </span>Processor5:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
+<span class="w">        </span>Processor6:<span class="w">     </span>2000Mhz<span class="w"> </span>2000MHz
 bpu<span class="w"> </span>status<span class="w"> </span>information----&gt;
 <span class="w">                </span>ratio
 <span class="w">        </span>bpu0:<span class="w">   </span><span class="m">99</span>
@@ -695,8 +699,8 @@ bpu<span class="w"> </span>status<span class="w"> </span>information----&gt;
 <section id="id4">
 <h3 id="id4"><span class="section-number">5.3.1. </span>工具概述<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>本工具可同时跑CPU、BPU、VDSP、Codec和GPU的负载加压用例，并实时记录负载信息，用于功耗测试。</p>
-<p>本工具位于 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build 环境建立</span></a> 中J6X全量代码编译产物的 <code class="docutils literal notranslate"><span class="pre">./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.7z</span></code>。</p>
-<p>qnx上没有7z工具，需要将以上软件包手动解压到本地服务器/PC，再传输到板端。解压后的目录结构如下：</p>
+<p>本工具位于 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html#id1"><span class="std std-ref">Build 环境建立</span></a> 中J6X全量代码编译产物的 <code class="docutils literal notranslate"><span class="pre">./out/debug-qnx-64/target/product/tools/power_consumption_benchmark_tool.tar.gz</span></code>。</p>
+<p>以上软件包需手动解压到板端。解压后的目录结构如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.
 ├──<span class="w"> </span>bpu
 ├──<span class="w"> </span>codec
@@ -714,9 +718,13 @@ bpu<span class="w"> </span>status<span class="w"> </span>information----&gt;
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">5.3.2. </span>运行<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>编译服务器参考 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build 环境建立</span></a> 编译完J6X全量代码后，将软件包本地解压后，通过scp命令传至板端的/map，假设板端网络已通，且ip为board_ip：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$<span class="w"> </span>7z<span class="w"> </span>x<span class="w"> </span>power_consumption_benchmark_tool.7z<span class="w"> </span>-o./benchmark_tool
-user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$<span class="w"> </span>scp<span class="w"> </span>-r<span class="w"> </span>benchmark_tool/<span class="w"> </span>root@board_ip:/map
+<p>编译服务器参考 <a class="reference internal" href="../j6_sysdev/build/j6_sysdev_build.html#id1"><span class="std std-ref">Build 环境建立</span></a>  编译完J6X全量代码后，将软件包通过scp命令传至板端的/map，假设板端网络已通，且ip为board_ip：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$<span class="w"> </span>scp<span class="w"> </span>power_consumption_benchmark_tool.tar.gz<span class="w"> </span>root@board_ip:/map
+</pre></div>
+</div>
+<p>板端解压至/map/benchmark_tool目录下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map#<span class="w"> </span>mkdir<span class="w"> </span>benchmark_tool
+root@hobot:/map#<span class="w"> </span>tar<span class="w"> </span>-zxvf<span class="w"> </span>power_consumption_benchmark_tool.tar.gz<span class="w"> </span>-C<span class="w"> </span>/map/benchmark_tool/
 </pre></div>
 </div>
 <p>执行如下命令，默认同时跑CPU、BPU、VDSP、Codec和GPU的负载加压用例：</p>
@@ -725,7 +733,7 @@ user.name@compile-server:~/work/J6/out/debug-qnx-64/target/product/tools$<span c
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>qnx上同时跑多个负载加压用例时，注意负载不可太满，会让串口响应不及时。</p>
+<p>qnx上同时跑CPU、BPU、VDSP、Codec和GPU多个负载加压用例时，注意负载不可太满，最好不超过70，否则会让串口响应不及时。</p>
 </div>
 <section id="id6">
 <h4 id="id6"><span class="section-number">5.3.2.1. </span>BPU配置<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
@@ -771,10 +779,6 @@ Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><
 <h4 id="cpu"><span class="section-number">5.3.2.2. </span>CPU配置<a class="headerlink" href="#cpu" title="Link to this heading">¶</a></h4>
 <section id="id9">
 <h5 id="id9"><span class="section-number">5.3.2.2.1. </span>运行说明<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h5>
-<p>CPU加压程序默认启动后会一直跑，除非终止程序，运行命令如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool/cpu#<span class="w"> </span>bash<span class="w"> </span>run.sh
-</pre></div>
-</div>
 <p>并行跑多个用例时，默认跑满所有CPU核的60%负载。</p>
 <p>可通过指定cpu的run.sh参数来调节CPU负载。</p>
 <p>用法：</p>
@@ -783,11 +787,11 @@ Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><
 </div>
 <ol class="arabic simple">
 <li><p>第一个参数core_num设置跑的cpu核数，范围是[1，6]；</p></li>
-<li><p>第二个参数load设置各个核的负载，范围是[50，100]；</p></li>
+<li><p>第二个参数load设置各个核的负载，范围是（50，100]；</p></li>
 <li><p>第三个参数设置运行时长，单位为秒，大于0。</p></li>
 </ol>
-<p>示例：同时跑3个核，各个核的负载为50%，运行5秒。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool/cpu#<span class="w"> </span>bash<span class="w"> </span>run.sh<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="m">5</span>
+<p>示例：同时跑3个核，各个核的负载为60%，运行5秒。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool/cpu#<span class="w"> </span>bash<span class="w"> </span>run.sh<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="m">5</span>
 </pre></div>
 </div>
 </section>
@@ -956,7 +960,6 @@ Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><
 <p class="admonition-title">注意</p>
 <ol class="arabic simple">
 <li><p>同一时刻，不可运行多个相同的监控程序，否则会导致监控信息不准确！</p></li>
-<li><p>请注意：bash监控程序一旦在后台运行，由于无法通过ps命令查找其pid，会无法kill掉，需要重启单板。</p></li>
 </ol>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 监控bpu负载</span>
@@ -988,6 +991,14 @@ bash<span class="w"> </span>monitor/monitor.sh<span class="w"> </span>-m<span cl
 </div>
 <p>终止单个benchmark负载用例，以cpu为例：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool#<span class="w"> </span>bash<span class="w"> </span>monitor/monitor_cpu.sh<span class="w"> </span>-e
+</pre></div>
+</div>
+<p>终止所有监控程序：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool#<span class="w"> </span>bash<span class="w"> </span>monitor/monitor.sh<span class="w"> </span>-E<span class="w"> </span>all
+</pre></div>
+</div>
+<p>终止单个监控程序，以vdsp为例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/map/benchmark_tool#<span class="w"> </span>bash<span class="w"> </span>monitor/monitor.sh<span class="w"> </span>-E<span class="w"> </span>vdsp
 </pre></div>
 </div>
 </section>

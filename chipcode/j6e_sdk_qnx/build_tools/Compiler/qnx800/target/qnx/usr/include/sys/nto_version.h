@@ -21,7 +21,7 @@
 #define _NTO_VERSION	800	/* version number * 100 */
 
 #define _NTO_KERNEL_VERSION_MAJOR 2
-#define _NTO_KERNEL_VERSION_MINOR 0 
-#define _NTO_KERNEL_VERSION_PATCH 2
+#define _NTO_KERNEL_VERSION_MINOR 0
+#define _NTO_KERNEL_VERSION_PATCH 4
 
 #endif

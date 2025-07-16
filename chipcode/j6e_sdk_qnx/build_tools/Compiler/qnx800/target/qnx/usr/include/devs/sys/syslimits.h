@@ -53,17 +53,12 @@
 #else
 #define	ARG_MAX		  (256 * 1024)	/* max bytes for KVA-starved archs */
 #endif
-#endif /* !__QNXNTO__ */
 #ifndef CHILD_MAX
 #define	CHILD_MAX		   40	/* max simultaneous processes */
 #endif
 #define	MAX_CANON		  255	/* max bytes in term canon input line */
 #define	MAX_INPUT		  255	/* max bytes in terminal input */
-#ifndef __QNXNTO__
 #define	NAME_MAX		  255	/* max bytes in a file name */
-#else /* !__QNXNTO__ */
-#define	NAME_MAX		  511
-#endif /* __QNXNTO__ */
 #ifndef NGROUPS_MAX
 #define	NGROUPS_MAX	 	 1023	/* max supplemental group id's */
 #endif
@@ -71,7 +66,6 @@
 #define	OPEN_MAX		   64	/* max open files per process */
 #endif
 #define	PATH_MAX		 1024	/* max bytes in pathname */
-#ifndef __QNXNTO__
 #define	PIPE_BUF		  512	/* max bytes for atomic pipe writes */
 #endif /* !__QNXNTO__ */
 #define	IOV_MAX			 1024	/* max elements in i/o vector */
@@ -89,5 +83,5 @@
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/syslimits.h $ $Rev: 4616 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/syslimits.h $ $Rev: 4849 $")
 #endif

@@ -91,7 +91,7 @@
 #define __KER_INTERRUPT_MASK          59     /* 0x3b */
 #define __KER_INTERRUPT_UNMASK        60     /* 0x3c */
 #define __KER_INTERRUPT_UNBLOCK       61     /* 0x3d */
-/* Available                          62        0x3e */
+#define __KER_INTERRUPT_CTL           62     /* 0x3e */
 /* Available                          63        0x3f */
 /* Available                          64        0x40 */
 #define __KER_CLOCK_TIME              65     /* 0x41 */
@@ -133,7 +133,7 @@
 /* Available                          101       0x65 */
 /* Available                          102       0x66 */
 /* Available                          103       0x67 */
-/* Available                          104       0x68 */
+#define __KER_SYNC_TYPE_DESTROY       104    /* 0x68 */
 #define __KER_TEST                    105    /* 0x69 */
 #define __KER_SYS_CUSTOM              106    /* 0x6a */
 #define __KER_BAD                     107    /* 0x6b */

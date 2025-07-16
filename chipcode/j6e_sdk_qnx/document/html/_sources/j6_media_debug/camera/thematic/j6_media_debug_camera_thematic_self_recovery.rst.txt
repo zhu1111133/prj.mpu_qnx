@@ -26,7 +26,7 @@ Camera专题: 自恢复功能使用说明
 硬件需求
 -----------
 
-本camera自恢复功能，主要针对带有SerDes的使用场景，其硬件连接一般有如下：
+camera自恢复功能，主要针对带有SerDes的使用场景，其硬件连接一般有如下：
 
 |image84|
 
@@ -326,9 +326,9 @@ Camera专题: 自恢复功能使用说明
 
 	-  "recov_retry": 3,
 
-	可通过logcat查看该功能状态及运行情况:
+	可通过slog2info(dmesg)查看该功能状态及运行情况:
 
-	logcat \|grep recov
+	slog2info \|grep recov
 
 
 .. _注意事项-1:

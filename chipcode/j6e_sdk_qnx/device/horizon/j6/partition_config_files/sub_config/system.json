@@ -1,13 +1,12 @@
 {
 	"system_common": {
+		"depends": ["boot_a"],
 		"pre_cmd": [
 			"[ -d ${DEPLOY_ROOTFS_DIR}/ ] || mkdir -p ${DEPLOY_ROOTFS_DIR}/",
 			"[ ! -d ${SRC_INSTALL_DIR}/bin ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/bin ${DEPLOY_ROOTFS_DIR}",
 			"[ ! -d ${SRC_INSTALL_DIR}/sbin ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/sbin ${DEPLOY_ROOTFS_DIR}",
 			"[ ! -d ${SRC_INSTALL_DIR}/lib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/lib ${DEPLOY_ROOTFS_DIR}",
 			"[ ! -d ${SRC_INSTALL_DIR}/usr ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/usr ${DEPLOY_ROOTFS_DIR}",
-			"[ ! -d ${SRC_INSTALL_DIR}/tools ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/tools ${DEPLOY_ROOTFS_DIR}",
-			"[ ! -d ${SRC_INSTALL_DIR}/etc ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/etc ${DEPLOY_ROOTFS_DIR}",
 			"[ ! -d ${HR_TOP_DIR}/build_tools/Compiler/self ] && exit 0 || cp -r ${HR_TOP_DIR}/build_tools/Compiler/self/* ${DEPLOY_ROOTFS_DIR}/bin",
 			"mk_qtd_fs.sh ${DEPLOY_ROOTFS_DIR} system 1228"
 		],

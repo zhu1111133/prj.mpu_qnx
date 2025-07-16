@@ -15,7 +15,7 @@ function pack_avb_boot()
     if [[ $part_name == *_r ]]; then
         local avb_out_dir=${TARGET_DEPLOY_DIR}/vbmeta_r
         local part_basename=${part_name%_r}
-        local boot_img=${PRODUCT_IMAGE_DIR}/${part_name}.img
+        local boot_img=${PRODUCT_IMAGE_DIR}/recovery_img/${part_name}.img
         boot_size=$(GPTParse.py -s "${part_name}:size")
     else
         local avb_out_dir=${TARGET_DEPLOY_DIR}/vbmeta
@@ -31,7 +31,7 @@ function pack_avb_boot()
         --partition_size "${boot_size}" \
         --image "${boot_img}" \
         --output_vbmeta_image "${avb_out_dir}/vbmeta_${part_name}.img" \
-        --key keys/shared.priv.pem \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --kernel_cmdline "bootverify"
 }
@@ -50,7 +50,7 @@ function pack_avb_fs()
         --partition_name "${part_name}" \
         --partition_size "${part_size}" \
         --image "${part_img}" \
-        --key keys/shared.priv.pem \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --do_not_generate_fec \
         --do_not_append_vbmeta_image \
@@ -68,7 +68,7 @@ function pack_avb_vbmeta()
 {
     if [[ $part_name == *_r ]]; then
         local part_name=$1
-        local vbmeta_img=${PRODUCT_IMAGE_DIR}/${part_name}.img
+        local vbmeta_img=${PRODUCT_IMAGE_DIR}/recovery_img/${part_name}.img
         local avb_out_dir=${TARGET_DEPLOY_DIR}/vbmeta_r
         local include_boot="--include_descriptors_from_image ${avb_out_dir}/vbmeta_boot_r.img"
         local include_system=""
@@ -83,9 +83,9 @@ function pack_avb_vbmeta()
     python3 avbtool make_vbmeta_image \
         --output ${vbmeta_img} \
         --algorithm SHA256_RSA4096 \
-        --key keys/shared.priv.pem \
-        ${include_boot} || {
-#        ${include_system} || {
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+        ${include_boot} \
+        ${include_system} || {
             echo "Failed! ******************"
             exit 1
         }

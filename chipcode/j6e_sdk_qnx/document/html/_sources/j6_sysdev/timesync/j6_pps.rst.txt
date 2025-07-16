@@ -58,18 +58,6 @@ PPS整秒输出需求配置方法：
    :alt:
 
 
-Acore Eth PPS的输出配置方法
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-Acore Eth PPS的输出，可以借助ethtool工具，命令格式如下 :
-
-.. code:: shell
-
-	配置Eth0的PPS输出1秒的周期：ethtool hobot_gmac --set-flex-pps eth0 index 0 fpps on interval 1000000000;
-	配置Eth1的PPS输出1秒的周期：ethtool hobot_gmac --set-flex-pps eth1 index 0 fpps on interval 1000000000;
-
-如果需要修改输出周期的话，修改最后一个参数<1000000000>，该参数的单位是ns，如果要修改为400ms的话，则改为<400000000>。
-
-
 MCU Eth PPS的配置方法
 ----------------------------
 MCU Eth PPS的信号周期和脉冲宽度需要在EB中配置，生成替换配置文件并重新编译镜像后生效，参数路径分别为：

@@ -251,7 +251,7 @@ Camera配置
             "recov_timeout": 0,                 // 恢复有效超时时间：0-默认配置（3000ms），n-单位ms
             "recov_retry": 0,                   // 恢复最大尝试次数：0-默认配置（3次），n-次数
             "env": {                            // 环境变量配置：可通过json配置可用的环境变量
-                "LOGLEVEL": "4",                // log打印等级（系统logcat）：数字
+                "LOGLEVEL": "4",                // log打印等级：数字
                 "CAM_LOGLEVEL": "4",            // log打印等级（libcam内）：数字
                 "CAM_I2C_OP_DUMP": "0",         // I2C操作dump打印：布尔
                 "CAM_I2C_DUMMY": "0",           // I2C虚操作配置：数字，bit0-虚设备，bit1-虚锁

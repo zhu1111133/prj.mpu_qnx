@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -465,6 +465,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       
     
@@ -600,11 +607,11 @@ crc等故障，它们当中有些可以具体到某个link，当其中任一故�
 pin脚会被拉低。SOC收到低电平信号后，通过i2c读取监控的故障位，用于判别具体是哪些故障发生。</p>
 <p>此处link lock pin上则是具体反映了linka/b/c/d的状态，任何一路发生unlock, lock
 pin会被拉低，同样通过具体寄存器判定是哪路unlock。</p>
-<p><img alt="image1" src="../../../_images/image911.png"/></p>
+<p><img alt="image1" src="../../../_images/image91.png"/></p>
 </section>
 <section id="sensor">
 <h3 id="sensor"><span class="section-number">1.6.4.2.2. </span>Sensor硬件连接<a class="headerlink" href="#sensor" title="Link to this heading">¶</a></h3>
-<p><img alt="image2" src="../../../_images/image921.png"/></p>
+<p><img alt="image2" src="../../../_images/image92.png"/></p>
 <p>Sensor errb的中断形式监控需将远端模组中的Sensor的errb pin的状态传给J6
 SOC，加解串器提供了状态透传的支持，具体透传方法如上图；</p>
 <p>如上图max96718接2路ovx8b+ovx3c为例：</p>
@@ -628,7 +635,7 @@ id到诊断信息(module id,event
 id)的转换，暂定以回调函数方式实现，具体项目需实现该函数，可通过查表或其他方式自定义实现。</p>
 <p><strong>平台诊断公共部分:</strong></p>
 <p>为本实现核心部分，其定义了抽象的诊断NODE，并实现诊断侦测线程，同时按已定义的轮询与判定机制对注册的NODE进行诊断侦测、处理、回调、报告。</p>
-<p><img alt="image3" src="../../../_images/image931.png"/></p>
+<p><img alt="image3" src="../../../_images/image93.png"/></p>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">1.6.4.3.2. </span>数据结构<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
@@ -1446,12 +1453,12 @@ id)的转换，暂定以回调函数方式实现，具体项目需实现该函�
 <p>两个loop监测的线程，分别轮询监测diag_node线程A和diag_sub_node类型节点线程B。</p>
 <p>当轮询监测到diag_list中存在节点有状态变化时，首先判断是否存在子节点，如果不存在子节点则上报该节点状态变化，如果存在子节点则遍历子节点，上报相应子节点状态变化，post信号量。</p>
 <p>当某个diag_node存在多个diag_sub_node，且其中一个diag_sub_node始终故障，那么diag_node状态没变化，线程A获取不到diag_sub_node的状态，线程B判断diag_node为故障且存在子节点，就会轮询监测diag_sub_node。</p>
-<p><img alt="image4" src="../../../_images/image941.png"/></p>
+<p><img alt="image4" src="../../../_images/image94.png"/></p>
 </section>
 <section id="report">
 <h3 id="report"><span class="section-number">1.6.4.3.4. </span>report组件<a class="headerlink" href="#report" title="Link to this heading">¶</a></h3>
 <p>诊断report线程会等monitor组件那边post信号量，如果等到则从diag_list中dequeue出diag_node，按照规则把diag_id映射成module id，event id，可进行故障信息打印，同时可以根据场景需要通过不同的方式发送该诊断信息。</p>
-<p><img alt="image5" src="../../../_images/image951.png"/></p>
+<p><img alt="image5" src="../../../_images/image95.png"/></p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">1.6.4.3.5. </span>设备组件<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -1597,7 +1604,7 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 <h3 id="id10"><span class="section-number">1.6.4.4.1. </span>Sensor诊断开发<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <p>在Sensor
 lib库中，sensor_init中初始化诊断，然后实现接口diag_nodes_init，添加注册诊断节点。</p>
-<p>例如，EVM上接入解串器max9296和Sensor
+<p>例如，硬件上接入解串器max9296和Sensor
 ar0820，要添加电压故障和ERRB侦测：</p>
 <ul class="simple">
 <li><p>sensor_init中添加初始化故障诊断</p></li>
@@ -1609,7 +1616,7 @@ ar0820，要添加电压故障和ERRB侦测：</p>
 </div>
 <p>ERRB映射：</p>
 <p>查看模组硬件规格，确认ar0820故障映射到加串器的MFP0，增加E0在sensor MODE_TYPE枚举。从SUNNY_M25F120D12G3_S0R8T7改成SUNNY_M25F120D12G3_S0R8T7E0。</p>
-<p>根据硬件PIN脚连接关系，如max9296子板接到EVM的RX0，修改配置字段”camerr_pin”和”sensor_errb”：</p>
+<p>根据硬件PIN脚连接关系，如max9296子板接到RX0，修改配置字段”camerr_pin”和”sensor_errb”：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"deserial_num"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>
              <span class="s2">"deserial_0"</span><span class="p">:{</span>
                      <span class="s2">"deserial_name"</span><span class="p">:</span><span class="s2">"max9296"</span><span class="p">,</span>
@@ -1672,7 +1679,7 @@ ar0820，要添加电压故障和ERRB侦测：</p>
 <p>说明：</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>电压监测需要读有5个寄存器，VAA adccode，VAAPIX、VDD、VDDPIN、VDDIO；</p></li>
+<li><p>电压监测需要读取5个寄存器，VAA adccode，VAAPIX、VDD、VDDPIN、VDDIO；</p></li>
 <li><p>diag_id 使用CAM_SNR_DIAG_ID且指定port，故障类型，故障子类型；</p></li>
 <li><p>diag_flag 上面值表示，报诊断，Sensor start后开始监测，监测需要delay；</p></li>
 <li><p>Reg 类型指定为VALUE_TYPE，同时需要指定地址长度和值的长度；</p></li>

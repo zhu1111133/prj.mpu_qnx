@@ -1,7 +1,0 @@
-AssetDescriptor.json
-target/qnx/aarch64le/usr/bin/toybox.sym
-target/qnx/aarch64le/usr/bin/toybox
-target/qnx/x86_64/usr/bin/toybox.sym
-target/qnx/x86_64/usr/bin/toybox
-target/qnx/etc/toybox_ifs.build
-META-INF/buildinfo

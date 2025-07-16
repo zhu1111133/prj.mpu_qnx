@@ -13,64 +13,72 @@ J6X SPI 接口说明
 
 -  J6X Acore支持2路SPI，且SPI0，SPI1只能做SPI Master。
 
-SPI 设备树配置说明
+SPI 设备配置文件说明
 --------------------
 
 .. code:: bash
 
-   # hobot-drivers/kernel-dts/hobot-j6e-matrix.dts
-   spi0: spi@39800000 {
-           compatible = "hobot,hb-dw-spi";
-           reg-io-width = <4>;
-           #address-cells = <1>;
-           #size-cells = <0>;
-           reg = <0x0 0x39800000 0x0 0x1000>;
-           interrupts = <GIC_SPI PERISYS_SPI0_SSI_INTR PERISYS_SPI0_SSI_INTR_TRIG_TYPE>;
-           status = "okay";
-           num-cs = <2>;
-           clocks = <&clk_62p5m>;
-           clock-names = "apb_pclk";
-           freq-pclk = <200000000>;
-           sample-delay = <1>;
-           pinctrl-names = "default";
-           pinctrl-0 = <&peri_spi0>;
-           dmas = <&pdma0 8			/* read channel */
-           &pdma0 9	>;		/* write channel */
-           dma-names = "rx", "tx";
-           spidev@0 {
-           compatible = "rohm,dh2228fv";
-           spi-max-frequency = <50000000>;
-           reg = <0>;
-           };
-   };
+   /etc/system/config/spi/spi.conf = {
 
-   spi1: spi@39810000 {
-           compatible = "hobot,hb-dw-spi";
-           reg-io-width = <4>;
-           #address-cells = <1>;
-           #size-cells = <0>;
-           reg = <0x0 0x39810000 0x0 0x1000>;
-           interrupts = <GIC_SPI PERISYS_SPI1_SSI_INTR PERISYS_SPI1_SSI_INTR_TRIG_TYPE>;
-           status = "okay";
-           num-cs = <2>;
-           clocks = <&clk_62p5m>;
-           clock-names = "apb_pclk";
-           freq-pclk = <13000000>;
-           sample-delay = <1>;
-           pinctrl-names = "default";
-           pinctrl-0 = <&peri_spi1>;
-           dmas = <&pdma0 10			/* read channel */
-           &pdma0 11	>;		/* write channel */
-           dma-names = "rx", "tx";
-           spidev@0 {
-           compatible = "rohm,dh2228fv";
-           spi-max-frequency = <13000000>;
-           reg = <0>;
-           };
-   };
+   [globals]
+   verbose=7
 
-这里着重说明J6X SPI新增的配置项
+   [bus]
+   busno=0
+   name=spi0
+   base=0x39800000
+   irq=195
+   input_clock=200000000
+   bs=cs_max=2,dma_rx_chan=8,dma_tx_chan=9
+   dma_attach_opts=typed_mem=sysram
+   dma_thld=8
 
--  sample-delay：spi控制器作master时，对接收数据的采样延迟值，如果出现数据bit位错位的情况，可以调整该值。
+   [dev]
+   parent_busno=0
+   devno=0
+   name=dev0
+   clock_rate=5000000
+   cpha=1
+   cpol=1
+   bit_order=msb
+   word_width=8
 
--  num-cs：spi控制器作master时，支持cs个数，J6X SPI作master时，最多支持两个片选。
+   [dev]
+   parent_busno=0
+   devno=1
+   name=dev1
+   clock_rate=5000000
+   cpha=1
+   cpol=1
+   bit_order=msb
+   word_width=8
+
+   [bus]
+   busno=1
+   name=spi1
+   base=0x39810000
+   irq=196
+   input_clock=200000000
+   bs=cs_max=2,loopback,dma_rx_chan=10,dma_tx_chan=11
+   dma_attach_opts=typed_mem=sysram
+   dma_thld=8
+
+   [dev]
+   parent_busno=1
+   devno=0
+   name=dev0
+   clock_rate=5000000
+   cpha=1
+   cpol=1
+   bit_order=msb
+   word_width=32
+
+   }
+
+这里着重说明J6X SPI的DMA配置项
+
+-  dma_rx_chan：spi控制器作master时，接收数据使用的DMA通道，根据系统实际的DMA通道分配来设置。
+
+-  dma_tx_chan：spi控制器作master时，发送数据使用的DMA通道，根据系统实际的DMA通道分配来设置。
+
+-  dma_thld：spi控制器作master时，是否启动DMA进行数据传输的阈值。

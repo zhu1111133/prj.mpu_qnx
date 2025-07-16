@@ -85,7 +85,7 @@ API流程说明
 
 .. code:: bash
 
-    LIBS += -ldiaglib
+    LIBS += diaglib
 
 .. note::
     关于诊断API的使用，更多可参考: :doc: `诊断API <../../api/basic_api/api_basic_diagnosis>`。
@@ -334,7 +334,7 @@ camera诊断内部由diag_id唯一定义，在报告给MCU或用户时，可根�
     [camera_sample]:camera flow0:t24-CIM_RAW frame 198: fps 25.00
     ...
 
-同时logcat中也有相关的诊断与报告等信息(此处仅为示例展示，若中间有log打印信息变化不一定严格对应)：
+同时slog2info(dmesg)中也有相关的诊断与报告等信息(此处仅为示例展示，若中间有log打印信息变化不一定严格对应)：
 
 .. code:: text
 

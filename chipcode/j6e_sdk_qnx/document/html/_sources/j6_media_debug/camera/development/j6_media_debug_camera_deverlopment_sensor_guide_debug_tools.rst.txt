@@ -64,7 +64,7 @@ camera_sample
 tuning_bin
 -----------
 
-上述camera_samplet主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， **建议已熟悉Camera功能并进行Tuning适配时使用** 。
+上述camera_sample主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， **建议已熟悉Camera功能并进行Tuning适配时使用** 。
 
 该tuning_bin具备相对较完整的ISP功能支持，但同时也依赖更多模块。
 
@@ -85,7 +85,7 @@ tuning_bin
 .. note::
    tuning_bin还具备其他测试功能，本文中不详细讨论，有兴趣可直接查看源码。
    
-   Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明见下文。
+   Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明 :ref:`见下文<tuning_script>`。
 
 
 ..
@@ -111,9 +111,9 @@ libhbplayer.so
 
                tuning_bin -> libhbplayer.so        主要与PC上hbplayer工具通过网络传输图像数据，看图使用
    源码路径    tools/viotool/libhbplayer           hb_tool_server.c 查看具体实现
-   部署位置    /usr/hobot/lib/                     应用层库文件，位于usr分区
-   基本原理    取图，通过网络通信发送              同时支持RAW/YUV取图发送功能
-   使用建议    由上述命令自动调用                  需配合PC工具hbplayer.exe使用
+   部署位置    /system/lib/                        应用层库文件，位于system分区
+   基本原理    取图，通过网络通信发送                  同时支持RAW/YUV取图发送功能
+   使用建议    由上述命令自动调用                      需配合PC工具hbplayer.exe使用
 =========== =================================== ===========================================================================================
 
 .. _hbplayer:
@@ -121,7 +121,7 @@ libhbplayer.so
 hbplayer.exe
 ```````````````
 
-hobotplayer获取: 请联系AE提供.
+hobotplayer获取: 请联系AE提供。
 
 安装：直接解压上述压缩包即可。
 
@@ -160,17 +160,19 @@ camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，
 除上述动态查看流的方式外，上文中camera_sample场景中，dump的RAW图数据，也可通过该工具查看。
 
 |image27|
+ 
 
-
+.. _tuning_script:
 
 tuning脚本
 -------------
+
 
 tuning脚本是为ISP tuning各类模组构建的统一入口，采用菜单形式供使用。
 
 其主要由2个脚本及一些配置文件构成：
 
-- **run_tuning.sh** -- 统一入口脚本
+- run_tuning.sh -- 统一入口脚本
 
 - tuning_menu.sh -- 各模组的菜单引用配置
 
@@ -186,16 +188,19 @@ tuning脚本是为ISP tuning各类模组构建的统一入口，采用菜单形�
 
    # 默认将弹出已支持的模组选项菜单：按提示选择即可
 
-   Hostname: hobot
+   Hostname: localhost
    Folder: matrix
-   >> please select item by 1-7:
+   >> please select item by 1-10:
     @ 1 - AR0233_RGGB
       2 - AR0820_RGGB
       3 - Feedback
-      4 - OV2311_RGGB
-      5 - OVX3C_RGGB
-      6 - OVX8B_RGGB
-      7 - OVX8D_RGGB
+      4 - IMX623_RGGB
+      5 - IMX728_RCCG
+      6 - IMX728_RGGB
+      7 - OV2311_RGGB
+      8 - OVX3C_RGGB
+      9 - OVX8B_RGGB
+      10 - OVX8D_RGGB
    ->
 
 .. note::
@@ -215,7 +220,7 @@ YUV运行
 
    /app/utils/tuning_tool/scripts/run_tuning.sh 2 3 1
 
-   Hostname: hobot
+   Hostname: local
    Folder: matrix
    << item: 2 - AR0820_RGGB
    << module: 3 - Pwl12_GA_Fov120
@@ -240,9 +245,9 @@ RAW运行
 
 ::
 
-   # 直接索引菜单加参数a运行: 7 5 a13
+   # 直接索引菜单加参数a运行: 9 5 a13
 
-   /app/utils/tuning_tool/scripts/run_tuning.sh 7 5 a13
+   /app/utils/tuning_tool/scripts/run_tuning.sh 9 5 a13
 
 
 
@@ -270,9 +275,8 @@ i2c-tools
 
    # 示例有: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR
 
-   0 1 2 3 4 5 6 7 8 9 a b c d e f
-
-   00: -- -- -- -- -- -- -- -- -- -- -- -- --
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
    10: 10 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
@@ -299,18 +303,17 @@ i2c-tools
    i2cdump -y -f 0 0x28
 
    # 有:
+   No size specified (using byte-data access)
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+   00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX    .?!?...?..XXXXXX
 
-   0 1 2 3 4 5 6 7 8 9 a b c d e f 0123456789abcdef
+   10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 
-   00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
-
-   10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
-
-   20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+   20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 
    ...
 
-   f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+   f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
 
 
 寄存器读写: i2cget/i2cset

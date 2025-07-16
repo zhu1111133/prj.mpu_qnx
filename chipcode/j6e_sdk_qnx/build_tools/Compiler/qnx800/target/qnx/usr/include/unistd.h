@@ -555,27 +555,33 @@ extern int iruserok(_Uint32t, int, const char *, const char *);
 extern int iruserok_sa(const void *, int, int, const char *, const char *);
 #endif
 
-#if defined(__EXT_XOPEN_EX)
+#if defined(__EXT_XOPEN_EX) || defined(__EXT_POSIX1_200809)
+extern int fchdir(int __fd);
+extern pid_t getpgid(pid_t __pid);
+extern pid_t getsid(pid_t __pid);
+extern int lchown(const char *__path, uid_t __owner, gid_t __group);
+extern int truncate(const char *__path, off_t __length) __ALIAS64("truncate64");
+#endif
+
+#if defined(__EXT_XOPEN_EX) || defined(__EXT_POSIX1_200112)
 extern int gethostname(char *__buffer, size_t __buffer_length);
+#endif
+
+#if defined(__EXT_XOPEN_EX)
 extern int chroot(const char *__path);
 extern char *crypt(const char *, const char *);
 extern void encrypt(char[64], int);
-extern int fchdir(int __fd);
 /* extern long  gethostid(void); */
 extern int getdtablesize(void);
 extern int getpagesize(void); /* legacy */
 extern char *getpass(const char *);
-extern pid_t getpgid(pid_t __pid);
-extern pid_t getsid(pid_t __pid);
 extern char *getwd(char *__pathname);
-extern int lchown(const char *__path, uid_t __owner, gid_t __group);
 extern int lockf(int __fd, int __function, off_t __size) __ALIAS64("lockf64");
 extern int nice(int __incr);
 extern pid_t setpgrp(void);
 extern int setregid(gid_t __readgroupid, gid_t __effectivegroupid);
 extern int setreuid(uid_t __readuserid, uid_t __effectiveuserid);
 extern void swab(const void *__restrict __src, void *__restrict __dest, ssize_t __num);
-extern int truncate(const char *__path, off_t __length) __ALIAS64("truncate64");
 extern useconds_t ualarm(useconds_t __usec, useconds_t __interval);
 extern int usleep(useconds_t __useconds);
 #endif

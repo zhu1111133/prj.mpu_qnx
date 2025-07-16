@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -354,9 +354,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mp4" class="md-nav__link">8.5.4.1. 封装后的MP4时间较预期变长</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.5.4.2. 音频录制时无法找到音频设备</a>
-        </li>
-        <li class="md-nav__item"><a href="#flac" class="md-nav__link">8.5.4.3. flac编码时压缩率不符合要求</a>
+        <li class="md-nav__item"><a href="#flac" class="md-nav__link">8.5.4.2. flac编码时压缩率不符合要求</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -424,6 +422,13 @@
     
     
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -513,9 +518,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mp4" class="md-nav__link">8.5.4.1. 封装后的MP4时间较预期变长</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.5.4.2. 音频录制时无法找到音频设备</a>
-        </li>
-        <li class="md-nav__item"><a href="#flac" class="md-nav__link">8.5.4.3. flac编码时压缩率不符合要求</a>
+        <li class="md-nav__item"><a href="#flac" class="md-nav__link">8.5.4.2. flac编码时压缩率不符合要求</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -618,7 +621,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="id3">
 <h3 id="id3"><span class="section-number">8.5.2.8. </span>当编码大片蓝天时，出现了一些异常的条纹<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p>问题背景：当编码大片蓝天时，出现了一些异常的条纹形状是什么原因？</p>
-<img alt="" class="align-center" src="../../_images/image142.png"/>
+<img alt="" class="align-center" src="../../_images/image14.png"/>
 <p>问题解答：原始图片中存在较多的噪点，压缩后噪点分布不规律，看着像是条纹状，其实是对噪点压缩导致，这种现象属于codec硬件特性，无法消除.</p>
 </section>
 </section>
@@ -627,7 +630,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="jpg1080p">
 <h3 id="jpg1080p"><span class="section-number">8.5.3.1. </span>jpg工具查看1080p图片时出现绿边<a class="headerlink" href="#jpg1080p" title="Link to this heading">¶</a></h3>
 <p>问题背景：使用jpg工具查看1920x1080图片时，底下会出现绿边；</p>
-<img alt="" class="align-center" src="../../_images/image122.png"/>
+<img alt="" class="align-center" src="../../_images/image12.png"/>
 <p>问题说明：这是因为当前ip进行编码时按照16位对齐进行，假如到最后如果是8位对齐而不是16位对齐，那么编码器就会在后面补齐，这部分补齐的数据是随机产生的，不属于有效数据；</p>
 </section>
 <section id="pmd5">
@@ -643,26 +646,16 @@ md5结果有可能不同</p>
 <section id="mp4">
 <h3 id="mp4"><span class="section-number">8.5.4.1. </span>封装后的MP4时间较预期变长<a class="headerlink" href="#mp4" title="Link to this heading">¶</a></h3>
 <p>问题背景：muxer封装后生成的MP4播放时间预计为30秒，但实际播放mp4文件时时间显示为1个小时；</p>
-<img alt="" class="align-center" src="../../_images/image102.png"/>
+<img alt="" class="align-center" src="../../_images/image10.png"/>
 <p>问题解决：主要是因为video的时间基设置不准确导致；</p>
 <p>音频和视频一同封装为mp4时，video时间基的分子和分母设置为固定值；</p>
 <p>numerator = 1；</p>
 <p>denominator = 90000；</p>
 </section>
-<section id="id5">
-<h3 id="id5"><span class="section-number">8.5.4.2. </span>音频录制时无法找到音频设备<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>问题背景：音频录制的时候出现无法打开pcm设备的报错；</p>
-<img alt="" class="align-center" src="../../_images/image114.png"/>
-<p>问题原因：没有加载pcm驱动；</p>
-<p>问题解决：加载pcm驱动；</p>
-<p>modprobe ac108_driver.ko</p>
-<p>modprobe ac101.ko</p>
-<p>modprobe hobot_snd_jplus_ac_host.ko</p>
-</section>
 <section id="flac">
-<h3 id="flac"><span class="section-number">8.5.4.3. </span>flac编码时压缩率不符合要求<a class="headerlink" href="#flac" title="Link to this heading">¶</a></h3>
+<h3 id="flac"><span class="section-number">8.5.4.2. </span>flac编码时压缩率不符合要求<a class="headerlink" href="#flac" title="Link to this heading">¶</a></h3>
 <p>问题背景：flac编码时，压缩率超出范围</p>
-<img alt="" class="align-center" src="../../_images/image132.png"/>
+<img alt="" class="align-center" src="../../_images/image13.png"/>
 <p>问题解决：flac编码时compression
 level需要用户自己设定，如果没有对mc_flac_enc_config_t进行初始化，会产生随机值；</p>
 <p>// 示例</p>

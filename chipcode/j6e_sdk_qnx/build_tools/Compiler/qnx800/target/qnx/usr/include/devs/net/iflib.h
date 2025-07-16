@@ -422,6 +422,11 @@ typedef enum {
  * function.
  */
 #define IFLIB_FEATURE_QUEUE_SELECT_V2	1301509
+/*
+ * Driver can create subinterfaces with their own Tx/Rx queues
+ * that all share a single device (or commonly, port)
+ */
+#define IFLIB_FEATURE_SUB_INTERFACES	1303503
 
 /*
  * These enum values are used in iflib_needs_restart to indicate to iflib
@@ -518,6 +523,7 @@ void iflib_led_create(if_ctx_t ctx);
 
 void iflib_add_int_delay_sysctl(if_ctx_t, const char *, const char *,
 								if_int_delay_info_t, int, int);
+uint16_t iflib_get_extra_msix_vectors_sysctl(if_ctx_t ctx);
 
 /*
  * Pseudo device support
@@ -525,7 +531,15 @@ void iflib_add_int_delay_sysctl(if_ctx_t, const char *, const char *,
 if_pseudo_t iflib_clone_register(if_shared_ctx_t);
 void iflib_clone_deregister(if_pseudo_t);
 
+/*
+ * Sub-interface support
+ */
+int iflib_irq_alloc_generic_subctx(if_ctx_t ctx, if_ctx_t subctx, if_irq_t irq,
+				   int rid, iflib_intr_type_t type,
+				   driver_filter_t *filter, void *filter_arg,
+				   int qid, const char *name);
 #ifdef __QNXNTO__
+
 int iflib_ptp_attach(if_ctx_t ctx, uint64_t mask);
 void iflib_ptp_detach(if_ctx_t ctx);
 void iflib_ptp_read_time(if_ctx_t ctx, struct ptp_time *ptp_time);
@@ -533,10 +547,9 @@ void iflib_ptp_txfinish(if_ctx_t ctx, struct ptp_time *ptp_time,
     qidx_t txqid, qidx_t pkt_hdr);
 void iflib_ptp_rx(if_ctx_t ctx, struct mbuf *m, struct ptp_time *ptp_time);
 #endif /* __QNXNTO__ */
-
 #endif /*  __IFLIB_H_ */
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/net/iflib.h $ $Rev: 4631 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/net/iflib.h $ $Rev: 4840 $")
 #endif

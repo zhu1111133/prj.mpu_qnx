@@ -51,7 +51,7 @@ VPF    MIPI RX MIPI CSI-2 CDPHY                                          CPHY 3.
                                                                                                                                       
                仅支持online到ISP0/1或PYM0/1，也支持offline到DDR                                                                                             
 \      ISP     ISP0+ISP1，支持raw dump，支持pass through/manual模式      2 x 4K\@120fps
-\      PYM     PYM0+PYM1: 全功能                                         2 x 4K\@120fps + 1 x 4K\@60fps                                  更多请参考PYM说明
+\      PYM     PYM0+PYM1: 全功能                                         2 x 4K\@120fps + 1 x 4K\@60fps                                  更多请参考 :doc:`PYM说明 <../../pym/index>`
                                                                                                                                       
                PYM2: 部分功能，仅支持offline，                           src最大分辨率: 4096x4096                                       
 \      GDC     只有1个GDC                                                性能: 3840x2160\@60fps

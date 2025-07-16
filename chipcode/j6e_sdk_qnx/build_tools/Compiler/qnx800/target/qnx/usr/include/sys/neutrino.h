@@ -193,11 +193,10 @@ struct _msg_info64 {                        /* _msg_info    _server_info */
 #define _NTO_MI_ENDIAN_DIFF     0x00000002u
 #define _NTO_MI_UNBLOCK_REQ     0x00000100u
 #define _NTO_MI_NET_CRED_DIRTY  0x00000200u
-#define _NTO_MI_CONSTRAINED     0x00000400u /* Client subject to resource constraint thresholds */
+// Available                    0x00000400u
 #define _NTO_MI_CHROOT          0x00000800u /* Client process has been chrooted - Same as _NTO_CI_CHROOT */
 #define _NTO_MI_BITS_64         0x00001000u /* Same as _NTO_CI_BITS_64 */
 #define _NTO_MI_BITS_DIFF       0x00002000u
-#define _NTO_MI_SANDBOX         0x00004000u /* Client process has been sandboxed - Same as _NTO_CI_SANDBOX */
 
 /*
  * _cred_info and _client_info
@@ -239,7 +238,6 @@ struct _client_info {
 #define _NTO_CI_UNABLE              0x00000100U /* Failed ability check */
 #define _NTO_CI_TYPE_ID             0x00000200U /* type id follows last supplementary group */
 #define _NTO_CI_CHROOT              0x00000800U /* Same as _NTO_MI_CHROOT */
-#define _NTO_CI_SANDBOX             0x00004000U /* Same as _NTO_MI_SANDBOX */
 #define _NTO_CI_LOADER              0x00008000U /* Loader thread */
 #define _NTO_CI_GROUPS_INFO_ONLY    0x40000000U /* ngroups only states how many groups client has, not content of grouplist */
 #define _NTO_CI_FULL_GROUPS         0x80000000U /* indicates ngroups/grouplist contain complete info */
@@ -277,18 +275,10 @@ struct _itimer __ITIMER;
 #endif
 
 #ifdef __TIMER_INFO
-struct _timer_info __TIMER_INFO;
+struct _timer_info   __TIMER_INFO;
+struct _timer_info32 __TIMER_INFO;
+struct _timer_info64 __TIMER_INFO;
 #undef __TIMER_INFO
-#endif
-
-#ifdef __TIMER_INFO32
-struct _timer_info32 __TIMER_INFO32;
-#undef __TIMER_INFO32
-#endif
-
-#ifdef __TIMER_INFO64
-struct _timer_info64 __TIMER_INFO64;
-#undef __TIMER_INFO64
 #endif
 
 struct _sighandler_info {
@@ -424,7 +414,7 @@ struct _pulse {
 #define _NTO_PF_APP_STOPPED     0x04000000u
 #define _NTO_PF_64BIT           0x08000000u
 #define _NTO_PF_COREDUMP_WAIT   0x10000000u
-#define _NTO_PF_NOLAZYSTACK     0x20000000u
+// Available                    0x20000000u
 #define _NTO_PF_NOEXEC_STACK    0x40000000u
 #define _NTO_PF_LOADER_PERMS    0x80000000u
 
@@ -442,7 +432,7 @@ struct _pulse {
 #define _NTO_TCTL_ONE_THREAD_CONT       9
 #define _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT   10
 #define _NTO_TCTL_NAME                  11
-#define _NTO_TCTL_RCM_GET_AND_SET       12
+// Available                            12
 // Available                            13
 #define _NTO_TCTL_IO                    14
 // Available                            15
@@ -544,15 +534,17 @@ struct nto_channel_config {
 #define _NTO_COF_DEAD           0x0002U
 #define _NTO_COF_NOINHERIT      0x0004U
 #define _NTO_COF_LOCAL          0x0008U
+// Available                    0x0010U
+// Available                    0x0020U
 #define _NTO_COF_NOSHARE        0x0040U
 #define _NTO_COF_ALLOWED        0x0080U
-#define _NTO_COF_NONBLOCK       0x0100U
-#define _NTO_COF_ASYNC          0x0200U
-#define _NTO_COF_GLOBAL         0x0400U
+// Available                    0x0100U
+// Available                    0x0200U
+// Available                    0x0400U
 #define _NTO_COF_NOEVENT        0x0800U
-#define _NTO_COF_INSECURE       0x1000U
+// Available                    0x1000U
 #define _NTO_COF_REG_EVENTS     0x2000U
-#define _NTO_COF_UNREG_EVENTS   0x4000U
+// Available                    0x4000U
 #define _NTO_COF_DUP2           0x8000U
 #define _NTO_COF_MASK           0xffffU
 
@@ -766,6 +758,19 @@ struct nto_power_parameter {
 #define _NTO_MQCTL_NOTIFY       1
 #define _NTO_MQCTL_GETATTR      2
 #define _NTO_MQCTL_SETATTR      3
+#define _NTO_MQCTL_GETBUFSIZE   4
+
+struct _mqctl_getbufsize {
+    union {
+        struct {
+            _Uint32t __maxmsg;
+            _Uint32t __msgsize;
+        } __in;
+        struct {
+            _Sizet __bufsize;
+        } __out;
+    };
+};
 
 /*
  * Structure used in calls to SyncCtl(_NTO_SCTL_MUTEX_WAKEUP)
@@ -782,8 +787,6 @@ struct _sync_ctl_wakeup
 extern int ChannelCreate(unsigned __flags);
 extern int ChannelCreate_r(unsigned __flags);
 extern int ChannelCreatePulsePool(unsigned __flags, struct nto_channel_config const*__config);
-extern int ChannelCreate(unsigned __flags);
-extern int ChannelCreate_r(unsigned __flags);
 extern int ChannelDestroy(int __chid);
 extern int ChannelDestroy_r(int __chid);
 extern int ChannelCtl(int __chid, int __cmd, void *data);
@@ -923,6 +926,8 @@ extern int InterruptQuery(unsigned type, int id, unsigned long extra, struct int
 extern int InterruptQuery_r(unsigned type, int id, unsigned long extra, struct interrupt_query_data *data);
 extern int InterruptUnblock(int __id);
 extern int InterruptUnblock_r(int __id);
+extern int InterruptCtl(int __id, int __cmd, void *__data, size_t __len);
+extern int InterruptCtl_r(int __id, int __cmd, void *__data, size_t __len);
 
 extern int SchedGet(pid_t __pid, int __tid, struct sched_param *__param);
 extern int SchedGet_r(pid_t __pid, int __tid, struct sched_param *__param);
@@ -966,6 +971,8 @@ extern int SyncTypeCreate(unsigned __type, sync_t *__sync, const struct _sync_at
 extern int SyncTypeCreate_r(unsigned __type, sync_t *__sync, const struct _sync_attr *__attr);
 extern int SyncDestroy(sync_t *__sync);
 extern int SyncDestroy_r(sync_t *__sync);
+extern int SyncTypeDestroy(uint32_t type, sync_t *__sync);
+extern int SyncTypeDestroy_r(uint32_t type, sync_t *__sync);
 extern int SyncCtl(int __cmd, sync_t *__sync, void *__data);
 extern int SyncCtl_r(int __cmd, sync_t *__sync, void *__data);
 extern int SyncMutexEvent(sync_t *__sync, const struct sigevent *event);

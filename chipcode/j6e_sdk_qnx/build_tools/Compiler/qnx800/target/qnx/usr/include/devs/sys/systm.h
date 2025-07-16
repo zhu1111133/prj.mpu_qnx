@@ -105,6 +105,18 @@ struct ucred;
 #include <sys/pcpu.h>		/* curthread */
 #include <sys/kpilite.h>
 
+/*
+ * If we have already panic'd and this is the thread that called
+ * panic(), then don't block on any mutexes but silently succeed.
+ * Otherwise, the kernel will deadlock since the scheduler isn't
+ * going to run the thread that holds any lock we need.
+ */
+#define	SCHEDULER_STOPPED_TD(td)  ({					\
+	MPASS((td) == curthread);					\
+	__predict_false((td)->td_stopsched);				\
+})
+#define	SCHEDULER_STOPPED() SCHEDULER_STOPPED_TD(curthread)
+
 #ifdef __QNXNTO__
 #define PERCENT2D_STR "%02hhx%s%02hhx"
 #define PERCENT2D_VAR(_pointer, _delimiter)  \
@@ -172,8 +184,8 @@ struct ucred;
 #define PERCENTSTARD_STR "%s"
 #define PERCENTSTARD_VAR(_length, _pointer, _delimiter) \
         snprintD(PERCENTSTARD_MAX_LEN, display_str[0], (_length), (_pointer), (_delimiter))
-#endif /* __QNXNTO__ */
 
+#endif /* __QNXNTO__ */
 extern int osreldate;
 
 extern const void *zero_region;	/* address space maps to a zeroed page	*/
@@ -598,6 +610,8 @@ int poll_no_poll(int events);
 /* XXX: Should be void nanodelay(u_int nsec); */
 void	DELAY(int usec);
 
+int kcmp_cmp(uintptr_t a, uintptr_t b);
+
 /* Root mount holdback API */
 struct root_hold_token {
 	int				flags;
@@ -718,5 +732,5 @@ __NULLABILITY_PRAGMA_POP
 
 #if defined(__QNXNTO__) && defined(__USESRCVERSION)
 #include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/systm.h $ $Rev: 4616 $")
+__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/branches/8.0.0/trunk/io-sock/sys/sys/systm.h $ $Rev: 4840 $")
 #endif

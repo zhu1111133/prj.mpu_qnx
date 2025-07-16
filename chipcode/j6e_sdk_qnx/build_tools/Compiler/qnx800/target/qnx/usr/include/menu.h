@@ -279,8 +279,3 @@ extern "C"
 #endif
 
 #endif				/* ETI_MENU */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/dist/menu/menu.h $ $Rev: 4090 $")
-#endif

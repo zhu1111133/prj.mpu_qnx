@@ -8,21 +8,34 @@ from datetime import datetime as dt
 import json
 import signal
 import time
+import logging
 import subprocess
 import progressbar
+import traceback
 from traceback import print_exc
 from kconfiglib import Kconfig, Symbol, MENU
 from core_utils import get_module_config
+from parse_env import env_setup
+
+LOG_FORMAT = '%(asctime)s - %(filename)s - \
+%(funcName)s -%(levelname)s - %(message)s'
 
 
-class env_setup:
+class env_build(env_setup):
+    def __init__(self, env_file_name="ENV_CONFIG_FILE"):
+        super().__init__(env_file_name)
 
-    def __init__(self):
-        self.src_topdir = os.getenv('HR_TOP_DIR')
+        time_stamp = dt.now().strftime("%Y%m%d-%H-%M")
+        self.log_dir = os.path.join(self.env["output_log_dir"], time_stamp)
+        self.src_topdir = self.env["hr_top_dir"]
         if not os.path.exists(self.src_topdir):
             print("src top dir not exists !")
             sys.exit(1)
-        self.kconfig = os.getenv('SRC_DEVICE_COMMON_DIR') + \
+
+        if self.env["ota_out_build"] in ['y']:
+            return
+
+        self.kconfig = self.env["src_device_common_dir"] + \
             "/kconfig_files/Kconfig"
         if not os.path.isfile(self.kconfig):
             print("Kconfig is not exists !")
@@ -31,11 +44,9 @@ class env_setup:
         if not os.path.isfile(self._config):
             print(".config is not exists !")
             sys.exit(1)
-        time_stamp = dt.now().strftime("%Y%m%d-%H-%M")
-        self.log_dir = os.path.join(os.getenv('OUTPUT_LOG_DIR'), time_stamp)
 
 
-g_env = None
+g_env = env_build()
 
 
 class BBProgress(progressbar.ProgressBar):
@@ -86,14 +97,15 @@ class BBProgress(progressbar.ProgressBar):
 
 class module:
 
-    def __init__(self, name="", path="", depends=[]):
-        if name == "" or path == "":
+    def __init__(self, name="", path="", conf=None):
+        if name == "" or path == "" or conf is None:
             return None
         self.name = name  # module name
         self.path = path  # module path
         self.log_dir = "{}/{}".format(g_env.log_dir, self.path)  # log dirname
-        self.depends = depends  # module build depends lib
-        self.int = len(depends)
+        self.depends = conf["depends"]  # module build depends lib
+        self.conf = conf
+        self.int = len(self.depends)
         self.out = []  # update by others
         self.event = Event()
         self.stop_early_sig = Event()
@@ -102,6 +114,65 @@ class module:
         self._state_lock = Lock()
         if self.int == 0:
             self.event.set()
+
+        # set log handler
+        logfile = "{}/{}.log".format(self.log_dir, name)
+        logerrfile = "{}/{}.log".format(self.log_dir, name + "_err")
+
+        self.logger = logging.getLogger(name)
+        self.logger.setLevel(logging.DEBUG)
+
+        os.makedirs(self.log_dir, exist_ok=True)
+        self.log_fd = open(logfile, "w+")
+        self.log_err_fd = open(logerrfile, "w+")
+
+        formatter = logging.Formatter(LOG_FORMAT)
+        self.handler = logging.StreamHandler(self.log_fd)
+        self.handler.setFormatter(formatter)
+        self.handler.setLevel(logging.INFO)
+        self.logger.addHandler(self.handler)
+
+        self.handler_err = logging.StreamHandler(self.log_err_fd)
+        self.handler_err.setFormatter(formatter)
+        self.handler_err.setLevel(logging.ERROR)
+        self.logger.addHandler(self.handler_err)
+
+    def __del__(self):
+        self.debug("module {} is over ".format(self.name))
+        self.handler.flush()
+        self.handler.close()
+        self.handler_err.close()
+        self.logger.removeHandler(self.handler)
+        self.logger.removeHandler(self.handler_err)
+        self.log_fd.close()
+        self.log_err_fd.close()
+
+    def __getitem__(self, key):
+        return self.conf[key]
+
+    def __setitem__(self, key, val):
+        self.conf[key] = val
+
+    def keys(self):
+        return self.conf.keys()
+
+    def items(self):
+        return self.conf.items()
+
+    def debug(self, msg):
+        self.logger.debug(msg)
+
+    def info(self, msg):
+        self.logger.info(msg)
+
+    def warning(self, msg):
+        self.logger.warning(msg)
+
+    def error(self, msg):
+        self.logger.error(msg)
+
+    def critical(self, msg):
+        self.logger.critical(msg)
 
     def ready(self):
         while not self.event.is_set():
@@ -166,11 +237,13 @@ class BuildHelper:
 
 class builder:
 
-    def __init__(self, modname):
-
+    def __init__(self, modname, conf=None):
         self.sets = {}
         self.lists = []
-        self.conf_d = get_module_config(g_env.kconfig, g_env._config)
+        if conf:
+            self.conf_d = conf
+        else:
+            self.conf_d = get_module_config(g_env.kconfig, g_env._config)
         self.get_depends(modname)
 
         for name, md in self.sets.items():
@@ -195,17 +268,11 @@ class builder:
                 if (attr.get('use_prebuilt', None) and
                         attr['use_prebuilt'] == 'y'):
                     mod_path = "remote_pkg/" + name
-                    if attr.get('depends', None):
-                        attr['depends'] = list(set(attr['depends']))
-                        node = module(name, mod_path, attr['depends'])
-                    else:
-                        node = module(name, mod_path, [])
                 else:
-                    if attr.get('depends', None):
-                        attr['depends'] = list(set(attr['depends']))
-                        node = module(name, attr['path'], attr['depends'])
-                    else:
-                        node = module(name, attr['path'], [])
+                    mod_path = attr['path']
+
+                attr['depends'] = list(set(attr.get('depends', [])))
+                node = module(name, mod_path, attr)
                 self.sets[name] = node
         elif modname in self.conf_d:
             Q = [modname]
@@ -217,23 +284,15 @@ class builder:
                 if (attr.get('use_prebuilt', None) and
                         attr['use_prebuilt'] == 'y'):
                     mod_path = "remote_pkg/" + modname
-                    if attr.get('depends', None):
-                        attr['depends'] = list(set(attr['depends']))
-                        self.sets[u] = module(u, mod_path, attr['depends'])
-                        for v in attr['depends']:
-                            Q.append(v)
-                    else:
-                        self.sets[u] = module(u, mod_path, [])
-                        continue
                 else:
-                    if attr.get('depends', None):
-                        attr['depends'] = list(set(attr['depends']))
-                        self.sets[u] = module(u, attr['path'], attr['depends'])
-                        for v in attr['depends']:
-                            Q.append(v)
-                    else:
-                        self.sets[u] = module(u, attr['path'], [])
-                        continue
+                    mod_path = attr['path']
+
+                attr['depends'] = list(set(attr.get('depends', [])))
+                self.sets[u] = module(u, mod_path, attr)
+                if len(attr['depends']) == 0:
+                    continue
+                for v in attr['depends']:
+                    Q.append(v)
         else:
             print(f"ERROR: {modname} not in:")
             self.print_mod_path('all')
@@ -289,12 +348,14 @@ class builder:
 
 
 class TerminalFilter(object):
-    def __init__(self, bd, helper):
+    def __init__(self, bd, helper,
+                 title={"ing": "compiling", "done": "compilation"}):
         self.cuu = None
         self.footer_present = False
         self.builder = bd
         self.helper = helper
         self.failed_mod = None
+        self.title = title
 
         self.bar = BBProgress(msg="Running tasks (0 of %s)" %
                               self.builder.total_task,
@@ -346,13 +407,15 @@ class TerminalFilter(object):
         if self.footer_present:
             self.clearFooter()
         if self.helper.finish_task_num < self.helper.tasknumber_total:
-            self.bar.setmessage("Currently {} compiling tasks ({} of {})".
+            self.bar.setmessage("Currently {} {} tasks ({} of {})".
                                 format(len(running_mods),
+                                       self.title["ing"],
                                        self.helper.finish_task_num,
                                        self.helper.tasknumber_total))
         elif self.helper.finish_task_num == self.helper.tasknumber_total:
-            self.bar.setmessage("Complete all compilation tasks ({} of {})".
-                                format(self.helper.finish_task_num,
+            self.bar.setmessage("Complete all {} tasks ({} of {})".
+                                format(self.title["done"],
+                                       self.helper.finish_task_num,
                                        self.helper.tasknumber_total))
         self.bar.update(self.helper.finish_task_num)
         print('')
@@ -368,37 +431,107 @@ class TerminalFilter(object):
         self.bar.finish()
 
 
-def build_action(mod, bd, operate, helper):
-    if mod.log_dir is None:
-        log_dir = "{}/{}".format(g_env.log_dir, mod.path)
-    else:
-        log_dir = mod.log_dir
-    log_fd = None
-    log_err_fd = None
+class paral:
+    def __init__(self, modname, conf=None):
+        self.lock = Lock()
+        self.bd = builder(modname, conf)
+        self.conf = conf
+        self.helper = BuildHelper(self.bd.total_task)
+        self.tf = TerminalFilter(self.bd, self.helper)
+        self.futures = {}
 
-    if operate == "build":
-        _operate = "all"
-    elif operate == "clean":
-        _operate = "clean"
+    def _future_done(self, future):
+        with self.lock:
+            self.futures.pop(future)
 
-    mod.ready()
+    def __call__(self, operate="build"):
+        if operate == 'print':
+            self.bd.print_mod_path(modname)
+            exit(0)
+        os.chdir(g_env.src_topdir)
+        thread_err = False
+        with ThreadPoolExecutor(cpu_count()) as executor:
+            for md in self.bd:
+                future = executor.submit(self.do_action, md, operate)
+                future.add_done_callback(self._future_done)
+                self.futures.update({future: md})
 
-    try:
-        logfile = "{}/{}.log".format(log_dir, mod.name)
-        logerrfile = "{}/{}.log".format(log_dir, mod.name + "_err")
+            while ((len(self.futures) != 0) and
+                   ((self.helper.running_mods) or
+                    (self.helper.finish_task_num !=
+                     self.helper.tasknumber_total))):
+                time.sleep(0.25)
+                self.helper.modsUpdate(self.tf)
 
-        if not os.path.exists(log_dir):
-            try:
-                os.makedirs(log_dir)
-            except FileExistsError:
-                pass
-        log_fd = open(logfile, "w+")
-        log_err_fd = open(logerrfile, "w+")
+            self.helper.modsUpdate(self.tf)
+            self.tf.clearFooter()
+            self.tf.finish()
 
-        mod.start_time = time.time()
-        mod.update_state(helper.RUNNING)
-        helper.modsHandler(mod)
+            thread_err = (self.helper.finish_task_num !=
+                          self.helper.tasknumber_total)
+            if thread_err:
+                raise ChildProcessError(
+                    "Threads not properly spawned and executed!{} {}"
+                    .format(self.helper.finish_task_num,
+                            self.helper.tasknumber_total))
 
+    def do_action(self, mod, operate="build"):
+        if operate == "build":
+            _operate = "all"
+        else:
+            _operate = "clean"
+
+        mod.ready()
+
+        try:
+            mod.start_time = time.time()
+            mod.update_state(self.helper.RUNNING)
+            self.helper.modsHandler(mod)
+
+            # Stop early no matter what operation is pending
+            if mod.need_stop_early():
+                return
+
+            ret_code = self.action(mod, _operate)
+            if ret_code == 0:
+                for name in mod.out:
+                    md = self.bd[name]
+                    with self.lock:
+                        md.int -= 1
+                        if md.int == 0:
+                            md.set()
+                mod.update_state(BuildHelper.SUCCESS)
+            else:
+                mod.update_state(BuildHelper.FAILED)
+                for name in self.bd.sets:
+                    md = self.bd[name]
+                    md.stop_early()
+
+        except BaseException as e:
+            print("paral build exception happen {}".format(e))
+            traceback.print_exc()
+            mod.update_state(BuildHelper.FAILED)
+            for name in self.bd.sets:
+                md = self.bd[name]
+                md.stop_early()
+        finally:
+            return
+
+        return
+
+    # log_fd need by subprocess.Popen
+    def action(self, mod, operate) -> int:
+        mod.debug("orign mod - > {}".format(mod.name))
+        mod.info("orign mod - > {}".format(mod.name))
+        mod.warning("orign mod - > {}".format(mod.name))
+        mod.error("orign mod - > {}".format(mod.name))
+        mod.critical("orign mod - > {}".format(mod.name))
+        time.sleep(1)
+        return 0
+
+
+class paral_bd(paral):
+    def action(self, mod, operate) -> int:
         build_dir = "{}/{}/".format(g_env.src_topdir, mod.path)
         cmd = "exec "  # Use current process
         module = ["hardware", "external", "viotool", "hbre", "qualitytest", "samples", "provision_tool"]
@@ -406,65 +539,29 @@ def build_action(mod, bd, operate, helper):
             build_dir = g_env.src_topdir
             cmd += f"install_deb_pkg.sh {mod.name}"
         elif os.path.exists("{}/build.sh".format(build_dir)):
-            cmd += "./build.sh {}".format(_operate)
+            cmd += "./build.sh {}".format(operate)
         elif os.path.exists("{}/Makefile".format(build_dir)):
             if any(sub in format(build_dir) for sub in module):
-                cmd += "make install {}".format(_operate)
+                cmd += "make install {}".format(operate)
             else:
-                cmd += "make {}".format(_operate)
+                cmd += "make {}".format(operate)
         else:
-            log_err_fd.write(
-                "compile scripts of dir \"{}\" is not exists !"
-                .format(build_dir))
             raise BaseException(
-                "compile scripts of dir {} is not exists !".format(build_dir))
+                    "compile scripts of {} is not exists !".format(mod.name))
 
-        # Stop early no matter what operation is pending
-        if mod.need_stop_early():
-            return
+        with subprocess.Popen(cmd, cwd=build_dir, shell=True,
+                              stdout=mod.log_fd,
+                              stderr=mod.log_err_fd, text=True) as done_proc:
 
-    except BaseException as e:
-        log_err_fd.write(e + '\n')
-        mod.update_state(BuildHelper.FAILED)
-        for name in bd.sets:
-            md = bd[name]
-            md.stop_early()
-        if log_fd is not None:
-            log_fd.close()
-        if log_err_fd is not None:
-            log_err_fd.close()
-        return
-
-    with subprocess.Popen(cmd, cwd=build_dir, shell=True,
-                          stdout=log_fd,
-                          stderr=log_err_fd, text=True) as done_proc:
-
-        while (done_proc.poll() is None):
-            if mod.need_stop_early():
-                done_proc.terminate()
-                done_proc.wait()
-            time.sleep(0.25)
-            continue
-
-        if done_proc.returncode == 0:
-            for name in mod.out:
-                md = bd[name]
-                with lock:
-                    md.int -= 1
-                    if md.int == 0:
-                        md.set()
-            mod.update_state(BuildHelper.SUCCESS)
-        else:
-            mod.update_state(BuildHelper.FAILED)
-            for name in bd.sets:
-                md = bd[name]
-                md.stop_early()
-
-    if log_fd is not None:
-        log_fd.close()
-    if log_err_fd is not None:
-        log_err_fd.close()
-
+            while (done_proc.poll() is None):
+                if mod.need_stop_early():
+                    done_proc.terminate()
+                    done_proc.wait()
+                time.sleep(0.25)
+                continue
+            if done_proc.returncode == 0:
+                return 0
+        return 1
 
 if __name__ == '__main__':
 
@@ -481,40 +578,5 @@ if __name__ == '__main__':
         print("{} clean <mod>".format(sys.argv[0]))
         sys.exit(1)
 
-    lock = Lock()
-    g_env = env_setup()
-    os.chdir(g_env.src_topdir)
-    bd = builder(modname)
-    if operate == 'print':
-        bd.print_mod_path(modname)
-        exit(0)
-    helper = BuildHelper(bd.total_task)
-    tf = TerminalFilter(bd, helper)
-    futures = {}
-
-    def _future_done(future):
-        with lock:
-            futures.pop(future)
-
-    thread_err = False
-    with ThreadPoolExecutor(cpu_count()) as executor:
-        for md in bd:
-            future = executor.submit(build_action, md, bd, operate, helper)
-            future.add_done_callback(_future_done)
-            futures.update({future: md})
-
-        while ((len(futures) != 0) and
-               ((helper.running_mods) or
-                (helper.finish_task_num != helper.tasknumber_total))):
-            time.sleep(0.25)
-            helper.modsUpdate(tf)
-
-        helper.modsUpdate(tf)
-        tf.clearFooter()
-        tf.finish()
-
-        thread_err = (helper.finish_task_num != helper.tasknumber_total)
-        if thread_err:
-            raise ChildProcessError(
-                "Threads not properly spawned and executed!")
-    sys.exit(0)
+    pal = paral_bd(modname)
+    pal(operate)

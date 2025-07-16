@@ -12,7 +12,7 @@
 
    ./sample_doc_platform_samples_gdc_sample.rst
    ./sample_doc_platform_samples_gdc_correctness_sample.rst
-
+   ./sample_doc_platform_samples_gpu_sample.rst
    ./sample_doc_platform_samples_pym_sample.rst
    ./sample_doc_platform_samples_isp_sample.rst
    ./sample_doc_platform_samples_codec_decoder_sample.rst
@@ -41,12 +41,12 @@
 
    ./sample_doc_platform_samples_ipc_sample.rst
 
-
-
+   ./sample_doc_platform_samples_diagnose_sample.rst
+   ./sample_doc_platform_samples_chip_log_sample.rst
    ./sample_doc_platform_samples_power_control.rst
 
+   ./sample_doc_platform_samples_crypto_sample.rst
 
-
-
-
-
+   ./sample_doc_platform_samples_mcu_crypto_keystore_sample.rst
+   ./sample_doc_platform_samples_cert_sample.rst
+   ./sample_doc_platform_samples_secure_storage_sample.rst

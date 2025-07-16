@@ -73,7 +73,7 @@ function configure()
 #############################################
 ### Valgrind
 #############################################
-xbin/valgrind=usr/bin/valgrind
+bin/valgrind=usr/bin/valgrind
 lib/valgrind=usr/lib/valgrind
 EOF
 

@@ -56,6 +56,8 @@ Build 环境建立
 
 .. code:: shell
 
+    source envsetup.sh
+
     =========================================
     BOARD_CONFIG="j6e_debug_defconfig"
     ARCH="arm64"

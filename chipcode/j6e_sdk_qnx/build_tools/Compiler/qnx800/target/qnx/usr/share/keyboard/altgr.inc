@@ -341,4 +341,3 @@ Key {
 	Scan  E0 38
 	Syms  [Alt_R]
 	}
-

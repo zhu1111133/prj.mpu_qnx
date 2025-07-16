@@ -1,4 +1,4 @@
-/xbin/drm-vmwgfx=sbin/drm-vmwgfx
+/bin/drm-vmwgfx=sbin/drm-vmwgfx
 /lib/dll/screen-vmwgfxdrm.so=lib/dll/screen-vmwgfxdrm.so
 
  ####################################################################################

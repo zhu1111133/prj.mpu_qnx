@@ -86,8 +86,3 @@ struct keymap_hdr {
 	unsigned short					len;
 	unsigned short					type;
 };
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/keytable.h $ $Rev: 961069 $")
-#endif

@@ -118,7 +118,7 @@ request即申请des首次操作，返回0则可以操作(首次)，返回<0则�
 
 - 外设同步源配置
 
-外设包括: GPS、MCU等设备，使用请参考 :doc:`时间同步相关文档 <../../../j6_sysdev/timesync/j6_sysdev_timesync_abbreviation_zh_CN>`。
+外设包括: GPS、MCU等设备，使用请参考 :doc:`时间同步相关文档 <../../../j6_sysdev/timesync/index>`。
 
 
 J6 LPWM输出配置
@@ -226,7 +226,7 @@ DES上GPIO配置
 
 ..
 
-目前OVX8B/AR0820使用9296，AR0233/OVX3C使用96712，可以通过json内trig_pin字段，快速选择对应MFPx。
+目前OVX8B/AR0820使用96712，AR0233/OVX3C使用96712，可以通过json内trig_pin字段，快速选择对应MFPx。
 
 SER上GPIO配置
 ````````````````

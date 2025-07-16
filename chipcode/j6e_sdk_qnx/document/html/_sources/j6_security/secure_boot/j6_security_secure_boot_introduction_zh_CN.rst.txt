@@ -82,6 +82,8 @@ sram中保存
 
 -  根据Code加密参数对镜像的Code进行GCM解密，并校验完整性，校验通过后跳转到Code执行地址
 
+-  校验SBL镜像时，会额外对于SBL镜像进行Crc检查。并且对于Crc检查函数本身进行Crc检查
+
 验证密钥
 ~~~~~~~~~~~~
 
@@ -233,7 +235,7 @@ acore部分的镜像分别由SPL和UBOOT等校验安全性并加载启动。当�
 -  acore_cfg到boot这一段镜像如果发生了校验失败，则会触发整机重启。
 
 -  system
-   镜像是在运行时进行runtime的hash验证，如果发生验证失败则会触发dm-verity的error
+   镜像是在运行时进行runtime的hash验证，如果发生验证失败则会触发error
    handle，并触发重启。
 
 .. figure:: ./media/acore_secureboot_overview.png
@@ -459,94 +461,3 @@ uboot avb验签后级镜像失败时，会触发异常重启。
    Corrupted dm-verity metadata detected
    avb verify failed with status 1  ##avb启动失败
    resetting ...
-
-dm-verity应用介绍
-=================
-
-system
-镜像因为分区较⼤（几百MB甚至更大），无法在启动时进⾏全量的完整性校验，所以对于这类镜像，实际采用在分区读写时进⾏相关验证的方式，J6X
-在这里使用了 dm-verity
-机制对分区进行校验。关于dm-verity的技术细节请参考(可能需要通过VPN访问)：\ https://source.android.google.cn/docs/security/features/verifiedboot/dm-verity?hl=zh-cn
-
-在 eMMC 启动流程中，如果开启了 avb 以及 dm-verity，则
-uboot会在校验成功后，向 bootargs 添加 dm-verity 所需元数据以供 kernel
-初始化dm-verity 使用，元数据中记录了⽣成 dm
-设备时所需要的磁盘位址，hashtree位址，校验算法等信息。
-
-cmdline中的dm-verity相关信息：
-
-.. code:: bash
-
-   dm-mod.waitfor=/dev/sda16,/dev/sda20 dm-mod.create="dm-verity,,,ro,0 2513920 verity 1 /dev/sda16 /dev/sda20 4096 4096 314240 1 sha256 14dab38bcb25165b660fbb8549dcf74163c272609f49148ec1814209a7a8cafe da1a77dc64206533b6abf7f4f844c29a69f059fcbc9d9bc7bf11f6515c0e5def 1 restart_on_corruption" root=/dev/dm-0 androidboot.vbmeta.device=PARTUUID=238bc10f-9bf7-8d46-9fae-c9d82fee3bee androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=2752 androidboot.vbmeta.digest=897311b15918cee239146030a24b900288d69187204c671230eabf3a8aeac27a androidboot.veritymode=enforcing androidboot.verifiedbootstate=green
-
-当cmdline添加上述字段后，内核device
-mapper驱动会在探测到目标块设备后生成对应的dm虚拟映像设备：
-
-.. code::
-
-   [    2.142528] device-mapper: init: waiting for all devices to be available before creating mapped devices
-   [    2.142532] device-mapper: init: waiting for device /dev/sda16 ...
-   [    2.142545] device-mapper: init: waiting for device /dev/sda20 ...
-   [    2.142552] device-mapper: init: all devices available
-   [    2.142672] device-mapper: verity: sha256 using implementation "sha256-ce"
-   [    2.143043] device-mapper: ioctl: dm-0 (dm-verity) is ready
-
-当内核启动完成尝试挂载系统分区时，会以只读的方式挂载该虚拟映像设备，作为overlayroot的下文件系统映射到系统根目录。
-
-.. code::
-
-   root@hobot:~# mount | grep dm
-   /dev/dm-0 on /media/root-ro type ext4 (ro,relatime)
-   root@hobot:~# df -T -h
-   Filesystem     Type      Size  Used Avail Use% Mounted on
-   udev           devtmpfs  3.4G     0  3.4G   0% /dev
-   tmpfs          tmpfs     698M   29M  670M   5% /run
-   /dev/dm-0      ext4      1.2G  969M  180M  85% /media/root-ro
-   tmpfs-root     tmpfs     3.5G   88M  3.4G   3% /media/root-rw
-   overlayroot    overlay   3.5G   88M  3.4G   3% /
-
-由于应用了dm-verity技术，当用户访问system分区数据时，内核会首先校验目标数据的完整性（通过system_verity分区中的目标hash树来实时校验特定数据的完整性），如果数据hash校验失败（原始数据被破坏或篡改），内核会抛出异常并重启系统。
-
-.. code:: bash
-
-   [    3.468669] device-mapper: verity: 179:17: data block 0 is corrupted ##此处在运行时发生hash校验失败
-   [    3.469281] kvm: exiting hardware virtualization
-   [    3.537674] sd 0:0:0:2: [sdc] Synchronizing SCSI cache
-   [    3.539549] sd 0:0:0:1: [sdb] Synchronizing SCSI cache
-   [    3.540305] sd 0:0:0:0: [sda] Synchronizing SCSI cache
-   [    3.761655] reboot: Restarting system with command 'dm-verity device corrupted' ##触发重启
-
-**如何关闭dm-verity**
-
-由于应用了dm-verity，系统rootfs会受到写保护限制，对于开发者在线调试带来一定困难。当开发者在调试环境下希望关闭dm-verity时，可通过修改uboot下的安全启动判断代码，让系统强制进入非安全启动模式来实现。
-
-.. code:: c
-
-   ///file：~/uboot/cmd/avb_helper.c
-   static int do_hb_avb_verify_boot(struct cmd_tbl *cmdtp, int flag,
-            int argc, char * const argv[])
-   {
-        char *slot_suffix = "";
-        char *bootdev = NULL;
-        char *bootintf = NULL;
-
-        if (argc != 4) {
-            return CMD_RET_USAGE;
-        }
-        bootintf = argv[1];
-        bootdev = argv[2];
-        slot_suffix = argv[3];
-        debug("bootinterface: %s, bootdev:%s, slot_suffix = %s\n", bootintf, bootdev, slot_suffix);
-
-       //if (hb_check_secure()) {
-       if (0) { //此处直接跳过secure boot 分支，强制走非avb的启动分支
-            debug("start to verify boot\n");
-            hb_avb_verify_boot(bootintf, bootdev, slot_suffix);
-
-       } else {
-            debug("skip verify boot partition\n");
-            hb_non_secure_boot(bootintf, bootdev, slot_suffix);
-       }
-       return 0;
-   }
-

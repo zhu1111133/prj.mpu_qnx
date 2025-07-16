@@ -111,9 +111,9 @@ VDSP侧：
 
 .. hint::
 	| ARM侧的输出文件:
-	| {sdk_dir}/out/{build_type}-gcc_{gcc_version}/target/deploy/app/sample/S83_Sample/S83E04_Module/vdsp_sample
-	| VDSP侧输出文件:
-	| {sdk_dir}/vdsp_fw/samples/libxi-sample/vdsp0，在生成镜像过程中会在构建ARM侧vdsp_sample步骤时安装到/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample
+	| {sdk_dir}/out/{build_type}/target/deploy/app/sample/S83_Sample/S83E04_Module/vdsp_sample
+	| VDSP侧的输出文件:
+	| {sdk_dir}/vdsp_fw/samples/libxi-sample/vdsp0-{build_type}，在生成镜像过程中会在构建ARM侧vdsp_sample步骤时安装到/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample
 
 
 运行

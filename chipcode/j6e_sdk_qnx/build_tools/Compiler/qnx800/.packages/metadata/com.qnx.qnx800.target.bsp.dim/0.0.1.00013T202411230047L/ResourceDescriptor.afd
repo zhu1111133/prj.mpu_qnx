@@ -1,0 +1,37 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.bsp.dim",
+  "name": "QNX® SDP 8.0 BSP - Dynamic Interrupt Manager",
+  "version": "0.0.1.00013T202411230047L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "BSP & Drivers",
+    "com.qnx.category": "Device Drivers",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 13 - November 23, 2024",
+    "com.qnx.buildTag": "jenkins-bsp_dim_be-800-13",
+    "com.qnx.buildNumber": "13",
+    "com.qnx.buildTimestamp": "202411230047",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.bsp.dim (8.0.13)",
+    "binary: dim (0.0.1.013202411230047)",
+    "primary: com.qnx.qnx800.target.bsp.dim (0.0.1.013202411230047)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libpci.so.3.0",
+    "library: libsecpol.so.1",
+    "library: libslog2.so.1",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

@@ -19,6 +19,7 @@
 #define __NTO_IO_H_INCLUDED
 
 #include <stddef.h>
+#include <semaphore.h>
 #include <sys/iofunc.h>
 #include <sys/iomsg.h>
 #include <sys/queue.h>
@@ -101,6 +102,7 @@ struct _ioreq {
 	int					(*notify)(ioreq_t *ioreq);	/* iodone() callback  */
 	ioreq_t				*next;				/* Linked-list of related IO  */
 	TAILQ_ENTRY(_ioreq)	qlink;				/* Driver-manipulated queue   */
+	sem_t				wait;				/* sync iodone wait object	  */
 };
 
 /* The callout functions a disk driver must provide to io-blk */

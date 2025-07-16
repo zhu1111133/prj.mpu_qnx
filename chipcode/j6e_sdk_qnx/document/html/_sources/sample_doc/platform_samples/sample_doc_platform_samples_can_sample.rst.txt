@@ -135,7 +135,7 @@ Acore与MCU之间透传Can数据架构图
 代码位置与目录结构
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-MCU侧CAN2IPC源码目录：mcu/Service/HouseKeeping/can_ipc/hb_CAN2IPC.c
+MCU侧CAN2IPC源码目录：mcu/Service/HouseKeeping/can_ipc/src/hb_CAN2IPC.c
 
 - 源码中hb_CAN2IPC_MainFunction函数被OS周期性调用，其内部通过调用hb_CAN2IPC_Proc 函数将指定的CAN控制器数据通过IPC转发到Acore。
 
@@ -399,7 +399,7 @@ Matrix 6E/M
    [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
    0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
 
-如上打印获取到一次IPC传输包中的多个Can帧数据。pack中ength字段表示Can帧数量，soc_ts字段为Linux monotic时间，mcu_ts为Can帧在MCU侧打上的时间戳。
+如上打印获取到一次IPC传输包中的多个Can帧数据。pack中length字段表示Can帧数量，soc_ts字段为monotic时间，mcu_ts为Can帧在MCU侧打上的时间戳。
 
 
 注意事项

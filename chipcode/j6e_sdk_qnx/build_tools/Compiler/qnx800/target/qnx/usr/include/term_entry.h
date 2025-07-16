@@ -218,8 +218,3 @@ extern NCURSES_EXPORT(void) _nc_trace_xnames (TERMTYPE *);
 /* *INDENT-ON* */
 
 #endif /* NCURSES_TERM_ENTRY_H_incl */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://f27svn.qnx.com/svn/repos/osr/trunk/ncurses/dist/include/term_entry.h $ $Rev: 4090 $")
-#endif

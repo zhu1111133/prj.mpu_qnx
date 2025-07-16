@@ -1,0 +1,36 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.mkqfs/0.0.3.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1119",
+      "digestSHA512": "qIG5EzBFcBB/tP23/ejwHZsKiAnak/ek/N4bSrjLL9DwqaJwbsuV2SfVeS2iYQEJxU9WilGDkllEB5+nplZMtw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.mkqfs/0.0.3.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "72",
+      "digestSHA512": "0jlQz4HrN1hBYxs3OlL/ewEtszPeZ6THyDlUsa1PVwFFgnxtNN2s8PzQJwqb5Vdu+SKcu+J9ece64tlkF5yfiw=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/mkqfs",
+      "runtime": "false",
+      "size": "6189736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2nVplq9YBFNU6bHqIx52TM2Xn1SIpwvNvGKkAMUH+Mwfj1puONJXRJeqij+v+w2LZQY37OwGPHtsv01M4iHRPA==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.mkqfs/0.0.3.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

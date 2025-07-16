@@ -28,7 +28,7 @@ if [ "${KSH_VERSION}" = "" -a "${BASH_VERSION}" = "" ]; then
 fi
 
 SCR_NAME=${0##*/}
-SCR_REV="1.1.1"
+SCR_REV="1.1.3"
 
 if [ $# -lt 1 ]; then
 	echo "${SCR_NAME} - Scan QNX Neutrino System (${SCR_REV})"
@@ -38,7 +38,12 @@ if [ $# -lt 1 ]; then
 	echo "  FIND=/proc/boot/find USE=/proc/boot/use ${SCR_NAME} /usr/bin"
 	exit 1
 fi
-echo "#${SCR_NAME} - build ${SCR_REV}"
+
+# find processor info with pidin (if pidin is present)
+PIDIN=${PIDIN:-pidin}
+CPU_INFO=$($PIDIN in | xargs)
+
+echo "#${SCR_NAME} - build ${SCR_REV} - system info: ${CPU_INFO}"
 
 # User can override FIND and USE with the paths to both
 # on the command line if they are in strange spots
@@ -123,7 +128,7 @@ ${FIND} ${PATH_LIST} -type f -printf "%f:%p:%u:%g:%m:%s\n" | {
 							UTAGID="N/A"
 							UBUILDID="NOBUILDID"
 							;;
-						SHA512*)
+						SHA*512*)
 							DIGESTSHA512=${VAL}
 							;;
 						"") break;;

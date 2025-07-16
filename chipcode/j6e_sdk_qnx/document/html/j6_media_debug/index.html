@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.3.0" href="">v0.3.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -306,6 +306,13 @@
     
     
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
       
     
     </li>
@@ -520,13 +527,7 @@
 <li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#serdes">1.5.2.3. SerDes配置拆分</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#qnx">1.5.3. 版本管理说明 (QNX 暂时不支持)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#libcamera-so">1.5.3.1. libcamera.so版本</a></li>
-<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#id3">1.5.3.2. sensor库版本</a></li>
-<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#calibration">1.5.3.3. Calibration库版本</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#camera">1.5.4. Camera配置说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_debug_configuration.html#camera">1.5.3. Camera配置说明</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="camera/thematic/index.html">1.6. 功能专题</a><ul>
@@ -818,29 +819,34 @@
 <li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_diagnose_function_zh_CN.html#idulog">4.4.2. IDU诊断相关log</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html">4.5. IDU配置文件</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#timing">4.5.1. 关于timing配置的说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id2">4.5.2. 关于通道的配置说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id3">4.5.3. 关于输出的配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id4">4.5.4. IDU详细配置说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#vpm">4.5.5. 关于绑定场景vpm配置文件说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="display/j6_media_debug_display_serial_diag_function_zh_CN.html">4.5. 加串器诊断功能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_serial_diag_function_zh_CN.html#id2">4.5.1. 功能描述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_serial_diag_function_zh_CN.html#log">4.5.2. 加串器诊断相关log</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html">4.6. 调试方法</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#idu">4.6.1. IDU的调试方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id2">4.6.1.1. IDU的调试节点</a></li>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#idudebug">4.6.1.2. IDU驱动debug日志开启方法</a></li>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id3">4.6.1.3. IDU回写调试方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html">4.6. IDU配置文件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#timing">4.6.1. 关于timing配置的说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id2">4.6.2. 关于通道的配置说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id3">4.6.3. 关于输出的配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#id4">4.6.4. IDU详细配置说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_config_file_zh_CN.html#vpm">4.6.5. 关于绑定场景vpm配置文件说明</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-csi-tx">4.6.2. MIPI CSI TX的调试方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id4">4.6.2.1. MIPI CSI TX的调试节点</a></li>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-csi-txdebug">4.6.2.2. MIPI CSI TX驱动debug日志开启方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html">4.7. 调试方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#idu">4.7.1. IDU的调试方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id2">4.7.1.1. IDU的调试节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#idudebug">4.7.1.2. IDU驱动debug日志开启方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id3">4.7.1.3. IDU回写调试方法</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-dsi">4.6.3. MIPI DSI的调试方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id5">4.6.3.1. MIPI DSI的调试节点</a></li>
-<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-dsidebug">4.6.3.2. MIPI DSI驱动debug日志开启方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-csi-tx">4.7.2. MIPI CSI TX的调试方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id4">4.7.2.1. MIPI CSI TX的调试节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-csi-txdebug">4.7.2.2. MIPI CSI TX驱动debug日志开启方法</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-dsi">4.7.3. MIPI DSI的调试方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#id5">4.7.3.1. MIPI DSI的调试节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="display/j6_media_debug_display_debug_file_zh_CN.html#mipi-dsidebug">4.7.3.2. MIPI DSI驱动debug日志开启方法</a></li>
 </ul>
 </li>
 </ul>
@@ -1053,8 +1059,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#id4">8.5.4. 录制相关问题</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#mp4">8.5.4.1. 封装后的MP4时间较预期变长</a></li>
-<li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#id5">8.5.4.2. 音频录制时无法找到音频设备</a></li>
-<li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#flac">8.5.4.3. flac编码时压缩率不符合要求</a></li>
+<li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#flac">8.5.4.2. flac编码时压缩率不符合要求</a></li>
 </ul>
 </li>
 </ul>

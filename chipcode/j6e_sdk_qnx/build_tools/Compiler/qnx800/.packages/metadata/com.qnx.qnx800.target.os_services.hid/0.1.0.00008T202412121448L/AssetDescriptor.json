@@ -1,0 +1,190 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.hid/0.1.0.00008T202412121448L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1273",
+      "digestSHA512": "voxUDA7aLgR+Z3wHePiPs3bF1MF4GFj/6sQ1wrXle26J7jr6SKS96L4oZValnGKWgc1O+0FVpaIz6F3mBCbYPQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.hid/0.1.0.00008T202412121448L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "716",
+      "digestSHA512": "L8T9mfs/jO8U0U/3LvT9b3sJTQiJNaWtp/feA3WFwc0YN2ZpBF/W13lwW/AiKRaoqod9/ug56Z+lSyPj235TLA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-hid.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "223232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IJSInymAIfWzDrcO4CuKinu89+B+x3GmqnE/DVlXECHe02h2SUU4fjJVeF4tgSq9gyBTdDzgK2Tm7ueB6c1MyA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-hid",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "58216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hYS7YxSfdQ4pfmwtvFSMgubDlD9dARyb+u+F0VQtLki4Dwsk74GZPNB8YkXTym5APj3YMK/2WFb36uY0XT+niQ==",
+      "buildID": "734b654b9bc436f74e7d36cc9c363ed7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-hid.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "223480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "p5+bf+8lHTGvJPCu4JmX7gr3CkJ9UbsVjICRTIoAzoiersJ6RhNOxOSvoVSjToZqS54jckilQQ05cnd8BV74rw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-hid",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "59696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QpM1zmyEVjiqYxBlDjyxrOcwGe1DBs8C/8LA4GtfPOJN/Eyl8ydpv0IFLiidLdJo6ExmEFnafBF/rkOn3TvGQQ==",
+      "buildID": "1804ca7700f46a182fec66c5d231144f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/io-hid.h",
+      "runtime": "false",
+      "size": "4283",
+      "digestSHA512": "JHaCye0lU0Rk5Jsuxn/k9Kx59ZWdWlGwul+yeJ0dgZOQo8oS9pW4YLHTIEVR4HHZfkr4iDBb1ELKnREJYzUu3A=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libhiddi.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "320956",
+      "digestSHA512": "9t+q51sf9i1jifzcynJrtPYJWHpFIrv7G5daqAGRSnO6mlCgmLMrktvRV2u2tu26BsPGiin+MAHLyFLCob479A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libhiddi.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "323372",
+      "digestSHA512": "6ENOewCUNgBxpeExlIAteHZTz5jn7GlLcRdj32+yFq4nKhSoQ8REMSH3rl4LXyfd54/JIbAXBDhJVl0/CsC6OQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libhiddi.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "154808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Tb1KDZL0yy2ZAjuJExcwNMkF2RroupfSGZRMOyctVWSh7zBTw2jaDsdqH2CsJrlXLhySKePQ+ZR4tHoNVwE5qw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libhiddi.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uazhUh5hnN9+kl2R/LK+3L7w1ZwrZihsuMDbiwkfyYl43KNNdFBQP23haXhdwqvEmD2Y5RpLbXkX0yjMfJ5MXw==",
+      "buildID": "620e8478e7dbab48db02bb00187d95d7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libhiddi.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "159128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oAkM5MiuDbJLTd7Pl8o715HN7qSwOU/j/qaVh5AnTS40cQBLxFYvAV/ZB5ojtHwc61KwS7a2MqksqnsRAO838g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libhiddi.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "41792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9KOyugJooB1fU2TmyzposRr2gFVFylYzZ7kSTd6V8TekHMSwV37DTrZAwQWmeInmbR3mQ7Wy2NrngSXBZ9k3nQ==",
+      "buildID": "7f5be999736c9ac432df7c422d9c4583",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/hiddi.h",
+      "runtime": "false",
+      "size": "13242",
+      "digestSHA512": "P9HaYz2uL1xJTPFXCpn0ykhioSbR2nA8+9woLxzqj0ZZUYjonm+cTpUTJrau1AjqH6R42vJpcnKDWnDemze7/w=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/hidut.h",
+      "runtime": "false",
+      "size": "101120",
+      "digestSHA512": "2fIlSFZNaYvsJsLHPInlaGxcYSmVig6YnIs8uf79w+Wl5pKk6Otning576ftv1v3cnopFjx8bBY4iTBFxQ7IQg=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/hidview.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "91752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zpnZZVG7Yxc/E/vHNeUwInu4MLTVRpC+1A/BKb2oy85BXhMd8u+EyUUw/85rB/tRxzqLw7Bfv4ksrq3cZlQe2g=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/hidview",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qocRqnFti6pPIiqDeqKuC116uVNMOSyXRP6uXP9OdemRuGRtHkaPKgvVyGFQjcY0nPWlESDhu3eBpDpl7tA7lQ==",
+      "buildID": "35178f70b6fb2bfa31d85e824ec23a56",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/hidview.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "94232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "I2PxuItVtcHh0lnIVmv+VlWeZ7jRkcGbyS1npfCdP3pdeuLqXx4UhkftY1DRaDmyiCosOl7TuK31Dw/zWKhDVg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/hidview",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "27968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/bgwNmMWuZd9jKgaKmzUSez0eXldJoc/c901aFHbisY4G0Y+SCKP6Cnm/rcJzI6+9VT/ebAcc40gmVfBqe1bzQ==",
+      "buildID": "b566ebabe66f635e76bbd0b7e4774ee8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.hid/0.1.0.00008T202412121448L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "173",
+      "digestSHA512": "U09FR8MvG7jn4d1NqeESXNlNwqyW4tVGcPedg/brEkmEFoCUxCk9zCeMBPT9LLAH5UHVUIGV3BOTiwBUHT1qPw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libhiddi.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36560",
+      "linkto": "libhiddi.so.1",
+      "digestSHA512": "Q6p/g9vKc+ayHy1kn/FKaiDAYf7ytBW+eATQtj4VkaeaNCL0+kmmqJQ2E1KknPUctNeW3ddXpWayxl4wAzSp/Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libhiddi.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "41712",
+      "linkto": "libhiddi.so.1",
+      "digestSHA512": "Q6p/g9vKc+ayHy1kn/FKaiDAYf7ytBW+eATQtj4VkaeaNCL0+kmmqJQ2E1KknPUctNeW3ddXpWayxl4wAzSp/Q=="
+    }
+  ]
+}

@@ -266,8 +266,3 @@ typedef _Uint16t USBKCode;      /* USB key code                          */
 
 
 #endif   /*  _USBCODES_H  */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/hardware/devi/public/sys/usbcodes.h $ $Rev: 811496 $")
-#endif

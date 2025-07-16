@@ -2,16 +2,18 @@
 
 function brief()
 {
-    echo "--nfs=[<host>:<mount>|no]"
+    echo "--nfs=[<host>:<export>|no]"
 }
 
 function help()
 {
     brief
     cat <<EOF
-    If yes, the given nfs share "<host>:<mount>" will be mounted at /fs/qnx
+    To have a directory exported by a host mounted on a target specify the host
+    name or IP address and the exported directory in the form "<host>:<export>".
+    This will be mounted at /fs/qnx.
 
-    The default is no.
+    The default is "no" which results in no directory being mounted via NFS.
 EOF
 }
 
@@ -21,26 +23,17 @@ function validate() {
 
 function configure()
 {
+    rm -f output/option_files/*.opt_nfs
     if [ "$OPT_NFS" != no ]; then
-        if [ "$OPT_SLM" = no ]; then
-            rm -f output/option_files/slm.opt_nfs
-            cat >output/option_files/post_start.opt_nfs <<EOF
-
-echo "---> Starting NFS"
-STARTU_P(fs_nfs3_t,__FS_NFS3_ID__) fs-nfs3 $OPT_NFS /fs/qnx
-EOF
+        # We can't start fs-nfs3 until the target has an IP address
+        if [ "$OPT_IP" = "dhcp" ]; then
+            SNIPPET=dhcp
         else
-            rm -f output/option_files/post_start.opt_nfs
-            cat >output/option_files/slm.opt_nfs <<EOF
-  <SLM:component name="nfs">
-    <SLM:depend>root-fs</SLM:depend>
-    <SLM:depend>network-init</SLM:depend>
-    <SLM:command>fs-nfs3</SLM:command>
-    <SLM:args>$OPT_NFS /fs/qnx</SLM:args>
-    SLMTYPE_P(fs_nfs3_t)SLMUSER_P(__FS_NFS3_ID__)
-  </SLM:component>
-EOF
+            SNIPPET=post_start
         fi
+        cat >output/option_files/${SNIPPET}.opt_nfs <<EOF
+STARTU_P(fs_nfs3_t,__FS_NFS3_ID__) fs-nfs3 $OPT_NFS /fs/qnx &
+EOF
     fi
 
     exit 0

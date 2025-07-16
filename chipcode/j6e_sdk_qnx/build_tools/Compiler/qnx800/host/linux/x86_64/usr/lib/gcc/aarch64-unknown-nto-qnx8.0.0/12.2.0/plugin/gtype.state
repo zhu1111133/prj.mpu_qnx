@@ -5,7 +5,7 @@
 ;;; This file should be parsed by the same gengtype which wrote it.
 
 (!version  "12.2.0")
-(!srcdir  "../../gcc")
+(!srcdir  "/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc")
 (!languages 10 ada c cp d fortran go jit lto objc objcp)
 (!fileslist 227 0
  (!srcfile 1023  "../libcpp/include/line-map.h")
@@ -493,11 +493,11 @@
                       (!srcfileloc  "tree-core.h" 1043)
                       nil )
                      (!pair  "u"
-                      (!type union 26 nil  gc_unused "anonymous:../../gcc/tree-core.h:1045"
+                      (!type union 26 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1045"
                        (!srcfileloc  "tree-core.h" 1134)
                        (!fields 9 
                         (!pair  "bits"
-                         (!type struct 27 nil  gc_unused "anonymous:../../gcc/tree-core.h:1048"
+                         (!type struct 27 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1048"
                           (!srcfileloc  "tree-core.h" 1073)
                           (!fields 17 
                            (!pair  "lang_flag_0"
@@ -573,7 +573,7 @@
                          (!srcfileloc  "tree-core.h" 1073)
                          nil )
                         (!pair  "int_length"
-                         (!type struct 28 nil  gc_unused "anonymous:../../gcc/tree-core.h:1080"
+                         (!type struct 28 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1080"
                           (!srcfileloc  "tree-core.h" 1094)
                           (!fields 3 
                            (!pair  "unextended"
@@ -597,7 +597,7 @@
                          (!srcfileloc  "tree-core.h" 1097)
                          nil )
                         (!pair  "vector_cst"
-                         (!type struct 29 nil  gc_unused "anonymous:../../gcc/tree-core.h:1100"
+                         (!type struct 29 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1100"
                           (!srcfileloc  "tree-core.h" 1109)
                           (!fields 3 
                            (!pair  "log2_npatterns"
@@ -633,7 +633,7 @@
                          (!srcfileloc  "tree-core.h" 1121)
                          nil )
                         (!pair  "dependence_info"
-                         (!type struct 30 nil  gc_unused "anonymous:../../gcc/tree-core.h:1130"
+                         (!type struct 30 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1130"
                           (!srcfileloc  "tree-core.h" 1133)
                           (!fields 2 
                            (!pair  "clique"
@@ -2003,7 +2003,7 @@
                           (!srcfileloc  "rtl.h" 402)
                           nil )
                          (!pair  "u2"
-                          (!type union 102 nil  gc_unused "anonymous:../../gcc/rtl.h:404"
+                          (!type union 102 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/rtl.h:404"
                            (!srcfileloc  "rtl.h" 438)
                            (!fields 6 
                             (!pair  "original_regno"
@@ -2027,7 +2027,7 @@
                              (!srcfileloc  "rtl.h" 424)
                              nil )
                             (!pair  "const_vector"
-                             (!type struct 103 nil  gc_unused "anonymous:../../gcc/rtl.h:428"
+                             (!type struct 103 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/rtl.h:428"
                               (!srcfileloc  "rtl.h" 437)
                               (!fields 3 
                                (!pair  "npatterns"
@@ -6253,7 +6253,7 @@
                                        )
                                       )
                                       (!pair  "x"
-                                       (!type struct 295 nil  gc_used "anonymous:../../gcc/basic-block.h:137"
+                                       (!type struct 295 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/basic-block.h:137"
                                         (!srcfileloc  "basic-block.h" 140)
                                         (!fields 2 
                                          (!pair  "head_"
@@ -9253,7 +9253,7 @@
                                       (!srcfileloc  "dwarf2out.h" 60)
                                       nil )
                                      (!pair  "dw_cfi_oprnd1"
-                                      (!type union 473 nil  gc_used "anonymous:../../gcc/dwarf2out.h:50"
+                                      (!type union 473 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/dwarf2out.h:50"
                                        (!srcfileloc  "dwarf2out.h" 57)
                                        (!fields 5 
                                         (!pair  "dw_cfi_reg_num"
@@ -9885,7 +9885,7 @@
                                                       (!srcfileloc  "dwarf2out.h" 227)
                                                       nil )
                                                      (!pair  "v"
-                                                      (!type union 506 nil  gc_used "anonymous:../../gcc/dwarf2out.h:229"
+                                                      (!type union 506 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/dwarf2out.h:229"
                                                        (!srcfileloc  "dwarf2out.h" 232)
                                                        (!fields 2 
                                                         (!pair  "sval"
@@ -11334,7 +11334,7 @@
                          )
                         )
                         (!pair  "loc"
-                         (!type union 556 nil  gc_unused "anonymous:../../gcc/tree-core.h:1581"
+                         (!type union 556 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-core.h:1581"
                           (!srcfileloc  "tree-core.h" 1581)
                           (!fields 2 
                            (!pair  "stmt"
@@ -14294,7 +14294,7 @@
                                (!srcfileloc  "c/c-decl.cc" 211)
                                (!fields 11 
                                 (!pair  "u"
-                                 (!type union 638 nil  gc_used "anonymous:../../gcc/c/c-decl.cc:197"
+                                 (!type union 638 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/c/c-decl.cc:197"
                                   (!srcfileloc  "c/c-decl.cc" 200)
                                   (!fields 2 
                                    (!pair  "type"
@@ -15640,7 +15640,7 @@
   )
   nil 1023 nil nil )
  
- (!type struct 695 nil  gc_unused "anonymous:../../gcc/../libcpp/include/line-map.h:1300"nil 
+ (!type struct 695 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/../libcpp/include/line-map.h:1300"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -15732,11 +15732,11 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 713 nil  gc_unused "anonymous:../../gcc/../libcpp/include/cpplib.h:1358"nil 
+ (!type struct 713 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/../libcpp/include/cpplib.h:1358"nil 
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 714 nil  gc_unused "anonymous:../../gcc/../libcpp/include/cpplib.h:1369"nil 
+ (!type struct 714 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/../libcpp/include/cpplib.h:1369"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -16213,7 +16213,7 @@
     (!srcfileloc  "gimple.h" 362)
     nil )
    (!pair  "u"
-    (!type union 773 nil  gc_used "anonymous:../../gcc/gimple.h:365"
+    (!type union 773 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/gimple.h:365"
      (!srcfileloc  "gimple.h" 368)
      (!fields 2 
       (!pair  "fntype"
@@ -17484,7 +17484,7 @@
  
  (!type already_seen 421)
  
- (!type struct 849 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64.h:1009"nil 
+ (!type struct 849 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64.h:1009"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -22923,7 +22923,7 @@
   )
   nil 1023 nil nil )
  
- (!type union 1371 nil  gc_used "anonymous:../../gcc/ctfc.h:113"
+ (!type union 1371 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/ctfc.h:113"
   (!srcfileloc  "ctfc.h" 116)
   (!fields 2 
    (!pair  "_size"
@@ -23035,7 +23035,7 @@
   )
   nil 1023 nil nil )
  
- (!type union 1377 nil  gc_used "anonymous:../../gcc/ctfc.h:165"
+ (!type union 1377 nil  gc_used "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/ctfc.h:165"
   (!srcfileloc  "ctfc.h" 176)
   (!fields 5 
    (!pair  "dtu_members"
@@ -24483,7 +24483,7 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type union 1522 nil  gc_unused "anonymous:../../gcc/mcf.cc:343"nil 
+ (!type union 1522 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/mcf.cc:343"nil 
   (!fields 0 )
   nil 0 nil )
  
@@ -24879,7 +24879,7 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type union 1576 nil  gc_unused "anonymous:../../gcc/tree-eh.cc:53"nil 
+ (!type union 1576 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/tree-eh.cc:53"nil 
   (!fields 0 )
   nil 0 nil )
  
@@ -26203,15 +26203,15 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1812 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64-builtins.cc:190"nil 
+ (!type struct 1812 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64-builtins.cc:190"nil 
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1813 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64-builtins.cc:527"nil 
+ (!type struct 1813 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64-builtins.cc:527"nil 
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1814 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64-builtins.cc:536"nil 
+ (!type struct 1814 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64-builtins.cc:536"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -26253,11 +26253,11 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1817 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64-builtins.cc:1565"nil 
+ (!type struct 1817 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64-builtins.cc:1565"nil 
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1818 nil  gc_unused "anonymous:../../gcc/config/aarch64/aarch64-builtins.cc:1612"nil 
+ (!type struct 1818 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/config/aarch64/aarch64-builtins.cc:1612"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -26483,7 +26483,7 @@
   )
  )
  
- (!type struct 1858 nil  gc_unused "anonymous:../../gcc/ada/gcc-interface/decl.cc:261"nil 
+ (!type struct 1858 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/ada/gcc-interface/decl.cc:261"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -26908,15 +26908,15 @@
    (!type already_seen 1903)
   )
   gc_pointed_to "vec<const_char_p,va_gc>"
-  (!srcfileloc  "c-family/c-common.cc" 5851)
+  (!srcfileloc  "c-family/c-common.cc" 5968)
   (!fields 2 
    (!pair  "va_gc"
     (!type already_seen 79)
-    (!srcfileloc  "c-family/c-common.cc" 5851)
+    (!srcfileloc  "c-family/c-common.cc" 5968)
     nil )
    (!pair  "const_char_p"
     (!type already_seen 11)
-    (!srcfileloc  "c-family/c-common.cc" 5851)
+    (!srcfileloc  "c-family/c-common.cc" 5968)
     nil )
   )
  )
@@ -26926,31 +26926,31 @@
    (!type already_seen 1905)
   )
   gc_pointed_to "vec<tree_gc_vec,va_gc>"
-  (!srcfileloc  "c-family/c-common.cc" 8250)
+  (!srcfileloc  "c-family/c-common.cc" 8367)
   (!fields 2 
    (!pair  "va_gc"
     (!type already_seen 79)
-    (!srcfileloc  "c-family/c-common.cc" 8250)
+    (!srcfileloc  "c-family/c-common.cc" 8367)
     nil )
    (!pair  "tree_gc_vec"
     (!type already_seen 84)
-    (!srcfileloc  "c-family/c-common.cc" 8250)
+    (!srcfileloc  "c-family/c-common.cc" 8367)
     nil )
   )
  )
  
  (!type user_struct 1907 nil  gc_unused "hash_set<char*,false,nofree_string_hash>"
-  (!srcfileloc  "c-family/c-common.cc" 9221)
+  (!srcfileloc  "c-family/c-common.cc" 9338)
   (!fields 2 
    (!pair  "nofree_string_hash"
     (!type undefined 1908 nil  gc_unused "nofree_string_hash"
-     (!srcfileloc  "c-family/c-common.cc" 9221)
+     (!srcfileloc  "c-family/c-common.cc" 9338)
     )
-    (!srcfileloc  "c-family/c-common.cc" 9221)
+    (!srcfileloc  "c-family/c-common.cc" 9338)
     nil )
    (!pair  "false"
     (!type already_seen 866)
-    (!srcfileloc  "c-family/c-common.cc" 9221)
+    (!srcfileloc  "c-family/c-common.cc" 9338)
     nil )
   )
  )
@@ -26958,7 +26958,7 @@
  (!type already_seen 1908)
  
  (!type user_struct 1909 nil  gc_unused "hash_map<char*,per_file_includes_t*>"
-  (!srcfileloc  "c-family/c-common.cc" 9226)
+  (!srcfileloc  "c-family/c-common.cc" 9343)
   (!fields 1 
    (!pair  "per_file_includes_t"
     (!type pointer 1910 nil  gc_unused
@@ -26968,7 +26968,7 @@
       (!fields 0 )
       nil 0 nil nil )
     )
-    (!srcfileloc  "c-family/c-common.cc" 9226)
+    (!srcfileloc  "c-family/c-common.cc" 9343)
     nil )
   )
  )
@@ -27389,7 +27389,7 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 1958 nil  gc_unused "anonymous:../../gcc/c/c-parser.cc:7795"nil 
+ (!type struct 1958 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/c/c-parser.cc:7795"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -30337,7 +30337,7 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 2272 nil  gc_unused "anonymous:../../gcc/fortran/trans.h:33"nil 
+ (!type struct 2272 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/fortran/trans.h:33"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -30365,11 +30365,11 @@
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 2279 nil  gc_unused "anonymous:../../gcc/fortran/trans.h:404"nil 
+ (!type struct 2279 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/fortran/trans.h:404"nil 
   (!fields 0 )
   nil 0 nil nil )
  
- (!type struct 2280 nil  gc_unused "anonymous:../../gcc/fortran/trans.h:416"nil 
+ (!type struct 2280 nil  gc_unused "anonymous:/builds/workspace/Tools_gcc_be-800/svn/gcc/gcc/fortran/trans.h:416"nil 
   (!fields 0 )
   nil 0 nil nil )
  
@@ -31646,39 +31646,39 @@
   nil )
  (!pair  "added_includes_t"
   (!type already_seen 1909)
-  (!srcfileloc  "c-family/c-common.cc" 9226)
+  (!srcfileloc  "c-family/c-common.cc" 9343)
   nil )
  (!pair  "hash_map<char*,per_file_includes_t*>"
   (!type already_seen 1909)
-  (!srcfileloc  "c-family/c-common.cc" 9226)
+  (!srcfileloc  "c-family/c-common.cc" 9343)
   nil )
  (!pair  "per_file_includes_t"
   (!type already_seen 1907)
-  (!srcfileloc  "c-family/c-common.cc" 9221)
+  (!srcfileloc  "c-family/c-common.cc" 9338)
   nil )
  (!pair  "nofree_string_hash"
   (!type already_seen 1908)
-  (!srcfileloc  "c-family/c-common.cc" 9221)
+  (!srcfileloc  "c-family/c-common.cc" 9338)
   nil )
  (!pair  "hash_set<char*,false,nofree_string_hash>"
   (!type already_seen 1907)
-  (!srcfileloc  "c-family/c-common.cc" 9221)
+  (!srcfileloc  "c-family/c-common.cc" 9338)
   nil )
  (!pair  "vec<tree_gc_vec,va_gc>"
   (!type already_seen 1905)
-  (!srcfileloc  "c-family/c-common.cc" 8250)
+  (!srcfileloc  "c-family/c-common.cc" 8367)
   nil )
  (!pair  "tree_gc_vec"
   (!type already_seen 84)
-  (!srcfileloc  "c-family/c-common.cc" 8249)
+  (!srcfileloc  "c-family/c-common.cc" 8366)
   nil )
  (!pair  "vec<const_char_p,va_gc>"
   (!type already_seen 1903)
-  (!srcfileloc  "c-family/c-common.cc" 5851)
+  (!srcfileloc  "c-family/c-common.cc" 5968)
   nil )
  (!pair  "const_char_p"
   (!type already_seen 9)
-  (!srcfileloc  "c-family/c-common.cc" 5850)
+  (!srcfileloc  "c-family/c-common.cc" 5967)
   nil )
  (!pair  "c_binding_ptr"
   (!type already_seen 636)
@@ -36203,14 +36203,14 @@
  )
  (!pair  "tree_vector_cache"
   (!type already_seen 1906)
-  (!srcfileloc  "c-family/c-common.cc" 8250)
+  (!srcfileloc  "c-family/c-common.cc" 8367)
   (!options 
    (!option deletable string  "")
   )
  )
  (!pair  "optimize_args"
   (!type already_seen 1904)
-  (!srcfileloc  "c-family/c-common.cc" 5851)
+  (!srcfileloc  "c-family/c-common.cc" 5968)
   nil )
  (!pair  "compound_literal_number"
   (!type already_seen 2)
