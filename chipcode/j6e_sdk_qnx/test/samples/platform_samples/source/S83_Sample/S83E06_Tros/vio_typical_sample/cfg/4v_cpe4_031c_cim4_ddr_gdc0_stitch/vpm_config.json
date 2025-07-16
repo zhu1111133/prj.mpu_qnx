@@ -7,7 +7,7 @@
                     "mipi": {
                         "enable": 1,
                         "width": 1920,
-                        "height": 1536,
+                        "height": 1300,
                         "format": 30,
                         "vc_index": 0,
                         "rx_index": 4,
@@ -36,7 +36,7 @@
                             "roi_x": 0,
                             "roi_y": 0,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "rawds": {
                             "rawds_en": 0,
@@ -53,7 +53,7 @@
                         "roi_en": 0,
                         "roi_x": 12,
                         "roi_y": 12,
-                        "roi_width": 1536,
+                        "roi_width": 1300,
                         "roi_height": 720,
                         "format": 30,
                         "wstride": 0
@@ -62,9 +62,9 @@
                         "roi": {
                             "roi_en": 0,
                             "roi_x": 1920,
-                            "roi_y": 1536,
+                            "roi_y": 1300,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "emb_en": 0,
                         "embeded_dependence": 1,
@@ -83,7 +83,7 @@
             "out_buf_noinvalid": 0,
             "out_buf_noncached": 0,
             "input_width": 1920,
-            "input_height": 1536,
+            "input_height": 1300,
             "output_width": 960,
             "output_height": 540,
             "buf_num": 8,
@@ -98,7 +98,7 @@
                     "mipi": {
                         "enable": 1,
                         "width": 1920,
-                        "height": 1536,
+                        "height": 1300,
                         "format": 30,
                         "vc_index": 1,
                         "rx_index": 4,
@@ -127,7 +127,7 @@
                             "roi_x": 0,
                             "roi_y": 0,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "rawds": {
                             "rawds_en": 0,
@@ -144,7 +144,7 @@
                         "roi_en": 0,
                         "roi_x": 12,
                         "roi_y": 12,
-                        "roi_width": 1536,
+                        "roi_width": 1300,
                         "roi_height": 720,
                         "format": 30,
                         "wstride": 0
@@ -153,9 +153,9 @@
                         "roi": {
                             "roi_en": 0,
                             "roi_x": 1920,
-                            "roi_y": 1536,
+                            "roi_y": 1300,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "emb_en": 0,
                         "embeded_dependence": 1,
@@ -174,7 +174,7 @@
             "out_buf_noinvalid": 0,
             "out_buf_noncached": 0,
             "input_width": 1920,
-            "input_height": 1536,
+            "input_height": 1300,
             "output_width": 960,
             "output_height": 540,
             "buf_num": 8,
@@ -189,7 +189,7 @@
                     "mipi": {
                         "enable": 1,
                         "width": 1920,
-                        "height": 1536,
+                        "height": 1300,
                         "format": 30,
                         "vc_index": 2,
                         "rx_index": 4,
@@ -218,7 +218,7 @@
                             "roi_x": 0,
                             "roi_y": 0,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "rawds": {
                             "rawds_en": 0,
@@ -235,7 +235,7 @@
                         "roi_en": 0,
                         "roi_x": 12,
                         "roi_y": 12,
-                        "roi_width": 1536,
+                        "roi_width": 1300,
                         "roi_height": 720,
                         "format": 30,
                         "wstride": 0
@@ -244,9 +244,9 @@
                         "roi": {
                             "roi_en": 0,
                             "roi_x": 1920,
-                            "roi_y": 1536,
+                            "roi_y": 1300,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "emb_en": 0,
                         "embeded_dependence": 1,
@@ -265,7 +265,7 @@
             "out_buf_noinvalid": 0,
             "out_buf_noncached": 0,
             "input_width": 1920,
-            "input_height": 1536,
+            "input_height": 1300,
             "output_width": 960,
             "output_height": 540,
             "buf_num": 8,
@@ -280,7 +280,7 @@
                     "mipi": {
                         "enable": 1,
                         "width": 1920,
-                        "height": 1536,
+                        "height": 1300,
                         "format": 30,
                         "vc_index": 3,
                         "rx_index": 4,
@@ -309,7 +309,7 @@
                             "roi_x": 0,
                             "roi_y": 0,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "rawds": {
                             "rawds_en": 0,
@@ -326,7 +326,7 @@
                         "roi_en": 0,
                         "roi_x": 12,
                         "roi_y": 12,
-                        "roi_width": 1536,
+                        "roi_width": 1300,
                         "roi_height": 720,
                         "format": 30,
                         "wstride": 0
@@ -335,9 +335,9 @@
                         "roi": {
                             "roi_en": 0,
                             "roi_x": 1920,
-                            "roi_y": 1536,
+                            "roi_y": 1300,
                             "roi_width": 1920,
-                            "roi_height": 1536
+                            "roi_height": 1300
                         },
                         "emb_en": 0,
                         "embeded_dependence": 1,
@@ -356,7 +356,7 @@
             "out_buf_noinvalid": 0,
             "out_buf_noncached": 0,
             "input_width": 1920,
-            "input_height": 1536,
+            "input_height": 1300,
             "output_width": 960,
             "output_height": 540,
             "buf_num": 8,

@@ -6,8 +6,9 @@ config HB_PKG_LIBVIO_FULL_LINK_SAMPLE
     select HB_PKG_LIBBPU
     select HB_PKG_LIBMM
     select HB_PKG_LIBHBPLAYER
-    select HB_PKG_LIBVPF
     select HB_PKG_LIBVPFHL
+		select HB_PKG_LIBIPCFHAL
+		select HB_PKG_LIBVDSP
     bool "Build libvio full link sample"
     default y
 

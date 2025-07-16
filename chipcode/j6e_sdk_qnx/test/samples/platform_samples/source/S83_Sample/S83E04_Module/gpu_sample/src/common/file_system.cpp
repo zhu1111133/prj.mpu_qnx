@@ -14,6 +14,22 @@ namespace gpus
 namespace gpuc
 {
 
+static FileSystem::FileSystemPtr fs = nullptr;
+
+FileSystem::FileSystemPtr FileSystem::get()
+{
+	if (fs == nullptr) {
+		SAMPLE_LOG_ERROR("File system not initialized");
+	}
+
+	return fs;
+}
+
+void FileSystem::init(std::string exe_path)
+{
+	fs = std::make_shared<FileSystem>(exe_path);
+}
+
 FileSystem::FileSystem(std::string exe_path)
 {
 	int32_t path_end_index;

@@ -1,5 +1,11 @@
 {
 	"comment": "4v 1920x1536 isx031(sensing Fov190) yuv422 -> max96724 sub-board",
+    "global": {
+        "partial_enable": 1,
+        "recov_enable": 1,
+        "recov_timeout": -1,
+        "recov_retry": -1
+    },
 	"deserial_0": {
 		"deserial_name": "max96724",
 		"deserial_addr": "0x27",

@@ -89,7 +89,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -238,7 +238,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -387,7 +387,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -536,7 +536,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xOVX3C_RX1_SYNC_with_pipe_Dongfeng_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,

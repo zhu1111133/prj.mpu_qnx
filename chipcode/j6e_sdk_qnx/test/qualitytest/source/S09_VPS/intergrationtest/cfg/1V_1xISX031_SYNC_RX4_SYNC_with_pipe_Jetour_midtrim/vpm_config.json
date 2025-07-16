@@ -82,7 +82,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/1V_1xISX031_SYNC_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/1V_1xISX031_SYNC_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {

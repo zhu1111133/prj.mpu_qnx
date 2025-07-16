@@ -5,7 +5,6 @@
 #include <math.h>
 #include <limits.h>
 #include <string.h>
-#include <logging.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/socket.h>
@@ -16,11 +15,12 @@
 #include <pthread.h>
 #include <errno.h>
 #include "hobot_clock_hal.h"
+#include "pps.h"
 // #include "hb_ipcf_hal.h"
 // #include "ipcf_hal_errno.h"
 
 #define MAX_PPS_PATH 60
-#define PPS_NAME "pps_sync1"
+#define PPS_NAME "pps_sync2"
 
 static bool is_running = true; // temporarily set to true
 
@@ -38,7 +38,7 @@ int find_pps_path(char *pps_path, const char *pps_find_name) {
         memset(current_pps_name, 0, sizeof(current_pps_name));
         memset(pps_path, 0, MAX_PPS_PATH);
 
-        snprintf(pps_path, MAX_PPS_PATH, "/sys/class/pps/pps%d/name", i);
+        printf(pps_path, MAX_PPS_PATH, "/sys/class/pps/pps%d/name", i);
 
         fd = open(pps_path, O_RDONLY);
         if (fd < 0) {
@@ -54,7 +54,7 @@ int find_pps_path(char *pps_path, const char *pps_find_name) {
         }
 
         if (strstr(current_pps_name, pps_find_name) != NULL) {
-            snprintf(pps_path, MAX_PPS_PATH, "/dev/pps%d", i);
+            printf(pps_path, MAX_PPS_PATH, "/dev/pps%d", i);
             close(fd);
             return 0;
         }
@@ -180,7 +180,7 @@ void *pps_thread(void*)
 
 int main(void)
 {
-    int ret, pps_source = 2 /* PPS1 source */;
+    int ret, pps_source = 3/* PPS1 source */;
     uint32_t rtc_cur_ms = 0, rtc_pps_ms = 0;
     struct timespec rtc_pps_trigger_time_ms;
     struct timespec rtc_current_time_ms;
@@ -223,7 +223,7 @@ int main(void)
         ret = timesyncGetCurrentTime(&rtc_clock, &rtc_current_time_ms);
         if (ret < 0)
         {
-            pr_err("Get rtc clock current time failed\n");
+            printf("Get rtc clock current time failed\n");
             goto exit;
         }
         rtc_cur_ms = rtc_current_time_ms.tv_sec * 1000 + (rtc_current_time_ms.tv_nsec + 999999) / 1000000;
@@ -233,7 +233,7 @@ int main(void)
         ret = timesyncGetClockSnapshotTime(&rtc_clock, &rtc_pps_trigger_time_ms);
         if (ret < 0)
         {
-            pr_err("Get rtc clock snapshot time failed\n");
+            printf("Get rtc clock snapshot time failed\n");
             goto exit;
         }
         rtc_pps_ms = rtc_pps_trigger_time_ms.tv_sec * 1000 + (rtc_pps_trigger_time_ms.tv_nsec + 999999) / 1000000;

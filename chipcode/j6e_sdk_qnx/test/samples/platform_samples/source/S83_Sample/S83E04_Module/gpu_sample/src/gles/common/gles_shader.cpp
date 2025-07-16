@@ -32,7 +32,7 @@ GLuint load_shader(const char* filename, GLenum shader_type)
 					glGetShaderiv(shader_id, GL_COMPILE_STATUS, &success);
 					if(!success) {
 						glGetShaderInfoLog(shader_id, 1024, NULL, infoLog);
-						std::cout << "ERROR::SHADER_COMPILATION_ERROR: " << infoLog << std::endl;
+						std::cerr << "ERROR::SHADER_COMPILATION_ERROR: " << infoLog << std::endl;
 					}
 				} else {
 					fprintf(stderr, "ERROR: Could not create a shader.\n");
@@ -117,7 +117,7 @@ uint32_t create_program(const char* vertex_path, const char* fragment_path, cons
 	if (GL_FALSE == linked)
 	{
 		glGetProgramInfoLog(program_id, 1024, NULL, infoLog);
-		std::cout << "Unable to link program - reason:" << infoLog << std::endl;
+		std::cerr << "Unable to link program - reason:" << infoLog << std::endl;
 		return 0;
 	}
 

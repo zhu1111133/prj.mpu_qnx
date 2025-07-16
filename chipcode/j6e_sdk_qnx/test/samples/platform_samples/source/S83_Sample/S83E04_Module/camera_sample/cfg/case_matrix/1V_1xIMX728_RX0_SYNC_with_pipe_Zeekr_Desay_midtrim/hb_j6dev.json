@@ -1,0 +1,29 @@
+{
+	"comment": "2v 3840x2160 ovx8b(lce fov120/fov30) 1v 1920x1280 ovx3c(lce fov60) raw12 -> max96712 sub-board/4v 1920x1280 ovx3c(lce fov100) raw12 -> max96724 sub-board",
+	"deserial_0": {
+		"deserial_name": "max96724",
+		"deserial_addr": "0x27",
+		"deserial_gpio": {
+			"camerr_pin": [3, 7, 8],
+			"trig_pin": [0]
+		},
+		"poc": {
+			"poc_addr": "0x70",
+			"poc_map": "0x2310"
+		}
+	},
+    "port_5": {
+        "sensor_name": "imx728std",
+		"calib_lname": "lib_IMX728_H120_Zeekr_CC1E.so",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 3840,
+        "height": 2160,
+        "extra_mode": 10,
+        "config_index": 17408,
+        "deserial_index": 0,
+        "deserial_port": 0
+    }
+}

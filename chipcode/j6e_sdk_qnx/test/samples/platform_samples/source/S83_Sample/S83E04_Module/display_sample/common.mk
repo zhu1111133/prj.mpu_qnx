@@ -18,6 +18,7 @@ CXXFLAGS = -g -DCONFIG_HOBOT_CHIP_J6X
    USE_INSTALL_ROOT=1
 ##############################################################
 
+
 CFG_DIR = $(PROJECT_ROOT)/cfg
 RES_DIR = $(PROJECT_ROOT)/res
 DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/display_sample

@@ -89,7 +89,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -238,7 +238,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -387,7 +387,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,
@@ -536,7 +536,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_4xOVX3C_SYNC_RX1_cpe01_sen_cim01_isp01_pym01_show_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,

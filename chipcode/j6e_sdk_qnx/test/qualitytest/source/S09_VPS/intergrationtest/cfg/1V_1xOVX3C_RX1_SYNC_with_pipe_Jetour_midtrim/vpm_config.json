@@ -89,7 +89,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/1V_1xOVX3C_RX1_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/1V_1xOVX3C_RX1_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "isp_node0": {
             "hw_id": 1,

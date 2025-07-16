@@ -82,7 +82,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -260,7 +260,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -438,7 +438,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -616,7 +616,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/BU_FPGA_Scenario_4V_cpe4_sen_cim4_ddr_pym4_1080p_J6_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {

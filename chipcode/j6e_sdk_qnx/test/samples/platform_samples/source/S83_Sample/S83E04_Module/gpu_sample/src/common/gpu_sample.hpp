@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2024 Horizon Robotics, Inc.
+ *            Copyright 2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 #ifndef GPU_SAMPLE_UTILS_HPP
@@ -23,23 +23,37 @@ namespace gpus
 namespace gpuc
 {
 
+enum class DumpType {
+	DUMP_NO_DUMP,
+	DUMP_TO_FILE,
+	DUMP_TO_IDU,
+};
+
+enum class WinSysOutType {
+	WIN_OUT_NV12,
+	WIN_OUT_RGBA8888,
+	WIN_OUT_TYPE_NUM
+};
+
 class GPUSample
 {
 public:
 	GPUSample(int32_t argc, const char** argv, bool parse_option = true);
 	~GPUSample();
 
+	void init(void);
+
 	void wait(void);
 	bool sampleShouldStop(void);
 
 	CustomOptionParser m_options;
-	FileSystem m_filesystem;
 	uint32_t m_total_frames;
 
 private:
 	void prepareFPSLimit(void);
 	void fpsLimitThread(void);
 
+	bool m_initialized_;
 	bool m_fps_thread_run_;
 	int32_t m_count_;
 	pthread_mutex_t m_fps_mutex_;

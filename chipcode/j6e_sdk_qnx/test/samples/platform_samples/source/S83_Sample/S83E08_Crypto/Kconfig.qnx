@@ -1,0 +1,3 @@
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/libhb_crypto_sample/Kconfig.qnx"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample/Kconfig.qnx"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/key_store_sample/Kconfig.qnx"

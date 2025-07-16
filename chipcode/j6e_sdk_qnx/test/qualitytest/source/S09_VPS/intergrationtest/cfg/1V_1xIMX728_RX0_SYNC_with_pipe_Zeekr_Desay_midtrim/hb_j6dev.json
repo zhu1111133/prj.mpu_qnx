@@ -14,7 +14,7 @@
 	},
     "port_5": {
         "sensor_name": "imx728std",
-		"calib_lname": "lib_CL_S72GB_L121_055_L_01.so",
+		"calib_lname": "lib_IMX728_H120_Zeekr_CC1E.so",
         "serial_addr": "0x41",
         "sensor_addr": "0x11",
         "sensor_mode": 5,

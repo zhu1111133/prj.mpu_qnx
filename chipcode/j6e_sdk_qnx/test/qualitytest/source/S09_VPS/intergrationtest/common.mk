@@ -54,7 +54,6 @@ POST_INSTALL = \
     cp -r $(RES_DIR) $(DEST_DIR); \
     cp -r $(SCP_DIR) $(DEST_DIR); \
     cp -r $(SCP_DIR) $(SYS_DEST_DIR); \
-    cp -rf $(CFG_DIR)/*midtrim* $(SYS_DEST_DIR); \
     cp -a $(SCP_DIR)/bosch_j6x_scenario_test_case.sh $(SYS_BIN_DIR);
 
 include $(MKFILES_ROOT)/qtargets.mk

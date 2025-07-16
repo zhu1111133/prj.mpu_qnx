@@ -1,6 +1,12 @@
 {
 	"comment": "2v 3840x2160 ovx8b(lce fov120/fov30) 1v 1920x1280 ovx3c(lce fov60) raw12 -> max96712 sub-board/4v 1920x1280 ovx3c(lce fov100) raw12 -> max96724 sub-board",
-	"deserial_0": {
+    "global": {
+        "partial_enable": 1,
+        "recov_enable": 1,
+        "recov_timeout": -1,
+        "recov_retry": -1
+    },
+    "deserial_0": {
 		"deserial_name": "max96712",
 		"deserial_addr": "0x29",
 		"deserial_gpio": {

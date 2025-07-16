@@ -48,6 +48,10 @@ function build()
 	cp -r $SRC_PATH/src/gles/buf_import $INSTALL_DIR/gles
 	cp -r $BUILD_DIR/src/gles/buf_import $INSTALL_DIR/gles
 	rm_cmake_cache_files $INSTALL_DIR/gles/buf_import
+	# 1.2 stitch_4v_3m_instanced_draw
+	cp -r $SRC_PATH/src/gles/stitch_4v_3m_instanced_draw $INSTALL_DIR/gles
+	cp -r $BUILD_DIR/src/gles/stitch_4v_3m_instanced_draw $INSTALL_DIR/gles
+	rm_cmake_cache_files $INSTALL_DIR/gles/stitch_4v_3m_instanced_draw
 }
 
 function clean()

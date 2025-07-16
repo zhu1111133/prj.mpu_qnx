@@ -82,7 +82,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -200,7 +200,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -318,7 +318,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
@@ -436,7 +436,7 @@
                     }
                 }
             },
-            "lpwm": "/system/tools/S09_VPS/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
+            "lpwm": "/system/tools/S09_VPS/cfg/4V_4xISX031_RX4_SYNC_with_pipe_Jetour_midtrim/lpwm_30fps.json"
         },
         "pym_node0": {
             "common": {
