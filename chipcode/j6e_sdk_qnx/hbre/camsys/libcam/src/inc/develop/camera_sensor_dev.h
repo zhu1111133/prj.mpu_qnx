@@ -111,7 +111,6 @@ extern int32_t camera_sensor_dev_deinit(sensor_info_t *sen_if);
 extern int32_t camera_sensor_dev_start(sensor_info_t *sen_if);
 extern int32_t camera_sensor_dev_stop(sensor_info_t *sen_if);
 extern int32_t camera_sensor_dev_event_get(sensor_info_t *sen_if, sensor_event_info_t *event);
-extern int32_t camera_sensor_dev_poll_wait(sensor_info_t *sen_if);
 extern int32_t camera_sensor_dev_event_put(sensor_info_t *sen_if, int32_t result);
 extern int32_t camera_sensor_dev_update_ae_info(sensor_info_t *sen_if, camera_ae_info_t *ae_info);
 extern int32_t camera_sensor_dev_get_version(sensor_info_t *sen_if, sensor_version_info_t *ver);

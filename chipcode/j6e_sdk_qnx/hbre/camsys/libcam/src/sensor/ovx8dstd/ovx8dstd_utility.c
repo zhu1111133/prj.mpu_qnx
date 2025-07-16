@@ -29,7 +29,6 @@
 
 #define VERSION_OV              "0.0.1"
 #define VERSION_SUNNY           "0.0.1"
-#define VERSION_HIKVISION       "0.0.1"
 #define BUF_LEN                 128
 
 #define CONFIG_INDEX_ALL ( \
@@ -52,27 +51,11 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[HIKVISION_M24F120D12_S1R0T8E5] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x57,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[HIKVISION_M24F30D12_S1R0T8E5] = {
-		.serial_addr = 0x42,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x57,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OMNIVISION_M24F120D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OMNIVISION_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(SUNNY_M24F120D12_S1R0T4E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[SUNNY_M24F120D12_S1R0T4E6]),
-	SENSOR_EMADD(HIKVISION_M24F120D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[HIKVISION_M24F120D12_S1R0T8E5]),
-	SENSOR_EMADD(HIKVISION_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[HIKVISION_M24F30D12_S1R0T8E5]),
 	SENSOR_EMEND(),
 };
 
@@ -205,12 +188,6 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 		case SUNNY_M24F120D12_S1R0T4E6:
 			extra_mode[sensor_info->port] = SUNNY_M24F120D12_S1R0T4E6;
 			break;
-		case HIKVISION_M24F120D12_S1R0T8E5:
-			extra_mode[sensor_info->port] = HIKVISION_M24F120D12_S1R0T8E5;
-			break;
-		case HIKVISION_M24F30D12_S1R0T8E5:
-			extra_mode[sensor_info->port] = HIKVISION_M24F30D12_S1R0T8E5;
-			break;
 		default:
 			vin_err("Don't support extra_mode %d\n", sensor_info->extra_mode);
 			return -1;
@@ -272,8 +249,8 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	bus = deserial_if->bus_num;
 	deserial_addr = deserial_if->deserial_addr;
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND || 1) {
-		vin_info("port:%02d now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND) {
+		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx8d_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 					SENSOR_REG_WIDTH,
@@ -291,16 +268,6 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 							ovx8d_hdr_4exp_30fps_init_setting_r1a);
 			if (ret < 0) {
 				vin_err("ovx8d_hdr_4exp_30fps_init_setting_r1a error\n");
-				return ret;
-			}
-		} else if ((sensor_info->extra_mode == HIKVISION_M24F120D12_S1R0T8E5) ||
-				(sensor_info->extra_mode == HIKVISION_M24F30D12_S1R0T8E5)) {
-			setting_size = sizeof(ovx8d_hdr_4exp_30fps_init_setting_dongfeng)/sizeof(uint32_t)/2;
-			vin_warn("ovx8d_hdr_4exp_30fps_init_setting_dongfeng, size:%d\n", setting_size);
-			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
-							ovx8d_hdr_4exp_30fps_init_setting_dongfeng);
-			if (ret < 0) {
-				vin_err("ovx8d_hdr_4exp_30fps_init_setting_dongfeng error\n");
 				return ret;
 			}
 		} else {
@@ -729,9 +696,6 @@ static int32_t get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
 		strncpy(sp->version, VERSION_OV, sizeof(VERSION_OV));
 	} else if ((si->extra_mode == SUNNY_M24F120D12_S1R0T4E6)) {
 		strncpy(sp->version, VERSION_SUNNY, sizeof(VERSION_SUNNY));
-	} else if ((si->extra_mode == HIKVISION_M24F120D12_S1R0T8E5) ||
-				(si->extra_mode == HIKVISION_M24F30D12_S1R0T8E5)) {
-		strncpy(sp->version, VERSION_HIKVISION, sizeof(VERSION_HIKVISION));
 	}
 
 	sp->pclk = sensor_pll_data.sclk;
@@ -1448,7 +1412,6 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 	maxdes_ops_t *maxops;
 	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
 	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
-
 	if (deserial_if == NULL) {
 		vin_err("deserial_if is NULL\n");
 		return -1;

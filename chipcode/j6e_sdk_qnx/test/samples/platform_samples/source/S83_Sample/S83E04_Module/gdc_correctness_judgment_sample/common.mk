@@ -31,12 +31,16 @@ CXXFLAGS = -g -DIPC_QNX $(DEFINES)
 
 SCR_file = $(PROJECT_ROOT)/gdc_test_case.sh
 RES_DIR = $(PROJECT_ROOT)/res
+LIB_DIR = $(PROJECT_ROOT)/lib
 DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+DEST_LIB_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib
 
 POST_INSTALL = \
     @echo "Copying vps test files to $(DEST_DIR)"; \
     mkdir -p $(DEST_DIR); \
+    mkdir -p $(DEST_LIB_DIR); \
     cp -r $(RES_DIR) $(DEST_DIR); \
     cp  $(SCR_file) $(DEST_DIR); \
+    cp -a $(LIB_DIR)/lib*  $(DEST_LIB_DIR); \
 
 include $(MKFILES_ROOT)/qtargets.mk

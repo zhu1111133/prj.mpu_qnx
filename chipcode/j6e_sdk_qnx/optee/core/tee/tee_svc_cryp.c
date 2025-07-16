@@ -36,7 +36,9 @@
 #if defined(CFG_CRYPTO_PBKDF2)
 #include <tee/tee_cryp_pbkdf2.h>
 #endif
+#ifndef CFG_USE_MINI_HSM
 #include <hsm_crypto_drv.h>
+#endif
 
 enum cryp_state {
 	CRYP_STATE_INITIALIZED = 0,
@@ -543,6 +545,7 @@ const struct tee_cryp_obj_type_attrs tee_cryp_obj_ed25519_keypair_attrs[] = {
 	},
 };
 
+#ifdef CFG_HSM_CRYPTO_DRIVER
 static
 const struct tee_cryp_obj_type_attrs tee_cryp_obj_x448_keypair_attrs[] = {
 	{
@@ -607,6 +610,7 @@ const struct tee_cryp_obj_type_attrs tee_cryp_obj_ed448_keypair_attrs[] = {
 	RAW_DATA(struct montgomery_keypair, keyid)
 	},
 };
+#endif
 
 struct tee_cryp_obj_type_props {
 	TEE_ObjectType obj_type;
@@ -4338,7 +4342,9 @@ TEE_Result syscall_cryp_derive_key(unsigned long state,
 	const struct tee_cryp_obj_type_props *type_props = NULL;
 	TEE_Attribute *params = NULL;
 	size_t alloc_size = 0;
+#if defined(CFG_CRYPTO_X25519)
 	int64_t keyid;
+#endif
 
 	res = tee_svc_cryp_get_state(sess, uref_to_vaddr(state), &cs);
 	if (res != TEE_SUCCESS)

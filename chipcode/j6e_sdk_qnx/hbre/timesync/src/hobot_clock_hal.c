@@ -130,12 +130,12 @@ static __inline int time_pps_fetch(pps_handle_t handle, const int tsformat, \
     int ret;
     struct pps_fdata __fdata = {};
 
-    if (tsformat != PPS_TSFMT_TSPEC) {
+    if (tsformat != (const int)PPS_TSFMT_TSPEC) {
         errno = EINVAL;
         return -1;
     }
 
-    if (timeout) {
+    if (timeout != NULL) {
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         __fdata.timeout.sec = timeout->tv_sec;
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -299,13 +299,15 @@ static int32_t clockadj_set_freq(clockid_t clkid, double freq)
          * adjfreq simulation for QNX: correct clock by x ns per tick over clock adjust interval,
          * to make it equal adj ns per second. Makes sense only if intervals are regular.
          */
-        if (ClockPeriod (CLOCK_REALTIME, 0, &period, 0) < 0) {
+        if (ClockPeriod (CLOCK_REALTIME, NULL, &period, 0) < 0) {
             return -1;
         }
         /* adjust clock for the duration of 0.9 clock update period in ticks (so we're done before the next) */
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_02
         clockadj.tick_count = (uint32_t)(0.9 * (double)NS_PER_SEC / ((double)period.nsec + 0.0));
 
         /* scale adjustment per second to adjustment per single tick */
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_02
         clockadj.tick_nsec_inc = (int32_t)(freq / (double)clockadj.tick_count);
         clockadj.tick_count *= 2U;
         if (ClockAdjust(CLOCK_REALTIME, &clockadj, NULL) < 0) {
@@ -650,12 +652,13 @@ static int32_t clockadj_max_freq(clockid_t clkid)
     (void *)memset(&tx, 0, sizeof(tx));
 
     if (clkid == CLOCK_REALTIME) {
-        if (realtime_nominal_tick != 0 && 2 * f >= 1000 * realtime_hz)
+        if (realtime_nominal_tick != 0 && 2 * f >= (int32_t)1000 * (int32_t)realtime_hz)
             f = (int32_t)(realtime_nominal_tick / 10 * 1000 * realtime_hz);
     } else {
         if (ioctl(CLOCKID_TO_FD(clkid), PTP_CLOCK_ADJTIME, &tx))
             pr_err("Failed to read out the clock maximum adjustment\n");
-        f = tx.tolerance / 65.536;
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+        f = (int32_t)((double)(tx.tolerance) / 65.536);
     }
 
     if (f == 0)
@@ -1010,6 +1013,7 @@ int32_t timesyncSetClockFreq(const timesyncClock *hb_clock, double freq)
         ret = clockadj_set_freq(CLOCK_REALTIME, freq);
         //coverity[misra_c_2012_directive_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.09_01
         //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.07_01
+        //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 		sysclk_set_sync();
         break;
     case CLOCK_PHC:
@@ -1405,7 +1409,7 @@ int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps)
     hb_pps->avail_mode = &avail_mode;
 
     /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    if ((avail_mode & PPS_CAPTUREASSERT) == 0)
+    if ((avail_mode & (int32_t)PPS_CAPTUREASSERT) == 0)
     {
         return HB_TSYNC_ERR_GET_CAP;
     }
@@ -1417,13 +1421,13 @@ int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps)
         return HB_TSYNC_ERR_GET_PARAM;
     }
     /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    params.mode |= PPS_CAPTUREASSERT;
+    params.mode |= (int)PPS_CAPTUREASSERT;
     /* Override any previous offset if possible */
     /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    if ((avail_mode & PPS_OFFSETASSERT) != 0)
+    if ((avail_mode & (int32_t)PPS_OFFSETASSERT) != 0)
     {
         /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        params.mode |= PPS_OFFSETASSERT;
+        params.mode |= (int)PPS_OFFSETASSERT;
         params.assert_offset = offset_assert;
     }
     ret = time_pps_setparams(*handle, &params);
@@ -1454,9 +1458,9 @@ int32_t timesyncFetchPPS(const timesyncPPS *hb_pps, pps_info_t *infobuf)
 
     while (1) {
         /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        if (*avail_mode & PPS_CANWAIT) /* waits for the next event */ {
+        if (*avail_mode & (int32_t)PPS_CANWAIT) /* waits for the next event */ {
             errno = 0;	
-            ret = time_pps_fetch(handle, PPS_TSFMT_TSPEC, infobuf, &timeout);
+            ret = time_pps_fetch(handle, (const int)PPS_TSFMT_TSPEC, infobuf, &timeout);
             if(errno != 0)
                 pr_err("Failed to timesyncFetchPPS.\n");
         } else {
@@ -1464,7 +1468,7 @@ int32_t timesyncFetchPPS(const timesyncPPS *hb_pps, pps_info_t *infobuf)
         //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.07_01
         //coverity[misra_c_2012_directive_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.08_01
             errno = 0;
-            ret = time_pps_fetch(handle, PPS_TSFMT_TSPEC, infobuf, &timeout);
+            ret = time_pps_fetch(handle, (const int)PPS_TSFMT_TSPEC, infobuf, &timeout);
             if(errno != 0)
                 pr_err("Failed to timesyncFetchPPS.\n");
         }

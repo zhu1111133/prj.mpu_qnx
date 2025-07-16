@@ -348,7 +348,7 @@ static uint32_t check_send_enable(tool_base_t *t_base, cmd_header_new_t *header)
 		} else {
 			if ((p_balance[index_i].priority >= (p_count / 2u)) &&
 					((p_balance[index_i].priority == max_priority) ||
-					 (p_balance[i].out_count == max_out_count))) {
+					 (p_balance[index_i].out_count == max_out_count))) {
 				send_enable = 1u;
 			}
 			if (p_balance[index_i].out_count > 15u) {

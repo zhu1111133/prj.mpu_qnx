@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <memory>
 #include <filesystem>
 #include <fstream>
 #include <vector>
@@ -20,6 +21,11 @@ class FileSystem
 {
 public:
 	using path = std::filesystem::path;
+	using FileSystemPtr = std::shared_ptr<FileSystem>;
+
+	static void init(std::string exe_path);
+
+	static FileSystemPtr get();
 
 	FileSystem(std::string exe_path);
 

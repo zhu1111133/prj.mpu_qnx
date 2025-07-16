@@ -37,5 +37,7 @@
 
 #define TA_LIFECYCLE_CMD_AUTH_WRITE			2
 #define TA_DEBUGCTRL_READ                   3
+#define TA_OPTEE_STAT_READ                   4
+#define TA_OPTEE_ENABLE_IPC                  5
 
 #endif

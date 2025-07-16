@@ -16,25 +16,26 @@ extern "C" {
 #include <stdint.h>
 
 #define HB_UCP_VERSION_MAJOR (3U)
-#define HB_UCP_VERSION_MINOR (0U)
-#define HB_UCP_VERSION_PATCH (6U)
+#define HB_UCP_VERSION_MINOR (4U)
+#define HB_UCP_VERSION_PATCH (1U)
 
 typedef void *hbUCPTaskHandle_t;
 
 typedef void (*hbUCPTaskDoneCb)(hbUCPTaskHandle_t taskHandle, int32_t status,
                                 void *userdata);
 
-#define HB_UCP_ALL_BACKENDS                                             \
-  HB_UCP_CORE_ANY | HB_UCP_BPU_CORE_0 | HB_UCP_BPU_CORE_1 |             \
-      HB_UCP_BPU_CORE_2 | HB_UCP_BPU_CORE_3 | HB_UCP_BPU_CORE_ANY |     \
-      HB_UCP_BPU_CORE_ANY | HB_UCP_DSP_CORE_0 | HB_UCP_DSP_CORE_1 |     \
-      HB_UCP_DSP_CORE_ANY | HB_UCP_GDC_CORE_0 | HB_UCP_GDC_CORE_1 |     \
-      HB_UCP_GDC_CORE_ANY | HB_UCP_STITCH_CORE_0 | HB_UCP_LKOF_CORE_0 | \
-      HB_UCP_JPU_CORE_0 | HB_UCP_JPU_CORE_1 | HB_UCP_JPU_CORE_2 |       \
-      HB_UCP_JPU_CORE_ANY | HB_UCP_VPU_CORE_0 | HB_UCP_PYRAMID_CORE_0 | \
-      HB_UCP_PYRAMID_CORE_1 | HB_UCP_PYRAMID_CORE_2 |                   \
-      HB_UCP_PYRAMID_CORE_ANY | HB_UCP_ISP_CORE_0 | HB_UCP_ISP_CORE_1 | \
-      HB_UCP_ISP_CORE_ANY
+#define HB_UCP_ALL_BACKENDS                                                  \
+  (HB_UCP_CORE_ANY | HB_UCP_BPU_CORE_0 | HB_UCP_BPU_CORE_1 |                 \
+   HB_UCP_BPU_CORE_2 | HB_UCP_BPU_CORE_3 | HB_UCP_BPU_CORE_ANY |             \
+   HB_UCP_BPU_CORE_ANY | HB_UCP_DSP_CORE_0 | HB_UCP_DSP_CORE_1 |             \
+   HB_UCP_DSP_CORE_ANY | HB_UCP_GDC_CORE_0 | HB_UCP_GDC_CORE_1 |             \
+   HB_UCP_GDC_CORE_ANY | HB_UCP_STITCH_CORE_0 | HB_UCP_LKOF_CORE_0 |         \
+   HB_UCP_JPU_CORE_0 | HB_UCP_JPU_CORE_1 | HB_UCP_JPU_CORE_2 |               \
+   HB_UCP_JPU_CORE_ANY | HB_UCP_VPU_CORE_0 | HB_UCP_PYRAMID_CORE_0 |         \
+   HB_UCP_PYRAMID_CORE_1 | HB_UCP_PYRAMID_CORE_2 | HB_UCP_PYRAMID_CORE_3 |   \
+   HB_UCP_PYRAMID_CORE_4 | HB_UCP_PYRAMID_CORE_5 | HB_UCP_PYRAMID_CORE_ANY | \
+   HB_UCP_ISP_CORE_0 | HB_UCP_ISP_CORE_1 | HB_UCP_ISP_CORE_2 |               \
+   HB_UCP_ISP_CORE_3)
 
 #define HB_UCP_CORE_ANY (0 << 0)
 #define HB_UCP_BPU_CORE_0 (1ULL << 0)
@@ -58,10 +59,14 @@ typedef void (*hbUCPTaskDoneCb)(hbUCPTaskHandle_t taskHandle, int32_t status,
 #define HB_UCP_PYRAMID_CORE_0 (1ULL << 35)
 #define HB_UCP_PYRAMID_CORE_1 (1ULL << 36)
 #define HB_UCP_PYRAMID_CORE_2 (1ULL << 37)
-#define HB_UCP_PYRAMID_CORE_ANY (1ULL << 38)
-#define HB_UCP_ISP_CORE_0 (1ULL << 39)
-#define HB_UCP_ISP_CORE_1 (1ULL << 40)
-#define HB_UCP_ISP_CORE_ANY (1ULL << 41)
+#define HB_UCP_PYRAMID_CORE_3 (1ULL << 38)
+#define HB_UCP_PYRAMID_CORE_4 (1ULL << 39)
+#define HB_UCP_PYRAMID_CORE_5 (1ULL << 40)
+#define HB_UCP_PYRAMID_CORE_ANY (1ULL << 41)
+#define HB_UCP_ISP_CORE_0 (1ULL << 42)
+#define HB_UCP_ISP_CORE_1 (1ULL << 43)
+#define HB_UCP_ISP_CORE_2 (1ULL << 44)
+#define HB_UCP_ISP_CORE_3 (1ULL << 45)
 
 typedef enum hbUCPTaskPriority {
   HB_UCP_PRIORITY_LOWEST = 0,
@@ -71,7 +76,7 @@ typedef enum hbUCPTaskPriority {
 #define HB_UCP_INITIALIZE_SCHED_PARAM(param)    \
   {                                             \
     (param)->priority = HB_UCP_PRIORITY_LOWEST; \
-    (param)->deviceId = 0;                      \
+    (param)->deviceId = 0U;                     \
     (param)->customId = 0;                      \
     (param)->backend = HB_UCP_CORE_ANY;         \
   }
@@ -92,47 +97,53 @@ typedef struct hbUCPSchedParam {
 } hbUCPSchedParam;
 
 /**
- * Get api version
- * @return const char pointer, which represents the soc name
+ * @brief Get api version
+ * 
+ * @return const char pointer, which represents the ucp version
  */
 const char *hbUCPGetVersion();
 
 /**
- * Get current running soc name
+ * @brief Get current running soc name
+ * 
  * @return const char pointer, which represents the soc name
  */
 const char *hbUCPGetSocName();
 
 /**
- * Submit task to Unified Computing Platform with scheduling parameters
- * @param[in] taskHandle: pointer to the task
- * @param[in] schedParam: task schedule parameter
+ * @brief Submit task to Unified Computing Platform with scheduling parameters
+ * 
+ * @param[in] taskHandle pointer to the task
+ * @param[in] schedParam task schedule parameter
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbUCPSubmitTask(hbUCPTaskHandle_t taskHandle,
                         hbUCPSchedParam *schedParam);
 
 /**
- * Wait util task completed.
- * @param[in] taskHandle: pointer to the task
- * @param[in] timeout: timeout for waiting task, unit is milliseconds(ms)
+ * @brief Wait util task completed.
+ * 
+ * @param[in] taskHandle pointer to the task
+ * @param[in] timeout timeout for waiting task, unit is milliseconds(ms)
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbUCPWaitTaskDone(hbUCPTaskHandle_t taskHandle, int32_t timeout);
 
 /**
- * Set task done callback
- * @param[in] taskHandle: pointer to the task
- * @param[in] taskDoneCb: callback function
- * @param[in] userdata: userdata 
+ * @brief Set task done callback
+ * 
+ * @param[in] taskHandle pointer to the task
+ * @param[in] taskDoneCb callback function
+ * @param[in] userdata userdata 
  * @return 0 if success, return defined error code otherwise
 */
 int32_t hbUCPSetTaskDoneCb(hbUCPTaskHandle_t taskHandle,
                            hbUCPTaskDoneCb taskDoneCb, void *userdata);
 
 /**
- * Release a task and its related resources.
- * @param[in] taskHandle: pointer to the task
+ * @brief Release a task and its related resources.
+ * 
+ * @param[in] taskHandle pointer to the task
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbUCPReleaseTask(hbUCPTaskHandle_t taskHandle);

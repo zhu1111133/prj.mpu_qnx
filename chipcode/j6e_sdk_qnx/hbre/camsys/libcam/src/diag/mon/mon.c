@@ -243,7 +243,7 @@ static int32_t reg_fault_judging(diag_node_info_t *node)
 		fault = (((uint32_t)reg_val & (uint32_t)mask) == (uint32_t)active ? 1 : 0);
 	}
 
-	vin_dbg("diag_id 0x%x, bus 0x%x, dev 0x%x, reg 0x%x, pval 0x%x val 0x%x\n",
+	vin_warn("diag_id 0x%x, bus 0x%x, dev 0x%x, reg 0x%x, pval 0x%x val 0x%x\n",
 			node->diag_id, bus, dev, addr, reg_pvalue, reg_val);
 
 	return fault;
@@ -302,6 +302,10 @@ uint32_t mon_node_is_invalid(diag_node_info_t *dnode, uint32_t init, uint32_t st
 		return RET_OK;
 	}
 
+	if ((DIAG_DEVTYPE(dnode->diag_id) == (uint32_t)CAM_TXS)) {
+		return RET_OK;
+	}
+
 	if ((dnode->port_mask & cam_diag_get_port_mask()) == 0u && (DIAG_DEVTYPE(dnode->diag_id) != (uint32_t)CAM_POC)) {
 		invalid = 1;
 	} else {
@@ -322,18 +326,18 @@ uint32_t mon_node_is_invalid(diag_node_info_t *dnode, uint32_t init, uint32_t st
 
 static int32_t gpio_fault_judging(diag_node_info_t *node)
 {
-	int32_t gpio_value, gpio_active_value;
+	int32_t gpio_data_record, gpio_active_value;
 	int32_t fault;
-	gpio_value = node->diag_info.t.gpio.gpio_value;
+	gpio_data_record = node->diag_info.t.gpio.gpio_value;
 	gpio_active_value = (int32_t)node->diag_info.t.gpio.gpio_active;
-	if (gpio_value == gpio_active_value) {
+	if (gpio_data_record == gpio_active_value) {
 		fault = 1;
 	} else {
 		fault = 0;
 	}
 
 	vin_dbg("diag_id 0x%x, gpio 0x%x, value 0x%x\n",
-		node->diag_id, node->diag_info.t.gpio.gpio_index, gpio_value);
+		node->diag_id, node->diag_info.t.gpio.gpio_index, gpio_data_record);
 
 	return fault;
 }
@@ -466,7 +470,8 @@ void mon_handle_diag_sub_list(cam_report_s *report, diag_node_info_t *sub_list,
 static bool gpio_is_low(diag_node_info_t *tmp)
 {
 	bool ret = false;
-	int32_t gpio_value, rret;
+	int32_t rret;
+	int32_t gpio_data_record = 0;
 #if defined __linux__
 	char buffer[2] = {0};
 
@@ -478,14 +483,14 @@ static bool gpio_is_low(diag_node_info_t *tmp)
 		vin_err("read err:%d\n", tmp->diag_info.t.gpio.gpio_index);
 	}
 	//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7.01
-	gpio_value = atoi(buffer);
+	gpio_data_record = atoi(buffer);
 #elif defined __QNX__
-	rret = vin_gpio_get_value(tmp->diag_info.t.gpio.gpio_index, (uint32_t *)&gpio_value);
+	rret = vin_gpio_get_value(tmp->diag_info.t.gpio.gpio_index, (uint32_t *)&gpio_data_record);
 	if (rret < 0) {
 		vin_err("read err:%d\n", tmp->diag_info.t.gpio.gpio_index);
 	}
 #endif
-	ret = (gpio_value == 0) ? true : false;
+	ret = (gpio_data_record == 0) ? true : false;
 
 	return ret;
 }
@@ -597,6 +602,9 @@ gpio_sub_exit:
 
 int32_t mon_open_gpio_file(int32_t gpio_id, int32_t gpio_type)
 {
+#ifdef __linux__
+	char file_path[GPIO_MAX_FILE];
+#endif
 	int32_t ret = 0, fd = 0;
 
 	if (gpio_id < 0)
@@ -605,7 +613,6 @@ int32_t mon_open_gpio_file(int32_t gpio_id, int32_t gpio_type)
 	vin_info("open gpio_id %d gpio_type %d\n", gpio_id, gpio_type);
 
 #if defined  __linux__
-	char file_path[GPIO_MAX_FILE];
 	(void)snprintf(file_path, sizeof(file_path), MON_SYSFS_GPIO_DIR "/gpio%d", gpio_id);
 	vin_gpio_lock();
 	if (access(file_path, 0) < 0) {
@@ -679,12 +686,15 @@ err_unlock:
 
 void mon_close_gpio_file(uint32_t gpio_id, int32_t gpio_fd)
 {
-	int32_t ret = 0, working = 1;
+	int32_t ret = 0;
+#ifdef __linux__
+	int32_t working = 1;
 	char file_path[GPIO_MAX_FILE];
+#endif
 
 	vin_dbg("close gpio file gpio_fd = %d, gpio_id = %d\n", gpio_fd, gpio_id);
 	vin_gpio_lock();
-#ifdef __linux__
+#if defined __linux__
 	if (gpio_fd > 0) {
 		ret = flock(gpio_fd, LOCK_UN);
 		if (ret < 0) {
@@ -703,14 +713,10 @@ void mon_close_gpio_file(uint32_t gpio_id, int32_t gpio_fd)
 		}
 		close(gpio_fd);
 	}
-#endif
 
 	if (working == 0) {
-#if defined  __linux__
 		(void)snprintf(file_path, sizeof(file_path), MON_SYSFS_GPIO_DIR "/gpio%d", gpio_id);
-#elif defined __QNX__
 		(void)snprintf(file_path, sizeof(file_path), "/dev/gpio");
-#endif
 		if (access(file_path, 0) == 0) {
 			ret = vin_gpio_unexport(gpio_id);
 			if (ret < 0) {
@@ -718,6 +724,12 @@ void mon_close_gpio_file(uint32_t gpio_id, int32_t gpio_fd)
 			}
 		}
 	}
+#elif defined __QNX__
+	ret = vin_gpio_unexport(gpio_id);
+	if (ret < 0) {
+		vin_warn("vin gpio %d unexport ret %d\n", gpio_id, ret);
+	}
+#endif
 	vin_gpio_unlock();
 	return;
 }

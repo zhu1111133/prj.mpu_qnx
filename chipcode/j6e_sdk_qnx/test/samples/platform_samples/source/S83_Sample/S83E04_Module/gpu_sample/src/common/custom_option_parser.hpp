@@ -57,6 +57,8 @@ public:
 
 	std::optional<std::variant<int32_t, std::string>> getOptionValue(std::string option);
 
+	void setOptionValue(std::string option, std::optional<std::variant<int32_t, std::string>> value);
+
 	void parseOption(int32_t argc = 0, const char** argv = nullptr);
 
 	void setExitOption(std::string option);

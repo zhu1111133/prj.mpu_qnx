@@ -24,6 +24,7 @@
 		"calib_lname": "disable",
 		"serial_addr": "0xFF",
 		"sensor_addr": "0xFF",
+		"isp_addr": "0x40",
 		"sensor_mode": 1,
 		"fps": 30,
 		"width": 1920,

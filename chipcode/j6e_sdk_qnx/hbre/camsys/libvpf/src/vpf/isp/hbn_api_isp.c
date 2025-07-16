@@ -861,7 +861,7 @@ int32_t hbn_isp_set_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
 
 	ext_data.id = (uint32_t)supply_id_set_algo;
 	ext_data.arg = &algo_info;
-	ext_data.data_size = sizeof(isp_aglo_info_t);
+	ext_data.data_size = (int32_t)sizeof(isp_aglo_info_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -909,7 +909,7 @@ int32_t hbn_isp_get_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
 
 	ext_data.id = (uint32_t)supply_id_get_algo;
 	ext_data.arg = &algo_info;
-	ext_data.data_size = sizeof(isp_aglo_info_t);
+	ext_data.data_size = (int32_t)sizeof(isp_aglo_info_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret < 0) {
@@ -962,7 +962,7 @@ int32_t hbn_isp_set_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
 
 	ext_data.id = (uint32_t)supply_id_set_module_control;
 	ext_data.arg = mod_ctrl;
-	ext_data.data_size = sizeof(isp_module_ctrl_u);
+	ext_data.data_size = (int32_t)sizeof(isp_module_ctrl_u);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1011,7 +1011,7 @@ int32_t hbn_isp_get_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
 
 	ext_data.id = (uint32_t)supply_id_get_module_control;
 	ext_data.arg = mod_ctrl;
-	ext_data.data_size = sizeof(isp_module_ctrl_u);
+	ext_data.data_size = (int32_t)sizeof(isp_module_ctrl_u);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret < 0) {
@@ -1069,7 +1069,7 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 	ae_time_statistics.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
-	ext_data.data_size = sizeof(isp_ae_time_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_ae_time_statistics_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1199,7 +1199,7 @@ int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 	ae_time_statistics.stat_info.buf_idx = ae_statistics->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
-	ext_data.data_size = sizeof(isp_ae_time_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_ae_time_statistics_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1262,7 +1262,7 @@ int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t
 
 	ext_data.id = (uint32_t)supply_id_get_awb_statistics;
 	ext_data.arg = &awb_time_statistics;
-	ext_data.data_size = sizeof(isp_awb_time_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_awb_time_statistics_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1377,7 +1377,7 @@ int32_t hbn_isp_release_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statisti
 	awb_time_statistics.stat_info.buf_idx = awb_statistics->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_awb_statistics;
 	ext_data.arg = &awb_time_statistics;
-	ext_data.data_size = sizeof(isp_awb_time_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_awb_time_statistics_t);
 
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
@@ -1428,7 +1428,7 @@ int32_t hbn_isp_command(hbn_vnode_handle_t vnode_fd, isp_cmd_api_t *cmd_api)
 
 	ext_data.id = (uint32_t)supply_id_command;
 	ext_data.arg = cmd_api;
-	ext_data.data_size = sizeof(isp_cmd_api_t);
+	ext_data.data_size = (int32_t)sizeof(isp_cmd_api_t);
 	ext_data.need_return = 1;
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
@@ -1498,7 +1498,7 @@ int32_t hbn_isp_set_context(hbn_vnode_handle_t vnode_fd, const isp_context_t *pt
 
 	ext_data.id = (uint32_t)supply_id_get_cdma_base;
 	ext_data.arg = &isp_context_info;
-	ext_data.data_size = sizeof(isp_context_info_t);
+	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1588,7 +1588,7 @@ int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
 
 	ext_data.id = (uint32_t)supply_id_get_context;
 	ext_data.arg = &isp_context_info;
-	ext_data.data_size = sizeof(isp_context_info_t);
+	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1603,7 +1603,7 @@ int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
 	}
 
 	ext_data.id = (uint32_t)supply_id_free_context;
-	ext_data.data_size = sizeof(isp_context_info_t);
+	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1652,7 +1652,7 @@ int32_t hbn_isp_set_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 
 	ext_data.id = (uint32_t)supply_id_set_exposure;
 	ext_data.arg = ae_info;
-	ext_data.data_size = sizeof(ae_info_t);
+	ext_data.data_size = (int32_t)sizeof(ae_info_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1701,7 +1701,7 @@ int32_t hbn_isp_get_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 
 	ext_data.id = (uint32_t)supply_id_get_exposure;
 	ext_data.arg = ae_info;
-	ext_data.data_size = sizeof(ae_info_t);
+	ext_data.data_size = (int32_t)sizeof(ae_info_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1753,7 +1753,7 @@ int32_t hbn_isp_set_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 
 	ext_data.id = (uint32_t)supply_id_set_wb;
 	ext_data.arg = awb_info;
-	ext_data.data_size = sizeof(awb_info_t);
+	ext_data.data_size = (int32_t)sizeof(awb_info_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1802,7 +1802,7 @@ int32_t hbn_isp_get_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 
 	ext_data.id = (uint32_t)supply_id_get_wb;
 	ext_data.arg = awb_info;
-	ext_data.data_size = sizeof(awb_info_t);
+	ext_data.data_size = (int32_t)sizeof(awb_info_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1859,7 +1859,7 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 	ae5bin_time_statistics.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_ae5bin_statistics;
 	ext_data.arg = &ae5bin_time_statistics;
-	ext_data.data_size = sizeof(isp_ae5bin_time_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_ae5bin_time_statistics_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1975,7 +1975,7 @@ int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_stati
 	ae5bin_time_statistics.stat_info.buf_idx = isp_ae5bin_stats->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae5bin_statistics;
 	ext_data.arg = &ae5bin_time_statistics;
-	ext_data.data_size = sizeof(isp_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_statistics_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -2183,7 +2183,7 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh01 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2195,7 +2195,7 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh12 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2207,7 +2207,7 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh34 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2219,7 +2219,7 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh45 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2278,7 +2278,7 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh01 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2290,7 +2290,7 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh12 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2302,7 +2302,7 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh34 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2314,7 +2314,7 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh45 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2386,7 +2386,7 @@ int32_t hbn_isp_get_zone_info(hbn_vnode_handle_t vnode_fd, isp_info_type_e type,
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
-	ext_data.data_size = sizeof(isp_reg_t);
+	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret == HB_SUCCESS) {
 		zoneinfo->h = (uint8_t)(reg.value & 0xffu); // 1111 0000 1111 & 0xff
@@ -2495,37 +2495,43 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 
 	// calibration lut data width is 1 byte(uint8_t)
 	if (param_type == 1u) {
-		data_width = ISP_LUT_CHAR;
+		data_width = (uint32_t)ISP_LUT_CHAR;
 		data_len = param_size;
 		// calibration lut data width is 2 byte(uint16_t)
 	} else if (param_type == 2u) {
-		data_width = ISP_LUT_SHORT;
+		data_width = (uint32_t)ISP_LUT_SHORT;
 		data_len = param_size * 2u;;
 		// calibration lut data width is 4 byte(uint32_t)
 	} else if (param_type == 4u) {
-		data_width = ISP_LUT_INT;
+		data_width = (uint32_t)ISP_LUT_INT;
 		data_len = param_size * 4u;
 	} else {
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	calib_api = malloc(sizeof(isp_calib_lut_t) + data_len);
 	calib_api->id = id;
 	calib_api->ptr = ptr;
 
 	calib_api->dir = ISP_CMD_DIR_SET;
-	calib_api->width = data_width;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	calib_api->width = (isp_calib_lut_type_e)data_width;
 	calib_api->len = data_len;
 	calib_api->size = param_size;
-	memcpy(calib_api->data, ptr, data_len);
+	memcpy((void*)calib_api->data, (void*)ptr, data_len);
 
 	ext_data.id = (uint32_t)supply_id_calibration_param;
 	ext_data.arg = calib_api;
-	ext_data.data_size = sizeof(isp_calib_lut_t) + data_len;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
 	}
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(calib_api);
 	return ret;
 }
@@ -2590,37 +2596,42 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	}
 	// calibration lut data width is 1 byte(uint8_t)
 	if (param_type == 1u) {
-		data_width = ISP_LUT_CHAR;
+		data_width = (uint32_t)ISP_LUT_CHAR;
 		data_len = param_size;
 		// calibration lut data width is 2 byte(uint16_t)
 	} else if (param_type == 2u) {
-		data_width = ISP_LUT_SHORT;
+		data_width = (uint32_t)ISP_LUT_SHORT;
 		data_len = param_size * 2u;;
 		// calibration lut data width is 4 byte(uint32_t)
 	} else if (param_type == 4u) {
-		data_width = ISP_LUT_INT;
+		data_width = (uint32_t)ISP_LUT_INT;
 		data_len = param_size * 4u;
 	} else {
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	calib_api = malloc(sizeof(isp_calib_lut_t) + data_len);
 	calib_api->id = id;
 	calib_api->ptr = ptr;
 
 	calib_api->dir = ISP_CMD_DIR_GET;
-	calib_api->width = data_width;
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	calib_api->width = (isp_calib_lut_type_e)data_width;
 	calib_api->len = data_len;
 	calib_api->size = param_size;
 
 	ext_data.id = (uint32_t)supply_id_calibration_param;
 	ext_data.arg = calib_api;
-	ext_data.data_size = sizeof(isp_calib_lut_t) + data_len;
+	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
 	}
-	memcpy(ptr, calib_api->data, data_len);
+	memcpy((void*)ptr, (void*)calib_api->data, data_len);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(calib_api);
 	return ret;
 }
@@ -2984,6 +2995,7 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	// get addr data
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	isp_lut_reg = malloc(sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t));
 	rg_ptr = isp_lut_reg->data;
 	/*PRQA S 5118, 2707*/ /*allocate space*/
@@ -3019,7 +3031,7 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 
 	ext_data.id = (uint32_t)supply_id_lut_reg_wr;
 	ext_data.arg = isp_lut_reg;
-	ext_data.data_size = sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t);
+	ext_data.data_size = (int32_t)sizeof(isp_lut_reg_t) + (int32_t)len * (int32_t)sizeof(isp_reg_mask_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 
 	if (ret == HB_SUCCESS) {
@@ -3115,6 +3127,7 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	// calloc mem to set addr data
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	isp_lut_reg = malloc(sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t));
 	rg_ptr = isp_lut_reg->data;
 	/*PRQA S 5118, 2707*/ /*allocate space*/
@@ -3151,7 +3164,7 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 
 	ext_data.id = (uint32_t)supply_id_lut_reg_wr;
 	ext_data.arg = isp_lut_reg;
-	ext_data.data_size = sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t);
+	ext_data.data_size = (int32_t)sizeof(isp_lut_reg_t) + (int32_t)len * (int32_t)sizeof(isp_reg_mask_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -3278,7 +3291,7 @@ int32_t hbn_isp_get_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_statistic
 	pixel_consistency_time.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_pixel_consistency;
 	ext_data.arg = &pixel_consistency_time;
-	ext_data.data_size = sizeof(isp_pixel_consistency_time_t);
+	ext_data.data_size = (int32_t)sizeof(isp_pixel_consistency_time_t);
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -3383,7 +3396,7 @@ int32_t hbn_isp_release_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_stati
 	pixel_consistency_time.stat_info.buf_idx = pixel_consistency->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_pixel_consistency;
 	ext_data.arg = &pixel_consistency_time;
-	ext_data.data_size = sizeof(isp_pixel_consistency_time_t);
+	ext_data.data_size = (int32_t)sizeof(isp_pixel_consistency_time_t);
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;

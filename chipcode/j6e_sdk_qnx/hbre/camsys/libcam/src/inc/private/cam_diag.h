@@ -73,6 +73,7 @@ enum _diag_dev_type {
 	CAM_POC,
 	CAM_SER,
 	CAM_SNR,
+	CAM_TXS,
 	CAM_MAX_DEV
 };
 
@@ -125,6 +126,11 @@ enum cam_diag_poc_subtype {
 	POC_OVIN_ERR,
 	POC_INT_ERR,
 	POC_SUBTYPE_MAX
+};
+enum cam_diag_txs_subtype {
+	TXS_UNLOCK = 0,
+	TXS_ERRB,
+	TXS_SUBTYPE_MAX
 };
 
 #define CAM_DIAG_PORT_NODES	((uint32_t)CAM_MAX_NUM * (uint32_t)SNR_SUBTYPE_MAX + \
@@ -202,6 +208,13 @@ enum cam_diag_poc_subtype {
 #define CAM_POC_DIAG_ID(rx, link, subtype, subid) \
 	(((CAM_POC)  << _DIAG_DEVTYPE_SHIFT) | \
 	(CAM_DIAG_DEVINDEX(rx, link) << _DIAG_DEVINDEX_SHIFT) | \
+	((subtype)  << _DIAG_SUB_TYPE_SHIFT) | \
+	((subid)   << _DIAG_SUB_ID_SHIFT))
+
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_0
+#define CAM_TXS_DIAG_ID(tx, link, subtype, subid) \
+	(((CAM_TXS)  << _DIAG_DEVTYPE_SHIFT) | \
+	(CAM_DIAG_DEVINDEX(tx, link) << _DIAG_DEVINDEX_SHIFT) | \
 	((subtype)  << _DIAG_SUB_TYPE_SHIFT) | \
 	((subid)   << _DIAG_SUB_ID_SHIFT))
 
@@ -301,11 +314,14 @@ struct gpio_diag_info {
 	uint8_t gpio_active;
 	int32_t gpio_fd;
 	int32_t gpio_value_last;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	int32_t gpio_value;
 	uint32_t gpio_count;
 	uint32_t gpio_nc;
 #ifdef __QNX__
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	osal_waitqueue_t *waitqueue;
+	uint8_t irq_index;
 	uint8_t *irq_state;
 #endif
 };
@@ -456,6 +472,7 @@ typedef struct cam_diag_mon {
 	struct diag_mon_list dlist_nodes;
 #ifdef __QNX__
 	osal_waitqueue_t diag_wq;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint8_t gpio_irq;
 #endif
 	int32_t reserved[10];
@@ -518,6 +535,7 @@ int32_t cam_diag_fault_inject_by_dtype(uint32_t dev_type, int32_t inject);
 void set_diag_thread_status(int32_t value);
 int32_t cam_diag_desnode_unregister_with_busnum(int32_t deserial_index, uint32_t bus_num);
 int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deserial_index, uint32_t bus_num);
+int32_t cam_diag_txsnode_unregister_with_busnum(int32_t txs_index, uint32_t bus_num);
 
 #ifdef __cplusplus
 }

@@ -6,6 +6,7 @@
 #ifndef UTILITY_SERIAL_MAX_SERIAL_H_
 #define UTILITY_SERIAL_MAX_SERIAL_H_
 
+#include "./hb_cam_utility.h"
 
 #define POC_ADDR_DEFT			0x28
 #define POC_REG_ADDR			0x01
@@ -42,7 +43,6 @@
 #define SER_PCLKEN		BIT(0)      // Bit[0] 1: enable PCLK, 0: disable PCLK
 #define PIO_SLEW_1			((uint16_t)0x570)
 #define MFP4_MASK_PIO		0x0c	 // disable PIO to mfp4
-#define MFP3_MASK_PIO		0x30	 // disable PIO to mfp3
 
 #define GPIO_BASE_REG		((uint16_t)0x2be)
 #define REG_ADDR_GPIO(i)	((uint16_t)(GPIO_BASE_REG + ((i) * 3)))
@@ -131,9 +131,6 @@ int32_t serial_pipe_stream_id_config(uint32_t bus, uint8_t slave_addr, uint8_t s
 int32_t max_serial_init(sensor_info_t *sensor_info);
 int32_t max_serial_errb_mfp_map(sensor_info_t *sensor_info);
 int32_t max_serial_local_control_config(sensor_info_t *sensor_info, uint8_t enable);
-int32_t serial_get_errb_status(sensor_info_t *sensor_info, CameraModuleErrbStatus *const CamErrbStatus);
-int32_t serial_get_mfp_status(sensor_info_t *sensor_info, int32_t pin_num);
-
 
 #if 0
 uint8_t serial_sensor_i2c_addr_map[] = {
@@ -144,44 +141,5 @@ uint8_t serial_sensor_i2c_addr_map[] = {
 		0x04, 0x82, 0x00, 0x45, 0x6c,  // I2C sensor hardware Address
 };
 #endif
-
-/**
- * @brief Read the data from the register.
- *
- * @param[in]   sensorInfo       A pointer (of type @ref sensor_info_t) to the sensor information structure.
- *                               Valid value: [non-NULL]
- * @param[in]   componentId      The camera module component index (of type @ref CameraModuleComponent).
- * @param[in]   registerAddr     The register number. Valid range: [0U, 0xFFFFU].
- * @param[in]   dataLength       Length of @a dataBuff, in bytes. Valid range: [0U, UINT16_MAX].
- * @param[out]  dataBuff         Pointer to an 8-bit buffer. Valid value: [non-NULL].
- *
- * @retval 0 on success; otherwise, returns an error code.
- */
-int32_t serializer_read_register(sensor_info_t *const sensorInfo,
-                                 uint16_t const registerAddr,
-                                 uint16_t const dataLength,
-                                 uint8_t *const dataBuffer);
-/**
- * @brief Write the data from the register.
- *
- * @param[in]   sensorInfo       A pointer (of type @ref sensor_info_t) to the sensor information structure.
- *                               Valid value: [non-NULL]
- * @param[in]   componentId      The camera module component index (of type @ref CameraModuleComponent).
- * @param[in]   registerAddr     The register number. Valid range: [0U, 0xFFFFU].
- * @param[in]   dataLength       Length of @a dataBuff, in bytes. Valid range: [0U, UINT16_MAX].
- * @param[out]  dataBuff         Pointer to an 8-bit buffer. Valid value: [non-NULL].
- *
- * @retval 0 on success; otherwise, returns an error code.
- */
-int32_t serializer_write_register(sensor_info_t *const sensorInfo,
-                                  uint16_t const registerAddr,
-                                  uint16_t const dataLength,
-                                  uint8_t *const dataBuffer);
-
-/*
-*set i2c transaction crc and message counter enable flag
-* if flag set, i2c transaction crc and message counter enable when serializer init
-*/
-void bosch_set_i2c_crc_enable_flag(sensor_info_t *const sensor_info);
 
 #endif    // UTILITY_SERIAL_MAX_SERIAL_H_

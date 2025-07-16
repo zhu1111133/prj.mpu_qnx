@@ -120,20 +120,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
         .serial_rclk_out = 0,           // 0: serial rclk disabl, 1: serial_rclk enable
         .rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[SUNNY_M24F120D12_S1R5T8E3] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x10,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[SUNNY_M24F30D12_S1R5T8E3] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x10,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 	[BRANDY_M24F120D12_S1R0T8E5] = {
 		.serial_addr = 0x42,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
@@ -145,13 +131,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_addr = 0x42,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x57,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
-		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
-	[LCE_M25F100D12_S1R0T3E5] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
@@ -171,11 +150,8 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 				&emode_data[HIKVISION_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(HIKVISION_M24F30D12_S1R0T8E5, "0.0.1", "lib_CH-OX8GB-A030+017-L.so", "0.23.11.15",
 				&emode_data[HIKVISION_M24F30D12_S1R0T8E5]),
-	SENSOR_EMADD(SUNNY_M24F120D12_S1R5T8E3, "0.0.1", "lib_OX8B_H120_JetourD01.so", "2.24.9.30", &emode_data[SUNNY_M24F120D12_S1R5T8E3]),
-	SENSOR_EMADD(SUNNY_M24F30D12_S1R5T8E3, "0.0.1", "lib_OX8B_H30_JetourD01.so", "2.24.9.30", &emode_data[SUNNY_M24F30D12_S1R5T8E3]),
 	SENSOR_EMADD(BRANDY_M24F120D12_S1R0T8E5, "0.0.1", "lib_CL-OX8GB-L121+067-L.so", "0.23.03.27", &emode_data[BRANDY_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(BRANDY_M24F30D12_S1R0T8E5, "0.0.1", "lib_CL-OX8GB-L030+017-L.so", "0.23.03.24", &emode_data[BRANDY_M24F30D12_S1R0T8E5]),
-	SENSOR_EMADD(LCE_M25F100D12_S1R0T3E5, "0.0.1", "lib_CL-OX8GB-L121+067-L.so", "0.23.03.27", &emode_data[LCE_M25F100D12_S1R0T3E5]),
 	SENSOR_EMEND(),
 };
 
@@ -633,9 +609,7 @@ static int32_t check_eeprom_vendor_id(sensor_info_t *si)
 	vin_info("%s eeprom i2c addr:0x%x, i2c bus:%d\n", si->sensor_name, e2prom_i2c_addr, i2c_num);
 
 	if (si->extra_mode == SUNNY_M24F120D12_S1R8T7E5 ||
-		si->extra_mode == SUNNY_M24F30D12_S1R8T7E5 ||
-		si->extra_mode == SUNNY_M24F120D12_S1R5T8E3 ||
-		si->extra_mode == SUNNY_M24F30D12_S1R5T8E3) {
+		si->extra_mode == SUNNY_M24F30D12_S1R8T7E5) {
 		ret = hb_e2prom_read_data(i2c_num, 2, VENDOR_ID_ADDR, e2prom_i2c_addr, &vendor_id);
 		if (ret < 0 || vendor_id != WITHOUT_CRYSTAL) {
 			setting_size = sizeof(serial_rclk_output_disable) / sizeof(uint32_t) / 2;
@@ -824,14 +798,6 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 	        extra_mode[sensor_info->port] = (int32_t)HIKVISION_M24F30D12_S1R0T8E5;
 	        vin_info("The pre awb ratio is OX8GB-A130+017\n");
 	        break;
-		case SUNNY_M24F120D12_S1R5T8E3:
-			extra_mode[sensor_info->port] = SUNNY_M24F120D12_S1R5T8E3;
-			vin_info("The pre awb ratio is OX8GB-A120+065\n");
-			break;
-		case SUNNY_M24F30D12_S1R5T8E3:
-			extra_mode[sensor_info->port] = SUNNY_M24F30D12_S1R5T8E3;
-			vin_info("The pre awb ratio is OX8GB-A130+017\n");
-			break;
 		case BRANDY_M24F120D12_S1R0T8E5:
 			extra_mode[sensor_info->port] = BRANDY_M24F120D12_S1R0T8E5;
 			vin_info("The pre awb ratio is OX8GB-L121+067\n");
@@ -839,10 +805,6 @@ static int32_t sensor_awb_info_set(sensor_info_t *sensor_info)
 		case BRANDY_M24F30D12_S1R0T8E5:
 			extra_mode[sensor_info->port] = BRANDY_M24F30D12_S1R0T8E5;
 			vin_info("The pre awb ratio is OX8GB-L030+017\n");
-			break;
-		case LCE_M25F100D12_S1R0T3E5:
-			extra_mode[sensor_info->port] = LCE_M25F100D12_S1R0T3E5;
-			vin_info("The pre awb ratio is OX8GB-L121+067\n");
 			break;
 		default:
 			vin_err("Don't support extra_mode %d\n", sensor_info->extra_mode);
@@ -1252,8 +1214,8 @@ static int32_t ovx8b_init(sensor_info_t *sensor_info)
 	bus = deserial_if->bus_num;
 	deserial_addr = deserial_if->deserial_addr;
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND || 1) {
-		vin_info("port:%02d now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND) {
+		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx8b_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 					SENSOR_REG_WIDTH,
@@ -1281,24 +1243,13 @@ static int32_t ovx8b_init(sensor_info_t *sensor_info)
 			return ret;
 		}
 		if (ret == 0) {
-			if ((extra_mode[sensor_info->port]) == LCE_M25F100D12_S1R0T3E5) {
-				setting_size = sizeof(ovx8b_zeekr_lce_init_setting)/sizeof(uint32_t)/2;
-				vin_info("zeekr lce config, setting_size=%d!\n", setting_size);
-				ret = vin_write_array(bus, sensor_addr, SENSOR_REG_WIDTH, setting_size,
-								ovx8b_zeekr_lce_init_setting);
-				if (ret < 0) {
-					vin_err("vin_write_array error\n");
-					return ret;
-				}
-			} else {
-				setting_size = sizeof(ovx8b_hdr_4exp_30fps_init_setting)/sizeof(uint32_t)/2;
-				vin_info("hdr 4exp config mode!\n");
-				ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
-							ovx8b_hdr_4exp_30fps_init_setting);
-				if (ret < 0) {
-					vin_err("vin_write_array error\n");
-					return ret;
-				}
+			setting_size = sizeof(ovx8b_hdr_4exp_30fps_init_setting)/sizeof(uint32_t)/2;
+			vin_info("hdr 4exp config mode!\n");
+			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
+					      ovx8b_hdr_4exp_30fps_init_setting);
+			if (ret < 0) {
+				vin_err("vin_write_array error\n");
+				return ret;
 			}
 		}
 	} else {
@@ -1307,8 +1258,7 @@ static int32_t ovx8b_init(sensor_info_t *sensor_info)
 	}
 
 	// set pre lens
-	if (((extra_mode[sensor_info->port]) == SUNNY_M24F120D12_S1R8T7E5) ||
-		((extra_mode[sensor_info->port]) == SUNNY_M24F120D12_S1R5T8E3)) {
+	if ((extra_mode[sensor_info->port]) == SUNNY_M24F120D12_S1R8T7E5) {
 		setting_size = sizeof(sn120_golden_pre_lens_setting)/sizeof(uint32_t)/2;
 		ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
 			sn120_golden_pre_lens_setting);
@@ -1530,7 +1480,6 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 		}
 		sensor_info->sensor_clk = ret;
 	}
-	vin_err("x8b sensor_clk:%dM\n", sensor_info->sensor_clk);
 	pll2_vco = sensor_info->sensor_clk * pll2_mult / (pll2_prediv0 * pll2_prediv);
 	pll2_sclk = pll2_vco / (pll2_divsyspre * pll2_divsys);
 	row_time = (float)(turning_data->sensor_data.HMAX) * 2.0 / (float)pll2_sclk;
@@ -1631,8 +1580,6 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	// check eeprom wb color ratio
 	if ((extra_mode[sensor_info->port]) == SUNNY_M24F120D12_S1R8T7E5 ||
 		(extra_mode[sensor_info->port]) == SUNNY_M24F30D12_S1R8T7E5 ||
-		(extra_mode[sensor_info->port]) == SUNNY_M24F120D12_S1R5T8E3 ||
-		(extra_mode[sensor_info->port]) == SUNNY_M24F30D12_S1R5T8E3 ||
 		(extra_mode[sensor_info->port]) == LCE_M24F121D12_S1R0T8E5 ||
 		(extra_mode[sensor_info->port]) == LCE_M24F30D12_S1R0T8E5 ||
 		(extra_mode[sensor_info->port]) == OFILM_M24F120D12_S1R8T7E5 ||
@@ -1998,8 +1945,7 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 	if ((si->extra_mode == LCE_M24F121D12_S1R0T8E5) ||
 		(si->extra_mode == LCE_M24F30D12_S1R0T8E5) ||
 		(si->extra_mode == BRANDY_M24F120D12_S1R0T8E5) ||
-		(si->extra_mode == BRANDY_M24F30D12_S1R0T8E5) ||
-		(si->extra_mode == LCE_M25F100D12_S1R0T3E5)) {
+		(si->extra_mode == BRANDY_M24F30D12_S1R0T8E5)) {
 		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR_2, e2prom_i2c_addr, &data)) < 0)
 			return ret;
 		sip->image_width = (uint16_t)data;
@@ -2524,7 +2470,6 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 
 	switch (extra_mode[info->port]) {
 	case SUNNY_M24F120D12_S1R8T7E5:
-	case SUNNY_M24F120D12_S1R5T8E3:
 	case HIKVISION_M24F120D12_S1R0T8E5:
 		alight_bgain_ratio = SN120_ALIGHT_BGAIN_RATIO;
 		alight_rgain_ratio = SN120_ALIGHT_RGAIN_RATIO;
@@ -2537,7 +2482,6 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 		d65_temper = SN_D65_TEMPER;
 		break;
 	case SUNNY_M24F30D12_S1R8T7E5:
-	case SUNNY_M24F30D12_S1R5T8E3:
 	case HIKVISION_M24F30D12_S1R0T8E5:
 		alight_bgain_ratio = SN30_ALIGHT_BGAIN_RATIO;
 		alight_rgain_ratio = SN30_ALIGHT_RGAIN_RATIO;
@@ -2560,17 +2504,6 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 		alight_temper = LCE_ALIGHT_TEMPER;
 		cwf_temper = LCE_CWF_TEMPER;
 		d65_temper = LCE_D65_TEMPER;
-		break;
-	case LCE_M25F100D12_S1R0T3E5:
-		alight_bgain_ratio = LCE100_ALIGHT_BGAIN_RATIO;
-		alight_rgain_ratio = LCE100_ALIGHT_RGAIN_RATIO;
-		cwf_bgain_ratio = LCE100_CWF_BGAIN_RATIO;
-		cwf_rgain_ratio = LCE100_CWF_RGAIN_RATIO;
-		d65_bgain_ratio = LCE100_D65_BGAIN_RATIO;
-		d65_rgain_ratio = LCE100_D65_RGAIN_RATIO;
-		alight_temper = LCE_ALIGHT_TEMPER_LC803B;
-		cwf_temper = LCE_CWF_TEMPER_LC803B;
-		d65_temper = LCE_D65_TEMPER_LC803B;
 		break;
 	case LCE_M24F30D12_S1R0T8E5:
 	case BRANDY_M24F30D12_S1R0T8E5:
@@ -2658,16 +2591,13 @@ static int32_t set_awb_reg(hal_control_info_t *info, uint32_t rgain, uint32_t bg
 	if (checksum_flag[info->port] &&
 		(((extra_mode[info->port]) == SUNNY_M24F120D12_S1R8T7E5) ||
 		((extra_mode[info->port]) == SUNNY_M24F30D12_S1R8T7E5) ||
-		((extra_mode[info->port]) == SUNNY_M24F120D12_S1R5T8E3) ||
-		((extra_mode[info->port]) == SUNNY_M24F30D12_S1R5T8E3) ||
 		((extra_mode[info->port]) == LCE_M24F121D12_S1R0T8E5) ||
 		((extra_mode[info->port]) == LCE_M24F30D12_S1R0T8E5) ||
 		((extra_mode[info->port]) == OFILM_M24F120D12_S1R8T7E5) ||
 		((extra_mode[info->port]) == HIKVISION_M24F30D12_S1R0T8E5) ||
 		((extra_mode[info->port]) == HIKVISION_M24F120D12_S1R0T8E5) ||
 		((extra_mode[info->port]) == BRANDY_M24F120D12_S1R0T8E5) ||
-		((extra_mode[info->port]) == BRANDY_M24F30D12_S1R0T8E5) ||
-		((extra_mode[info->port]) == LCE_M25F100D12_S1R0T3E5))) {
+		((extra_mode[info->port]) == BRANDY_M24F30D12_S1R0T8E5))) {
 		if (color_temper <= alight_temper) {
 			rgain_ratio_lpd = golden_eeprom_color_ratio[info->port][8];
 			bgain_ratio_lpd = golden_eeprom_color_ratio[info->port][9];

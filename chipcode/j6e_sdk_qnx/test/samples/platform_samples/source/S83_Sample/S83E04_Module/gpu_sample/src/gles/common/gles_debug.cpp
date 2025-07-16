@@ -32,7 +32,7 @@ void eglCheckError_(const char *file, int line)
 			case EGL_BAD_NATIVE_WINDOW:                	error = "EGL_BAD_NATIVE_WINDOW"; break;
 			case EGL_CONTEXT_LOST:               		error = "EGL_CONTEXT_LOST"; break;
 		}
-		std::cout << error << " | " << file << " (" << line << ")" << std::endl;
+		std::cerr << error << " | " << file << " (" << line << ")" << std::endl;
 	}
 }
 
@@ -44,5 +44,5 @@ void glDebugContexOutput(GLenum source,
 			 const char *glmessage,
 			 const void *user_param)
 {
-	std::cout << "gles debug message:" <<  glmessage << std::endl;
+	std::cerr << "gles debug message:" <<  glmessage << std::endl;
 }

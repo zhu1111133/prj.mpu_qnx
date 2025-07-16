@@ -7,8 +7,8 @@ include $(QCONFIG)
 include $(MKFILES_ROOT)/qmacros.mk
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
-INSTALLDIR=bin
-LIBS += cjson alog vio vpf hbmem gdcbin vpfhl camera hbplayer
+INSTALLDIR=sample/S83_Sample/S83E04_Module/camera_sample/bin
+LIBS += cjson alog vio vpf hbmem gdcbin camera hbplayer
 
 #CFLAGS += -w -O0
 #CXXFLAGS += -w -O0
@@ -32,17 +32,11 @@ CXXFLAGS = -g -DIPC_QNX $(DEFINES) -DENABLE_HBPLAYER
 CFG_DIR = $(PROJECT_ROOT)/cfg
 SCRIPT_DIR = $(PROJECT_ROOT)/scripts
 DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/camera_sample
-SYS_DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/tools/camera_sample
-SYS_BIN_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/bin
 
 POST_INSTALL = \
     @echo "Copying vps test files to $(DEST_DIR)"; \
     mkdir -p $(DEST_DIR); \
-    mkdir -p $(SYS_DEST_DIR); \
-    mkdir -p $(SYS_BIN_DIR); \
     cp -r $(CFG_DIR) $(DEST_DIR); \
     cp -r $(SCRIPT_DIR) $(DEST_DIR); \
-    cp -r $(CFG_DIR)/case_matrix/*midtrim* $(SYS_DEST_DIR); \
-    cp -f $(SCRIPT_DIR)/camera_sample.sh $(SYS_BIN_DIR);
 
 include $(MKFILES_ROOT)/qtargets.mk

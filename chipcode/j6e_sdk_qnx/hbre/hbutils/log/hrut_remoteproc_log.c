@@ -61,6 +61,7 @@ static void signal_handler(int32_t signum)
 #ifdef __linux__
 		raise(SIGKILL);
 #elif __QNX__
+		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 		exit(0);
 #endif
 	}

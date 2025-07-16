@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2024 Horizon Robotics, Inc.
+ *            Copyright 2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 #include <iostream>
@@ -16,11 +16,12 @@ namespace gpuc
 
 GPUSample::GPUSample(int32_t argc, const char** argv, bool parse_option)
 	: m_options(argc, argv)
-	, m_filesystem(std::string(argv[0]))
 	, m_fps_thread_run_(false)
 	, m_total_frames(0)
+	, m_initialized_(false)
 	, m_count_(0)
 {
+	FileSystem::init(argv[0]);
 	start_time_ms_ = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
 	m_options.insertOption(
@@ -41,16 +42,17 @@ GPUSample::GPUSample(int32_t argc, const char** argv, bool parse_option)
 	m_options.insertOption(
 		CustomOptionParser::shared_data(
 			new CustomOptionParser::Data("--win_height",
-						     "--win_height=n, you can set window height by this option, the default value is 1080",
+						     "--win_height=<n>, you can set window height by this option, the default value is 1080",
 						     CustomOptionParser::DATA_TYPE_INT,
 						     1080))
 	);
 	m_options.insertOption(
 		CustomOptionParser::shared_data(
 			new CustomOptionParser::Data("--dump_image",
-						     "if you want to dump image to a file, set dump_image=1",
+						     "--dump_image=[0,1,2],if you want to dump image to a file, set dump_image=1. "
+						     "0: no_dump; 1: dump_to_file; 2: dump_to_idu",
 						     CustomOptionParser::DATA_TYPE_INT,
-						     0))
+						     static_cast<int32_t>(DumpType::DUMP_NO_DUMP)))
 	);
 	m_options.insertOption(
 		CustomOptionParser::shared_data(
@@ -79,25 +81,86 @@ GPUSample::GPUSample(int32_t argc, const char** argv, bool parse_option)
 	m_options.insertOption(
 		CustomOptionParser::shared_data(
 			new CustomOptionParser::Data("--winsys_out_type",
-						     "--winsys_out_type=[1],  you can set window sys out type by this option, 1: rgba8888.",
+						     "--winsys_out_type=[0,1],  you can set window sys out type by this option, 0: nv12, 1: rgba8888.",
 						     CustomOptionParser::DATA_TYPE_INT,
-						     1))
+						     static_cast<int32_t>(WinSysOutType::WIN_OUT_RGBA8888)))
 	);
 
 	if (parse_option) {
 		m_options.parseOption();
 		prepareFPSLimit();
+		m_initialized_ = true;
+	}
+}
+
+void GPUSample::init()
+{
+	if (!m_initialized_) {
+		m_options.parseOption();
+		prepareFPSLimit();
+		m_initialized_ = true;
 	}
 }
 
 GPUSample::~GPUSample()
 {
-	m_fps_thread_run_ = false;
+	uint64_t execution_time_ms = cur_time_ms_ - start_time_ms_;
+	std::ios_base::fmtflags old_fmt_flags;
+	int32_t max_info_length = 0;
+	struct BenchmarkInfo {
+		enum BenchmarkInfoIndex {
+			EXECUTION_TIMES,
+			TOTAL_FRAMES,
+			FPS,
+			TOTAL_INFO
+		};
+		std::string description;
+		double val;
+	} benchmark_info[BenchmarkInfo::TOTAL_INFO] = {
+		{
+			"Execution time(s)",
+			0.0,
+		},
+		{
+			"Total frames",
+			0.0,
+		},
+		{
+			"Fps",
+			0.0
+		}
+	};
 
-	m_fps_thread_.join();
+	benchmark_info[BenchmarkInfo::EXECUTION_TIMES].val = execution_time_ms / 1000.;
+	benchmark_info[BenchmarkInfo::TOTAL_FRAMES].val = m_total_frames;
+	benchmark_info[BenchmarkInfo::FPS].val = m_total_frames * 1000. / execution_time_ms;
 
-	pthread_mutex_destroy(&m_fps_mutex_);
-	pthread_cond_destroy(&m_fps_cond_);
+	for (auto info : benchmark_info) {
+		if (max_info_length < info.description.length()) {
+			max_info_length = info.description.length();
+		}
+	}
+
+	old_fmt_flags = std::cerr.setf(std::ios_base::fixed | std::ios_base::right, std::ios_base::floatfield);
+	std::cerr.precision(3);
+	for (auto info : benchmark_info) {
+		std::cerr.width(max_info_length);
+		std::cerr << std::left << info.description << ": ";
+		std::cerr.width(16);
+		std::cerr << std::right << info.val << std::endl;
+	}
+
+	std::cerr.setf(std::ios_base::adjustfield, old_fmt_flags);
+
+	if (m_fps_thread_.joinable()) {
+		m_fps_thread_run_ = false;
+
+		m_fps_thread_.join();
+
+		pthread_mutex_destroy(&m_fps_mutex_);
+
+		pthread_cond_destroy(&m_fps_cond_);
+	}
 }
 
 void GPUSample::prepareFPSLimit()
@@ -163,8 +226,6 @@ void GPUSample::fpsLimitThread()
 
 void GPUSample::wait()
 {
-	++m_total_frames;
-
 	if (std::get<std::int32_t>(m_options.getOptionValue("--max_fps").value()) > 0) {
 		pthread_mutex_lock(&m_fps_mutex_);
 

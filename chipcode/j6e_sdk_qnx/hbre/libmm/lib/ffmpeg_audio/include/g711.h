@@ -22,7 +22,7 @@ extern "C" {
 		AVFormatContext *pFormatCtx;
 		AVOutputFormat *fmt;
 		AVStream *audio_st;
-		AVCodec *pCodec;
+		const AVCodec *pCodec;
 		AVFrame *frame;
 		AVPacket *avpkt;
 		SwrContext *swr_ctx;

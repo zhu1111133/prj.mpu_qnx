@@ -5,7 +5,6 @@ endif
 include $(QCONFIG)
 
 PUBLIC_INCVPATH += $(PROJECT_ROOT)/public
-PUBLIC_INCVPATH += $(PROJECT_ROOT)/include
 
 include $(MKFILES_ROOT)/qmacros.mk
 

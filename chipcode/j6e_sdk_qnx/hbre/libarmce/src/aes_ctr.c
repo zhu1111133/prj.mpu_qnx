@@ -8,6 +8,24 @@
 #include "crypto_accel.h"
 #include "aes_ctr.h"
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief update ctr data
+ * 
+ * @param[in] stream_block: the stream block
+ * @param[in] ctx: aes context 
+ * @param[in] nonce_counter: nonce counter
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void next_ctr(unsigned char stream_block[16], armce_aes_context *ctx,
 		     unsigned char nonce_counter[16])
 {
@@ -17,6 +35,30 @@ static void next_ctr(unsigned char stream_block[16], armce_aes_context *ctx,
 				    ctx->round_count, 1, nonce_counter);
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief ctr encryption and decryption
+ * 
+ * @param[in] ctx: aes context 
+ * @param[in] length: the data length
+ * @param[in] nc_off: the nonce offset
+ * @param[in] nonce_counter: the nonce counter
+ * @param[in] stream_block: the stream_block
+ * @param[in] input: the input data
+ * @param[out] output: the out data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int armce_aes_crypt_ctr(armce_aes_context *ctx, size_t length,
 			  size_t *nc_off, unsigned char nonce_counter[16],
 			  unsigned char stream_block[16],

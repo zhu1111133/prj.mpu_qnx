@@ -15,7 +15,6 @@
 #include "hb_i2c.h"
 #include "cam_common.h"
 #include "./max_serial.h"
-#include "./max96717_bosch_diag.h"
 
 #define INVALID_POC_ADDR		(0xFF)
 #define DEFAULT_POC_ADDR		(0x28)
@@ -25,20 +24,9 @@
 #define DUAL_PATCH_CHECK_REG	(0x83)
 #define DUAL_PATCH_CHECK_VAL	BIT(2)
 
-static uint8_t enable_i2c_crc[CAM_MAX_NUM] = {0};
-
 static uint32_t max9295_ldo_enable[] = {
 	0x10, 0x04, 0x04,
 	0x12, 0x10, 0x10,
-};
-uint32_t max9295_pipeline_raw12_emb_setting[] = {
-	0x0312u, 0x04u,   // Double EMB8 on pipe Z
-	0x031Eu, 0x2Cu,   // Min BPP = 12 on pipe Z
-	0x0111u, 0x50u,   // Max BPP = 16
-	0x0110u, 0x60u,   // Disble auto BPP
-
-	//0x0112u, 0x0Eu,   // Limit heartbeat
-	0x0057u, 0x00u,
 };
 
 uint32_t max9295_pipeline_raw10_setting[] = {
@@ -77,6 +65,15 @@ uint32_t max96717_pipeline_raw12_setting[] = {
 	0x0383u, 0x00u,    // Default Pixel mode
 };
 
+uint32_t maxserial_pipelinez_raw12_emb_add_setting[] = {
+	0x0110u, 0x60u,	   // PizeZ: not auto bpp
+	0x0111u, 0x50u,	   // Pipez: bpp 16
+	0x0112u, 0x0cu,	   // PipeZ: heartbeat disable
+	0x0312u, 0x04u,	   // PipeZ: 8bit as 16bit
+	0x0319u, 0x52u,	   // PipeZ: emb 0x12
+	0x031eu, 0x2cu,	   // PipeZ: soft bpp 12bit
+};
+
 uint32_t max9295_pipeline_yuv_setting[] = {
 	0x0002u, 0x43u,    // Enable pipe Z
 	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
@@ -92,6 +89,13 @@ uint32_t max96717_pipeline_yuv_setting[] = {
 
 	0x0318u, 0x5eu,    // Enalbe datatype routing, and set datatype raw
 	0x0383u, 0x00u,    // Default Pixel mode
+};
+
+uint32_t max96717_pipeline_tunnel_setting[] = {
+	0x0002u, 0x43u,    // Enable pipe Z
+	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
+	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
+	0x0383u, 0x80u,    // Enable Tunnel mode
 };
 
 uint32_t max9296_dual_patch[] = {
@@ -186,9 +190,7 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	vin_info("desreial%d %s poc power down 0x%x, set val: 0x%02x\n",
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
 	hb_vin_i2c_unlock(bus);
-	vin_info("poc power down for 300ms, set val: 0x%02x\n", val);
-	usleep(300 *1000);
-
+	usleep(100 *1000);
 	/* POC Powern Up*/
 	ret = hb_vin_i2c_try_lock(bus, lock_timeout);
 	if (ret < 0)
@@ -214,13 +216,6 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	return ret;
 }
 
-void bosch_set_i2c_crc_enable_flag(sensor_info_t *const sensor_info)
-{
-	enable_i2c_crc[sensor_info->port] = 1;
-	vin_info("cam %d set i2c_crc_enable_flag\n", sensor_info->port);
-	return;
-}
-
 int32_t dvp_sensor_serial_init(sensor_info_t *sensor_info)
 {
 	uint32_t setting_size = 0, *pdata = NULL;
@@ -242,8 +237,7 @@ int32_t dvp_sensor_serial_init(sensor_info_t *sensor_info)
 
 	return ret;
 }
-int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr,
-			      uint8_t datatype, uint32_t emb_flag)
+int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype)
 {
 	int32_t ret = RET_OK;
 	uint32_t *pdata = NULL;
@@ -257,13 +251,8 @@ int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr,
 	}
 	switch (datatype) {
 		case EMODE_RAW12:
-			if (emb_flag == 1) {
-				pdata = max9295_pipeline_raw12_emb_setting;
-				setting_size = sizeof(max9295_pipeline_raw12_emb_setting)/sizeof(uint32_t)/2;
-			} else {
-				pdata = max9295_pipeline_raw12_setting;
-				setting_size = sizeof(max9295_pipeline_raw12_setting)/sizeof(uint32_t)/2;
-			}
+			pdata = max9295_pipeline_raw12_setting;
+			setting_size = sizeof(max9295_pipeline_raw12_setting)/sizeof(uint32_t)/2;
 			break;
 		case EMODE_YUV422:
 			pdata = max9295_pipeline_yuv_setting;
@@ -274,7 +263,7 @@ int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr,
 			setting_size = sizeof(max9295_pipeline_raw10_setting)/sizeof(uint32_t)/2;
 			break;
 		default:
-			vin_err("Don't support datatype 0x%x", datatype);
+			vin_err("Don't support datatype 0x%x\n", datatype);
 			return -1;
 	}
 	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
@@ -312,15 +301,6 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 		}
 		usleep(100*1000);
 	}
-	if(enable_i2c_crc[sensor_info->port]) {
-		ret = serial_i2c_crc_enbale(sensor_info);
-		if (ret < 0) {
-			vin_err("sensor%d %s serial enable i2c crc fail\n",
-				sensor_info->port, sensor_info->sensor_name);
-			return ret;
-		}
-		vin_info("sensor%d %s enable i2c transaction crc\n", sensor_info->port, sensor_info->sensor_name);
-	}
 
 	switch (datatype) {
 		case EMODE_RAW12:
@@ -336,13 +316,49 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 			setting_size = sizeof(max96717_pipeline_raw10_setting)/sizeof(uint32_t)/2;
 			break;
 		default:
-			vin_err("Don't support datatype 0x%x", datatype);
+			vin_err("Don't support datatype 0x%x\n", datatype);
 			return -1;
 	}
-	ret = bosch_serial_write_arry_with_crc(bus, slave_addr, REG16_VAL8,
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
 						  setting_size, pdata);
 	if (ret < 0)
 		vin_err("serial %d@0x%02x pipeline init fail\n", bus, slave_addr);
+	return ret;
+}
+int32_t max96717_pipe_tunnel_init(uint32_t bus, uint8_t slave_addr)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	int32_t setting_size = 0;
+
+	pdata = max96717_pipeline_tunnel_setting;
+	setting_size = sizeof(max96717_pipeline_tunnel_setting)/sizeof(uint32_t)/2;
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0)
+		vin_err("serial %d@0x%02x pipe tunnel init fail\n", bus, slave_addr);
+	return ret;
+}
+int32_t maxserial_pipeline_emb_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	int32_t setting_size = 0;
+
+	switch (datatype) {
+		case EMODE_RAW12:
+			pdata = maxserial_pipelinez_raw12_emb_add_setting;
+			setting_size = sizeof(maxserial_pipelinez_raw12_emb_add_setting)/sizeof(uint32_t)/2;
+			break;
+		case EMODE_YUV422:
+		case EMODE_RAW10:
+		default:
+			vin_err("Don't support datatype 0x%x with emb\n", datatype);
+			return -1;
+	}
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
+						  setting_size, pdata);
+	if (ret < 0)
+		vin_err("serial pipeline emb init fail!\n");
 	return ret;
 }
 
@@ -355,7 +371,7 @@ int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_nu
 	}
 
 	if ((lane_num > 0) && (lane_num <= SERIAL_LANE_MAX)) {
-		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG);
+		val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG);
 		if (val < 0) {
 			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
 				slave_addr, SRRIAL_MIPI_RX1_REG);
@@ -363,7 +379,7 @@ int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_nu
 		}
 		val &= 0xcf;
 		val |= (lane_num - 1) << 4;
-		ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG, val);
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG, val);
 		if (ret < 0) {
 			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 				slave_addr, SRRIAL_MIPI_RX1_REG, val);
@@ -386,32 +402,57 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 	uint32_t bus = sensor_info->bus_num;
 	int32_t datatype, ser_model, lane_num;
 	uint32_t emb_flag = 0;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
 
 	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
 	datatype = vin_sensor_emode_parse(sensor_info, 'D');
 	ser_model = vin_sensor_emode_parse(sensor_info, 'S');
 	switch (ser_model) {
 		case MAX9295A:
-			ret = max9295_pipeline_init(bus, slave_addr, datatype, emb_flag);
-			if (ret < 0) {
-				vin_err("sensor%d %s max9295_pipeline_init fail\n",
-					sensor_info->port, sensor_info->sensor_name);
-				return ret;
+			if (deserial_if->deserial_attr & BIT(0)) {
+				vin_err("sensor%d %s S%d max9295 not support tunnel mode\n",
+					sensor_info->port, sensor_info->sensor_name, ser_model);
+				return -1;
+			} else {
+				ret = max9295_pipeline_init(bus, slave_addr, datatype);
+				if (ret < 0) {
+					vin_err("sensor%d %s max9295_pipeline_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
 			}
 			break;
 		case MAX96717:
 		case MAX96717F:
-			ret = max96717_pipeline_init(bus, slave_addr, datatype, sensor_info);
-			if (ret < 0) {
-				vin_err("sensor%d %s max96717_pipeline_init fail\n",
-					sensor_info->port, sensor_info->sensor_name);
-				return ret;
+		case MAX96793:
+			if (deserial_if->deserial_attr & BIT(0)) {
+				ret = max96717_pipe_tunnel_init(bus, slave_addr);
+				if (ret < 0) {
+					vin_err("sensor%d %s max96717_pipe_tunnel_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
+			} else {
+				ret = max96717_pipeline_init(bus, slave_addr, datatype, sensor_info);
+				if (ret < 0) {
+					vin_err("sensor%d %s max96717_pipeline_init fail\n",
+						sensor_info->port, sensor_info->sensor_name);
+					return ret;
+				}
 			}
 			break;
 		default:
 			vin_err("sensor%d %s Don't support serial 0x%x\n",
 				sensor_info->port, sensor_info->sensor_name, ser_model);
 			return -1;
+	}
+	if (ret < 0)
+		return ret;
+	if  (emb_flag != 0) {
+		vin_dbg("serial %d@0x%02x S%d init emb with 0x%x", ser_model, bus, slave_addr, datatype);
+		ret = maxserial_pipeline_emb_init(bus, slave_addr, datatype);
+		if (ret < 0)
+			return ret;
 	}
 	lane_num = vin_sensor_emode_parse(sensor_info, 'N');
 	ret = max_serial_lane_config(bus, slave_addr, lane_num);
@@ -484,21 +525,20 @@ int32_t eeprom_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 	return ret;
 }
 
-
 int32_t serial_pipe_stream_id_config(uint32_t bus, uint8_t slave_addr,
 		uint8_t stream_id)
 {
 	int32_t ret = RET_OK;
 	int32_t val;
 
-	val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, SERIAL_PIPEZ_ID_REG);
+	val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8, SERIAL_PIPEZ_ID_REG);
 	if (val < 0) {
 		vin_err("read serial %d@0x%02x TX_STR_SEL reg fail\n", bus, slave_addr);
 		return -1;
 	}
 	val &= (~SER_STRAME_ID_MASK);
 	val |= stream_id;
-	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, SERIAL_PIPEZ_ID_REG, (uint8_t)val);
+	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SERIAL_PIPEZ_ID_REG, (uint8_t)val);
 	if (ret < 0)
 		vin_err("set serial %d@0x%02x stream_id fail\n", bus, slave_addr);
 	return ret;
@@ -511,13 +551,13 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 	int32_t val;
 
 	if (gpio_mode & GPIO_TX_GMSL) {
-		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8,
+		val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8,
 					 (uint16_t)(REG_ADDR_GPIO(gpio_index) + 1));
 		val &= (~GPIO_ID_MASK);
 		val |= gpio_id;
 		vin_info("Serial TX bus:%d, des_link:%d, mfp:%d, ser_addr:0x%x, reg_addr:0x%04x, val:0x%02x\n",
 			bus, gpio_id, gpio_index, slave_addr, (uint16_t)(REG_ADDR_GPIO(gpio_index) + 1), (uint8_t)val);
-		ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8,
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
 					  (uint16_t)(REG_ADDR_GPIO(gpio_index) + 1),
 					  (uint8_t)val);
 		if (ret < 0) {
@@ -529,13 +569,13 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 		}
 	}
 	if (gpio_mode & GPIO_RX_GMSL) {
-		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8,
+		val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8,
 					 (uint16_t)(REG_ADDR_GPIO(gpio_index) + 2));
 		val &= (~GPIO_ID_MASK);
 		val |= (gpio_id + GPIO_ID_OFFSET);
 		vin_info("Serial RX bus:%d, mfp:%d, ser_addr:0x%x, reg_addr:0x%04x, val:0x%02x\n",
 			bus, gpio_index, slave_addr, (uint16_t)(REG_ADDR_GPIO(gpio_index) + 2), (uint8_t)val);
-		ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8,
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
 					  (uint16_t)(REG_ADDR_GPIO(gpio_index) + 2),
 					  (uint8_t)val);
 		if (ret < 0) {
@@ -548,7 +588,7 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 	}
 
 	val = GPIO_BASE_VAL;
-	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8,
+	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
 				  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
@@ -557,9 +597,9 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 				val);
 		return ret;
 	}
-	usleep(10*1000);
+	usleep(5);
 	val = GPIO_BASE_VAL | gpio_mode;
-	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8,
+	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
 				  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
@@ -572,11 +612,6 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 	return ret;
 }
 
-static uint8_t is_rclk_mfp(uint8_t rclk_to_mfp)
-{
-	return ((2 == rclk_to_mfp) || (4 == rclk_to_mfp));
-}
-
 int32_t serial_rclk_output(uint32_t bus, uint8_t slave_addr,
 		uint8_t rclk_to_mfp, uint8_t mclk)
 {
@@ -586,10 +621,10 @@ int32_t serial_rclk_output(uint32_t bus, uint8_t slave_addr,
 
 	switch (mclk) {
 		case 27:
-			ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, SER_PLL_SET_REG, SER_OUT27MHZ);
+			ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SER_PLL_SET_REG, SER_OUT27MHZ);
 			break;
 		case 24:
-			ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, SER_PLL_SET_REG, SER_OUT24MHZ);
+			ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SER_PLL_SET_REG, SER_OUT24MHZ);
 			break;
 		default:
 			vin_err("serial %d@0x%02x Don't support mclk %dMhz\n",
@@ -601,7 +636,7 @@ int32_t serial_rclk_output(uint32_t bus, uint8_t slave_addr,
 			bus, slave_addr, mclk);
 		return ret;
 	}
-	val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, SER_PCLK_SET_REG);
+	val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8, SER_PCLK_SET_REG);
 	if(val < 0) {
 		vin_err("read %d@0x%x reg 0x3f1 fail\n", bus, slave_addr);
 		return ret;
@@ -609,24 +644,20 @@ int32_t serial_rclk_output(uint32_t bus, uint8_t slave_addr,
 	val &= ~SER_PCLK_GPIO_MASK;
 	val |= (rclk_to_mfp << 1);
 	val |= SER_PCLKEN;
-	ret = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8,
+	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
 				  SER_PCLK_SET_REG, (uint8_t)val);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x3f1 val 0x%x fail\n", bus, slave_addr, val);
 		return -RET_ERROR;
 	}
 
-	vin_info("rclk to mfp%d!\n", rclk_to_mfp);
-	if (is_rclk_mfp(rclk_to_mfp)) {
-		vin_info("Enable rclk to mfp%d!\n", rclk_to_mfp);
-		pdata = serial_rclk_output_enable;
-		setting_size = sizeof(serial_rclk_output_enable) / sizeof(uint32_t) / 2;
-		ret = bosch_serial_write_arry_with_crc(bus, slave_addr, REG16_VAL8, setting_size, pdata);
-		if (ret < 0) {
-			vin_err("serial %d@0x%x rclk out config write enable fail\n",
-				bus, slave_addr);
-			return -RET_ERROR;
-		}
+	pdata = serial_rclk_output_enable;
+	setting_size = sizeof(serial_rclk_output_enable) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("serial %d@0x%x rclk out config write enable fail\n",
+			bus, slave_addr);
+		return -RET_ERROR;
 	}
 
 	return ret;
@@ -915,7 +946,8 @@ static int32_t i2c_addr_map(sensor_info_t *sensor_info)
 
 	/* map serial i2c addr */
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
-	    !strcmp(deserial_if->deserial_name, "max96718")) {
+	    !strcmp(deserial_if->deserial_name, "max96718") ||
+	    !strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = dual_serial_i2c_addr_map(sensor_info, maxops);
 	} else if (!strcmp(deserial_if->deserial_name, "max96712") ||
 		   !strcmp(deserial_if->deserial_name, "max96722") ||
@@ -948,12 +980,8 @@ static int32_t serial_rclk_output_config(sensor_info_t *sensor_info)
 	if (serial_rclk_out) {
 		switch (rclk_mfp) {
 			case 4:
-				ret = bosch_serial_write_with_crc(sensor_info->bus_num, serial_addr,
+				ret = vin_i2c_write_retry(sensor_info->bus_num, serial_addr,
 						REG16_VAL8, PIO_SLEW_1, MFP4_MASK_PIO);
-				break;
-			case 3:
-				ret = bosch_serial_write_with_crc(sensor_info->bus_num, serial_addr,
-						REG16_VAL8, PIO_SLEW_1, MFP3_MASK_PIO);
 				break;
 			default:
 				vin_info("sensor%d %s serial rclk out mfp: %d",
@@ -989,7 +1017,7 @@ int32_t max_serial_local_control_config(sensor_info_t *sensor_info, uint8_t enab
 	uint32_t bus = sensor_info->bus_num;
 	int32_t val = 0, ret = 0;
 
-	val = bosch_serial_read_with_crc(bus, serial_addr, REG16_VAL8,
+	val = vin_i2c_read_retry(bus, serial_addr, REG16_VAL8,
 					 SER_LOCAL_CC_REG);
 	if (val < 0) {
 		vin_err("read serial %d@0x%02x SER_LOCAL_CC_REG reg fail\n", bus, serial_addr);
@@ -1001,7 +1029,7 @@ int32_t max_serial_local_control_config(sensor_info_t *sensor_info, uint8_t enab
 	} else {
 		val |= BIT(5);
 	}
-	ret = bosch_serial_write_with_crc(bus, serial_addr, REG16_VAL8,
+	ret = vin_i2c_write_retry(bus, serial_addr, REG16_VAL8,
 					  SER_LOCAL_CC_REG,
 					  (uint8_t)val);
 	if (ret < 0) {
@@ -1085,7 +1113,8 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 	}
 
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
-		!strcmp(deserial_if->deserial_name, "max96718")) {
+		!strcmp(deserial_if->deserial_name, "max96718") ||
+		!strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = serial_pipe_stream_id_config(bus, serial_addr, (uint8_t)(sensor_info->deserial_port + 1));
 		if (ret < 0) {
 			vin_err("sensor%d %s serial_pipe_stream_id_config fail\n",
@@ -1127,16 +1156,13 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 			sensor_info->port, sensor_info->sensor_name, rst_mfp);
 		return ret;
 	}
-	usleep(10 *1000);
+	usleep(100 *1000);
 	ret = max_serial_local_control_config(sensor_info, 1);
 	if (ret < 0) {
 		vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
 		return ret;
 	}
-	//Init error detect
-	max96717_InitPhase_error_detect(sensor_info);
-	//clear error status
-	max96717_clear_error_status(sensor_info);
+
 	return ret;
 }
 
@@ -1180,55 +1206,4 @@ int32_t max_serial_errb_mfp_map(sensor_info_t *sensor_info)
 	}
 
 	return ret;
-}
-
-int32_t serial_get_errb_status(sensor_info_t *sensor_info, CameraModuleErrbStatus *const CamErrbStatus)
-{
-	int32_t val = 0;
-	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
-	uint32_t bus = sensor_info->bus_num;
-
-	val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, 0x13);
-	if (val < 0) {
-		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
-			slave_addr, SRRIAL_MIPI_RX1_REG);
-		return val;
-	}
-
-	CamErrbStatus->isSerErrbAsserted = ((val & 0x04)?1:0);
-	return val;
-}
-
-int32_t serial_get_mfp_status(sensor_info_t *sensor_info, int32_t pin_num)
-{
-	int32_t val = 0;
-	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
-	uint32_t bus = sensor_info->bus_num;
-	uint32_t mfp_reg = 0x2BE + pin_num*3;
-
-	val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, mfp_reg);
-	if (val < 0) {
-		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
-			slave_addr, mfp_reg);
-		return val;
-	}
-	return val;
-}
-
-int32_t
-serializer_read_register(sensor_info_t *const sensorInfo,
-                         uint16_t const registerAddr,
-                         uint16_t const dataLength,
-                         uint8_t *const dataBuffer)
-{
-	return -HBN_STATUS_CAM_NOT_SUPPORT;
-}
-
-int32_t
-serializer_write_register(sensor_info_t *const sensorInfo,
-                          uint16_t const registerAddr,
-                          uint16_t const dataLength,
-                          uint8_t *const dataBuffer)
-{
-	return -HBN_STATUS_CAM_NOT_SUPPORT;
 }

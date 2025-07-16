@@ -42,7 +42,7 @@
  * @ASIL{B}
  * @brief get sensor extra_mode max config by lib module
  *
- * @param[in] module: the moudle struct of sensor lib
+ * @param[in] module_ptr: the moudle struct of sensor lib
  *
  * @return >=0:Success-the max of extra_mode, <0:Failure-not limit
  *
@@ -54,16 +54,16 @@
  * @callergraph
  * @design
  */
-static int32_t camera_sensor_extra_mode_max(const camera_module_t *module)
+static int32_t camera_sensor_extra_mode_max(const camera_module_t *module_ptr)
 {
 	int32_t i = 0;
 	sensor_emode_type_t *emode;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return -HBN_STATUS_CAM_NOT_PERM;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	emode = SENSOR_MODULE_GET_EMODE(module);
+	emode = SENSOR_MODULE_GET_EMODE(module_ptr);
 	if (emode == NULL)
 		return -HBN_STATUS_CAM_NOT_SUPPORT;
 	while (emode[i].name != NULL) {
@@ -78,7 +78,7 @@ static int32_t camera_sensor_extra_mode_max(const camera_module_t *module)
  * @ASIL{B}
  * @brief get the sensor emode struct from sensor module
  *
- * @param[in] module: the moudle struct of sensor lib
+ * @param[in] module_ptr: the moudle struct of sensor lib
  * @param[in] extra_mode_n: the extra_mode number to get
  *
  * @return !NULL:the sensor emod name, NULL:Failure
@@ -91,17 +91,17 @@ static int32_t camera_sensor_extra_mode_max(const camera_module_t *module)
  * @callergraph
  * @design
  */
-static const sensor_emode_type_t *camera_sensor_get_emode(const camera_module_t *module, int32_t extra_mode_n)
+static const sensor_emode_type_t *camera_sensor_get_emode(const camera_module_t *module_ptr, int32_t extra_mode_n)
 {
 	const sensor_emode_type_t *emode;
 	int32_t extra_mode_max;
 
-	if (module == NULL)
+	if (module_ptr == NULL)
 		return NULL;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	emode = SENSOR_MODULE_GET_EMODE(module);
-	extra_mode_max = camera_sensor_extra_mode_max(module);
+	emode = SENSOR_MODULE_GET_EMODE(module_ptr);
+	extra_mode_max = camera_sensor_extra_mode_max(module_ptr);
 	if ((emode == NULL) || (extra_mode_n >= extra_mode_max))
 		return NULL;
 
@@ -113,7 +113,7 @@ static const sensor_emode_type_t *camera_sensor_get_emode(const camera_module_t 
  * @ASIL{B}
  * @brief get sensor config_index bit mask by lib module
  *
- * @param[in] module: the module struct of sensor lib
+ * @param[in] module_ptr: the module struct of sensor lib
  *
  * @return >=0:Success-the valid bit mask of config_index, <0:Failure-not limit
  *
@@ -125,15 +125,15 @@ static const sensor_emode_type_t *camera_sensor_get_emode(const camera_module_t 
  * @callergraph
  * @design
  */
-static int32_t camera_sensor_config_index_mask(const camera_module_t *module)
+static int32_t camera_sensor_config_index_mask(const camera_module_t *module_ptr)
 {
 	int32_t i, mask = 0;
 	sensor_config_func *cfuncs;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return -HBN_STATUS_CAM_NOT_PERM;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	cfuncs = SENSOR_MODULE_GET_CFUNCS(module);
+	cfuncs = SENSOR_MODULE_GET_CFUNCS(module_ptr);
 	if (cfuncs == NULL)
 		return -HBN_STATUS_CAM_NOT_SUPPORT;
 	for (i = 0; i < (int32_t)B_CONFIG_INDEX_MAX; i++) {
@@ -150,7 +150,7 @@ static int32_t camera_sensor_config_index_mask(const camera_module_t *module)
  * @ASIL{B}
  * @brief check the sensor ko_version valid by lib module
  *
- * @param[in] module: the module struct of sensor lib
+ * @param[in] module_ptr: the module struct of sensor lib
  *
  * @return 0:Success, <0:Failure
  *
@@ -163,37 +163,37 @@ static int32_t camera_sensor_config_index_mask(const camera_module_t *module)
  * @design
  */
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
-static int32_t camera_sensor_ko_version_check(const camera_module_t *module)
+static int32_t camera_sensor_ko_version_check(const camera_module_t *module_ptr)
 {
 	int32_t ret = 0;
 	const char *so_ver;
 	camera_ko_version_t *ko_ver;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	if (!CAMERA_MODULE_CHECK_VALID(module))
+	if (!CAMERA_MODULE_CHECK_VALID(module_ptr))
 		return RET_OK;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	so_ver = CAMERA_MODULE_GET_VERSION(module);
+	so_ver = CAMERA_MODULE_GET_VERSION(module_ptr);
 	if (so_ver == NULL)
 		so_ver = "unknown";
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module);
+	ko_ver = CAMERA_MODULE_GET_KO_VERSION(module_ptr);
 	if (ko_ver == NULL)
 		return RET_OK;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (camera_env_get_bool(CAMENV_DRIVER_NOVERSION, FALSE) == FALSE) {
 		/* ko(of lib) version is valid? */
 		if ((ko_ver->major == 0U) && (ko_ver->minor == 0U)) {
-			cam_dbg("sensor %s v%s ko_ver skip check\n", module->name, so_ver);
+			cam_dbg("sensor %s v%s ko_ver skip check\n", module_ptr->name, so_ver);
 			return RET_OK;
 		}
 		/* lib driver version should >= ko(of lib) version */
 		if ((SENSOR_VER_MAJOR < ko_ver->major) ||
 			((SENSOR_VER_MAJOR == ko_ver->major) && (SENSOR_VER_MINOR < ko_ver->minor))) {
-			cam_err("check %s v%s ko v%u.%u > v%u.%u error\n", module->name, so_ver,
+			cam_err("check %s v%s ko v%u.%u > v%u.%u error\n", module_ptr->name, so_ver,
 				ko_ver->major, ko_ver->minor, SENSOR_VER_MAJOR, SENSOR_VER_MINOR);
 			ret = -HBN_STATUS_CAM_MOD_VERSION_ERROR;
 		} else {
-			cam_dbg("sensor %s v%s ko v%u.%u\n", module->name, so_ver,
+			cam_dbg("sensor %s v%s ko v%u.%u\n", module_ptr->name, so_ver,
 				ko_ver->major, ko_ver->minor);
 		}
 	}
@@ -1466,7 +1466,6 @@ static int32_t camera_sensor_event_do(sensor_info_t *sen_if, sensor_event_info_t
 	return ret;
 }
 
-#ifdef __linux__
 /**
  * @NO{S10E02C04}
  * @ASIL{B}
@@ -1536,116 +1535,6 @@ static void *camera_sensor_devop_func(void *arg)
 	return NULL;
 }
 
-#elif defined(__QNX__)
-/**
- * @NO{S10E02C04}
- * @ASIL{B}
- * @brief the device operation func for event thread
- *
- * @param[in] arg: the sensor info struct
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-static void *camera_sensor_devop_func(void *arg)
-{
-	int32_t ret;
-	sensor_info_t *sen_if;
-	sensor_module_t *m;
-	sensor_event_info_t *event;
-	int32_t sindex;
-	char *sname;
-	char tname[32];
-
-	if (arg == NULL) {
-		return NULL;
-	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	sen_if = (sensor_info_t *)(arg);
-	sindex = (int32_t)sen_if->port;
-	sname = sen_if->sensor_name;
-	event = &sen_if->event;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	m = SENSOR_MODULE_T(sen_if->sensor_ops);
-	if (m == NULL)
-		return NULL;
-
-	snprintf(tname, sizeof(tname), "sen%d:%s", sindex, sname);
-	camera_prctl(PR_SET_NAME, tname);
-
-	sen_if->op_thread_created = 1;
-	cam_info("thread %s work\n", tname);
-	while (sen_if->op_thread_created <= 1) {
-		camera_debug_loop_cami((uint32_t)sindex, 0U, "op_thread");
-		ret = camera_sensor_dev_event_get(sen_if, event);
-		if (ret >= 0) {
-			ret = cam_wait_event_interruptible(sen_if->evu_wq,
-	 		((event->ev_state == (uint32_t)SEN_EV_STATE_CANCEL) ||
-	 		 (event->ev_state == (uint32_t)SEN_EV_STATE_NOP_WAKE) ||
-	 		 (((event->ev_state == (uint32_t)SEN_EV_STATE_DOING) ||
-	 		   (event->ev_state == (uint32_t)SEN_EV_STATE_DOING_NOWAIT)) &&
-	 		  (event->ev_info != NULL))));
-			if (ret < 0) {
-				/*log err*/
-				continue;
-			}
-			if (event->ev_state == (uint32_t)SEN_EV_STATE_CANCEL)
-				ret = -ESRCH;
-			if (event->ev_state == (uint32_t)SEN_EV_STATE_NOP_WAKE)
-				ret = -EAGAIN;
-			if (event->ev_info == NULL)
-				ret = -EFAULT;
-		}
-		if (ret < 0) {
-			if (sen_if->op_thread_created <= 1) {
-				if (ret == -EAGAIN)
-					camera_sys_msleep(10U);
-				else
-					camera_sys_msleep(100U);
-			}
-			camera_debug_loop_camo((uint32_t)sindex, 0U, "op_thread");
-			continue;
-		}
-		ret = camera_sensor_event_do(sen_if, event);
-		camera_sensor_dev_event_put(sen_if, ret);
-		if (ret < 0)
-			camera_sys_msleep(50U);
-		camera_debug_loop_camo((uint32_t)sindex, 0U, "op_thread");
-	}
-
-	sen_if->op_thread_created = 0;
-	cam_info("thread %s exit\n", tname);
-
-	return NULL;
-}
-
-static void *camera_sensor_poll_func(void *arg)
-{
-	int32_t ret;
-	sensor_info_t *sen_if;
-	sensor_event_info_t *event;
-
-	sen_if = (sensor_info_t *)(arg);
-	event = &sen_if->event;
-
-	while (sen_if->op_thread_created <= 1) {
-		ret = camera_sensor_dev_poll_wait(sen_if);
-		if(ret > 0) {
-			ret = camera_sensor_dev_event_get(sen_if, event);
-			if(ret >= 0) {
-				cam_wake_up(&sen_if->evu_wq);
-			}
-		}
-	}
-	return NULL;
-}
-#endif
-
 /**
  * @NO{S10E02C04}
  * @ASIL{B}
@@ -1672,19 +1561,7 @@ static int32_t camera_sensor_devop_thread(sensor_info_t *sen_if, int32_t work)
 	if (camera_sensor_dev_nodrv(sen_if))
 		return RET_OK;
 	camera_debug_call_cami(sen_if->port);
-#ifdef __QNX__
-	cam_waitqueue_init(&sen_if->evu_wq);
-#endif
 	if (work == 1) {
-#ifdef __QNX__
-		ret = camera_pthread_create(&sen_if->op_poll_thread_id, NULL,
-				camera_sensor_poll_func, sen_if);
-		if (ret < 0) {
-			cam_err("sensor%d %s event poll thread create error %d\n",
-				sen_if->port, sen_if->sensor_name, ret);
-			return ret;
-		}
-#endif
 		ret = camera_pthread_create(&sen_if->op_thread_id, NULL,
 				camera_sensor_devop_func, sen_if);
 		if (ret < 0) {
@@ -2383,7 +2260,7 @@ int32_t camera_sensor_dynamic_switch_fps(sensor_info_t *sen_if, int32_t fps)
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t camera_sensor_read_register(sensor_info_t *sen_if, camera_reg_type_t type, uint32_t reg_addr)
 {
-	int32_t ret, good = 0, error = 0;
+	int32_t ret, good = 0, err = 0;
 	int32_t sindex;
 	char *sname;
 	int32_t dlen, alen;
@@ -2439,19 +2316,19 @@ int32_t camera_sensor_read_register(sensor_info_t *sen_if, camera_reg_type_t typ
 		else if (dlen == 16)
 			ret = camera_i2c_read_reg8_data16(bus, addr, (uint16_t)reg_addr);
 		else
-			error = 1;
+			err = 1;
 	} else if (alen == 16) {
 		if (dlen == 8)
 			ret = camera_i2c_read_reg16_data8(bus, addr, (uint16_t)reg_addr);
 		else if (dlen == 16)
 			ret = camera_i2c_read_reg16_data16(bus, addr, (uint16_t)reg_addr);
 		else
-			error = 1;
+			err = 1;
 	} else {
-		error = 1;
+		err = 1;
 	}
 
-	if (error != 0) {
+	if (err != 0) {
 		cam_err("sensor%d %s read_register type %d alen %d dlen %d error\n",
 			sindex, sname, type, alen, dlen);
 		return -HBN_STATUS_CAM_NOT_SUPPORT;

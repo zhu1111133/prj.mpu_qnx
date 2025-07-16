@@ -6697,6 +6697,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr)
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_mem_check_in_heap_carveout(uint64_t phy_addr, uint64_t len, int32_t *ion_ret)
 {
 	int32_t ret = 0;
@@ -6720,8 +6721,9 @@ int32_t hb_mem_check_in_heap_carveout(uint64_t phy_addr, uint64_t len, int32_t *
 	return ret;
 }
 
-
-int32_t mem_try_import_dma_buf_with_shareid(mem_manager_ctx_t * ctx, int32_t share_id, hb_mem_common_buf_t * buf)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+static int32_t mem_try_import_dma_buf_with_shareid(mem_manager_ctx_t * ctx, int32_t share_id, hb_mem_common_buf_t * buf)
 {
 	int32_t ret;
 	mem_tree_mem_node_t *fd_node = NULL, *vaddr_node = NULL, *mmap_node = NULL;
@@ -6815,6 +6817,7 @@ int32_t mem_try_import_dma_buf_with_shareid(mem_manager_ctx_t * ctx, int32_t sha
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_mem_import_dma_buf_with_shareid(int32_t share_id, hb_mem_common_buf_t * buf)
 {
 	int32_t ret;
@@ -6841,6 +6844,312 @@ int32_t hb_mem_import_dma_buf_with_shareid(int32_t share_id, hb_mem_common_buf_t
 	ret = mem_try_import_dma_buf_with_shareid(ctx, share_id, buf);
 	if (ret != 0) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to allocate common buffer(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+	}
+
+	mem_manager_dec_ref(ctx);
+
+	return ret;
+}
+
+static int32_t mem_try_set_com_buf_rw_permission(mem_manager_ctx_t * ctx, hb_mem_common_buf_t * com_buf,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+
+	ret = mem_osal_set_permission(ctx->mem_alloc_fd, com_buf->share_id, owner_flags, group_flags, other_flags);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to set permission for common buffer(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_graph_buf_rw_permission(mem_manager_ctx_t * ctx, hb_mem_graphic_buf_t * graph_buf,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0, i = 0;
+	int32_t plane_cnt = 0, is_contig = 0;
+
+	plane_cnt = graph_buf->plane_cnt;
+	is_contig = graph_buf->is_contig;
+
+	if (is_contig != 0) {
+		ret = mem_osal_set_permission(ctx->mem_alloc_fd, graph_buf->share_id[0], owner_flags, group_flags, other_flags);
+		if (ret != 0) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer(ret=%d).\n",
+				MEM_TAG, __FUNCTION__, __LINE__, ret);
+		}
+	} else {
+		for (i = 0; i < plane_cnt; i++) {
+			ret = mem_osal_set_permission(ctx->mem_alloc_fd, graph_buf->share_id[i], owner_flags, group_flags, other_flags);
+			if (ret != 0) {
+				MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer(ret=%d).\n",
+					MEM_TAG, __FUNCTION__, __LINE__, ret);
+				break;
+			}
+		}
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_graph_buf_group_rw_permission(mem_manager_ctx_t * ctx, int32_t group_id,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+	mem_tree_mem_node_t *group_node = NULL;
+	hb_mem_graphic_buf_group_t buf_group = {0, };
+	uint32_t bitmap, i = 0U;
+
+	group_node = mem_search_mem_node_with_groupid(&ctx->mem_node_groupid_tree, group_id);
+	if (group_node == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to find graph buf with groupid %d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, group_id);
+		return HB_MEM_ERR_INVALID_GROUPID;
+	}
+
+	bitmap = group_node->group_data->bitmap;
+	//find graphic buffer group in group id rb-tree
+	ret = mem_get_graph_buf_group_nolock(ctx, group_node, &buf_group);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to get buf with group_id %d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, group_id);
+		return ret;
+	}
+
+	for (i = 0; i < (uint32_t)HB_MEM_MAXIMUM_GRAPH_BUF; i++) {
+		if ((bitmap & ((uint32_t)1U << i)) != 0U) {
+			ret = mem_try_set_graph_buf_rw_permission(ctx, &buf_group.graph_group[i], owner_flags, group_flags, other_flags);
+			if (ret != 0) {
+				MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer group(ret=%d).\n",
+					MEM_TAG, __FUNCTION__, __LINE__, ret);
+
+				return ret;
+			}
+		}
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_buf_rw_permission(mem_manager_ctx_t * ctx, int32_t fd,
+		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+	mem_tree_mem_node_t * node;
+
+	(void)pthread_mutex_lock(&ctx->mem_alloc_mutex);
+	node = mem_search_mem_node_with_fd(&ctx->mem_node_fd_tree, fd);
+	if (node == NULL) {
+		(void)pthread_mutex_unlock(&ctx->mem_alloc_mutex);
+		MEMLOG(ERR, "%s <%s:%d> Fail to find buf with fd 0x%d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, fd);
+		return HB_MEM_ERR_INVALID_FD;
+	}
+
+	if (node->type == HB_MEM_BUF_TYPE_COMMON) {
+		ret = mem_try_set_com_buf_rw_permission(ctx, &node->buf.com_buf,
+			owner_flags, group_flags, other_flags);
+	} else if (node->type == HB_MEM_BUF_TYPE_GRAPHIC) {
+		if (node->group_id > 0) {
+			ret = mem_try_set_graph_buf_group_rw_permission(ctx, node->group_id,
+				owner_flags, group_flags, other_flags);
+		} else {
+			ret = mem_try_set_graph_buf_rw_permission(ctx, &node->buf.graph_buf,
+				owner_flags, group_flags, other_flags);
+		}
+	} else {
+		MEMLOG(ERR, "%s <%s:%d> Error buffer type, please check the information.\n",
+				MEM_TAG, __FUNCTION__, __LINE__);
+		ret = HB_MEM_ERR_UNKNOWN;
+	}
+
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> set buf rw permission failed.\n",
+				MEM_TAG, __FUNCTION__, __LINE__);
+	}
+	(void)pthread_mutex_unlock(&ctx->mem_alloc_mutex);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+{
+	int32_t ret = 0;
+	mem_manager_ctx_t * ctx;
+
+	if (fd < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid fd %d.\n", MEM_TAG, __FUNCTION__, __LINE__, fd);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	ctx = mem_manager_get_ctx();
+	if (ctx == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Memory module is not found.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_MODULE_NOT_FOUND;
+	}
+
+	ret = mem_try_set_buf_rw_permission(ctx, fd, owner_flags, group_flags, other_flags);
+	if (ret != 0) {
+		MEMLOG(TRACE, "%s <%s:%d> Fail to get common buffer(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+	}
+
+	mem_manager_dec_ref(ctx);
+
+	return ret;
+}
+
+static int32_t mem_try_set_com_buf_gid(mem_manager_ctx_t * ctx, hb_mem_common_buf_t * com_buf,
+		gid_t hb_gid)
+{
+	int32_t ret = 0;
+
+	ret = mem_osal_set_gid(ctx->mem_alloc_fd, com_buf->share_id, hb_gid);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to set permission for common buffer(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_graph_buf_gid(mem_manager_ctx_t * ctx, hb_mem_graphic_buf_t * graph_buf,
+		gid_t hb_gid)
+{
+	int32_t ret = 0, i = 0;
+	int32_t plane_cnt = 0, is_contig = 0;
+
+	plane_cnt = graph_buf->plane_cnt;
+	is_contig = graph_buf->is_contig;
+
+	if (is_contig != 0) {
+		ret = mem_osal_set_gid(ctx->mem_alloc_fd, graph_buf->share_id[0], hb_gid);
+		if (ret != 0) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer(ret=%d).\n",
+				MEM_TAG, __FUNCTION__, __LINE__, ret);
+		}
+	} else {
+		for (i = 0; i < plane_cnt; i++) {
+			ret = mem_osal_set_gid(ctx->mem_alloc_fd, graph_buf->share_id[i], hb_gid);
+			if (ret != 0) {
+				MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer(ret=%d).\n",
+					MEM_TAG, __FUNCTION__, __LINE__, ret);
+				break;
+			}
+		}
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_graph_buf_group_gid(mem_manager_ctx_t * ctx, int32_t group_id,
+		gid_t hb_gid)
+{
+	int32_t ret = 0;
+	mem_tree_mem_node_t *group_node = NULL;
+	hb_mem_graphic_buf_group_t buf_group = {0, };
+	uint32_t bitmap, i = 0U;
+
+	group_node = mem_search_mem_node_with_groupid(&ctx->mem_node_groupid_tree, group_id);
+	if (group_node == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to find graph buf with groupid %d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, group_id);
+		return HB_MEM_ERR_INVALID_GROUPID;
+	}
+
+	bitmap = group_node->group_data->bitmap;
+	//find graphic buffer group in group id rb-tree
+	ret = mem_get_graph_buf_group_nolock(ctx, group_node, &buf_group);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to get buf with group_id %d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, group_id);
+		return ret;
+	}
+
+	for (i = 0; i < (uint32_t)HB_MEM_MAXIMUM_GRAPH_BUF; i++) {
+		if ((bitmap & ((uint32_t)1U << i)) != 0U) {
+			ret = mem_try_set_graph_buf_gid(ctx, &buf_group.graph_group[i], hb_gid);
+			if (ret != 0) {
+				MEMLOG(ERR, "%s <%s:%d> Fail to set permission for graphic buffer group(ret=%d).\n",
+					MEM_TAG, __FUNCTION__, __LINE__, ret);
+
+				return ret;
+			}
+		}
+	}
+
+	return ret;
+}
+
+static int32_t mem_try_set_buf_gid(mem_manager_ctx_t * ctx, int32_t fd,
+		gid_t hb_gid)
+{
+	int32_t ret = 0;
+	mem_tree_mem_node_t * node;
+
+	(void)pthread_mutex_lock(&ctx->mem_alloc_mutex);
+	node = mem_search_mem_node_with_fd(&ctx->mem_node_fd_tree, fd);
+	if (node == NULL) {
+		(void)pthread_mutex_unlock(&ctx->mem_alloc_mutex);
+		MEMLOG(ERR, "%s <%s:%d> Fail to find buf with fd 0x%d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, fd);
+		return HB_MEM_ERR_INVALID_FD;
+	}
+
+	if (node->type == HB_MEM_BUF_TYPE_COMMON) {
+		ret = mem_try_set_com_buf_gid(ctx, &node->buf.com_buf, hb_gid);
+	} else if (node->type == HB_MEM_BUF_TYPE_GRAPHIC) {
+		if (node->group_id > 0) {
+			ret = mem_try_set_graph_buf_group_gid(ctx, node->group_id, hb_gid);
+		} else {
+			ret = mem_try_set_graph_buf_gid(ctx, &node->buf.graph_buf, hb_gid);
+		}
+	} else {
+		MEMLOG(ERR, "%s <%s:%d> Error buffer type, please check the information.\n",
+				MEM_TAG, __FUNCTION__, __LINE__);
+		ret = HB_MEM_ERR_UNKNOWN;
+	}
+
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> set buf gid failed.\n",
+				MEM_TAG, __FUNCTION__, __LINE__);
+	}
+	(void)pthread_mutex_unlock(&ctx->mem_alloc_mutex);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid)
+{
+	int32_t ret = 0;
+	mem_manager_ctx_t * ctx;
+
+	if (fd < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid fd %d.\n", MEM_TAG, __FUNCTION__, __LINE__, fd);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (hb_gid < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid hb_gid %d.\n", MEM_TAG, __FUNCTION__, __LINE__, hb_gid);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	ctx = mem_manager_get_ctx();
+	if (ctx == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Memory module is not found.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_MODULE_NOT_FOUND;
+	}
+
+	ret = mem_try_set_buf_gid(ctx, fd, hb_gid);
+	if (ret != 0) {
+		MEMLOG(TRACE, "%s <%s:%d> Fail to get common buffer(ret=%d).\n",
 			MEM_TAG, __FUNCTION__, __LINE__, ret);
 	}
 

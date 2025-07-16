@@ -4,7 +4,7 @@ dfu_path=""
 # replace with your image path: /path/to/your/img_packages
 default_img_path="."
 
-mcu_img="MCU_J6E_Midtrim_A.img"
+mcu_img=""
 
 if [ $# -eq 0 ]; then
     echo "using default path: $default_img_path"
@@ -74,10 +74,6 @@ get_mcu_img() {
         mcu_img="MCU_J6E_SIP_Starfish_V2.0.img"
     elif [[ $1 == *"J6M SIP_Starfish V2.0"* ]]; then
         mcu_img="MCU_J6M_SIP_Starfish_V2.0.img"
-    elif [[ $1 == *"J6E Middletrim A"* ]]; then
-        mcu_img="MCU_J6E_Midtrim_A.img"
-    elif [[ $1 == *"J6E Middletrim B"* ]]; then
-        mcu_img="MCU_J6E_Midtrim_B.img"
     else
         echo "!! no mcu interface or mcu interface not support now !!"
         echo "!! run dfu-util -l to check your board type and add it in this script !!"
@@ -122,8 +118,8 @@ sleep 3
 
 # start mcu
 echo "------------ start download mcu ------------"
-# output=$(dfu-util ${dfu_path} -l 2>&1)
-# get_mcu_img "$output"
+output=$(dfu-util ${dfu_path} -l 2>&1)
+get_mcu_img "$output"
 output=$(dfu-util -d,3652:6620 -a 0 -D "$img_path/$mcu_img" ${dfu_path} -R 2>&1)
 check_status "$img_path/$mcu_img" "$output"
 echo "waiting for mcu start..."

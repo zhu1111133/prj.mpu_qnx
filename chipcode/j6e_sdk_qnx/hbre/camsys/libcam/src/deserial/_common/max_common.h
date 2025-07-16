@@ -10,6 +10,7 @@
 
 #define GMSL_MODE3    3
 #define GMSL_MODE6    6
+#define GMSL_MODE12   12
 #define SHIFT_8BIT    (0xffU)
 #define SHIFT_16BIT    (0xffff)
 

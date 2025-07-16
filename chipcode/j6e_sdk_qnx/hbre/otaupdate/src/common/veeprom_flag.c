@@ -197,6 +197,7 @@ static int32_t ota_write_to_veeprom(const char *buffer, uint32_t buffer_len,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ota_init_status(ota_status_t *status)
 {
 	int32_t ret = 0;
@@ -208,6 +209,7 @@ static int32_t ota_init_status(ota_status_t *status)
 		OTA_LOGERR("Get current slot failed\n");
 		return -1;
 	}
+	OTA_LOGINFO("cur slot %d\n", slot);
 
 	ret = get_system_version(VERSION_FILE_PATH, sys_ver);
 	if (ret < 0) {
@@ -217,7 +219,7 @@ static int32_t ota_init_status(ota_status_t *status)
 
 	status->magic = OTA_STATUS_MAGIC;
 	status->up = OTA_FLAG_NORMAL;
-	status->up_backup = OTA_FLAG_NORMAL;
+	OTA_LOGINFO("ota_init_status, up_backup[%d]\n", status->up_backup);
 	status->up_system = OTA_FLAG_NORMAL;
 	status->up_middleware = OTA_FLAG_NORMAL;
 	status->up_app = OTA_FLAG_NORMAL;
@@ -265,6 +267,7 @@ static int32_t ota_init_status(ota_status_t *status)
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
 					 uint32_t	   *value)
 {
@@ -331,6 +334,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
 		break;
 	case OTA_VEEPROM_SYS_VER:
 		memset(status.current_sys_ver, 0, sizeof(status.current_sys_ver));
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 		memcpy(status.current_sys_ver, value, strlen((char *)value));
 		break;
 	default:
@@ -343,6 +347,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
 		return ret;
 	}
 	OTA_LOGINFO("veeprom: flag [%d], value [%d]\n", flag, *value);
+	OTA_LOGINFO("slots write to veeprom current_slot %d next_slot %d\n", status.current_slot, status.next_slot);
 	ret = ota_write_to_veeprom((const char *)&status, (uint32_t)sizeof(ota_status_t),
 				   VEEPROM_OTA_STAT_OFFSET);
 	if (ret < 0) {
@@ -371,6 +376,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t get_veeprom_update_status(ota_veeprom_type_e flag,
 					 uint32_t	   *value)
 {
@@ -428,6 +434,7 @@ static int32_t get_veeprom_update_status(ota_veeprom_type_e flag,
 		*value = (uint32_t)status.current_slot;
 		break;
 	case OTA_VEEPROM_SYS_VER:
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 		memcpy(value, status.current_sys_ver, strlen(status.current_sys_ver));
 		break;
 	default:
@@ -801,6 +808,13 @@ int32_t ota_set_veeprom_flag_default(void)
 {
 	ota_status_t	   status = { 0 };
 	antirollback_ver_t ver = { 0 };
+	ota_update_flag_e  m2b_status = OTA_FLAG_NORMAL;
+
+	if (ota_get_backup_up_status(&m2b_status)) {
+		OTA_LOGWARN("using default m2b_status OTA_FLAG_NORMAL\n");
+		m2b_status = OTA_FLAG_NORMAL;
+	}
+	status.up_backup = m2b_status;
 
 	if (ota_init_status(&status) != 0) {
 		OTA_LOGERR("set ota status default failed\n");

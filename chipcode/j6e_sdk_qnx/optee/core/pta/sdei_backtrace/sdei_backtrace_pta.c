@@ -110,6 +110,7 @@ static TEE_Result invoke_command(void *session __unused,
 	case PTA_CMD_SDEI_BACKTRACE_ENTRY:
 		return sdei_optee_backtrace_entry(ptypes, params);
 	default:
+		EMSG("%s: Invalid cmd %d\n", __func__, cmd);
 		break;
 	}
 

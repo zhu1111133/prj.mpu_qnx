@@ -35,7 +35,6 @@ extern "C" {
 #define MIRROR            BIT(B_MIRROR)
 #define FLIP              BIT(B_FLIP)
 #define PWL_24BIT         BIT(B_PWL_24BIT)
-#define CAMERA_FUSA_EN    BIT(B_CAMERA_FUSA_EN)
 
 #ifdef __cplusplus
 }

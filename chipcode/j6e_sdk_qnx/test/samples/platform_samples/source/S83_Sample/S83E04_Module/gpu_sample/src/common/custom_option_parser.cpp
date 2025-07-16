@@ -44,6 +44,21 @@ std::optional<std::variant<int32_t, std::string>> CustomOptionParser::getOptionV
 	return option_data_[option]->value;
 }
 
+void CustomOptionParser::setOptionValue(std::string option, std::optional<std::variant<int32_t, std::string>> value)
+{
+	if (option_data_.find(option) == option_data_.end()) {
+		SAMPLE_LOG_ERROR("There is no option: %s!", option.c_str());
+		return;
+	}
+
+	if ((std::holds_alternative<std::int32_t>(option_data_[option]->value.value()) &&
+	     std::holds_alternative<std::int32_t>(value.value())) ||
+	    (std::holds_alternative<std::string>(option_data_[option]->value.value()) &&
+	     std::holds_alternative<std::string>(value.value()))) {
+		option_data_[option]->value = value;
+	}
+}
+
 void CustomOptionParser::parseOption(int32_t argc, const char ** argv)
 {
 	const int32_t equal_sign_str_length = 1;
@@ -98,6 +113,10 @@ std::optional<std::string> CustomOptionParser::findOptionStr(std::string arg)
         for (const auto& option_pair : option_data_) {
                 if (arg.length() >= option_pair.first.length() &&
                     arg.substr(0, option_pair.first.length()) == option_pair.first) {
+			if (arg.length() > option_pair.first.length() &&
+			    arg.substr(option_pair.first.length(), 1) != "=") {
+				continue;
+			}
                         return option_pair.first;
                 }
         }
@@ -109,7 +128,7 @@ std::optional<std::string> CustomOptionParser::findOptionStr(std::string arg)
 void CustomOptionParser::printUsage()
 {
 	for (auto& option_pair : option_data_) {
-		std::cout << option_pair.second->description
+		std::cerr << option_pair.second->description
 			  << std::endl;
 	}
 }
@@ -118,18 +137,18 @@ void CustomOptionParser::printValue()
 {
 	int32_t tmp = 0;
 	for (auto& option_pair : option_data_) {
-		std::cout << option_pair.first;
+		std::cerr << option_pair.first;
 		if (option_pair.second->val_type == DATA_TYPE_NONE) {
-			std::cout << std::endl;
+			std::cerr << std::endl;
 			continue;
 		}
-		std::cout << "=";
+		std::cerr << "=";
 		if (std::holds_alternative<std::int32_t>(option_pair.second->value.value())) {
-			std::cout << std::get<std::int32_t>(option_pair.second->value.value()) << std::endl;
+			std::cerr << std::get<std::int32_t>(option_pair.second->value.value()) << std::endl;
 		} else if (std::holds_alternative<std::string>(option_pair.second->value.value())) {
-			std::cout << std::get<std::string>(option_pair.second->value.value()) << std::endl;
+			std::cerr << std::get<std::string>(option_pair.second->value.value()) << std::endl;
 		} else {
-			std::cout << "NA" << std::endl;
+			std::cerr << "NA" << std::endl;
 		}
 	}
 }

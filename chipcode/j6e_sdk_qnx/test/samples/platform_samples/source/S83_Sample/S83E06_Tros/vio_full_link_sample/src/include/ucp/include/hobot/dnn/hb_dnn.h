@@ -9,7 +9,6 @@
 #ifndef DNN_HB_DNN_H_
 #define DNN_HB_DNN_H_
 
-#include "hb_dnn_v1.h"
 #include "hobot/hb_ucp.h"
 #include "hobot/hb_ucp_sys.h"
 
@@ -17,18 +16,12 @@
 extern "C" {
 #endif  // __cplusplus
 
-#define HB_DNN_TENSOR_MAX_DIMENSIONS (8)
+#define HB_DNN_TENSOR_MAX_DIMENSIONS (10)
 
 typedef void *hbDNNPackedHandle_t;
 typedef void *hbDNNHandle_t;
 
 typedef enum {
-  HB_DNN_IMG_TYPE_Y,
-  HB_DNN_IMG_TYPE_NV12,
-  HB_DNN_IMG_TYPE_NV12_SEPARATE,
-  HB_DNN_IMG_TYPE_YUV444,
-  HB_DNN_IMG_TYPE_RGB,
-  HB_DNN_IMG_TYPE_BGR,
   HB_DNN_TENSOR_TYPE_S4,
   HB_DNN_TENSOR_TYPE_U4,
   HB_DNN_TENSOR_TYPE_S8,
@@ -42,6 +35,7 @@ typedef enum {
   HB_DNN_TENSOR_TYPE_F64,
   HB_DNN_TENSOR_TYPE_S64,
   HB_DNN_TENSOR_TYPE_U64,
+  HB_DNN_TENSOR_TYPE_BOOL8,
   HB_DNN_TENSOR_TYPE_MAX
 } hbDNNDataType;
 
@@ -49,11 +43,6 @@ typedef struct hbDNNTensorShape {
   int32_t dimensionSize[HB_DNN_TENSOR_MAX_DIMENSIONS];
   int32_t numDimensions;
 } hbDNNTensorShape;
-
-typedef struct hbDNNQuantiShift {
-  int32_t shiftLen;
-  uint8_t *shiftData;
-} hbDNNQuantiShift;
 
 /**
  * Quantize/Dequantize by scale
@@ -75,46 +64,42 @@ typedef struct hbDNNQuantiScale {
 
 typedef enum {
   NONE,  // no quantization
-  SHIFT,
   SCALE
 } hbDNNQuantiType;
 
 typedef struct hbDNNTensorProperties {
   hbDNNTensorShape validShape;
-  hbDNNTensorShape alignedShape;
-  int32_t tensorLayout;
   int32_t tensorType;
-  hbDNNQuantiShift shift;
   hbDNNQuantiScale scale;
   hbDNNQuantiType quantiType;
   int32_t quantizeAxis;
-  int32_t alignedByteSize;
-  int32_t stride[HB_DNN_TENSOR_MAX_DIMENSIONS];
+  int64_t alignedByteSize;
+  int64_t stride[HB_DNN_TENSOR_MAX_DIMENSIONS];
 } hbDNNTensorProperties;
 
 typedef struct hbDNNTensor {
-  hbUCPSysMem sysMem[4];
+  hbUCPSysMem sysMem;
   hbDNNTensorProperties properties;
 } hbDNNTensor;
 
-typedef struct hbDNNRoi {
-  int32_t left;
-  int32_t top;
-  int32_t right;
-  int32_t bottom;
-} hbDNNRoi;
+typedef enum {
+  HB_DNN_DESC_TYPE_UNKNOWN = 0,
+  HB_DNN_DESC_TYPE_STRING
+} hbDNNDescType;
 
 /**
- * Get DNN version
+ * @brief Get DNN version
+ * 
  * @return DNN version info
  */
 char const *hbDNNGetVersion();
 
 /**
- * Creates and initializes Horizon DNN Networks from file list
- * @param[out] dnnPackedHandle
- * @param[in] modelFileNames
- * @param[in] modelFileCount
+ * @brief Creates and initializes Horizon DNN Networks from file list
+ * 
+ * @param[out] dnnPackedHandle Horizon DNN handle, pointing to multiple models.
+ * @param[in] modelFileNames Path of the model files.
+ * @param[in] modelFileCount Number of the model files.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNInitializeFromFiles(hbDNNPackedHandle_t *dnnPackedHandle,
@@ -122,11 +107,12 @@ int32_t hbDNNInitializeFromFiles(hbDNNPackedHandle_t *dnnPackedHandle,
                                  int32_t modelFileCount);
 
 /**
- * Creates and initializes Horizon DNN Networks from memory
- * @param[out] dnnPackedHandle
- * @param[in] modelData
- * @param[in] modelDataLengths
- * @param[in] modelDataCount
+ * @brief Creates and initializes Horizon DNN Networks from memory
+ * 
+ * @param[out] dnnPackedHandle Horizon DNN handle, pointing to multiple models.
+ * @param[in] modelData Pointer to the model file
+ * @param[in] modelDataLengths Length of the model data.
+ * @param[in] modelDataCount Length of the model data.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNInitializeFromDDR(hbDNNPackedHandle_t *dnnPackedHandle,
@@ -135,17 +121,19 @@ int32_t hbDNNInitializeFromDDR(hbDNNPackedHandle_t *dnnPackedHandle,
                                int32_t modelDataCount);
 
 /**
- * Release DNN Networks in a given packed handle
- * @param[in] dnnPackedHandle
+ * @brief Release DNN Networks in a given packed handle
+ * 
+ * @param[in] dnnPackedHandle Horizon DNN handle, pointing to multiple models.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNRelease(hbDNNPackedHandle_t dnnPackedHandle);
 
 /**
- * Get model names from given packed handle
- * @param[out] modelNameList
- * @param[out] modelNameCount
- * @param[in] dnnPackedHandle
+ * @brief Get model names from given packed handle
+ * 
+ * @param[out] modelNameList List of model names.
+ * @param[out] modelNameCount Number of model names.
+ * @param[in] dnnPackedHandle Horizon DNN handle, pointing to multiple models.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetModelNameList(char const ***modelNameList,
@@ -153,10 +141,11 @@ int32_t hbDNNGetModelNameList(char const ***modelNameList,
                               hbDNNPackedHandle_t dnnPackedHandle);
 
 /**
- * Get DNN Network handle from packed Handle with given model name
- * @param[out] dnnHandle
- * @param[in] dnnPackedHandle
- * @param[in] modelName
+ * @brief Get DNN Network handle from packed Handle with given model name
+ * 
+ * @param[out] dnnHandle DNN handle, pointing to one model.
+ * @param[in] dnnPackedHandle DNN handle, pointing to multiple models.
+ * @param[in] modelName Model name.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetModelHandle(hbDNNHandle_t *dnnHandle,
@@ -164,28 +153,31 @@ int32_t hbDNNGetModelHandle(hbDNNHandle_t *dnnHandle,
                             char const *modelName);
 
 /**
- * Get input count
- * @param[out] inputCount
- * @param[in] dnnHandle
+ * @brief Get input count
+ * 
+ * @param[out] inputCount Number of input tensors of the model.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetInputCount(int32_t *inputCount, hbDNNHandle_t dnnHandle);
 
 /**
- * Get model input name
- * @param[out] name
- * @param[in] dnnHandle
- * @param[in] inputIndex
+ * @brief Get model input name
+ * 
+ * @param[out] name Name of the input tensor of the model.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] inputIndex Index of the input tensor of the model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetInputName(char const **name, hbDNNHandle_t dnnHandle,
                           int32_t inputIndex);
 
 /**
- * Get input tensor properties
- * @param[out] properties
- * @param[in] dnnHandle
- * @param[in] inputIndex
+ * @brief Get input tensor properties
+ * 
+ * @param[out] properties Info of the input tensor.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] inputIndex Index of the input tensor of the model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetInputTensorProperties(hbDNNTensorProperties *properties,
@@ -193,28 +185,31 @@ int32_t hbDNNGetInputTensorProperties(hbDNNTensorProperties *properties,
                                       int32_t inputIndex);
 
 /**
- * Get output count
- * @param[out] outputCount
- * @param[in] dnnHandle
+ * @brief Get output count
+ * 
+ * @param[out] outputCount Number of the output tensors of the model.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetOutputCount(int32_t *outputCount, hbDNNHandle_t dnnHandle);
 
 /**
- * Get model output name
- * @param[out] name
- * @param[in] dnnHandle
- * @param[in] outputIndex
+ * @brief Get model output name
+ * 
+ * @param[out] name Name of the output tensor of the model.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] outputIndex Index of the output tensor of the model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetOutputName(char const **name, hbDNNHandle_t dnnHandle,
                            int32_t outputIndex);
 
 /**
- * Get output tensor properties
- * @param[out] properties
- * @param[in] dnnHandle
- * @param[in] outputIndex
+ * @brief Get output tensor properties
+ * 
+ * @param[out] properties Info of the output tensor.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] outputIndex Index of the output tensor of the model.
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNGetOutputTensorProperties(hbDNNTensorProperties *properties,
@@ -222,39 +217,86 @@ int32_t hbDNNGetOutputTensorProperties(hbDNNTensorProperties *properties,
                                        int32_t outputIndex);
 
 /**
- * DNN inference
- * @param[in/out] taskHandle: 
+ * @brief Get model input description
+ * 
+ * @param[out] desc Address of the description information.
+ * @param[out] size Size of the description information.
+ * @param[out] type Type of the description information, please refer to hbDNNDescType.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] inputIndex Index of the input tensor of the model.
+ * @return 0 if success, return defined error code otherwise
+ */
+int32_t hbDNNGetInputDesc(char const **desc, uint32_t *size, int32_t *type,
+                          hbDNNHandle_t dnnHandle, int32_t inputIndex);
+
+/**
+ * @brief Get model output description
+ * 
+ * @param[out] desc Address of the description information.
+ * @param[out] size Size of the description information.
+ * @param[out] type Type of the description information, please refer to hbDNNDescType.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @param[in] outputIndex Index of the output tensor of the model.
+ * @return 0 if success, return defined error code otherwise
+ */
+int32_t hbDNNGetOutputDesc(char const **desc, uint32_t *size, int32_t *type,
+                           hbDNNHandle_t dnnHandle, int32_t outputIndex);
+
+/**
+ * @brief Get model description
+ * 
+ * @param[out] desc Address of the description information.
+ * @param[out] size Size of the description information.
+ * @param[out] type Type of the description information, please refer to hbDNNDescType.
+ * @param[in] dnnHandle DNN handle, pointing to one model.
+ * @return 0 if success, return defined error code otherwise
+ */
+int32_t hbDNNGetModelDesc(char const **desc, uint32_t *size, int32_t *type,
+                          hbDNNHandle_t dnnHandle);
+
+/**
+ * @brief Get hbm description
+ * 
+ * @note This interface is intended for experimental use 
+ * 
+ * @param[out] desc Address of the description information.
+ * @param[out] size Size of the description information.
+ * @param[out] type Type of the description information, please refer to hbDNNDescType.
+ * @param[in] dnnPackedHandle Horizon DNN handle, pointing to multiple models.
+ * @param[in] index Index of multiple hbm models that are loaded through hbDNNInitializeFromFiles or hbDNNInitializeFromDDR, the index should be in the range of [0, modelFileCount) or [0, modelDataCount).
+ * @return 0 if success, return defined error code otherwise
+ */
+int32_t hbDNNGetHBMDesc(char const **desc, uint32_t *size, int32_t *type,
+                        hbDNNPackedHandle_t dnnPackedHandle, int32_t index);
+
+/**
+ * @brief DNN inference
+ * 
+ * @param[in/out] taskHandle:
  * case1: given *taskHandle is nullptr, create new task handle
- * case2: given *taskHandle is not nullptr, attach task to task handle, which represents multi model task
+ * case2: given *taskHandle is not nullptr, attach task to task handle, which represents multi model task. The given *taskHandle must be obtained through case1 and not already committed or released.
  * case3: given taskHandle is nullptr to run in sync mode with default ctrl param
- * @param[out] output: pointer to the output tensor array, the size of array should be equal to $(`hbDNNGetOutputCount`)
- * @param[in] input: input tensor array, the size of array should be equal to  $(`hbDNNGetInputCount`)
- * @param[in] dnnHandle: pointer to the dnn handle which represents model handle
+ * @param[out] output Pointer to the output tensor array, the size of array should be equal to $(`hbDNNGetOutputCount`)
+ * @param[in] input Input tensor array, the size of array should be equal to  $(`hbDNNGetInputCount`)
+ * @param[in] dnnHandle Pointer to the dnn handle which represents model handle
  * @return 0 if success, return defined error code otherwise
  */
 int32_t hbDNNInferV2(hbUCPTaskHandle_t *taskHandle, hbDNNTensor *output,
                      hbDNNTensor const *input, hbDNNHandle_t dnnHandle);
 
 /**
- * DNN inference with rois
- * @param[in/out] taskHandle: 
- * case1: given *taskHandle is nullptr, create new task handle
- * case2: given *taskHandle is not nullptr, attach task to task handle, which represents multi model task
- * case3: given taskHandle is nullptr to run in sync mode with default ctrl param
- * @param[in] output: pointer to the output tensor array
- * @param[in] input: input tensor array, the size of array should be equal to  $(`hbDNNGetInputCount`) * `batch`
- *      range of [idx*$(`hbDNNGetInputCount`), (idx+1)*$(`hbDNNGetInputCount`)) represents input tensors
- *      for idxth batch. 
- * @param[in] rois: Rois. the size of array should be equal to roiCount. 
- *      Assuming that the model has the input of n resizer input sources, range of [idx*n, (idx+1)*n) represents 
- *      rois for idxth batch.
- * @param[in] roiCount: roi count. If the model has n resizer input sources, then roiCount=`batch` * n.
- * @param[in] dnnHandle: pointer to the dnn handle which represents model handle
+ * @brief Get task output tensor properties. 
+ * 
+ * @param[out] properties Info of the output tensor.
+ * @param[in] taskHandle Pointer to the ucp task handle. Dynamic output acquisition of synchronous execution tasks is not supported because taskHandle cannot be obtained.
+ * @param[in] subTaskIndex Index of the sub task of the task handle.
+ * @param[in] outputIndex Index of the output tensor of the model.
  * @return 0 if success, return defined error code otherwise
  */
-int32_t hbDNNRoiInferV2(hbUCPTaskHandle_t *taskHandle, hbDNNTensor *output,
-                        hbDNNTensor const *input, hbDNNRoi *rois,
-                        int32_t roiCount, hbDNNHandle_t dnnHandle);
+int32_t hbDNNGetTaskOutputTensorProperties(hbDNNTensorProperties *properties,
+                                           hbUCPTaskHandle_t taskHandle,
+                                           int32_t subTaskIndex,
+                                           int32_t outputIndex);
 
 #ifdef __cplusplus
 }

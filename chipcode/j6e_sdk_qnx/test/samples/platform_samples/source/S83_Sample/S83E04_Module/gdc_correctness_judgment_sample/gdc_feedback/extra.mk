@@ -15,3 +15,5 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../../../../hbre/camsys/libvpf/src
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../../../../hbre/camsys/libvpf/src/vpf/gdc/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../../../../hbre/camsys/libvpf/src/vpf/idu/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../../../../hbre/camsys/libvpf/src/vpf/
+
+EXTRA_LIBVPATH += $(PROJECT_ROOT)/../lib

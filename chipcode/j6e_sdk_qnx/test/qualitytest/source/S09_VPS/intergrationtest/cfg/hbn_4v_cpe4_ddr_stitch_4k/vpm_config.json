@@ -1,8 +1,0 @@
-{
-    "pipeline0": {
-        "sth_node0": {
-            "sth_node_id": 3,
-            "cfg_file": "/app/testcase/S09_VPS/testsuite/cfg/hbn_4v_cpe4_ddr_stitch_4k/stitch_config.json"
-        }
-    }
-}

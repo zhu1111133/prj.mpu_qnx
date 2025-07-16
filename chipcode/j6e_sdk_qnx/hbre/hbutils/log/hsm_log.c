@@ -45,7 +45,6 @@ struct hsm_log_dev {
 	int max_rotated_logs;		///< max log files
 	int log_rotated_size;		///< max log file size in kB
 	char *log_file;
-	int append;
 	int output_cnt;				///< file current size;
 };
 
@@ -73,13 +72,8 @@ static int hsm_log_ctx_init(struct hsm_log_dev *dev)
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	op.paramTypes = TEEC_PARAM_TYPES(TEEC_VALUE_INPUT, TEEC_NONE,
+	op.paramTypes = TEEC_PARAM_TYPES(TEEC_NONE, TEEC_NONE,
 					TEEC_NONE, TEEC_NONE);
-	if (g_hsm_log.append) {
-		op.params[0].value.a = 1;
-	} else {
-		op.params[0].value.a = 0;
-	}
 	res = TEEC_OpenSession(&dev->ctx, &dev->sess, &uuid, TEEC_LOGIN_PUBLIC, NULL, &op, &err_origin);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEEC_SUCCESS) {
@@ -273,6 +267,7 @@ static void signal_handler(int signum)
 #ifdef __linux__
 		raise(SIGKILL);
 #elif __QNX__
+		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 		exit(0);
 #endif
 	}
@@ -306,9 +301,6 @@ int main(int argc, char *argv[])
 		}
 
 		switch((char)ret) {
-			case 'a':
-				g_hsm_log.append = 1;
-				break;
 			case 'f':
 				/* redirect output to a file */
 				g_hsm_log.log_file = optarg;
@@ -349,13 +341,13 @@ int main(int argc, char *argv[])
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	signal(SIGTERM, signal_handler);
 	if (errno != 0)
-		printf("install SIGTERM failed.\n", errno);
+		printf("install SIGTERM failed.%d\n", errno);
 
 	errno = 0;
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	signal(SIGINT, signal_handler);
 	if (errno != 0)
-		printf("install SIGINT failed.\n", errno);
+		printf("install SIGINT failed.%d\n", errno);
 
 	ret = hsm_log_restore(&g_hsm_log);
 

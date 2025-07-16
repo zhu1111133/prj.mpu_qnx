@@ -7,7 +7,7 @@ NAME=ffmedia
 
 CCFLAGS += -DENABLE_AUDIO -DENABLE_MUXER -DENABLE_RECODER
 CCFLAGS += -DJ6 -DCONFIG_PREEMPT_RT -DENABLE_SYSTEM_LOG
-CCFLAGS += -Wno-format
+CCFLAGS += -Wno-format -Wno-deprecated-declarations
 LIBS += alog hbmem avcodec avformat avutil swresample
 # CFLAGS += $(DEFINES) -O3 -fPIC -shared -Wno-format
 

@@ -23,7 +23,7 @@
 #endif
 
 #include "camera_mod_deserial_data.h"
-#include "bosch_camera_deserial_dev.h"
+
 #include "hobot_deserial_uapi.h"
 
 #ifdef __cplusplus
@@ -62,8 +62,6 @@ extern int32_t camera_deserial_dev_stop(deserial_info_t *des_if);
 extern int32_t camera_deserial_dev_pre_req(int32_t deserial_index, int32_t type, int32_t timeout);
 extern int32_t camera_deserial_dev_pre_result(int32_t deserial_index, int32_t type, int32_t result);
 extern int32_t camera_deserial_dev_stream_get(deserial_info_t *des_if, deserial_op_info_t *op_info);
-extern int32_t camera_deserial_dev_stream_is_onging(deserial_info_t *des_if, int32_t *allow_start);
-extern int32_t camera_deserial_dev_poll_wait(deserial_info_t *des_if);
 extern int32_t camera_deserial_dev_stream_put(deserial_info_t *des_if, int32_t result);
 extern int32_t camera_deserial_dev_stream_on(deserial_info_t *des_if, int32_t link);
 extern int32_t camera_deserial_dev_stream_off(deserial_info_t *des_if, int32_t link);

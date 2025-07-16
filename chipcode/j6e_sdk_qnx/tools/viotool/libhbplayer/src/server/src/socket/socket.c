@@ -110,6 +110,8 @@ static void signal_cb(evutil_socket_t sig, short events, void * user_data)
     printf("Caught an interrupt signal; exiting cleanly in 1ms.\n");
     event_base_loopexit(base, &delay);
     t_base->socket.base = NULL;
+    signal(sig, SIG_DFL);
+    raise(sig);
 }
 
 void listener_cb(struct evconnlistener *listener, evutil_socket_t fd,
@@ -268,7 +270,7 @@ int32_t start_socket_service(tool_base_t *t_base)
 		printf("start_hbplayer_thread start failed. \n");
 		return -1;
 	} else {
-		printf("start_hbplayer_thread start success. pid %ld\n", t_base->socket.socket_pid);
+		printf("start_hbplayer_thread start success. pid %d\n", t_base->socket.socket_pid);
 	}
 
 	return 0;

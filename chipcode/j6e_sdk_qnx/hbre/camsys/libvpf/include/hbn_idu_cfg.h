@@ -98,6 +98,7 @@ typedef enum board_type_e {
 	DSI2HDMI,
 	PANEL,
 	DSI2IPI,
+	TXSER,
 } board_type_e;
 
 enum pin_ctrl_purpose_e {
@@ -417,6 +418,10 @@ typedef struct port_info_s {
 	void				*adapter_fd;
 } port_info_t;
 
+typedef struct txser_adapter_info_s {
+	void				*txser_fd;
+}txser_adapter_info_t;
+
 typedef struct board_info_s {
 	int32_t				dsi_id;
 	uint32_t			bus_num;
@@ -428,6 +433,7 @@ typedef struct board_info_s {
 	deserial_info_t			deserial_info[PORT_MAX];
 	panel_info_t			panel_info;
 	dsi2hdmi_info_t			dsi2hdmi_info;
+	txser_adapter_info_t		txser_info;
 } board_info_t;
 
 typedef struct disp_cfg_s {

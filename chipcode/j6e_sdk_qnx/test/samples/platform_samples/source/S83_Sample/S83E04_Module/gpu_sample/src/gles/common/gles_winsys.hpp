@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2024 Horizon Robotics, Inc.
+ *            Copyright 2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 #ifndef GLES_WINSYS_HPP
@@ -22,11 +22,10 @@
 #include <fcntl.h>
 #include <sys/keycodes.h>
 #include <screen/screen.h>
-#include <libdrm/drm_fourcc.h>
-
-#include "hb_mem_mgr.h"
 
 #include "gpu_sample.hpp"
+#include "gles_helper.hpp"
+#include "utils/idu_utils.hpp"
 
 namespace gpus
 {
@@ -34,37 +33,117 @@ namespace gpus
 namespace glesc
 {
 
-class DummySwapChain
+class SwapChain
 {
 public:
 	enum class Status {
 		SUCCESS,
 		INITIALIZATION_FAILED,
+		RUN_FAILED,
 	};
 
-	DummySwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, uint64_t per_image_size);
+	EGLint window_config_attribs[static_cast<uint8_t>(gpuc::WinSysOutType::WIN_OUT_TYPE_NUM)][22] = {
+		{
+			EGL_SURFACE_TYPE,              EGL_WINDOW_BIT,
+			EGL_RENDERABLE_TYPE,           EGL_OPENGL_ES3_BIT,
+			EGL_COLOR_BUFFER_TYPE,         EGL_YUV_BUFFER_EXT,
+			EGL_YUV_SUBSAMPLE_EXT,         EGL_YUV_SUBSAMPLE_4_2_0_EXT,
+			EGL_YUV_NUMBER_OF_PLANES_EXT,  2,
+			EGL_YUV_ORDER_EXT,             EGL_YUV_ORDER_YUV_EXT,
+			EGL_YUV_DEPTH_RANGE_EXT,       EGL_YUV_DEPTH_RANGE_FULL_EXT,
+			EGL_YUV_PLANE_BPP_EXT,         EGL_YUV_PLANE_BPP_8_EXT,
+			EGL_YUV_CSC_STANDARD_EXT,      EGL_YUV_CSC_STANDARD_709_EXT,
+			EGL_NATIVE_VISUAL_ID,	       SCREEN_FORMAT_NV12,
+			EGL_NONE
+		},
+		{
+			EGL_SURFACE_TYPE,		EGL_WINDOW_BIT,
+			EGL_RENDERABLE_TYPE,		EGL_OPENGL_ES3_BIT,
+			EGL_RED_SIZE,			8,
+			EGL_GREEN_SIZE,			8,
+			EGL_BLUE_SIZE,			8,
+			EGL_ALPHA_SIZE,			8,
+			EGL_NATIVE_VISUAL_ID,		SCREEN_FORMAT_RGBA8888,
+			EGL_NONE
+		}
+	};
 
-	Status init();
-	void deInit();
-	int32_t acquire();
-	void present(int32_t image_index);
+	SwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory);
+	virtual ~SwapChain();
 
-	hb_mem_common_buf_t *m_hb_cbufs;
-private:
+	virtual Status init() = 0;
+	virtual void deInit() = 0;
+	virtual Status preSwap();
+	virtual void swap() = 0;
+
+	virtual EGLConfig getEGLConfig();
+
+	hb_mem_graphic_buf_t *m_hb_gbufs;
+
+protected:
 	void dump(int32_t buf_index);
-	void dummySwapChainFunc();
 
 	gpuc::GPUSample &m_gpu_sample_;
+	ImageInfo &m_image_info_;
+	EGLIMAGEFactory &m_egl_image_factory;
+	const int32_t m_image_num_;
+	EGLConfig m_egl_config_;
+	std::unique_ptr<gpuc::IDUout> m_idu_out_ptr_;
+};
+
+class WinSwapChain : public SwapChain
+{
+public:
+	WinSwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory);
+
+	Status init() override;
+	Status setScreenWin();
+	void deInit() override;
+	void swap() override;
+
+private:
+	int32_t m_interval_;
+	screen_window_t m_screen_win_;
+	EGLSurface m_egl_surface_;
+	std::unordered_map<screen_buffer_t, int32_t> m_screen_buf_map_;
+	std::unique_ptr<EGLIMAGEFactory::ImageCreateInfo[]> m_image_buf_;
+};
+
+class DummySwapChain : public SwapChain
+{
+public:
+	class FBO
+	{
+	public:
+		EGLIMAGEFactory::ImageCreateInfo image_create_info;
+		GLuint gl_fbo;
+		GLuint m_gl_tex_;
+	};
+
+	DummySwapChain(gpuc::GPUSample &gpu_sample, int32_t image_num, ImageInfo &image_info, EGLIMAGEFactory &egl_image_factory);
+	~DummySwapChain();
+
+	Status init() override;
+	void deInit() override;
+	Status preSwap() override;
+	void swap() override;
+	EGLConfig getEGLConfig() override;
+	GLuint getCurGLFrameTex();
+
+private:
+	Status createFBO();
+	void dummySwapChainFunc();
+
 	std::thread m_swapchain_thread_;
 	std::condition_variable m_cond_;
 	std::mutex m_lock_;
 	bool m_should_stop_;
 	std::queue<uint32_t> m_buf_queue_;
 	std::queue<uint32_t> m_ready_to_display_;
+	std::unique_ptr<FBO[]> m_fbos;
+	int32_t m_front_image_index_;
 	int32_t m_displaying_image_index_;
 	int32_t m_displayed_image_index_;
-	const int32_t m_image_num_;
-	uint64_t m_per_image_size_;
 };
 
 class EGLScreenWinsys
@@ -76,40 +155,22 @@ public:
 		DUMMY_SWAPCHAIN_INITIALIZATION_FAILED,
 	};
 
-	struct ImageInfo {
-		int32_t width = 0;
-		int32_t height = 0;
-		uint32_t fourcc = 0;
-
-		uint64_t size();
-	} m_image_info;
-
-	class FBO
-	{
-	public:
-		GLuint gl_fbo;
-		screen_pixmap_t screen_pixmap;
-		screen_buffer_t screen_pixmap_buf;
-		EGLImage m_egl_image_;
-		GLuint m_gl_tex_;
-	};
-
 	EGLScreenWinsys(gpuc::GPUSample &gpu_sample);
 	Status init(void);
 	void deInit(void);
 	inline int32_t getSwapchainImageNum() { return m_dummy_swapchain_image_num_; }
 
+	struct ImageInfo m_image_info;
 	PFNGLEGLIMAGETARGETTEXTURE2DOESPROC glEGLImageTargetTexture2DOES;
-	std::unique_ptr<DummySwapChain> m_swapchain;
-	std::unique_ptr<FBO[]> m_fbos;
-	screen_context_t m_screen_ctx_;
+	std::unique_ptr<SwapChain> m_swapchain;
+	EGLIMAGEFactory m_egl_image_factory;
+	screen_context_t m_screen_ctx;
 	EGLDisplay m_egl_display;
 	EGLContext m_egl_context;
 
 private:
 	Status initEGL();
 	Status initImageInfo();
-	Status createFBO();
 
 	gpuc::GPUSample &m_gpu_sample_;
 	std::string m_egl_extension_str_;

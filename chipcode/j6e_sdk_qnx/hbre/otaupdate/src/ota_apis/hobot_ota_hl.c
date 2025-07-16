@@ -137,7 +137,7 @@ static int32_t ota_process(const char *zip_path)
 	//OTA_LOGINFO("LD:%s\n", ld_env);
 	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
 	env[0] = env_ld;
-       env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
+	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
 
 	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);
 
@@ -718,6 +718,7 @@ int32_t otaGetOwnerFlag(ota_update_owner_e *owner)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 int32_t otaCheckUpdate(void)
 {
 	int32_t		  ret = 0;
@@ -740,6 +741,7 @@ int32_t otaCheckUpdate(void)
 		OTA_LOGERR("get ota update status failed\n");
 		return -(int32_t)OTAERR_IO;
 	}
+	OTA_LOGINFO("update_status %d\n", update_status);
 
 	if (update_status == OTA_FLAG_VERIFIED) {
 		OTA_LOGERR("This upgrade task has been verified before\n");
@@ -771,6 +773,7 @@ int32_t otaCheckUpdate(void)
 
 	if (ota_get_cur_slot() != (int32_t)veeprom_slot) {
 		OTA_LOGERR("OTA ab slot verify failed\n");
+		OTA_LOGERR("cur slot from cmdline %d, veeprom slot %d\n", ota_get_cur_slot(), veeprom_slot)
 		return -(int32_t)OTAERR_BOOT_FAILED;
 	}
 
@@ -778,6 +781,7 @@ int32_t otaCheckUpdate(void)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int32_t otaCloneBackPart(const char *direction)
 {
 	return ota_sync_back_part(direction);
@@ -804,11 +808,13 @@ int32_t otaCloneBackPart(const char *direction)
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t otaPartitionSync(void)
 {
 	int32_t		ret = 0;
 	uint8_t		flash_ab_update = 0;
 	update_part_t	update_part = { 0 };
+	ota_update_flag_e m2b_status;
 
 	if (g_is_ota_init == false) {
 		return -(int32_t)OTAERR_NOTINIT;
@@ -834,16 +840,39 @@ int32_t otaPartitionSync(void)
 		}
 	}
 
+	if (0 == ota_get_backup_up_status(&m2b_status)) {
+		OTA_LOGINFO("m2b_status %d\n", m2b_status);
+	}
 
-	OTA_LOGINFO("Start to sync bak partitions from main to back\n")
-	ret = ota_sync_back_part(HSM_M2B_CMD);
-	if (ret < 0) {
-		OTA_LOGERR("BAK part sync failed\n");
+	OTA_LOGINFO("Start to sync bak partitions from main to back\n");
+	if (ota_set_backup_up_status(OTA_FLAG_BURN)){
+		OTA_LOGERR("set backup status OTA_FLAG_BURN failed\n");
 		ret = -(int32_t)OTAERR_IO;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto ret_lock;
 	}
-
+	if (0 == ota_get_backup_up_status(&m2b_status)) {
+		OTA_LOGINFO("m2b_status %d\n", m2b_status);
+	}
+	ret = ota_sync_back_part(HSM_M2B_CMD);
+	if (ret < 0) {
+		OTA_LOGERR("sync from main to bak failed\n");
+		ret = -(int32_t)OTAERR_IO;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
+		goto ret_lock;
+	}
+	if (0 == ota_get_backup_up_status(&m2b_status)) {
+		OTA_LOGINFO("m2b_status %d\n", m2b_status);
+	}
+	if(ota_set_backup_up_status(OTA_FLAG_NORMAL)){
+		OTA_LOGERR("set backup status  OTA_FLAG_NORMAL failed\n");
+		ret = -(int32_t)OTAERR_IO;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
+		goto ret_lock;
+	}
+	if (0 == ota_get_backup_up_status(&m2b_status)) {
+		OTA_LOGINFO("m2b_status %d\n", m2b_status);
+	}
 	if (flash_ab_update == (uint8_t)1) {
 		ret = ota_flash_ab_sync(&update_part);
 		if (ret < 0) {
@@ -987,20 +1016,41 @@ int32_t otaVerifySecImg(ota_sec_info_t *sec_info)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void otaClearFlags(void) {
 	ota_update_flag_e update_status = 0;
+	ota_update_flag_e m2b_status = 0;
 	if (ota_get_up_status(&update_status) != 0 ||
 	    (int32_t)update_status < 0 ||  (int32_t)update_status >  (int32_t)OTA_FLAG_VERIFIED) {
 		OTA_LOGERR("get ota update status failed\n");
 	}
+	if (ota_get_backup_up_status(&m2b_status) != 0 ) {
+		OTA_LOGERR("get ota m2b_status failed, using OTA_FLAG_NORMAL\n");
+		m2b_status = OTA_FLAG_NORMAL;
+	}
+	else {
+		OTA_LOGINFO("m2b_status %d\n", m2b_status);
+	}
+	if (get_file_lock(OTA_LOCK_FILE) != 0) {
+		OTA_LOGERR("OTA_LOCK_FILE flock failed\n");
+		return;
+	}
 	/* This upgrade task is failed */
 	if (update_status != OTA_FLAG_VERIFIED) {
-		OTA_LOGINFO("Start to sync bak partitions from back to main\n")
-		if (ota_sync_back_part(HSM_B2M_CMD) < 0) {
-			OTA_LOGERR("BAK part sync failed\n");
+		if (m2b_status == OTA_FLAG_NORMAL) {
+			OTA_LOGINFO("Start to sync bak partitions from back to main\n")
+			if (ota_sync_back_part(HSM_B2M_CMD) < 0) {
+				OTA_LOGERR("BAK part sync failed\n");
+			}
+		}
+		else {
+			OTA_LOGWARN("main to bak sync in progress, will not do back to main\n");
 		}
 	}
 	ota_set_veeprom_flag_default();
+	if (put_file_lock(OTA_LOCK_FILE) != 0) {
+		OTA_LOGERR("release flock failed\n");
+	}
 }
 
 /**
@@ -1042,6 +1092,8 @@ int otaNotifyMCU(hl_ota_msg msg){
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7.01
 int otaSetSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1058,7 +1110,7 @@ int otaSetSysVersion(){
 		return -(int32_t)OTAERR_IO;
 	}
 
-	if (ota_set_current_slot(current_slot) != 0) {
+	if (ota_set_current_slot((uint32_t)current_slot) != 0) {
 		OTA_LOGERR("Set current slot to %d failed\n", current_slot);
 		return -(int32_t)OTAERR_IO;
 	}
@@ -1088,6 +1140,8 @@ int otaSetSysVersion(){
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int otaCheckSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1116,7 +1170,7 @@ int otaCheckSysVersion(){
 		return -(int32_t)OTAERR_IO;
 	}
 
-	if (current_slot != veeprom_slot) {
+	if (current_slot != (int32_t)veeprom_slot) {
 		OTA_LOGERR("OTA compare current slot with veeprom failed, "
 				   "current slot: %d expect slot: %d\n",
 				   current_slot, veeprom_slot);

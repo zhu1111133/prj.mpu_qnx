@@ -1,5 +1,0 @@
-version: V2.0_241030
-
-MD5: 02e8b4aaf3afd60941ef175b7b098064
-
-Lib_Name : lib_OX8B_H120_JetourD01.so

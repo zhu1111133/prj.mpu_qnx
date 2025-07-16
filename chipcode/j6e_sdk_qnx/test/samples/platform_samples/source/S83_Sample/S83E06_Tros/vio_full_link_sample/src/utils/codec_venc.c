@@ -6,6 +6,7 @@
 #include "codec_process.h"
 #include "hb_vpm_data_info.h"
 #include "hb_vio_interface.h"
+#include <poll.h>
 
 #define ENCODE_PYM_DS_OUT 0
 #define LAST_FRAME_FLAG	(uint64_t)(-1)
@@ -245,7 +246,9 @@ static int write_output_streams(MediaCodecTestContext *ctx, media_codec_buffer_t
 // poll mode
 static void *do_poll_encoding_select(void *arg)
 {
-	hb_s32 ret = 0;
+	hb_s32 ret = -1;
+	int32_t poll_timeout = 3000;
+	struct pollfd pfds = { 0 };
 	MediaCodecTestContext *ctx = (MediaCodecTestContext *)arg;
 	media_codec_context_t *context = ctx->context;
 	int pollFd = ctx->pollEncFd;
@@ -262,23 +265,20 @@ static void *do_poll_encoding_select(void *arg)
 	}
 
 	do {
-		fd_set readFds;
-		struct timeval tv = {
-			.tv_sec = 3,
-			.tv_usec = 0,
-		};
-		FD_ZERO(&readFds);
-		FD_SET(pollFd, &readFds);
-		ret = select(pollFd+1, &readFds, NULL, NULL, &tv);
+		pfds.fd = pollFd;
+		pfds.events = (short)((uint16_t)POLLIN | (uint16_t)POLLERR);
+		pfds.revents = 0;
+
+		ret = poll(&pfds, 1, poll_timeout);
 		if (ret < 0) {
 			printf("%s: Failed to select fd = %d.(err %s)\n",
-				__FUNCTION__, pollFd, strerror(errno));
+				 __FUNCTION__, pollFd, strerror(errno));
 			break;
 		} else if (ret == 0) {
-			printf("%s: Time out to select fd = %d.\n", __FUNCTION__, pollFd);
+			printf("%s: Timeout to poll fd = %d.\n", __FUNCTION__, pollFd);
 			continue;
 		}
-		if (!FD_ISSET(pollFd, &readFds)) {
+		if (((uint16_t)pfds.revents & (uint16_t)POLLIN) == 0u) {
 			printf("%s: Failed to test pollFd = %d in readFds.\n",
 				__FUNCTION__, pollFd);
 			continue;
@@ -517,10 +517,14 @@ static int get_rc_params(media_codec_context_t *context, mc_rate_control_params_
 // Notes: you can use previous module info to init.
 void *codec_encoding(void *arg)
 {
+	struct sched_param s_parm;
 	mc_video_codec_enc_params_t *params;
 	media_codec_context_t *context;
 	int32_t pipe_id = *(int32_t *)arg;
 	MediaCodecTestContext *ctx = &g_codec_ctx[pipe_id];
+
+	s_parm.sched_priority = 60;
+	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 
 	context = (media_codec_context_t *)malloc(sizeof(media_codec_context_t ));
 	if (context == NULL) {

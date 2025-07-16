@@ -64,12 +64,48 @@ struct aes_block {
 	uint8_t b[TEE_AES_BLOCK_SIZE];
 };
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief ror32 operation
+ * 
+ * @param[in] val: the val data 
+ * @param[in] shift: the  shift data
+ * 
+ * @retval =0: success
+ * @retval <0: failure
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static uint32_t ror32(uint32_t val, unsigned int shift)
 {
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	return (val >> shift) | (val << (32 - shift));
 }
 
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  expand encryption key
+ * 
+ * @param[in] enc_key: the encryption key
+ * @param[in] key_len: the key length
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void expand_enc_key(uint32_t *enc_key, size_t key_len)
 {
@@ -114,7 +150,24 @@ static void expand_enc_key(uint32_t *enc_key, size_t key_len)
         }
 	}
 }
-
+/**
+ * @NO{S06E01C04U}
+ * @ASIL{B}
+ * @brief  make decryption key
+ * 
+ * @param[in] round_count: the round count
+ * @param[in] key_enc: the encryption key
+ * @param[in] key_dec: the decryption key
+ * 
+ * 
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *  
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void make_dec_key(unsigned int round_count,
 			 const struct aes_block *key_enc,
 			 struct aes_block *key_dec)
@@ -144,7 +197,7 @@ int crypto_accel_aes_expand_keys(const void *key, size_t key_len,
 					int *round_count)
 {
 	size_t num_rounds = 0;
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	if (NULL == key || NULL == enc_key)
 		return AES_ERROR_BAD_PARAMETERS;
@@ -170,7 +223,7 @@ int crypto_accel_aes_expand_keys(const void *key, size_t key_len,
 	memset(enc_key, 0, expanded_key_len);
 	memcpy(enc_key, key, key_len);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	expand_enc_key(enc_key, key_len);
@@ -178,7 +231,7 @@ int crypto_accel_aes_expand_keys(const void *key, size_t key_len,
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		make_dec_key((unsigned int)num_rounds, enc_key, dec_key);
 
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 
 	return AES_SUCCESS;
 }
@@ -187,70 +240,70 @@ void crypto_accel_aes_ecb_enc(void *out, const void *in, const void *key,
 			      int round_count,
 			      int block_count)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_ecb_encrypt(out, in, key, round_count, block_count, 1);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_ecb_dec(void *out, const void *in, const void *key,
 			      int round_count,
 			      int block_count)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_ecb_decrypt(out, in, key, round_count, block_count, 1);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_cbc_enc(void *out, const void *in, const void *key,
 			      int round_count,
 			      int block_count, void *iv)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key && iv);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_cbc_encrypt(out, in, key, round_count, block_count, (uint8_t *)iv);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_cbc_dec(void *out, const void *in, const void *key,
 			      int round_count,
 			      int block_count, void *iv)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key && iv);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_cbc_decrypt(out, in, key, round_count, block_count, iv);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_ctr_be_enc(void *out, const void *in, const void *key,
 				 int round_count,
 				 int block_count, void *iv)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key && iv);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_ctr_encrypt(out, in, key, round_count, block_count, iv, 1);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_xts_enc(void *out, const void *in, const void *key1,
@@ -258,14 +311,14 @@ void crypto_accel_aes_xts_enc(void *out, const void *in, const void *key1,
 			      int block_count, const void *key2,
 			      void *tweak)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key1 && key2 && tweak);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_xts_encrypt(out, in, key1, round_count, block_count, key2, tweak);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
 
 void crypto_accel_aes_xts_dec(void *out, const void *in, const void *key1,
@@ -273,12 +326,12 @@ void crypto_accel_aes_xts_dec(void *out, const void *in, const void *key1,
 			      int block_count, const void *key2,
 			      void *tweak)
 {
-	uint32_t vfp_state = 0;
+	/* uint32_t vfp_state = 0; */
 
 	assert(out && in && key1 && key2 && tweak);
 
-	vfp_state = thread_kernel_enable_vfp();
+	/* vfp_state = thread_kernel_enable_vfp(); */
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ce_aes_xts_decrypt(out, in, key1, round_count, block_count, key2, tweak);
-	thread_kernel_disable_vfp(vfp_state);
+	/* thread_kernel_disable_vfp(vfp_state); */
 }
