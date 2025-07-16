@@ -7,8 +7,6 @@
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
 
-set -Eeuo pipefail
-
 SCRIPTDIR=$(dirname "$0")
 
 USER_ID="${USER_ID:-$(id -u)}"
