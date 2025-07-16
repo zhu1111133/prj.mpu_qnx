@@ -11,27 +11,7 @@ set -Eeuo pipefail
 
 SCRIPTDIR=$(dirname "$0")
 
-echo "[INFO] Display variables:"
-echo "DISPLAY $DISPLAY"
-echo "WSL_IF_IP $WSL_IF_IP"
-# WORKAROUND for DISPLAY=1 start: in the docker even if host has different settings
-# https://github.com/microsoft/vscode-remote-release/issues/7565
-if [ $DISPLAY = "1" ] && [ ! -z $WSL_IF_IP ]; then
-    export DISPLAY=$WSL_IF_IP:0
-    echo "[INFO] Exporting new DISPLAY $DISPLAY to .bashrc";
-    echo "export DISPLAY=$WSL_IF_IP:0" >> ~/.bashrc;
-fi
-if [ $DISPLAY = "1" ]; then
-    echo "[INFO] DISPLAY was 1, exporting DISPLAY=:102 to .bashrc";
-    echo "export DISPLAY=:102" >> ~/.bashrc;
-fi
-# WORKAROUND for DISPLAY=1 end
+# Load environment variables for python env
+ln -sf /build-python3-env $HOME/.local
 
-# echo "[INFO] Starting a new xpra server"
-# xpra start :102
 
-# Setup pre-commit hooks
-pre-commit install
-pre-commit install --hook-type commit-msg
-
-${SCRIPTDIR}/setup_conan.sh
