@@ -100,6 +100,9 @@ stages:
               # ./build.sh -P jetour_qnx -c clean
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
+            env:
+              TERM: xterm-256color
+              TERMINFO: /etc/terminfo
 
           - script: |
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
