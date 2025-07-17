@@ -91,7 +91,7 @@ if [[ "$1" == full ]];then
     # configure python environment
     # cd ${OUTPUT_DIR}
     if [ ! -z "$is_in_docker" ];then
-        py_venv_path="/root/.local/build-python3-env"
+        py_venv_path="${HOME}/.local/build-python3-env"
     else
         py_venv_path="${HOME}/.local/build-python3-env"
     fi

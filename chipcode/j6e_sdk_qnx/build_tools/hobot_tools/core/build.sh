@@ -2,6 +2,10 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
+if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
+    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
+fi
+
 # Does the capture script fail to execute
 err_handler() {
 	ret=$?
@@ -163,7 +167,7 @@ function build_docker()
 	export uid="${UID}"
 	proj_dir="${HR_TOP_DIR##*/}"
 
-	export container_name="${username}_${proj_dir}"
+	export container_name="${username}_${proj_dir}_$(openssl rand -hex 3)"
 
 	docker_img="${DOCKER_IMG}"
 
@@ -201,9 +205,14 @@ function build_docker()
 	docker_flags+=(--device-cgroup-rule='b 7:* rmw')
 	docker_flags+=(--device-cgroup-rule='b 259:* rmw')
 	docker_flags+=(-v /dev:/tmp/dev:ro)
-
-	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}":"${HR_TOP_DIR}" -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
-	(set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
+		OPT_VOLUME=()
+		[[ -e "/run/pcscd/pcscd.comm" ]] && OPT_VOLUME+=(-v "/run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm")
+		[[ -e "/var/log/client_library_sdk/pbdpclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/pbdpclient.log:/var/log/client_library_sdk/pbdpclient.log")
+		[[ -e "/var/log/client_library_sdk/signingclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/signingclient.log:/var/log/client_library_sdk/signingclient.log")
+		[[ -e "/var/log/client_library_sdk/ecupkiclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/ecupkiclient.log:/var/log/client_library_sdk/ecupkiclient.log")
+	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}/../../":"${HR_TOP_DIR}/../../"  "${OPT_VOLUME[@]}"  -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
+	sleep 60
+    (set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
 	(set -x; docker exec -u "$(whoami)" -t "${container_name}" /bin/bash -c "${container_cmd}")
 
 	docker_cleanup
@@ -730,6 +739,12 @@ if [[ $(type -t build_"$1") == function ]];then
 	echo "processing option: $1"
 	if [ -z "$is_in_docker" -a "$1" != "docker" ];then
 		. envsetup.sh full
+	fi
+	if [ -n "$is_in_docker" ] || [ -f /.dockerenv ]; then
+		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/pbdpclient.conf /etc/client_library_sdk/pbdpclient.conf
+		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/ecupkiclient.conf /etc/client_library_sdk/ecupkiclient.conf
+		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/signingclient.conf /etc/client_library_sdk/signingclient.conf
+		cp -rf ${HR_TOP_DIR}/../../tools-bosch-shared/docker/client_library_sdk/cbdpclient.conf /etc/client_library_sdk/cbdpclient.conf
 	fi
 	build_"$1" "${@:2}"
 else
