@@ -81,7 +81,7 @@ stages:
             name: $(large_pool)
         workspace:
           clean: all
-          container: default_image
+        container: default_image
         steps:
           - checkout: self
             lfs: true
