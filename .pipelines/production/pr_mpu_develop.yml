@@ -64,6 +64,8 @@ resources:
     - container: default_image
       image: "${{variables.buildContainer}}"
       endpoint: bdc-artifactory-02-docker-registry
+      volumes:
+        - ${{variables.hostCacheDirectory}}:${{variables.containerCacheDirectory}}
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
@@ -75,19 +77,18 @@ stages:
     jobs:
       - job: build_job
         displayName: 'Run build script'
-        pool: vmss-ubuntu-mpc4fw-large
+        pool:
+            name: $(large_pool)
+        workspace:
+          clean: all
+        container: default_image
         steps:
           - checkout: self
             lfs: true
             displayName: "Checkout Repository with Git LFS"
 
           - script: |
-              docker --version
-              echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
-              echo "$(technical-user-token-bdc-artifactory)" | docker login artifactory.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
-            displayName: "Docker registry login"
-
-          - script: |
+              set -eo pipefail
               echo "Download license file"
               curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
               mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
@@ -96,10 +97,14 @@ stages:
             displayName: 'Download QNX license'
 
           - script: |
+              set -eo pipefail
               echo "Starting the build process..."
               # ./build.sh -P jetour_qnx -c clean
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
+            env:
+              TERM: xterm-256color
+              TERMINFO: /etc/terminfo
 
           - script: |
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
