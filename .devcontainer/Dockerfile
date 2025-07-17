@@ -16,8 +16,6 @@ USER root
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
-RUN echo 'ALL ALL=(ALL) NOPASSWD:NOPASSWD:ALL' >> /etc/sudoers
-
 # RUN \
 #     apt-get update && \
 #     apt-get install -y \

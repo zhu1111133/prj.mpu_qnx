@@ -1,10 +1,8 @@
 #!/bin/bash
 set -e
-
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
-source ${ROOT_PATH}/.devcontainer/post-start-command.sh
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
 print_usage () {
