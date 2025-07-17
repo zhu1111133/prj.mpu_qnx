@@ -1,0 +1,10 @@
+{
+	"shadowdata_common": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "5120m"
+	}
+}

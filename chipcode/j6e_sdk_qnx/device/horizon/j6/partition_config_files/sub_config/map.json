@@ -11,5 +11,13 @@
 		"ota_update_mode": "image",
 		"part_type": "PERMANENT",
 		"size": "26g"
+	},
+	"map_midtrim": {
+		"components":[],
+		"fs_type": null,
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "12288m"
 	}
 }

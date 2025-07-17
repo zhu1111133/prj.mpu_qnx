@@ -1,0 +1,14 @@
+{
+	"bsw_midtrim": {
+		"pre_cmd": [
+			"[ -d ${DEPLOY_BSW_DIR}/ ] || mkdir -p ${DEPLOY_BSW_DIR}/",
+			"mk_qtd_fs.sh ${DEPLOY_BSW_DIR} bsw 1024"
+		],
+		"medium": "emmc",
+		"is_rootfs": true,
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+		"part_type": "AB",
+		"size": "1024m"
+	}
+}

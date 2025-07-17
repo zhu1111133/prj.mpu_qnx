@@ -1,0 +1,10 @@
+{
+	"certificate_midtrim": {
+		"components":[],
+		"fs_type": null,
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "32m"
+	}
+}

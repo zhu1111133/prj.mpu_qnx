@@ -32,5 +32,23 @@
 		"part_type": "PERMANENT",
 		"magic": "MSOS",
 		"size": "3584k"
+	},
+	"MCU_recovery_midtrim": {
+		"components":["${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k"],
+		"raw_img_list":[
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V1.1.bin:3584k:J6E_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6E_Midtrim_A",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6E_Midtrim_B",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6M_Midtrim_A",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6M_Midtrim_B"
+		],
+		"post_cmd":[],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x0c800000",
+        "entry_addr": "0x0c800000",
+		"part_type": "PERMANENT",
+		"magic": "MSOS",
+		"size": "3584k"
 	}
 }

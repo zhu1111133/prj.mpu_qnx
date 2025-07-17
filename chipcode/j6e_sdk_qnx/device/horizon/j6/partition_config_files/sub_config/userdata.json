@@ -14,5 +14,13 @@
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
 		"size": "6144m"
+	},
+	"userdata_midtrim": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "1024m"
 	}
 }

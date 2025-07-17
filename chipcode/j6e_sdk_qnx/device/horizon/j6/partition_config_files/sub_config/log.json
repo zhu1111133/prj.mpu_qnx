@@ -6,5 +6,15 @@
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
 		"size": "4096m"
+	},
+	"log_midtrim": {
+		"pre_cmd": [
+			"[ -d ${DEPLOY_LOG_DIR}/ ] || mkdir -p ${DEPLOY_LOG_DIR}/",
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/log.build ${DEPLOY_LOG_DIR} ${PRODUCT_IMAGE_DIR}/log.img"
+		],
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "5120m"
 	}
 }
