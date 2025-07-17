@@ -1,0 +1,13 @@
+registry:
+  name: test
+  address: 0x9B101000
+
+ports:
+  - name: test
+    chunks:
+      type: test_st
+      cmake_target: test::test
+      count: 2
+    receivers:
+      - test
+    asil: ASILB
