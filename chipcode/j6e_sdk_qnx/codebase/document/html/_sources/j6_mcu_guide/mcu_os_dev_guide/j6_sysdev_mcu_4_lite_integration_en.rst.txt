@@ -1,0 +1,6 @@
+.. _section-lite-introduction:
+
+MCU Lite Image Description
+============================================================
+
+MCU Lite image Not currently available

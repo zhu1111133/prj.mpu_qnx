@@ -1,0 +1,4 @@
+Inter-core Communication RPMSG Interface
+----------------------------------------------------
+
+For the RPMSG interface, refer to: :doc:`Inter-core Communication RPMSG Interface <../api_basic_VDSP_en>`.

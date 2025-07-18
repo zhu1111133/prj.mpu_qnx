@@ -1,0 +1,40 @@
+Integration Guide
+=====================================================================
+Resource Configurations
+---------------------------------------------------------------------
+（1）Select Target for creating a new project in EB tool based on the J6X chip type:
+
+.. image:: media_en/image0.png
+    :align: center
+
+
+
+ResourceSubdrivative information will be obtained by some modules, and any mismatch will result in an error
+
+.. image:: media_en/image3.png
+    :align: center
+
+EcuC Configurations
+---------------------------------------------------------------------
+onfigure a PartitionCollection, for example:
+
+.. image:: media_en/image4.png
+    :align: center
+
+Configure the specific partition allocation definition under this Collection, where each partition needs to be associated with a Core Definition. For example:
+
+.. image:: media_en/image5.png
+    :align: center
+
+Core Defination needs to be associated with a specific hardware Core Id, for example:
+
+.. image:: media_en/image6.png
+    :align: center
+
+The specific peripheral module determines which core the hardware unit should work on by associating EcucPartition with the reference configuration item. For example:
+
+.. image:: media_en/image7.png
+    :align: center
+
+.. image:: media_en/image8.png
+    :align: center

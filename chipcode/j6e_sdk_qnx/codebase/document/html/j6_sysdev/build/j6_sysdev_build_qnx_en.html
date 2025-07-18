@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.1. Compilation and Image Generation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="4. Flashing Solutions" href="../download/index.html" />
+    <link rel="prev" title="3. Building and Image Generation" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/build/j6_sysdev_build_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.1. Compilation and Image Generation </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.0" href="">v0.5.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>Building and Image Generation</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. Building and Image Generation</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.1. Compilation and Image Generation </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.1. Compilation and Image Generation</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" class="md-nav__link">3.1. Compilation and Image Generation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment-setup" class="md-nav__link">3.1.1. Compilation Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#supported-build-sh-commands" class="md-nav__link">3.1.2. Supported build.sh commands</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#all" class="md-nav__link">3.1.2.1. all</a>
+        </li>
+        <li class="md-nav__item"><a href="#bsp" class="md-nav__link">3.1.2.2. bsp</a>
+        </li>
+        <li class="md-nav__item"><a href="#module" class="md-nav__link">3.1.2.3. module</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-config" class="md-nav__link">3.1.2.4. module_config</a>
+        </li>
+        <li class="md-nav__item"><a href="#rootfs" class="md-nav__link">3.1.2.5. rootfs</a>
+        </li>
+        <li class="md-nav__item"><a href="#part-img" class="md-nav__link">3.1.2.6. part_img</a>
+        </li>
+        <li class="md-nav__item"><a href="#packages" class="md-nav__link">3.1.2.7. packages</a>
+        </li>
+        <li class="md-nav__item"><a href="#otapackage" class="md-nav__link">3.1.2.8. otapackage</a>
+        </li>
+        <li class="md-nav__item"><a href="#disk" class="md-nav__link">3.1.2.9. disk</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">3.1.2.10. appsdk</a>
+        </li>
+        <li class="md-nav__item"><a href="#platformsdk" class="md-nav__link">3.1.2.11. platformsdk</a>
+        </li>
+        <li class="md-nav__item"><a href="#clean" class="md-nav__link">3.1.2.12. clean</a>
+        </li>
+        <li class="md-nav__item"><a href="#cleanall" class="md-nav__link">3.1.2.13. cleanall</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker" class="md-nav__link">3.1.2.14. docker</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker-sys" class="md-nav__link">3.1.2.15. docker sys</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-partition-configuration-and-modification" class="md-nav__link">3.1.3. Image Partition Configuration and Modification</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-file" class="md-nav__link">3.1.3.1. Configuration File</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-table" class="md-nav__link">3.1.3.2. Partition Table</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#file-system-configuration-table-settings" class="md-nav__link">3.1.4. File System Configuration Table Settings</a>
+        </li>
+        <li class="md-nav__item"><a href="#file-system-directory-permissions" class="md-nav__link">3.1.5. File System Directory Permissions</a>
+        </li>
+        <li class="md-nav__item"><a href="#root-file-system-content-modification" class="md-nav__link">3.1.6. Root File System Content Modification</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#adding-removing-rootfs-system-source-files" class="md-nav__link">3.1.6.1. Adding/Removing Rootfs/System Source Files</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configure-compilation-modules" class="md-nav__link">3.1.7. Configure compilation modules</a>
+        </li>
+        <li class="md-nav__item"><a href="#configure-environment-variables" class="md-nav__link">3.1.8. Configure environment variables</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-a-new-environment-variable" class="md-nav__link">3.1.8.1. Add a new environment variable</a>
+        </li>
+        <li class="md-nav__item"><a href="#modify-an-existing-environment-variable" class="md-nav__link">3.1.8.2. Modify an existing environment variable</a>
+        </li>
+        <li class="md-nav__item"><a href="#temporarily-modify-the-environment-for-debugging-purposes" class="md-nav__link">3.1.8.3. Temporarily modify the environment for debugging purposes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mapping-between-boardid-and-dts" class="md-nav__link">3.1.9. Mapping between Boardid and DTS</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.1.9.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#boardid-definition" class="md-nav__link">3.1.9.2. Boardid Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#modification-process" class="md-nav__link">3.1.9.3. Modification Process</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-dtb-file-process" class="md-nav__link">3.1.9.3.1. Add DTB File Process</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-build" class="md-nav__link">3.1.10. How to Use Build</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-dvb-generic-image-including-emmc-and-nor-flash-image" class="md-nav__link">3.1.10.1. J6X DVB Generic Image (including eMMC and Nor-flash Image)</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-nor-flash-image" class="md-nav__link">3.1.10.2. J6X DVB Nor-flash Image</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-hyper-flash-image" class="md-nav__link">3.1.10.3. J6X DVB Hyper-flash Image</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-custom-app-compilation" class="md-nav__link">3.1.10.4. J6X DVB Custom App Compilation</a>
+        </li>
+        <li class="md-nav__item"><a href="#rt-non-rt-version-compilation" class="md-nav__link">3.1.10.5. RT & Non-RT Version Compilation</a>
+        </li>
+        <li class="md-nav__item"><a href="#compile-time-option-to-choose-whether-to-build-middleware" class="md-nav__link">3.1.10.6. Compile-time option to choose whether to build middleware</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-version-at-compilation" class="md-nav__link">3.1.10.7. Add Version at Compilation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compile-a-single-image-module-separately" class="md-nav__link">3.1.11. Compile a single image module separately.</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">3.1.11.1. U-Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">3.1.11.2. Kernel</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcore" class="md-nav__link">3.1.11.3. MCore</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">3.1.11.4. VDSP</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-signature-and-encryption" class="md-nav__link">3.1.12. Image Signature and Encryption</a>
+        </li>
+        <li class="md-nav__item"><a href="#build-output" class="md-nav__link">3.1.13. Build Output</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#image-output" class="md-nav__link">3.1.13.1. Image Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-file-output" class="md-nav__link">3.1.13.2. Compilation File Output</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-build-problems" class="md-nav__link">3.1.14. Common build problems.</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#make-ext4fs-tool-version-issue" class="md-nav__link">3.1.14.1. make_ext4fs tool version issue</a>
+        </li>
+        <li class="md-nav__item"><a href="#pyopenssl-tool-version-issue" class="md-nav__link">3.1.14.2. pyOpenSSL tool version issue</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker-permission-issue" class="md-nav__link">3.1.14.3. Docker permission issue</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation-environment-setup" class="md-nav__link">3.1.1. Compilation Environment Setup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#supported-build-sh-commands" class="md-nav__link">3.1.2. Supported build.sh commands</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#image-partition-configuration-and-modification" class="md-nav__link">3.1.3. Image Partition Configuration and Modification</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#file-system-configuration-table-settings" class="md-nav__link">3.1.4. File System Configuration Table Settings</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#file-system-directory-permissions" class="md-nav__link">3.1.5. File System Directory Permissions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#root-file-system-content-modification" class="md-nav__link">3.1.6. Root File System Content Modification</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#configure-compilation-modules" class="md-nav__link">3.1.7. Configure compilation modules</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#configure-environment-variables" class="md-nav__link">3.1.8. Configure environment variables</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#mapping-between-boardid-and-dts" class="md-nav__link">3.1.9. Mapping between Boardid and DTS</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#how-to-use-build" class="md-nav__link">3.1.10. How to Use Build</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compile-a-single-image-module-separately" class="md-nav__link">3.1.11. Compile a single image module separately.</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#image-signature-and-encryption" class="md-nav__link">3.1.12. Image Signature and Encryption</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#build-output" class="md-nav__link">3.1.13. Build Output</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#common-build-problems" class="md-nav__link">3.1.14. Common build problems.</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">8. ETH Production Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">10. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">11. exposure_sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">12. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">13. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">14. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">15. Board ID</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" class="md-nav__link">3.1. Compilation and Image Generation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment-setup" class="md-nav__link">3.1.1. Compilation Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#supported-build-sh-commands" class="md-nav__link">3.1.2. Supported build.sh commands</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#all" class="md-nav__link">3.1.2.1. all</a>
+        </li>
+        <li class="md-nav__item"><a href="#bsp" class="md-nav__link">3.1.2.2. bsp</a>
+        </li>
+        <li class="md-nav__item"><a href="#module" class="md-nav__link">3.1.2.3. module</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-config" class="md-nav__link">3.1.2.4. module_config</a>
+        </li>
+        <li class="md-nav__item"><a href="#rootfs" class="md-nav__link">3.1.2.5. rootfs</a>
+        </li>
+        <li class="md-nav__item"><a href="#part-img" class="md-nav__link">3.1.2.6. part_img</a>
+        </li>
+        <li class="md-nav__item"><a href="#packages" class="md-nav__link">3.1.2.7. packages</a>
+        </li>
+        <li class="md-nav__item"><a href="#otapackage" class="md-nav__link">3.1.2.8. otapackage</a>
+        </li>
+        <li class="md-nav__item"><a href="#disk" class="md-nav__link">3.1.2.9. disk</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">3.1.2.10. appsdk</a>
+        </li>
+        <li class="md-nav__item"><a href="#platformsdk" class="md-nav__link">3.1.2.11. platformsdk</a>
+        </li>
+        <li class="md-nav__item"><a href="#clean" class="md-nav__link">3.1.2.12. clean</a>
+        </li>
+        <li class="md-nav__item"><a href="#cleanall" class="md-nav__link">3.1.2.13. cleanall</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker" class="md-nav__link">3.1.2.14. docker</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker-sys" class="md-nav__link">3.1.2.15. docker sys</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-partition-configuration-and-modification" class="md-nav__link">3.1.3. Image Partition Configuration and Modification</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-file" class="md-nav__link">3.1.3.1. Configuration File</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-table" class="md-nav__link">3.1.3.2. Partition Table</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#file-system-configuration-table-settings" class="md-nav__link">3.1.4. File System Configuration Table Settings</a>
+        </li>
+        <li class="md-nav__item"><a href="#file-system-directory-permissions" class="md-nav__link">3.1.5. File System Directory Permissions</a>
+        </li>
+        <li class="md-nav__item"><a href="#root-file-system-content-modification" class="md-nav__link">3.1.6. Root File System Content Modification</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#adding-removing-rootfs-system-source-files" class="md-nav__link">3.1.6.1. Adding/Removing Rootfs/System Source Files</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configure-compilation-modules" class="md-nav__link">3.1.7. Configure compilation modules</a>
+        </li>
+        <li class="md-nav__item"><a href="#configure-environment-variables" class="md-nav__link">3.1.8. Configure environment variables</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-a-new-environment-variable" class="md-nav__link">3.1.8.1. Add a new environment variable</a>
+        </li>
+        <li class="md-nav__item"><a href="#modify-an-existing-environment-variable" class="md-nav__link">3.1.8.2. Modify an existing environment variable</a>
+        </li>
+        <li class="md-nav__item"><a href="#temporarily-modify-the-environment-for-debugging-purposes" class="md-nav__link">3.1.8.3. Temporarily modify the environment for debugging purposes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mapping-between-boardid-and-dts" class="md-nav__link">3.1.9. Mapping between Boardid and DTS</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.1.9.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#boardid-definition" class="md-nav__link">3.1.9.2. Boardid Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#modification-process" class="md-nav__link">3.1.9.3. Modification Process</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-dtb-file-process" class="md-nav__link">3.1.9.3.1. Add DTB File Process</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-build" class="md-nav__link">3.1.10. How to Use Build</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-dvb-generic-image-including-emmc-and-nor-flash-image" class="md-nav__link">3.1.10.1. J6X DVB Generic Image (including eMMC and Nor-flash Image)</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-nor-flash-image" class="md-nav__link">3.1.10.2. J6X DVB Nor-flash Image</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-hyper-flash-image" class="md-nav__link">3.1.10.3. J6X DVB Hyper-flash Image</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-dvb-custom-app-compilation" class="md-nav__link">3.1.10.4. J6X DVB Custom App Compilation</a>
+        </li>
+        <li class="md-nav__item"><a href="#rt-non-rt-version-compilation" class="md-nav__link">3.1.10.5. RT & Non-RT Version Compilation</a>
+        </li>
+        <li class="md-nav__item"><a href="#compile-time-option-to-choose-whether-to-build-middleware" class="md-nav__link">3.1.10.6. Compile-time option to choose whether to build middleware</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-version-at-compilation" class="md-nav__link">3.1.10.7. Add Version at Compilation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compile-a-single-image-module-separately" class="md-nav__link">3.1.11. Compile a single image module separately.</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">3.1.11.1. U-Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">3.1.11.2. Kernel</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcore" class="md-nav__link">3.1.11.3. MCore</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">3.1.11.4. VDSP</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-signature-and-encryption" class="md-nav__link">3.1.12. Image Signature and Encryption</a>
+        </li>
+        <li class="md-nav__item"><a href="#build-output" class="md-nav__link">3.1.13. Build Output</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#image-output" class="md-nav__link">3.1.13.1. Image Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-file-output" class="md-nav__link">3.1.13.2. Compilation File Output</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-build-problems" class="md-nav__link">3.1.14. Common build problems.</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#make-ext4fs-tool-version-issue" class="md-nav__link">3.1.14.1. make_ext4fs tool version issue</a>
+        </li>
+        <li class="md-nav__item"><a href="#pyopenssl-tool-version-issue" class="md-nav__link">3.1.14.2. pyOpenSSL tool version issue</a>
+        </li>
+        <li class="md-nav__item"><a href="#docker-permission-issue" class="md-nav__link">3.1.14.3. Docker permission issue</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="compilation-and-image-generation">
+<h1 id="j6-sysdev-build-j6-sysdev-build-qnx-en--page-root"><span class="section-number">3.1. </span>Compilation and Image Generation<a class="headerlink" href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="compilation-environment-setup">
+<span id="build-envi"></span><h2 id="compilation-environment-setup"><span class="section-number">3.1.1. </span>Compilation Environment Setup<a class="headerlink" href="#compilation-environment-setup" title="Link to this heading">¶</a></h2>
+<p>After setting up the development environment according to <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Preparation</span></a>, download the code to
+development environment and compile the whole package using the following:</p>
+<p>Integrate the .config file:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@server-1:~/work/pull/platform_sdk$<span class="w"> </span>make<span class="w"> </span>lunch
+
+You<span class="err">'</span>re<span class="w"> </span><span class="k">in</span><span class="w"> </span>configuration
+Lunch<span class="w"> </span>menu...pick<span class="w"> </span>a<span class="w"> </span>combo:
+
+J6SERIES
+<span class="w">        </span><span class="m">1</span><span class="w"> </span>---&gt;<span class="w"> </span>horizon_j6series-debug_gcc9.64
+<span class="w">        </span><span class="m">2</span><span class="w"> </span>---&gt;<span class="w"> </span>horizon_j6series-release_gcc9.64
+J6PAC
+<span class="w">        </span><span class="m">3</span><span class="w"> </span>---&gt;<span class="w"> </span>horizon_j6pac-debug_gcc9.64
+<span class="w">        </span><span class="m">4</span><span class="w"> </span>---&gt;<span class="w"> </span>horizon_j6pac-release_gcc9.64
+
+Which<span class="w"> </span>would<span class="w"> </span>you<span class="w"> </span>like?<span class="w">  </span><span class="m">1</span>
+
+You<span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="nv">CHIP</span><span class="o">=</span>J6SERIES<span class="w"> </span><span class="nv">Config</span><span class="o">=</span>horizon_j6series-debug_gcc9.64
+<span class="c1">#</span>
+<span class="c1"># configuration written to .config</span>
+<span class="c1">#</span>
+</pre></div>
+</div>
+<p>Configure environment variables:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@server-1:~/work/pull/platform_sdk$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>envsetup.sh
+gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu<span class="w"> </span><span class="nb">hash</span><span class="w"> </span>check<span class="w"> </span>passed!
+ccache<span class="w"> </span><span class="k">function</span><span class="w"> </span>on.
+Set<span class="w"> </span>cache<span class="w"> </span>size<span class="w"> </span>limit<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.0<span class="w"> </span>GB
+Reparo<span class="w"> </span>after<span class="w"> </span>FUSA<span class="w"> </span><span class="nv">config</span>
+<span class="o">======</span>BIST<span class="w"> </span><span class="nv">Cleared</span><span class="o">=======================</span>
+<span class="o">=========================================</span>
+<span class="nv">ARCH</span><span class="o">=</span><span class="s2">"arm64"</span>
+<span class="nv">CROSS_COMPILE</span><span class="o">=</span><span class="s2">"/user.name/work/pull/platform_sdk/prebuilts/host/gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu/bin/aarch64-linux-gnu-"</span>
+<span class="nv">TARGET_VENDOR</span><span class="o">=</span><span class="s2">"horizon"</span>
+<span class="nv">TARGET_PROJECT</span><span class="o">=</span><span class="s2">"j6series"</span>
+<span class="nv">TARGET_MODE</span><span class="o">=</span><span class="s2">"debug"</span>
+<span class="nv">TARGET_BIT</span><span class="o">=</span><span class="s2">"64"</span>
+<span class="nv">N</span><span class="o">=</span><span class="s2">"4"</span>
+<span class="nv">KERNEL_VER</span><span class="o">=</span><span class="s2">"5.10.59"</span>
+<span class="o">=========================================</span>
+Shortcut<span class="w"> </span>commands:
+<span class="w">        </span>build.sh:<span class="w">        </span>b,<span class="w"> </span>ball,<span class="w"> </span>bm
+<span class="w">        </span>build.sh<span class="w"> </span>docker:<span class="w"> </span>bd,<span class="w"> </span>bdall,<span class="w"> </span><span class="nv">bdm</span>
+<span class="o">=========================================</span>
+</pre></div>
+</div>
+<p>Perform the compilation action:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@CP:~/work/pull/platform_sdk$<span class="w"> </span>./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>The generated files are in out/debug-gcc_9.3-64/target/product/packages/.</p>
+<p><img alt="image2" src="../../_images/image76.png"/></p>
+<p>Note:</p>
+<ol class="arabic simple">
+<li><p>The non-interactive selection project command of make lunch is make lunch selection=horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64.</p></li>
+<li><p>It is recommended to use the menu name in make lunch selecting in case the number changes.
+When using the make lunch interaction method, please pay attention to the consistency of the
+make lunch number to the menu name.</p></li>
+<li><p>You can manually modify the configuration and generate the required environment variables using ‘make menuconfig’ in addition to ‘make lunch’.</p></li>
+</ol>
+<p><img alt="image-make-menuconfig" src="../../_images/make_menuconfig.png"/></p>
+<ol class="arabic simple" start="4">
+<li><p>The horizon_j6series-debug_gcc9.64 used when running ‘make lunch’ is copied from the .config file generated by modifying the corresponding configuration using ‘make menuconfig’.</p></li>
+</ol>
+</section>
+<section id="supported-build-sh-commands">
+<span id="id1"></span><h2 id="supported-build-sh-commands"><span class="section-number">3.1.2. </span>Supported build.sh commands<a class="headerlink" href="#supported-build-sh-commands" title="Link to this heading">¶</a></h2>
+<section id="all">
+<h3 id="all"><span class="section-number">3.1.2.1. </span>all<a class="headerlink" href="#all" title="Link to this heading">¶</a></h3>
+<p>Compile all modules, including BSP, middleware, and samples.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>Note:</p>
+<p>Compilation of modules is by default all. If there has been a previous compilation or the module_config command has been used, it will compile the modified modules. You can use the ./build.sh cleanall command to clear and then use all to compile all modules.</p>
+</section>
+<section id="bsp">
+<h3 id="bsp"><span class="section-number">3.1.2.2. </span>bsp<a class="headerlink" href="#bsp" title="Link to this heading">¶</a></h3>
+<p>Compile only the BSP module, including BSP and some samples.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>bsp
+</pre></div>
+</div>
+</section>
+<section id="module">
+<h3 id="module"><span class="section-number">3.1.2.3. </span>module<a class="headerlink" href="#module" title="Link to this heading">¶</a></h3>
+<p>Compile the specified module.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>module<span class="w"> </span>kernel
+</pre></div>
+</div>
+<p>Note:</p>
+<p>The module name needs to correspond to the module name in config json of device/common/module_config_files/.</p>
+</section>
+<section id="module-config">
+<h3 id="module-config"><span class="section-number">3.1.2.4. </span>module_config<a class="headerlink" href="#module-config" title="Link to this heading">¶</a></h3>
+<p>Trim compilation modules by configuring them to enable or disable using menuconfig. Afterward, you can use ‘build.sh all/bsp’ to perform compilation actions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>module_config
+</pre></div>
+</div>
+<p>Note:</p>
+<ol class="arabic simple">
+<li><p>If you find that the cancellation fails or if there are warning messages indicating that other modules depend on this module during cancellation, it may be because other modules rely on this module. In that case, you need to cancel the compilation of the other modules first;</p></li>
+<li><p>Core modules such as kernel, uboot, mcore, cannot be canceled, as doing so may result in compilation failures;</p></li>
+<li><p>Cannot be used with docker commands, as docker commands do not support interactive operations.</p></li>
+</ol>
+</section>
+<section id="rootfs">
+<h3 id="rootfs"><span class="section-number">3.1.2.5. </span>rootfs<a class="headerlink" href="#rootfs" title="Link to this heading">¶</a></h3>
+<p>Prepare for image creation, perform directory creation or necessary file selection; you need to compile the corresponding modules first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>rootfs
+</pre></div>
+</div>
+<p>Note:</p>
+<p>It is recommended to use it as a debugging feature in an environment after a complete compilation.</p>
+</section>
+<section id="part-img">
+<h3 id="part-img"><span class="section-number">3.1.2.6. </span>part_img<a class="headerlink" href="#part-img" title="Link to this heading">¶</a></h3>
+<p>Build and sign an image, you need to compile the corresponding modules first and have executed ‘./build.sh rootfs’.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>part_img<span class="w"> </span>system_a
+</pre></div>
+</div>
+<p>Note:</p>
+<ol class="arabic simple">
+<li><p>It is recommended to use it as a debugging feature in an environment after the entire compilation;</p></li>
+<li><p>Partitions need to use the real partition name and use the first partition name of that partition. For example, partition AB needs to add the ‘_a’ suffix.</p></li>
+</ol>
+</section>
+<section id="packages">
+<h3 id="packages"><span class="section-number">3.1.2.7. </span>packages<a class="headerlink" href="#packages" title="Link to this heading">¶</a></h3>
+<p>Build packages in the output directory, including packages for images, sample packages, download tool packages, and symbol packages, module compilation and image compilation must be performed first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>packages
+</pre></div>
+</div>
+<p>Note:</p>
+<p>It is recommended to use it as a debugging feature in the environment after the whole compilation.</p>
+</section>
+<section id="otapackage">
+<h3 id="otapackage"><span class="section-number">3.1.2.8. </span>otapackage<a class="headerlink" href="#otapackage" title="Link to this heading">¶</a></h3>
+<p>Build an OTA upgrade package, you need to have the environment after the whole compilation.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>otapackage
+</pre></div>
+</div>
+</section>
+<section id="disk">
+<h3 id="disk"><span class="section-number">3.1.2.9. </span>disk<a class="headerlink" href="#disk" title="Link to this heading">¶</a></h3>
+<p>Build a disk image, compiling ‘all’ by default will not create a disk image. You need to have the environment after the whole compilation.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>disk
+</pre></div>
+</div>
+</section>
+<section id="appsdk">
+<h3 id="appsdk"><span class="section-number">3.1.2.10. </span>appsdk<a class="headerlink" href="#appsdk" title="Link to this heading">¶</a></h3>
+<p>Build the AppSDK, you need to have the environment after the whole compilation.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>appsdk
+</pre></div>
+</div>
+</section>
+<section id="platformsdk">
+<h3 id="platformsdk"><span class="section-number">3.1.2.11. </span>platformsdk<a class="headerlink" href="#platformsdk" title="Link to this heading">¶</a></h3>
+<p>Build Platform SDK.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>platformsdk
+</pre></div>
+</div>
+</section>
+<section id="clean">
+<h3 id="clean"><span class="section-number">3.1.2.12. </span>clean<a class="headerlink" href="#clean" title="Link to this heading">¶</a></h3>
+<p>Clean a single module.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>clean<span class="w"> </span>kernel
+</pre></div>
+</div>
+</section>
+<section id="cleanall">
+<h3 id="cleanall"><span class="section-number">3.1.2.13. </span>cleanall<a class="headerlink" href="#cleanall" title="Link to this heading">¶</a></h3>
+<p>Perform ‘clean’ on all modules and delete some temporary directories under the ‘out’ directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>cleanall
+</pre></div>
+</div>
+</section>
+<section id="docker">
+<h3 id="docker"><span class="section-number">3.1.2.14. </span>docker<a class="headerlink" href="#docker" title="Link to this heading">¶</a></h3>
+<p>Compile using Docker without the need to install compilation dependencies. If there are no specific instructions, you can prefix the commands with Docker to compile in the Docker environment.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>docker<span class="w"> </span>all
+</pre></div>
+</div>
+<p>Note:</p>
+<ol class="arabic simple">
+<li><p>Environment variables modified directly using ‘export’ cannot take effect in Docker. If you need special settings, you can use ‘make menuconfig’ to modify or directly generate the ‘.config’ file;</p></li>
+<li><p>When you can’t access internal Docker image links, you need to obtain pre-made images or create appropriate images yourself. Afterward, modify the DOCKER_IMG address in the ‘device/common/kconfig_files/Kconfig’ and ‘device/horizon/j6*/defconfig/*’ files.</p></li>
+</ol>
+</section>
+<section id="docker-sys">
+<h3 id="docker-sys"><span class="section-number">3.1.2.15. </span>docker sys<a class="headerlink" href="#docker-sys" title="Link to this heading">¶</a></h3>
+<p>Execute specific commands in a Docker environment.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>docker<span class="w"> </span>sys<span class="w"> </span>cmd
+</pre></div>
+</div>
+<p>Note:</p>
+<p>When you stop Docker compilation with Ctrl+C or encounter errors, it can lead to file permission issues. You can use the following command to restore permissions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>docker<span class="w"> </span>sys<span class="w"> </span>ls
+</pre></div>
+</div>
+</section>
+</section>
+<section id="image-partition-configuration-and-modification">
+<span id="partition-config"></span><h2 id="image-partition-configuration-and-modification"><span class="section-number">3.1.3. </span>Image Partition Configuration and Modification<a class="headerlink" href="#image-partition-configuration-and-modification" title="Link to this heading">¶</a></h2>
+<section id="configuration-file">
+<h3 id="configuration-file"><span class="section-number">3.1.3.1. </span>Configuration File<a class="headerlink" href="#configuration-file" title="Link to this heading">¶</a></h3>
+<p>The gpt-emmc.json configuration file can be found under device/common/partition_config_files/.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"antirollbackUpdate_host"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"antirollbackUpdate_hsm"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"antirollbackCheck_ver"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"backup_slot_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"AB_part_a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_a"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"AB_part_b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_b"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"BAK_part_bak"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"backup_start_index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"veeprom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"veeprom_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reserved"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reserved_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"binfo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"binfo_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"sbl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbl_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"sblbak"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sblbak_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ddrc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ddrc_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ddrp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ddrp_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uboot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uboot_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bl31"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bl31_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mcore"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcore_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"misc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"misc_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ubootenv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ubootenv_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"HB_APDP"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HB_APDP_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"veeprombak"</span><span class="p">:</span><span class="w"> </span><span class="s2">"veeprombak_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"vbmeta"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vbmeta_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"boot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boot_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"app_param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app_param_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ota"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ota_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"log"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"backhaul"</span><span class="p">:</span><span class="w"> </span><span class="s2">"backhaul_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"middleware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"middleware_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"userdata"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userdata_emmc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"map"</span><span class="p">:</span><span class="w"> </span><span class="s2">"map_emmc"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Fields in the JSON should be defined in the corresponding partition JSON within “device/common/partition_config_files/sub_config”;</p>
+<p>For example, the “veeprom” partition should be created in “device/common/partition_config_files/sub_config” by creating a “veeprom.json” file, and within that file, define “veeprom_emmc”:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"veeprom_emmc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"components"</span><span class="p">:[],</span>
+<span class="w">        </span><span class="nt">"fs_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"medium"</span><span class="p">:</span><span class="w"> </span><span class="s2">"emmc"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ota_is_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SIG"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2k"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Support for global parameters:</p>
+<ul class="simple">
+<li><p>antirollbackUpdate_host: Whether to update the anti-rollback version on the host, “true” or “false”; J6X not used.</p></li>
+<li><p>antirollbackUpdate_hsm: Whether to update the anti-rollback version on the HSM, “true” or “false”; J6X not used.</p></li>
+<li><p>antirollbackCheck_ver: Whether to check the system software’s anti-rollback version, “true” or “false”; J6X not used.</p></li>
+<li><p>backup_slot_count: Number of backup partitions.</p></li>
+<li><p>BAK_part_bak: Suffix for backup partitions. The complete partition name for a backup partition is “part+BAK_part_bak+backup_start_index”.</p></li>
+<li><p>backup_start_index: Backup the starting partition index, and then increment it based on the number of partitions.</p></li>
+<li><p>AB_part_a: The suffix of partition A in partition AB.</p></li>
+<li><p>AB_part_b: The suffix of partition B in partition AB.</p></li>
+</ul>
+<p>Support for partition parameters:</p>
+<ul class="simple">
+<li><p>components: Components for generating images; J6X not used.</p></li>
+<li><p>pre_cmd: Execute a command before generating the image; J6X generates the image command based on this parameter.</p></li>
+<li><p>post_cmd: Execute a command after generating the image.</p></li>
+<li><p>fs_type: Image type, None/ext4/ignore.</p></li>
+<li><p>medium: Image is emmc/nor/hyper/golden.</p></li>
+<li><p>ota_is_update: Is OTA update applied; J6X not used.</p></li>
+<li><p>is_rootfs: Is it the rootfs partition; J6X not used.</p></li>
+<li><p>part_type: Partition type, single partition/AB partition/backup partition.</p></li>
+<li><p>size: Partition size, supports suffixes b, k, m.</p></li>
+<li><p>space_size: Partition gap size.</p></li>
+<li><p>BAK_part_bak: Same as the global parameter BAK_part_bak, can be specified for individual partitions.</p></li>
+<li><p>backup_slot_count: Same as the global parameter backup_slot_count, can be specified for individual partitions.</p></li>
+</ul>
+<p>Note:</p>
+<ol class="arabic simple">
+<li><p>The partition order in the JSON is the actual partition table order;</p></li>
+<li><p>J6X currently does not use this tool for image compilation, so the partition fs_type is set to ‘ignore,’ and image creation relies on the ‘pre_cmd’ parameter;</p></li>
+<li><p>Partition sizes need to be aligned to 512 bytes.</p></li>
+</ol>
+</section>
+<section id="partition-table">
+<h3 id="partition-table"><span class="section-number">3.1.3.2. </span>Partition Table<a class="headerlink" href="#partition-table" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>SN</strong></p></td>
+<td><p><strong>Partition</strong></p></td>
+<td><p><strong>Size</strong></p></td>
+<td><p><strong>FS</strong></p></td>
+<td><p><strong>Usage</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>veeprom</p></td>
+<td><p>2K</p></td>
+<td><p>none</p></td>
+<td><p>Stores OTA Flags</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>reserved</p></td>
+<td><p>493K</p></td>
+<td><p>none</p></td>
+<td><p>For partition alignment</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>binfo1</p></td>
+<td><p>512K</p></td>
+<td><p>none</p></td>
+<td><p>Horizon Boot Logo</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>binfo2</p></td>
+<td><p>512K</p></td>
+<td><p>none</p></td>
+<td><p>Horizon Boot Logo</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>binfo3</p></td>
+<td><p>512K</p></td>
+<td><p>none</p></td>
+<td><p>Horizon Boot Logo</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>sbl</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Second-level bootloader</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>sblbak0</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Second-level bootloader</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>sblbak1</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Second-level bootloader</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>sblbak2</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Second-level bootloader</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>ddrc_a</p></td>
+<td><p>256K</p></td>
+<td><p>none</p></td>
+<td><p>DDR controller configuration code</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>ddrc_b</p></td>
+<td><p>256K</p></td>
+<td><p>none</p></td>
+<td><p>DDR controller configuration code</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>ddrp_a</p></td>
+<td><p>1152K</p></td>
+<td><p>none</p></td>
+<td><p>DDR controller parameter information</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>ddrp_b</p></td>
+<td><p>1152K</p></td>
+<td><p>none</p></td>
+<td><p>DDR controller parameter information</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>uboot_a</p></td>
+<td><p>2048K</p></td>
+<td><p>none</p></td>
+<td><p>U-Boot image</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>uboot_b</p></td>
+<td><p>2048K</p></td>
+<td><p>none</p></td>
+<td><p>U-Boot image</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>bl31_a</p></td>
+<td><p>1024K</p></td>
+<td><p>none</p></td>
+<td><p>Arm trusted environment firmware.</p>
+<p>Running in EL3 state, handling security related operations</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>bl31_b</p></td>
+<td><p>1024K</p></td>
+<td><p>none</p></td>
+<td><p>Arm trusted environment firmware.</p>
+<p>Running in EL3 state, handling security related operations</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>mcore_a</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Signed image of mcore</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>mcore_b</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Signed image of mcore</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>misc</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Stores AB partition flags</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>ubootenv</p></td>
+<td><p>4K</p></td>
+<td><p>none</p></td>
+<td><p>Stores U-Boot environment variables</p></td>
+</tr>
+<tr class="row-odd"><td><p>22</p></td>
+<td><p>HB_APDP</p></td>
+<td><p>124K</p></td>
+<td><p>none</p></td>
+<td><p>For internal debugging</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p>veeprombak</p></td>
+<td><p>512K</p></td>
+<td><p>none</p></td>
+<td><p>Stores IP and gateway</p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>vbmeta_a</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Signature image for system AVB boot verification</p></td>
+</tr>
+<tr class="row-even"><td><p>25</p></td>
+<td><p>vbmeta_b</p></td>
+<td><p>128K</p></td>
+<td><p>none</p></td>
+<td><p>Signature image for system AVB boot verification</p></td>
+</tr>
+<tr class="row-odd"><td><p>26</p></td>
+<td><p>boot_a</p></td>
+<td><p>24M</p></td>
+<td><p>none</p></td>
+<td><p>Kernel image (image+dtb) and rootfs</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>boot_b</p></td>
+<td><p>24M</p></td>
+<td><p>none</p></td>
+<td><p>Kernel image (image+dtb) and rootfs</p></td>
+</tr>
+<tr class="row-odd"><td><p>28</p></td>
+<td><p>system_a</p></td>
+<td><p>512M</p></td>
+<td><p>ext4</p></td>
+<td><p>Libraries, commands, etc. necessary for system operation, rootfs</p>
+<p>Mounted to the system directory at runtime, dm-verity</p>
+<p>Read-only partition</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>29</p></td>
+<td><p>system_b</p></td>
+<td><p>512M</p></td>
+<td><p>ext4</p></td>
+<td><p>Libraries, commands, etc. necessary to run the system, rootfs</p>
+<p>Mounted to the system directory at runtime, dm-verity</p>
+<p>Read-only partition</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>app_a</p></td>
+<td><p>3072M</p></td>
+<td><p>ext4</p></td>
+<td><p>App partition image, mounted to the app directory at rootfs runtime, read-only partition</p></td>
+</tr>
+<tr class="row-even"><td><p>31</p></td>
+<td><p>app_b</p></td>
+<td><p>3072M</p></td>
+<td><p>ext4</p></td>
+<td><p>App partition image, mounted to the app directory at rootfs runtime, read-only partition</p></td>
+</tr>
+<tr class="row-odd"><td><p>32</p></td>
+<td><p>app_param_a</p></td>
+<td><p>100M</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores app runtime parameters</p></td>
+</tr>
+<tr class="row-even"><td><p>33</p></td>
+<td><p>app_param_b</p></td>
+<td><p>100M</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores app runtime parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>ota</p></td>
+<td><p>6144M</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores OTA upgrade cache package</p></td>
+</tr>
+<tr class="row-even"><td><p>35</p></td>
+<td><p>log</p></td>
+<td><p>4096M</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores log files</p></td>
+</tr>
+<tr class="row-odd"><td><p>36</p></td>
+<td><p>backhaul</p></td>
+<td><p>5120M</p></td>
+<td><p>ext4</p></td>
+<td><p>Data return function partition for data storage only</p></td>
+</tr>
+<tr class="row-even"><td><p>37</p></td>
+<td><p>middleware_a</p></td>
+<td><p>1677724k</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores middleware file, mounted to the middleware directory</p></td>
+</tr>
+<tr class="row-odd"><td><p>38</p></td>
+<td><p>middleware_b</p></td>
+<td><p>1677724k</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores middleware file, mounted to the middleware directory</p></td>
+</tr>
+<tr class="row-even"><td><p>39</p></td>
+<td><p>userdata</p></td>
+<td><p>3984584k</p></td>
+<td><p>ext4</p></td>
+<td><p>Stores user data</p></td>
+</tr>
+<tr class="row-odd"><td><p>40</p></td>
+<td><p>map</p></td>
+<td><p>other</p></td>
+<td><p>ext4</p></td>
+<td><p>Storage of map-related data, allocated according to actual specific needs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="file-system-configuration-table-settings">
+<span id="file-system-config"></span><h2 id="file-system-configuration-table-settings"><span class="section-number">3.1.4. </span>File System Configuration Table Settings<a class="headerlink" href="#file-system-configuration-table-settings" title="Link to this heading">¶</a></h2>
+<p>Storage path of file system configuration table:</p>
+<p>prebuilts/root_hijack/hobot/etc/emmc.fstab</p>
+<p>According to <a class="reference internal" href="#build-envi"><span class="std std-ref">Compilation Environment Setup</span></a>, by customizing the fstab file
+when building the system, you can set the file system configuration. The system will call
+mount -at command when booting to finish parsing the /etc/fstab file and mount the set
+file system.</p>
+</section>
+<section id="file-system-directory-permissions">
+<h2 id="file-system-directory-permissions"><span class="section-number">3.1.5. </span>File System Directory Permissions<a class="headerlink" href="#file-system-directory-permissions" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>SN</strong></p></td>
+<td><p><strong>Directory</strong></p></td>
+<td><p><strong>Permission</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>/system</p></td>
+<td><p>Read-only</p></td>
+<td><p>System image</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>/app</p></td>
+<td><p>Read-only</p></td>
+<td><p>App image</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>/middleware</p></td>
+<td><p>Read-only</p></td>
+<td><p>Middleware image</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>/map</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores map-related data</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>/backhaul</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores backhaul-related data</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>/app_param</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores app running parameters</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>/ota</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores OTA upgrade package</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>/log</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores log files</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>/userdata</p></td>
+<td><p>Read/Write</p></td>
+<td><p>Stores user data, etc</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="root-file-system-content-modification">
+<h2 id="root-file-system-content-modification"><span class="section-number">3.1.6. </span>Root File System Content Modification<a class="headerlink" href="#root-file-system-content-modification" title="Link to this heading">¶</a></h2>
+<section id="adding-removing-rootfs-system-source-files">
+<span id="id2"></span><h3 id="adding-removing-rootfs-system-source-files"><span class="section-number">3.1.6.1. </span>Adding/Removing Rootfs/System Source Files<a class="headerlink" href="#adding-removing-rootfs-system-source-files" title="Link to this heading">¶</a></h3>
+<p>The root filesystem path: prebuilts/root_hijack/hobot/. To add or remove root file system files, two steps are required:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@hz-server-1:~/work/pull/platform_sdk$<span class="w"> </span>ls
+prebuilts/root_hijack/hobot/
+
+etc<span class="w">                     </span>init.rc<span class="w">                  </span>init.sys.j6pac1.apps.rc<span class="w">   </span>init.sys.rc<span class="w">                          </span>matrix5.emmc.debug.init.rc<span class="w">             </span>verity_key
+init.app.rc<span class="w">             </span>init.recovery.rc<span class="w">         </span>init.sys.j6pac1.svcs.rc<span class="w">   </span>j6dvb.emmc.debug.init.rc<span class="w">             </span>matrix5.emmc.debug.recovery.init.rc
+init.bricking.rc<span class="w">        </span>init.sys.j6dvb.apps.rc<span class="w">   </span>init.sys.j6pac2.apps.rc<span class="w">   </span>j6dvb.emmc.debug.recovery.init.rc<span class="w">    </span>matrix5.emmc.release.init.rc
+init.middleware.rc<span class="w">      </span>init.sys.j6dvb.svcs.rc<span class="w">   </span>init.sys.j6pac2.svcs.rc<span class="w">   </span>j6dvb.emmc.release.init.rc<span class="w">           </span>matrix5.emmc.release.recovery.init.rc
+init.normal.debug.rc<span class="w">    </span>init.sys.j6pac0.apps.rc<span class="w">  </span>init.sys.matrix5.apps.rc<span class="w">  </span>j6dvb.emmc.release.recovery.init.rc<span class="w">  </span>sbin
+init.normal.release.rc<span class="w">  </span>init.sys.j6pac0.svcs.rc<span class="w">  </span>init.sys.matrix5.svcs.rc<span class="w">  </span>lib
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Add or remove the appropriate files in the prebuilts/root_hijack/hobot/ directory.</p></li>
+<li><p>Add file to rootfs, in device/common/rootfs_config_files/debug-rootfs.manifest, add - file, and in device/common/rootfs_config_files/debug-kernel-rootfs.manifest, add + file.</p></li>
+</ol>
+<p>Add file to system, in device/common/rootfs_config_files/debug-rootfs.manifest, take no actions, and in device/common/rootfs_config_files/debug-kernel-rootfs.manifest, take no actions.</p>
+<p>Example: Add the /usr/bin/hdiffz file to the rootfs. First make sure the hdiffz file has been added to usr/bin under prebuilts/root_hijack/hobot/ directory. Add +/usr/bin/hdiffz to device/common/rootfs_config_files/debug-kernel-rootfs.manifest, then add -/usr/bin/hdiffz to device/common/rootfs_config_files/debug-rootfs.manifest. Finally, compile it again.</p>
+</section>
+</section>
+<section id="configure-compilation-modules">
+<span id="id3"></span><h2 id="configure-compilation-modules"><span class="section-number">3.1.7. </span>Configure compilation modules<a class="headerlink" href="#configure-compilation-modules" title="Link to this heading">¶</a></h2>
+<p>The modules involved in the compilation are determined by device/common/module_config_files/modules_config_all.json. Each independent compilation unit needs to be defined in this JSON file and have its corresponding dependencies added.</p>
+<p>Simultaneously supporting user-defined additions of compilation modules. You can add modules by creating modules_config_extra.json and placing it in device/common/module_config_files/. This allows for the inclusion of additional modules in the compilation process.</p>
+<p>Supported parameters:</p>
+<ul class="simple">
+<li><p>path: Path to the module</p></li>
+<li><p>depends: Dependent modules</p></li>
+<li><p>build_file: Compilation file, defaults to build.sh.</p></li>
+<li><p>build_cmd: Compilation command, defaults to ./build.sh; when compiling all/clean, it will append all/clean to the command.</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"root_hijack-pre"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prebuilts/root_hijack"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"build_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prebuild.sh"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"build_cmd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./prebuild.sh"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Note:</p>
+<p>When adding a compilation module, check whether all dependencies have been added: In a clean environment (no compilation actions have been executed), executing ‘./build.sh module xxx’ should compile successfully.</p>
+</section>
+<section id="configure-environment-variables">
+<span id="id4"></span><h2 id="configure-environment-variables"><span class="section-number">3.1.8. </span>Configure environment variables<a class="headerlink" href="#configure-environment-variables" title="Link to this heading">¶</a></h2>
+<section id="add-a-new-environment-variable">
+<h3 id="add-a-new-environment-variable"><span class="section-number">3.1.8.1. </span>Add a new environment variable<a class="headerlink" href="#add-a-new-environment-variable" title="Link to this heading">¶</a></h3>
+<p>Environment variables are integrated from the various kconfig files under device/common/kconfig_files. The usage and syntax can be referenced from the kernel’s kconfig tool.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>config<span class="w"> </span>DOCKER_IMG
+<span class="nb">help</span>
+<span class="w">    </span>Specify<span class="w"> </span>the<span class="w"> </span>full<span class="w"> </span>docker<span class="w"> </span>image<span class="w"> </span>name<span class="w"> </span><span class="k">for</span><span class="w"> </span>build<span class="w"> </span>to<span class="w"> </span>execute.
+<span class="w">    </span>string<span class="w"> </span><span class="s2">"Docker image name"</span>
+<span class="w">    </span>default<span class="w"> </span><span class="s2">"hub.hobot.cc/systemsoft/build-ci:V2023.09.22"</span>
+
+endmenu
+</pre></div>
+</div>
+<p>These kconfig files will be used during ‘make menuconfig’ for users to manually modify the configuration.</p>
+<p>Note:</p>
+<p>This kconfig is used for the top-level configuration of the build system and is unrelated to the kernel’s kconfig configuration.</p>
+</section>
+<section id="modify-an-existing-environment-variable">
+<h3 id="modify-an-existing-environment-variable"><span class="section-number">3.1.8.2. </span>Modify an existing environment variable<a class="headerlink" href="#modify-an-existing-environment-variable" title="Link to this heading">¶</a></h3>
+<p>Based on the ‘make lunch’ option you want to modify, update the files in ‘device/horizon/j6series/defconfig/’ directory, using ‘horizon_j6series-debug_gcc9.64’ as an example:</p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gh">diff --git a/j6series/defconfig/horizon_j6series-debug_gcc9.64 b/j6series/defconfig/horizon_j6series-debug_gcc9.64</span>
+<span class="gh">index f8c3329..d2d0dd6 100644</span>
+<span class="gd">--- a/j6series/defconfig/horizon_j6series-debug_gcc9.64</span>
+<span class="gi">+++ b/j6series/defconfig/horizon_j6series-debug_gcc9.64</span>
+<span class="gu">@@ -7,7 +7,7 @@</span>
+#
+# Docker configurations
+#
+<span class="gd">-export DOCKER_IMG="hub.hobot.cc/systemsoft/build-ci:V2023.09.22"</span>
+<span class="gi">+export DOCKER_IMG="hub.hobot.cc/systemsoft/build-ci:V2023.09.23"</span>
+
+#
+# project information configuration
+</pre></div>
+</div>
+</section>
+<section id="temporarily-modify-the-environment-for-debugging-purposes">
+<h3 id="temporarily-modify-the-environment-for-debugging-purposes"><span class="section-number">3.1.8.3. </span>Temporarily modify the environment for debugging purposes<a class="headerlink" href="#temporarily-modify-the-environment-for-debugging-purposes" title="Link to this heading">¶</a></h3>
+<p>There are three ways to temporarily modify environment variables:</p>
+<ol class="arabic simple">
+<li><p>Use make menuconfig instead of make lunch command, and manually modify variable values;</p></li>
+<li><p>After running make lunch, modify the .config file, change variable values, save, and exit;</p></li>
+<li><p>After running make lunch and source envsetup.sh, use export to modify environment variables. Please note that the variables modified in this way won’t take effect in the Docker environment.</p></li>
+</ol>
+</section>
+</section>
+<section id="mapping-between-boardid-and-dts">
+<h2 id="mapping-between-boardid-and-dts"><span class="section-number">3.1.9. </span>Mapping between Boardid and DTS<a class="headerlink" href="#mapping-between-boardid-and-dts" title="Link to this heading">¶</a></h2>
+<section id="overview">
+<span id="overview-sysdev-1"></span><h3 id="overview"><span class="section-number">3.1.9.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h3>
+<p>Board_id is the value of the attribute board_type under the root node in the J6X dts; the board_type attribute, as the name implies, is a marker to distinguish the differences between different J6X board levels. When it is necessary to add the kernel DTS to the product boardid mapping relationship, the changes in the later subsections need to be made to ensure that the desired DTB file can be found at boot time based on the boardid read.</p>
+</section>
+<section id="boardid-definition">
+<h3 id="boardid-definition"><span class="section-number">3.1.9.2. </span>Boardid Definition<a class="headerlink" href="#boardid-definition" title="Link to this heading">¶</a></h3>
+<p>The program decides which dts file to use based on the board_type, and every dts file describes the J6X boards with board level differences. Board_type nodes in J6X are divided into U-Boot part and kernel part.</p>
+<p><strong>1. Board_type Node in U-Boot Part</strong></p>
+<p>File: uboot/arch/arm/dts/hobot-j6.dtsi</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">board_type</span><span class="p">:</span><span class="w"> </span><span class="n">board_type</span><span class="err">@</span><span class="n">adc1_5</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hobot,adc-type"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">adc_dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">adc_sensor_0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">adc_sensor_1</span><span class="p">;</span>
+<span class="w">        </span><span class="n">adc_channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="w"> </span><span class="mi">5</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">board_type_array</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_MATRIXP1A_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_MATRIXP1B_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_MATRIXP1C_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_MATRIXP1D_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">451</span><span class="w"> </span><span class="mi">540</span><span class="w"> </span><span class="n">J6_MATRIXDUOA_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="n">J6_MATRIXDUOB_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="n">J6_V2_MATRIXDUOA_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="n">J6_V2_MATRIXDUOB_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_MATRIXP2A_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_MATRIXP2B_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_MATRIXP2C_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_MATRIXP2D_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">451</span><span class="w"> </span><span class="mi">540</span><span class="w"> </span><span class="n">J6_MATRIXSOLO_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="n">J6_V2_MATRIXSOLO_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="n">J6_V3_MATRIXSOLO_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_V2_MATRIXP2A_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_V2_MATRIXP2B_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_V2_MATRIXP2C_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_V2_MATRIXP2D_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="n">J6_V3_MATRIXDUOA_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="n">J6_V3_MATRIXDUOB_BOARD_ID</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_V2_DVBMAXA_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_V2_DVBMAXB_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_V2_DVBMAXC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_V2_DVBMAXD_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">551</span><span class="w"> </span><span class="mi">640</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="n">J6_V2_DVBMAX_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_EVM2_EP_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="mi">451</span><span class="w"> </span><span class="mi">540</span><span class="w"> </span><span class="n">J6_EVM2_RC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="n">J6_EVM_EP_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="mi">751</span><span class="w"> </span><span class="mi">900</span><span class="w"> </span><span class="n">J6_EVM_RC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="n">J6_EVM_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_DVBMAXA_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_DVBMAXB_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_DVBMAXC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_DVBMAXD_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">751</span><span class="w"> </span><span class="mi">840</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="n">J6_DVBMAX_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="n">J6_DVBA_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">151</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="n">J6_DVBB_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">251</span><span class="w"> </span><span class="mi">340</span><span class="w"> </span><span class="n">J6_DVBC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">351</span><span class="w"> </span><span class="mi">440</span><span class="w"> </span><span class="n">J6_DVBD_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">651</span><span class="w"> </span><span class="mi">740</span><span class="w"> </span><span class="n">J6_CVB_EP_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">751</span><span class="w"> </span><span class="mi">900</span><span class="w"> </span><span class="n">J6_CVB_RC_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="n">J6_BOARD_ID</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">hardware_array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"j6dvb"</span><span class="p">,</span><span class="w"> </span><span class="s">"matrix5"</span><span class="p">,</span><span class="w"> </span><span class="s">"pac"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ethact_array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"ethernet@59110000"</span><span class="p">,</span><span class="w"> </span><span class="s">"ethernet@59120000"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">sub_board_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"p1"</span><span class="p">,</span><span class="w"> </span><span class="s">"p2"</span><span class="p">,</span><span class="w"> </span><span class="s">"duo"</span><span class="p">,</span><span class="w"> </span><span class="s">"solo"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">sub_board_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"pre"</span><span class="p">,</span><span class="w"> </span><span class="s">"v2"</span><span class="p">,</span><span class="w"> </span><span class="s">"v3"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">sub_board_j6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6a"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6b"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6c"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6d"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">net_eth0_ipaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"192.168.2.10"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.2.11"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.2.12"</span><span class="p">,</span>
+<span class="w">                          </span><span class="s">"192.168.2.13"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.2.14"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.2.15"</span><span class="p">,</span>
+<span class="w">                          </span><span class="s">"192.168.2.16"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.6.11"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.6.12"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">net_eth1_ipaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"192.168.1.10"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.1.11"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.1.12"</span><span class="p">,</span>
+<span class="w">                          </span><span class="s">"192.168.1.13"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.1.14"</span><span class="p">,</span><span class="w"> </span><span class="s">"192.168.1.15"</span><span class="p">,</span>
+<span class="w">                          </span><span class="s">"192.168.1.16"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">pcie_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"default"</span><span class="p">,</span><span class="w"> </span><span class="s">"ep"</span><span class="p">,</span><span class="w"> </span><span class="s">"rc"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">board_name_array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"j6dvb"</span><span class="p">,</span><span class="w"> </span><span class="s">"matrix5"</span><span class="p">,</span><span class="w"> </span><span class="s">"pac"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6evm"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6cvb"</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>adc_dev = &amp;adc_sensor_0, &amp;adc_sensor_1; adc_channel = &lt;1 5&gt;;</p>
+<p>The meaning of these two attributes is: get the voltage value in mV using channel 1 of adc_sensor_0 and channel 5 of adc_sensore_1.</p>
+<p>The meaning of the board_type_array array is as follows:</p>
+<p>&lt;51 140 51 140 0x601&gt;</p>
+<p>If the voltage value read by J6X from the board’s adc_senesor_0 is within 51mv ~ 140mv and the voltage value read from adc_sensor_1 is within 51mv ~ 140mv, then assign the board id = 0x601 for the board.</p>
+<p>&lt;0 0xffffffff 51 140 0x501&gt; array means: use the property of linear arrays to match in sequence.</p>
+<p>If the voltage value read by J6X from adc_senesor_0 of the board is not in the range of 51mv ~ 140mv, and the voltage value read from adc_sensor_1 is in the range of 51mv ~ 140mv, assign the board id = 0x501 for the board.</p>
+<p><strong>2. Board_type Node in Kernel Part</strong></p>
+<p>File: kernel/arch/arm64/boot/dts/hobot/hobot-j6-dvb.dts</p>
+<p><img alt="image4" src="../../_images/image96.png"/></p>
+</section>
+<section id="modification-process">
+<h3 id="modification-process"><span class="section-number">3.1.9.3. </span>Modification Process<a class="headerlink" href="#modification-process" title="Link to this heading">¶</a></h3>
+<p>If you want to add a custom board id, modify the following two places according to the definition of the board id:</p>
+<ol class="arabic simple">
+<li><p>You need to modify the board_type_array array of uboot/arch/arm/dts/hobot-j6.dtsi under U-Boot according to the new definition at the same time.</p></li>
+<li><p>In kernel dts, change the board id value too.</p></li>
+</ol>
+<section id="add-dtb-file-process">
+<h4 id="add-dtb-file-process"><span class="section-number">3.1.9.3.1. </span>Add DTB File Process<a class="headerlink" href="#add-dtb-file-process" title="Link to this heading">¶</a></h4>
+<p>Add dts file and compile option.</p>
+<p>The following documents are involved:</p>
+<p>Add the corresponding dts file to the following path, for example, for adding hobot-j6-sample.dts:</p>
+<p>kernel/arch/arm64/boot/dts/hobot/hobot-j6-sample.dts</p>
+<p>After adding the dts file, add the required compilation options to the following file:</p>
+<p>kernel/arch/arm64/boot/dts/hobot/Makefile</p>
+<p>Using hobot-j6-sample.dts as an example, add:</p>
+<p>dtb-$(CONFIG_HOBOT_J6) += hobot-j6-sample.dtb</p>
+</section>
+</section>
+</section>
+<section id="how-to-use-build">
+<span id="build-using"></span><h2 id="how-to-use-build"><span class="section-number">3.1.10. </span>How to Use Build<a class="headerlink" href="#how-to-use-build" title="Link to this heading">¶</a></h2>
+<section id="j6x-dvb-generic-image-including-emmc-and-nor-flash-image">
+<h3 id="j6x-dvb-generic-image-including-emmc-and-nor-flash-image"><span class="section-number">3.1.10.1. </span>J6X DVB Generic Image (including eMMC and Nor-flash Image)<a class="headerlink" href="#j6x-dvb-generic-image-including-emmc-and-nor-flash-image" title="Link to this heading">¶</a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>The results are as follows:</p>
+<p><img alt="image5" src="../../_images/image76.png"/></p>
+</section>
+<section id="j6x-dvb-nor-flash-image">
+<h3 id="j6x-dvb-nor-flash-image"><span class="section-number">3.1.10.2. </span>J6X DVB Nor-flash Image<a class="headerlink" href="#j6x-dvb-nor-flash-image" title="Link to this heading">¶</a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">BOOT_MODE</span><span class="o">=</span><span class="s2">"nor"</span>
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+</section>
+<section id="j6x-dvb-hyper-flash-image">
+<h3 id="j6x-dvb-hyper-flash-image"><span class="section-number">3.1.10.3. </span>J6X DVB Hyper-flash Image<a class="headerlink" href="#j6x-dvb-hyper-flash-image" title="Link to this heading">¶</a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">BOOT_MODE</span><span class="o">=</span><span class="s2">"hyper"</span>
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+</section>
+<section id="j6x-dvb-custom-app-compilation">
+<h3 id="j6x-dvb-custom-app-compilation"><span class="section-number">3.1.10.4. </span>J6X DVB Custom App Compilation<a class="headerlink" href="#j6x-dvb-custom-app-compilation" title="Link to this heading">¶</a></h3>
+<p>The customer needs to create a directory in the root of the source code to store the compiled program, such as the vendor directory, and then take the compilation and packaging steps, as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_APP_DIR</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">TOPDIR</span><span class="si">}</span><span class="s2">/vendor"</span>
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+</section>
+<section id="rt-non-rt-version-compilation">
+<h3 id="rt-non-rt-version-compilation"><span class="section-number">3.1.10.5. </span>RT &amp; Non-RT Version Compilation<a class="headerlink" href="#rt-non-rt-version-compilation" title="Link to this heading">¶</a></h3>
+<p>Platform_sdk supports RT and non-RT compilation, with the environment variable ENABLE_RT_PATCH as the switch, setting to true to enable RT and false to disable RT. BY default, RT is enabled (you can confirm it by the value of ENABLE_RT_PATCH). The compilation with RT disabled is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">ENABLE_RT_PATCH</span><span class="o">=</span><span class="nb">false</span>
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+</section>
+<section id="compile-time-option-to-choose-whether-to-build-middleware">
+<h3 id="compile-time-option-to-choose-whether-to-build-middleware"><span class="section-number">3.1.10.6. </span>Compile-time option to choose whether to build middleware<a class="headerlink" href="#compile-time-option-to-choose-whether-to-build-middleware" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>bsp
+- Include bsp, platform_samples, partial algorithm_samples,
+- The corresponding XML remains unchanged, and it is “default.xml”.</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>all<span class="w">    </span><span class="c1"># Compile the content to remain consistent with the original</span>
+
+./build.sh<span class="w"> </span>bsp<span class="w">    </span><span class="c1"># Compile the content to remain consistent with the original</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>full
+- Based on the bsp layer foundation, include middleware, middleware_samples, algorithm_samples, solution_samples, ai-toolchain, din.
+- The corresponding XML is “full.xml”.</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>all<span class="w">    </span><span class="c1"># Compile the content as follows: bsp, middleware, all samples</span>
+
+./build.sh<span class="w"> </span>bsp<span class="w">    </span><span class="c1"># Compile the content same as bsp</span>
+</pre></div>
+</div>
+</section>
+<section id="add-version-at-compilation">
+<h3 id="add-version-at-compilation"><span class="section-number">3.1.10.7. </span>Add Version at Compilation<a class="headerlink" href="#add-version-at-compilation" title="Link to this heading">¶</a></h3>
+<p>When compiling, to make it easier to trace the code on the board, you can specify the version information and compile as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">IMAGE_VERSION</span><span class="o">=</span>xx_20220815
+
+./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>This can be executed on the board. Run the following command to check:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@j6dvb:/#<span class="w"> </span>cat<span class="w"> </span>/etc/version
+
+xxx_20220815<span class="w"> </span>debug
+</pre></div>
+</div>
+</section>
+</section>
+<section id="compile-a-single-image-module-separately">
+<h2 id="compile-a-single-image-module-separately"><span class="section-number">3.1.11. </span>Compile a single image module separately.<a class="headerlink" href="#compile-a-single-image-module-separately" title="Link to this heading">¶</a></h2>
+<p>The individual module compilation produces an unsigned image, which needs to be signed before it can be flashed and used, otherwise the boot will fail.</p>
+<p>First set up the compilation environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="nv">selection</span><span class="o">=</span><span class="m">1</span>/2<span class="w"> </span><span class="c1"># horizon_j6series-debug_gcc9.64/horizon_j6series-release_gcc9.64</span>
+
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+</pre></div>
+</div>
+<section id="u-boot">
+<h3 id="u-boot"><span class="section-number">3.1.11.1. </span>U-Boot<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>uboot/
+
+./build.sh<span class="w"> </span>-o<span class="w"> </span>emmc/nor/hyper
+</pre></div>
+</div>
+</section>
+<section id="kernel">
+<span id="kernel-1"></span><h3 id="kernel"><span class="section-number">3.1.11.2. </span>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>module<span class="w"> </span>kernel
+</pre></div>
+</div>
+</section>
+<section id="mcore">
+<span id="mcore-1"></span><h3 id="mcore"><span class="section-number">3.1.11.3. </span>MCore<a class="headerlink" href="#mcore" title="Link to this heading">¶</a></h3>
+<p>Go to repo root/mcore and execute build.sh to get Mcore.bin and Mcore.elf.</p>
+<p>A successful compilation will prompt the following message:</p>
+<p><img alt="image6" src="../../_images/image104.png"/></p>
+</section>
+<section id="vdsp">
+<h3 id="vdsp"><span class="section-number">3.1.11.4. </span>VDSP<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h3>
+<p>After getting the VDSP firmware code:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp
+
+<span class="nb">source</span><span class="w"> </span>env.sh<span class="w">   </span><span class="c1"># After running the source command, there will be three input options: vdsp0/vdsp1, debug/release, and whether to include test cases</span>
+
+make<span class="w">            </span><span class="c1"># Compile libvdsp as a static library</span>
+
+<span class="nb">cd</span><span class="w"> </span>sample
+
+make<span class="w">            </span><span class="c1"># Compile the firmware image for libvdsp</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="image-signature-and-encryption">
+<h2 id="image-signature-and-encryption"><span class="section-number">3.1.12. </span>Image Signature and Encryption<a class="headerlink" href="#image-signature-and-encryption" title="Link to this heading">¶</a></h2>
+<p>This step assumes that all previous images have been compiled, and requires image signing before a usable image file can be generated.</p>
+<p>Execute the build.sh in the source code to encrypt and sign all the following image files:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>rootfs
+
+./build.sh<span class="w"> </span>part_img<span class="w"> </span>all
+
+./build.sh<span class="w"> </span>packages
+
+./build.sh<span class="w"> </span>otapackage
+</pre></div>
+</div>
+</section>
+<section id="build-output">
+<h2 id="build-output"><span class="section-number">3.1.13. </span>Build Output<a class="headerlink" href="#build-output" title="Link to this heading">¶</a></h2>
+<section id="image-output">
+<h3 id="image-output"><span class="section-number">3.1.13.1. </span>Image Output<a class="headerlink" href="#image-output" title="Link to this heading">¶</a></h3>
+<p>The following table lists the system images currently generated by the build compilation system:</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Image</strong></p></td>
+<td><p><strong>Partition</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>Image Location</strong></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>veeprom</p></td>
+<td><p>Stores OTA flag</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>gpt_main-secure.img</p></td>
+<td><p>binfo1</p>
+<p>binfo2</p>
+<p>binfo3</p>
+</td>
+<td><p>Horizon Boot Logo</p>
+<p>Run ./build.sh all</p>
+<p>command to generate</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>binfo-nor-secure.img</p></td>
+<td><p>binfo1</p>
+<p>binfo2</p>
+<p>binfo3</p>
+</td>
+<td><p>Horizon Boot Logo</p>
+<p>export BOOT_MODE=”nor”</p>
+<p>run ./build.sh all</p>
+<p>command to generate</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>binfo-hyper-secure.img</p></td>
+<td><p>binfo1</p>
+<p>binfo2</p>
+<p>binfo3</p>
+</td>
+<td><p>Horizon Boot Logo</p>
+<p>export BOOT_MODE=”hyper”</p>
+<p>run ./build.sh all</p>
+<p>command to generate</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>spl.img0.bin</p></td>
+<td><p>sbl</p>
+<p>sblbak0</p>
+<p>sblbak1</p>
+<p>sblbak2</p>
+</td>
+<td><p>Second-level bootloader</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddrc.img.bin</p></td>
+<td><p>ddrc_a</p>
+<p>ddrc_b</p>
+</td>
+<td><p>ddrc.img.bin is configuration</p>
+<p>code of DDR Controller</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>ddrp.img.bin</p></td>
+<td><p>ddrp_a</p>
+<p>ddrp_b</p>
+</td>
+<td><p>DDR controller parameter information</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>uboot.img.bin</p></td>
+<td><p>uboot_a</p>
+<p>uboot_b</p>
+</td>
+<td><p>Level 3 bootloader running in EL1 state,</p>
+<p>Download boot.img or recovery.img to</p>
+<p>DDR, launch kernel and ramdisk</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>bl31.img.bin</p></td>
+<td><p>bl31_a</p>
+<p>bl31_b</p>
+</td>
+<td><p>Arm trust environment firmware,</p>
+<p>Run in EL3 state, initialize arm, gic,</p>
+<p>and syscounter, handle security-related</p>
+<p>operations, manage power and clock,</p>
+<p>and other functions</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>mcore.img.bin</p></td>
+<td><p>mcore_a</p>
+<p>mcore_b</p>
+</td>
+<td><p>Signed image of mcore</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>misc</p></td>
+<td><p>Stores AB partition flags</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ubootenv</p></td>
+<td><p>Stores U-Boot environment variables</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>HB_APDP</p></td>
+<td><p>For internal debugging</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>veeprombak</p></td>
+<td><p>Stores IP and gateway</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>vbmeta.img</p></td>
+<td><p>vbmeta_a</p>
+<p>vbmeta_b</p>
+</td>
+<td><p>Signature image for system AVB</p>
+<p>boot verification</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>boot.img</p></td>
+<td><p>boot_a</p>
+<p>boot_b</p>
+</td>
+<td><p>Kernel image (image+dtb) and ramdisk</p>
+<p>(minimal rootfs) used in system</p>
+<p>normal mode</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>bpu_image.bin</p></td>
+<td><p>bpu_a</p>
+<p>bpu_b</p>
+</td>
+<td><p>BPU model file</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>system.img</p></td>
+<td><p>system_a</p>
+<p>system_b</p>
+</td>
+<td><p>System rootfs image, mounted when</p>
+<p>the ramdisk in boot.img is running</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>app.img</p></td>
+<td><p>app_a</p>
+<p>app_b</p>
+</td>
+<td><p>App partition image, which will be</p>
+<p>mounted to the app partition after</p>
+<p>system boot</p>
+</td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>userdata</p></td>
+<td><p>Stores user data</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>log</p></td>
+<td><p>Stores log files</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ota</p></td>
+<td><p>Stores OTA upgrade package</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>map</p></td>
+<td><p>Stores map-related data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>app_param</p></td>
+<td><p>Stores app running parameters</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="compilation-file-output">
+<h3 id="compilation-file-output"><span class="section-number">3.1.13.2. </span>Compilation File Output<a class="headerlink" href="#compilation-file-output" title="Link to this heading">¶</a></h3>
+<p>The current output directory of the compilation system built by ‘build’ is as follows:</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Directory Name</p></td>
+<td><p>Description of Use</p></td>
+<td><p>Directory Path</p></td>
+</tr>
+<tr class="row-even"><td><p>appuser</p></td>
+<td><p>Compile the necessary header files and libraries for the application</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/AppSDK/appuser</p></td>
+</tr>
+<tr class="row-odd"><td><p>toolchain</p></td>
+<td><p>Toolchain used for compilation</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/AppSDK/toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>downloadtools</p></td>
+<td><p>Tool used for flashing images</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/downloadtools</p></td>
+</tr>
+<tr class="row-odd"><td><p>packages</p></td>
+<td><p>Images Generated by Compilation</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/packages</p></td>
+</tr>
+<tr class="row-even"><td><p>symbols</p></td>
+<td><p>The version of the kernel module (KO) or dynamic library generated during compilation,
+which includes symbol tables and can be used for debugging</p></td>
+<td><p>out/debug-gcc_9.3-64/target/product/symbols</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="common-build-problems">
+<h2 id="common-build-problems"><span class="section-number">3.1.14. </span>Common build problems.<a class="headerlink" href="#common-build-problems" title="Link to this heading">¶</a></h2>
+<section id="make-ext4fs-tool-version-issue">
+<h3 id="make-ext4fs-tool-version-issue"><span class="section-number">3.1.14.1. </span>make_ext4fs tool version issue<a class="headerlink" href="#make-ext4fs-tool-version-issue" title="Link to this heading">¶</a></h3>
+<p>The following error is due to the current version of make_ext4fs not supporting SELinux. Please use the specified tool versions below.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>error:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>build<span class="w"> </span>/home/user.name/platform_sdk/out/debug-gcc_9.3-64/target/deploy/ext4/system.img<span class="w"> </span>from<span class="w"> </span>/home/user.name/platform_sdk/out/debug-gcc_9.3-64/target/deploy/system
+...
+error:<span class="w"> </span>build_directory_structure:<span class="w"> </span>can<span class="err">'</span>t<span class="w"> </span><span class="nb">set</span><span class="w"> </span>android<span class="w"> </span>permissions<span class="w"> </span>-<span class="w"> </span>built<span class="w"> </span>without<span class="w"> </span>android<span class="w"> </span>support
+...
+failed<span class="w"> </span>to<span class="w"> </span>open<span class="w"> </span>/home/user.name/platform_sdk/out/debug-gcc_9.3-64/target/deploy/ext4/system.img
+Could<span class="w"> </span>not<span class="w"> </span>build<span class="w"> </span>verity<span class="w"> </span>tree!<span class="w"> </span>Error:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>open<span class="w"> </span>/home/user.name/platform_sdk/out/debug-gcc_9.3-64/target/deploy/ext4/system.img
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>git://git.launchpad.net/ubuntu/+source/android-tools
+<span class="nb">cd</span><span class="w"> </span>android-tools
+git<span class="w"> </span>checkout<span class="w"> </span>applied/5.1.1.r38-1.1
+<span class="nv">android_arch</span><span class="o">=</span><span class="s2">"linux-x86"</span><span class="w"> </span>make<span class="w"> </span>-s<span class="w"> </span>-j8<span class="w"> </span>-f<span class="w"> </span>debian/makefiles/ext4_utils.mk
+</pre></div>
+</div>
+</section>
+<section id="pyopenssl-tool-version-issue">
+<h3 id="pyopenssl-tool-version-issue"><span class="section-number">3.1.14.2. </span>pyOpenSSL tool version issue<a class="headerlink" href="#pyopenssl-tool-version-issue" title="Link to this heading">¶</a></h3>
+<p>The following error is because pyOpenSSL is currently missing or the version of pyOpenSSL being used conflicts with other packages.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uboot/drivers/hobot/Makefile:10:<span class="w"> </span>***<span class="w"> </span><span class="s2">"[error]: There is no RSA_PUB_HASH in enviroment"</span>。<span class="w"> </span>Stop。
+
+AttributeError:<span class="w"> </span>module<span class="w"> </span><span class="s1">'lib'</span><span class="w"> </span>has<span class="w"> </span>no<span class="w"> </span>attribute<span class="w"> </span><span class="s1">'OpenSSL_add_all_algorithms'</span>
+</pre></div>
+</div>
+<p>Install the following versions of packages to resolve it.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pip3 install pyOpenSSL==23.1.1
+</pre></div>
+</div>
+</section>
+<section id="docker-permission-issue">
+<h3 id="docker-permission-issue"><span class="section-number">3.1.14.3. </span>Docker permission issue<a class="headerlink" href="#docker-permission-issue" title="Link to this heading">¶</a></h3>
+<p>If you encounter a lack of permission to connect to the Docker daemon, execute the following command to modify the permissions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">666</span><span class="w"> </span>/var/run/docker.sock
+</pre></div>
+</div>
+<p>If you encounter Docker compilation errors or face file access permission issues after a Ctrl+C, please execute the following command to restore permissions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>docker<span class="w"> </span>sys<span class="w"> </span>ls
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="3. Building and Image Generation"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3. </span>Building and Image Generation </span>
+              </div>
+            </a>
+          
+          
+            <a href="../download/index.html" title="4. Flashing Solutions"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>Flashing Solutions </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Jul 17, 2025.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

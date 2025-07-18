@@ -1,0 +1,7 @@
+Board ID Definition and Adaptation
+**********************************************************
+
+The <board id> in J6X is mainly used to distinguish different hardware form factors. Each distinct type of board must have a unique <board id> associated with it. The <board id> consists of two hexadecimal digits, ranging from <0x00> to <0xff>. The board ID is converted into voltage values sampled through two ADC channels of the J6X SoC.
+
+Before designing a new board in the J6X series, it is necessary to contact Horizon to apply for a unique <board id>, and design the corresponding board based on this ID.
+

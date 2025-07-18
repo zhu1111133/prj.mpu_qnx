@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>10.2. Introduction to Software Used by Time Sync</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="10.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
+    <link rel="prev" title="10.1. Abbreviations and Terminology" href="j6_sysdev_timesync_abbreviation_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 10.2. Introduction to Software Used by Time Sync </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.0" href="">v0.5.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">10. </span>Time Sync Solutions</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">8. ETH Production Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">10. Time Sync Solutions</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_timesync_abbreviation_en.html" class="md-nav__link">10.1. Abbreviations and Terminology</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.2. Introduction to Software Used by Time Sync </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">10.2. Introduction to Software Used by Time Sync</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">10.2. Introduction to Software Used by Time Sync</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#linux-ptp" class="md-nav__link">10.2.1. Linux PTP</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#functions" class="md-nav__link">10.2.1.1. Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#using-ptp4l" class="md-nav__link">10.2.1.2. Using PTP4L</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">10.2.1.2.1. Command Line Parameters</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#using-configuration-files" class="md-nav__link">10.2.1.3. Using Configuration Files</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">10.2.1.3.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#automotive-configuration-example" class="md-nav__link">10.2.1.3.2. Automotive Configuration Example</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#using-phc2sys" class="md-nav__link">10.2.1.4. Using Phc2sys</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hobot-timesync-service" class="md-nav__link">10.2.2. Hobot Timesync Service</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.2.2.1. Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#usage" class="md-nav__link">10.2.2.2. Usage</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#linux-ptp" class="md-nav__link">10.2.1. Linux PTP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hobot-timesync-service" class="md-nav__link">10.2.2. Hobot Timesync Service</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_global_time_en.html" class="md-nav__link">10.3. Global Time Source Configurations</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_mcu_timesync_en.html" class="md-nav__link">10.4. MCU Time Synchronization</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_pps_en.html" class="md-nav__link">10.5. PPS Descriptions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_timesync_solution_en.html" class="md-nav__link">10.6. Overall Time Synchronization Solution</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">11. exposure_sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">12. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">13. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">14. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">15. Board ID</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">10.2. Introduction to Software Used by Time Sync</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#linux-ptp" class="md-nav__link">10.2.1. Linux PTP</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#functions" class="md-nav__link">10.2.1.1. Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#using-ptp4l" class="md-nav__link">10.2.1.2. Using PTP4L</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">10.2.1.2.1. Command Line Parameters</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#using-configuration-files" class="md-nav__link">10.2.1.3. Using Configuration Files</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">10.2.1.3.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#automotive-configuration-example" class="md-nav__link">10.2.1.3.2. Automotive Configuration Example</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#using-phc2sys" class="md-nav__link">10.2.1.4. Using Phc2sys</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hobot-timesync-service" class="md-nav__link">10.2.2. Hobot Timesync Service</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.2.2.1. Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#usage" class="md-nav__link">10.2.2.2. Usage</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="introduction-to-software-used-by-time-sync">
+<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root"><span class="section-number">10.2. </span>Introduction to Software Used by Time Sync<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="linux-ptp">
+<h2 id="linux-ptp"><span class="section-number">10.2.1. </span>Linux PTP<a class="headerlink" href="#linux-ptp" title="Link to this heading">¶</a></h2>
+<section id="functions">
+<h3 id="functions"><span class="section-number">10.2.1.1. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h3>
+<p>The software has two programs: <em>ptp4l</em> and <em>phc2sys</em>. Use these two programs together to
+get the time from the master and sync the PHC time, RTC time, and Linux system time of
+J6X.</p>
+</section>
+<section id="using-ptp4l">
+<h3 id="using-ptp4l"><span class="section-number">10.2.1.2. </span>Using PTP4L<a class="headerlink" href="#using-ptp4l" title="Link to this heading">¶</a></h3>
+<section id="command-line-parameters">
+<h4 id="command-line-parameters"><span class="section-number">10.2.1.2.1. </span>Command Line Parameters<a class="headerlink" href="#command-line-parameters" title="Link to this heading">¶</a></h4>
+<p><em>Ptp4l</em> supports gPTP function and can be used as either master or slave. If used as
+slave, it can get time from the master and sync the PHC time and RTC time of J6X.</p>
+<p>You can view the help information by using <code class="docutils literal notranslate"><span class="pre">ptp4l</span> <span class="pre">-h</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>ptp4l<span class="w"> </span>-h
+
+usage:<span class="w"> </span>ptp4l<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+
+<span class="w"> </span>Delay<span class="w"> </span>Mechanism
+
+<span class="w"> </span>-A<span class="w">        </span>Auto,<span class="w"> </span>starting<span class="w"> </span>with<span class="w"> </span>E2E
+<span class="w"> </span>-E<span class="w">        </span>E2E,<span class="w"> </span>delay<span class="w"> </span>request-response<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-P<span class="w">        </span>P2P,<span class="w"> </span>peer<span class="w"> </span>delay<span class="w"> </span>mechanism
+
+<span class="w"> </span>Network<span class="w"> </span>Transport
+
+<span class="w"> </span>-2<span class="w">        </span>IEEE<span class="w"> </span><span class="m">802</span>.3
+<span class="w"> </span>-4<span class="w">        </span>UDP<span class="w"> </span>IPV4<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-6<span class="w">        </span>UDP<span class="w"> </span>IPV6
+
+<span class="w"> </span>Time<span class="w"> </span>Stamping
+
+<span class="w"> </span>-H<span class="w">        </span>HARDWARE<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-S<span class="w">        </span>SOFTWARE
+<span class="w"> </span>-L<span class="w">        </span>LEGACY<span class="w"> </span>HW
+
+<span class="w"> </span>Other<span class="w"> </span>Options
+
+<span class="w"> </span>-f<span class="w"> </span><span class="o">[</span>file<span class="o">]</span><span class="w"> </span>Read<span class="w"> </span>configuration<span class="w"> </span>from<span class="w"> </span><span class="s1">'file'</span>
+<span class="w"> </span>-i<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">  </span>Interface<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use,<span class="w"> </span><span class="k">for</span><span class="w"> </span>example<span class="w"> </span><span class="s1">'eth0'</span>
+<span class="w">           </span><span class="o">(</span>may<span class="w"> </span>be<span class="w"> </span>specified<span class="w"> </span>multiple<span class="w"> </span><span class="nb">times</span><span class="o">)</span>
+<span class="w"> </span>-p<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">  </span>Clock<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use,<span class="w"> </span>default<span class="w"> </span>auto
+<span class="w">           </span><span class="o">(</span>ignored<span class="w"> </span><span class="k">for</span><span class="w"> </span>SOFTWARE/LEGACY<span class="w"> </span>HW<span class="w"> </span><span class="nb">time</span><span class="w"> </span>stamping<span class="o">)</span>
+<span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>pps<span class="w"> </span>dev<span class="o">]</span><span class="w">  </span>Eth<span class="w"> </span>pps<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use
+<span class="w"> </span>-s<span class="w">        </span>Slave<span class="w"> </span>only<span class="w"> </span>mode<span class="w"> </span><span class="o">(</span>overrides<span class="w"> </span>configuration<span class="w"> </span>file<span class="o">)</span>
+<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">  </span>Set<span class="w"> </span>the<span class="w"> </span>logging<span class="w"> </span>level<span class="w"> </span>to<span class="w"> </span><span class="s1">'num'</span>
+<span class="w"> </span>-m<span class="w">        </span>Print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>stdout
+<span class="w"> </span>-q<span class="w">        </span>Do<span class="w"> </span>not<span class="w"> </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>syslog
+<span class="w"> </span>-v<span class="w">        </span>Print<span class="w"> </span>the<span class="w"> </span>software<span class="w"> </span>version<span class="w"> </span>and<span class="w"> </span>exits
+<span class="w"> </span>-h<span class="w">        </span>Print<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exits
+</pre></div>
+</div>
+</section>
+</section>
+<section id="using-configuration-files">
+<h3 id="using-configuration-files"><span class="section-number">10.2.1.3. </span>Using Configuration Files<a class="headerlink" href="#using-configuration-files" title="Link to this heading">¶</a></h3>
+<section id="overview">
+<h4 id="overview"><span class="section-number">10.2.1.3.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h4>
+<p>You can specify the configuration file for <em>ptp4l</em> by using the <em>-f</em> option.</p>
+<p>The configuration file is divided by sectors, where empty lines and lines starting with
+# will be ignored.</p>
+<p>There are three sector types:</p>
+<ol class="arabic simple">
+<li><p>[global]: Used to configure options such as <em>program</em>, <em>clock</em>, and the default <em>port</em>
+option.</p></li>
+<li><p>The port sector uses the name of the configured network port, such as [eth0], whose
+settings will override the default port settings in [global]. The port sector can be
+empty, which is to specify the network port only, so that the <em>-i</em> option is not
+necessary in the command line.</p></li>
+<li><p>[unicast_master_table]: Configures the unicast table.</p></li>
+</ol>
+<p>For configuration file details, refer to:
+<a class="reference external" href="https://linuxptp.nwtime.org/documentation/ptp4l/">https://linuxptp.nwtime.org/documentation/ptp4l/</a>.</p>
+</section>
+<section id="automotive-configuration-example">
+<h4 id="automotive-configuration-example"><span class="section-number">10.2.1.3.2. </span>Automotive Configuration Example<a class="headerlink" href="#automotive-configuration-example" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">automotive-master.cfg</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Automotive configuration example for masters containing attributes different</span>
+<span class="c1"># from the defaults. See the file default.cfg for a complete list of available</span>
+<span class="c1"># options.</span>
+<span class="c1">#</span>
+<span class="o">[</span>global<span class="o">]</span>
+<span class="c1"># Options carried over from gPTP.</span>
+gmCapable<span class="w">       </span><span class="m">1</span>
+priority1<span class="w">       </span><span class="m">248</span>
+priority2<span class="w">       </span><span class="m">248</span>
+logSyncInterval<span class="w">     </span>-3
+syncReceiptTimeout<span class="w">  </span><span class="m">3</span>
+neighborPropDelayThresh<span class="w"> </span><span class="m">800</span>
+min_neighbor_prop_delay<span class="w"> </span>-20000000
+assume_two_step<span class="w">     </span><span class="m">1</span>
+path_trace_enabled<span class="w">  </span><span class="m">1</span>
+follow_up_info<span class="w">      </span><span class="m">1</span>
+transportSpecific<span class="w">   </span>0x1
+ptp_dst_mac<span class="w">     </span><span class="m">01</span>:80:C2:00:00:0E
+network_transport<span class="w">   </span>L2
+delay_mechanism<span class="w">     </span>P2P
+<span class="c1">#</span>
+<span class="c1"># Automotive configuration specific options</span>
+<span class="c1">#</span>
+BMCA<span class="w">            </span>noop
+masterOnly<span class="w">      </span><span class="m">1</span>
+inhibit_announce<span class="w">    </span><span class="m">1</span>
+asCapable<span class="w">               </span><span class="nb">true</span>
+inhibit_delay_req<span class="w">       </span><span class="m">1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">automotive-slave.cfg</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Automotive configuration example for slaves containing attributes different</span>
+<span class="c1"># from the defaults. See the file default.cfg for a complete list of available</span>
+<span class="c1"># options.</span>
+<span class="c1">#</span>
+<span class="o">[</span>global<span class="o">]</span>
+<span class="c1">#</span>
+<span class="c1"># Options carried over from gPTP.</span>
+<span class="c1">#</span>
+gmCapable<span class="w">       </span><span class="m">1</span>
+priority1<span class="w">       </span><span class="m">248</span>
+priority2<span class="w">       </span><span class="m">248</span>
+logSyncInterval<span class="w">     </span>-3
+syncReceiptTimeout<span class="w">  </span><span class="m">3</span>
+neighborPropDelayThresh<span class="w"> </span><span class="m">800</span>
+min_neighbor_prop_delay<span class="w"> </span>-20000000
+assume_two_step<span class="w">     </span><span class="m">1</span>
+path_trace_enabled<span class="w">  </span><span class="m">1</span>
+follow_up_info<span class="w">      </span><span class="m">1</span>
+transportSpecific<span class="w">   </span>0x1
+ptp_dst_mac<span class="w">     </span><span class="m">01</span>:80:C2:00:00:0E
+network_transport<span class="w">   </span>L2
+delay_mechanism<span class="w">     </span>P2P
+<span class="c1">#</span>
+<span class="c1"># Automotive Profile specific options</span>
+<span class="c1">#</span>
+BMCA<span class="w">            </span>noop
+slaveOnly<span class="w">       </span><span class="m">1</span>
+inhibit_announce<span class="w">    </span><span class="m">1</span>
+asCapable<span class="w">               </span><span class="nb">true</span>
+ignore_source_id<span class="w">    </span><span class="m">1</span>
+<span class="c1"># Required to quickly correct Time Jumps in master</span>
+step_threshold<span class="w">          </span><span class="m">1</span>
+operLogSyncInterval<span class="w">     </span><span class="m">0</span>
+operLogPdelayReqInterval<span class="w"> </span><span class="m">2</span>
+msg_interval_request<span class="w">     </span><span class="m">1</span>
+servo_offset_threshold<span class="w">   </span><span class="m">30</span>
+servo_num_offset_values<span class="w">  </span><span class="m">10</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="using-phc2sys">
+<h3 id="using-phc2sys"><span class="section-number">10.2.1.4. </span>Using Phc2sys<a class="headerlink" href="#using-phc2sys" title="Link to this heading">¶</a></h3>
+<p>After <em>phc2sys</em> is run, you can set the Linux system time to the PHC time of J6X.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">phc2sys</span> <span class="pre">--h</span></code> for help:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>phc2sys<span class="w"> </span>-h
+
+usage:<span class="w"> </span>phc2sys<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+
+
+<span class="w"> </span>automatic<span class="w"> </span>configuration:
+<span class="w"> </span>-a<span class="w">             </span>turn<span class="w"> </span>on<span class="w"> </span>autoconfiguration
+<span class="w"> </span>-r<span class="w">             </span>synchronize<span class="w"> </span>system<span class="w"> </span><span class="o">(</span>realtime<span class="o">)</span><span class="w"> </span>clock
+<span class="w">                </span>repeat<span class="w"> </span>-r<span class="w"> </span>to<span class="w"> </span>consider<span class="w"> </span>it<span class="w"> </span>also<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="nb">source</span>
+<span class="w"> </span>manual<span class="w"> </span>configuration:
+<span class="w"> </span>-c<span class="w"> </span><span class="o">[</span>dev<span class="p">|</span>name<span class="o">]</span><span class="w">  </span>slave<span class="w"> </span>clock<span class="w"> </span><span class="o">(</span>CLOCK_REALTIME<span class="o">)</span>
+<span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">       </span>master<span class="w"> </span>PPS<span class="w"> </span>device
+<span class="w"> </span>-s<span class="w"> </span><span class="o">[</span>dev<span class="p">|</span>name<span class="o">]</span><span class="w">  </span>master<span class="w"> </span>clock
+<span class="w"> </span>-O<span class="w"> </span><span class="o">[</span>offset<span class="o">]</span><span class="w">    </span>slave-master<span class="w"> </span><span class="nb">time</span><span class="w"> </span>offset<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-w<span class="w">             </span><span class="nb">wait</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>ptp4l
+<span class="w"> </span>common<span class="w"> </span>options:
+<span class="w"> </span>-f<span class="w"> </span><span class="o">[</span>file<span class="o">]</span><span class="w">      </span>configuration<span class="w"> </span>file
+<span class="w"> </span>-E<span class="w"> </span><span class="o">[</span>pi<span class="p">|</span>linreg<span class="o">]</span><span class="w"> </span>clock<span class="w"> </span>servo<span class="w"> </span><span class="o">(</span>pi<span class="o">)</span>
+<span class="w"> </span>-P<span class="w"> </span><span class="o">[</span>kp<span class="o">]</span><span class="w">        </span>proportional<span class="w"> </span>constant<span class="w"> </span><span class="o">(</span><span class="m">0</span>.7<span class="o">)</span>
+<span class="w"> </span>-I<span class="w"> </span><span class="o">[</span>ki<span class="o">]</span><span class="w">        </span>integration<span class="w"> </span>constant<span class="w"> </span><span class="o">(</span><span class="m">0</span>.3<span class="o">)</span>
+<span class="w"> </span>-S<span class="w"> </span><span class="o">[</span>step<span class="o">]</span><span class="w">      </span>step<span class="w"> </span>threshold<span class="w"> </span><span class="o">(</span>disabled<span class="o">)</span>
+<span class="w"> </span>-F<span class="w"> </span><span class="o">[</span>step<span class="o">]</span><span class="w">      </span>step<span class="w"> </span>threshold<span class="w"> </span>only<span class="w"> </span>on<span class="w"> </span>start<span class="w"> </span><span class="o">(</span><span class="m">0</span>.00002<span class="o">)</span>
+<span class="w"> </span>-R<span class="w"> </span><span class="o">[</span>rate<span class="o">]</span><span class="w">      </span>slave<span class="w"> </span>clock<span class="w"> </span>update<span class="w"> </span>rate<span class="w"> </span><span class="k">in</span><span class="w"> </span>HZ<span class="w"> </span><span class="o">(</span><span class="m">1</span>.0<span class="o">)</span>
+<span class="w"> </span>-N<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>number<span class="w"> </span>of<span class="w"> </span>master<span class="w"> </span>clock<span class="w"> </span>readings<span class="w"> </span>per<span class="w"> </span>update<span class="w"> </span><span class="o">(</span><span class="m">5</span><span class="o">)</span>
+<span class="w"> </span>-L<span class="w"> </span><span class="o">[</span>limit<span class="o">]</span><span class="w">     </span>sanity<span class="w"> </span>frequency<span class="w"> </span>limit<span class="w"> </span><span class="k">in</span><span class="w"> </span>ppb<span class="w"> </span><span class="o">(</span><span class="m">200000000</span><span class="o">)</span>
+<span class="w"> </span>-M<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>NTP<span class="w"> </span>SHM<span class="w"> </span>segment<span class="w"> </span>number<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-u<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>number<span class="w"> </span>of<span class="w"> </span>clock<span class="w"> </span>updates<span class="w"> </span><span class="k">in</span><span class="w"> </span>summary<span class="w"> </span>stats<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-n<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>domain<span class="w"> </span>number<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-x<span class="w">             </span>apply<span class="w"> </span>leap<span class="w"> </span>seconds<span class="w"> </span>by<span class="w"> </span>servo<span class="w"> </span>instead<span class="w"> </span>of<span class="w"> </span>kernel
+<span class="w"> </span>-z<span class="w"> </span><span class="o">[</span>path<span class="o">]</span><span class="w">      </span>server<span class="w"> </span>address<span class="w"> </span><span class="k">for</span><span class="w"> </span>UDS<span class="w"> </span><span class="o">(</span>/var/run/ptp4l<span class="o">)</span>
+<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span><span class="nb">set</span><span class="w"> </span>the<span class="w"> </span>logging<span class="w"> </span>level<span class="w"> </span>to<span class="w"> </span><span class="s1">'num'</span><span class="w"> </span><span class="o">(</span><span class="m">6</span><span class="o">)</span>
+<span class="w"> </span>-t<span class="w"> </span><span class="o">[</span>tag<span class="o">]</span><span class="w">       </span>add<span class="w"> </span>tag<span class="w"> </span>to<span class="w"> </span>log<span class="w"> </span>messages
+<span class="w"> </span>-m<span class="w">             </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>stdout
+<span class="w"> </span>-q<span class="w">             </span><span class="k">do</span><span class="w"> </span>not<span class="w"> </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>syslog
+<span class="w"> </span>-v<span class="w">             </span>prints<span class="w"> </span>the<span class="w"> </span>software<span class="w"> </span>version<span class="w"> </span>and<span class="w"> </span>exits
+<span class="w"> </span>-h<span class="w">             </span>prints<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exits
+</pre></div>
+</div>
+</section>
+</section>
+<section id="hobot-timesync-service">
+<h2 id="hobot-timesync-service"><span class="section-number">10.2.2. </span>Hobot Timesync Service<a class="headerlink" href="#hobot-timesync-service" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h3 id="id1"><span class="section-number">10.2.2.1. </span>Functions<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Support getting time from the GPSD, synchronize the PHC time and the RTC time.</p></li>
+<li><p>Support getting time from CAN or SPI service, synchronize the PHC time and the RTC
+time.</p></li>
+<li><p>Supports sending the time difference between the system time and the time source
+(e.g., time obtained from the GPSD) to <em>chronyd</em> in sockets <em>chronyd</em> will adjust the
+system time according to the time difference.</p></li>
+</ol>
+</section>
+<section id="usage">
+<h3 id="usage"><span class="section-number">10.2.2.2. </span>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h3>
+<p>View help information:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>timesync<span class="w"> </span>-h
+
+usage:<span class="w"> </span>timesync<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+
+<span class="w"> </span>PPS<span class="w"> </span>Select
+<span class="w">   </span>-P<span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">2</span>&gt;
+<span class="w">     </span><span class="m">0</span>:<span class="w">                 </span>GPS-PPS<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w">     </span><span class="m">1</span>:<span class="w">                 </span>AP-PPS
+<span class="w">     </span><span class="m">2</span>:<span class="w">                 </span>LiDAR-PPS
+<span class="w"> </span>Time<span class="w"> </span>Source<span class="w"> </span>Select
+<span class="w">   </span>-G:<span class="w">                  </span>Time<span class="w"> </span>from<span class="w"> </span>GPSD<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w">   </span>-S:<span class="w">                  </span>Time<span class="w"> </span>from<span class="w"> </span>SPI<span class="w"> </span>service
+<span class="w">   </span>-C<span class="o">[</span><span class="m">0</span>~3<span class="o">]</span>:<span class="w">             </span>Time<span class="w"> </span>from<span class="w"> </span>CAN<span class="w"> </span><span class="o">(</span>default<span class="w"> </span>CAN0<span class="o">)</span>
+<span class="w"> </span>RTC<span class="w"> </span><span class="nb">set</span>
+<span class="w">   </span>-f<span class="w"> </span>&lt;<span class="m">32000</span><span class="w"> </span><span class="m">32768</span>&gt;<span class="w">     </span>RTC<span class="w"> </span>frequency<span class="w"> </span>set,<span class="w"> </span>defaults<span class="w"> </span>to<span class="w"> </span><span class="m">32000</span>
+<span class="w">   </span>-r<span class="w"> </span>&lt;rtc<span class="w"> </span>dev<span class="w"> </span>path&gt;<span class="w">    </span>Set<span class="w"> </span>RTC<span class="w"> </span>path,<span class="w"> </span>defaults<span class="w"> </span>to<span class="w"> </span>/dev/rtc0
+<span class="w"> </span>ETH<span class="w"> </span><span class="k">select</span>
+<span class="w">   </span>-e<span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">1</span>&gt;<span class="w">             </span><span class="m">0</span>:<span class="w"> </span>eth0,ptp0,<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>eth1,ptp1,<span class="w"> </span>defaults<span class="w"> </span>to<span class="w"> </span>eth0<span class="w"> </span>and<span class="w"> </span>ptp0
+<span class="w"> </span>Other<span class="w"> </span>options
+<span class="w">   </span>-n<span class="w">                   </span>Do<span class="w"> </span>not<span class="w"> </span>go<span class="w"> </span>background
+<span class="w">   </span>-l<span class="w"> </span>&lt;log<span class="w"> </span>file<span class="w"> </span>path&gt;<span class="w">   </span>Log<span class="w"> </span>file<span class="w"> </span>path<span class="w"> </span><span class="o">(</span>default:NULL<span class="o">)</span>
+<span class="w">   </span>-L<span class="w"> </span>&lt;<span class="m">1</span>~4<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">11</span>~14&gt;<span class="w">     </span>Log<span class="w"> </span>level<span class="w"> </span><span class="o">(</span>default:1<span class="o">)</span>
+<span class="w">   </span>-h<span class="w">                   </span>Help<span class="w"> </span>message
+</pre></div>
+</div>
+<p>-P: Selects the PPS device, default to <em>gps_pps</em>.</p>
+<p>-G: Gets timestamps from the GPSD.</p>
+<p>-S: Gets timestamps from the <em>spi_service</em> program. Suitable for MCU time sync, where MCU
+sends timestamps to J6X via SPI. It needs to launch <em>spi_service</em> to receive timestamps
+from the MCU, then <em>spi_service</em> passes timestamps to timesync program using the shared
+memory. This option requires the support of both MCU and <em>spi_service</em>.</p>
+<p>-C: Gets timestamps from CAN. J6X has 4 CANs. You can choose to get timestamps from
+CAN0~CAN3. Suitable for MCU time sync, where the MCU will send timestamps to J6X
+through CAN.</p>
+<p>-f: Configures the clock frequency of the RTC. The default RTC clock frequency is 32000. If
+an external crystal of 32768Hz is used as the RTC clock, then you can configure the RTC clock
+frequency to 32768.</p>
+<p>-r: Specifies the path to the RTC device.</p>
+<p>-e: Configures which interface device to use. If <em>eth0</em> is selected, then the time of <em>ptp0</em> will be
+synchronized, and if <em>eth1</em> is selected, then the time of <em>ptp1</em> will be synchronized.</p>
+<p>-n: Disables <em>timesync</em> from running in the background.</p>
+<p>-l: Specifies the log file for <em>timesync</em>. By default, logs will not be outputted to file.</p>
+<p>-L: Sets the log level. For level 1~4, logs can be printed to <em>logcat</em>, while for level
+11~14, logs can be outputted to <em>stdout</em> or file.</p>
+<p>-h: Prints the help information.</p>
+<p><em>Timesync</em> log output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>System<span class="w"> </span>time:<span class="w"> </span><span class="nv">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1660030532</span>,nanosecond<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">998820128</span><span class="w"> </span>/*Linux<span class="w"> </span>system<span class="w"> </span><span class="nb">time</span><span class="w"> </span>when<span class="w"> </span>PPS<span class="w"> </span>interrupt<span class="w"> </span>arrives*/
+RTC<span class="w"> </span>time:<span class="w"> </span><span class="nv">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1660030533</span>,nanosecond<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>/*Time<span class="w"> </span>when<span class="w"> </span>PPS<span class="w"> </span>triggers<span class="w"> </span>RTC<span class="w"> </span>snapshot<span class="w"> </span>recording*/
+Raw<span class="w"> </span>ref<span class="w"> </span>time:<span class="w"> </span><span class="nv">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1660030533</span>,<span class="w"> </span><span class="nv">nanosecond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">300000000</span><span class="w"> </span>/*Time<span class="w"> </span>obtained<span class="w"> </span>from<span class="w"> </span><span class="nb">time</span><span class="w"> </span>source*/
+Cooked<span class="w"> </span>ref<span class="w"> </span>time:<span class="w"> </span><span class="nv">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1660030533</span>,nanosecond<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>/*The<span class="w"> </span><span class="nb">time</span><span class="w"> </span>obtained<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>after<span class="w"> </span>processing.<span class="w"> </span>Only<span class="w"> </span>the<span class="w"> </span><span class="nb">time</span><span class="w"> </span>obtained<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>GPS<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>processed,<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>nanosecond<span class="w"> </span>part<span class="w"> </span>removed.*/
+Ref_sys_delta:<span class="w"> </span><span class="nv">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,nanosecond<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1179872</span><span class="w"> </span>/*Difference<span class="w"> </span>between<span class="w"> </span>system<span class="w"> </span><span class="nb">time</span><span class="w"> </span>and<span class="w"> </span><span class="nb">time</span><span class="w"> </span>source*/
+<span class="nv">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="w"> </span><span class="nv">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>/RTC_FREQ<span class="o">)</span><span class="w"> </span>/*Difference<span class="w"> </span>between<span class="w"> </span>RTC<span class="w"> </span><span class="nb">time</span><span class="w"> </span>and<span class="w"> </span><span class="nb">time</span><span class="w"> </span>source*/
+PHC<span class="w"> </span>time:<span class="w"> </span>1660030532s.999989860ns<span class="w"> </span>/*Time<span class="w"> </span>when<span class="w"> </span>PPS<span class="w"> </span>triggers<span class="w"> </span>PHC<span class="w"> </span>snapshot<span class="w"> </span>recording*/
+UTC_PHC_offset<span class="w"> </span><span class="m">10140</span><span class="w"> </span>ns<span class="w"> </span>/*Difference<span class="w"> </span>between<span class="w"> </span>PHC<span class="w"> </span><span class="nb">time</span><span class="w"> </span>and<span class="w"> </span><span class="nb">time</span><span class="w"> </span>source*/
+<span class="nb">set</span><span class="w"> </span>rtc:<span class="w"> </span><span class="m">1660030534</span>.62500.<span class="w"> </span>/*Time<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>RTC<span class="w"> </span>given<span class="w"> </span>register*/
+</pre></div>
+</div>
+<p>To view the information printed to <em>logcat</em>:</p>
+<p>First check to which file the <em>logcat</em> information is recorded:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># ps | grep logcat</span>
+<span class="m">1468</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">3416</span><span class="w"> </span>S<span class="w"> </span><span class="o">{</span>start_log<span class="o">}</span><span class="w"> </span>/bin/sh<span class="w"> </span>/etc/init.d/start_log<span class="w"> </span>logcat
+<span class="m">1499</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">4740</span><span class="w"> </span>S<span class="w"> </span>logcat<span class="w"> </span>-v<span class="w"> </span><span class="nb">time</span><span class="w"> </span>-f<span class="w"> </span>/log/usr/message<span class="w"> </span>-r2048<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
+<span class="m">1510</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">3416</span><span class="w"> </span>S<span class="w"> </span>grep<span class="w"> </span>logcat
+</pre></div>
+</div>
+<p>Check <em>/log/usr/message</em> to see the log output of <em>timesync</em>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># cat /log/usr/message | grep hobot_timesync</span>
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>ptp_path<span class="w"> </span>:/dev/ptp0
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>ptp_path<span class="w"> </span>:/dev/ptp0
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>rtc_path<span class="w"> </span>:/dev/rtc0
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>pps_path<span class="w"> </span>:/dev/pps2
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>eth_name<span class="w"> </span>:eth0
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>pps_source<span class="w"> </span>:GPS_PPS
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>ref_time_source:GPSD
+<span class="m">07</span>-14<span class="w"> </span><span class="m">17</span>:54:11.152<span class="w"> </span>I/hobot_timesync<span class="o">(</span><span class="w"> </span><span class="m">1501</span><span class="o">)</span>:<span class="w"> </span>rtc_freq<span class="w"> </span>:32000
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_timesync_abbreviation_en.html" title="10.1. Abbreviations and Terminology"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">10.1. </span>Abbreviations and Terminology </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_global_time_en.html" title="10.3. Global Time Source Configurations"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.3. </span>Global Time Source Configurations </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Jul 17, 2025.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

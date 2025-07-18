@@ -1,0 +1,10 @@
+LIST=STL
+STLLIST=aarch64 test_tool
+EXCLUDE_OBJS=watchdog.o run_stl_service.o
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

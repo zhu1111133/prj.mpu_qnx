@@ -1,0 +1,206 @@
+Integration Guide
+=====================================================================
+
+EB Configurations
+---------------------------------------------------------------------
+
+General Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Config Variant & Post Build Variant Used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:
+
+- Post Build Variant Used
+- VariantLinkTime
+
+* The following figure shows an example:
+
+.. image:: media_en/EB_01.png
+    :align: center
+
+GeneralConfiguration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_02.png
+    :align: center
+
+* UART Timeout Duration (0 -> 4294967295): Represents the range for UART timeout.
+* UART System Clk (0 -> 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation.
+* UART DMA Enable: Enables or disables DMA functionality, affecting whether DMA-related functions are compiled.
+* UART Enable User Mode Support: Enables user mode (reserved macro).
+* UART Multicore Support: Enables multicore support.
+* UART Development Error Detection: Enables error detection support.
+* Disable UART Runtime Error Detection: Disables runtime error detection.
+* Provide UART Versionlnfo Api: Specifies whether to provide the UART version API.
+* UART Callback Capability: Enables or disables callback functionality. 
+* UART Callback: Sets the name of the callback function.
+
+UartGlobalConfig
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* Use the default configurations. The following figure shows an example:
+
+.. image:: media_en/EB_03.png
+    :align: center
+
+UartEcucPartitionRef Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_04.png
+    :align: center
+
+* UartEcucPartitionRef: Partition-related, currently not a focus.
+
+UartChannel Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_05.png
+    :align: center
+
+* Name: UART configuration name.
+* UART Channel ID: Identifier for the UART channel.
+* UART Hardware channel: Represents the physical channel corresponding to a specific UART.
+* UART Stop Bit Number: Configures the stop bits.
+* UART World Length: Configures the data bit.
+* DesireBaudrate: Configures the baud rate.
+* UART Parity Type:  Configures parity.
+* UART Asynchronous Method: Selects between interrupt mode and DMA mode.
+
+PublishedInformation Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_06.png
+    :align: center
+
+* UART version information descriptions.
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+The initialization of general I/O pins is outside the scope of the UART driver and should be performed first by the PORT driver. Once the I/O initialization is complete, the UART driver can be used. The UART driver initialization function is `Uart_Init(…)`.
+
+Timing Diagrams
+---------------------------------------------------------------------
+The figures below illustrate the transfer timing for UART tasks.
+
+UART Task Timing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_07.png
+    :align: center
+
+Transfer Task Timing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_08.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
+
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| UART_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| UART_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| UART_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+| UART_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| UART_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| UART_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| UART_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| UART_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| UART_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| UART_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+.. _uart Multicore Support:
+
+Multicore Support
+---------------------------------------------------------------------
+
+Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The use of the UART module in multicore environments comes with the following restrictions: 
+
+* The initialization function must be called only once, initializing all UART channels.
+* A single UART channel can only be used on one core and cannot span across multiple cores.
+* Different UART channels can be used independently on different cores.
+* When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section `Uart Interrupt Core Binding` for details.
+* Currently, the UART module does not require multicore configuration through EB.
+
+UART Interrupt Core Binding
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The UART asynchronous mode is divided into interrupt mode and DMA mode.  
+The core binding methods for each are as follows: UART Asynchronous Interrupt Mode Core Binding and UART Asynchronous DMA Mode Core Binding.
+
+UART Asynchronous Interrupt Mode Core Binding
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example: 
+
+* If **Core1** uses **UART1**, bind `Uart1_Isr` to **Core1** in the OS configuration.
+* If **Core2** uses **UART2**, bind `Uart2_Isr` to **Core2** in the OS configuration.
+
+Then, integrate the corresponding UART interrupt processing function into the UART interrupt entry function: 
+
+.. code:: c
+
+    ISR(Uart1_Isr)
+    {
+      UART_Lld_IRQHandler(1);
+    }
+
+    ISR(Uart2_Isr)
+    {
+      UART_Lld_IRQHandler(2);
+    }
+
+At this point, the core binding for the UART asynchronous interrupt mode is complete. 
+
+Note: In the reference project, **UART0** is by default used as the shell and log interface and does not use asynchronous mode for access, so no interrupt is bound to a specific core. If required, refer to the description above for integration.
+
+
+UART Asynchronous DMA Mode Core Binding
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In DMA mode, all UART channels are fixed to use `pdmach0`. Thus, `pdmach0_isr` only needs to be bound to any core.
+
+Additionally, integrate the DMA interrupt processing function into the `pdmach0` interrupt handler: 
+
+
+.. code:: c
+
+    ISR(PDMA0_Ch0Isr)
+    {
+      Dma_Lld_PdmaISR();
+    }
+
+At this point, the core binding for the UART DMA interrupt mode is complete.
+
+
+Others
+---------------------------------------------------------------------
+None

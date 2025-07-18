@@ -1,0 +1,517 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E Fusa FCHM source tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+#include "hobot-j6e-regmap.dtsi"
+#include "include/uio_diag_id.h"
+/ {
+	soc {
+		l2_fchm: l2_fchm@safety {
+		     compatible = "hobot,l2_fchm";
+		     status = "okay";
+		};
+
+		l1_fchm: l1_fchm@safety {
+		     compatible = "hobot,l1_fchm";
+		     interrupts = <0 CPUSYS_FCHM_CORE_INTR IRQ_TYPE_LEVEL_HIGH>;
+		     vm_id = <ACORE_VM0>;
+		     selfcheck_intr_print = <0>;
+		     l1-fchm-base = <0x290e0000>;
+		     status = "okay";
+		};
+
+		diag_error_table: diag_error_table@safety {
+		     compatible = "hobot,diag_error_table";
+		     acore-fchmid-max = <23>;
+		     acore-errcode-max = <1200>;
+		     status = "okay";
+		};
+
+		//cmn_l2_fchm
+		cmnl2fchm: cmnl2fchm@0x2b020000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <1>;
+			fchm-name = "cmn_l2_fchm";
+			ex-num = <2>;
+			hw-num = <132>;
+			sw-num = <2>;
+			all-num = <136>;
+			ex-vid-base = <0x2b020000>;
+			ex-en-base = <0x2b020400>;
+			fchm-sw-assert = <0x2b020710>;
+			cf-code = <0x2b020700>;
+			ncf-code = <0x2b020704>;
+			cf-ctrl = <0x2b020708>;
+			ncf-ctrl = <0x2b02070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//video_l2_fchm
+		videol2fchm: videol2fchm@0x36060000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <2>;
+			fchm-name = "video_l2_fchm";
+			ex-num = <14>;
+			hw-num = <19>;
+			sw-num = <1>;
+			all-num = <34>;
+			ex-vid-base = <0x36060000>;
+			ex-en-base = <0x36060400>;
+			fchm-sw-assert = <0x36060710>;
+			cf-code = <0x36060700>;
+			ncf-code = <0x36060704>;
+			cf-ctrl = <0x36060708>;
+			ncf-ctrl = <0x3606070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//vdsp_l2_fchm
+		vdspl2fchm: vdspl2fchm@0x35040000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <3>;
+			fchm-name = "vdsp_l2_fchm";
+			ex-num = <2>;
+			hw-num = <26>;
+			sw-num = <1>;
+			all-num = <29>;
+			ex-vid-base = <0x35040000>;
+			ex-en-base = <0x35040400>;
+			fchm-sw-assert = <0x35040710>;
+			cf-code = <0x35040700>;
+			ncf-code = <0x35040704>;
+			cf-ctrl = <0x35040708>;
+			ncf-ctrl = <0x3504070c>;
+			sys-pass-offset = <0x3000>;
+			sys-ctrl-offset = <0x3004>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//media_bottom_l2_fchm
+		media_botl2fchm: media_botl2fchm@0x2a260000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <4>;
+			fchm-name = "media_bottom_l2_fchm";
+			ex-num = <2>;
+			hw-num = <113>;
+			sw-num = <1>;
+			all-num = <116>;
+			ex-vid-base = <0x2a260000>;
+			ex-en-base = <0x2a260400>;
+			fchm-sw-assert = <0x2a260710>;
+			cf-code = <0x2a260700>;
+			ncf-code = <0x2a260704>;
+			cf-ctrl = <0x2a260708>;
+			ncf-ctrl = <0x2a26070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//media_top_l2_fchm
+		media_topl2fchm: media_topl2fchm@0x29020000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <5>;
+			fchm-name = "media_top_l2_fchm";
+			ex-num = <2>;
+			hw-num = <169>;
+			sw-num = <1>;
+			all-num = <172>;
+			ex-vid-base = <0x29020000>;
+			ex-en-base = <0x29020400>;
+			fchm-sw-assert = <0x29020710>;
+			cf-code = <0x29020700>;
+			ncf-code = <0x29020704>;
+			cf-ctrl = <0x29020708>;
+			ncf-ctrl = <0x2902070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//peri_l2_fchm
+		peril2fchm: peril2fchm@0x39030000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <6>;
+			fchm-name = "peri_l2_fchm";
+			ex-num = <2>;
+			hw-num = <71>;
+			sw-num = <1>;
+			all-num = <74>;
+			ex-vid-base = <0x39030000>;
+			ex-en-base = <0x39030400>;
+			fchm-sw-assert = <0x39030710>;
+			cf-code = <0x39030700>;
+			ncf-code = <0x39030704>;
+			cf-ctrl = <0x39030708>;
+			ncf-ctrl = <0x3903070c>;
+			sys-pass-offset = <0x600>;
+			sys-ctrl-offset = <0x604>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//hsi_l2_fchm
+		hsil2fchm: hsil2fchm@0x33040000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <7>;
+			fchm-name = "hsi_l2_fchm";
+			ex-num = <2>;
+			hw-num = <176>;
+			sw-num = <1>;
+			all-num = <179>;
+			ex-vid-base = <0x33040000>;
+			ex-en-base = <0x33040400>;
+			fchm-sw-assert = <0x33040710>;
+			cf-code = <0x33040700>;
+			ncf-code = <0x33040704>;
+			cf-ctrl = <0x33040708>;
+			ncf-ctrl = <0x3304070c>;
+			sys-pass-offset = <0x1000>;
+			sys-ctrl-offset = <0x1004>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//gpu_l2_fchm
+		gpul2fchm: gpul2fchm@0x26c20000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <8>;
+			fchm-name = "gpu_l2_fchm";
+			ex-num = <2>;
+			hw-num = <22>;
+			sw-num = <1>;
+			all-num = <25>;
+			ex-vid-base = <0x26c20000>;
+			ex-en-base = <0x26c20400>;
+			fchm-sw-assert = <0x26c20710>;
+			cf-code = <0x26c20700>;
+			ncf-code = <0x26c20704>;
+			cf-ctrl = <0x26c20708>;
+			ncf-ctrl = <0x26c2070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <22>;
+			err2-bit = <23>;
+		};
+		//ddr2_l2_fchm
+		ddr2l2fchm: ddr2l2fchm@0x3f090000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <9>;
+			fchm-name = "ddr2_l2_fchm";
+			ex-num = <2>;
+			hw-num = <68>;
+			sw-num = <1>;
+			all-num = <71>;
+			ex-vid-base = <0x3f090000>;
+			ex-en-base = <0x3f090400>;
+			fchm-sw-assert = <0x3f090710>;
+			cf-code = <0x3f090700>;
+			ncf-code = <0x3f090704>;
+			cf-ctrl = <0x3f090708>;
+			ncf-ctrl = <0x3f09070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//ddr1_l2_fchm
+		ddr1l2fchm: ddr1l2fchm@0x3d090000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <10>;
+			fchm-name = "ddr1_l2_fchm";
+			ex-num = <2>;
+			hw-num = <68>;
+			sw-num = <1>;
+			all-num = <71>;
+			ex-vid-base = <0x3d090000>;
+			ex-en-base = <0x3d090400>;
+			fchm-sw-assert = <0x3d090710>;
+			cf-code = <0x3d090700>;
+			ncf-code = <0x3d090704>;
+			cf-ctrl = <0x3d090708>;
+			ncf-ctrl = <0x3d09070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//ddr0_l2_fchm
+		ddr0l2fchm: ddr0l2fchm@0x3b090000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <11>;
+			fchm-name = "ddr0_l2_fchm";
+			ex-num = <2>;
+			hw-num = <68>;
+			sw-num = <1>;
+			all-num = <71>;
+			ex-vid-base = <0x3b090000>;
+			ex-en-base = <0x3b090400>;
+			fchm-sw-assert = <0x3b090710>;
+			cf-code = <0x3b090700>;
+			ncf-code = <0x3b090704>;
+			cf-ctrl = <0x3b090708>;
+			ncf-ctrl = <0x3b09070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//cpe_ad_l2_fchm
+		cpe_adl2fchm: cpe_adl2fchm@0x374f0000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <12>;
+			fchm-name = "cpe_ad_l2_fchm";
+			ex-num = <2>;
+			hw-num = <145>;
+			sw-num = <1>;
+			all-num = <148>;
+			ex-vid-base = <0x374f0000>;
+			ex-en-base = <0x374f0400>;
+			fchm-sw-assert = <0x374f0710>;
+			cf-code = <0x374f0700>;
+			ncf-code = <0x374f0704>;
+			cf-ctrl = <0x374f0708>;
+			ncf-ctrl = <0x374f070c>;
+			sys-pass-offset = <0x100>;
+			sys-ctrl-offset = <0x104>;
+			err1-bit = <24>;
+			err2-bit = <25>;
+		};
+		//cpe_cabin_l2_fchm
+		cpe_cabinl2fchm: cpe_cabinl2fchm@0x376f0000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <13>;
+			fchm-name = "cpe_cabin_l2_fchm";
+			ex-num = <2>;
+			hw-num = <145>;
+			sw-num = <1>;
+			all-num = <148>;
+			ex-vid-base = <0x376f0000>;
+			ex-en-base = <0x376f0400>;
+			fchm-sw-assert = <0x376f0710>;
+			cf-code = <0x376f0700>;
+			ncf-code = <0x376f0704>;
+			cf-ctrl = <0x376f0708>;
+			ncf-ctrl = <0x376f070c>;
+			sys-pass-offset = <0x100>;
+			sys-ctrl-offset = <0x104>;
+			err1-bit = <24>;
+			err2-bit = <25>;
+		};
+		//cpe_lite_l2_fchm
+		cpe_litel2fchm: cpe_litel2fchm@0x37c70000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <14>;
+			fchm-name = "cpe_lite_l2_fchm";
+			ex-num = <2>;
+			hw-num = <102>;
+			sw-num = <1>;
+			all-num = <105>;
+			ex-vid-base = <0x37c70000>;
+			ex-en-base = <0x37c70400>;
+			fchm-sw-assert = <0x37c70710>;
+			cf-code = <0x37c70700>;
+			ncf-code = <0x37c70704>;
+			cf-ctrl = <0x37c70708>;
+			ncf-ctrl = <0x37c7070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//cam_l2_fchm
+		caml2fchm: caml2fchm@0x37030000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <15>;
+			fchm-name = "cam_l2_fchm";
+			ex-num = <2>;
+			hw-num = <174>;
+			sw-num = <1>;
+			all-num = <177>;
+			ex-vid-base = <0x37030000>;
+			ex-en-base = <0x37030400>;
+			fchm-sw-assert = <0x37030710>;
+			cf-code = <0x37030700>;
+			ncf-code = <0x37030704>;
+			cf-ctrl = <0x37030708>;
+			ncf-ctrl = <0x3703070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <19>;
+			err2-bit = <20>;
+		};
+		//bpu_l2_fchm
+		bpul2fchm: bpul2fchm@0x376f0000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <16>;
+			fchm-name = "bpu_l2_fchm";
+			ex-num = <2>;
+			hw-num = <64>;
+			sw-num = <1>;
+			all-num = <67>;
+			ex-vid-base = <0x28060000>;
+			ex-en-base = <0x28060400>;
+			fchm-sw-assert = <0x28060710>;
+			cf-code = <0x28060700>;
+			ncf-code = <0x28060704>;
+			cf-ctrl = <0x28060708>;
+			ncf-ctrl = <0x2806070c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <21>;
+			err2-bit = <22>;
+		};
+		//bpu_hp_l2_fchm
+		bpu_hpl2fchm: bpu_hpl2fchm@0x28110000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <17>;
+			fchm-name = "bpu_hp_l2_fchm";
+			ex-num = <2>;
+			hw-num = <160>;
+			sw-num = <1>;
+			all-num = <163>;
+			ex-vid-base = <0x28110000>;
+			ex-en-base = <0x28110400>;
+			fchm-sw-assert = <0x28110710>;
+			cf-code = <0x28110700>;
+			ncf-code = <0x28110704>;
+			cf-ctrl = <0x28110708>;
+			ncf-ctrl = <0x2811070c>;
+			sys-pass-offset = <0xFFC>;
+			sys-ctrl-offset = <0x280>;
+			err1-bit = <0x4>;
+			err2-bit = <0x5>;
+		};
+		//bpu_vm1_l2_fchm
+		bpu_vm1l2fchm: bpu_vm1l2fchm@0x28112000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <18>;
+			fchm-name = "bpu_vm1_l2_fchm";
+			ex-num = <2>;
+			hw-num = <832>;
+			sw-num = <1>;
+			all-num = <835>;
+			ex-vid-base = <0x28112000>;
+			ex-en-base = <0x28112400>;
+			fchm-sw-assert = <0x28112710>;
+			cf-code = <0x28112700>;
+			ncf-code = <0x28112704>;
+			cf-ctrl = <0x28112708>;
+			ncf-ctrl = <0x2811270c>;
+			sys-pass-offset = <0xFFC>;
+			sys-ctrl-offset = <0x280>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//bpu_vm0_l2_fchm
+		bpu_vm0l2fchm: bpu_vm0l2fchm@0x28111000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <19>;
+			fchm-name = "bpu_vm0_l2_fchm";
+			ex-num = <2>;
+			hw-num = <832>;
+			sw-num = <1>;
+			all-num = <835>;
+			ex-vid-base = <0x28111000>;
+			ex-en-base = <0x28111400>;
+			fchm-sw-assert = <0x28111710>;
+			cf-code = <0x28111700>;
+			ncf-code = <0x28111704>;
+			cf-ctrl = <0x28111708>;
+			ncf-ctrl = <0x2811170c>;
+			sys-pass-offset = <0xFFC>;
+			sys-ctrl-offset = <0x280>;
+			err1-bit = <0x0>;
+			err2-bit = <0x1>;
+		};
+		//bpu_pwr_l2_fchm
+		bpu_pwrl2fchm: bpu_pwrl2fchm@0x28f0c000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <20>;
+			fchm-name = "bpu_pwr_l2_fchm";
+			ex-num = <2>;
+			hw-num = <24>;
+			sw-num = <1>;
+			all-num = <27>;
+			ex-vid-base = <0x28f0c000>;
+			ex-en-base = <0x28f0c400>;
+			fchm-sw-assert = <0x28f0c710>;
+			cf-code = <0x28f0c700>;
+			ncf-code = <0x28f0c704>;
+			cf-ctrl = <0x28f0c708>;
+			ncf-ctrl = <0x28f0c70c>;
+			sys-pass-offset = <0x300>;
+			sys-ctrl-offset = <0x304>;
+			err1-bit = <17>;
+			err2-bit = <18>;
+		};
+		//cpu_mp4_l2_fchm
+		cpu_mp4l2fchm: cpu_mp4l2fchm@0x300b0000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <21>;
+			fchm-name = "cpu_mp4_l2_fchm";
+			ex-num = <2>;
+			hw-num = <173>;
+			sw-num = <512>;
+			all-num = <687>;
+			ex-vid-base = <0x300b0000>;
+			ex-en-base = <0x300b0400>;
+			fchm-sw-assert = <0x300b0710>;
+			cf-code = <0x300b0700>;
+			ncf-code = <0x300b0704>;
+			cf-ctrl = <0x300b0708>;
+			ncf-ctrl = <0x300b070c>;
+			sys-pass-offset = <0xA000>;
+			sys-ctrl-offset = <0xA004>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+		//cpu_mp2_l2_fchm
+		cpu_mp2l2fchm: cpu_mp2l2fchm@0x308b0000 {
+			status = "okay";
+			compatible = "hobot,fchm_resource";
+			fchm-id = <22>;
+			fchm-name = "cpu_mp4_l2_fchm";
+			ex-num = <2>;
+			hw-num = <129>;
+			sw-num = <512>;
+			all-num = <643>;
+			ex-vid-base = <0x308b0000>;
+			ex-en-base = <0x308b0400>;
+			fchm-sw-assert = <0x308b0710>;
+			cf-code = <0x308b0700>;
+			ncf-code = <0x308b0704>;
+			cf-ctrl = <0x308b0708>;
+			ncf-ctrl = <0x308b070c>;
+			sys-pass-offset = <0xA000>;
+			sys-ctrl-offset = <0xA004>;
+			err1-bit = <0x2>;
+			err2-bit = <0x3>;
+		};
+	};
+};

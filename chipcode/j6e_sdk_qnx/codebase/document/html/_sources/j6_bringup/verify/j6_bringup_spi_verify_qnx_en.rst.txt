@@ -1,0 +1,13 @@
+SPI Verification
+**********************************
+
+You can use the SPI testing tool provided by QNX for verification. Refer to the test command below:
+
+.. code:: bash
+
+	# Run SPI internal loopback test (The principle is that the SPI hardware IP sends data from the TX FIFO to the RX FIFO to form a loopback)
+
+	root@hobot:~# spixchng -w 32 -b 5000000 -n /dev/io-spi/spi1/dev0 -cpol=1 -cpha=1 -l2000 -r
+	Exchanged 2000 bytes!!!
+
+	test is passed! 2000 byte(s) in tx and rx buffer is(are) identical!

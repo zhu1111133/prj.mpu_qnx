@@ -1,0 +1,11 @@
+.. generated toc file
+
+Low-speed Bus
+==============
+
+.. toctree::
+   :caption: Contents:
+
+   ./i2c/index.rst
+   ./spi/index.rst
+   ./uart/index.rst

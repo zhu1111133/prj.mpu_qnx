@@ -1,0 +1,8 @@
+
+
+FAQ
+======
+
+**Q1:**\  Why does gpio_request return -16 and fail to request a GPIO?
+
+**A1:**\  This issue occurs because the GPIO has already been requested in the driver, so it cannot be requested again at a higher level.

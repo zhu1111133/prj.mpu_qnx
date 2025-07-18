@@ -1,0 +1,229 @@
+SPI Software Instructions
+============================
+
+Software Architecture
+------------------------
+
+.. image:: ./media_en/image03_01_zh_CN.png
+   :align: center
+
+.. raw:: html
+
+   <html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
+       <p>Figure 3-1 SPI Software Architecture</p>
+   </center></body></html>
+
+The Figure 3-1 shows the SPI software architecture, which can be divided into hardware IP layer, kernel layer, and user space layer from the bottom to the top, as described below:
+
+-  Hardware IP layer: This layer is the SPI hardware layer.
+
+-  Kernel layer: It can be further subdivided into 3 layers.
+
+   -  SPI Driver Layer: mainly implements the operations to the SPI hardware IP, in addition to the APIs defined by the SPI framework.
+
+   -  SPI Framework Layer: This layer can be understood as the SPI driver adaptation layer, which, for the lower layers, defines a set of interfaces that the driver layer needs to implement, while for the upper layers, provides generic interfaces to hide the hardware details.
+
+   -  SPI Char Device Layer: Provides nodes for user space to facilitate data exchange between user space and kernel space, which further contains three parts:
+
+      -  spidev driver: The kernel's built-in spidev character device is used to operate the spi hardware controlled by Acore. (Default configuration is disabled)
+
+      -  hobot_spidev driver: A lot of customization was done for hobot spi protocol, the read and writer interfaces were rewritten, and the ioctl function was consistent with the kernel. spi hardware for operating Acore controls. (Default configuration is enabled)
+
+      -  spi-prot driver: This driver contains two functions, one is to manage virtual channels, while the other is to implement custom SPI protocols defined by Horizon Robotics.This part of the code is only used for 7-line SPI transmissions.
+
+-  app layer: This layer is for various applications to call libraries provided by the spi_hal layer to exchange data with the kernel space.
+
+
+SPI Related Code Locations
+-----------------------------
+
+Hobot SPI Protocol Code
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Hobot SPI protocol-related code is located at "$project/hobot-drivers/spi" directory.
+
+.. code:: bash
+
+   oops@tiger$ tree . -L 1
+
+   ├── Kconfig                       # Kconfig
+
+   ├── README.md
+
+   ├── spi_drv                       # spi driver
+
+   └── spi_protocol                  # spi protocol
+
+The "$project/hbre/libspi/spi_drv" directory:
+
+.. code:: bash
+
+   oops@tiger$ tree . -L 1
+
+   ├── hobot_spidev.c                 # hobot_spidev driver code
+
+   ├── Makefile
+
+   ├── spi-dw.c                       # spi driver core code
+
+   ├── spi-dw.h
+
+   ├── spi-dw-mmio.c                  # spi drives the mmio code
+
+   └── spi-dw-mmio-dma.c              # spi drives the dma code
+
+"$project/hobot-drivers/spi/spi_protocol" directory:
+
+.. code:: bash
+
+  oops@tiger$ tree . -L 1
+
+   ├── Makefile
+
+   ├── spi-dw-stl.c
+
+   ├── spi-hobot-protocol.c            # 1. hobot spi protocol implementation generation
+
+   ├── spi-manage.c                    # 2. Virtual channel management code
+
+   ├── spi-manage.h
+
+   ├── spi-prot-module.c               # 3. spi-prot driver entry
+
+   ├── spi-protocol.c                  # 4. hobot spi protocol abstraction layer
+
+   └── spi-protocol.h
+
+0 directories, 8 files
+
+See the picture for the spi configuration config
+
+.. image:: ./media_en/image03_N0_zh_CN.png
+   :align: center
+
+Linux SPI Framework Code
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Linux spi protocol related code is located at "$project/kernel/spi" directory.
+
+.. code:: bash
+
+   oops@tiger$ tree kernel/drivers/spi/
+
+   ├── spi.c                             # spi framework code
+
+   oops@tiger$
+
+SPI Device Tree Code
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The J6X-related DTS files:
+
+.. code:: bash
+
+   oops@tiger$ tree hobot-drivers/kernel-dts
+   hobot-drivers/kernel-dts (spi-test) $ tree
+
+   ├── hobot-j6e-camsys.dtsi
+   ├── hobot-j6e-cvb.dts
+   ├── hobot-j6e-evm-camsys.dtsi
+   ├── hobot-j6e-evm.dts
+   ├── hobot-j6e-fchm.dtsi
+   ├── hobot-j6e-ipc.dtsi
+   ├── hobot-j6e-irq-r0p5.dtsi
+   ├── hobot-j6e-irq-r0p9e2.dtsi
+   ├── hobot-j6e-matrix-camsys.dtsi
+   ├── hobot-j6e-matrix.dts             # matrix device tree
+   ├── hobot-j6e-matrix-sip.dts
+   ├── hobot-j6e-pdma.dtsi
+   ├── hobot-j6e-pm.dtsi
+   ├── hobot-j6e-regmap.dtsi
+   ├── hobot-j6e-scmi.dtsi
+   ├── hobot-j6e-soc.dtsi
+   ├── hobot-j6e-uio.dtsi
+   ├── hobot-j6e-videosys.dtsi
+   ├── hobot-pinctrl-j6e.dtsi
+   ├── include
+   │   ├── hb_pwr_recovery.h
+   │   ├── hb_reboot_mode.h
+   │   ├── hb_reboot_reason.h
+   │   ├── hb_regmap.h
+   │   ├── hb_suspend_mode.h
+   │   ├── hobot_j6e_clk.h
+   │   ├── hobot_j6e_pd.h
+   │   ├── hobot_j6e_perf.h
+   │   ├── hobot_j6e_rst.h
+   │   ├── hobot_j6e_sensor.h
+   │   └── hobot_j6e_volt.h
+   ├── Makefile
+   └── README.md
+
+
+
+
+SPI Device Tree Configuration
+--------------------------------
+
+.. code:: bash
+
+   # hobot-drivers/kernel-dts/hobot-j6e-matrix.dts
+   spi0: spi@39800000 {
+           compatible = "hobot,hb-dw-spi";
+           reg-io-width = <4>;
+           #address-cells = <1>;
+           #size-cells = <0>;
+           reg = <0x0 0x39800000 0x0 0x1000>;
+           interrupts = <GIC_SPI PERISYS_SPI0_SSI_INTR PERISYS_SPI0_SSI_INTR_TRIG_TYPE>;
+           status = "okay";
+           num-cs = <2>;
+           clocks = <&clk_62p5m>;
+           clock-names = "apb_pclk";
+           freq-pclk = <200000000>;
+           sample-delay = <1>;
+           pinctrl-names = "default";
+           pinctrl-0 = <&peri_spi0>;
+           dmas = <&pdma0 8			/* read channel */
+           &pdma0 9	>;		/* write channel */
+           dma-names = "rx", "tx";
+           spidev@0 {
+           compatible = "rohm,dh2228fv";
+           spi-max-frequency = <50000000>;
+           reg = <0>;
+           };
+   };
+
+   spi1: spi@39810000 {
+           compatible = "hobot,hb-dw-spi";
+           reg-io-width = <4>;
+           #address-cells = <1>;
+           #size-cells = <0>;
+           reg = <0x0 0x39810000 0x0 0x1000>;
+           interrupts = <GIC_SPI PERISYS_SPI1_SSI_INTR PERISYS_SPI1_SSI_INTR_TRIG_TYPE>;
+           status = "okay";
+           num-cs = <2>;
+           clocks = <&clk_62p5m>;
+           clock-names = "apb_pclk";
+           freq-pclk = <13000000>;
+           sample-delay = <1>;
+           pinctrl-names = "default";
+           pinctrl-0 = <&peri_spi1>;
+           dmas = <&pdma0 10			/* read channel */
+           &pdma0 11	>;		/* write channel */
+           dma-names = "rx", "tx";
+           spidev@0 {
+           compatible = "rohm,dh2228fv";
+           spi-max-frequency = <13000000>;
+           reg = <0>;
+           };
+   };
+
+SPI Device Tree Configuration Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Here we only highlight the new J6X SPI configuration entries:
+
+-  sample-delay: Sampling delay value of the received data when the SPI controller acts as the master. Adjust this value if the data bit is misaligned.
+
+-  num-cs: Number of CS supported when the SPI controller acts as the master. When J6X SPI acts as the master, up to two Chip Select are supported.
+
+

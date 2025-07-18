@@ -1,0 +1,18 @@
+Overview
+==============
+
+Journey 6 (hereafter referred to as J6X) is Horizon’s next-generation family of products designed to meet intelligent driving needs, ranging from active safety ADAS to urban full-scenario NOA. The J6X system software is used for managing and utilizing the software and hardware resources of the J6X chip. Unless otherwise specified, it applies to the Journey 6 series chip products, including models such as J6M and J6E.
+
+The J6E and J6M are chip products from the Journey 6 family targeting the mid-to-high-level intelligent driving market. These chips enable customers to achieve features such as highway NOA, memory driving, and memory parking.
+
+J6X system software consists of four parts:  
+- **ACore Linux software** (main control unit).
+- **MCU AutoSAR software**. 
+- **BPU firmware software**.  
+- **VDSP firmware software**.
+
+The system software block diagram is shown below:
+
+.. image:: ./media_en/image_arch_j6b.png
+    :class: img-zoomable
+

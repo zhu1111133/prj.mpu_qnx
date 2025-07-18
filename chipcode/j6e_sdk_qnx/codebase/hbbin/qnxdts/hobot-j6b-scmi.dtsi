@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+ #include "hobot-j6b-regmap.dtsi"
+
+/ {
+	smc_reset: j6x_reset_f {
+		compatible = "hobot,j6x-reset", "simple-bus";
+		#reset-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		services = <&tee_regmap>;
+		reg = <0x00 0x24040000 0x00 0x1000>;
+
+		cam_subsys {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24040000 0x0 0x1000>;
+		};
+
+		cam_cpe_lite {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24210000 0x0 0x1000>;
+		};
+
+		cam_cpe {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24100000 0x0 0x1000>;
+		};
+	};
+};

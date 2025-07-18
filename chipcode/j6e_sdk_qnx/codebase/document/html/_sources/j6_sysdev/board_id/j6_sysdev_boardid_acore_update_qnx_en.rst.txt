@@ -1,0 +1,117 @@
+J6X Acore Board Id Modification and Adaptation
+=====================================================
+
+Acore DDR Board ID Modification Adaptation
+--------------------------------------------
+
+- File Path: ``hbbin/ddr/drivers/ddr/sys/sys_board_id_config.c``.
+- Function Description: Add the DDR type, Rank type, and Swap type corresponding to the DDR Board ID.
+- Addition Description: According to the DDR information corresponding to the DDR Board ID, a new set of boardids and corresponding DDR types, Rank types, and Swap types are added.
+
+
+.. code:: c
+
+    static const struct pcb_info pcb_info_table[] = {
+        {0,	40,  	LPDDR4,  	SINGLE_RANK, 	SWAP_TYPE0,},
+        {41,  	80,  	LPDDR4,  	DUAL_RANK, 	SWAP_TYPE0,},
+        {81,  	140,  	LPDDR4,  	SINGLE_RANK, 	SWAP_TYPE1,},
+        ......
+    };
+
+Acore Build System Modification and Adaptation
+--------------------------------------------------
+
+- File Path： ``device/horizon/j6/extlinux/j6e_extlinux``
+- Function Description: Based on the board type determined by uboot through the boardid, select the corresponding label to obtain the kernel startup-related parameter configuration.
+
+- Addition Description: Add a new label corresponding to the boardid and provide kernel startup-related parameter configuration.
+
+
+.. code:: c
+
+    label j6e-matrix-kernel
+        kernel /KERNEL_IMAGE
+        fdt /hobot/hobot-j6e-matrix.dtb
+        initrd /UBUNTU_RAMDISK
+
+Kernel DTS Modification and Adaptation
+--------------------------------------------------
+
+- File Path： ``hobot-drivers/kernel-dts/``
+- Function Description: Provide a DTS file with a corresponding name by determining the board type through the boardid and obtaining the kernel startup-related parameters.
+
+- Addition Description: Add a new DTS file corresponding to the DTB name in j6e_extlinux and add the corresponding compilation command for the new DTS in the Makefile.
+
+.. code:: c
+
+    dtb-$(CONFIG_ARCH_HOBOT) += hobot-j6e-matrix.dtb
+
+
+Dfu Download Script Modification and Adaptation
+------------------------------------------------------
+
+usb_serial_download.sh
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- File Path: ``tools/misc_tools/xmodem_tools/usb_serial_download.sh``
+- Function Description: When using the USB download method, the USB driver can print out the corresponding board type according to the boardid, and the script selects the corresponding MCU image according to the board type
+- Addition Description: In the get_mcu_img function, add the array to add the board type corresponding to the MCU image name
+
+.. code:: c
+
+    get_mcu_img() {
+        if [[ $1 == *"J6M EVM"* ]]; then
+            mcu_bin="J6M_MCU_EVM_V1.0.bin"
+        elif [[ $1 == *"J6M Matrix V1.0"* ]]; then
+            mcu_bin="J6M_MCU_Matrix_V1.0.bin"
+        elif [[ $1 == *"J6M Matrix V1.1"* ]]; then
+            mcu_bin="J6M_MCU_Matrix_V1.1.bin"
+        elif [[ $1 == *"J6M SIP_Matrix V1.0"* ]]; then
+            mcu_bin="J6M_MCU_SIP_Matrix_V1.0.bin"
+        elif [[ $1 == *"J6M SIP_Matrix V1.1"* ]]; then
+            mcu_bin="J6M_MCU_SIP_Matrix_V1.1.bin"
+        elif [[ $1 == *"J6E Matrix V1.0"* ]]; then
+            mcu_bin="J6E_MCU_Matrix_V1.0.bin"
+        elif [[ $1 == *"J6E Matrix V1.1"* ]]; then
+            mcu_bin="J6E_MCU_Matrix_V1.1.bin"
+        elif [[ $1 == *"J6E SIP_Matrix V1.1"* ]]; then
+            mcu_bin="J6E_MCU_SIP_Matrix_V1.1.bin"
+        else
+            echo "!! no mcu interface or mcu interface not support now !!"
+            echo "!! run dfu-util -l to check your board type and add it in this script !!"
+            exit 1
+        fi
+    }
+
+usb_serial_download_secure.sh
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- File Path: ``tools/misc_tools/xmodem_tools/usb_serial_download_secure.sh``
+- Function Description: When using the USB Secure download method, the USB driver can print out the corresponding board type according to the boardid, and the script selects the corresponding MCU image according to the board type.
+- Addition Description: In the get_mcu_img function, add the array to add the board type corresponding to the MCU image name
+
+.. code:: c
+
+    get_mcu_img() {
+        if [[ $1 == *"J6M EVM"* ]]; then
+            mcu_img="MCU_J6M_EVM_V1.0.img"
+        elif [[ $1 == *"J6M Matrix V1.0"* ]]; then
+            mcu_img="MCU_J6M_Matrix_V1.0.img"
+        elif [[ $1 == *"J6M Matrix V1.1"* ]]; then
+            mcu_img="MCU_J6M_Matrix_V1.1.img"
+        elif [[ $1 == *"J6M SIP_Matrix V1.0"* ]]; then
+            mcu_img="MCU_J6M_SIP_Matrix_V1.0.img"
+        elif [[ $1 == *"J6M SIP_Matrix V1.1"* ]]; then
+            mcu_img="MCU_J6M_SIP_Matrix_V1.1.img"
+        elif [[ $1 == *"J6E Matrix V1.0"* ]]; then
+            mcu_img="MCU_J6E_Matrix_V1.0.img"
+        elif [[ $1 == *"J6E Matrix V1.1"* ]]; then
+            mcu_img="MCU_J6E_Matrix_V1.1.img"
+        elif [[ $1 == *"J6E SIP_Matrix V1.1"* ]]; then
+            mcu_img="MCU_J6E_SIP_Matrix_V1.1.img"
+        else
+            echo "!! no mcu interface or mcu interface not support now !!"
+            echo "!! run dfu-util -l to check your board type and add it in this script !!"
+            exit 1
+        fi
+    }

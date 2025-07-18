@@ -1,0 +1,16 @@
+UART
+-------
+
+When the board cannot start up normally, it can be booted to uboot using UART and then required images can be burned using fastboot.
+
+Preparing for burning:
+
+1) Set the DIP switch on the board to UART boot mode, baud rate 921600, see the :doc:`Quick Deployment Guide <../j6_dvb_user_quick_start_en>` for details.
+
+2) Download and extract the release package.
+
+3) connect mcu acore serial
+
+Observe the printing on the board and transfer the image through xmodem.
+
+If the device supports reset via ftdi, you can use the script ftdi_io_reset.py <uart node> to reset the device.

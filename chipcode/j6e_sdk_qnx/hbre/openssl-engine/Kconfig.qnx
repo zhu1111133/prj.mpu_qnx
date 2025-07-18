@@ -1,2 +1,0 @@
-source "hbre/openssl-engine/hsm_crypto/Kconfig"
-source "hbre/openssl-engine/hsm_engine/Kconfig"

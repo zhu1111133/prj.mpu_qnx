@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.9. MCU SRAM Adjustment Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.10. Summary of J6X Flash Usage" href="j6_sysdev_mcu_8_flash_usage_en.html" />
+    <link rel="prev" title="1.8. Flash Partition Table" href="j6_sysdev_mcu_6_flash_partition_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_7_sram_partition_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.9. MCU SRAM Adjustment Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.0" href="">v0.5.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>MCU Development Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. MCU Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_0_build_en.html" class="md-nav__link">1.1. MCU Code Compilation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_img_download_en.html" class="md-nav__link">1.2. MCU Image Flashing Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_1_img_secure_download_en.html" class="md-nav__link">1.3. MCU Image Flashing Guide in Secure Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_2_debugger_en.html" class="md-nav__link">1.4. MCU Debugger Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_en.html" class="md-nav__link">1.5. MCU Minimum System Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_4_lite_integration_en.html" class="md-nav__link">1.6. MCU Lite Image Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_5_software_framework_en.html" class="md-nav__link">1.7. MCU Software Framework</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_6_flash_partition_en.html" class="md-nav__link">1.8. Flash Partition Table</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9. MCU SRAM Adjustment Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.9. MCU SRAM Adjustment Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-7-sram-partition-en--page-root" class="md-nav__link">1.9. MCU SRAM Adjustment Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sram-functions" class="md-nav__link">1.9.1. SRAM Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sram-region-adjustment" class="md-nav__link">1.9.2. SRAM Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbl-region-adjustment" class="md-nav__link">1.9.2.1. SBL Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#modification-of-the-address-related-to-sbl-in-hpack-packaging" class="md-nav__link">1.9.2.1.1. Modification of the Address Related to SBL in Hpack Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-linker-file-modification" class="md-nav__link">1.9.2.1.2. SBL Linker File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-build-related-file-modification" class="md-nav__link">1.9.2.1.3. SBL Build-Related File Modification</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#log-region-adjustment" class="md-nav__link">1.9.2.2. LOG Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#log-code-modification" class="md-nav__link">1.9.2.2.1. Log Code Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell-code-modification" class="md-nav__link">1.9.2.2.2. Shell Code Modification</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-region-adjustment" class="md-nav__link">1.9.2.3. IPC Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#xdm-file-modification" class="md-nav__link">1.9.2.3.1. XDM File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-privatecfg-c-file-modification" class="md-nav__link">1.9.2.3.2. Ipc_PrivateCfg.c File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-cfg-c-file-modification" class="md-nav__link">1.9.2.3.3. Ipc_Cfg.c File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-kernel-file-modification" class="md-nav__link">1.9.2.3.4. Acore Kernel File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-u-boot-file-modification" class="md-nav__link">1.9.2.3.5. Acore U-Boot File Modification</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#sram-functions" class="md-nav__link">1.9.1. SRAM Functions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#sram-region-adjustment" class="md-nav__link">1.9.2. SRAM Region Adjustment</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-7-sram-partition-en--page-root" class="md-nav__link">1.9. MCU SRAM Adjustment Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sram-functions" class="md-nav__link">1.9.1. SRAM Functions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sram-region-adjustment" class="md-nav__link">1.9.2. SRAM Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbl-region-adjustment" class="md-nav__link">1.9.2.1. SBL Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#modification-of-the-address-related-to-sbl-in-hpack-packaging" class="md-nav__link">1.9.2.1.1. Modification of the Address Related to SBL in Hpack Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-linker-file-modification" class="md-nav__link">1.9.2.1.2. SBL Linker File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-build-related-file-modification" class="md-nav__link">1.9.2.1.3. SBL Build-Related File Modification</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#log-region-adjustment" class="md-nav__link">1.9.2.2. LOG Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#log-code-modification" class="md-nav__link">1.9.2.2.1. Log Code Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell-code-modification" class="md-nav__link">1.9.2.2.2. Shell Code Modification</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-region-adjustment" class="md-nav__link">1.9.2.3. IPC Region Adjustment</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#xdm-file-modification" class="md-nav__link">1.9.2.3.1. XDM File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-privatecfg-c-file-modification" class="md-nav__link">1.9.2.3.2. Ipc_PrivateCfg.c File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-cfg-c-file-modification" class="md-nav__link">1.9.2.3.3. Ipc_Cfg.c File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-kernel-file-modification" class="md-nav__link">1.9.2.3.4. Acore Kernel File Modification</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-u-boot-file-modification" class="md-nav__link">1.9.2.3.5. Acore U-Boot File Modification</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="mcu-sram-adjustment-guide">
+<h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-7-sram-partition-en--page-root"><span class="section-number">1.9. </span>MCU SRAM Adjustment Guide<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-7-sram-partition-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="sram-functions">
+<h2 id="sram-functions"><span class="section-number">1.9.1. </span>SRAM Functions<a class="headerlink" href="#sram-functions" title="Link to this heading">¶</a></h2>
+<p>For details about the functions of each SRAM region, refer to: <a class="reference internal" href="j6_sysdev_mcu_en.html#mcu-image-layout"><span class="std std-ref">MCU Image Layout</span></a>.</p>
+</section>
+<section id="sram-region-adjustment">
+<h2 id="sram-region-adjustment"><span class="section-number">1.9.2. </span>SRAM Region Adjustment<a class="headerlink" href="#sram-region-adjustment" title="Link to this heading">¶</a></h2>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>This document only lists the regions that Horizon considers adjustable. Do not modify regions not mentioned in this document, as address changes may cause system exceptions.</p>
+</div>
+<section id="sbl-region-adjustment">
+<h3 id="sbl-region-adjustment"><span class="section-number">1.9.2.1. </span>SBL Region Adjustment<a class="headerlink" href="#sbl-region-adjustment" title="Link to this heading">¶</a></h3>
+<p>The SBL region reserves 256K, which is generally sufficient. If customers need to add features to SBL or have special requirements to adjust the location of SBL, modifications can be made according to the instructions in this section.</p>
+<section id="modification-of-the-address-related-to-sbl-in-hpack-packaging">
+<h4 id="modification-of-the-address-related-to-sbl-in-hpack-packaging"><span class="section-number">1.9.2.1.1. </span>Modification of the Address Related to SBL in Hpack Packaging<a class="headerlink" href="#modification-of-the-address-related-to-sbl-in-hpack-packaging" title="Link to this heading">¶</a></h4>
+<p>Modify the <cite>image_exec_addr</cite> in the file <cite>mcu/Tools/hpack/xml/j6e/hsm/j6e_image_layout_mt35xu.xml</cite> to the new address:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&lt;SBL<span class="w"> </span><span class="nv">comment</span><span class="o">=</span><span class="s2">"Firmware SBL"</span>&gt;
+<span class="w">    </span>&lt;tag&gt;0xd5&lt;/tag&gt;
+<span class="w">    </span>&lt;rsvd1&gt;0x00&lt;/rsvd1&gt;
+<span class="w">    </span>&lt;version&gt;0x0001&lt;/version&gt;
+<span class="w">    </span>&lt;image_exec_addr&gt;0x0cd97400&lt;/image_exec_addr&gt;
+<span class="w">    </span>&lt;code_entry_addr&gt;0x00000000&lt;/code_entry_addr&gt;
+<span class="w">    </span>&lt;code_key&gt;0000000000000000000000000000000000000000000000000000000000000000&lt;/code_key&gt;
+<span class="w">    </span>&lt;code_iv&gt;00000000000000000000000000000000&lt;/code_iv&gt;
+<span class="w">    </span>&lt;rsvd2&gt;00000000000000000000000000000000&lt;/rsvd2&gt;
+<span class="w">    </span>&lt;header_iv&gt;00000000000000000000000000000000&lt;/header_iv&gt;
+&lt;/SBL&gt;
+</pre></div>
+</div>
+</section>
+<section id="sbl-linker-file-modification">
+<h4 id="sbl-linker-file-modification"><span class="section-number">1.9.2.1.2. </span>SBL Linker File Modification<a class="headerlink" href="#sbl-linker-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the following three locations in <cite>mcu/BootLoader/Linker/ghs/link.ld</cite>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>FLASH<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0CD97400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>192K<span class="w"> </span><span class="c1"># Change to the new address</span>
+RAM<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0CDC7400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>48K<span class="w">  </span><span class="c1"># This address is calculated based on FLASH org and flash len</span>
+int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0CDD3400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000<span class="w">   </span><span class="c1"># This address is calculated based on RAM org and RAM len</span>
+</pre></div>
+</div>
+</section>
+<section id="sbl-build-related-file-modification">
+<h4 id="sbl-build-related-file-modification"><span class="section-number">1.9.2.1.3. </span>SBL Build-Related File Modification<a class="headerlink" href="#sbl-build-related-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the <cite>bin_StartAdd</cite> in <cite>mcu/BootLoader/build_autosar.py</cite> to the new address:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>global<span class="w"> </span>BIN_POSTPROCESS_TOOL
+print<span class="o">(</span><span class="s2">"# enviroment setting"</span><span class="o">)</span>
+env_setup<span class="o">()</span>
+print<span class="o">(</span><span class="s2">"# building start"</span><span class="o">)</span>
+<span class="nv">bin_StartAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0x0CD97400'</span>
+</pre></div>
+</div>
+<p>Modify the <cite>config_addr_offset</cite> and <cite>config_addr</cite> in <cite>mcu/BootLoader/tools/bin_postmod/bin_process</cite> to the new addresses:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">config_addr_offset</span><span class="o">=</span>0x0CD97400
+<span class="nv">config_addr</span><span class="o">=</span>0x0CD97400
+</pre></div>
+</div>
+</section>
+</section>
+<section id="log-region-adjustment">
+<h3 id="log-region-adjustment"><span class="section-number">1.9.2.2. </span>LOG Region Adjustment<a class="headerlink" href="#log-region-adjustment" title="Link to this heading">¶</a></h3>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the LOG region needs to be expanded, the SBL region must also be adjusted accordingly. For modifications to the SBL, refer to the previous sections.</p>
+</div>
+<p>The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.</p>
+<section id="log-code-modification">
+<h4 id="log-code-modification"><span class="section-number">1.9.2.2.1. </span>Log Code Modification<a class="headerlink" href="#log-code-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the <cite>MCU_LOG_ADDR</cite> macro definition address in <cite>mcu/Service/Log/src/Prinf_Stdarg.c</cite> to the new address:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
+</pre></div>
+</div>
+</section>
+<section id="shell-code-modification">
+<h4 id="shell-code-modification"><span class="section-number">1.9.2.2.2. </span>Shell Code Modification<a class="headerlink" href="#shell-code-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the following two macro definition addresses in <cite>mcu/Service/Shell/src/Shell_Por.c</cite>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>ACORE_COMMAND_WRITE_INDEX_REG<span class="w"> </span>is<span class="w"> </span>selected<span class="w"> </span>because<span class="w"> </span>the<span class="w"> </span>LOG<span class="w"> </span>space<span class="w"> </span>is<span class="w"> </span>0x1800
+//<span class="w"> </span>It<span class="w"> </span>uses<span class="w"> </span>MCU_LOG_ADDR+0x04<span class="w"> </span>as<span class="w"> </span>the<span class="w"> </span>data<span class="w"> </span><span class="k">for</span><span class="w"> </span>this<span class="w"> </span>macro
+<span class="c1">#define ACORE_COMMAND_WRITE_INDEX_REG (0x0CDD8C04)</span>
+
+//<span class="w"> </span>MCU_LOG_ADDR<span class="w"> </span>+<span class="w"> </span>0x1C00<span class="w"> </span>is<span class="w"> </span>the<span class="w"> </span>data<span class="w"> </span><span class="k">for</span><span class="w"> </span>this<span class="w"> </span>macro,<span class="w"> </span>equivalent<span class="w"> </span>to<span class="w"> </span>reserving<span class="w"> </span>1K<span class="w"> </span>of<span class="w"> </span>space<span class="w"> </span><span class="k">for</span><span class="w"> </span>shell<span class="w"> </span>commands.
+<span class="c1">#define ACORE_COMMAND_ADDR (0x0CDD9000)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ipc-region-adjustment">
+<h3 id="ipc-region-adjustment"><span class="section-number">1.9.2.3. </span>IPC Region Adjustment<a class="headerlink" href="#ipc-region-adjustment" title="Link to this heading">¶</a></h3>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the IPC region needs to be expanded, the LOG and SBL regions must also be adjusted accordingly. For modifications to both, refer to the previous sections.</p>
+</div>
+<section id="xdm-file-modification">
+<h4 id="xdm-file-modification"><span class="section-number">1.9.2.3.1. </span>XDM File Modification<a class="headerlink" href="#xdm-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the address configuration in <cite>mcuMcalCddIpcconfigIpc.xdm</cite>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">  </span>&lt;v:var<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"RemoteCtrlAddress"</span><span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s2">"INTEGER"</span>&gt;
+&lt;a:da<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"LABEL"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"Remote Ctrl Address"</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"DESC"</span>
+<span class="w">     </span><span class="nv">value</span><span class="o">=</span><span class="s2">"EN: Specifies the Remote Ctrl Address of this instance."</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"IMPLEMENTATIONCONFIGCLASS"</span>
+<span class="w">     </span><span class="nv">type</span><span class="o">=</span><span class="s2">"IMPLEMENTATIONCONFIGCLASS"</span>&gt;
+<span class="w">  </span>&lt;icc:v<span class="w"> </span><span class="nv">vclass</span><span class="o">=</span><span class="s2">"PreCompile"</span>&gt;VariantPreCompile&lt;/icc:v&gt;
+&lt;/a:a&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"ORIGIN"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"AUTOSAR_ECUC"</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"SCOPE"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"LOCAL"</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"DEFAULT_RADIX"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"HEX"</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"SYMBOLICNAMEVALUE"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"false"</span>/&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"EDITABLE"</span><span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s2">"XPath"</span>&gt;
+<span class="w">  </span>&lt;a:tst<span class="w"> </span><span class="nv">expr</span><span class="o">=</span><span class="s2">"(node:when(../HardwareId = 'ACORE_IPC0','false','true'))"</span>/&gt;
+&lt;/a:a&gt;
+&lt;a:a<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"UUID"</span><span class="w"> </span><span class="nv">value</span><span class="o">=</span><span class="s2">"00000000-0000-0000-0000-000000000000"</span>/&gt;
+&lt;a:da<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">"DEFAULT"</span><span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s2">"XPath"</span>&gt;
+<span class="w">  </span>&lt;a:tst<span class="w"> </span><span class="nv">expr</span><span class="o">=</span><span class="s2">"num:inttohex(node:when(../InstanceID = 11, num:hextoint('0xB4F10000'),(node:when(../InstanceID &amp;gt; 11, (../InstanceID - 1), (../InstanceID) ) * 2 * num:hextoint('0xA00') + num:hextoint('0xCDD9400'))))"</span>/&gt;
+&lt;/a:da&gt;
+</pre></div>
+</div>
+<p>Modify the 0xCDD9400 in the above code segment of the file <strong>&lt;a:tst expr=”num:inttohex(node:when(../InstanceID = 11, num:hextoint(‘0xB4F10000’),(node:when(../InstanceID &amp;gt; 11, (../InstanceID - 1), (../InstanceID) ) * 2 * num:hextoint(‘0xA00’) + num:hextoint(‘0xCDD9400’))))”/&gt;</strong> to the new starting address of the Ipc Reserved region.</p>
+</section>
+<section id="ipc-privatecfg-c-file-modification">
+<h4 id="ipc-privatecfg-c-file-modification"><span class="section-number">1.9.2.3.2. </span>Ipc_PrivateCfg.c File Modification<a class="headerlink" href="#ipc-privatecfg-c-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the <cite>LocalCtlAddr and RemoteCtlAddr</cite> addresses in <cite>mcuMcalCddIpcgenerate_PCsrcIpc_PrivateCfg.c</cite>. Note that the LocalCtlAddr and RemoteCtlAddr for Ipc_PrivShmCfgInstance2 to Ipc_PrivShmCfgInstance7 need to be modified.</p>
+<p>Calculation Method:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">LocalCtlAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc<span class="w"> </span>Reserved<span class="w"> </span>region<span class="w"> </span>start<span class="w"> </span>address<span class="w"> </span>+<span class="w"> </span>0xA00<span class="w"> </span>*<span class="w"> </span><span class="m">2</span><span class="w"> </span>*<span class="w"> </span>SendMboxId<span class="w"> </span>+<span class="w"> </span>0xA00
+<span class="nv">RemoteCtlAddr</span><span class="o">=</span><span class="w"> </span>Ipc<span class="w"> </span>Reserved<span class="w"> </span>region<span class="w"> </span>start<span class="w"> </span>address<span class="w"> </span>+<span class="w"> </span>0xA00<span class="w"> </span>*<span class="w"> </span><span class="m">2</span><span class="w"> </span>*<span class="w"> </span>SendMboxId
+</pre></div>
+</div>
+<p>For example, in the case of Ipc_PrivShmCfgInstance2, the current configuration parameters correspond to the starting address of the Ipc Reserved region, which is <cite>0xCDD9400</cite>. Therefore:</p>
+<p>The corresponding Instance address is calculated as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_2,
+.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>2U,
+.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDE5200,
+.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDE4800,
+.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xA00,
+.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4980000,
+.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4900000,
+.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">    </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">    </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">9</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">    </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">25</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">    </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">25</span>,
+<span class="w">    </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">9</span>,
+<span class="w">    </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="o">}</span>,
+.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel2,
+<span class="o">}</span><span class="p">;</span>
+/*timesync*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_3,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>1U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDE6600,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDE5C00,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0x78,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4A80000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4A00000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">26</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">26</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel3,
+<span class="o">}</span><span class="p">;</span>
+/*OTA<span class="p">&amp;</span>fastboot*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_4,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>1U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDE7A00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDE7000,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4D08000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4B00000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x208000,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">11</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">27</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">27</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">11</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>FALSE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel4,
+<span class="o">}</span><span class="p">;</span>
+/*QGA*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_5,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>1U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDE8E00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDE8400,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xA00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB5080000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB5000000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">12</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">28</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">28</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">12</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel5,
+<span class="o">}</span><span class="p">;</span>
+/*Diag<span class="o">(</span>heartbeat<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span>CF<span class="w"> </span>event<span class="o">)</span>*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_6,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>2U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDEA200,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDE9800,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB5180000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB5100000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">13</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">29</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">29</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">13</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>FALSE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel6,
+<span class="o">}</span><span class="p">;</span>
+/*Diag<span class="o">(</span>NCF<span class="w"> </span>event<span class="o">)</span>*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_PrivShmCfgInstance7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_7,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>1U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xCDEB600,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xCDEAC00,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB5280000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB5200000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>FALSE,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">14</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">30</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">30</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">14</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>FALSE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel7,
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="ipc-cfg-c-file-modification">
+<h4 id="ipc-cfg-c-file-modification"><span class="section-number">1.9.2.3.3. </span>Ipc_Cfg.c File Modification<a class="headerlink" href="#ipc-cfg-c-file-modification" title="Link to this heading">¶</a></h4>
+<p>After modifying the XDM and Ipc_PrivateCfg.c, directly place the mcu/McalCdd/Ipc folder into the EB’s tresos/plugins directory, then regenerate the configuration file.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If you are importing an existing project, you also need to modify the IPC address LocalCtrlAddress and RemoteCtrlAddress in the project’s XDM file. The calculation method is as follows:</p>
+<p>LocalCtrlAddress  = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId + 0xA00</p>
+<p>RemoteCtrlAddress = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If you <strong>do not have permission to replace the EB configuration tool’s plugins directory</strong>, you only need to manually modify the LocalCtlAddr and RemoteCtlAddr in Ipc_Cfg.c. The calculation method is as follows:</p>
+<p>LocalCtlAddr = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId + 0xA00
+RemoteCtlAddr= Ipc Reserved region start address + 0xA00 * 2 * SendMboxId</p>
+</div>
+<p><strong>Here is the method for manually modifying the Ipc_Cfg.c file, using Ipc_ShmCfgInstances0 as an example:</strong></p>
+<p>The current configuration parameter corresponds to the starting address of the Ipc Reserved region, which is 0xCDD9400. Therefore,
+LocalCtlAddr = 0xCDD9400 + 0xA00 * 2 * 0+ 0xA00 = 0xCDD9A00
+RemoteCtlAddr= 0xCDD9400 + 0xA00 * 2 * 0 = 0xCDD9400</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_IpcInstance_IpcInstance_0,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcdd9e00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcdd9400,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xA00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4080000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4000000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">16</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">16</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel0,
+<span class="o">}</span><span class="p">;</span>
+
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_IpcInstance_IpcInstance_1,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcddb200,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcdda800,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xA00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4180000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4100000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">17</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">17</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel1,
+<span class="o">}</span><span class="p">;</span>
+
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>IpcConf_IpcInstance_IpcInstance_2,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcddc600,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcddbc00,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xA00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xB4280000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xB4200000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xFFU,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">18</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">18</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span>TRUE,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipc_ShmCfgChannel2,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_3<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>3U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcddda00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcddd000,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4380000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4300000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">19</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">19</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance3CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_4<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>4U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcddee00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcdde400,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4480000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4400000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance4CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_5<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>5U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcde0200,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcddf800,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4580000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4500000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">21</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">21</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance5CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_6<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>6U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcde1600,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcde0c00,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4680000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4600000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">22</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">22</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance6CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_7<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>7U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcde2a00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcde2000,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4780000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4700000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>FALSE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">23</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">23</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span><span class="w">  </span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance7CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+/*
+IpcInstance_8<span class="w"> </span>usage:<span class="w"> </span><span class="nb">test</span>
+*/
+Ipc_InstanceConfigType<span class="w"> </span><span class="nv">Ipc_ShmCfgInstances8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>.Ipc_InstanceId<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.Ipc_ChannelNum<span class="w">       </span><span class="o">=</span><span class="w"> </span>8U,
+<span class="w">    </span>.LocalCtlAddr<span class="w">         </span><span class="o">=</span><span class="w"> </span>0xcde3e00,
+<span class="w">    </span>.RemoteCtlAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xcde3400,
+<span class="w">    </span>.CtlShmSize<span class="w">           </span><span class="o">=</span><span class="w"> </span>0xa00,
+<span class="w">    </span>.LocalDataAddr<span class="w">        </span><span class="o">=</span><span class="w"> </span>0xb4880000,
+<span class="w">    </span>.RemoteDataAddr<span class="w">       </span><span class="o">=</span><span class="w"> </span>0xb4800000,
+<span class="w">    </span>.DataShmSize<span class="w">          </span><span class="o">=</span><span class="w"> </span>0x80000,
+<span class="w">    </span>.SendDmaChanIdx<span class="w">       </span><span class="o">=</span><span class="w"> </span>255U,
+<span class="w">    </span>.Async<span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,
+<span class="w">    </span>.HwInfo<span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span>.Ipc_HwId<span class="w">         </span><span class="o">=</span><span class="w"> </span>CPU_IPC0,/**&lt;<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Hardware<span class="w"> </span>*/
+<span class="w">        </span>.RecvIrqUsed<span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span>,/**&lt;<span class="w"> </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>Recv<span class="w"> </span>interrupt<span class="w"> </span>*/
+<span class="w">        </span>.SendMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">8</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RecvMboxId<span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="m">24</span>,/**&lt;<span class="w"> </span>the<span class="w"> </span>mailbox<span class="w"> </span>id<span class="w"> </span>*/
+<span class="w">        </span>.RemoteIrq<span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="m">24</span>,
+<span class="w">        </span>.LocalIrq<span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="m">8</span>,
+<span class="w">        </span>.UseMDMA<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>TRUE<span class="o">)</span><span class="w">  </span>,
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span>.Ipc_ChannelConfigPtr<span class="w"> </span><span class="o">=</span><span class="w"> </span>Ipcf_ShmInstance8CfgChannel,
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="acore-kernel-file-modification">
+<h4 id="acore-kernel-file-modification"><span class="section-number">1.9.2.3.4. </span>Acore Kernel File Modification<a class="headerlink" href="#acore-kernel-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the Acore kernel file <cite>hobot-drivers/kernel-dts/include/hobot_j6e_ipc.h</cite>. Modify the IPC_SRAM_START_ADDR macro in the file, and change its value to the new starting address of the Ipc Reserved region:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define IPC_SRAM_START_ADDR                (0xcdd9400)</span>
+</pre></div>
+</div>
+</section>
+<section id="acore-u-boot-file-modification">
+<h4 id="acore-u-boot-file-modification"><span class="section-number">1.9.2.3.5. </span>Acore U-Boot File Modification<a class="headerlink" href="#acore-u-boot-file-modification" title="Link to this heading">¶</a></h4>
+<p>Modify the Acore U-Boot file <cite>uboot/include/dt-bindings/hobot/hobot_j6e_ipc.h</cite>. Modify the IPC_SRAM_START_ADDR macro in the file, and change its value to the new starting address of the Ipc Reserved region:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define IPC_SRAM_START_ADDR                (0xcdd9400)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_mcu_6_flash_partition_en.html" title="1.8. Flash Partition Table"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.8. </span>Flash Partition Table </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_mcu_8_flash_usage_en.html" title="1.10. Summary of J6X Flash Usage"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>Summary of J6X Flash Usage </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Jul 17, 2025.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

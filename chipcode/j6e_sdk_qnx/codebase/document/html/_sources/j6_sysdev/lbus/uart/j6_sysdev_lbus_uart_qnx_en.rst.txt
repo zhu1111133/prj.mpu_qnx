@@ -1,0 +1,86 @@
+UART Use Instructions
+========================
+
+The J6X chip has 4 UART channels, i.e., uart0~uart3, where uart0 is used as a debug console, with DMA disabled by default, which need to determine the baud rate to be 115200 or 921600 by controlling the bootstrip pin.
+
+The other channels of UART are used for data transfer, with DMA enabled by default in the device tree, which supports various custom baud rates through software configuration. The common baud rate is 921600. Uart0/1 supports hardware flow control, while other UART channels do not support this.
+
+Code Path
+------------
+
+.. code:: c
+
+   drivers/tty/serial/8250/8250_dw.c   # UART driver files
+   drivers/tty/serial/8250/8250_port.c    # UART port operation file
+   drivers/tty/serial/8250/8250_core.c    # 8250 UART driver core
+   hobot-drivers/serial/8250/8250_pdma.c    # UART PDMA operation implementation file
+
+Kernel Configuration
+-----------------------
+
+.. code:: c
+
+   /*hobot-drivers/configs/hobot_j6e_defconfig*/
+   CONFIG_SERIAL_8250=y   # 8250 driver configuration
+   CONFIG_SERIAL_8250_CONSOLE=y   # 8250 console driver configuration
+   CONFIG_SERIAL_8250_EXTENDED=y   # 8250 driver extension configuration
+   CONFIG_SERIAL_8250_SHARE_IRQ=y   # 8250 shared interrupt driver configuration
+   CONFIG_SERIAL_8250_DW=y   # Enables unique features of designware
+
+DTS Device Node Configuration
+--------------------------------
+
+.. code:: c
+
+   /*hobot-drivers/kernel-dts/hobot-j6e-matrix.dts*/
+   uart1: uart@394A0000 {
+         compatible = "snps,dw-apb-uart";
+         reg = <0x0 0x394A0000 0x0 0x10000>;
+         reg-shift = <2>;
+         reg-io-width = <4>;
+         interrupts = <GIC_SPI PERISYS_UART0_INTR PERISYS_UART0_INTR_TRIG_TYPE>;
+         clock-frequency = <200000000>;
+         pinctrl-names = "default";
+         pinctrl-0 = <&peri_uart0>;
+         dmas = <&pdma0 0>, <&pdma0 1>;
+         dma-names = "rx", "tx";
+         status = "okay";
+	};
+
+Use Case
+-----------
+
+Checking UART Node
+~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+   ls /dev/ttyS*
+   /dev/ttyS0  /dev/ttyS1  /dev/ttyS2  /dev/ttyS3
+
+Serial Port Operations
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  View the configurations of the serial port baud rate, etc.:
+
+   .. code:: bash
+
+      stty -F /dev/ttyS1 -a
+
+-  Configure baud rate, etc:
+
+   .. code:: bash
+
+      stty -F /dev/ttyS1 speed 921600 cs8 -cstopb parenb -parodd
+
+-  Read serial port data:
+
+   .. code:: bash
+
+      cat /dev/ttyS1
+
+-  Output data to serial port test:
+
+   .. code:: bash
+
+      echo 123456789 > /dev/ttyS1

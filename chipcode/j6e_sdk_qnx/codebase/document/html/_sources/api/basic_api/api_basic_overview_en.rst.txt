@@ -1,0 +1,17 @@
+Overview
+===========
+
+Compared to the standard Linux, the newly developed parts mainly include VIO, BPU, display, and diagnostic parts, while also porting the Android log interface. Other features (network, file system, BSP, etc.) use the Linux POSIX interface and are not elaborated here. The image and display system are introduced in a separate document. This document mainly introduces the BPU, diagnostics, PCIe, VDSP, log, and other system basic interfaces.
+
+After unzipping the release package, the AppSDK subdirectory will appear. All header files in the document are located in the following path folders:
+
+appuser/include/ # Third-party library header files
+
+appuser/usr/include/ # Horizon's proprietary library header files
+
+All library files in the document are located in the following path folders:
+
+appuser/lib # Third-party libraries
+
+appuser/usr/lib # Horizon's proprietary libraries
+

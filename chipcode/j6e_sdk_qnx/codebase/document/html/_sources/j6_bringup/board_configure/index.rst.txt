@@ -1,0 +1,10 @@
+.. generated toc file
+
+Board-level Configuration Modification
+=======================================
+
+.. toctree::
+   :caption: Contents:
+
+   ./board_id_config_en.rst
+   ./boot_strap_check_en.rst

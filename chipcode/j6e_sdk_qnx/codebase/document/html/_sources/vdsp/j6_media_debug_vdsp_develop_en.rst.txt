@@ -1,0 +1,208 @@
+
+
+Development Guide
+====================
+
+
+
+CPU-side Development
+-----------------------
+
+
+
+Image Loading and Unloading
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default, the J6X system does not start VDSP FW (Firmware) during startup. Users need to manually load and unload the FW using the following commands:
+
+.. code:: shell
+
+   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+
+   #J6X VDSP0
+   # Set VDSP0 FW name:
+   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+   #Load VDSP0 FW:
+   echo start > /sys/class/remoteproc/remoteproc1/state
+   #Unload VDSP0 FW:
+   echo stop > /sys/class/remoteproc/remoteproc1/state
+   
+
+Users can modify the FW path using the following command:
+
+.. code:: shell
+
+   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+
+Before loading, users can adjust the FW name based on their own named name:
+
+.. code:: shell
+
+   #J6X VDSP0
+   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+
+
+Users need to modify the original image, configure init.rc, and automatically load the VDSP image by the init process after the kernel is started.
+
+.. code:: shell
+
+   #First, copy the compiled FW image (such as vdsp0) to the /userdata directory.
+   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+   #J6X VDSP0
+   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+   echo start > /sys/class/remoteproc/remoteproc1/state
+
+FW Version Viewing
+
+.. code:: shell
+
+   #J6X VDSP0
+   cat /sys/class/remoteproc/remoteproc1/version # for vdsp0
+
+VDSP Runtime Status Viewing
+
+.. code:: shell
+
+   #The "running" state indicates that it is loaded, while "offline" state indicates that it is not loaded.
+   #J6X VDSP0
+   cat /sys/class/remoteproc/remoteproc1/state # for vdsp0
+
+
+.. _vdsp_func_so:
+
+Use Function Interfaces to Operate VDSP
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By loading DSP programs through libvdsp.so, functions are realized, such as loading, starting, stopping, resetting, and obtaining DSP status. The external API documentation can be found in the :doc:`VDSP Interface Specification <../api/basic_api/api_basic_VDSP_en>`.
+
+The following table provides a reference to the APIs available for users:
+
+===================  ======================  ==============  ==================
+     Interface              Function          Header  File    Related  Library
+===================  ======================  ==============  ==================
+hb_vdsp_get_version  library version         hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_init         init      vdsp          hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_deinit       deinit    vdsp          hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_start        load & start vdsp       hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_stop         stop      vdsp          hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_get_status   get vdsp state          hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_reset        reset     vdsp          hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_set_path     config vdsp fw path     hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_set_name     config vdsp fw name     hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_get_fd       open & return dev fd    hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_close_fd     close dev fd            hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_mem_alloc    alloc hbmem and map     hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_mem_free     free hbmem and unmap    hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_mmu_map      smmu      map           hb_vdsp_mgr.h    libvdsp.so
+hb_vdsp_mmu_unmap    smmu      unmap         hb_vdsp_mgr.h    libvdsp.so
+===================  ======================  ==============  ==================
+
+
+
+Message Connection and Sending
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Currently, users can only use the system's predefined service names. The available service names are shown in the following table:
+
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+|  VDSP  |                    Service Name                     |                                                               Purpose                                                                |                Must Start                | Default Start |
+|        |                                                     |                                                                                                                                      |                                          |               |
++========+=====================================================+======================================================================================================================================+==========================================+===============+
+| DSP0/1 | dcore0_device_op/dcore1_device_op                   | Internal system software control for DSP debugging. The system software already uses it, and users cannot register and use it again. | Yes                                      | Yes           |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+| DSP0/1 | dcore0_acore_diag_errcode/dcore1_acore_diag_errcode | System software internal control of STL. The system software already uses it, and users cannot register and use it again.            | Can be started based on the need for STL | Yes           |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+| DSP0/1 | dcore0_acore_heart/dcore1_acore_heart               | Heartbeat mechanism is currently unused and can be used for other purposes.                                                          | No                                       | No            |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+| DSP0/1 | dcore0_rpmsg_bpu/dcore1_rpmsg_bpu                   | BPU-related control is currently unused and can be used for other purposes.                                                          | No                                       | No            |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+| DSP0/1 | dcore0_rpmsg_op/dcore1_rpmsg_op                     | Toolchain operator-related control is currently unused and can be used for other purposes.                                           | No                                       | No            |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
+|        |                                                     |                                                                                                                                      |                                          |               |
++--------+-----------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+---------------+
+
+The following table provides a reference to the APIs available for users:
+
+============================== ============================ =========== ===============
+Interface                      Function                     Header File Related Library
+============================== ============================ =========== ===============
+hb_rpmsg_connect_server        Connects to a service        rpmsg_lib.h librpmsg.so
+hb_rpmsg_disconnect_server     Disconnects from a service   rpmsg_lib.h librpmsg.so
+hb_rpmsg_send                  Sends a message              rpmsg_lib.h librpmsg.so
+hb_rpmsg_recv                  Receives a message           rpmsg_lib.h librpmsg.so
+============================== ============================ =========== ===============
+
+
+
+VDSP-side Development
+------------------------
+
+
+
+VDSP Development Environment Setup and Compilation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The steps for obtaining the code are as follows:
+
+.. code:: shell
+
+   (1) First, obtain the release package, and confirm that there is vdsp source code after decompressing it.
+   (2) In the 'vdsp' directory, you can find the source code for VDSP.
+
+Xtensa Xplorer is an integrated development environment (IDE) for VDSP provided by Cadence. Users can use this IDE to develop, compile, debug, software profiling, and performance analysis for their code. Xtensa Xplorer supports development environments for both Windows and Linux, and users can choose according to their needs. The steps for setting up the environment can be found in the :ref:`Xplorer Installation <Xplorer_guide>` section. The external API documentation can be found in the :doc:`VDSP Interface Specification <../api/basic_api/api_basic_VDSP_en>`.  
+
+Similarly, for developing in a Linux environment, the steps for obtaining and compiling the code are as follows:
+
+.. code:: shell
+ 
+   （1）cd vdsp
+   （2）bash make.sh
+
+The static library is generated in the output directory
+
+The binary image is generated in the sample directory
+
+
+Heap Development
+~~~~~~~~~~~~~~~~~~~
+
+VDSP provides interfaces for dynamic heap allocation and deallocation. It supports configuration of custom memory alignment size and allows viewing the current status of the heap. When the VDSP side needs to dynamically allocate heap, it can be implemented using the following interfaces.
+
++--------------------------+-------------------------------------+--------------------+
+|      **Interface**       |            **Function**             |  **Header File**   |
++==========================+=====================================+====================+
+| hb_mem_heap_initialize   | Initialize mem allocator interface  | hb_mem_allocator.h |
+|                          |                                     |                    |
++--------------------------+-------------------------------------+--------------------+
+| hb_mem_heap_deinitialize | Deinitialize mem alloctor interface | hb_mem_allocator.h |
+|                          |                                     |                    |
++--------------------------+-------------------------------------+--------------------+
+| hb_mem_heap_alloc        | Allocate Heap space                 | hb_mem_allocator.h |
+|                          |                                     |                    |
++--------------------------+-------------------------------------+--------------------+
+| hb_mem_heap_free         | Free allocated Heap space           | hb_mem_allocator.h |
+|                          |                                     |                    |
++--------------------------+-------------------------------------+--------------------+
+| hb_mem_heap_get_status   | Get current Heap status             | hb_mem_allocator.h |
+|                          |                                     |                    |
++--------------------------+-------------------------------------+--------------------+
+
+

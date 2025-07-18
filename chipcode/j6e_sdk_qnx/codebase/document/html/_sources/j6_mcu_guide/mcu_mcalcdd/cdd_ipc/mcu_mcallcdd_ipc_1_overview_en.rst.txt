@@ -1,0 +1,53 @@
+Overview
+=====================================================================
+
+Assumptions and Limitations
+---------------------------------------------------------------------
+- This software is currently designed for basic scenarios. While it is extensible, it does not fully cover all product requirements.  
+- When using the `Ipc_MDMA_SendMsg` interface to send data, the data buffer address must be 16-byte aligned.  
+- The IPC instance ID must not have sudden changes  and must increment sequentially starting from 0. The EB configuration interface enforces this restriction. If an instance ID skip is detected, the EB interface will display an error and prevent code generation.  
+- If the send function needs to be used, the MDMA0 interrupt must be disabled, specifically disabling interrupt numbers 209 and 210. When using the receive function, the DMA interrupts (211 and 212) and IPC interrupts should be configured with the same priority to avoid interrupt conflicts.
+- IPC MDMA provides only two sending channels. For single-core or multi-core multi-tasking scenarios, it is recommended to use spin locks or disable interrupts to manage DMA resource contention.  
+- Multi-core IPC sending or receiving is allocated based on instances, and channel-based allocation is not supported.
+- The MCU IPC configuration must be consistent with the peer-side IPC configuration, including the instance control section and data section addresses, the number and IDs of channels, the number of buffers, buffer sizes, etc. Any inconsistency in configuration between the two sides will result in IPC communication failure.
+
+Dependencies
+---------------------------------------------------------------------
+• DET: The DET module is used to enable development error detection. The API function `Det_ReportError()` is utilized.
+• COMMON: The COMMON module contains general files and definitions required by all MCAL modules. 
+• MCU: The MCU driver provides services for basic microcontroller initialization, shutdown functionality, reset operations, and microcontroller-specific features required by other MCAL software modules.  
+• DMA: The DMA driver provides data transfer functionality. 
+
+File Structure
+---------------------------------------------------------------------
+
+File List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* IPC Files
+
+
+ * McalCdd/Ipc/inc/Ipc.h
+ * McalCdd/Ipc/src/Ipc_MDMA.c
+
+* IPC Generated Files
+
+ * Config/McalCdd/gen/inc/Ipc_Cfg.h
+ * Config/McalCdd/gen/src/Ipc_Cfg.c
+
+File Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/file_struct.png
+    :align: center
+
+Descriptions
+---------------------------------------------------------------------
+The IPC subsystem modules are of the standard AUTOSAR CDD type. 
+
+The IPC subsystem is designed based on the J6X Mailbox module to facilitate data transmission between the MCU, Acore, and HSM.
+
+The overall architecture of the IPC subsystem is shown in the figure below:
+
+.. image:: media_en/overview.png
+    :align: center
+
+IPC Interface: Provides interfaces for external module calls, enabling synchronous/asynchronous data transmission. 

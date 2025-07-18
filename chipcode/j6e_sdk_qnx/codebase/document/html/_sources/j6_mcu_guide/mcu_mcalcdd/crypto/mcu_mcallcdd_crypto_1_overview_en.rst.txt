@@ -1,0 +1,54 @@
+Overview
+=====================================================================
+
+Assumptions and Limitations
+---------------------------------------------------------------------
+- The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.
+- Complies with AUTOSAR 4.4.0 specifications.
+- The address provided by the user to the crypto API must be located in non-cacheable memory and not reside on the stack, to avoid potential errors.
+- AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned.
+- HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.
+- Structures within the Crypto module must be compiled using the default packing method.
+- It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.
+- The generation of RSA keys may take up to several seconds, please arrange task scheduling appropriately.
+- Other constraints are detailed in the :doc:`Integration Guide <./mcu_mcallcdd_crypto_4_integration_en>` under the section:  :ref:`Algorithm Input and Output Restrictions <section-constraints>`.
+- The driver does not support the following functions: Crypto_CertificateVerify, Crypto_CertificateParse, and Crypto_RandomSeed.
+
+Dependencies
+---------------------------------------------------------------------
+• DET: Used for enabling development error detection. The API function Det_ReportError() is used.
+• COMMON: Includes all general files/definitions required by MCAL modules.
+• OS: Used for operating system configuration. The module requires the OS to retrieve application information.
+• MCU: Provides essential microcontroller initialization, shutdown, reset, and MCU-specific services required by other MCAL software modules.
+• IPC: The IPC driver provides communication capability with the HSM.
+
+File Structure
+---------------------------------------------------------------------
+
+File List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Crypto Files
+
+
+ * McalCdd/Crypto/inc/Crypto.h
+ * McalCdd/Crypto/src/Crypto.c
+
+* Crypto Generated Files
+
+ * Config/McalCdd/gen/inc/Crypto_Cfg.h
+ * Config/McalCdd/gen/src/Crypto_Cfg.c
+
+File Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/file_struct.png
+    :align: center
+
+Descriptions
+---------------------------------------------------------------------
+The modules included in the Crypto subsystem are of the standard AutoSAR MCAL type.
+
+The overall architecture of the Crypto subsystem is shown in the following figure:
+
+.. image:: media_en/overview.png
+    :align: center
+

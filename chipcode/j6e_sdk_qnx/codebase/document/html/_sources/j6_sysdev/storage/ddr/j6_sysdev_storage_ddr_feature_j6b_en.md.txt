@@ -1,0 +1,759 @@
+# DDR Feature Overview
+The chip supports one or multiple DDR channels depending on the specifications.
+Each DDR channel has a width of 32 bits, with a single channel supporting up to 16GB of DDR chips.
+
+Supported DDR types: LPDDR4, LPDDR4X, LPDDR5.
+- LPDDR5 supports a maximum speed of 6400Mbps.
+- LPDDR4/4X supports up to 4267Mbps (drivers for LPDDR4/4X are under development).
+
+The DDR supports **Quickboot**, saving relevant data during the first training to Flash memory for quicker subsequent boots.
+
+# DDR Identification
+
+The DDR driver uses an ADC on the MCU to identify the DDR specifications on the hardware. The design can modify ADC sampling values to select different initialization logic for the DDR configuration.
+
+In the reference schematic:  One end of DDR_Type connects to the MCU ADC, while the other connects to a voltage divider circuit. By adjusting the resistors, the ADC sampling value can be changed.
+
+![](media_en/image-adc-sche.png)
+
+The DDR driver focuses on the following parameters:
+
+- DDR Type: The DDR chip type, such as LPDDR4, LPDDR4X, or LPDDR5.
+- Rank: The rank type of DDR chips, either **Single Rank** or **Dual Rank**.
+- Swap: Pin connection configuration between the controller and DDR. Multiple lines of DDR chips can be flexibly connected to the DDR controller, but in order to unify the DDR driver, Horizon will provide a reference design for the connection. There are up to 2 reference designs (currently there is only one), and the Swap here indicates which reference design is used.
+
+Since DDR Type has 3 options, Rank has 2, and Swap has 2, there are up to 12 combinations. For LPDDR5, only 2 DDR chips are supported. Horizon divides the 1.8V voltage into 16 ranges, each representing specific DDR configurations. Two ranges are reserved.
+
+The corresponding relationship between ADC values ​​and DDR types is shown in the following table:
+
+| Voltage(mV) | Code | DDR Type |           Rank           |   Swap   |
+| :---------: | :--: | :------: | :----------------------: | :------: |
+|    0~40     | 0x0  |  LPDDR4  |       Single Rank        |  Swap0   |
+|    41~80    | 0x1  |  LPDDR4  |        Dual Rank         |  Swap0   |
+|   81~140    | 0x2  |  LPDDR4  |       Single Rank        |  Swap1   |
+|   141~220   | 0x3  |  LPDDR4  |        Dual Rank         |  Swap1   |
+|   221~320   | 0x4  | LPDDR4X  |       Single Rank        |  Swap0   |
+|   321~420   | 0x5  | LPDDR4X  |        Dual Rank         |  Swap0   |
+|   421~540   | 0x6  | LPDDR4X  |       Single Rank        |  Swap1   |
+|   541~680   | 0x7  | LPDDR4X  |        Dual Rank         |  Swap1   |
+|   681~820   | 0x8  |  LPDDR5  |       Single Rank        |  Swap0   |
+|   821~960   | 0x9  |  LPDDR5  |        Dual Rank         |  Swap0   |
+|  961~1100   | 0xA  |  LPDDR5  |       Single Rank        |  Swap1   |
+|  1101~1240  | 0xB  |  LPDDR5  |        Dual Rank         |  Swap1   |
+|  1241~1380  | 0xC  |  LPDDR5  |  Single Rank, Use 2 DDR  |  Swap0   |
+|  1381~1520  | 0xD  |  LPDDR5  | Dual Rank Use, Use 2 DDR |  Swap0   |
+|  1521~1660  | 0xE  | Reserved |         Reserved         | Reserved |
+|  1661~1800  | 0xF  | Reserved |         Reserved         | Reserved |
+
+
+# DDR Images
+
+The DDR image (driver) consists of two parts: the **DDR Controller Logic (DDRC)** and **DDR Parameters (DDRP)**.
+
+## DDRC
+
+**Description**: Manages the DDR controller and PHY and obtains necessary parameters from the DDR parameter image, performing tasks such as DDR initialization and sleep/wake processes.
+
+**Location**:  
+  - SDK file: `hbbin/ddr/ddrc_bin/ddrc_init_a78.bin`.
+  - The source code is **closed-source**.
+
+
+
+## DDRP
+
+**Description**: Contains parameters required by DDR controller and PHY for initialization and sleep/wake operations.
+
+**Location**:  
+  - SDK directory: `hbbin/ddr`.
+  - Configuration file: The `board_j6e_a78_defconfig` file in the `hbbin/ddr/configs` directory.
+  - Users can customize the configuration file as needed.
+
+
+
+## DDRC and DDRP Combination
+
+During the SDK full-package compilation, the DDRP image will be compiled, and DDRC and DDRP will be combined to generate ddr.bin. Then, ddr.bin will be combined with SPL to generate the SPL+DDR image.
+
+During boot, the SPL running on the A78 will read the ADC values required by the DDR image, load the Quickboot parameters into SRAM, pass the information to the DDR image, and then call the DDR image functions to initialize the DDR.
+
+The format of ddr.bin is as follows:
+
+![](media_en/ddr_img_compose.png)
+
+
+
+## DDR Image Log Output
+
+During initialization, the DDR image prints key information.
+
+```
+DDRC: INFO: ddrc_sw_v:0.0.0 May 13 2024 - 13:59:01 64c117e clean
+DDRP: INFO: ddrp_sw_v:0.0.0 May 13 2024 - 11:03:40 5f9439a clean
+[06.936117 0]begin init ddr, freq:6400 mode:7
+DDRC: INFO: DDR CS Num : 2
+DDRC: INFO: DDR BOOT DATARATE : 6400MT/s
+DDRC: INFO: DDR Type : LPDDR5
+DDRC: INFO: DDR Swap Type : 0
+DDRC: INFO: DDR ADC : 897
+DDRC: INFO: DDR Quickboot Buffer Addr : 0xcc4f800
+DDRC: INFO: DDR Quickboot Buffer Size : 0xf800
+DDRC: INFO: DDR IO Retention Buffer Addr : 0xcdd5b97
+DDRC: INFO: DDR IO Retention Buffer Size : 0x30
+DDRC: INFO: Sys number bit:7
+DDRC: INFO: DDRSys0 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys0 Initializing done
+DDRC: INFO: DDRSys1 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys1 Initializing done
+DDRC: INFO: DDRSys2 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys2 Initializing done
+DDRC: INFO: Manufacturer: 255(Micron)
+DDRC: INFO: Sys infomation:
+DDRC: INFO: DDRSys inited, Boot Freq: 6400Mbps
+DDRC: INFO:  Density:0x0000000200000000(8GB)
+DDRC: INFO:  Useable Size:0x0000000200000000(8192MB)
+DDRC: INFO: ddr init spend time 0x000000000000c9b7
+```
+
+Information starting with "DDRC" is the output of DDRC, and information starting with "DDRP" is the output of DDRP. Key details to note are as follows:
+
+- ddrc_sw_v:  This line represents DDRC image information.
+  - `0.0.0`: The software version number.
+  - `May 13 2024 - 13:59:01`: The compilation time.
+  - `64c117e`: The Git SHA1 ID at the time of compilation.
+  - `clean`: No modifications in the Git library; `dirty`: There are local changes not yet committed.
+- ddrp_sw_v: DDRP image information, with the same meaning as `ddrc_sw_v`.
+- CS Num: The rank type of the DDR chip.
+- BOOT DATARATE: The DDR initialization frequency.
+- DDR Type: The type of DDR, which can be LPDDR5, LPDDR4X, or LPDDR4. Currently, only LPDDR5 is supported.
+- Swap Type: The connection type between DDR chips and the main controller, currently only `swap0`.
+- ADC: The specific voltage value passed by the caller to the DDR driver.
+- Manufacturer: Manufacturer information read from the DDR chip by the DDR driver.
+- Density: The size of a single-channel DDR chip. For J6E/M, there are three channels, so the total capacity needs to be multiplied by 3.
+- Useable Size: The usable capacity of a single DDR chip. The usable capacity changes after enabling Inline ECC.
+
+The manufacturer information follows the JEDEC JEP166E standard, as shown in the following table:
+
+| CODE |            Manufacturer            |
+| :--: | :--------------------------------: |
+| 0x01 |              Samsung               |
+| 0x05 |               Nanya                |
+| 0x06 |              Sk Hynix              |
+| 0x08 |              Winbond               |
+| 0x09 |                ESMT                |
+| 0x13 |                CXMT                |
+| 0x1A | Xi'an UniIC Semiconductors Co.,Ltd |
+| 0x1C |                JSC                 |
+| 0xF8 |              Fidelix               |
+| 0xF9 |            Ultra Memory            |
+| 0xFD |             Ap Memory              |
+| 0xFF |               Micron               |
+
+
+
+# DDR Quickboot
+
+## Process Overview
+
+During DDR initialization, the training process conducted by the DDR PHY involves several steps. Particularly at LPDDR5's high speed of up to 6400 Mbps, additional steps are required to ensure signal quality compared to LPDDR4, resulting in slower DDR initialization.
+
+The DDR driver employs the Quickboot process to accelerate boot speed. The basic principle of Quickboot is that the DDR driver can use the results from the first normal boot (Normalboot) to expedite DDR training. The Quickboot process is as follows: 
+
+1. During each DDR initialization, the caller (e.g., A78) of the DDR initialization must read the Quickboot data from Flash and store it in SRAM. The data format is as follows:
+
+   ```c
+   struct ddr_quickboot_save_buffer_head
+   {
+   	uint32_t magic;
+   	uint32_t valid;
+   	uint32_t ddrc_version;
+   	uint32_t ddrp_version;
+   	uint32_t board_id;
+   	uint32_t crc;
+   	uint32_t reserved[32];
+   };
+
+   struct ddr_quickboot_save_buffer
+   {
+   	struct ddr_quickboot_save_buffer_head head;
+   	struct ddr_quickboot_save_buffer_data data[0];
+   };
+   ```
+
+   Quickboot data consists of a Head + Data format. The fields in the head are defined as follows: 
+
+   - magic: Magic words. Written as `deadbeef` during initialization and compared during verification.
+
+   - valid: Indicates validity. Written as `1` during initialization and checked during verification.
+
+   - ddrc_version: The version of the Quickboot logic in DDRC. Written during initialization and verified to match the Quickboot logic version in DDRC.
+
+     If the DDRC Quickboot logic changes and this value doesn't pass the verification, DDRC will consider the Quickboot data to be invalid.
+
+   - ddrp_version: The version of the Quickboot data in DDRP. Written during initialization and verified to match the Quickboot data version in DDRP.
+
+     If the DDRP Quickboot logic changes and this value doesn't pass the verification, DDRP will consider the Quickboot data to be invalid.
+
+   - board_id: The board ID corresponding to the Quickboot data. Written during initialization and verified to match the current board ID.
+
+     Quickboot data is incompatible with different DDR types. This field prevents Quickboot failures caused by hardware changes to DDR chips.
+
+   - crc: The CRC value of the head + data region. Written during initialization and verified by calculating the Quickboot data for CRC and comparing it with the recorded value.
+
+2. The caller of the DDR driver executes DDR initialization and passes the SRAM address containing the Quickboot data.
+
+   DDRC verifies each field of the Quickboot data. If any field fails verification, the Normalboot process will be initiated.
+
+   If verification succeeds, the Quickboot data is considered valid, and the Quickboot process begins.
+
+   - Normalboot process
+
+     The DDR driver executes the complete DDR training logic. Upon successful training, the data required by Quickboot is updated in the SRAM address provided by the caller, along with updated head information.
+
+     The DDR driver notifies the caller to write the updated data back to Flash upon returning.
+
+   - Quickboot process
+
+     The DDR driver performs a rapid boot using Quickboot data. This includes necessary steps like recalibrating the PHY's internal PLL and DLL and adjusting for voltage and temperature offsets.
+
+3. The caller of the DDR driver must determine, based on the DDR driver's return result, whether to write the Quickboot data to Flash.
+
+## Configuration
+
+The following Quickboot-related configurations exist in DDRP's configuration file: 
+
+- CONFIG_QUICKBOOT: The main switch for the Quickboot feature.
+
+  Enabling this activates the Quickboot process.
+
+  Disabling this causes the DDR driver to always enter the Normalboot process during DDR initialization.
+
+- CONFIG_QUICKBOOT_VERSION: The version number of Quickboot in DDRP.
+
+  If the Quickboot data format changes, this version number must be incremented, making the DDR image discard old Quickboot data.
+
+# DDR System Address and Interleaving
+
+On J6E/M, DDR memory has four system memory address blocks, as follows: 
+
+- 0x00_8000_0000 ~ 0x00_FFFF_FFFF, 2GB ~ 4GB.
+- 0x04_0000_0000 ~ 0x07_FFFF_FFFF, 16GB ~ 32GB.
+- 0x08_0000_0000 ~ 0x0B_FFFF_FFFF, 32GB ~ 48GB.
+- 0x0C_0000_0000 ~ 0x0F_FFFF_FFFF, 48GB ~ 54GB.
+
+When the three DDRs are not interleaved, the mapping between system addresses and DDRs is as follows: 
+
+- DDR2: 0x04_0000_0000 - 0x07_FFFF_FFFF and 0x8000_0000 - 0xFFFF_FFFF
+- DDR1: 0x08_0000_0000 - 0x0B_FFFF_FFFF
+- DDR0: 0x0C_0000_0000 - 0x0F_FFFF_FFFF
+
+In the J6E/M series, the three DDR systems are interleaved by default with a 256B stride. The interleaving algorithm is as follows: 
+
+![](media_en/interleave_func.png)
+
+Among them, top_addr_bit1 and top_addr_bit0 refer to 35 bit and 34 bit.
+
+Using the above algorithm, the mapping is as follows:
+
+![](media_en/interleave_draw.png)
+
+The left side shows the system address visible to software, while the right side represents the DDR system. When accessing the system address, data will be sent to a different DDR system every 256B.
+
+For example, at address 0x4_0000_0000: SN = (0 + 0 + 0 + 1) %3 = 1, and the mapping between SN and DDR chips is as follows: 
+
+- sn=0: DDR1
+- sn=1: DDR0
+- sn=2: DDR2
+
+Thus, address 0x4_0000_0000 maps to DDR0.
+
+The figure above does not show the system address range from 2GB to 4GB. According to the interleaving algorithm, **top_addr_bit1** and **top_addr_bit0** affect the interleaving results. For the 2GB to 4GB region, **BIT35** and **BIT34** are `2b00`, while for the 48GB region, **BIT35** and **BIT34** are `2b11`. Both yield a modulus of 0 when divided by 3, so the interleaving pattern for the system address range 2GB to 4GB is the same as for 48GB to 50GB. Therefore, the system address ranges 2GB to 4GB and 48GB to 50GB actually correspond to the same physical content.
+
+Since the contents of these two address spaces are identical, to avoid exceptions caused by simultaneous access to both the 2GB to 4GB and 48GB to 50GB ranges, the 48GB to 50GB range is logically excluded from the system address space. For example, in the case of the Linux kernel, the system address space it uses will not include the 48GB to 50GB range.
+
+For a system with 4GB x 3 DDR chips, the system address is:
+
+|            Address Range        | Size | DDR System To Which It Belongs |
+| :-----------------------------: | :--: | :----------------------------: |
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF | 2GB  |  0 + 1 + 2                     |
+| 0x04_0000_0000 ~ 0x04_FFFF_FFFF | 4GB  |  0 + 1 + 2                     |
+| 0x08_0000_0000 - 0x08_FFFF_FFFF | 4GB  |  0 + 1 + 2                     |
+| 0x0C_8000_0000 - 0x0C_FFFF_FFFF | 2GB  |  0 + 1 + 2                     |
+
+# DDR Combination Solutions
+
+The J6E/M supports three DDR chips of 32 bit width, each operating at 6400 Mbps. In a 3-way interleaved configuration, the theoretical bandwidth limit is:
+
+<div>
+32bit x 3 x 6400Mbps = 614400Mb/s = 76800MB/S = 75GB/s
+</div>
+
+Horizon recommends users to utilize three DDRs in a 3-way interleaving configuration to maximize DDR performance.
+
+For cost considerations, customers may use only two DDRs for 2-way interleaving (if this approach is needed, please contact support for further assistance). In this case, the theoretical bandwidth limit becomes 2/3 of the 3-way interleaving configuration with three DDRs.
+
+<div>
+75GB/s / 3 x 2 = 50GB/s
+</div>
+
+Horizon does not recommend configurations with unequal DDR capacities, such as 4 + 4 + 8 or 4 + 8 + 8. Taking the 4 + 4 + 8 configuration as an example: the 4 + 4 + 4 portion of memory can form a 3-way interleaving setup, achieving the highest DDR bandwidth. However, the remaining 4GB cannot participate in interleaving, and the theoretical bandwidth when accessing this 4GB memory reduces to **75GB/s ÷ 3 = 25GB/s**. Since the memory is managed uniformly by the kernel, applications may experience varying execution speeds for different parts of the code. 
+
+In the case of a 4 + 8 + 8 configuration, the 4 + 4 + 4 portion can form a 3-way interleaving setup, but the remaining 8GB cannot participate in interleaving. The theoretical bandwidth for this portion would be reduced to 1/3 of the 3-way interleaving bandwidth.
+
+# DDR Function Safety
+
+## DDR Inline ECC
+
+Inline ECC protects DDR data by performing ECC (Error-Correcting Code) checks and storing ECC data within the DDR chips. This contrasts with side-band ECC, where ECC data is stored in a separate DRAM.
+
+The DDR controller generates ECC SECDED (Single Error Correction, Double Error Detection) data for actual data and stores it in additional DDR chips. This allows single-bit error correction and double-bit error detection on the data sent to DDR chips.
+
+The process for generating and verifying ECC is as follows:
+
+- The controller generates ECC data based on the actual write (WR) data. Both the write data and the ECC data are stored in memory.
+- During a read (RD) operation, the controller reads both the data and the corresponding ECC data from memory. The controller regenerates ECC data from the received data and compares it with the received ECC data.
+- If they match, no error occurs. If they don't match, the ECC SECDED mechanism enables the controller to correct any single-bit errors and detect double-bit errors.
+
+When the ECC function is enabled, memory size reduces to 7/8 of the original, with the remaining high address 1/8 used for storing check bits. 8 bits of data corresponds to 1 bit ECC data. Thus, 7/8 of the data region corresponds to 7/64 of the ECC region, resulting in a net waste of  (1/8 - 7/64) = 1/64 of the memory.
+
+After enabling Inline ECC, the Inline ECC protection region needs to be initialized to 0, which will cause the boot time to become longer.
+
+### Inline ECC Configuration
+
+- Inline ECC supports different protection granularities, which can be set to 1/8, 1/16, 1/32, 1/64 of the total capacity.
+
+- The lowest 7 regions can optionally be configured as Inline ECC regions. Each bit of parameter map[6:0] controls whether the corresponding region is Inline ECC.
+
+  For example, setting `0x7F` enables Inline ECC for all 7 regions, while `0x1` enables it only for the 0th region.
+
+- For the case where granularity `granu` is configured as 0, there are a total of 8 regions, with the highest region being the ECC region. Whether Inline ECC is enabled for the remaining 7 regions is controlled by `map[6:0]`.
+
+  For the case where granularity `granu` is configured as 1, there are a total of 16 regions, with the highest 2 regions (1/8 of a single DDR chip) being ECC regions. Whether Inline ECC is enabled for the lowest 7 regions is controlled by `map[6:0]`, while whether regions 7 to 13 are Inline ECC regions is controlled by another configuration, `map_other`.
+
+  - If `map_other` is configured as 1, the remaining regions enable Inline ECC.
+  - If `map_other` is configured as 0, the remaining regions disable Inline ECC.
+
+Thus, the Inline ECC-related configurations are as follows:
+
+- granularity[1:0]: Controls the granularity of the Inline ECC regions, with a range of [0, 3], corresponding to granularity of 1/8, 1/16, 1/32, and 1/64 of the total capacity, respectively.
+- map[6:0]: Controls whether Inline ECC is enabled for specific regions among the lowest 7 regions, with the highest configuration being 0x7F and the lowest being 0x0.
+- map_other: Controls whether other regions enable Inline ECC. A value of 1 enables Inline ECC for other regions, while a value of 0 disables it.
+
+![](media_en/inline_ecc_region.png)
+
+
+
+### Enabling Inline ECC
+
+For systems such as J6E/M, enabling all configurable regions for Inline ECC protection is recommended.
+
+J6E/M supports configuring inline ECC through the following methods.
+
+1. #### Using the `hrut_ddr_ecc` Tool
+
+The `hrut_ddr_ecc` tool can configure Inline ECC on the board. The source code is located in the `hbre/hbutils/hrut_ddr/hrut_ddr_ecc.c` path in the SDK.
+
+The tool supports the following options:
+
+```
+Usage:  hrut_ddr_ecc [OPTIONS] <target> <value>
+Example:
+    hrut_ddr_ecc g
+    hrut_ddr_ecc s on|off|invalid
+    hrut_ddr_ecc s option 0
+Options:
+    g   get ddr ECC config
+    s   set ddr ECC config
+    h   display this help text
+Target:
+    [ on|off|invalid]  enable or disable or invalid ECC function, default off
+    [ option ]  ddr ECC option
+            0  option0: gran 0(1/8)  map 127(11111111) map_other = 0
+            1  option1: gran 1(1/16) map 127(11111111) map_other = 0
+            2  option2: gran 2(1/32) map 127(11111111) map_other = 0
+    [ gran ]  config ddr ECC granularity
+            0  1/8 of memory space
+            1  1/16 of memory space
+            2  1/32 of memory space
+            3  1/64 of memory space
+    [ map ]  config ddr ECC map
+            1-127, 7bit, each bit represents a protected memory area
+    [ map_other ]  config ddr ECC map_other
+            0-1, 1bit:
+            0 represents ECC unprotected for other regions
+            1 represents ECC protected for other regions
+```
+
+- `hrut_ddr_ecc h`: View tool's usage instructions.
+- `hrut_ddr_ecc g`: Check current configuration.
+- `hrut_ddr_ecc s on` : Enables the Inline ECC function. This command only modifies the on/off switch and does not affect the `granu`, `map`, or `map_other` configurations. When configuring the device for the first time, the `granu`, `map`, and `map_other` values might be random, requiring configuration through other options in the tool.
+- `hrut_ddr_ecc s off` : Disables the Inline ECC function.
+- `hrut_ddr_ecc s invalid` : Invalidates the tool's configuration, making the Inline ECC configuration determined by DDRP at compile time.
+- `hrut_ddr_ecc s gran 0`:  Sets the protection granularity to 0, meaning the smallest granularity is 1/8 of the total DDR capacity. The value range is [0 - 3].
+- `hrut_ddr_ecc s map 0x7f`:  Configures the lowest 7 regions as Inline ECC protection regions. The value range is [0 - 0x7F].
+- `hrut_ddr_ecc s map_other 1`:  Configures regions other than `map[6:0]` as ECC protection regions. The value range is [0 - 1].
+- `hrut_ddr_ecc s option 0`:  Uses predefined options to configure ECC parameters. Refer to the command prompt for predefined parameters.
+
+2. #### Modifying DDRP Configuration Files
+
+Users can configure Inline ECC settings by modifying the DDRP configuration file.
+
+- CONFIG_INLINE_ECC:  Determines whether to enable Inline ECC. Other Inline ECC configurations in the file take effect only when this option is enabled.
+- CONFIG_INLINE_ECC_REGION_MAP_GRANU: Controls the granularity of Inline ECC regions, with a range of [0, 3], corresponding to granularity levels of 1/8, 1/16, 1/32, and 1/64.
+- CONFIG_INLINE_ECC_REGION_MAP:  Controls whether Inline ECC is enabled for specific regions among the lowest 7 regions. The maximum configuration is 0x7F, and the minimum is 0x0.
+- CONFIG_INLINE_ECC_REGION_MAP_OTHER: Controls whether other regions enable Inline ECC. A value of 1 enables it, while a value of 0 disables it.
+
+Note: The configuration set through `hrut_ddr_ecc` takes precedence over the settings in the DDRP configuration file. To apply the DDRP configuration file settings, use the `hrut_ddr_ecc s invalid` command to invalidate the tool's configuration.
+
+
+
+### Impact of Enabling Inline ECC on System Address
+
+J6E/M has three DDR chips. Due to the interleaving algorithm, which evenly distributes 256B intervals across different DDR chips, enabling Inline ECC affects the system address in a manner similar to its impact on a single DDR chip. With Inline ECC enabled, 1/8 of the capacity of each chip is lost, resulting in the top 1/8 region of each system address segment being inaccessible.
+
+The table below provides an example of system addresses when using a 4GB x 3 DDR configuration with `map_other = 0` and `granu = 0` and Inline ECC enabled:
+
+|            Address Range        | Size  | DDR System To Which It Belongs |
+| :-----------------------------: | :---: | :-----------------------------:|
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF |  2GB  |  0 + 1 + 2                     |
+| 0x04_0000_0000 ~ 0x04_BFFF_FFFF | 3.5GB |  0 + 1 + 2                     |
+| 0x08_0000_0000 - 0x08_BFFF_FFFF | 3.5GB |  0 + 1 + 2                     |
+| 0x0C_8000_0000 - 0x0C_BFFF_FFFF | 1.5GB |  0 + 1 + 2                     |
+
+### Initialization of Inline ECC Regions
+
+When the system powers up or reboots, the contents of the DDR chips are random. Thus, with Inline ECC enabled, both the data regions and ECC check code regions contain random data, leading to mismatches. This causes Inline ECC verification errors when reading data, resulting in system exceptions. Therefore, after enabling Inline ECC regions, the protected regions must be initialized to 0. Initializing these regions has the following effects:
+
+- Increased boot time: Initializing each 1G x 3 region takes approximately 50ms in actual tests.
+
+  1G refers to enabling Inline ECC protection for 1GB region in a single DDR chip.
+
+  x3 refers to the initialization of Inline ECC for three DDR chips in parallel.
+
+- Inline ECC-protected regions are zeroed: This feature affects certain functionalities, such as reading pstore memory after a device reboot.
+
+## DDR Link ECC
+
+The Link ECC function is a feature of LPDDR5 designed to protect the transmission links from the controller -> PHY -> chips and in the reverse direction.
+
+When the DDR controller reads data from the chips, the chips compute and send the ECC check code along with the data read. When the DDR controller receives the data and the corresponding check code, it will perform verification. If a single-bit error occurs, it is corrected, and an interrupt is reported. For multi-bit errors, which are unrecoverable, an interrupt is also reported. The MCU processes the interrupt, reads the controller's related registers, and logs the error information. A multi-bit error is identified by the keyword **"Uncorrected RdLinkECC Detected"**.
+
+When the DDR controller writes data to the chips, it computes the ECC check code and sends it along with the data, and then perform verification. If the chips detect a single-bit error, it is corrected and recorded in MR43, MR44, and MR45. For multi-bit errors, which are unrecoverable, the error is also recorded in the MR registers.
+
+Inline ECC ensures data stored in chips remains stable, while Link ECC protects the transmission links between the controller and the chips. This feature is critical for LPDDR5, which operates at high frequencies (up to 6400Mbps), where DDR PHY is susceptible to signal variations due to temperature and voltage changes. In J6 series chips, Link ECC is enabled by default.
+
+Enabling Link ECC affects certain DDR timing parameters but does not significantly impact DDR performance, unlike Inline ECC.
+
+
+
+# DDR Debug
+
+To facilitate DDR issue diagnosis, especially initialization problems, Horizon provides multiple debugging methods.
+
+## Output Detailed DDR Training Information
+
+The DDRP configuration file includes the **CONFIG_TRAIN_MSG_LOG_LEVEL** option to specify the log level during DDR Training: 
+
+- 0: No logs, only success or failure output.
+- 1: Detailed training steps.
+- 2: Complete training information.
+
+This option is useful for diagnosing DDR Training failures, particularly hardware issues such as chip soldering defects. Setting the option to 2 and disabling **CONFIG_QUICKBOOT** allows DDR to enter Normalboot mode. The DDR image will output detailed training results for each DDR command line and data line of every DDR chip.
+
+To avoid exceeding the DDR image size limit after enabling this option, disable **CONFIG_IORETENTION**.
+
+
+
+## DDR Diagnosis
+
+The DDRC includes diagnosis logic controlled by DDRP configurations. The main switch is **CONFIG_DIAGNOSTIC**. After enabling this option, configure the following to avoid exceeding the DDR image size limit:
+- CONFIG_TRAIN_MSG_LOG_LEVEL:  Set to 0.
+- CONFIG_QUICKBOOT: Disable this option.
+
+Supported diagnosis options include:
+
+### Write Access Test
+
+It sends burst write commands to generate substantial write traffic on the bus, allowing observation of system behavior during writes.
+
+1. Configuration Option: CONFIG_BURST_WRITES.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_BURST_WRITES)
+   	{
+   		.test_id 	= BURST_WRITES,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0xf,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as BURST_WRITES.
+
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+
+   - is_infinite: Whether the test repeats indefinitely.
+
+   - repeatcount: Number of repetitions.
+
+   - loopcount: Number of loops.
+
+     Example pseudocode: 
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount*255) {
+     		Write diagAddr diagRepeatCount times
+     }//for }//for
+     ```
+
+     **diagAddr** is 0.
+
+   - **rank:** Specifies which RANKs to test.
+
+
+
+### Read Access Test
+
+It sends burst read commands to generate substantial read traffic on the bus, allowing observation of system behavior during reads.
+
+1. Configuration Option: CONFIG_BURST_READS.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_BURST_READS)
+   	{
+   		.test_id 	= BURST_READS,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0xf,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as BURST_READS.
+
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+
+   - is_infinite: Whether the test repeats indefinitely.
+
+   - repeatcount: Number of repetitions.
+
+   - loopcount: Number of loops.
+
+     Example pseudocode:: 
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount*255) {
+     		Read diagAddr diagRepeatCount times
+     }//for }//for
+     ```
+
+     **diagAddr** is 0.
+
+   - rank: Specifies which RANKs to test.
+
+
+
+### Write-Read Access Test
+
+It sends write-read access instructions to quickly verify DDR operation.
+
+1. Configuration Option: CONFIG_WRITE_READ.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_WRITE_READ)
+   	{
+   		.test_id 	= WRITE_READ,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as WRITE_READ.
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+   - is_infinite: Whether the test repeats indefinitely.
+   - loopcount: Number of loops.
+   - rank: Specifies which RANKs to test.
+
+### Eye Diagram Test of Write Direction
+
+It adjusts the DRAM reference level and TxDq delay to obtain the eye diagram for a specified DQ line.
+
+1. Configuration Option: CONFIG_TX_EYE.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_TX_EYE)
+   	{
+   		.test_id 	= TX_EYE,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0x1f,
+   		.loopcount	= 0x1f,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.byte		= 0xf,	 /* test all byte */
+   		.lane		= 0x1ff, /* test all lane */
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as TX_EYE.
+
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+
+   - is_infinite: Whether the test repeats indefinitely.
+
+   - repeatcount: Number of repetitions.
+
+   - loopcount: Number of loops.
+
+     Example pseudocode:: 
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount) {
+     		Write diagAddr DiagRepeatCount times
+     		Read diagAddr DiagRepeatCount times
+     }//for }//for
+     ```
+
+   - rank: Specifies which RANKs to test.
+
+   - byte: Each bit represents a byte to be tested. Each DDR chip contains 4 bytes.
+
+   - lane: Each bit represents a lane to be tested. Each byte contains 9 lanes.
+
+3. Test Output
+
+   The following is an example of the TX eye diagram output for a DQ line. The eye diagram appears as a two-dimensional array where the horizontal axis represents delay, the vertical axis represents the reference level, and the value at each point indicates the number of read/write access errors.
+
+   The DDR diagnosis logic fixes a delay and reference level, continuously performs read/write accesses, and records the error count under those conditions.
+
+   The region with a value of 0 forms the "eye" of the diagram, indicating where read and write operations are successful. The larger the "eye," the better the signal quality.
+
+   ![](media_en/ddr_eye.png)
+
+### Eye Diagram Test of Read Direction
+
+It adjusts the DRAM reference level and RxDq delay to obtain the eye diagram for a specified DQ line.
+
+1. Configuration Option: CONFIG_RX_EYE.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_RX_EYE)
+   	{
+   		.test_id 	= RX_EYE,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0x1f,
+   		.loopcount	= 0x1f,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.byte		= 0xf,	 /* test all byte */
+   		.lane		= 0x1ff, /* test all lane */
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as RX_EYE.
+
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+
+   - is_infinite: Whether the test repeats indefinitely.
+
+   - repeatcount: Number of repetitions.
+
+   - loopcount: Number of loops.
+
+     Example pseudocode:: 
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount) {
+     		Write diagAddr DiagRepeatCount times
+     		Read diagAddr DiagRepeatCount times
+     }//for }//for
+     ```
+
+   - rank: Specifies which RANKs to test.
+
+   - byte: Each bit represents a byte to be tested. Each DDR chip contains 4 bytes.
+
+   - lane: Each bit represents a lane to be tested. Each byte contains 9 lanes.
+
+### Register Test of Write MR
+
+This test issues an MRW command to a specified rank and channel to program a given Mode Register (MR). This test primarily focuses on:
+
+1. Configuration Option: CONFIG_RX_EYE.
+
+2. Details: The path is hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c, as shown below:
+
+   ```c
+   #if defined(CONFIG_RX_EYE)
+   	{
+   		.test_id 	= RX_EYE,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0x1f,
+   		.loopcount	= 0x1f,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.byte		= 0xf,	 /* test all byte */
+   		.lane		= 0x1ff, /* test all lane */
+   	},
+   #endif
+   ```
+
+   - test_id: Fixed as RX_EYE.
+
+   - test_sys: Each bit represents a DDR chip to test. For J6E/M with three DDR chips, configuring 0x7 tests all three.
+
+   - is_infinite: Whether the test repeats indefinitely.
+
+   - repeatcount: Number of repetitions.
+
+   - loopcount: Number of loops.
+
+     Example pseudocode:: 
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount) {
+     		Write diagAddr DiagRepeatCount times
+     		Read diagAddr DiagRepeatCount times
+     }//for }//for
+     ```
+
+   - rank: Specifies which RANKs to test.
+
+   - byte: Each bit represents a byte to be tested. Each DDR chip contains 4 bytes.
+
+   - lane: Each bit represents a lane to be tested. Each byte contains 9 lanes.
+
+
+
+# Chip Support
+
+Horizon Robotics recommends using officially certified chip types. Customers are advised to use the recommended chips and follow the DDR hardware reference design provided by Horizon Robotics.  
+If these two conditions are met, customers can directly use the default parameters provided by Horizon Robotics, enabling the hardware board to bring up quickly.  
+Note: Micron LPDDR5 chips require a full-chip write operation during boot to avoid false ReadLink ECC error reports. This will extend the device boot time.

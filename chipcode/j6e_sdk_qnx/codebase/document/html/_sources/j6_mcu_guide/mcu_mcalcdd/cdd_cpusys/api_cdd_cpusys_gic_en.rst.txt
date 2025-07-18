@@ -1,0 +1,42 @@
+GIC API
+====================
+
+Header File: Gic.h.
+
+GIC API
+--------------
+
+Provide an API to set the interrupt trigger mode to edge-triggered.
+
+Gic_SetIrqEdgeTriggered
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+void Gic_SetIrqEdgeTriggered(IrqNum_t Int_Id);
+
+[Feature Description]
+
+Set the interrupt to edge-triggered. The interrupt is level-triggered by default, i.e., high-level sensitive.
+
+[Parameter Description]
+
+- [IN] IrqNum_t mcusys_irq_srcidx: The Srcidx of the IRQ in the MCU system, see the enumeration MCUSYS_IRQ_SRCIDX_ENUM.
+
+..
+
+[Return Value]
+
+- NA
+
+..
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+    
+    Gic_SetIrqEdgeTriggered(MCUSYS_WWDT0_INTR_IDX);

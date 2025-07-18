@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Hobot J6E video_sys device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	soc {
+		video_sys: video_sys@0x36010000 {
+			compatible = "syscon", "simple-mfd", "hobot,j5-video-subsys";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+
+			reg = <0 0x36010000 0 0x10000>;
+			regmap-reg = <&video_sys_reg>; //0x36010000
+			parity-decoder = <1>;
+			fault-injection = <1>;
+			power-domains = <&scmi_smc_pd PD_IDX_VIDEO_TOP>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_VIDEO_VPU>,
+					<&scmi_reset RST_MCU_IDX_IP_VIDEO_JPU>;
+			reset-names = "vpu_rst", "jpu_rst";
+
+			codec_vnode: codec_vnode {
+				compatible = "hobot,j6-codec_vnode";
+				iommus = <&media_bottom_smmu 0x04>;
+			 };
+
+			vpu: vpu@36020000 {
+				compatible = "hobot,hobot_vpu";
+				reg = <0 0x36020000 0 0x10000>;
+//				memory-region = <&ion_reserved>;
+				clocks = <&scmi_smc_clk CLK_IDX_TOP_VIDEO_VPU_AXI>,
+						 <&scmi_smc_clk CLK_IDX_TOP_VIDEO_VPU_VCPU>,
+						 <&scmi_smc_clk CLK_IDX_TOP_VIDEO_VPU_VCE>;
+				clock-names = "vpu_aclk", "vpu_bclk", "vpu_cclk";
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI VIDEOSYS_VPU_INTR VIDEOSYS_VPU_INTR_TRIG_TYPE>;
+				regmap-reg = <&video_sys_reg>; //0x36010000
+				iommu-cfgs = <0x10>;
+				iommus = <&media_bottom_smmu 0x01>;
+				power-domains = <&scmi_smc_pd PD_IDX_VIDEO_TOP>;
+				indirect-reserved-num = <4>;    //indirect map region num
+				indirect-reserved-iova = <0x0 0xFA000000 0x0 0x4000000>, <0x0 0xFE000000 0x0 0x2000000>, <0x0 0x10000000 0x0 0x68000000>, <0x0 0x80000000 0x0 0x50000000>;
+				indirect-reserved-paddr = <0x0 0xD0000000 0x0 0x4000000>, <0x0 0xFE000000 0x0 0x2000000>, <0x4 0x00000000 0x0 0x68000000>, <0x8 0x00000000 0x0 0x50000000>;
+			};
+
+			jpu: jpu@36030000 {
+				compatible = "hobot,hobot_jpu";
+				reg = <0 0x36030000 0 0x1000>;
+//				memory-region = <&ion_reserved>;
+				clocks = <&scmi_smc_clk CLK_IDX_TOP_VIDEO_JPU_AXI>,
+						 <&scmi_smc_clk CLK_IDX_TOP_VIDEO_JPU_CORE>;
+				clock-names = "jpg_aclk", "jpg_cclk";
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI VIDEOSYS_JPU_INTR IRQ_TYPE_EDGE_RISING>;
+				regmap-reg = <&video_sys_reg>; //0x36010000
+				iommu-cfgs = <0x1c>;
+				iommus = <&media_bottom_smmu 0x02>;
+				power-domains = <&scmi_smc_pd PD_IDX_VIDEO_TOP>;
+				indirect-reserved-num = <2>;    //indirect map region num
+				indirect-reserved-iova = <0x0 0x20000000 0x0 0x68000000>, <0x0 0x90000000 0x0 0x50000000>;
+				indirect-reserved-paddr = <0x4 0x00000000 0x0 0x68000000>, <0x8 0x00000000 0x0 0x50000000>;
+			};
+		};
+	};
+};

@@ -1,0 +1,305 @@
+U-Boot Development Manual
+===================================================
+
+J6X Boot Process Overview
+---------------------------------------------------
+
+The J6X system software boot process includes the following parts, as shown in the image below:
+
+|image1|
+
+U-Boot Functions
+---------------------------------------------------
+
+In the boot workflow, BL33 refers to the U-Boot section, which has functions for fault recovery, software downloading, and verification kernel loading.
+
+Verified Boot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the J6X BOOT software system, the verification of the boot function uses the mature AVB 2.0 solution from the Android platform. This solution is complete, mature, and efficient, supports AB partitions, and provides a full set of tools for use.
+
+Download
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+U-Boot needs to support firmware flashing via Ethernet. The current solution uses the fastboot protocol to establish a connection over Ethernet.
+
+|image2|
+
+
+Introduction to U-Boot Development
+---------------------------------------------------
+
+U-Boot Compilation and Packaging
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For development environment, refer to :doc:`Development Environment Preparation <../j6_sysdev_development_environment_en>`.
+
+For building environment setup, :doc:`Compilation and Image Generation <../build/j6_sysdev_build_qnx_en>`.
+
+The compilation and packaging commands are as follows:
+
+.. code:: text
+
+    # init envoronment
+    user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
+    QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
+    QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
+    MAKEFLAGS=-I/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx/usr/include
+
+    user.name@hz-server-1:~/work/J6/soc$ make lunch
+    make -C /home/user.name/work/J6/soc/build_tools/kbuild_tools/src O=/home/user.name/work/J6/soc/out/host/kbuild_tools config
+    make[3]: Nothing to be done for 'config'.
+    You're in configuration
+    Lunch menu...pick a combo:
+
+    J6
+            1 ---> j6e_debug_defconfig
+            2 ---> j6e_release_defconfig
+
+    Which would you like?  1
+
+    You select CHIP=J6E Config=j6e_debug_defconfig
+    #
+    # configuration written to .config
+    #
+
+    user.name@hz-server-1:~/work/J6/soc$ make lunch
+    =========================================
+    BOARD_CONFIG="j6e_debug_defconfig"
+    ARCH="arm64"
+    CROSS_COMPILE="/home/user.name/work/J6/soc/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
+    HR_TARGET_VENDOR="horizon"
+    HR_TARGET_PROJECT="j6e"
+    HR_TARGET_MODE="debug"
+    HR_TARGET_BIT="64"
+    =========================================
+    Shortcut commands: 
+        build.sh docker: bd, bdall, bdm, bdkmhb, bdkmk
+        kernel menuconfig: bkmc
+        kernel targets: build.sh k_modules bkt <kernel-target>
+            kenrel-target:
+                    all		  - Build all targets marked with [*]
+                    vmlinux	  - Build the bare kernel
+                    modules	  - Build all modules
+                    modules_install - Install all modules to INSTALL_MOD_PATH (default: /)
+                    dir/            - Build all files in dir and below
+                    dir/file.[ois]  - Build specified target only
+
+    #Compile U-Boot
+    bdm uboot
+
+    #Package the complete image. After packaging, the image is generated in the $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+    cd $HR_TOP_DIR
+    bd img disk
+
+    #Package U-Boot image. After packaging, the image is generated in the $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+    bd img uboot_a
+    bd img uboot_b
+
+Compatible with Different Single Boards
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Obtaining Board ID
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Currently, the J6X chip uses ADC0 and ADC1 to identify the board ID. The MCU passes the boot parameters to a specified DDR acore_cfg location, from which U-Boot obtains the ADC values from these two channels. The process is as follows:
+
+.. code:: c
+
+    int32_t i;
+    uint32_t btype_lsb, btype_msb;
+    void *bdinfo_addr = (void *)(((uint64_t)config_dtb_addr - 0xb000000) & 0xFFE00000);
+    struct sci_boot_flags *hb_sci_boot = (struct sci_boot_flags *)bdinfo_addr;
+
+    btype_lsb = hb_sci_boot->boardid_adc_ch0;
+    btype_msb = hb_sci_boot->boardid_adc_ch1;
+
+    for(i = 0; i < (sizeof(hb_j6x_btype_list) / sizeof(struct hb_j6x_btype_node)); i++) {
+        if ((btype_lsb == hb_j6x_btype_list[i].boardid_lsb) && (btype_msb == hb_j6x_btype_list[i].boardid_msb)) {
+            btype_select_node = hb_j6x_btype_list[i];
+            break;
+        }
+    }
+
+Select the corresponding configuration based on the board ID through the following array:
+
+.. code:: c
+
+    const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
+        {0x3, 0x9, "hobot-j6e-evm", "j6e-evm-kernel"},
+        {0x4, 0x8, "hobot-j6e-matrix", "j6e-matrix-kernel"},
+        {0x6, 0x0, "hobot-j6e-matrix-sip", "j6e-matrix-sip-kernel"},
+        // ...
+    };
+
+Network Debugging
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In J6X system software, image flashing, one of the main functions in U-Boot, relies on the network. Therefore, network adaptation and debugging are key focus during U-Boot development.
+
+PHY Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the PHY-related adaptation, in addition to the driver of the PHY chip itself, the main focus is on the PHY address and pin configuration under the GMAC node in the DTS, as shown in the following image:
+
+.. code:: bash
+
+    eth0: eth0 {
+            status = "disabled";
+            compatible = "hobot,j6-gmac";
+            /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+            reg = <0x0 0x330f0000 0x0 0x10000>,
+                <0x0 0x33200000 0x0 0x80000>;
+            phy-handle = <&phy1>;
+            phy-mode = "sgmii";
+            managed = "in-band-status";
+            pinctrl-names = "default";
+            pinctrl-0 = <&peri_emac>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+            phy1: phy@1 {
+                compatible = "ethernet-phy-ieee802.3-c45";
+                reg = <0x3>;
+            };
+        };
+
+        eth1: eth1 {
+            status = "okay";
+            compatible = "hobot,j6-gmac";
+            /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+            reg = <0x0 0x33100000 0x0 0x10000>,
+                <0x0 0x33280000 0x0 0x80000>;
+            phy-mode = "sgmii";
+            #address-cells = <1>;
+            #size-cells = <0>;
+            fixed-link {
+                speed = <1000>;
+                full-duplex;
+            };
+        };
+
+        peri_emac: peri_emac_func {
+            pinmux {
+                function = "peri_emac";
+                groups = "peri_emac_mdc_hsi0", "peri_emac_mdio_hsi0";
+            };
+            pinconf {
+                groups = "peri_emac_mdc_hsi0", "peri_emac_mdio_hsi0";
+                drive-strength = <8>;
+            };
+        };
+
+
+
+J6X Pin Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+During eMMC debugging, it is necessary to check if the supply voltage of the eMMC is the same as the supply voltage of the J6X SDIO interface, to check if the PAD configuration voltage is correct, and, in case the waveform does not meet expectations, configure the drive capability of the corresponding pins on the J6X. This can be configured in $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6e-pinctrl.dtsi.
+
+|image5|
+
+low-power-enable indicates that the pins in this group are configured for 1.8V, and its corresponding low-power-disable indicates that the pins in this group are configured for 3.3V. drive-strength indicates the adjustment of the drive capability of the pins in this group to level 8.
+
+
+
+Fix-link Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the case where J6X is directly connected to a switch without going through a PHY chip, this is referred to as fix-link mode. You can refer to the settings of the eth1 node in the device tree at $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6e-matrix.dts, as shown below:
+
+.. code:: bash
+
+    eth1: eth1 {
+        status = "okay";
+        compatible = "hobot,j6-gmac";
+        /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+        reg = <0x0 0x33100000 0x0 0x10000>,
+            <0x0 0x33280000 0x0 0x80000>;
+        phy-mode = "sgmii";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        fixed-link {
+            speed = <1000>;
+            full-duplex;
+        };
+    };
+
+speed = <1000> indicates that it operates in Gigabit mode, and full-duplex indicates that it operates in full-duplex mode.
+
+Common Debugging Methods
+---------------------------------------------
+
+Debug Log
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can use boot console to output error and trace logs. By default, the macros under U-Boot such as debug() and pr\_debug() do not output anything.
+
+To enable these debug outputs in a .c file, we need to define the DEBUG macro and change the CONFIG\_LOGLEVEL macro. Add the following three macro definitions before #include, or modify the Makefile of this .c file, as follows:
+
+|image7|
+
+|image8|
+
+If you want to enable debug output for all U-Boot source code, first add the CONFIG\_LOGLEVEL=8 option to $HR_TOP_DIR/uboot/configs/\*defconfig, and then add KBUILD\_CFLAGS += -DDEBUG=1 option to the top Makefile, as shown below:
+
+|image9|
+
+|image10|
+
+Common Commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+    #Environment variable related
+    printenv #Print current environment variables
+    setenv #Set environment variables
+    editenv #Edit environment variables
+    saveenv #Save environment variables
+    #Network related
+    setenv ipaddr xx.xx.xx.xx #Set local IP address
+    setenv serverip xx.xx.xx.xx #Set server IP address
+    setenv ethaddr/eth1addr x.x.x.x.x.x #Set MAC address
+    setenv netmask xx.xx.xx.xx #Set gateway
+    setenv ethact ethernet@59110000/59120000 #Set target network port
+    #Add parameters to kernel cmdline
+    setenv bootargs ${bootargs} <items to add>
+    #Turn on Kernel debug output
+    setenv loglevel 10
+    setenv console "ttyS1"
+    setenv console "uart8250,mmio32,0x43B90000"
+    #Others
+    fastboot udp #Burn the image via network using fastboot
+    fastboot 0   #Burn the image via USB DFU tool using fastboot
+
+
+.. |image1| image:: ./media_en/boot.drawio.png
+   
+   
+.. |image2| image:: ./media_en/fastboot-uboot.png
+   
+   
+.. |image3| image:: ./media_en/image4.png
+   
+   
+.. |image4| image:: ./media_en/image5.png
+   
+   
+.. |image5| image:: ./media_en/pin.jpg
+   
+   
+.. |image6| image:: ./media_en/image7.png
+   
+   
+.. |image7| image:: ./media_en/image8.png
+   
+   
+.. |image8| image:: ./media_en/image9.png
+   
+   
+.. |image9| image:: ./media_en/image10.png
+   
+   
+.. |image10| image:: ./media_en/image11.png
+   
+   

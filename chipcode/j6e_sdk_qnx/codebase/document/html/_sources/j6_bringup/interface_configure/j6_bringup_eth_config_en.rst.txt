@@ -1,0 +1,106 @@
+ETH Configuration
+********************
+Note: Acore ETH support RGMII mode
+
+pinctrl
+==============
+The dts configuration is as follows:
+
+
+.. code:: shell
+
+	peri_emac0: peri_emac0_func {
+		pinmux {
+			function = "peri_emac0";
+			groups = "peri_emac0_tx_en", "peri_emac0_tx_d3",
+					"peri_emac0_tx_d2", "peri_emac0_tx_clk", "peri_emac0_tx_d1",
+					"peri_emac0_tx_d0", "peri_emac0_rx_clk",
+					"peri_emac0_rx_dv", "peri_emac0_rx_d3",
+					"peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0",
+					"peri_emac0_mdc", "peri_emac0_mdio";
+		};
+		pinconf {
+			groups = "peri_emac0_tx_en", "peri_emac0_tx_d3",
+					"peri_emac0_tx_d2", "peri_emac0_tx_clk", "peri_emac0_tx_d1",
+					"peri_emac0_tx_d0", "peri_emac0_rx_clk",
+					"peri_emac0_rx_dv", "peri_emac0_rx_d3",
+					"peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0",
+					"peri_emac0_mdc", "peri_emac0_mdio";
+			drive-strength = <1>;
+		};
+	};
+
+
+pinmux: Configure pinmux for pin;
+
+pinconf: Configure the electrical properties, mainly focusing on drive-strength, which indicates the drive capability and needs to be determined in conjunction with the signal quality test;
+
+Phy
+==============
+
+Ensure that the reset has been completed and is in the unreset state before phy use.
+
+The uboot dts configuration is as follows:
+
+.. code:: shell
+
+	ethernet0: ethernet@0x25012000 {
+		status = "okay";
+		compatible = "hobot,j6-gmac";
+		reset-names = "gmac";
+		phy-handle = <&phy0>;
+		phy-mode = "rgmii-id";
+		pinctrl-names = "default";
+		pinctrl-0 = <&peri_emac0>;
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		reg = <0x0 0x25012000 0x0 0x10000>;
+		phy0: phy@0 {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <0x017>;
+		};
+
+phy-mode: phy interface mode;
+
+pinctrl-names: the name of the configuration group selected by pinctrl, here it means the default configuration is used;
+
+pinctrl-0: reference node of pinctrl;
+
+compatible: match type of phy, supports C22/C45;
+
+reg: the mdio address of the phy;
+
+
+The kernel dts are configured as follows:
+
+.. code:: shell
+
+	ethernet2: ethernet2@0x23560000 {
+		status = "disabled";
+		compatible = "hobot,hobot_gmac";
+		phy-mode = "rgmii";
+		phy-handle = <&phy0>;
+		};
+		mdio {
+			compatible = "snps,dwmac-mdio";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			phy0: ethernet-phy@0 {
+				reg = <0x1>; //phy num
+			};
+		};
+	};
+
+phy-mode: phy interface mode;
+
+hobot,managed: management mode of xpcs when external PHY is connected;
+
+pinctrl-names: configuration group names selected by pinctrl, here it means use default configuration;
+
+pinctrl-0: reference node of pinctrl;
+
+compatible: match type of phy, supports C22/C45;
+
+reg: the mdio address of the phy;
+
+

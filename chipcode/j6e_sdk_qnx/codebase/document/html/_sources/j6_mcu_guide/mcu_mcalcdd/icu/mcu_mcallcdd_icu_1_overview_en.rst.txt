@@ -1,0 +1,70 @@
+Overview
+=====================================================================
+
+Assumptions and Limitations
+---------------------------------------------------------------------
+- The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuM.
+- The ICU driver depends on the system clock, pre-divider, and PLL. Therefore, the length of the ICU timer scale depends on the clock settings in the MCU module.
+- The ICU driver is not responsible for setting the global clock, global pre-divider, and PLL registers during initialization. This must be done by the MCU module. The ICU driver only configures local (ICU peripheral-specific) clocks, pre-dividers, etc.
+- The ICU driver uses interrupts, so it depends on the OS for configuring the interrupt source. The OS will only provide callback function.
+- The ICU driver will not be responsible for setting the registers associated with interrupts in its Init function. The overall allocation and activation of the interrupt system are managed by the operating system.
+- Module PORT:
+    - Used by the ICU to configure the port pins for input. Therefore, the PORT driver must be initialized before using the ICU function. Otherwise, the ICU function will show undefined behavior.
+- The ICU driver will report wake-up interrupts to the EcuM.
+- ICU supports multi-core operation and can be configured using the EB tool.
+
+File Structure
+---------------------------------------------------------------------
+
+File List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- /McalCdd/Icu/src/Icu.c
+- /McalCdd/Icu/src/Icu_Lld.c
+- /McalCdd/Icu/src/Icu_Lld_Pwm.c
+- /McalCdd/Icu/src/Icu_Lld_Gpio.c
+- /McalCdd/Icu/inc/Icu.h
+- /McalCdd/Icu/inc/Icu_Types.h
+- /McalCdd/Icu/inc/Icu_Lld.h
+- /McalCdd/Icu/inc/Icu_Lld_Pwm.h
+- /McalCdd/Icu/inc/Icu_Lld_Gpio.h
+- Config/McalCdd/gen/src/Icu_PBCfg.c
+- Config/McalCdd/gen/inc/Icu_PBCfg.h
+
+File Relationship Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/File.png
+    :align: center
+
+Description
+---------------------------------------------------------------------
+The ICU module described in this document is a software submodule based on the J6X chip solution, which belongs to the basic service software in the entire system. In the overall design of J6X, the ICU software mainly abstracts and manages the hardware with input capture properties in the system, and the hardware layer IP involves PWM, GPIO, and PPS hardware. So the entire ICU software is divided into six components: ICU SWS driver, ICU Lowlevel driver, PWM icu driver, GPIO icu driver, PPS icu driver, and ICU STL driver.
+
+- ICU SWS driver: AUTOSAR ICU MCAL layer code, providing ICU API to business layer
+- ICU Lowlevel driver: ICU intermediate layer code, unified management of PWM GPIO PPS hardware code
+- PWM icu driver: Encapsulate PWM input capture mode
+- GPIO icu driver: Encapsulate GPIO input interrupt mode
+
+The hardware involves two IPs: PWM and GPIO.
+
+- Pwm IP:
+
+The PWM hardware channel can be configured as input capture mode in software.
+
+When the PWM channel is used as the input capture mode, the hardware has the following main features:
+
+- 1.When the target edge or pulse type is captured, it will trigger an irq requset or dma req
+- 2.Support target edge capture, rising edge, falling edge, and dual edge
+- 3.Support target pulse capture, high-level pulse, and low-level pulse
+- 4.Support timestamp capture
+- 5.Support edge counting
+- 6.Support generating an irq req or dma req at a specified number of edge occurrences
+- 7.Support hardware trigger pulse output
+- 8.Each channel has its own independent clock division register
+- 9.All channels share one interrupt
+
+- GPIO IP:
+
+J6E MCU has 3 ports, and each port has 32 pins.
+Each channel supports capturing rising and falling edges, dual edges, and triggering interrupts.
+

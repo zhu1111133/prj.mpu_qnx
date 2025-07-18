@@ -1,0 +1,255 @@
+Software Description
+=============================================
+
+API
+-------
+
+Non-root users cannot use the Hbmem API.
+
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Source File                                   | External API Provided                         | Description                                                               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Basic API: hb_mem_manager.c                   | hb_mem_get_version                            | Obtain version info                                                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_module_open                            | Open the module                                                           |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+ 
+|                                               | hb_mem_module_close                           | Close the module                                                          |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Memory Allocation API: hb_mem_allocator.c     | hb_mem_alloc_com_buf                          | Request com_buf memory                                                    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_com_buf                            | Obtain corresponding com_buf info by fd                                   |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_alloc_graph_buf                        | Request graph_buf memory                                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_graph_buf                          | Obtain graph_buf info by fd                                               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_free_buf                               | Release corresponding buffer                                              |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_invalidate_buf                         | Invalidate cache corresponding to buffer                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_flush_buf                              | Refresh buffer to memory                                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_is_valid_buf                           | Determine if buffer info is valid                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_phys_addr                          | Obtain physical address of buffer                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buf_info                           | Obtain buffer-related info                                                |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_free_buf_with_vaddr                    | Free buffer memory by virtual address                                     |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_invalidate_buf_with_vaddr              | Invalidate cache corresponding to buffer by virtual address               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_flush_buf_with_vaddr                   | Refresh buffer to memory by virtual address                               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_com_buf_with_vaddr                 | Obtain com_buf by virtual address                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_graph_buf_with_vaddr               | Obtain graph_buf by virtual address                                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_share_info                         | Obtain shared memory info                                                 |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_share_info_with_vaddr              | Obtain shared info by virtual address                                     |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_wait_share_status                      | Wait to obtain shared memory info                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_wait_share_status_with_vaddr           | Wait for shared info via virtual address                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buffer_process_info                | Obtain PID of the process holding buffer by virtual address               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buffer_process_info_with_share_id  | Obtain PID of the process holding buffer by share_id                      |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_consume_info                       | Obtain consume count of buffer                                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_consume_info_with_vaddr            | Obtain consume count of buffer by virtual address                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_wait_consume_status                    | Wait for the consume count to reach a certain value                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_wait_consume_status_with_vaddr         | Wait for the consume count to reach a certain value by virtual address    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dma_copy                               | dma copy                                                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_alloc_graph_buf_group                  | Alloc graphic buffer group                                                |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_graph_buf_group                    | Obtain graphic buffer group through fd                                    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_graph_buf_group_with_vaddr         | Obtain graphic buffer group through virtual address                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buf_and_type_with_vaddr            | Obtain buffer and buffer type through virtual address                     |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buf_type_with_vaddr                | Obtain buffer type through virtual address                                |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_buf_type_and_buf_with_vaddr        | Obtain buffer and type, also support buffer type change                   |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_inc_user_consume_cnt                   | Increase buffer user-space reference count by fd                          |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dec_user_consume_cnt                   | Reduce buffer user-space reference count by fd                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_inc_user_consume_cnt_with_vaddr        | Increase buffer user-space reference count by virtual address             |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dec_user_consume_cnt_with_vaddr        | Reduce buffer user-space reference count by virtual address               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_set_buf_rw_permission                  |  Set the privileges of this buffer on other processes via fd              |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_set_buf_gid                            | Modify the gid of the owner of this buffer via fd                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_get_heap_size                          | get heap total size                                                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Memory Pool API: hb_mem_pool.c                | hb_mem_pool_create                            | Create the memory pool                                                    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_pool_destroy                           | Destroy the memory pool                                                   |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_pool_alloc_buf                         | Allocate buffer on memory pool                                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_pool_free_buf                          | Free memory allocated on the memory pool                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_pool_get_info                          | Obtain memory pool info                                                   |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Shared Memory Pool API: hb_mem_share_pool.c   | hb_mem_share_pool_create                      | Create the shared memory pool                                             |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_share_pool_destroy                     | Destroy the shared memory pool                                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_share_pool_alloc_buf                   | Allocate buffer on shared memory pool                                     |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_share_pool_free_buf                    | Free memory allocated on a shared memory pool                             |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_share_pool_get_info                    | Obtain shared memory pool info                                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Memory Queue API: hb_mem_queue.c              | hb_mem_create_buf_queue                       | Create the queue                                                          |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_destroy_buf_queue                      | Destroy the queue                                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dequeue_buf                            | Fetch free & available slots in the queue                                 |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_queue_buf                              | Insert buffer in queue                                                    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_request_buf                            | Request buffer in queue                                                   |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_release_buf                            | Release requested buffer in queue                                         |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_cancel_buf                             | Cancel the operation on queue                                             |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+| Memory Sharing API: hb_mem_share.c            | hb_mem_import_com_buf                         | Import com_buf                                                            |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_import_graph_buf                       | Import graph buffer                                                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_inc_com_buf_consume_cnt                | Increase common buffer consume count                                      |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dec_consume_cnt                        | Decrease consume count                                                    |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dec_consume_cnt_with_vaddr             | Decrease consume count by virtual address                                 |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_inc_graph_buf_consume_cnt              | Increase graph buffer consume count                                       |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_import_com_buf_with_paddr              | Import operation through physical address                                 |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_import_graph_buf_group                 | Import graphic buffer group                                               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_inc_graph_buf_group_consume_cnt        | Increase graphic buffer group consume count                               |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+|                                               | hb_mem_dma_copy                               | dma copy                                                                  |
++-----------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------------+
+
+
+Memory Allocation Attributes
+----------------------------------------
+
+======================================= ================================================================================================================================================================
+Data Item                               Description    
+HB_MEM_USAGE_CPU_READ_NEVER             CPU will not read the memory, and the memory will not be allocated with the read attribute.
+HB_MEM_USAGE_CPU_READ_OFTEN             CPU reads this memory frequently and the memory will be allocated with the read attribute.
+HB_MEM_USAGE_CPU_READ_MASK              Used to obtain the mask of read-related attributes, HB_MEM_USAGE_CPU_READ_OFTEN attribute\
+                                        has a higher priority than HB_MEM_USAGE_CPU_READ_NEVER.
+HB_MEM_USAGE_CPU_WRITE_NEVER            CPU will not write this memory and the memory will not be allocated the write attribute.
+HB_MEM_USAGE_CPU_WRITE_OFTEN            CPU writes to this memory frequently, the memory will be allocated with the write attribute, and the read attribute will be automatically added.
+HB_MEM_USAGE_CPU_WRITE_MASK             Used to obtain the mask of write-related attributes, HB_MEM_USAGE_CPU_WRITE_OFTEN
+                                        has a higher priority than HB_MEM_USAGE_CPU_WRITE_NEVER.
+HB_MEM_USAGE_HW_CIM                     This memory is used for camera interface related modules and does not affect memory allocation, used for
+                                        debug information.
+HB_MEM_USAGE_HW_PYRAMID                 This memory is used for pyramid related modules and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_GDC                     This memory is used for the input buffer of geometric distortion correction related modules,
+                                        and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_GDC_OUT                 This memory is used for the output buffer of geometric distortion correction related modules,
+                                        and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_STITCH                  This memory is used for stitch-related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_OPTICAL_FLOW            This memory is used for optical flow related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_BPU                     This memory is used for the BPU module, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_ISP                     This memory is used for the ISP module, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_DISPLAY                 This memory is used for display-related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_VIDEO_CODEC             This memory is used for video codec related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_JPEG_CODEC              This memory is used for JPEG codec related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_VDSP                    This memory is used for vdsp-related modules, and does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_IPC                     This memory is used for ipc related modules, does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_PCIE                    This memory is used for PCIe related modules, does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_YNR                     This memory is used for YNR related modules, does not affect memory allocation, used for debug information.
+HB_MEM_USAGE_HW_MASK                    Used to obtain the mask of hardware-related attributes. The attributes under this mask are mutually exclusive, and the priority decreases from top to bottom, \
+                                        when multiple attributes are specified or specified as a value other than the above, it will be specified as the default value "other".
+HB_MEM_USAGE_MAP_INITIALIZED            This memory needs to be initialized, and it will be initialized to 0 after memory allocation. When MAP_INITIALIZED and
+                                        MAP_UNINITIALIZED are not specified, DMA heap will be initialized by default, while RESERVED heap will not be initialized.
+                                        This attribute is mutually exclusive with HB_MEM_USAGE_MAP_UNINITIALIZED and has a higher priority.
+HB_MEM_USAGE_MAP_UNINITIALIZED          This memory does not need to be initialized, and it will not be initialized to 0 after memory allocation. This attribute is mutually exclusive with
+                                        HB_MEM_USAGE_MAP_INITIALIZED and has a lower priority.
+HB_MEM_USAGE_CACHED                     Indicates that the buffer has the cache attribute.
+HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF     Specifies graph_buf to allocate contiguous physical memory.
+HB_MEM_USAGE_MEM_POOL                   Used to indicate that the buffer is used for memory pool. The user does not need to specify it when allocating buffer. When specified,\
+                                        it will be ignored by default.
+HB_MEM_USAGE_MEM_SHAREPOOL              Used to indicate that the buffer is used for memory share pool. The user does not need to specify it when allocating buffer.
+                                        When specified, it will be ignored by default.
+HB_MEM_USAGE_STRICT_RW_PERMISSION       When this flag is set, when importing a buffer, if the input permissions are greater than the\
+										permissions of the buffer in the current process, an error will be returned; if it is not set,\
+										only the corresponding WARNING will be printed.
+HB_MEM_USAGE_TRIVIAL_MASK               Used to obtain the mask of miscellaneous related attributes, under which, all attributes can co-exist,
+                                        and only HB_MEM_USAGE_MAP_INITIALIZED and HB_MEM_USAGE_MAP_UNINITIALIZED
+                                        are mutually exclusive.
+HB_MEM_USAGE_PRIV_HEAP_DMA              Allocates memory from DMA heap.
+HB_MEM_USAGE_PRIV_HEAP_RESERVERD        Allocates memory from Carveout heap, original definition (compatible with enumerations already used by customers), not recommended.
+HB_MEM_USAGE_PRIV_HEAP_RESERVED         Allocates memory from Carveout heap, latest definition, recommended.
+HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD      Allocates memory Carveout heap2, original definition (compatible with the enumeration already used by customers), \
+                                        not recommended.
+HB_MEM_USAGE_PRIV_HEAP_2_RESERVED       Allocates memory from Carveout heap2, latest definition, recommended.
+HB_MEM_USAGE_PRIV_MASK                  Used to obtain the mask of private attributes. The attributes under this mask are mutually exclusive, \
+                                        with decreasing priority from top to bottom. When multiple attributes are specified, the higher priority attribute is selected by default. 
+                                        When a value other than the above is specified, the buffer is allocated from the DMA heap by default.
+======================================= ================================================================================================================================================================
+
+
+Buffer Type
+-------------------
+
+================================  ======================
+HB_MEM_BUFFER_TYPE_COMMON         common buffer
+HB_MEM_BUFFER_TYPE_GRAPHIC        graphic buffer
+HB_MEM_BUFFER_TYPE_GRAPHIC_GROUP  graphic buffer group
+================================  ======================
+
+
+Heap Information
+----------------------------
+
++------------+----------------+---------------------------------+----------------------------+----------------------------------------------------------------------+--------------+
+| dts_name   | dts_compatible | heap_mask                       | heap_id                    | flag_mask                                                            | debug_node   |
++------------+----------------+---------------------------------+----------------------------+----------------------------------------------------------------------+--------------+
+| reserved1  | ion-pool       | ION_HEAP_CARVEOUT_MASK          | ION_HEAP_TYPE_CARVEOUT     | HB_MEM_USAGE_PRIV_HEAP_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_RESERVED     | carveout     |
++------------+----------------+---------------------------------+----------------------------+----------------------------------------------------------------------+--------------+
+| reserved2  | ion-carveout   | ION_HEAP_TYPE_CMA_RESERVED_MASK | ION_HEAP_TYPE_CMA_RESERVED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_2_RESERVED | cma_reserved |
++------------+----------------+---------------------------------+----------------------------+----------------------------------------------------------------------+--------------+
+| ion_cma    | ion-cma        | ION_HEAP_TYPE_DMA_MASK          | ION_HEAP_TYPE_DMA          | HB_MEM_USAGE_PRIV_HEAP_DMA                                           | ion_cma      |
++------------+----------------+---------------------------------+----------------------------+----------------------------------------------------------------------+--------------+
+
+
+Memory Allocation Principles
+--------------------------------------
+
+When Hbmem allocates memory in the ION driver, it first goes to the expected heap to check if there is enough memory left. If not, it needs to allocate memory from other heaps. The specific allocation logic is as follows:
+(cma_reserved=>carveout=>cma or carveout=>cma_reserved =>cma or cma=>cma_reserved)
+
+Header File Description
+--------------------------------------
+
+libhbmem has thre header files for external use: hb_mem_mgr.h, hbmem.h, and hb_mem_err.h.
+hb_mem_mgr.h is the main external interface file for libhbmem. It defines all the interfaces for operations related to libhbmem. hbmem.h contains some compatibility interfaces. For new application development, it is recommended to use the external header file hb_mem_mgr.h.
+The error codes returned by libhbmem are defined in hb_mem_err.h.
+
+
+Static Library and Dynamic Library Description
+------------------------------------------------------------------------
+
+"libhbmem" is compiled to produce one static library file, "libhbmemS.a," and two dynamic library files: "libhbmem.so.1," and "libhbmem.so."

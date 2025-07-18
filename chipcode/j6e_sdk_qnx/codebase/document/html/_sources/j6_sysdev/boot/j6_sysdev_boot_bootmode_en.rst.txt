@@ -1,0 +1,238 @@
+J6X Boot Mode
+=============================================
+
+Boot Sequence
+------------------------------------------------
+
+.. image:: ./media_en/boot.drawio.png
+
+The above image shows the boot process of J6X.
+
+As shown in the above image, J6X goes through BootROM during cold boot, and then loads each image step by step.
+
+.. For details, see :doc:`MCU Boot 方案设计 <../../j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide>`.
+
+When waking up from hibernation or booting from the Secondary Core, it does not need to go through BootROM and supports booting directly from the existing code of internal SRAM.
+
+Supported Boot Modes
+-------------------------------------------------
+
+J6X supports three boot modes: Flash boot, USB boot, and UART boot, and can be switched between boot modes via strap pins.
+
+
+Matrix Board Overview
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The strap pins on the J6X Matrix board can be switched using a DIP switch and bootstrap jumper, as shown in the following images:
+
+DIP Switch:
+
+.. image:: ./media_en/image2.jpeg
+
+Bootstrap Physical Image:
+
+.. image:: ./media_en/bootstrap.jpeg
+
+Bootstrap Schematic:
+
+.. image:: ./media_en/bootstrap_principle.jpeg
+
+Matrix6 E/M Chip Strap Pins
+
+.. image:: ./media_en/strap_pin.jpg
+
+.. _boot_mode_table:
+
+Boot Mode Comparison Table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Please refer to the configuration information in the table below to control the boot mode by adjusting the pin[2] of SW2 switch and Bootstrap[1:0].
+
+.. table::
+
+    +--------------+--------------------+---------------+
+    | **SW2[2]**   | **Bootstrap[1:0]** | **Function**  |
+    +--------------+--------------------+---------------+
+    |          0   | xx                 | Flash         |
+    +--------------+--------------------+---------------+
+    |          1   | 00                 | UART          |
+    +--------------+--------------------+---------------+
+    |          1   | 1x                 | USB           |
+    +--------------+--------------------+---------------+
+
+.. .. code:: c
+
+..     /*
+..      Define the boot device type
+..     */
+..     typedef enum {
+..         DEV_TYPE_EMMC = 0,
+..         DEV_TYPE_SD,
+..         DEV_TYPE_NOR,
+..         DEV_TYPE_NOR_DDR8,
+..         DEV_TYPE_NAND_2K,
+..         DEV_TYPE_NAND_4K,
+..         DEV_TYPE_HYPER,
+..         DEV_TYPE_AP,
+..         DEV_TYPE_UART
+..     } hbot_dev_t;
+
+.. Boot Logs
+.. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. During the boot process, BootROM will print out the boot mode information.
+
+.. .. code:: bash
+
+..     NOTICE:  Speed: 0, BootSrc: 0
+..     NOTICE:  Booting Trusted Firmware
+..     NOTICE:  BL1: v1.4(release):j6_rom_v1.1_rc2
+..     NOTICE:  BL1: Built : 11:06:02, Dec 11 2021
+..     NOTICE:  Waiting connect ...
+..     NOTICE:  Loading image id=1 at address 0x20001000
+..     NOTICE:  Image id=1 loaded: 0x20001000 - 0x20018b17
+..     NOTICE:  BL1: Booting BL2
+..     NOTICE:  Entry point address = 0x20001000
+..     NOTICE:  SPSR = 0x3cd
+
+.. As BootSrc: 0 in the above log, the BootSrc here refers to the boot mode, which can be identified by a number.
+
+Nor Flash Boot
+---------------------------------------------------
+
+Nor flash boot is the primary boot mode. After the image is written to the Nor flash and the corresponding strap pins are configured, the device can be powered on again to use it.
+
+.. .. code:: bash
+
+..     NOTICE:  Speed: 0, BootSrc: 0
+..     NOTICE:  Booting Trusted Firmware
+..     NOTICE:  BL1: v1.4(release):j6_rom_v1.1_rc2
+..     NOTICE:  BL1: Built : 11:06:02, Dec 11 2021
+..     NOTICE:  Waiting connect ...
+..     NOTICE:  Loading image id=1 at address 0x20001000
+..     NOTICE:  Image id=1 loaded: 0x20001000 - 0x20018b17
+..     NOTICE:  BL1: Booting BL2
+..     NOTICE:  Entry point address = 0x20001000
+..     NOTICE:  SPSR = 0x3cd
+
+..     U-Boot SPL 2018.09-00371-gbc63b6151a (Nov 08 2022 - 22:19:25 +0800)
+..     BUILD_FLAGS: M:-1 BM AV:0
+..     SPL: Waiting connect ...
+
+..     mcore boot
+
+UART Boot
+---------------------------------------------
+
+UART Boot Information
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following serial output indicates that the device is booting from UART, as shown below:
+
+.. code:: bash
+
+    I:Bootrom v1.0.8-5211228 (Tue, 02 Jan 2024 14:40:09 +0800)
+    4455-5353-4d33-4853-474e-4543-434c-534c-4852-4c4f-4e42-444e
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+Entering UART Boot Mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Switching Strap Pin to Enter UART Download Mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+By toggling the strap pin state, the J6X will directly enter UART boot mode.
+
+.. .. attention::
+
+..     Using the x-modem-download (Linux platform., the location of the tool can be found in the Environment Configurations section) tool will automatically reset the J6X chip, greatly simplifying the process.
+
+Auto Entering Serial Download Mode After 8 Consecutive Failures to Load the Image
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If BootROM fails to load an image from flash, it will attempt to load 8 times before automatically entering serial download mode.
+
+.. code:: bash
+
+    I:Bootrom v1.0.8-5211228 (Tue, 02 Jan 2024 14:40:09 +0800)
+    4455-5353-4d33-4853-474e-4543-434c-534c-4852-4c4f-4e42-444e
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+Environment Configurations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PC Environment Setup
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In this section, we assume that you have some knowledge on basic operations such as how to install Python dependency libraries and set UART permissions. If the reader does not have these skills, please learn the appropriate knowledge before reading this document.
+
+After entering UART boot mode, you can use the following tools to download the image to the board for running.
+
+**Reference Tool Source Code**
+
+The reference tool cod can be found in the following location in the release package:
+
+xmodem_tools/
+
+Using UART for Boot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. Boot Command Reference :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>`.
+
+.. .. code:: bash
+
+..     # Linux
+..     python3 xmodem_load.py /dev/ttymatrix j6e_evm_xmodem_config.json
+..     # Windows
+..     python.exe .\xmodem_load.py COMxxx .\j6e_evm_xmodem_config.json
+
+.. .. table::
+
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | Option Name                | Parameter Example | Description                                                                                       |
+..     +============================+===================+===================================================================================================+
+..     | -d                         | /dev/ttyUSB2      | Serial port device path.                                                                          |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | -b                         | 921600            | Serial port baud rate, can be 115200 or 921600 based on strap pin.                                |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | -i                         | 192.168.1.10      | Network IP, can be adjusted according to the network topology environment.                        |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | -p                         | ~/temp/packages/  | Path to the release image package or compiled packages.                                           |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | --autoreset/--no-autoreset | --no-autoreset    | Whether to automatically control J6X reboot through the GPIO of FT4232.                           |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | \                          | \                 | The DVB hardware design supports restarting the J6X via the GPIO of the FT4232.                   |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | \                          | \                 | If not using a DVB board, please specify--no-autoreset to disable this function.                  |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+..     | Subsequent Command         | flash             | Load the image via UART and call the fastboot command directly to complete the flashing process.  |
+..     +----------------------------+-------------------+---------------------------------------------------------------------------------------------------+
+
+.. The reference log is as follows:
+
+.. .. code:: bash
+
+..     xxx
+
+USB Boot
+------------------------------------
+
+Before using USB boot, ensure that the host is connected to the development board's USB port via a Micro-USB cable, as shown in the image below:
+
+.. image:: ./media_en/usb_hardware.jpg
+
+Then, directly switch the Strap pin DIP switch and add a bootstrap jumper to enter the USB boot mode, referring to the above :ref:`Boot Mode Comparison Table <boot_mode_table>`.
+
+After entering the USB boot mode, the MCU serial port will print the following:
+
+.. code:: text
+
+    horizon:/$ susb>>>
+    high speed config #1: Device Firmware Upgrade Gadget
+    UUUUUUUUUUUUUUUUUU
+
+Use the DFU tool to sequentially burn the SBL, MCU, and BL31 firmware.
+
+.. For instructions on using the DFU tool and related commands, refer to :ref:`DFU <dfu_usage>`.

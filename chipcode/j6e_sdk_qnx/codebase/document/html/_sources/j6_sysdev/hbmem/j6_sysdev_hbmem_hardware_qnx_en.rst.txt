@@ -1,0 +1,20 @@
+Hardware Information
+=======================
+
+Memory sizes and Modes Supported by J6X
+-----------------------------------------
+
+The J6X currently supports 12G/24G memory sizes, and
+the following shows the address space in different modes:
+
+==================== =========================
+Model                Address Space
+12G interleave        0x80000000~0xFFFFFFFF
+                      0x400000000~0x4FFFFFFFF
+                      0x800000000~0x8FFFFFFFF
+                      0xC80000000~0xCFFFFFFFF
+24G interleave        0x80000000~0xFFFFFFFF
+                      0x400000000~0x5FFFFFFFF
+                      0x800000000~0x9FFFFFFFF
+                      0xC80000000~0xDFFFFFFFF
+==================== =========================

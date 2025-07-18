@@ -1,7 +1,0 @@
-*.o
-*.so
-*.a
-*.gcno
-.autoconfig.mk
-*.vscode
-*.so.*

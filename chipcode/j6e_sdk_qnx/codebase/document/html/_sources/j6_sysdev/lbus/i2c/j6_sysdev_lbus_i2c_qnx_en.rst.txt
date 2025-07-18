@@ -1,0 +1,314 @@
+I2C Use Instructions
+=======================
+
+Horizon Robotics J6X processor provides a standard I2C bus. The I2C bus controller passes information between the devices connected to the bus via the serial data line (SDA) and the serial clock (SCL) line. Each device has a unique address (whether it is a microcontroller - MCU, LCD controller, memory or keyboard interface) and all can act as a sender and a receiver (determined by the function of the device).
+
+The I2C controller supports the following functions:
+
+- Supports three four modes:
+
+   standard mode(0-100Kb/s)
+
+   fast mode(100-400Kb/s)
+
+   fast mode plus(400-1000Kb/s)
+
+   high-speed mode(1000Kb/s-3.4Mb/s)
+
+- Supports master-slave mode configuration:
+
+Supports 7-bit and 10-bit addressing modes
+
+**Code Path**
+
+.. code:: c
+
+   drivers/i2c/i2c-dev.c  # I2C character device interface code
+   drivers/i2c/i2c-core-base.c  # I2C framework code
+   drivers/i2c/busses/i2c-designware-platdrv.c  # I2C driver code source file
+
+**Kernel Configuration**
+
+.. code:: c
+
+   /*hobot-drivers/configs/hobot_j6e_defconfig*/
+   CONFIG_I2C_CHARDEV=y # I2C driver application layer configuration macro
+   CONFIG_I2C_DESIGNWARE_PLATFORM=y # DW I2C driver configuration macros
+
+**DTS Device Node Configuration**
+
+.. code:: c
+
+   /*hobot-drivers/kernel-dts/hobot-j6e-matrix.dts*/
+   i2c0: i2c@39420000 {
+         #address-cells = <1>;
+         #size-cells = <0>;
+         compatible = "snps,designware-i2c";
+         reg = <0x0 0x39420000 0x0 0x10000>;
+         clocks = <&clk_240m>;
+         clock-names = "apb_pclk";
+         interrupts = <GIC_SPI PERISYS_I2C0_INTR PERISYS_I2C0_INTR_TRIG_TYPE>;
+         clock-frequency = <400000>;  //接口速率配置,支持100000/400000/1000000/3400000
+         pinctrl-names = "default", "gpio";
+         pinctrl-0 = <&cam_i2c0>;
+         pinctrl-1 = <&cam_i2c0_gpio>;
+         scl-gpios = <&cam_port0 8 GPIO_ACTIVE_HIGH>;
+         sda-gpios = <&cam_port0 9 GPIO_ACTIVE_HIGH>;
+         status = "okay";
+   };
+
+.. code:: c
+
+   /*hobot-drivers/kernel-dts/hobot-j6e-matrix.dts*/
+
+   &i2c5 {
+           status = "okay";
+           gpio_exp_74: gpio@74 {
+                    compatible = "ti,tca9539";
+                    reg = <0x74>;
+                    gpio-controller;
+                    #gpio-cells = <2>;
+                    io-gps-reset {
+                    gpio-hog;
+                    gpios = <13 GPIO_ACTIVE_HIGH>;
+                            output-low;
+                            line-name = "io-gps-reset";
+                    };
+           };
+   };
+
+
+Using I2C
+
+I2C usage instructions are detailed in the kernel/Documentation/i2c directory, this document mainly lists the special parts of the J6X I2C driver interface.
+
+Kernel Space
+---------------
+
+Interface Rate Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+I2C supports four rates: 100k/400k/1M/3.4M (defaults to 400k). The rate can be changed through the clock-frequency of the corresponding I2C node in the DTS. For the i2c-designware-platdrv.c file, the actual rate selection code is as follows:
+
+.. code:: c
+
+   const int supported_speeds[] = { 0, 100000, 400000, 1000000, 3400000 };
+   ...
+   device_property_read_u32(&pdev->dev, "clock-frequency", &dev->clk_freq);
+   ...
+   for (i = 0; i < ARRAY_SIZE(supported_speeds); i++) {
+        if (t->bus_freq_hz == supported_speeds[i])
+            return 0;
+   }
+
+   dev_err(dev->dev,
+        "%d Hz is unsupported, only 100kHz, 400kHz, 1MHz and 3.4MHz are supported\n",
+        t->bus_freq_hz);
+
+   return -EINVAL;
+
+User Space
+--------------
+
+Typically, I2C devices are controlled by the kernel driver, but all devices on the bus can also be accessed via the /dev/ device node.
+
+For example, users can access i2c0 on the bus by accessing /dev/i2c-0.
+
+For details, see the kernel/Documentation/ I2C /dev-interface.
+
+Debug interface
+~~~~~~~~~~~~~~~~~~
+
+**Get Registers Information**
+
+View I2C register information, taking i2c-0 as an example:
+
+.. code:: c
+
+   root@hobot:/# cat /sys/kernel/debug/dw_i2c0/registers
+   39420000.i2c registers:
+   =================================
+   CON:            0x00000075
+   SAR:            0x00000055
+   DATA_CMD:       0x00000000
+   INTR_STAT:      0x00000000
+   INTR_MASK:      0x00000000
+   RX_TL:          0x00000000
+   TX_TL:          0x00000002
+   STATUS:         0x00000006
+   TXFLR:          0x00000000
+   RXFLR:          0x00000000
+   SDA_HOLD:       0x00010001
+   TX_ABRT:        0x00000000
+   EN_STATUS:      0x00000000
+   CLR_RESTA:      0x00000000
+   PARAM:          0x000303ee
+   VERSION:        0x3230322a
+   TYPE:           0x44570140
+   =================================
+
+**Interface of reldump_en**
+
+Real-time dump enable interface, you can view the data transmitted by I2C in real time through dmesg.
+
+.. code:: c
+
+    # enable
+    echo 1 > /sys/kernel/debug/dw_i2c0/reldump_en
+
+    # disable
+    echo 0 > /sys/kernel/debug/dw_i2c0/reldump_en
+
+**Interface of fifodump_en**
+
+The fifodump_en interface can dump the recent multiple I2C read and write data. Each channel is configured separately and only supports master 7-bit address mode.
+
+.. code:: c
+
+    # enable
+    echo 1 > /sys/kernel/debug/dw_i2c0/fifodump_en
+
+    # disable
+    echo 0 > /sys/kernel/debug/dw_i2c0/fifodump_en
+
+**Interface of fifodump**
+
+Temporarily store I2C data and print it through cat when fifodump_en is enabled.
+
+Transmission is normal:
+
+.. code:: c
+
+   root@hobot:~# i2cdump -f -y 0 0x28
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+   00: 00 1f 21 00 00 00 00 00 00 00 XX XX XX XX XX XX    .?!.......XXXXXX
+   10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   30: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   40: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   50: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   60: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   70: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   80: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   90: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   a0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   b0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   c0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   d0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   e0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+
+   root@hobot:~# cat /sys/kernel/debug/dw_i2c0/fifodump
+   =b[0]-t[1229.799811]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x84
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.799881]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x85
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.799953]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x86
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800046]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x87
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800152]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x88
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800233]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x89
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800308]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x8a
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800384]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x8b
+   m[1]-a[0x28]-f[0x1]:0x00
+
+    b: bus number.
+    t: timestamp.
+    n: msg numbers.
+    m: msg label.
+    a: slave addr.
+    f: flags, 0 is write, 1 is read.
+
+Transmission exception:
+
+.. code:: c
+
+    =b[1]-t[32991.050148]-n[2]-me[0]-ce[1]-ae[0x800001]=
+    m[0]-a[0x10]-f[0x0]:0xfa
+    m[1]-a[0x10]-f[0x1]:0x13
+    =b[1]-t[32991.050257]-n[2]-me[0]-ce[1]-ae[0x800001]=
+    m[0]-a[0x10]-f[0x0]:0xfb
+    m[1]-a[0x10]-f[0x1]:0x13
+
+    me: msg_err. Normal transmission is equal to "0", ddress/length mismatch will equal "-EINVAL".
+    ce: cmd_err. Normal transmission is equal to "0", the error was "DW_IC_ERR_TX_ABRT (0x1u)" transmit termination error.
+    ae: abort_source.
+
+**Interface of whitelist**
+
+.. code:: c
+
+   root@hobot:~# echo 01 02 > /sys/kernel/debug/dw_i2c0/whitelist
+   root@hobot:~# cat /sys/kernel/debug/dw_i2c0/whitelist
+   whitelist: 01 02
+
+1. "echo" cmd can set the whitelist, "cat" cmd can print the whitelist.
+2. The whitelist support reldump and fifodump address filtering.
+3. The default is hexadecimal. If you enter abnormal data or an address exceeding 128, an error will be reported; writing 0 will turn off the whitelist.
+
+I2C-Tools
+~~~~~~~~~~~~~
+
+I2C-Tools is a set of open-source tools that have been cross-compiled and included in *rootfs* of the J6X system software for customers to use directly:
+
+-  i2cdetect — Used to enumerate the I2C bus and all devices on it
+
+-  i2cdump — Shows all register values for I2C devices
+
+-  i2cget — Reads the value of a register of an I2C device
+
+-  i2cset — Writes the value of a register of an I2C device
+
+I2C Test
+-----------
+
+Checking I2cdev Node
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Check if the i2c-dev node is generated. The following devices are configured as master devices:
+
+.. code:: shell
+
+   root@hobot:~# ls /sys/class/i2c-dev/
+   i2c-0  i2c-1  i2c-2  i2c-3  i2c-4  i2c-5
+
+   root@hobot:~# cat /sys/class/i2c-dev/i2c-0/name
+   Synopsys DesignWare I2C adapter
+
+Check if the i2c-dev device node is generated.
+
+.. code:: shell
+
+   root@hobot:~# ls /sys/class/i2c-dev/i2c-0/device/
+   delete_device  device  i2c-dev  name  new_device  of_node  power  subsystem  uevent
+
+Test Procedure
+~~~~~~~~~~~~~~~~~
+
+| Test command: i2cdetect -y -r 3
+| The test example is as follows:
+
+.. code:: shell
+
+   root@hobot:~# i2cdetect -r -y 3
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   40: 40 41 42 43 44 45 -- 47 -- -- -- -- -- 4d -- --
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   70: -- -- -- -- -- -- UU --

@@ -1,0 +1,14 @@
+Features
+================
+
+The window watchdog is a specialized watchdog commonly used in functional safety products.
+
+-  The window refers to the fact that, if the window mode is enabled, the original mechanism where the reset signal is reported upon a single timeout will be changed.
+
+-  The time before the first timeout is the forbidden time frame. Feeding the watchdog during this time is not allowed, and doing so will trigger a reset signal.
+
+-  Between the first and second timeout, it is the allowed time frame. Feeding the watchdog is permitted during this time. If the watchdog is not fed within the allowed time window, a reset signal will be reported.
+
+.. image:: ./media_en/image1.png
+   :align: center
+   :alt:

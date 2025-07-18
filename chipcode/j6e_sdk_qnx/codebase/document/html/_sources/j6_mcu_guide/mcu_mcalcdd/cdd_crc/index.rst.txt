@@ -1,0 +1,13 @@
+.. generated toc file
+
+CRC User Manual
+================
+
+.. toctree::
+   :caption: Contents:
+
+   ./mcu_mcallcdd_crc_0_introduction_en.rst
+   ./mcu_mcallcdd_crc_1_overview_en.rst
+   ./mcu_mcallcdd_crc_2_configuration_en.rst
+   ./mcu_mcallcdd_crc_3_api_en.rst
+   ./mcu_mcallcdd_crc_4_integration_en.rst

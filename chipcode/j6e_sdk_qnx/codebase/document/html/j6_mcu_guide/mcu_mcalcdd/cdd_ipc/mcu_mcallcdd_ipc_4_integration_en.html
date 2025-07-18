@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.18.5. Integration Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.19. UART User Manual" href="../cdd_uart/index.html" />
+    <link rel="prev" title="3.18.4. Application Programming Interface (API)" href="mcu_mcallcdd_ipc_3_api_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.18.5. Integration Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.0" href="">v0.5.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.18. </span>IPC User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. MCU Firewall development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_0_introduction_en.html" class="md-nav__link">3.18.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_1_overview_en.html" class="md-nav__link">3.18.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_2_configuration_en.html" class="md-nav__link">3.18.3. Configuration Descriptions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_3_api_en.html" class="md-nav__link">3.18.4. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.18.5. Integration Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.18.5. Integration Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration-en--page-root" class="md-nav__link">3.18.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb-configuration" class="md-nav__link">3.18.5.1. EB Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-ipcgenral" class="md-nav__link">3.18.5.1.1. Example: IpcGenral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-ipcinstance" class="md-nav__link">3.18.5.1.2. Example: IpcInstance</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-ipcchannel" class="md-nav__link">3.18.5.1.3. Example: IpcChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.18.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.18.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#data-sending-and-poll-reception" class="md-nav__link">3.18.5.3.1. Data Sending and Poll Reception</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-sending-and-interrupt-reception" class="md-nav__link">3.18.5.3.2. Data Sending and Interrupt Reception</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.18.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.18.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#restrictions" class="md-nav__link">3.18.5.5.1. Restrictions</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-multicore-sending" class="md-nav__link">3.18.5.5.2. IPC Multicore Sending</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipc-multicore-sending-interface-implementation" class="md-nav__link">3.18.5.5.2.1. IPC Multicore Sending Interface Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#spinlock-implementation" class="md-nav__link">3.18.5.5.2.2. Spinlock Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#impact-on-performance" class="md-nav__link">3.18.5.5.2.3. Impact on Performance</a>
+        </li>
+        <li class="md-nav__item"><a href="#timeout-calculation-for-ipc-sending" class="md-nav__link">3.18.5.5.2.4. Timeout Calculation for IPC Sending</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-multicore-reception" class="md-nav__link">3.18.5.5.3. IPC Multicore Reception</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.18.5.5.3.1. EB Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2. Interrupt Core Binding</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipc-interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2.1. IPC Interrupt Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#mdma-interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2.2. MDMA Interrupt Core Binding</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#critical-section-protection" class="md-nav__link">3.18.5.5.3.3. Critical Section Protection</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-buffer-management" class="md-nav__link">3.18.5.6. IPC Buffer Management</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#data-structures" class="md-nav__link">3.18.5.6.1. Data Structures</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-flow-process" class="md-nav__link">3.18.5.6.2. Buffer Flow Process</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sram-buffer-optimization" class="md-nav__link">3.18.5.7. SRAM Buffer Optimization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#buffer-size-optimization" class="md-nav__link">3.18.5.7.1. Buffer Size Optimization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.18.5.7.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.18.5.7.1.2. EB Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-count-optimization" class="md-nav__link">3.18.5.7.2. Buffer Count Optimization</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-debugging" class="md-nav__link">3.18.5.8. IPC Debugging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#checking-ipc-configuration" class="md-nav__link">3.18.5.8.1. Checking IPC Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-instance-readiness" class="md-nav__link">3.18.5.8.2. Checking Instance Readiness</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-free-buffer-usage" class="md-nav__link">3.18.5.8.3. Checking Free Buffer Usage</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-buffer-data" class="md-nav__link">3.18.5.8.4. Checking Buffer Data</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-ipc-error-codes" class="md-nav__link">3.18.5.9. Common IPC Error Codes</a>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.18.5.10. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration-en--page-root" class="md-nav__link">3.18.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb-configuration" class="md-nav__link">3.18.5.1. EB Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-ipcgenral" class="md-nav__link">3.18.5.1.1. Example: IpcGenral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-ipcinstance" class="md-nav__link">3.18.5.1.2. Example: IpcInstance</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-ipcchannel" class="md-nav__link">3.18.5.1.3. Example: IpcChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.18.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.18.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#data-sending-and-poll-reception" class="md-nav__link">3.18.5.3.1. Data Sending and Poll Reception</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-sending-and-interrupt-reception" class="md-nav__link">3.18.5.3.2. Data Sending and Interrupt Reception</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.18.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.18.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#restrictions" class="md-nav__link">3.18.5.5.1. Restrictions</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-multicore-sending" class="md-nav__link">3.18.5.5.2. IPC Multicore Sending</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipc-multicore-sending-interface-implementation" class="md-nav__link">3.18.5.5.2.1. IPC Multicore Sending Interface Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#spinlock-implementation" class="md-nav__link">3.18.5.5.2.2. Spinlock Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#impact-on-performance" class="md-nav__link">3.18.5.5.2.3. Impact on Performance</a>
+        </li>
+        <li class="md-nav__item"><a href="#timeout-calculation-for-ipc-sending" class="md-nav__link">3.18.5.5.2.4. Timeout Calculation for IPC Sending</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-multicore-reception" class="md-nav__link">3.18.5.5.3. IPC Multicore Reception</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.18.5.5.3.1. EB Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2. Interrupt Core Binding</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipc-interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2.1. IPC Interrupt Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#mdma-interrupt-core-binding" class="md-nav__link">3.18.5.5.3.2.2. MDMA Interrupt Core Binding</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#critical-section-protection" class="md-nav__link">3.18.5.5.3.3. Critical Section Protection</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-buffer-management" class="md-nav__link">3.18.5.6. IPC Buffer Management</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#data-structures" class="md-nav__link">3.18.5.6.1. Data Structures</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-flow-process" class="md-nav__link">3.18.5.6.2. Buffer Flow Process</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sram-buffer-optimization" class="md-nav__link">3.18.5.7. SRAM Buffer Optimization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#buffer-size-optimization" class="md-nav__link">3.18.5.7.1. Buffer Size Optimization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.18.5.7.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.18.5.7.1.2. EB Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-count-optimization" class="md-nav__link">3.18.5.7.2. Buffer Count Optimization</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-debugging" class="md-nav__link">3.18.5.8. IPC Debugging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#checking-ipc-configuration" class="md-nav__link">3.18.5.8.1. Checking IPC Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-instance-readiness" class="md-nav__link">3.18.5.8.2. Checking Instance Readiness</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-free-buffer-usage" class="md-nav__link">3.18.5.8.3. Checking Free Buffer Usage</a>
+        </li>
+        <li class="md-nav__item"><a href="#checking-buffer-data" class="md-nav__link">3.18.5.8.4. Checking Buffer Data</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-ipc-error-codes" class="md-nav__link">3.18.5.9. Common IPC Error Codes</a>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.18.5.10. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration-en--page-root"><span class="section-number">3.18.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
+<p><strong>Mcu Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances8</strong>: These instances are open to users and configurable via the EB tool. Other instances are reserved for MCU system services and are not open to users unless modifications are made to the related code.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>MCU IPC Instance</p></th>
+<th class="head"><p>EB Configurable</p></th>
+<th class="head"><p>Using Modules</p></th>
+<th class="head"><p>Interrupt Handling Function</p></th>
+<th class="head"><p>Opposite End</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ipc_ShmCfgInstances0</p></td>
+<td><p>Yes</p></td>
+<td><p>CAN</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch0Isr): Ipc_Driver_CpuIpc0Ch0Isr()</p></td>
+<td><p>acore instance0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_ShmCfgInstances1</p></td>
+<td><p>Yes</p></td>
+<td><p>Regulatory Reserve</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch1Isr): Ipc_Driver_CpuIpc0Ch1Isr()</p></td>
+<td><p>acore instance1</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_ShmCfgInstances2</p></td>
+<td><p>Yes</p></td>
+<td><p>Regulatory Reserve</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch2Isr): Ipc_Driver_CpuIpc0Ch2Isr()</p></td>
+<td><p>acore instance2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_ShmCfgInstances 3-8</p></td>
+<td><p>Yes</p></td>
+<td><p>Test Reserve</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch3Isr): Ipc_Driver_CpuIpc0Ch3Isr()
+ISR(Ipc_CpuIpc0ChxIsr): Ipc_Driver_CpuIpc0ChxIsr()
+ISR(Ipc_CpuIpc0Ch8Isr): Ipc_Driver_CpuIpc0Ch8Isr()</p></td>
+<td><p>acore instance3-8</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance0</p></td>
+<td><p>No</p></td>
+<td><p>Crypto</p></td>
+<td><p>ISR(Ipc_HsmIpc1Ch4Isr): Ipc_Driver_HSMIpc1Ch4Isr()</p></td>
+<td><p>HSM</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance1</p></td>
+<td><p>No</p></td>
+<td><p>HSM Diag</p></td>
+<td><p>ISR(Ipc_HsmIpc1Ch5Isr): Ipc_Driver_HSMIpc1Ch5Isr()</p></td>
+<td><p>HSM</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance2</p></td>
+<td><p>No</p></td>
+<td><p>Safetylib</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch9Isr): Ipc_Driver_CpuIpc0Ch9Isr()</p></td>
+<td><p>acore instance9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance3</p></td>
+<td><p>No</p></td>
+<td><p>TimeSync</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch10Isr): Ipc_Driver_CpuIpc0Ch10Isr()</p></td>
+<td><p>acore instance10</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance4</p></td>
+<td><p>No</p></td>
+<td><p>Ota</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11Isr()</p></td>
+<td><p>acore instance11</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance5</p></td>
+<td><p>No</p></td>
+<td><p>Qga</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12Isr()</p></td>
+<td><p>acore instance12</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance6</p></td>
+<td><p>No</p></td>
+<td><p>Safetylib</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13Isr()</p></td>
+<td><p>acore instance13</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance7</p></td>
+<td><p>No</p></td>
+<td><p>Safetylib</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14Isr()</p></td>
+<td><p>acore instance14</p></td>
+</tr>
+<tr class="row-even"><td><p>Housekeeping</p></td>
+<td><p>No</p></td>
+<td><p>Housekeeping</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch15Isr): Housekeeping_IrqHandler()</p></td>
+<td><p>acore Housekeeping</p></td>
+</tr>
+<tr class="row-odd"><td><p>scmi</p></td>
+<td><p>No</p></td>
+<td><p>Scmi</p></td>
+<td><p>ISR(Ipc_CpuIpc1Ch0Isr): ScmiIpc_Irq0Handler()
+ISR(Ipc_CpuIpc1Ch1Isr): ScmiIpc_Irq1Handler()
+ISR(Ipc_CpuIpc1Ch2Isr): ScmiIpc_Irq2Handler()</p></td>
+<td><p>acore scmi</p></td>
+</tr>
+</tbody>
+</table>
+<section id="eb-configuration">
+<h2 id="eb-configuration"><span class="section-number">3.18.5.1. </span>EB Configuration<a class="headerlink" href="#eb-configuration" title="Link to this heading">¶</a></h2>
+<p>Each channel can have a maximum of 8 buffers, with a buffer size not exceeding 8 KB.</p>
+<section id="example-ipcgenral">
+<h3 id="example-ipcgenral"><span class="section-number">3.18.5.1.1. </span>Example: IpcGenral<a class="headerlink" href="#example-ipcgenral" title="Link to this heading">¶</a></h3>
+<p>Use the corresponding checkboxes in IpcGeneral to enable or disable specific features in the IPC driver.</p>
+<img alt="../../../_images/IpcGeneral.png" class="align-center" src="../../../_images/IpcGeneral.png"/>
+</section>
+<section id="example-ipcinstance">
+<h3 id="example-ipcinstance"><span class="section-number">3.18.5.1.2. </span>Example: IpcInstance<a class="headerlink" href="#example-ipcinstance" title="Link to this heading">¶</a></h3>
+<p>Configure parameters in IpcGeneral to define the features of current instance.</p>
+<img alt="../../../_images/IpcInstance_General.png" class="align-center" src="../../../_images/IpcInstance_General.png"/>
+<img alt="../../../_images/IpcInstance_Detail.png" class="align-center" src="../../../_images/IpcInstance_Detail.png"/>
+<p>In IpcInstance, configuration items such as “ChannelNum”, “Use Receive Irq”, and “Async Send” need to be set as needed.</p>
+</section>
+<section id="example-ipcchannel">
+<h3 id="example-ipcchannel"><span class="section-number">3.18.5.1.3. </span>Example: IpcChannel<a class="headerlink" href="#example-ipcchannel" title="Link to this heading">¶</a></h3>
+<p>Configure parameters in IpcGeneral to define the features of current channel.</p>
+<img alt="../../../_images/IpcChannel_General.png" class="align-center" src="../../../_images/IpcChannel_General.png"/>
+<img alt="../../../_images/IpcChannel_Detail.png" class="align-center" src="../../../_images/IpcChannel_Detail.png"/>
+<p>In IpcInstance, configuration items such as “Receive Callback”, “BufNum”, and “BufSize” need to be set as needed.</p>
+</section>
+</section>
+<section id="initialization-and-scheduling">
+<h2 id="initialization-and-scheduling"><span class="section-number">3.18.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
+<p>Each IPC instance must be initialized by its respective application. The IPC initialization function should be called after the DMA module has been initialized.
+The IPC module does not require scheduling functionality.</p>
+</section>
+<section id="timing-diagram">
+<h2 id="timing-diagram"><span class="section-number">3.18.5.3. </span>Timing Diagram<a class="headerlink" href="#timing-diagram" title="Link to this heading">¶</a></h2>
+<p>The timing figure below illustrate the order of data sending and reception using IPC:</p>
+<section id="data-sending-and-poll-reception">
+<h3 id="data-sending-and-poll-reception"><span class="section-number">3.18.5.3.1. </span>Data Sending and Poll Reception<a class="headerlink" href="#data-sending-and-poll-reception" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/Ipc_Poll_Recv.png" class="align-center" src="../../../_images/Ipc_Poll_Recv.png"/>
+</section>
+<section id="data-sending-and-interrupt-reception">
+<h3 id="data-sending-and-interrupt-reception"><span class="section-number">3.18.5.3.2. </span>Data Sending and Interrupt Reception<a class="headerlink" href="#data-sending-and-interrupt-reception" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/Ipc_irq_recv.png" class="align-center" src="../../../_images/Ipc_irq_recv.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.18.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Section name</p></th>
+<th class="head"><p>Type of section</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IPC_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>Start of Memory Section for Config Data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>End of Memory Section for Config Data</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>IPC_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Sectionfor Code</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section forCode</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>IPC_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>IPC_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Sectionfor Constant Data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section forConstant Data</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>IPC_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>IPC_START_SEC_MDMA_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for mdma default buf</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IPC_STOP_SEC_MDMA_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multicore-support">
+<h2 id="multicore-support"><span class="section-number">3.18.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<section id="restrictions">
+<h3 id="restrictions"><span class="section-number">3.18.5.5.1. </span>Restrictions<a class="headerlink" href="#restrictions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>All three cores support IPC sending.</p></li>
+<li><p>IPC reception supports up to two cores in combinations of Core0 + Core1 or Core0 + Core2. Core1 + Core2 is not supported, and EB will perform validations.</p></li>
+<li><p>IPC sending is active and does not require interrupts.</p></li>
+<li><p>IPC reception is passive and requires interrupts, which must be assigned to the corresponding core for IPC and MDMA interrupts.</p></li>
+</ul>
+</section>
+<section id="ipc-multicore-sending">
+<h3 id="ipc-multicore-sending"><span class="section-number">3.18.5.5.2. </span>IPC Multicore Sending<a class="headerlink" href="#ipc-multicore-sending" title="Link to this heading">¶</a></h3>
+<p>Issues:</p>
+<ul class="simple">
+<li><p>MDMA has only two sending resources. Multiple cores or tasks may result in contention for these resources.</p></li>
+<li><p>Critical section protection is needed for simultaneous multi-channel sendings.</p></li>
+</ul>
+<section id="ipc-multicore-sending-interface-implementation">
+<h4 id="ipc-multicore-sending-interface-implementation"><span class="section-number">3.18.5.5.2.1. </span>IPC Multicore Sending Interface Implementation<a class="headerlink" href="#ipc-multicore-sending-interface-implementation" title="Link to this heading">¶</a></h4>
+<p>Implement spinlock protection so that only one IPC channel transmits at a time, avoiding contention for MDMA resources and ensuring critical section safety.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">IpcMuticore_MdmaSend</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">InstanceId</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">ChannelId</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Size</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ipc_MDMA_CheckRemoteCoreReady</span><span class="p">(</span><span class="n">InstanceId</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">RetVal</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GetSpinlock</span><span class="p">(</span><span class="n">Spinlock_Ipc</span><span class="p">);</span>
+<span class="w">        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ipc_MDMA_TryGetHwResource</span><span class="p">(</span><span class="n">InstanceId</span><span class="p">,</span><span class="w"> </span><span class="n">ChannelId</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">RetVal</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">     </span><span class="c1">//mdma speed 100MB/S</span>
+<span class="w">            </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ipc_MDMA_SendMsg</span><span class="p">(</span><span class="n">InstanceId</span><span class="p">,</span><span class="w"> </span><span class="n">ChannelId</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="p">,</span><span class="w"> </span><span class="n">Buf</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">RetVal</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Instance %d channel %d send failed, retval is %d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">InstanceId</span><span class="p">,</span><span class="w"> </span><span class="n">ChannelId</span><span class="p">,</span><span class="w"> </span><span class="n">RetVal</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Instance %d channel %d get source failed, retval is %d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">InstanceId</span><span class="p">,</span><span class="w"> </span><span class="n">ChannelId</span><span class="p">,</span><span class="w"> </span><span class="n">RetVal</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ReleaseSpinlock</span><span class="p">(</span><span class="n">Spinlock_Ipc</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Avoid nested spinlock usage!</p>
+</div>
+</section>
+<section id="spinlock-implementation">
+<h4 id="spinlock-implementation"><span class="section-number">3.18.5.5.2.2. </span>Spinlock Implementation<a class="headerlink" href="#spinlock-implementation" title="Link to this heading">¶</a></h4>
+<p>On the same core, task preemption may lead to multiple tasks attempting to send data imultaneously. If task1 has already acquired the spin lock, and task2 tries to acquire it again, it will cause a deadlock.</p>
+<img alt="../../../_images/Ipc_Muticore0.png" class="align-center" src="../../../_images/Ipc_Muticore0.png"/>
+<p>Use interrupt disabling to prevent task scheduling issues.</p>
+<img alt="../../../_images/Ipc_Muticore1.png" class="align-center" src="../../../_images/Ipc_Muticore1.png"/>
+<p>Applications choose which core to use.</p>
+<img alt="../../../_images/Ipc_Muticore2.png" class="align-center" src="../../../_images/Ipc_Muticore2.png"/>
+</section>
+<section id="impact-on-performance">
+<h4 id="impact-on-performance"><span class="section-number">3.18.5.5.2.3. </span>Impact on Performance<a class="headerlink" href="#impact-on-performance" title="Link to this heading">¶</a></h4>
+<p>Check the EB spinlock implementation method. If the spinlock cannot be acquired, interrupts will be enabled, so high-priority tasks will not be affected, but lower-priority tasks will be blocked.</p>
+<img alt="../../../_images/Ipc_Muticore3.png" class="align-center" src="../../../_images/Ipc_Muticore3.png"/>
+<p>Test results show that when sending 4096 bytes at a time, the sending time is stable between 34-28 microseconds, indicating that the spinlock does not wait for too long.</p>
+</section>
+<section id="timeout-calculation-for-ipc-sending">
+<h4 id="timeout-calculation-for-ipc-sending"><span class="section-number">3.18.5.5.2.4. </span>Timeout Calculation for IPC Sending<a class="headerlink" href="#timeout-calculation-for-ipc-sending" title="Link to this heading">¶</a></h4>
+<p>The DMA hardware requires the transfer address to be 16-byte aligned. Based on this requirement, tests show that the maximum bandwidth for IPC MDMA transmission is 100MB/s. Therefore, the send timeout can be calculated using the bandwidth, doubling the theoretical transmission time as a redundancy buffer, and adding a 30-microsecond base offset to prevent the input parameters from being too small, as shown below:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">     </span><span class="c1">//mdma speed 100MB/S</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The DMA hardware requires the transfer address to be 16-byte aligned. The buffer should be defined as follows, with the start address and size both 16-byte aligned:
+static uint8 __attribute__((aligned(16))) Ipc_Send_Buf[8192];</p>
+</div>
+</section>
+</section>
+<section id="ipc-multicore-reception">
+<h3 id="ipc-multicore-reception"><span class="section-number">3.18.5.5.3. </span>IPC Multicore Reception<a class="headerlink" href="#ipc-multicore-reception" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>IPC reception supports up to two cores in combinations of Core0 + Core1 or Core0 + Core2. Core1 + Core2 is not supported, and EB will perform validations.</p></li>
+<li><p>Both IPC and MDMA interrupts must be bound to the respective cores.</p></li>
+</ul>
+<section id="id1">
+<h4 id="id1"><span class="section-number">3.18.5.5.3.1. </span>EB Configuration<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Enable the <cite>IpcMdmaMuticoreReceiveEn</cite> configuration to allow the driver to use multi-core reception. If this is not enabled, only core0 will handle single-core reception.</p></li>
+</ul>
+<img alt="../../../_images/Ipc_Muticore4.png" class="align-center" src="../../../_images/Ipc_Muticore4.png"/>
+<ul>
+<li><p>Set the receiving core combination through the <cite>OtherReceiveCoreId</cite> selection:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Select <cite>Ipc_Receive_Core1</cite> to configure the receiving core combination as Core0 + Core1.</p></li>
+<li><p>Select <cite>Ipc_Receive_Core2</cite> to configure the receiving core combination as Core0 + Core2.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<img alt="../../../_images/Ipc_Muticore5.png" class="align-center" src="../../../_images/Ipc_Muticore5.png"/>
+<img alt="../../../_images/Ipc_Muticore6.png" class="align-center" src="../../../_images/Ipc_Muticore6.png"/>
+<ul class="simple">
+<li><p>Configure the receiving core for each instance:</p></li>
+</ul>
+<img alt="../../../_images/Ipc_Muticore7.png" class="align-center" src="../../../_images/Ipc_Muticore7.png"/>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the core combination is set to Core0 + Core1, the instance cannot be configured for core2, and EB will perform validation for this.</p>
+</div>
+<img alt="../../../_images/Ipc_Muticore8.png" class="align-center" src="../../../_images/Ipc_Muticore8.png"/>
+</section>
+<section id="interrupt-core-binding">
+<h4 id="interrupt-core-binding"><span class="section-number">3.18.5.5.3.2. </span>Interrupt Core Binding<a class="headerlink" href="#interrupt-core-binding" title="Link to this heading">¶</a></h4>
+<section id="ipc-interrupt-core-binding">
+<h5 id="ipc-interrupt-core-binding"><span class="section-number">3.18.5.5.3.2.1. </span>IPC Interrupt Core Binding<a class="headerlink" href="#ipc-interrupt-core-binding" title="Link to this heading">¶</a></h5>
+<p>For example, if Instance0, Instance1, and Instance2 receive on Core1, bind the <cite>Ipc_CpuIpc0Ch0Isr</cite>, <cite>Ipc_CpuIpc0Ch1Isr</cite>, and <cite>Ipc_CpuIpc0Ch2Isr</cite> to Core1.</p>
+<img alt="../../../_images/Ipc_Muticore9.png" class="align-center" src="../../../_images/Ipc_Muticore9.png"/>
+<p><strong>Note:</strong> The corresponding IPC interrupt function must be implemented:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc0Ch0Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_CpuIpc0Ch0Isr</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc0Ch1Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_CpuIpc0Ch1Isr</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc0Ch2Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_CpuIpc0Ch2Isr</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="mdma-interrupt-core-binding">
+<h5 id="mdma-interrupt-core-binding"><span class="section-number">3.18.5.5.3.2.2. </span>MDMA Interrupt Core Binding<a class="headerlink" href="#mdma-interrupt-core-binding" title="Link to this heading">¶</a></h5>
+<ul>
+<li><p><cite>Mdma1_Ch0Isr</cite> is fixed to Core0.</p></li>
+<li><p><cite>Mdma1_Ch1Isr</cite> is bound to another core based on the core combination:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>For Core0 + Core1, bind <cite>Mdma1_Ch1Isr</cite> to Core1.</p></li>
+<li><p>For Core0 + Core2, bind <cite>Mdma1_Ch1Isr</cite> to Core2.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<p>For example, for Core0 + Core1, configure as follows:</p>
+<img alt="../../../_images/Ipc_Muticore10.png" class="align-center" src="../../../_images/Ipc_Muticore10.png"/>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the EB <cite>IpcMdmaMuticoreReceiveEn</cite> configuration is not enabled, IPC operates in single-core reception mode, supporting only Core0. In this case, both <cite>Mdma1_Ch0Isr</cite> and <cite>Mdma1_Ch1Isr</cite> are bound to Core0.</p>
+</div>
+<p><strong>Note:</strong> The corresponding MDMA interrupt function must be implemented:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Mdma1_Ch0Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Dma_Lld_MdmaISR</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MdmaChList</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]);</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Mdma1_Ch1Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Dma_Lld_MdmaISR</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MdmaChList</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p><cite>Mdma0_Ch0Isr</cite> and <cite>Mdma0_Ch1Isr</cite> are reserved as interrupt resources for IPC sending. IPC sending does not require interrupts, so no configuration is needed.</p>
+</div>
+</section>
+</section>
+<section id="critical-section-protection">
+<h4 id="critical-section-protection"><span class="section-number">3.18.5.5.3.3. </span>Critical Section Protection<a class="headerlink" href="#critical-section-protection" title="Link to this heading">¶</a></h4>
+<p>The IPC driver provides the following critical section protection interfaces. Different interfaces protect different critical section resources. For details about the critical section content protected by <cite>SchM_xxxx_Ipc_ExclusiveZone_xx</cite>, please refer to: <a class="reference internal" href="mcu_mcallcdd_ipc_3_api_en.html#share-region"><span class="std std-ref">share region</span></a>.</p>
+<p>Customers can implement these interfaces based on their usage scenarios. For example, if the multi-core sending interface is already protected by a spinlock, all interfaces can be set to use the interrupt disabling method here.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_00</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_00</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_01</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_01</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_02</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_02</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_03</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_03</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_04</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_04</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_05</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_05</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_06</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_06</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_07</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_07</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="ipc-buffer-management">
+<h2 id="ipc-buffer-management"><span class="section-number">3.18.5.6. </span>IPC Buffer Management<a class="headerlink" href="#ipc-buffer-management" title="Link to this heading">¶</a></h2>
+<section id="data-structures">
+<h3 id="data-structures"><span class="section-number">3.18.5.6.1. </span>Data Structures<a class="headerlink" href="#data-structures" title="Link to this heading">¶</a></h3>
+<p>The buffer is managed through <cite>BufferHandler</cite> and <cite>BufferRing</cite>, with the relationship as follows:</p>
+<blockquote>
+<div><p><cite>BufHandler</cite> represents a single buffer.</p>
+<p><cite>BufferRing</cite> is used to manage buffers.</p>
+</div></blockquote>
+<img alt="../../../_images/Ipc_Append0.png" class="align-center" src="../../../_images/Ipc_Append0.png"/>
+<p>BufHandler Data Structure: Represents a buffer.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">PoolId</span><span class="p">;</span><span class="w">    </span><span class="cm">/*Memory pool ID it belongs to */</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufId</span><span class="p">;</span><span class="w">     </span><span class="cm">/*Buffer ID within the memory pool */</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span><span class="w">  </span><span class="cm">/*Data size written into the buffer */</span>
+<span class="p">}</span><span class="n">Ipc_ShmBufHandlerType</span><span class="p">;</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Ring Data Structure:</dt><dd><ul class="simple">
+<li><p>Front == Rear indicates the ring is empty. Front + 1 % size == Rear indicates the ring is full.</p></li>
+<li><p>The push operates <cite>Front</cite>, and the pop operates <cite>Rear</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Front</span><span class="p">;</span><span class="cm">/**&lt; Front index */</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Rear</span><span class="p">;</span><span class="cm">/**&lt; Rear index */</span>
+<span class="p">}</span><span class="n">Ipc_RingType</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>An IPC channel consists of two buffer rings:</p>
+<img alt="../../../_images/Ipc_Append1.png" class="align-center" src="../../../_images/Ipc_Append1.png"/>
+<p><strong>Pool Buffer Ring</strong>:
+Manages free buffers in the channel.
+- Sending process: The sender retrieves a free buffer with a <cite>pop</cite> operation before sending.
+- Receiving process: The receiver releases a buffer with a <cite>push</cite> operation after use.</p>
+<p><strong>Channel Buffer Ring</strong>:
+Manages buffers currently in transmission in the channel.
+- Sending process: The sender pops a free buffer from the pool buffer ring, pushes it to the channel buffer ring, and notifies the receiver via the mailbox.
+- Receiving process: The receiver pops the buffer from the channel buffer ring, uses it, and pushes and returns it back to the pool buffer ring.
+<cite>Channel Buffer Ring</cite> manages data in transmission. <cite>Pool Buffer Ring</cite> manages free buffers.</p>
+<p><strong>Remote and Local Ring Distinction</strong>:
+- <strong>Local:</strong> Readable and writable by MCU; read-only for Acore.
+- <strong>Remote:</strong> Readable and writable by Acore; read-only for MCU.</p>
+</section>
+<section id="buffer-flow-process">
+<h3 id="buffer-flow-process"><span class="section-number">3.18.5.6.2. </span>Buffer Flow Process<a class="headerlink" href="#buffer-flow-process" title="Link to this heading">¶</a></h3>
+<p><strong>Example: MCU Sending to Acore</strong>:</p>
+<ol class="arabic">
+<li><p>Initial State</p>
+<blockquote>
+<div><p>Assume each channel has four buffers configured.</p>
+<p>Pool buffer ring: Four free buffers available.</p>
+</div></blockquote>
+<p>Channel buffer ring: No buffers available, Because no data is being transmitted.</p>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append2.png" class="align-center" src="../../../_images/Ipc_Append2.png"/>
+<ol class="arabic" start="2">
+<li><p>MCU Sending</p>
+<blockquote>
+<div><p>MCU pops a free buffer from the pool buffer ring, and then the pool local ring Rear pointer ++.</p>
+<p>MCU pushes the buffer to the channel buffer ring, and then the channel local ring Front pointer ++.</p>
+</div></blockquote>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append3.png" class="align-center" src="../../../_images/Ipc_Append3.png"/>
+<ol class="arabic" start="3">
+<li><p>Acore Receiving and Releasing</p>
+<blockquote>
+<div><p>Acore pops the buffer from the channel buffer ring, and the channel remote ring Rear pointer ++.</p>
+<p>After use, Acore pushes the buffer back to the pool buffer ring,  and the pool remote ring Front pointer ++.</p>
+</div></blockquote>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append4.png" class="align-center" src="../../../_images/Ipc_Append4.png"/>
+</section>
+</section>
+<section id="sram-buffer-optimization">
+<h2 id="sram-buffer-optimization"><span class="section-number">3.18.5.7. </span>SRAM Buffer Optimization<a class="headerlink" href="#sram-buffer-optimization" title="Link to this heading">¶</a></h2>
+<section id="buffer-size-optimization">
+<h3 id="buffer-size-optimization"><span class="section-number">3.18.5.7.1. </span>Buffer Size Optimization<a class="headerlink" href="#buffer-size-optimization" title="Link to this heading">¶</a></h3>
+<section id="overview">
+<h4 id="overview"><span class="section-number">3.18.5.7.1.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h4>
+<p>When the MCU receives IPC data, DMA transfers the IPC data from the IPC buffer in DDR to the Default Buffer in SRAM:</p>
+<img alt="../../../_images/Ipc_DefBuf.png" class="align-center" src="../../../_images/Ipc_DefBuf.png"/>
+<p>All channels in an instance must have IPC buffers of the same size. The size of the Default Buffer is flexible. By default, The size of EB Default Buffer is equal to the size of IPC buffer, as follows:</p>
+<img alt="../../../_images/Ipc_DefBuf1.png" class="align-center" src="../../../_images/Ipc_DefBuf1.png"/>
+<p>In fact, the maximum data size transmitted by different Channels may be inconsistent, for example:</p>
+<ul class="simple">
+<li><p><cite>Instance0Channel0</cite>: 8 KB</p></li>
+<li><p><cite>Instance0Channel1</cite>: 4 KB</p></li>
+<li><p><cite>Instance0Channel2</cite>: 1 KB</p></li>
+</ul>
+<p>In this scenario, the IPC Buffer is uniformly configured to 8K, but the Default Buffer does not need to adopt the default configuration of 8K. Users can customize the size of the Default Buffer:</p>
+<img alt="../../../_images/Ipc_DefBuf2.png" class="align-center" src="../../../_images/Ipc_DefBuf2.png"/>
+</section>
+<section id="id2">
+<h4 id="id2"><span class="section-number">3.18.5.7.1.2. </span>EB Configuration<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Enable <cite>SpecifiesDefaultBufSizeEnable</cite> to allow users to customize the Default Buffer size. Otherwise, the Default Buffer size will match the IPC Buffer size.</p></li>
+</ul>
+<img alt="../../../_images/Ipc_DefBuf3.png" class="align-center" src="../../../_images/Ipc_DefBuf3.png"/>
+<ul class="simple">
+<li><p>Use <cite>SpecifiesDefaultBufSize</cite> to specify the Default Buffer size.</p></li>
+</ul>
+<img alt="../../../_images/Ipc_DefBuf4.png" class="align-center" src="../../../_images/Ipc_DefBuf4.png"/>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The size specified in <cite>SpecifiesDefaultBufSize</cite> must be 16-byte aligned, and EB will perform validations.</p>
+</div>
+<p>Data size must not exceed the Default Buffer size. Otherwise, reception will fail. The “pkg_size_max” field in the Acore configuration file can be set to avoid this issue.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="s">"config_0"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">"name"</span><span class="o">:</span><span class="w"> </span><span class="s">"cpu2mcu_ins0ch0"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"instance"</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"channel"</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"pkg_size_max"</span><span class="o">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"fifo_size"</span><span class="o">:</span><span class="w"> </span><span class="mi">64000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"fifo_type"</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"ipcf_dev_path"</span><span class="o">:</span><span class="s">"/dev/ipcdrv"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"ipcf_dev_name"</span><span class="o">:</span><span class="s">"ipcdrv"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the data size exceeds the Default Buffer size, the driver will perform packet loss processing. The Default Buffer and IPC Buffer will not be released. If the number of erroneous packets exceeds the number of Default Buffers or IPC Buffers, the IPC Channel will be unable to receive data and must be restarted to recover.</p>
+</div>
+</section>
+</section>
+<section id="buffer-count-optimization">
+<h3 id="buffer-count-optimization"><span class="section-number">3.18.5.7.2. </span>Buffer Count Optimization<a class="headerlink" href="#buffer-count-optimization" title="Link to this heading">¶</a></h3>
+<p>Default Buffers in SRAM are used to cache IPC data from the other end. Configure Default Buffer count based on the transmission frequency and MCU processing speed.</p>
+<p>Use the <cite>ConsecutiveCount</cite> field in EB to configure the Default Buffer count:</p>
+<img alt="../../../_images/Ipc_DefBuf5.png" class="align-center" src="../../../_images/Ipc_DefBuf5.png"/>
+</section>
+</section>
+<section id="ipc-debugging">
+<h2 id="ipc-debugging"><span class="section-number">3.18.5.8. </span>IPC Debugging<a class="headerlink" href="#ipc-debugging" title="Link to this heading">¶</a></h2>
+<p>Environment Dependencies:</p>
+<blockquote>
+<div><p>Software: Trace32</p>
+<p>Hardware: Lauterbach</p>
+</div></blockquote>
+<section id="checking-ipc-configuration">
+<h3 id="checking-ipc-configuration"><span class="section-number">3.18.5.8.1. </span>Checking IPC Configuration<a class="headerlink" href="#checking-ipc-configuration" title="Link to this heading">¶</a></h3>
+<p>View the array Ipc_Lld_ShmPrivData. Each element in the array represents an instance, and the InstanceCfg pointer within it points to the configuration of that instance.</p>
+<p>The following figure shows how to find the configuration for Instance3.</p>
+<img alt="../../../_images/Ipc_Append5.png" class="align-center" src="../../../_images/Ipc_Append5.png"/>
+</section>
+<section id="checking-instance-readiness">
+<h3 id="checking-instance-readiness"><span class="section-number">3.18.5.8.2. </span>Checking Instance Readiness<a class="headerlink" href="#checking-instance-readiness" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>MCU Side</p></li>
+</ul>
+<p>Check the array Ipc_Lld_ShmPrivData, and the ShmState.State variable for the corresponding instance:</p>
+<p>0x49504346 indicates the instance is ready.</p>
+<img alt="../../../_images/Ipc_Append6.png" class="align-center" src="../../../_images/Ipc_Append6.png"/>
+<ul class="simple">
+<li><p>Acore Side</p></li>
+</ul>
+<p>Check the first four bytes starting from the RemoteCtlAddr address. If the value is 0x49504346, the instance is ready.</p>
+<img alt="../../../_images/Ipc_Append7.png" class="align-center" src="../../../_images/Ipc_Append7.png"/>
+<img alt="../../../_images/Ipc_Append8.png" class="align-center" src="../../../_images/Ipc_Append8.png"/>
+</section>
+<section id="checking-free-buffer-usage">
+<h3 id="checking-free-buffer-usage"><span class="section-number">3.18.5.8.3. </span>Checking Free Buffer Usage<a class="headerlink" href="#checking-free-buffer-usage" title="Link to this heading">¶</a></h3>
+<p>Check the array Ipc_Lld_ShmPrivData, specifically the Channels.Pools.HandlerQueue variable of the corresponding instance, which manages the free buffers:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_RingType</span><span class="w"> </span><span class="o">*</span><span class="n">LocalRing</span><span class="p">;</span><span class="w">    </span><span class="cm">/*Ring operated by the MCU*/</span>
+<span class="w">    </span><span class="n">Ipc_RingType</span><span class="w"> </span><span class="o">*</span><span class="n">RemoteRing</span><span class="p">;</span><span class="w">   </span><span class="cm">/*Ring operated by Acore*/</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufHandlerNum</span><span class="p">;</span><span class="w">       </span><span class="cm">/*Maximum number of buffers managed by the ring*/</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufHandlerSize</span><span class="p">;</span><span class="w">      </span><span class="cm">/*Size of each buffer handler*/</span>
+<span class="p">}</span><span class="n">Ipc_QueueType</span><span class="p">;</span>
+</pre></div>
+</div>
+<img alt="../../../_images/Ipc_Append9.png" class="align-center" src="../../../_images/Ipc_Append9.png"/>
+<ul class="simple">
+<li><p>MCU -&gt; Check Acore Free Buffer</p></li>
+</ul>
+<p>The MCU sends to Acore: The MCU pops a free buffer, sends it to the Acore, and then the Acore pushes it back after use.</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>mcu pop operation: LocalRing -&gt; Rear++</p>
+<p>acore pop operation: RemoteRing -&gt; Front++</p>
+<p>Pool full condition: (RemoteRing -&gt;Front + 1) % BufHandlerNum == LocalRing -&gt; Rear</p>
+<p>Pool empty condition: RemoteRing -&gt;Front == LocalRing -&gt; Rear</p>
+</div>
+</div></blockquote>
+<p>RemoteRing -&gt;Front + 1 == LocalRing -&gt; Rear, indicating the free buffer is currently full.</p>
+<img alt="../../../_images/Ipc_Append10.png" class="align-center" src="../../../_images/Ipc_Append10.png"/>
+<ul class="simple">
+<li><p>Acore -&gt; Check MCU Free Buffer</p></li>
+</ul>
+<p>The Acore sends to MCU: The Acore pops a free buffer, sends it to the MCU, and then the MCU pushes it back after use.</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>mcu push operation: LocalRing    -&gt; Front++</p>
+<p>acore pop operation: RemoteRing -&gt; Rear++</p>
+<p>pool full condition: (LocalRing  -&gt;Front + 1) % BufHandlerNum == RemoteRing -&gt; Rear</p>
+<p>pool empty condition: LocalRing -&gt;Front == RemoteRing-&gt;Rear</p>
+</div>
+</div></blockquote>
+<p>(LocalRing  -&gt;Front + 1) % 9 == RemoteRing -&gt; Rear, indicating the free buffer is currently full.</p>
+<img alt="../../../_images/Ipc_Append11.png" class="align-center" src="../../../_images/Ipc_Append11.png"/>
+</section>
+<section id="checking-buffer-data">
+<h3 id="checking-buffer-data"><span class="section-number">3.18.5.8.4. </span>Checking Buffer Data<a class="headerlink" href="#checking-buffer-data" title="Link to this heading">¶</a></h3>
+<p>The key is to locate the starting address of the channel buffer, which can be obtained by viewing the <strong>Ipc_InstancexChanArray</strong> array. Each element of the array represents information about one channel of Instancex.</p>
+<p>For example, to view the information for Instance3 Channel3: Check the <strong>Ipc_Instance3ChanArray[3]</strong> element.</p>
+<img alt="../../../_images/Ipc_Append12.png" class="align-center" src="../../../_images/Ipc_Append12.png"/>
+<ul class="simple">
+<li><p>MCU -&gt; Acore</p></li>
+</ul>
+<p>To view the starting address of the buffer for Instance3 Channel3: Check <strong>Ipc_Instance3ChanArray[3].Pools.LocalDataAddr</strong>.</p>
+<img alt="../../../_images/Ipc_Append13.png" class="align-center" src="../../../_images/Ipc_Append13.png"/>
+<ul class="simple">
+<li><p>Acore -&gt; MCU</p></li>
+</ul>
+<p>To view the starting address of the buffer for Instance3 Channel3:  Check <strong>Ipc_Instance3ChanArray[3].Pools.RemoteDataAddr</strong>.</p>
+<img alt="../../../_images/Ipc_Append14.png" class="align-center" src="../../../_images/Ipc_Append14.png"/>
+</section>
+</section>
+<section id="common-ipc-error-codes">
+<h2 id="common-ipc-error-codes"><span class="section-number">3.18.5.9. </span>Common IPC Error Codes<a class="headerlink" href="#common-ipc-error-codes" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>IPC_E_PARAM_ERROR (0x3u)</p></li>
+</ul>
+<p>Description: Parameter error.</p>
+<p>Cause: Incorrect configuration parameters, such as an invalid Instance ID or Channel ID, or attempting to use MDMA for transmission when MDMA is configured as false.</p>
+<ul class="simple">
+<li><p>IPC_E_DRIVER_NOT_INIT (0x2u)</p></li>
+</ul>
+<p>Description: IPC driver not initialized.</p>
+<p>Cause: IPC initialization function not called, or IPC initialization failed.</p>
+<ul class="simple">
+<li><p>IPC_E_CHANNEL_NOT_OPEN (0x5u)</p></li>
+</ul>
+<p>Description: Instance not open.</p>
+<p>Cause: After calling the close function, the open function was not called again to reopen.</p>
+<ul class="simple">
+<li><p>IPC_E_NO_BUF_ERROR (0x7u)</p></li>
+</ul>
+<p>Description: No free buffer available during IPC transmission.</p>
+<p>Cause: Improper critical section protection in IPC, leading to the MCU acquiring too many buffers or the Acore not releasing buffers.</p>
+<ul class="simple">
+<li><p>IPC_E_INSTANCE_NOT_READY_ERROR (0x9u)</p></li>
+</ul>
+<p>Description: The peer IPC is not ready.</p>
+<p>Cause: Inconsistent IPC configurations between the two ends, or the peer IPC has not been initialized.</p>
+<ul class="simple">
+<li><p>IPC_E_TIMEOUT_ERROR (0xBu)</p></li>
+</ul>
+<p>Description: Transmission timeout.</p>
+<p>Cause: In synchronous mode, the Acore did not respond with an ACK signal, or the critical section protection function for IPC was improperly implemented.</p>
+<ul class="simple">
+<li><p>IPC_E_DEVICE_BUSY (0xCu)</p></li>
+</ul>
+<p>Description: The IPC instance is busy transmitting data.</p>
+<p>Cause: The IPC instance is still transmitting data, but another transmission attempt is initiated before the current one is completed.</p>
+<ul class="simple">
+<li><p>IPC_E_MDMA_BUSY (0xDu)</p></li>
+</ul>
+<p>Description: MDMA is busy and unable to acquire MDMA resources.</p>
+<p>Cause: There are only two MDMA channels available. Multiple tasks transmitting simultaneously can lead to insufficient MDMA resources. In this case, retrying to acquire resources might resolve the issue.</p>
+</section>
+<section id="others">
+<h2 id="others"><span class="section-number">3.18.5.10. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
+<p>NA</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_ipc_3_api_en.html" title="3.18.4. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.18.4. </span>Application Programming Interface (API) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../cdd_uart/index.html" title="3.19. UART User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.19. </span>UART User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Jul 17, 2025.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

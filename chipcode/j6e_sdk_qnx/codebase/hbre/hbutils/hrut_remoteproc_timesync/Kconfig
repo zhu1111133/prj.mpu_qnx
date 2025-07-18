@@ -1,0 +1,14 @@
+menu "hrut_remoteproc"
+
+config HB_PKG_HRUT_REMOTEPROC
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build hrut_remoteproc_timesync"
+    default y
+
+config HB_PKG_HRUT_REMOTEPROC_PATH
+    depends on HB_PKG_HRUT_REMOTEPROC
+    string "Path to hrut_remoteproc_timesync"
+    default "hbre/hbutils/hrut_remoteproc_timesync"
+
+endmenu

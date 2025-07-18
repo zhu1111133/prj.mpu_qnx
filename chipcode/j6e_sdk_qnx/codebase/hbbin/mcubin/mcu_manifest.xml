@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="gerrit" fetch=".." review="gerrit.hobot.cc"/>
+  
+  <default remote="gerrit" revision="feat-dev-j6b-new" sync-j="4" sync-c="true"/>
+  
+  <project name="mcu/Apps" revision="3880e61a39bd338bf8f754247ed5c011008142af" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Autosar" revision="0ff09dc63d8c847819649decf7b66ab8107bb8b6" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/BootLoader" revision="f0515ed2b51b4cddc679960e231a43d1560e9785" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Build" revision="272fb35a8f8cdb79ccaffcd78ecb10628ca2c9d6" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Common" revision="940dfb0c99a07e08dc0d0cdd875d6c1e003d1cf9" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Component" revision="49a96a49a5757de8b24541dacb9bb9c000d59c3d" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Config" revision="25c261cb060396e76460a5c394bb3acb9c7ca914" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Config_Alpha" revision="41f229099feb2a8394c76597713923f92443c895" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Config_Galaxy" revision="3e737211c5aa230a1509cbeb72da492c9679e0db" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Config_Saturn" revision="4da15b8615d37d29a292aa80d13eaebcbe9b9e3e" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Config_Starfish" revision="9233d7a1e4338d176bc2a2b240a5ef441d10c819" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Library" revision="1fd06b05efcc003bb928ee0505e7b0a8de5dc58d" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Manifest" revision="fd0b64e877c3d956de1cfdc651b1d594d4b3f10f" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/McalCdd" revision="14b58628ba1eb3f9d3ab87be174fb4df8e3c300e" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/OpenSource" revision="9e5ec2152ff90e346b355ec3076f9c4e9b7ef5fc" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Os" revision="df41a6223d8a8cde06a7655b28c1dfd5f3259452" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Platform" revision="2ab75334634446c638ab4448471934d0817400a4" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/PowerLib" path="mcu/Power" revision="73d967b954649d57b1b2be338439ce50decdae7e" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/SafetyLib" revision="2f278e8b07110422361e7339d2eafd3e943f7040" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Service" revision="4130a244d5939ec4cfeddca4ae0239387c69b37c" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Target" revision="e1951f2214883dcb94db239e08a5b2425e882716" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Target_Alpha" revision="b1eb93e1be76c184c22f50ec3b7e6f256aecf5b5" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Target_Galaxy" revision="ed2c2c378533dd07be8e3bb4f9910c09f0abff07" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Target_Saturn" revision="a74aa7a14951bfb909bb2628723d6e765cf2ed37" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Target_Starfish" revision="e5bd4ff6432a3fd5650e497fb229e05598ea4235" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/Tools" revision="cd00e3263ce91278abb1c7c771c7d2a5e727863d" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/fusa_config" revision="56936657f6736d7cc1fb3379a1f5cbbb79522ca0" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/qualitytest" revision="c69c78339221745e52ff96c7de26b341de52e6bb" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+  <project name="mcu/samples" revision="5b8258713f20bcbd180eeca3687c8be24ff2cd4b" upstream="feat-dev-j6b-new" dest-branch="feat-dev-j6b-new"/>
+</manifest>

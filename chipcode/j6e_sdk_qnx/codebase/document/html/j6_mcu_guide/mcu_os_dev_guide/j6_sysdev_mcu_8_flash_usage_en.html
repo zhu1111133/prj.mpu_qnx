@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.10. Summary of J6X Flash Usage</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2. MCU Functional Integration Guide" href="../mcu_intergration_en.html" />
+    <link rel="prev" title="1.9. MCU SRAM Adjustment Guide" href="j6_sysdev_mcu_7_sram_partition_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.10. Summary of J6X Flash Usage </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.0" href="">v0.5.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>MCU Development Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. MCU Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_0_build_en.html" class="md-nav__link">1.1. MCU Code Compilation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_img_download_en.html" class="md-nav__link">1.2. MCU Image Flashing Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_1_img_secure_download_en.html" class="md-nav__link">1.3. MCU Image Flashing Guide in Secure Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_2_debugger_en.html" class="md-nav__link">1.4. MCU Debugger Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_en.html" class="md-nav__link">1.5. MCU Minimum System Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_4_lite_integration_en.html" class="md-nav__link">1.6. MCU Lite Image Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_5_software_framework_en.html" class="md-nav__link">1.7. MCU Software Framework</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_6_flash_partition_en.html" class="md-nav__link">1.8. Flash Partition Table</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_7_sram_partition_en.html" class="md-nav__link">1.9. MCU SRAM Adjustment Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.10. Summary of J6X Flash Usage </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.10. Summary of J6X Flash Usage</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-8-flash-usage-en--page-root" class="md-nav__link">1.10. Summary of J6X Flash Usage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#upgrade-related" class="md-nav__link">1.10.1. Upgrade Related</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#startup-stage" class="md-nav__link">1.10.1.1. Startup Stage</a>
+        </li>
+        <li class="md-nav__item"><a href="#image-upgrade" class="md-nav__link">1.10.1.2. Image Upgrade</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-synchronization" class="md-nav__link">1.10.1.3. Partition Synchronization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#primary-backup-synchronization" class="md-nav__link">1.10.1.3.1. Primary-backup Synchronization</a>
+        </li>
+        <li class="md-nav__item"><a href="#ab-synchronization" class="md-nav__link">1.10.1.3.2. AB Synchronization</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#boot-related" class="md-nav__link">1.10.2. Boot Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto-related" class="md-nav__link">1.10.3. Crypto Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-related" class="md-nav__link">1.10.4. HSM Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-related" class="md-nav__link">1.10.5. Acore Related</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
+        </li>
+        <li class="md-nav__item"><a href="#operations-to-query-device-board-type" class="md-nav__link">1.10.5.3. Operations to Query Device Board Type</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#information-summary" class="md-nav__link">1.10.6. Information Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#upgrade-related" class="md-nav__link">1.10.1. Upgrade Related</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#boot-related" class="md-nav__link">1.10.2. Boot Related</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#crypto-related" class="md-nav__link">1.10.3. Crypto Related</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hsm-related" class="md-nav__link">1.10.4. HSM Related</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#acore-related" class="md-nav__link">1.10.5. Acore Related</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#information-summary" class="md-nav__link">1.10.6. Information Summary</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-8-flash-usage-en--page-root" class="md-nav__link">1.10. Summary of J6X Flash Usage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#upgrade-related" class="md-nav__link">1.10.1. Upgrade Related</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#startup-stage" class="md-nav__link">1.10.1.1. Startup Stage</a>
+        </li>
+        <li class="md-nav__item"><a href="#image-upgrade" class="md-nav__link">1.10.1.2. Image Upgrade</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-synchronization" class="md-nav__link">1.10.1.3. Partition Synchronization</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#primary-backup-synchronization" class="md-nav__link">1.10.1.3.1. Primary-backup Synchronization</a>
+        </li>
+        <li class="md-nav__item"><a href="#ab-synchronization" class="md-nav__link">1.10.1.3.2. AB Synchronization</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#boot-related" class="md-nav__link">1.10.2. Boot Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto-related" class="md-nav__link">1.10.3. Crypto Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-related" class="md-nav__link">1.10.4. HSM Related</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore-related" class="md-nav__link">1.10.5. Acore Related</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
+        </li>
+        <li class="md-nav__item"><a href="#operations-to-query-device-board-type" class="md-nav__link">1.10.5.3. Operations to Query Device Board Type</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#information-summary" class="md-nav__link">1.10.6. Information Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="summary-of-j6x-flash-usage">
+<h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-8-flash-usage-en--page-root"><span class="section-number">1.10. </span>Summary of J6X Flash Usage<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-8-flash-usage-en--page-root" title="Link to this heading">¶</a></h1>
+<p>This document mainly summarizes the read, write, and erase operations on various partitions of the flash by different modules during different stages.</p>
+<section id="upgrade-related">
+<h2 id="upgrade-related"><span class="section-number">1.10.1. </span>Upgrade Related<a class="headerlink" href="#upgrade-related" title="Link to this heading">¶</a></h2>
+<p>The code for flash operations related to upgrading is mainly located in the <code class="docutils literal notranslate"><span class="pre">mcu/Service/HouseKeeping/OtaFlash/src/virt_xspi_hal.c</span></code> file. When customers integrate <code class="docutils literal notranslate"><span class="pre">OtaFlash_MainFunction()</span></code> in their tasks, it will periodically check whether to perform flash-related read, write, or erase operations.</p>
+<p>This includes the following scenarios:</p>
+<section id="startup-stage">
+<h3 id="startup-stage"><span class="section-number">1.10.1.1. </span>Startup Stage<a class="headerlink" href="#startup-stage" title="Link to this heading">¶</a></h3>
+<p>During the startup stage, the system will perform operations to read the partition table. For secure and non-secure boards, the partition table contents are read as follows:</p>
+<ul class="simple">
+<li><p>For secure boards, relevant information about IVT_HOST and flash_key is read from the fpt partition in the flash. The IVT_HSM information is transferred to the MCU’s SRAM by the HSM, so there is no need to obtain it again from flash.</p></li>
+<li><p>For non-secure boards, relevant information about IVT_HSM_RAW and IVT_HOST is read from the fpt partition in the flash.</p></li>
+</ul>
+<p>These operations are mainly implemented in the <code class="docutils literal notranslate"><span class="pre">VirtXspi_GetPartitionFromFlash()</span></code> function.</p>
+</section>
+<section id="image-upgrade">
+<h3 id="image-upgrade"><span class="section-number">1.10.1.2. </span>Image Upgrade<a class="headerlink" href="#image-upgrade" title="Link to this heading">¶</a></h3>
+<p>The upgrade process mainly includes OTA operations, fastboot operations, and dd operations. The flash operations performed by these three methods are generally the same, initiated by the user, with the only difference being the partitions that are flashed.</p>
+<ul class="simple">
+<li><p>OTA Operation: The partitions that will be flashed include: misc, HSM_FW, HSM_FW_bak, HSM_RCA, HSM_RAC_bak, keyimage, keyimag_bak, SBL, SBL_bak, scp_a, scp_b, spl_a, spl_b, MCU_a, and MCU_b partitions.</p></li>
+<li><p>Fastboot Operation: This operation can flash all partitions in the flash.</p></li>
+<li><p>dd Operation: : Also initiated by the user, this operation can flash all partitions in the entire flash.</p></li>
+</ul>
+<p>All read, write, and erase operations on flash are mainly implemented in the <code class="docutils literal notranslate"><span class="pre">VirtXspi_WriteData()</span></code> and <code class="docutils literal notranslate"><span class="pre">VirtXspi_ReadData()</span></code> functions.</p>
+</section>
+<section id="partition-synchronization">
+<h3 id="partition-synchronization"><span class="section-number">1.10.1.3. </span>Partition Synchronization<a class="headerlink" href="#partition-synchronization" title="Link to this heading">¶</a></h3>
+<p>After a successful OTA, partition synchronization is performed, mainly involving primary-backup synchronization and AB synchronization.</p>
+<p>Primary-backup synchronization is triggered on the next boot after the OTA finishes. AB synchronization occurs in the same manner as primary-backup synchronization if Ab sync is enabled. It is triggered on the next boot after the OTA finishes. If Ab sync is not enabled, an AB synchronization is performed during the initial stage of the OTA upgrade.</p>
+<section id="primary-backup-synchronization">
+<h4 id="primary-backup-synchronization"><span class="section-number">1.10.1.3.1. </span>Primary-backup Synchronization<a class="headerlink" href="#primary-backup-synchronization" title="Link to this heading">¶</a></h4>
+<p>This primarily involves reading and writing the following partitions: HSM_FW, HSM_FW_bak, HSM_RCA, HSM_RAC_bak, keyimage, keyimag_bak, SBL, and SBL_bak.</p>
+<ul class="simple">
+<li><p>The image is read from the primary partition and written to the backup partition.</p></li>
+<li><p>If the current primary partition fails to boot, the system will perform a backup partition synchronization to the primary partition, restoring the version from the backup partition.</p></li>
+</ul>
+</section>
+<section id="ab-synchronization">
+<h4 id="ab-synchronization"><span class="section-number">1.10.1.3.2. </span>AB Synchronization<a class="headerlink" href="#ab-synchronization" title="Link to this heading">¶</a></h4>
+<p>It mainly reads and writes the following partitions:
+scp_a, scp_b, spl_a, spl_b, MCU_a, and MCU_b.
+If a reboot occurs before synchronization is complete, the synchronization operation will be triggered again after the reboot, continuing until the synchronization is finished.</p>
+<p>The main functions related to primary-backup synchronization and AB synchronization are implemented in the <code class="docutils literal notranslate"><span class="pre">VirtXspi_WriteCmd()</span></code> function.</p>
+</section>
+</section>
+</section>
+<section id="boot-related">
+<h2 id="boot-related"><span class="section-number">1.10.2. </span>Boot Related<a class="headerlink" href="#boot-related" title="Link to this heading">¶</a></h2>
+<p>The low-level implementation for reading the flash image is in <code class="docutils literal notranslate"><span class="pre">mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_ReadImage.c</span></code>.
+The low-level implementation for erasing the misc slot that has been read is in <code class="docutils literal notranslate"><span class="pre">mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_CheckPartition.c</span></code>.</p>
+<ul class="simple">
+<li><p>During the SBL phase, the xspi interface is used to read the mcu image in the flash. In case of misc anomalies and after an ota restart, the xspi interface will be used to erase and write the misc partition in the flash.</p></li>
+<li><p>In the AUTOSAR phase, the <code class="docutils literal notranslate"><span class="pre">AcoreBootLoaderFlag()</span></code> function is used to read the flag information at location 0x1980000U in the flash. If the flag is set, the AUTOSAR will be in the mcuonly state.</p></li>
+<li><p>In the AUTOSAR phase, the flash interface is used to read the flash image, and the <code class="docutils literal notranslate"><span class="pre">RunAcoreBoot()</span></code> function is used to read the spl image from flash. During the reading process, the <code class="docutils literal notranslate"><span class="pre">Fls_MainFunction()</span></code> from the boot module <code class="docutils literal notranslate"><span class="pre">LoadImage_Lld_AUTOSAR_ReadFlashRequest()</span></code> is used instead.</p></li>
+<li><p>In the AUTOSAR phase, when restarting the A-core, the flash interface is used to read the flash image, and the <code class="docutils literal notranslate"><span class="pre">Bl_BootMainDomainImage()</span></code> function is used to read the spl image from flash. During the reading process, the <code class="docutils literal notranslate"><span class="pre">Fls_MainFunction()</span></code> from the boot module <code class="docutils literal notranslate"><span class="pre">LoadImage_Lld_AUTOSAR_ReadFlashRequest()</span></code> is used instead.</p></li>
+<li><p>In the AUTOSAR phase, slot switching is implemented with shell commands set in <code class="docutils literal notranslate"><span class="pre">mcuonly</span></code> mode. These commands use the flash interface to erase the flash partition data, with <code class="docutils literal notranslate"><span class="pre">Fls_MainFunction()</span></code> executed periodically in the <code class="docutils literal notranslate"><span class="pre">Horizontask.c</span></code>. The implemented commands are <code class="docutils literal notranslate"><span class="pre">BootFlag</span></code> and <code class="docutils literal notranslate"><span class="pre">bootsetslot</span></code>. For details on the Boot interface, refer to the <a class="reference internal" href="../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_api_guide_en.html"><span class="doc">Application API</span></a>.</p></li>
+</ul>
+</section>
+<section id="crypto-related">
+<h2 id="crypto-related"><span class="section-number">1.10.3. </span>Crypto Related<a class="headerlink" href="#crypto-related" title="Link to this heading">¶</a></h2>
+<p>During the AUTOSAR phase, when the user utilizes the keystore function, the corresponding key will be written to flash, triggering read and write operations on the flash. These operations will be initiated by the user.</p>
+<p>Current status: Currently, only the interface is reserved, and the customer needs to implement the function for storing the keys themselves.</p>
+<p>The Crypto driver will call the user-implemented functions in the following interfaces:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Crypto_InstallKeyElement()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Crypto_ImportKeyElementFromFls()</span></code></p></li>
+</ul>
+<p>Both of these interfaces need to be called by the user to implement key injection.
+Operating partition: keystore partition</p>
+</section>
+<section id="hsm-related">
+<h2 id="hsm-related"><span class="section-number">1.10.4. </span>HSM Related<a class="headerlink" href="#hsm-related" title="Link to this heading">¶</a></h2>
+<p>The HSM-related code is managed as closed-source and only performs read operations from flash during the boot stage, as follows:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>During boot, HSM reads the keyimage, SBL, and RCA images from flash.</dt><dd><p>Read partitions: HSM_RCA, HSM_RCA_bak, keyimage, keyimage_bak, SBL, and SBL_bak.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>During boot, boot debug reads the APDP data.</dt><dd><p>Read partition: HB_APDP.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="acore-related">
+<h2 id="acore-related"><span class="section-number">1.10.5. </span>Acore Related<a class="headerlink" href="#acore-related" title="Link to this heading">¶</a></h2>
+<p>The Acore performs read and write operations on flash through the mtd file node. In addition to the dd command mentioned above, there are several other common commands as follows:</p>
+<section id="hb-version">
+<h3 id="hb-version"><span class="section-number">1.10.5.1. </span>hb_version<a class="headerlink" href="#hb-version" title="Link to this heading">¶</a></h3>
+<p>The hb_version command is mainly used to obtain the version information of various images. When querying the SPL image version, hb_version performs operations to read the SPL partition from the flash image.</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp"># get all version</span>
+<span class="p">...</span>
+<span class="n">spl_ver</span><span class="o">=</span><span class="n">$</span><span class="p">(</span><span class="n">strings</span><span class="w"> </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">block</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">by</span><span class="o">-</span><span class="n">name</span><span class="o">/</span><span class="n">spl_cur</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">grep</span><span class="w"> </span><span class="o">-</span><span class="n">m</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"U-Boot SPL"</span><span class="p">)</span>
+<span class="p">...</span>
+</pre></div>
+</div>
+</section>
+<section id="ota-tool">
+<h3 id="ota-tool"><span class="section-number">1.10.5.2. </span>ota_tool<a class="headerlink" href="#ota-tool" title="Link to this heading">¶</a></h3>
+<p>In the OTA operations described in the previous sections, this command is invoked and is also called when actively switching partitions, which involves writing to the misc partition in the flash.</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ota_tool</span><span class="w"> </span><span class="o">-</span><span class="n">s</span><span class="w"> </span><span class="mi">0</span>
+</pre></div>
+</div>
+</section>
+<section id="operations-to-query-device-board-type">
+<h3 id="operations-to-query-device-board-type"><span class="section-number">1.10.5.3. </span>Operations to Query Device Board Type<a class="headerlink" href="#operations-to-query-device-board-type" title="Link to this heading">¶</a></h3>
+<p>When querying the type of the device, such as international, SM, secure, or non-secure, the following commands are commonly used, which involve reading the HSM_FW partition in the flash.</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(cat /proc/version_hsm)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"secure"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"non-secure"</span><span class="p">;</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 1 | grep ad)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"SM oscca"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">([</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 4 | grep 'ed 44 47 14')"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"international fips"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">([</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(provision_tool --get-lifecycle | grep LIFECYCLE_OHP)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"international fips ohp"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="information-summary">
+<h2 id="information-summary"><span class="section-number">1.10.6. </span>Information Summary<a class="headerlink" href="#information-summary" title="Link to this heading">¶</a></h2>
+<img alt="../../_images/flash_usage.png" class="img-zoomable align-center" src="../../_images/flash_usage.png"/>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_mcu_7_sram_partition_en.html" title="1.9. MCU SRAM Adjustment Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.9. </span>MCU SRAM Adjustment Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="../mcu_intergration_en.html" title="2. MCU Functional Integration Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>MCU Functional Integration Guide </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Jul 17, 2025.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: roy.mi@cn.bosch.com
-Description: Contains OTA. It is used to manager and run OTA

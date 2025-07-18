@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E Matrix Development Board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "hobot-j6b-soc.dtsi"
+
+
+/ {
+	compatible = "hobot,j6b-evm-onebox";
+	model = "Horizon Robotics J6B EVM onebox";
+};
+
+&vin_vcon0{
+	gpio_des = <0 480 0 0 0 0 0 0 0 0>;
+};
+
+&vin_vcon4{
+	bus = <1>;
+	gpio_poc = <489 491 0>;
+	gpio_des = <487 451 0 0 0 0 0 0 0 0 490>;
+	rx_phy = <1 4>;
+};

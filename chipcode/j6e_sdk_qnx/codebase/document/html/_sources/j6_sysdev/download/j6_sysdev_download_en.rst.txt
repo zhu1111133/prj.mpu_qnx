@@ -1,0 +1,232 @@
+Supported Storage Media on J6X
+============================================================
+
+J6X supports the following storage media: eMMC, Nor Flash.
+
+Coexistence of Storage Media
+----------------------------------------------------------------------------
+
+eMMC and NOR flash can be connected to the same board simultaneously.
+
+
+Flashing Method
+=================================
+
+.. <!-- Hbupdate
+.. ---------------------------------
+
+.. @TODO: Please refer to the dedicated document: :doc:`J6X升级工具使用指南 <../../pc_tools/download_tool/index>` -->
+
+.. _section-Fastboot:
+
+Fastboot
+------------------------------------
+
+All of the above-mentioned storage media can be flashed using the fastboot command.
+
+Entering Fastboot Mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Restart the development board, press ENTER to interrupt the U-Boot countdown before it finishes, and enter the U-Boot command line to execute the fastboot command:
+
+::
+
+   Hobot$ fastboot xxx
+
+
+Fastboot Version
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. note::
+
+   Earlier versions of fastboot have poor support for UDP, so you need to use a higher version of fastboot.
+
+   Recommended version: 29.0.6 and above
+
+   fastboot version 29.0.6-6198805
+
+Switching Flash Media
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+J6X fastboot supports flashing both eMMC/UFS and NOR Flash simultaneously. The server-side can switch between these media using the following command:
+
+.. code:: bash
+
+   # emmc/ufs
+   fastboot oem interface:blk
+   # nor flash
+   fastboot oem interface:mtd
+
+When flashing UFS, Matrix6 E/M requires an additional resistor to be soldered, specifically the resistor from R1712 onto R1711.
+
+.. image:: ./media_en/image1.jpg
+
+Single Partition Flash Command
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+On the server, run:
+
+::
+
+   fastboot flash boot_a ${image_base}/boot.img
+
+Flashing All
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+After the J6X source code (see :doc:`Compilation and Image Generation <../build/j6_sysdev_build_qnx_en>` is compiled, all the files needed for fastboot flashing, as well as the flashing scripts, will be generated in the directory: $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages.
+
+You can start the flashing after the board enters the flashing mode.
+
+On the server, run:
+
+::
+
+   ./flash_all.sh
+
+
+Flashing Method
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Fastboot udp
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This method flashes the image over the network. The development board must be connected to a network that supports DHCP, and the U-Boot on the board should have the IP address, subnet mask, gateway, and other network information configured.
+
+Before flashing, execute the following command on the server side:
+
+::
+
+   export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554 #Replace xx.xx.xx.xx with the IP address assigned to the board.
+
+On the board's U-Boot:
+
+::
+
+   Hobot$ fastboot udp
+
+Then proceed with the flashing process.
+
+
+Fastboot USB
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This method is suitable for scenarios where the U-Boot network is unavailable. Flashing is done via USB.
+
+.. For details, refer to :ref:`Fastboot(usb) <fastboot_usb>`.
+
+
+Using the mtd Command for Flashing
+-------------------------------------------------------------
+
+This method is also applicable in scenarios where the U-Boot network is unavailable during bringup. However, it is generally recommended to use the fastboot 0 method first.
+
+.. To flash a specific partition image: uboot_a
+
+.. 1. Prepare the image file in memory in advance, for example, placing it at image_addr with a size of image_size.
+
+.. Use the loady command to load the image from the serial port into memory (Users can learn the usage of loady on their own, and it will not be elaborated upon here).
+
+.. 1. View the partition information mtd list, find the offset 0x000001700000 to the partition, and calculate the partition size.
+
+Executing the mtd list command in U-Boot allows you to view the current partition information of the system. Since the partition table may be adjusted later, the execution result of this command is not displayed here.
+
+.. For example, the output could be:
+
+.. -  0x000001700000-0x000001900800 : "uboot_a"
+
+.. The starting address of the uboot_a partition is 0x1700000, and the size is calculated as 0x000001900800 - 0x000001700000 = 0x200800.
+
+.. 1. Use the mtd command to write the image:
+
+Users can learn about the usage of mtd on their own, and it will not be elaborated upon here.
+
+::
+
+   Hobot$ mtd --help
+   mtd - MTD utils
+
+   Usage:
+   mtd - generic operations on memory technology devices
+
+   mtd list
+   mtd read[.raw][.oob]                  <name> <addr> [<off> [<size>]]
+   mtd dump[.raw][.oob]                  <name>        [<off> [<size>]]
+   mtd write[.raw][.oob][.dontskipff]    <name> <addr> [<off> [<size>]]
+   mtd erase[.dontskipbad]               <name>        [<off> [<size>]]
+
+   Specific functions:
+   mtd bad                               <name>
+
+   With:
+      <name>: NAND partition/chip name (or corresponding DM device name or OF path)
+      <addr>: user address from/to which data will be retrieved/stored
+      <off>: offset in <name> in bytes (default: start of the part)
+         * must be block-aligned for erase
+         * must be page-aligned otherwise
+      <size>: length of the operation in bytes (default: the entire device)
+         * must be a multiple of a block for erase
+         * must be a multiple of a page otherwise (special case: default is a page with dump)
+
+   The .dontskipff option forces writing empty pages, don't use it if unsure.
+
+.. _section-dd:
+
+Using the dd Command for Flashing
+-------------------------------------------------------------
+
+.. _section-load_image:
+
+Entering the Kernel command line
+
+1. First, download the partition image file to the file system, such as placing it in /userdata/image.img.
+2. Check the partition information. Use ls /dev/block/platform/by-name/ to find the corresponding device node.
+
+::
+
+   root@hobot:~# ls /dev/block/platform/by-name/
+   acore_cfg_a    basesystem_cur  HB_APDP       map             optee_b    spl_a              uboot_b
+   acore_cfg_b    bl31_a          hb_vspiflash  MCU_a           optee_cur  spl_b              uboot_cur
+   acore_cfg_cur  bl31_b          HSM_FW        MCU_b           ota        spl_cur            ubootenv
+   app_a          bl31_cur        HSM_FW_bak    MCU_cur         quickboot  system_a           userdata
+   app_b          blk             HSM_RCA       middleware_a    recovery   system_b           vbmeta_a
+   app_cur        boot_a          HSM_RCA_bak   middleware_b    SBL        system_cur         vbmeta_b
+   app_param      boot_b          keyimage      middleware_cur  SBL_bak    system_verity_a    vbmeta_cur
+   backhaul       boot_cur        keyimage_bak  minidump        scp_a      system_verity_b    veeprom
+   basesystem_a   flashcmd        keystorage    misc            scp_b      system_verity_cur
+   basesystem_b   fpt             log           optee_a         scp_cur    uboot_a
+
+
+1. Use the dd command to write app.img to the app_a partition.
+
+::
+
+   dd if=app.img of=/dev/block/platform/by-name/app_a oflag=direct bs=1M
+
+To burn a complete disk image, use the dd command to write to the /dev/mmcblk0 device node under the kernel.
+
+::
+
+   dd if=emmc_disk.img of=/dev/mmcblk0 oflag=direct bs=1M
+
+Obtaining Version Number
+==================================================================
+
+To obtain the version number of all images, execute the following command in the kernel command line: hb_version.
+
+To obtain the version number of a specific image, execute the following commands in the kernel command line:
+
+::
+
+   Release version: cat /etc/version
+   HSM version: cat /proc/version_hsm
+   SBL version: cat /sys/class/remoteproc/remoteproc0/sbl_version
+   DDR version: cat /proc/ddr_version/version
+   MCU version: cat /sys/class/remoteproc/remoteproc0/mcu_version
+   SPL version: strings /dev/block/platform/by-name/spl_cur | grep "U-Boot SPL"
+   BL31 version: cat /proc/bl31_debug/version
+   OPTEE version: cat /proc/version_optee
+   UBOOT version: cat /proc/bootloader_log | grep U-Boot | head -n 1
+   LINUX version: cat /proc/version
+   BPU version: cat /sys/devices/system/bpu/bpu0/fw_version
+   VDSP version. After starting the VDSP, check the version: /sys/class/remoteproc/remoteproc1/version

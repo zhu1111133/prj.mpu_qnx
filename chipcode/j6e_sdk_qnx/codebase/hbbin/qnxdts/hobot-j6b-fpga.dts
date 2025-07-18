@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E Matrix Development Board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "hobot-j6b-soc.dtsi"
+#include "hobot-j6b-pm.dtsi"
+
+
+/ {
+	compatible = "hobot,j6b-fpga";
+	model = "Horizon Robotics J6B FPGA";
+};

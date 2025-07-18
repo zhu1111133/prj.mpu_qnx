@@ -1,0 +1,564 @@
+MCU SRAM Adjustment Guide
+==========================================================
+
+SRAM Functions
+--------------------------------------------------
+
+For details about the functions of each SRAM region, refer to: :ref:`MCU Image Layout <MCU Image Layout>`.
+
+SRAM Region Adjustment
+---------------------------------------------
+
+.. attention::
+
+    This document only lists the regions that Horizon considers adjustable. Do not modify regions not mentioned in this document, as address changes may cause system exceptions.
+
+
+SBL Region Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SBL region reserves 256K, which is generally sufficient. If customers need to add features to SBL or have special requirements to adjust the location of SBL, modifications can be made according to the instructions in this section. 
+
+Modification of the Address Related to SBL in Hpack Packaging
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the `image_exec_addr` in the file `mcu/Tools/hpack/xml/j6e/hsm/j6e_image_layout_mt35xu.xml` to the new address:
+
+.. code:: bash
+
+    <SBL comment="Firmware SBL">
+        <tag>0xd5</tag>
+        <rsvd1>0x00</rsvd1>
+        <version>0x0001</version>
+        <image_exec_addr>0x0cd97400</image_exec_addr>
+        <code_entry_addr>0x00000000</code_entry_addr>
+        <code_key>0000000000000000000000000000000000000000000000000000000000000000</code_key>
+        <code_iv>00000000000000000000000000000000</code_iv>
+        <rsvd2>00000000000000000000000000000000</rsvd2>
+        <header_iv>00000000000000000000000000000000</header_iv>
+    </SBL>
+
+SBL Linker File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the following three locations in `mcu/BootLoader/Linker/ghs/link.ld`:
+
+.. code:: bash
+
+    FLASH   : org = 0x0CD97400, len = 192K # Change to the new address
+    RAM     : org = 0x0CDC7400, len = 48K  # This address is calculated based on FLASH org and flash len
+    int_sram_heap_c0    : org = 0x0CDD3400, len = 0x4000   # This address is calculated based on RAM org and RAM len
+
+SBL Build-Related File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the `bin_StartAdd` in `mcu/BootLoader/build_autosar.py` to the new address:
+
+.. code:: bash
+
+    global BIN_POSTPROCESS_TOOL
+    print("# enviroment setting")
+    env_setup()
+    print("# building start")
+    bin_StartAddr = '0x0CD97400'
+
+Modify the `config_addr_offset` and `config_addr` in `mcu/BootLoader/tools/bin_postmod/bin_process` to the new addresses:
+
+.. code:: bash
+
+    config_addr_offset=0x0CD97400
+    config_addr=0x0CD97400
+
+
+LOG Region Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+    
+    If the LOG region needs to be expanded, the SBL region must also be adjusted accordingly. For modifications to the SBL, refer to the previous sections.
+
+The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.
+
+Log Code Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the `MCU_LOG_ADDR` macro definition address in `mcu/Service/Log/src/Prinf_Stdarg.c` to the new address:
+
+.. code:: bash
+
+    #define MCU_LOG_ADDR (0x0CDD7400)
+
+Shell Code Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the following two macro definition addresses in `mcu/Service/Shell/src/Shell_Por.c`:
+
+.. code:: bash
+
+    // ACORE_COMMAND_WRITE_INDEX_REG is selected because the LOG space is 0x1800
+    // It uses MCU_LOG_ADDR+0x04 as the data for this macro
+    #define ACORE_COMMAND_WRITE_INDEX_REG (0x0CDD8C04)
+
+    // MCU_LOG_ADDR + 0x1C00 is the data for this macro, equivalent to reserving 1K of space for shell commands.
+    #define ACORE_COMMAND_ADDR (0x0CDD9000)
+
+IPC Region Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+    
+    If the IPC region needs to be expanded, the LOG and SBL regions must also be adjusted accordingly. For modifications to both, refer to the previous sections.
+
+
+XDM File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the address configuration in `mcu\McalCdd\Ipc\config\Ipc.xdm`:
+
+.. code:: bash
+
+      <v:var name="RemoteCtrlAddress" type="INTEGER">
+    <a:da name="LABEL" value="Remote Ctrl Address"/>
+    <a:a name="DESC" 
+         value="EN: Specifies the Remote Ctrl Address of this instance."/>
+    <a:a name="IMPLEMENTATIONCONFIGCLASS" 
+         type="IMPLEMENTATIONCONFIGCLASS">
+      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+    </a:a>
+    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+    <a:a name="SCOPE" value="LOCAL"/>
+    <a:a name="DEFAULT_RADIX" value="HEX"/>
+    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+    <a:a name="EDITABLE" type="XPath">
+      <a:tst expr="(node:when(../HardwareId = 'ACORE_IPC0','false','true'))"/>
+    </a:a>
+    <a:a name="UUID" value="00000000-0000-0000-0000-000000000000"/>
+    <a:da name="DEFAULT" type="XPath">
+      <a:tst expr="num:inttohex(node:when(../InstanceID = 11, num:hextoint('0xB4F10000'),(node:when(../InstanceID &gt; 11, (../InstanceID - 1), (../InstanceID) ) * 2 * num:hextoint('0xA00') + num:hextoint('0xCDD9400'))))"/>
+    </a:da>
+
+Modify the 0xCDD9400 in the above code segment of the file **<a:tst expr="num:inttohex(node:when(../InstanceID = 11, num:hextoint('0xB4F10000'),(node:when(../InstanceID &gt; 11, (../InstanceID - 1), (../InstanceID) ) * 2 * num:hextoint('0xA00') + num:hextoint('0xCDD9400'))))"/>** to the new starting address of the Ipc Reserved region.
+
+Ipc_PrivateCfg.c File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the `LocalCtlAddr and RemoteCtlAddr` addresses in `mcu\McalCdd\Ipc\generate_PC\src\Ipc_PrivateCfg.c`. Note that the LocalCtlAddr and RemoteCtlAddr for Ipc_PrivShmCfgInstance2 to Ipc_PrivShmCfgInstance7 need to be modified.
+
+Calculation Method:
+
+.. code:: bash
+
+    LocalCtlAddr = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId + 0xA00
+    RemoteCtlAddr= Ipc Reserved region start address + 0xA00 * 2 * SendMboxId
+
+For example, in the case of Ipc_PrivShmCfgInstance2, the current configuration parameters correspond to the starting address of the Ipc Reserved region, which is `0xCDD9400`. Therefore:
+
+.. code::bash 
+
+    LocalCtlAddr = 0xCDD9400 + 0xA00 * 2 * 9 + 0xA00 = 0xCDE5200
+    RemoteCtlAddr= 0xCDD9400 + 0xA00 * 2 * 9 = 0xCDE4800
+
+The corresponding Instance address is calculated as follows:
+
+.. code:: bash
+
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance2 = {
+    .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_2,
+    .Ipc_ChannelNum       = 2U,
+    .LocalCtlAddr         = 0xCDE5200,
+    .RemoteCtlAddr        = 0xCDE4800,
+    .CtlShmSize           = 0xA00,
+    .LocalDataAddr        = 0xB4980000,
+    .RemoteDataAddr       = 0xB4900000,
+    .DataShmSize          = 0x80000,
+    .SendDmaChanIdx       = 0xFFU,
+    .Async                = TRUE,
+    .HwInfo               = {
+        .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+        .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+        .SendMboxId       = 9,/**< the mailbox id */
+        .RecvMboxId       = 25,/**< the mailbox id */
+        .RemoteIrq        = 25,
+        .LocalIrq         = 9,
+        .UseMDMA          = TRUE,
+    },
+    .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel2,
+    };
+    /*timesync*/
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance3 = {
+        .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_3,
+        .Ipc_ChannelNum       = 1U,
+        .LocalCtlAddr         = 0xCDE6600,
+        .RemoteCtlAddr        = 0xCDE5C00,
+        .CtlShmSize           = 0x78,
+        .LocalDataAddr        = 0xB4A80000,
+        .RemoteDataAddr       = 0xB4A00000,
+        .DataShmSize          = 0xa00,
+        .Async                = TRUE,
+        .SendDmaChanIdx       = 0xFFU,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 10,/**< the mailbox id */
+            .RecvMboxId       = 26,/**< the mailbox id */
+            .RemoteIrq        = 26,
+            .LocalIrq         = 10,
+            .UseMDMA          = TRUE,
+        },
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel3,
+    };
+    /*OTA&fastboot*/
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance4 = {
+        .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_4,
+        .Ipc_ChannelNum       = 1U,
+        .LocalCtlAddr         = 0xCDE7A00,
+        .RemoteCtlAddr        = 0xCDE7000,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xB4D08000,
+        .RemoteDataAddr       = 0xB4B00000,
+        .DataShmSize          = 0x208000,
+        .Async                = TRUE,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 11,/**< the mailbox id */
+            .RecvMboxId       = 27,/**< the mailbox id */
+            .RemoteIrq        = 27,
+            .LocalIrq         = 11,
+            .UseMDMA          = FALSE,
+        },
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel4,
+    };
+    /*QGA*/
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance5 = {
+        .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_5,
+        .Ipc_ChannelNum       = 1U,
+        .LocalCtlAddr         = 0xCDE8E00,
+        .RemoteCtlAddr        = 0xCDE8400,
+        .CtlShmSize           = 0xA00,
+        .LocalDataAddr        = 0xB5080000,
+        .RemoteDataAddr       = 0xB5000000,
+        .DataShmSize          = 0x80000,
+        .Async                = TRUE,
+        .SendDmaChanIdx       = 0xFFU,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 12,/**< the mailbox id */
+            .RecvMboxId       = 28,/**< the mailbox id */
+            .RemoteIrq        = 28,
+            .LocalIrq         = 12,
+            .UseMDMA          = TRUE,
+        },
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel5,
+    };
+    /*Diag(heartbeat & CF event)*/
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance6 = {
+        .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_6,
+        .Ipc_ChannelNum       = 2U,
+        .LocalCtlAddr         = 0xCDEA200,
+        .RemoteCtlAddr        = 0xCDE9800,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xB5180000,
+        .RemoteDataAddr       = 0xB5100000,
+        .DataShmSize          = 0x80000,
+        .Async                = TRUE,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 13,/**< the mailbox id */
+            .RecvMboxId       = 29,/**< the mailbox id */
+            .RemoteIrq        = 29,
+            .LocalIrq         = 13,
+            .UseMDMA          = FALSE,
+        },
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel6,
+    };
+    /*Diag(NCF event)*/
+    Ipc_InstanceConfigType Ipc_PrivShmCfgInstance7 = {
+        .Ipc_InstanceId       = IpcConf_Priv_IpcInstance_IpcInstance_7,
+        .Ipc_ChannelNum       = 1U,
+        .LocalCtlAddr         = 0xCDEB600,
+        .RemoteCtlAddr        = 0xCDEAC00,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xB5280000,
+        .RemoteDataAddr       = 0xB5200000,
+        .DataShmSize          = 0x80000,
+        .Async                = FALSE,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 14,/**< the mailbox id */
+            .RecvMboxId       = 30,/**< the mailbox id */
+            .RemoteIrq        = 30,
+            .LocalIrq         = 14,
+            .UseMDMA          = FALSE,
+        },
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel7,
+    };
+
+Ipc_Cfg.c File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+After modifying the XDM and Ipc_PrivateCfg.c, directly place the mcu/McalCdd/Ipc folder into the EB's tresos/plugins directory, then regenerate the configuration file.
+
+.. attention::
+
+    If you are importing an existing project, you also need to modify the IPC address LocalCtrlAddress and RemoteCtrlAddress in the project's XDM file. The calculation method is as follows:
+
+    LocalCtrlAddress  = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId + 0xA00
+
+    RemoteCtrlAddress = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId
+
+
+.. attention::
+
+    If you **do not have permission to replace the EB configuration tool's plugins directory**, you only need to manually modify the LocalCtlAddr and RemoteCtlAddr in Ipc_Cfg.c. The calculation method is as follows:
+
+    LocalCtlAddr = Ipc Reserved region start address + 0xA00 * 2 * SendMboxId + 0xA00
+    RemoteCtlAddr= Ipc Reserved region start address + 0xA00 * 2 * SendMboxId
+
+**Here is the method for manually modifying the Ipc_Cfg.c file, using Ipc_ShmCfgInstances0 as an example:**
+
+The current configuration parameter corresponds to the starting address of the Ipc Reserved region, which is 0xCDD9400. Therefore,
+LocalCtlAddr = 0xCDD9400 + 0xA00 * 2 * 0+ 0xA00 = 0xCDD9A00 
+RemoteCtlAddr= 0xCDD9400 + 0xA00 * 2 * 0 = 0xCDD9400
+
+.. code:: bash
+
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
+        .Ipc_InstanceId       = IpcConf_IpcInstance_IpcInstance_0,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcdd9e00,
+        .RemoteCtlAddr        = 0xcdd9400,
+        .CtlShmSize           = 0xA00,
+        .LocalDataAddr        = 0xB4080000,
+        .RemoteDataAddr       = 0xB4000000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 0xFFU,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 0,/**< the mailbox id */
+            .RecvMboxId       = 16,/**< the mailbox id */
+            .RemoteIrq        = 16,
+            .LocalIrq         = 0,
+            .UseMDMA          = TRUE,
+        },
+        .Async                = TRUE,
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel0,
+    };
+
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances1 = {
+        .Ipc_InstanceId       = IpcConf_IpcInstance_IpcInstance_1,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcddb200,
+        .RemoteCtlAddr        = 0xcdda800,
+        .CtlShmSize           = 0xA00,
+        .LocalDataAddr        = 0xB4180000,
+        .RemoteDataAddr       = 0xB4100000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 0xFFU,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 1,/**< the mailbox id */
+            .RecvMboxId       = 17,/**< the mailbox id */
+            .RemoteIrq        = 17,
+            .LocalIrq         = 1,
+            .UseMDMA          = TRUE,
+        },
+        .Async                = TRUE,
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel1,
+    };
+
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances2 = {
+        .Ipc_InstanceId       = IpcConf_IpcInstance_IpcInstance_2,
+        .Ipc_ChannelNum       = 2,
+        .LocalCtlAddr         = 0xcddc600,
+        .RemoteCtlAddr        = 0xcddbc00,
+        .CtlShmSize           = 0xA00,
+        .LocalDataAddr        = 0xB4280000,
+        .RemoteDataAddr       = 0xB4200000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 0xFFU,
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 2,/**< the mailbox id */
+            .RecvMboxId       = 18,/**< the mailbox id */
+            .RemoteIrq        = 18,
+            .LocalIrq         = 2,
+            .UseMDMA          = TRUE,
+        },
+        .Async                = TRUE,
+        .Ipc_ChannelConfigPtr = Ipc_ShmCfgChannel2,
+    };
+    /*
+    IpcInstance_3 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances3 = {
+        .Ipc_InstanceId       = 3U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcddda00,
+        .RemoteCtlAddr        = 0xcddd000,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4380000,
+        .RemoteDataAddr       = 0xb4300000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 3,/**< the mailbox id */
+            .RecvMboxId       = 19,/**< the mailbox id */
+            .RemoteIrq        = 19,
+            .LocalIrq         = 3,
+            .UseMDMA          = (TRUE),
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance3CfgChannel,
+    };
+    /*
+    IpcInstance_4 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances4 = {
+        .Ipc_InstanceId       = 4U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcddee00,
+        .RemoteCtlAddr        = 0xcdde400,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4480000,
+        .RemoteDataAddr       = 0xb4400000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 4,/**< the mailbox id */
+            .RecvMboxId       = 20,/**< the mailbox id */
+            .RemoteIrq        = 20,
+            .LocalIrq         = 4,
+            .UseMDMA          = (TRUE),
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance4CfgChannel,
+    };
+    /*
+    IpcInstance_5 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances5 = {
+        .Ipc_InstanceId       = 5U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcde0200,
+        .RemoteCtlAddr        = 0xcddf800,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4580000,
+        .RemoteDataAddr       = 0xb4500000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 5,/**< the mailbox id */
+            .RecvMboxId       = 21,/**< the mailbox id */
+            .RemoteIrq        = 21,
+            .LocalIrq         = 5,
+            .UseMDMA          = (TRUE),
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance5CfgChannel,
+    };
+    /*
+    IpcInstance_6 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances6 = {
+        .Ipc_InstanceId       = 6U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcde1600,
+        .RemoteCtlAddr        = 0xcde0c00,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4680000,
+        .RemoteDataAddr       = 0xb4600000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 6,/**< the mailbox id */
+            .RecvMboxId       = 22,/**< the mailbox id */
+            .RemoteIrq        = 22,
+            .LocalIrq         = 6,
+            .UseMDMA          = (TRUE),
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance6CfgChannel,
+    };
+    /*
+    IpcInstance_7 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances7 = {
+        .Ipc_InstanceId       = 7U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcde2a00,
+        .RemoteCtlAddr        = 0xcde2000,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4780000,
+        .RemoteDataAddr       = 0xb4700000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (FALSE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 7,/**< the mailbox id */
+            .RecvMboxId       = 23,/**< the mailbox id */
+            .RemoteIrq        = 23,
+            .LocalIrq         = 7,
+            .UseMDMA          = (TRUE)  ,
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance7CfgChannel,
+    };
+    /*
+    IpcInstance_8 usage: test
+    */
+    Ipc_InstanceConfigType Ipc_ShmCfgInstances8 = {
+        .Ipc_InstanceId       = 8U,
+        .Ipc_ChannelNum       = 8U,
+        .LocalCtlAddr         = 0xcde3e00,
+        .RemoteCtlAddr        = 0xcde3400,
+        .CtlShmSize           = 0xa00,
+        .LocalDataAddr        = 0xb4880000,
+        .RemoteDataAddr       = 0xb4800000,
+        .DataShmSize          = 0x80000,
+        .SendDmaChanIdx       = 255U,
+        .Async                = (TRUE),
+        .HwInfo               = {
+            .Ipc_HwId         = CPU_IPC0,/**< the id of the Hardware */
+            .RecvIrqUsed      = (TRUE),/**< Whether to use Recv interrupt */
+            .SendMboxId       = 8,/**< the mailbox id */
+            .RecvMboxId       = 24,/**< the mailbox id */
+            .RemoteIrq        = 24,
+            .LocalIrq         = 8,
+            .UseMDMA          = (TRUE)  ,
+        },
+        .Ipc_ChannelConfigPtr = Ipcf_ShmInstance8CfgChannel,
+    };
+
+Acore Kernel File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the Acore kernel file `hobot-drivers/kernel-dts/include/hobot_j6e_ipc.h`. Modify the IPC_SRAM_START_ADDR macro in the file, and change its value to the new starting address of the Ipc Reserved region:
+
+.. code:: bash
+
+    #define IPC_SRAM_START_ADDR                (0xcdd9400)
+
+Acore U-Boot File Modification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Modify the Acore U-Boot file `uboot/include/dt-bindings/hobot/hobot_j6e_ipc.h`. Modify the IPC_SRAM_START_ADDR macro in the file, and change its value to the new starting address of the Ipc Reserved region:
+
+.. code:: bash
+
+    #define IPC_SRAM_START_ADDR                (0xcdd9400)

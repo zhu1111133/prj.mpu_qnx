@@ -1,0 +1,27 @@
+Introduction
+=====================================================================
+The purpose of this document is to provide information about the Resource and EcuC modules, including features, configuration parameters, and integration guidance.
+
+The Resource and EcuC modules are suitable for Horizon J6X series chips.
+
+Scope
+---------------------------------------------------------------------
+This document focuses on the following implementations:
+
+Configure Resource and EcuC parameters
+
+Integration guidance
+
+Abbreviations
+---------------------------------------------------------------------
++---------------+-----------------------------------+
+| Term/Acronym  | Definition & Abbreviated Terms    |
++===============+===================================+
+| ECUC          | Ecu Configuration                 |
++---------------+-----------------------------------+
+
+References
+---------------------------------------------------------------------
+None
+
+

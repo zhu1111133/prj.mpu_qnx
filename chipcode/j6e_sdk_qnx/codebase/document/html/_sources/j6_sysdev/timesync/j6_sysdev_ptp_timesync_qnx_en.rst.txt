@@ -1,0 +1,377 @@
+Introduction to Software Used by Time Sync
+=============================================
+
+Linux PTP
+------------
+
+Functions
+~~~~~~~~~~~~
+
+The software has two programs: *ptp4l* and *phc2sys*. Use these two programs together to
+get the time from the master and sync the PHC time, RTC time, and Linux system time of
+J6X.
+
+
+Using PTP4L
+~~~~~~~~~~~~~~
+
+Command Line Parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+*Ptp4l* supports gPTP function and can be used as either master or slave. If used as
+slave, it can get time from the master and sync the PHC time and RTC time of J6X.
+
+
+You can view the help information by using ``ptp4l -h``.
+
+.. code:: shell
+
+    root@:~# ptp4l -h
+
+    usage: ptp4l [options]
+
+     Delay Mechanism
+
+     -A        Auto, starting with E2E
+     -E        E2E, delay request-response (default)
+     -P        P2P, peer delay mechanism
+
+     Network Transport
+
+     -2        IEEE 802.3
+     -4        UDP IPV4 (default)
+     -6        UDP IPV6
+
+     Time Stamping
+
+     -H        HARDWARE (default)
+     -S        SOFTWARE
+     -L        LEGACY HW
+
+     Other Options
+
+     -f [file] Read configuration from 'file'
+     -i [dev]  Interface device to use, for example 'eth0'
+               (may be specified multiple times)
+     -p [dev]  Clock device to use, default auto
+               (ignored for SOFTWARE/LEGACY HW time stamping)
+     -d [pps dev]  Eth pps device to use
+     -s        Slave only mode (overrides configuration file)
+     -l [num]  Set the logging level to 'num'
+     -m        Print messages to stdout
+     -q        Do not print messages to the syslog
+     -v        Print the software version and exits
+     -h        Print this message and exits
+
+Using Configuration Files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Overview
+^^^^^^^^^^^
+
+You can specify the configuration file for *ptp4l* by using the *-f* option.
+
+The configuration file is divided by sectors, where empty lines and lines starting with
+# will be ignored.
+
+There are three sector types:
+
+1. [global]: Used to configure options such as *program*, *clock*, and the default *port*
+   option.
+
+2. The port sector uses the name of the configured network port, such as [eth0], whose
+   settings will override the default port settings in [global]. The port sector can be
+   empty, which is to specify the network port only, so that the *-i* option is not
+   necessary in the command line.
+
+3. [unicast\_master\_table]: Configures the unicast table.
+
+For configuration file details, refer to:
+https://linuxptp.nwtime.org/documentation/ptp4l/.
+
+Automotive Configuration Example
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``automotive-master.cfg``:
+
+.. code:: shell
+
+    #
+    # Automotive configuration example for masters containing attributes different
+    # from the defaults. See the file default.cfg for a complete list of available
+    # options.
+    #
+    [global]
+    # Options carried over from gPTP.
+    gmCapable       1
+    priority1       248
+    priority2       248
+    logSyncInterval     -3
+    syncReceiptTimeout  3
+    neighborPropDelayThresh 800
+    min_neighbor_prop_delay -20000000
+    assume_two_step     1
+    path_trace_enabled  1
+    follow_up_info      1
+    transportSpecific   0x1
+    ptp_dst_mac     01:80:C2:00:00:0E
+    network_transport   L2
+    delay_mechanism     P2P
+    #
+    # Automotive configuration specific options
+    #
+    BMCA            noop
+    masterOnly      1
+    inhibit_announce    1
+    asCapable               true
+    inhibit_delay_req       1
+
+``automotive-slave.cfg``:
+
+.. code:: shell
+
+    #
+    # Automotive configuration example for slaves containing attributes different
+    # from the defaults. See the file default.cfg for a complete list of available
+    # options.
+    #
+    [global]
+    #
+    # Options carried over from gPTP.
+    #
+    gmCapable       1
+    priority1       248
+    priority2       248
+    logSyncInterval     -3
+    syncReceiptTimeout  3
+    neighborPropDelayThresh 800
+    min_neighbor_prop_delay -20000000
+    assume_two_step     1
+    path_trace_enabled  1
+    follow_up_info      1
+    transportSpecific   0x1
+    ptp_dst_mac     01:80:C2:00:00:0E
+    network_transport   L2
+    delay_mechanism     P2P
+    #
+    # Automotive Profile specific options
+    #
+    BMCA            noop
+    slaveOnly       1
+    inhibit_announce    1
+    asCapable               true
+    ignore_source_id    1
+    # Required to quickly correct Time Jumps in master
+    step_threshold          1
+    operLogSyncInterval     0
+    operLogPdelayReqInterval 2
+    msg_interval_request     1
+    servo_offset_threshold   30
+    servo_num_offset_values  10
+
+Using Phc2sys
+~~~~~~~~~~~~~~~~
+
+After *phc2sys* is run, you can set the Linux system time to the PHC time of J6X.
+
+Use ``phc2sys --h`` for help:
+
+.. code:: shell
+
+    root@:~# phc2sys -h
+
+    usage: phc2sys [options]
+
+
+     automatic configuration:
+     -a             turn on autoconfiguration
+     -r             synchronize system (realtime) clock
+                    repeat -r to consider it also as a time source
+     manual configuration:
+     -c [dev|name]  slave clock (CLOCK_REALTIME)
+     -d [dev]       master PPS device
+     -s [dev|name]  master clock
+     -O [offset]    slave-master time offset (0)
+     -w             wait for ptp4l
+     common options:
+     -f [file]      configuration file
+     -E [pi|linreg] clock servo (pi)
+     -P [kp]        proportional constant (0.7)
+     -I [ki]        integration constant (0.3)
+     -S [step]      step threshold (disabled)
+     -F [step]      step threshold only on start (0.00002)
+     -R [rate]      slave clock update rate in HZ (1.0)
+     -N [num]       number of master clock readings per update (5)
+     -L [limit]     sanity frequency limit in ppb (200000000)
+     -M [num]       NTP SHM segment number (0)
+     -u [num]       number of clock updates in summary stats (0)
+     -n [num]       domain number (0)
+     -x             apply leap seconds by servo instead of kernel
+     -z [path]      server address for UDS (/var/run/ptp4l)
+     -l [num]       set the logging level to 'num' (6)
+     -t [tag]       add tag to log messages
+     -m             print messages to stdout
+     -q             do not print messages to the syslog
+     -v             prints the software version and exits
+     -h             prints this message and exits
+
+Hobot Timesync Service
+-------------------------
+
+Functions
+~~~~~~~~~~~~
+
+(1) Support getting time from the GPSD, synchronize the PHC time and the RTC time.
+
+(2) Support getting time from CAN or SPI service, synchronize the PHC time and the RTC
+    time.
+
+(3) Supports sending the time difference between the system time and the time source
+    (e.g., time obtained from the GPSD) to *chronyd* in sockets *chronyd* will adjust the
+    system time according to the time difference.
+
+Usage
+~~~~~~~~
+
+View help information:
+
+.. code:: shell
+
+    root@:~# timesync -h
+
+    usage: timesync [options]
+
+     PPS Select
+       -P <0 | 1 | 2>
+         0:                 GPS-PPS (default)
+         1:                 AP-PPS
+         2:                 LiDAR-PPS
+     Time Source Select
+       -G:                  Time from GPSD (default)
+       -S:                  Time from SPI service
+       -C[0~3]:             Time from CAN (default CAN0)
+     RTC set
+       -f <32000 32768>     RTC frequency set, defaults to 32000
+       -r <rtc dev path>    Set RTC path, defaults to /dev/rtc0
+     ETH select
+       -e <0 1>             0: eth0,ptp0, 1: eth1,ptp1, defaults to eth0 and ptp0
+     Other options
+       -n                   Do not go background
+       -l <log file path>   Log file path (default:NULL)
+       -L <1~4 | 11~14>     Log level (default:1)
+       -h                   Help message
+
+-P: Selects the PPS device, default to *gps\_pps*.
+
+-G: Gets timestamps from the GPSD.
+
+-S: Gets timestamps from the *spi\_service* program. Suitable for MCU time sync, where MCU
+sends timestamps to J6X via SPI. It needs to launch *spi\_service* to receive timestamps
+from the MCU, then *spi\_service* passes timestamps to timesync program using the shared
+memory. This option requires the support of both MCU and *spi\_service*.
+
+-C: Gets timestamps from CAN. J6X has 4 CANs. You can choose to get timestamps from
+CAN0~CAN3. Suitable for MCU time sync, where the MCU will send timestamps to J6X
+through CAN.
+
+-f: Configures the clock frequency of the RTC. The default RTC clock frequency is 32000. If
+an external crystal of 32768Hz is used as the RTC clock, then you can configure the RTC clock
+frequency to 32768. 
+
+-r: Specifies the path to the RTC device.  
+
+-e: Configures which interface device to use. If *eth0* is selected, then the time of *ptp0* will be
+synchronized, and if *eth1* is selected, then the time of *ptp1* will be synchronized.
+
+-n: Disables *timesync* from running in the background. 
+
+-l: Specifies the log file for *timesync*. By default, logs will not be outputted to file. 
+
+-L: Sets the log level. For level 1~4, logs can be printed to *logcat*, while for level
+11~14, logs can be outputted to *stdout* or file.
+
+-h: Prints the help information. 
+
+*Timesync* log output: 
+
+.. code:: shell
+
+    System time: second = 1660030532,nanosecond = 998820128 /*Linux system time when PPS interrupt arrives*/
+    RTC time: second = 1660030533,nanosecond = 0 /*Time when PPS triggers RTC snapshot recording*/
+    Raw ref time: second = 1660030533, nanosecond = 300000000 /*Time obtained from time source*/
+    Cooked ref time: second = 1660030533,nanosecond = 0 /*The time obtained from the time source after processing. Only the time obtained from the GPS will be processed, with the nanosecond part removed.*/
+    Ref_sys_delta: second = 0,nanosecond = 1179872 /*Difference between system time and time source*/
+    tick = 0 (1 tick = 1/RTC_FREQ) /*Difference between RTC time and time source*/
+    PHC time: 1660030532s.999989860ns /*Time when PPS triggers PHC snapshot recording*/
+    UTC_PHC_offset 10140 ns /*Difference between PHC time and time source*/
+    set rtc: 1660030534.62500. /*Time set to RTC given register*/ 
+
+To view the information printed to *logcat*: 
+
+First check to which file the *logcat* information is recorded:
+
+.. code:: shell
+
+    # ps | grep logcat  
+    1468 root 19 0 3416 S {start_log} /bin/sh /etc/init.d/start_log logcat
+    1499 root 19 0 4740 S logcat -v time -f /log/usr/message -r2048 -n 200
+    1510 root 19 0 3416 S grep logcat
+
+Check */log/usr/message* to see the log output of *timesync*:
+
+
+.. code:: shell
+
+    # cat /log/usr/message | grep hobot_timesync  
+    07-14 17:54:11.152 I/hobot_timesync( 1501): ptp_path :/dev/ptp0
+    07-14 17:54:11.152 I/hobot_timesync( 1501): ptp_path :/dev/ptp0
+    07-14 17:54:11.152 I/hobot_timesync( 1501): rtc_path :/dev/rtc0 
+    07-14 17:54:11.152 I/hobot_timesync( 1501): pps_path :/dev/pps2
+    07-14 17:54:11.152 I/hobot_timesync( 1501): eth_name :eth0 
+    07-14 17:54:11.152 I/hobot_timesync( 1501): pps_source :GPS_PPS
+    07-14 17:54:11.152 I/hobot_timesync( 1501): ref_time_source:GPSD
+    07-14 17:54:11.152 I/hobot_timesync( 1501): rtc_freq :32000 
+
+.. |image0| image:: media_en/image1_qnx.png
+.. |image1| image:: media_en/image2_qnx.png
+.. |image2| image:: media_en/image3_qnx.png
+.. |image3| image:: media_en/image4.png
+.. |image4| image:: media_en/image5_qnx.png
+.. |image5| image:: media_en/image6.png
+.. |image6| image:: media_en/image7_qnx.png
+.. |image7| image:: media_en/image8_qnx.png
+.. |image8| image:: media_en/image9.png
+.. |image9| image:: media_en/image10_qnx.png
+.. |image10| image:: media_en/image11.png
+.. |image11| image:: media_en/image12.png
+.. |image12| image:: media_en/image13_qnx.png
+.. |image13| image:: media_en/image14.png
+.. |image14| image:: media_en/image15_qnx.png
+.. |image15| image:: media_en/image16.png
+.. |image16| image:: media_en/image17_qnx.png
+.. |image17| image:: media_en/image18.png
+.. |image18| image:: media_en/image19.png
+.. |image19| image:: media_en/image20.png
+.. |image20| image:: media_en/image21.png
+.. |image21| image:: media_en/image22.png
+.. |image22| image:: media_en/image23.png
+.. |image23| image:: media_en/image24_qnx.png
+.. |image24| image:: media_en/image25.png
+.. |image25| image:: media_en/image26_qnx.png
+.. |image26| image:: media_en/image27.png
+.. |image27| image:: media_en/image28.png
+.. |image28| image:: media_en/image29.png
+.. |image29| image:: media_en/image30_qnx.png
+.. |image30| image:: media_en/image31_qnx.png
+.. |image31| image:: media_en/image32_qnx.png
+.. |image32| image:: media_en/image33_qnx.png
+.. |image33| image:: media_en/image34.png
+.. |image34| image:: media_en/image35.png
+.. |image35| image:: media_en/image36.png
+.. |image36| image:: media_en/image37.png
+.. |image37| image:: media_en/image38.png
+.. |image38| image:: media_en/image39.png
+.. |image39| image:: media_en/image40.png
+.. |image40| image:: media_en/image41.png
+.. |image41| image:: media_en/image42.png
+

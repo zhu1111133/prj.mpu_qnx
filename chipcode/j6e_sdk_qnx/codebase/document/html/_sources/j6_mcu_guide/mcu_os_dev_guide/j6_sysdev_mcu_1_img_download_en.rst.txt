@@ -1,0 +1,494 @@
+.. _MCU Image Flashing Guide:
+
+MCU Image Flashing Guide
+=============================================
+
+.. For overall image flashing process (including main domain images), refer to :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>`.
+
+This section focuses on the MCU image flashing, providing methods for quickly flashing MCU images as well as blank chip flashing and bricked device recovery.
+
+The software tools include the DFU tool and the Fastboot tool. The Fastboot tool can be used for heavyweight flashing of U-Boot + Fastboot and Acore-related images, but it requires pre-packaging the images, which is more complicated.
+If debugging or usage only involves the MCU, the DFU tool is recommended. It is suitable for lightweight MCU image flashing, with simple steps for flashing only the MCU image.
+
+.. attention::
+
+	The following download methods are for non-secure flashing. If the board requires a secure flashing method, refer to the :doc:`MCU Image Flashing Guide in Secure Mode <j6_sysdev_mcu_1_1_img_secure_download_en>`.
+
+Flashing the MCU Image via DFU (Commonly Used for Debugging)
+----------------------------------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. Load the relevant images and automatically run the MCU image loaded into SRAM:
+
+	.. code:: bash
+
+		# Load and run the SBL image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+
+		# Load the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl_ddr.bin -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D [Your MCU image file (bin)] -R
+		timeout /T 3
+
+4. After the final command is executed, the MCU will start running the MCU image normally.
+
+.. attention::
+
+	The MCU image in this method is loaded into SRAM, and the image will disappear if the power is off or the system is reset. After restarting, you can repeat the above process to reload and run the MCU image.
+
+	This method is typically used when debugging the MCU, as it is efficient and allows for easy replacement of the image.
+
+
+Flashing the MCU Image in Flash via DFU
+------------------------------------------------------------------------
+
+This mode uses the DFU tool to flash the MCU bin image to a specific location of the flash.
+
+Flashing the MCU.bin relies on the flash.py, which can be found in the MCU-related directory within the deliverable folder.
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. Download the SBL image:
+
+	.. code:: bash
+
+		# After executing each command, check the UART serial port to see if there is a "Download OK". Only proceed with the next command after receiving 'OK'.
+		dfu-util -d,3652:6610 -a 0 -D cmd_load_sbl
+		dfu-util -d,3652:6610 -a 0 -D sbl.pkg
+		dfu-util -d,3652:6610 -a 0 -D cmd_exit
+
+	There will be this printout every time the download is successful:
+
+	.. image:: ./media_en/download_sbl.png
+
+	After the download, the SBL will automatically start running.
+
+4. Flash the MCU image:
+
+	.. code:: bash
+
+		# Note that you need to place the J6_MCU_DEBUG.bin in the same directory as flash.py.
+		# Flash the J6_MCU_DEBUG.bin to the corresponding MCU image position in the flash.
+		python flash.py
+
+5. After that, switch the DIP switch back to flash boot mode, restart the system, and the new MCU image will be loaded and started.
+
+Flashing the MCU Image Using the dd Command
+---------------------------------------------------------------------------
+
+Refer to: :ref:`Using the dd Command for Flashing <section-load_image>`.
+
+
+Blank Chip Download or Bricked Device Recovery
+----------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the SBL image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+
+
+		# Load the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl_ddr.bin -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+		timeout /T 20
+
+		# Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D hobot-j6e-bl31.dtb
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D tee-pager_v2.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D u-boot.bin -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. At this point, Acore will enter fastboot mode. Then, locate the full image package from the release version (which includes both the MCU and Acore images), go to the img_packages directory, and run the `flash_all.sh` flashing script to automatically flash the complete flash image.
+
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+Flashing the MCU Image Independently with Fastboot
+---------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the SBL image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+
+
+		# Load the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl_ddr.bin -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+		timeout /T 20
+
+		# Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D hobot-j6e-bl31.dtb
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D tee-pager_v2.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D u-boot.bin -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. Execute the following command in the img_packages directory of the release image package:
+
+	.. code:: bash
+
+		fastboot oem interface:mtd
+		# Update the MCU Image in Partition A
+		fastboot flash MCU_a [Your MCU image file (img)]
+		# Update the MCU Image in Partition B
+		fastboot flash MCU_b [Your MCU image file (img)]
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+Flashing the SBL Image Independently with Fastboot
+---------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the SBL image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+
+
+		# Load the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl_ddr.bin -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+		timeout /T 20
+
+		# Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D hobot-j6e-bl31.dtb
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D tee-pager_v2.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D u-boot.bin -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. Execute the following command in the img_packages directory of the release image package:
+
+	.. code:: bash
+
+		fastboot oem interface:mtd
+		# Flash SBL_nose.img in Non-Secure Mode
+		fastboot flash SBL SBL_nose.img
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+
+Notes for Updating Images After Changing the MCU Boot Key
+------------------------------------------------------------------------------------------------------
+This section introduces the precautions for image packaging and updating when replacing the boot key in a secureboot scenario.
+
+.. For details on the secure boot process and key replacement methods, refer to :doc:`概述 <../../j6_security/secure_boot/j6_security_secure_boot_introduction_zh_CN>`.
+
+The SBL image is decrypted and verified by the HSM, with its key stored in the KeyImage. The MCU image is verified by the SBL, and its key is also stored in the KeyImage. Therefore, changing the boot key involves modifications to the following images.
+
+KeyImage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. In the current design, two separate keys are used for verifying the MCU image and the SBL image. Replace the corresponding keys in the KeyImage as needed. For the process, refer to :ref:`KeyImage<keyimage>`.
+2. Regenerate the KeyImage.
+
+SBL
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. If the key used to verify the SBL image is replaced, recompile and repackage the SBL image. For the process, refer to :ref:`Package <Package>`.
+
+MCU
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. If the key used to verify the MCU image is replaced, you need to replace the private key file in the path below. Then recompile the MCU image to obtain the MCU's img file.
+
+	.. code:: bash
+
+		mcu/Build/Autosar/ia_p256_private.pem
+
+Flashing Images to Flash
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Re-flash the newly generated KeyImage, the SBL image (if the key for verifying the SBL image has been modified), and the MCU image (if the key for verifying the MCU image has been modified) after updating the key.
+
+- Use fastboot to flash images. You can refer to :ref:`Fastboot <section-Fastboot>`.
+
+- Use the dd command to flash images. You can refer to :ref:`Using the dd Command for Flashing <section-dd>`.
+
+- Use OTA to flash images. You can refer to :doc:`J6X OTA Upgrader <../../j6_sysdev/ota/j6_sysdev_ota_upgrade_part_en>`.
+
+- For updating the MCU image in this scenario, you can use the flash_secure.py script for image refreshing. You can refer to :doc:`MCU Image Flashing Guide in Secure Mode <j6_sysdev_mcu_1_1_img_secure_download_en>`.
+
+.. attention::
+
+	Regardless of whether the key used to verify the SBL image or the MCU image has been updated, the KeyImage must also be updated.
+
+
+Notes for USB Flashing after Using the Key Injection Function
+--------------------------------------------------------------------------------------------------
+After using the key injection function, the injected keys are stored in the keystore partition. When flashing the image, you cannot directly flash the flash_disk.img. Instead, you must upgrade the image by partition. Otherwise, the data in the keystore partition will be erased.
+
+Flashing Images to norflash Using Lauterbach Debugger
+-------------------------------------------------------------------------------------------------------------
+
+This feature requires using tools provided in the Horizon MCU software package. The tool location is:
+
+	.. code::
+
+		mcu/Tools/Lauterbach_Fls_Tool/FlashDownloadTool.bin
+		mcu/Tools/Lauterbach_Fls_Tool/j6e_flash_tools.cmm
+
+For security reasons, the entire board needs to be powered off, or the boot mode should be changed to DFU mode. If the boot mode is set to flash, you can use the reset function in the tool to power off the entire system.
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm reset
+
+The following log output in Trace32 indicates that the debugger has disconnected, the power-off and reboot were successful, and the debugger will automatically reconnect. The board's boot mode automatically switches to DFU. If a reset is performed, the board will revert to the flash boot mode.
+
+	.. image::  ./media_en/LauterbachReset.png
+
+.. attention::
+
+	When using the tool to power off the board, if an external watchdog is involved, it is necessary to manually turn off the watchdog. Otherwise, the board will power off and perform a hard reset due to the inability to feed the watchdog, which will restore the flash boot mode and power on all modules again. If the watchdog cannot be turned off, it is recommended to switch to DFU mode for booting.
+
+The tool includes three operating modes:
+
+1. Download MCU images (up to 6.5MB) to Slot A and Slot B individually.
+2. Download a specified size (within the flash address range) of an image to a specified address in norflash.
+3. Read fixed-length data (up to 4MB) from a specific address in flash to SRAM, with the option to save it as binary data locally.
+
+Tool Command Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+There are 6 available commands:
+
+	.. code::
+
+		[option1]: mode..........Working mode, default is mode 1
+		[option2]: toolpath......Tool path, default is C:\FlashDownloadTool.bin
+		[option3]: imgpath.......Image path, default is C:\Ready.img
+		[option4]: flsoffset.....Flash starting address for download/read, input in hexadecimal, default is MCU partition A image address 0xC80000
+		[option5]: img_size......Image size, input in hexadecimal, unit is KB and default is 0x1000KB (4MB)
+		[option6]: reload_tool...Whether to reload the tool, default is not to reload. When reloading, the command is "reload".
+
+When using commands, any command after the last valid one can be ignored and default values will be used. If default values are required before any valid commands, use the `default` instead. For example, the following two commands are equivalent:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm 1 D:\FlashDownloadTool.bin D:\J6M_MCU_V1.0.img default 0x500 default
+		DO D:\j6e_flash_tools.cmm 1 D:\FlashDownloadTool.bin D:\J6M_MCU_V1.0.img default 0x500
+
+The above command specifies the working mode as 1, the tool path as D:\\FlashDownloadTool.bin, the image path as D:\\J6M_MCU_V1.0.img , the flash starting address as the default value 0xC80000, the image size as 0x500KB, and no reloading of the tool.
+
+.. attention::
+
+	When opening a Trace32 window, the tool will be automatically loaded into the MCU when the CMM script is executed for the first time. Therefore, as long as the MCU does not reset, there is no need to reload the tool. However, if the MCU resets, the tool must be reloaded by either adding the "reload" option or by reopening the Trace32 window and running the CMM script again.
+
+Work Mode Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. MCU Image Download Mode
+
+In this mode, the image will be automatically downloaded to both the A and B partitions of the MCU. **It is not recommended to set the flash address in this mode.**
+
+Command Example:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm
+		# This command uses all default parameters to download the C:\Ready.img image to the A and B partitions of the flash for the MCU, flashing 4MB of data, with any excess data filled with 0.
+
+		DO D:\j6e_flash_tools.cmm 1 D:\FlashDownloadTool.bin D:\J6M_MCU_V1.0.img default 0x500 reload
+		# This command downloads the D:\J6M_MCU_V1.0.img image to the A and B partitions of the flash for the MCU, flashing 0x500KB of data, and reloads the tool to the MCU during use.
+
+Phenomenon Description:
+
+	.. image::  ./media_en/LauterbachDownMCU.png
+
+	The figure above shows the complete log output of trace32 when working normally in this mode.
+
+	.. image::  ./media_en/LauterbachDownMCU_Uart.png
+
+	If the MCU is connected to a serial port, you can see the log output in the terminal as shown in the figure above.
+
+2. Specified Address Image Download Mode
+
+In this mode, a specified size of the image file (img) will be downloaded to a specific starting address in flash. **The flash starting address must be a multiple of 4KB.**
+
+Command Example:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm 2 D:\FlashDownloadTool.bin D:\flash_disk.img 0 0x6600 reload
+		# This command downloads the D:\flash_disk.img image to the flash address starting from 0, flashing 0x6600KB of image data, and reloads the tool to the MCU during use.
+
+Phenomenon Description:
+
+	.. image::  ./media_en/LauterbachDownDisk.png
+
+	The figure above shows the complete log output of trace32 when working normally in this mode, where error occurred, id='.LOAD_OVERLAP' is a normal phenomenon and does not affect usage.
+
+	.. image::  ./media_en/LauterbachDownDisk_Uart.png
+
+	If the MCU is connected to a serial port, you can see the log output in the terminal as shown in the figure above.
+
+3. Flash Data Read Mode
+
+In this mode, binary data of the specified size will be uploaded from the specified flash address to SRAM, starting from 0x0C900000. The maximum upload size is 4MB at a time. **The flash starting address must be a multiple of 4KB.**
+
+Command Example:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm 3 D:\FlashDownloadTool.bin D:\save.img 0
+		# This command reads 4MB of data from the flash starting at address 0 into the SRAM address space from 0x0C900000 to 0x0CD00000, and saves it as D:\save.img.
+
+		DO D:\j6e_flash_tools.cmm 3 D:\FlashDownloadTool.bin default 0xC80000 0x800 reload
+		# This command reads 0x800KB (2MB) of data from the flash starting at address 0 into the SRAM address space from 0x0C900000 to 0x0CB00000, without saving the file locally, and reloads the tool to the MCU during use.
+
+Phenomenon Description:
+
+	.. image::  ./media_en/LauterbachRead.png
+
+	The figure above shows the complete log output of trace32 when working normally in this mode.
+
+	.. image::  ./media_en/LauterbachRead_Uart.png
+
+	If the MCU is connected to a serial port, you can see the log output in the terminal as shown in the figure above.
+
+The function can be used to verify the image flashed to the flash.
+
+Common Usage Scenarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Flashing the MCU image separately:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm 1 D:\FlashDownloadTool.bin D:\J6M_MCU_V1.0.img default 0x500 reload
+
+2. Flashing the complete flash_disk image:
+
+   	.. code::
+
+		DO D:\j6e_flash_tools.cmm 2 D:\FlashDownloadTool.bin D:\flash_disk.img 0 0x6600 reload
+
+3. Extracting existing images from flash:
+
+	.. code::
+
+		DO D:\j6e_flash_tools.cmm 3 D:\FlashDownloadTool.bin D:\save.img 0

@@ -1,0 +1,86 @@
+Function Descriptions
+========================
+
+The Hbmem module mainly implements **memory allocation**, **memory sharing**, **memory
+queue management**, and **memory pooling**, specifically for the management of **system
+reserved memory**.
+
+.. image:: ./media_en/image1_qnx.png
+   :align: center
+   :alt:
+
+Memory Allocation
+--------------------
+
+The memory allocation-related interface mainly implements functions such as allocation,
+release and refresh of contiguous physical memory. The module provides two types of
+memory allocation: com_buf, used for regular whole block contiguous memory allocation
+and suitable for scenarios such as voice and pure featuremap, and graph_buf, used for
+memory allocation for RGB , RAW and YUV images. For RGB and RAW format, a buffer is used,
+while for planar YUV format, the physical address of each component is discontinuous,
+which is suitable for scenarios such as Pyramid's output buffer.
+
+In addition, if you need to alloc for the use of multiple graphics, you can use the
+interface related to the graphic buffer group. This series of interfaces supports
+applying for multiple graphics buffers at one time and returning them as a group.
+
+This module also supports setting memory properties such as cache properties and memory
+heap properties. After the memory is allocated, **the user can get the corresponding
+file handle**, based on which, the user can perform operations on the relevant physical
+memory such as free, invalidate/flush, and get buffer information. To help users operate
+the memory, the module also supports operations such as invalidate/flush and fetching
+buffer information using virtual addresses.
+
+It is not recommended that users perform operations such as mmap or pass directly to
+physical addresses, as these operations **do not increase the reference count of that
+memory**, and the user may still be accessing the memory after it has been freed.
+
+Memory Sharing
+-----------------
+
+The memory sharing module related interface implements safe memory sharing between
+multiple threads/processes. The user can directly pass the buffer of type com_buf or
+graph_buf to another thread or process, and then import the buffer through the relevant
+import interface to obtain the buffer information and increase the reference count of
+that buffer to prevent it from being released by other modules, thus achieving a safe
+buffer sharing. It mainly uses the memory queue management to achieve buffer sharing
+operation between producers and consumers.
+
+At the same time, the graphic buffer group also supports safe memory sharing after
+multi-threads/processes, and its usage is similar to that of the graphic buffer.
+
+Memory Queue Management
+--------------------------
+
+The memory queue management module provides a generic queue management mechanism that supports producers and consumers to operate queue elements with four states: **FREE/DEQUEUE/QUEUE/REQUEST**:
+
+- **FREE**: The producer can access the queue space and fill it with element information.
+
+- **DEQUEUE**: The element was obtained by the producer and has not yet been returned.
+  
+- **QUEUE**: The producer has filled the queue element, and it is available to the consumer.
+  
+- **REQUEST**: The element was obtained by the consumer and has not yet been released.
+  
+Producers and consumers ensure that buffer elements rotate properly between them through their respective interfaces.
+
+**Note**: Because the memory queue is a ring queue, writing events to the queue when it is full will overwrite the first previous event. In addition, this queue only supports single in-process operations.
+
+.. image:: ./media_en/image2.png
+   :align: center
+   :alt:
+
+Memory Pool
+--------------
+
+The memory pool module related interface supports the user to create a local memory pool through the memory allocation function and then allocate and release small blocks of memory from that memory pool.
+
+  **Using the memory pool module ensures that users can quickly allocate memory without going through the kernel state**, thus enabling more efficient memory management. At present, user programs (hbrt, dnn, etc.) often have their own implemented memory management modules to improve the speed of memory allocation, resulting in code duplication and inconvenience in development and maintenance, so users can use memory pool modules for memory management to improve the module reusability.
+
+During the system boot process, a large piece of memory is requested for the user in advance, so that the user can directly use the memory in the memory pool when requesting memory and skip the step of being trapped in the kernel state to request memory, or rather, implementing that step in advance. **Noted that this memory pool only supports single in-process operations for now, and the memory allocated from the memory pool does not support multiple process sharing.**
+
+
+Shared Memory Pool
+---------------------
+
+The shared memory pool function is the same as above, the difference is that the memory allocated by the shared memory pool supports multi-process sharing, but the buffer size allocated from the shared memory pool is the same, and the buffer size can only be specified when creating the shared memory pool. Due to the support of multi-process sharing, the memory allocated by the shared memory pool is slightly less efficient than normal memory in operations such as `import` and `free`.

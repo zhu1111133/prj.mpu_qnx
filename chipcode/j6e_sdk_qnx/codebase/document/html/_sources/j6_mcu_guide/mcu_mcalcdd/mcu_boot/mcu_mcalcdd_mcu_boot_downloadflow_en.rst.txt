@@ -1,0 +1,145 @@
+MCU Boot Method Description
+================================================
+
+MCU Boot supports two Boot modes: NonSecure and Secure. Both Boot modes support Serial and Flash download methods. The Serial download method can be subdivided into Uart and Usb. This chapter mainly introduces the images required for various startup methods, as well as the specific steps.
+
+For Boot related modes and download methods, see :doc:`J6X Boot Mode <../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en>`.
+
+.. For the image burning process, see :doc:`镜像烧写工具使用 <../../../j6_dvb_user/j6_dvb_user_image_burning>`.
+
+For USB download and the DFU tool, see :doc:`J6X USB Download Description <../../../j6_sysdev/usb/j6_sysdev_peri_usb_download_en>`.
+
+Download and unzip the release package. The bin files required for startup are in the ``xmodem_tools/out/j6e/evm`` directory, and the required img files are in the ``img_packages`` directory.
+
+J6_MCU_DEBUG.bin needs to be selected according to the board type. For example, J6M_MCU_Matrix_* bin needs to be selected for J6M Matrix. J6E Matrix needs to rename J6M_MCU_Matrix_*.bin to J6E_MCU_Matrix_*.bin.
+
+MCU.img needs to be selected according to the board type. For example, MCU_J6M_Matrix_*.img needs to be selected for J6M Matrix. J6E Matrix needs to rename MCU_J6M_Matrix_*.img to MCU_J6E_Matrix_*.img.
+
+.. attention::
+
+	If the board has already flashed the OHP, the OHP-related image needs to be used during secure boot.
+
+Serial Uart NonSecure Boot
+------------------------------------------------------------
+
+Required image:
+
+.. code:: bash
+
+     cmd_load_sbl、sbl.pkg、cmd_exit、u-boot-spl_ddr.bin、J6_MCU_DEBUG.bin
+
+1. Set the board's dip switches to Serial Uart NonSecure Boot mode.
+2. Load the cmd_load_sbl, sbl.pkg, and cmd_exit files in sequence on the MCU serial port.
+3. Load the u-boot-spl_ddr.bin and J6_MCU_DEBUG.bin files in sequence on the MCU serial port.
+
+.. _Serial Usb NonSecure Boot:
+
+Serial Usb NonSecure Boot
+--------------------------------------------------------------
+
+Required image:
+
+.. code:: bash
+
+     cmd_load_sbl、sbl.pkg、cmd_exit、u-boot-spl_ddr.bin、J6_MCU_DEBUG.bin
+
+1. Set the board's dip switches to Serial Usb NonSecure Boot mode.
+2. Load cmd_load_sbl, sbl.pkg, and cmd_exit in sequence through the DFU tool.
+
+.. code:: c
+
+     dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D cmd_exit
+     timeout /T 3
+
+3. Load u-boot-spl_ddr.bin and J6_MCU_DEBUG.bin in sequence through the DFU tool.
+
+.. code:: c
+
+     dfu-util -d,3652:6620  -a 0 -D u-boot-spl_ddr.bin -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+     timeout /T 3
+
+Flash NonSecure Boot
+-------------------------------
+
+Set the board's dip switches to Flash NonSecure Boot mode, and after rebooting, it will boot through Flash NonSecure Boot mode.
+
+.. attention::
+
+	If the board has already flashed the OHP, use cmd_load_hsmfw_ohp, hsmfw_se_ohp.pkg, cmd_exit_hsmfw_ohp, and hsmrca_ohp.pkg to replace
+
+     the cmd_load_hsmfw, hsmfw_se.pkg, cmd_exit_hsmfw, and hsmrca.pkg files.
+
+
+Serial Uart Secure Boot
+------------------------------------------------------------
+
+Required image:
+
+.. code:: bash
+
+     cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、hsmrca.pkg、
+     spl.img、MCU.img
+
+1. Set the board's dip switches to Serial Uart Secure Boot mode.
+2. Load the cmd_load_hsmfw, hsmfw_se.pkg, and cmd_exit_hsmfw files in sequence on the MCU serial port.
+3. Load the fpt.img, keyimage.img, SBL.img, and hsmrca.pkg files in sequence on the HSM serial port.
+4. Load the spl.img and MCU.img files in sequence on the MCU serial port.
+
+.. _Serial Usb Secure Boot:
+
+Serial Usb Secure Boot
+--------------------------------------------------------------
+
+Required image:
+
+.. code:: bash
+
+     cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、hsmrca.pkg、
+     spl.img、MCU.img
+
+1. Set the board's dip switches to Serial Usb Secure Boot mode.
+2. Load cmd_load_hsmfw, hsmfw_se.pkg, and cmd_exit_hsmfw in sequence through the DFU tool.
+
+.. code:: c
+
+     dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+     timeout /T 3
+
+3. Load fpt.img, keyimage.img, SBL.img, and hsmrca.pkg in sequence through the DFU tool.
+
+.. code:: c
+
+     dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+     timeout /T 3
+     dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+     timeout /T 3
+     dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+     timeout /T 3
+     dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+     timeout /T 3
+
+4. Load spl.img and MCU.img in sequence through the DFU tool.
+
+.. code:: c
+
+     dfu-util -d,3652:6620  -a 0 -D spl.img -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D MCU.img -R
+     timeout /T 3
+
+Flash Secure Boot
+-------------------------------
+
+Set the board's dip switches to Flash Secure Boot mode, and after rebooting, it will boot through Flash Secure Boot mode.
+
+

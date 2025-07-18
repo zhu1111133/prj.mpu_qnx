@@ -1,0 +1,6 @@
+include recurse.mk
+
+ifeq (${J6B}, y)
+	CCFLAGS += -DOTA_CLONE -DCONFIG_ARCH_HOBOT_SOC_SIGIB -DOTA_USE_IVF
+endif
+

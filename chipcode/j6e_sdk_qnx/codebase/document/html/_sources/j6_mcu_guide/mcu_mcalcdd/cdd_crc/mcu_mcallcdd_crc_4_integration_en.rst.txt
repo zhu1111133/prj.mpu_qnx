@@ -1,0 +1,138 @@
+Integration Guide
+=====================================================================
+
+EB Configurations
+---------------------------------------------------------------------
+
+General Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Config Variant & Post Build Variant Used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:
+
+- Post Build Variant Used
+- VariantLinkTime
+
+* The following figure shows an example:
+
+.. image:: media_en/EB_01.png
+    :align: center
+
+GeneralConfiguration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_02.png
+    :align: center
+
+* CRC Enable User Mode Support: Enables user mode (reserved macro). 
+* CRC Multicore Enable: Multicore support.
+* CRC Development Error Detection: Enables error detection support.
+* CRC Version lnfo Api: Indicates if a CRC version API is provided.
+
+CrcEcucPartitionRef Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_03.png
+    :align: center
+
+* CrcEcucPartitionRef: Partition-related, currently not a focus.
+
+CrcChannel Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_04.png
+    :align: center
+
+* Name: Name
+* Calculation Type: Calculation type (lookup table, software, or hardware computation).
+* Protocol Type: Polynomial type. 
+* Polynomial Value: Hexadecimal value of the polynomial (required for custom mode).
+* Crc Init Value: Initial value for CRC (required for custom mode).
+* Crc Xor Value: XOR value for CRC (required for custom mode).
+* Crc Input Reflect : Input reflection (required for custom mode).
+* Crc Result Reflect: Result reflection (required for custom mode).
+
+PublishedInformation Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_05.png
+    :align: center
+
+* CRC version information description
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+General I/O pin initialization is outside the scope of the CRC driver and should be completed by the PORT driver before using the CRC driver. The CRC driver initialization function is **Crc_Init(...)**.
+
+Timing Diagram
+---------------------------------------------------------------------
+The CRC API provides verification support for other modules. Currently, there are two supported methods:
+
+* Directly call **Crc_Calculate*** APIs for predefined, common CRC computations.
+
+* Configure the channel for CRC computation content, start the CRC calculation, and get the calculation result.
+
+The figure below illustrates the CRC task sequence:
+
+CRC Task Sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_06.png
+    :align: center
+
+Task Timing Calculation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_07.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
+
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| CRC_START_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| CRC_STOP_SEC_CONFIG_DATA_UNSPECIFIED   | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| CRC_START_SEC_CODE                     | Code          | Start of memory Section |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+| CRC_STOP_SEC_CODE                      | Code          | End of memory Section   |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| CRC_START_SEC_VAR_CLEARED_UNSPECIFIED  |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| CRC_STOP_SEC_VAR_CLEARED_UNSPECIFIED   |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| CRC_START_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| CRC_STOP_SEC_VAR_CONST_UNSPECIFIED     |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| CRC_START_SEC_VAR_INIT_UNSPECIFIED     |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| CRC_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+Multicore Support
+---------------------------------------------------------------------
+CRC supports multi-core operation, but currently, there is only one hardware CRC IP. Therefore, when running CRC in a multi-core environment, you need to ensure proper synchronization.
+
+Others
+---------------------------------------------------------------------
+None.

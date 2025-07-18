@@ -1,0 +1,11 @@
+MCU Working Status Check
+------------------------------------------------------------
+
+Use the following command to check the version of the currently running MCU firmware:
+
+.. _Check the MCU firmware version:
+
+Checking MCU Firmware Version:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run the command mcu_version_show in the MCU shell to view the MCU firmware version information.

@@ -1,5 +1,0 @@
-#!/bin/ksh
-
-system_end=$(cat /log/timestamp/mount.log | awk '{print $4}')
-
-echo -en "${GREEN}boottime: ${system_end} s${NC}\n"

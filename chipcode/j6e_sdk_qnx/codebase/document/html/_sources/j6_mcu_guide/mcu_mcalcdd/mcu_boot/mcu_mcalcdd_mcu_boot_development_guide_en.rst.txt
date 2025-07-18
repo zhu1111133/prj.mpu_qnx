@@ -1,0 +1,189 @@
+MCU Boot Solution Design
+========================================
+
+.. _MCU Boot Solution Design:
+
+Overall Boot Process
+---------------------------------------------
+
+For a detailed introduction to the Boot module, see :doc:`J6X Boot Mode <../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en>`.
+
+The overall Boot process is showed in the figure below:
+
+.. image:: media_en/bootflow.png
+    :align: center
+
+.. attention::
+
+	RomCode and HSMFW select the main/backup partition based on bootcnt, while SBL selects the A/B slot based on Misc data.
+	If any of the following conditions are met - bootcnt is greater than 6, recovery_cmd in Aon_reg is set to 0x5, or both A/B slots in Misc are marked as corrupted, HSMFW and SBL will use the Recovery partition image.
+	A soft_reset will not reset bootcnt. Instead, it will re-enter RomCode, making bootcnt++. After entering the kernel, bootcnt will be reset to zero.
+
+
+Partition Switching Mechanism
+------------------------------------------------------------------
+
+.. _Partition Switching Mechanism:
+
+The partition switching process is shown in the figure below:
+
+.. image:: media_en/slotswitch.png
+    :align: center
+
+The Aon registers maintain two failure counters, representing the MCU Boot and Main Boot failure counts. Main Boot refers to the SPL and Uboot stages.
+
+.. attention::
+
+	Only in Secure mode, when MCU Boot or Main Boot fails to load or verify the image, the failure counter will be incremented by 1, and then the restart interface will be called. In this case, MCU Boot will print related logs about ``Slot_Aon->bits.load_times`` on the MCU serial port.
+
+
+Partition Switching Mechanism Description:
+
+1.  If the MCU Boot or Main Boot executes abnormally, write the corresponding failure counter and call the restart interface.
+2.  During the SBL phase, parse the two failure counters. If either failure counter is greater than 0, and the Slot information parsed from the Misc partition is 0 or 1 (indicating that it is currently the A or B partition), print ``SBL OR SPL load image ERROR`` on the MCU serial port.
+3.  The current Slot's VerityCorrupted in the SlotInfo is marked as 1, indicating that the current Slot is corrupted. The new Slot data is written to the Misc partition, and the failure counters are reset.
+4.  Slot information is re-parsed from the Misc partition.
+
+
+Use Flash to store BoardID
+------------------------------
+
+The process of using Flash to store BoardID is shown in the figure below：
+
+.. image:: media_en/sbl_flash_boardid_en.png
+    :align: center
+
+The specific address of the BoardID data stored in the Flash memory :ref:`Flash Partition Table <section-fpt>`
+
+
+MCU Boot Overview
+---------------------------------------------------
+
+During the MCU Boot execution process:
+
+1. First, some necessary modules need to be initialized.
+
+2. Then, the BootInfo is parsed to determine the boot method.
+
+3. Based on the boot method, the image loading method is selected.
+
+4. After loading the image, it is verified. If the verification is successful, the image is executed. Otherwise, the error handling process is entered.
+
+Module Initialization
+---------------------------------------------------
+
+Description of related modules and initialization functions:
+
+- Syscntt: Enable the system clock source.
+- Uart: Initialize the Uart module.
+- MCUsysClk: Configure the MCU peripheral clock.
+- ADC: Obtain the Board ID through the ADC interface.
+- PmicGpio: Identify the board type based on the Board ID and configure the related PmicGpio.
+- CrcHw: Initialize the hardware Crc.
+- Fls: Initialize the Flash module.
+- Gic: Initialize the Gic (only executed in Secure mode).
+- Ipc_Irq: Register the interrupt handler function for Ipc used in Secure mode (only executed in Secure mode).
+- Ipc: Initialize the Ipc module (only executed in Secure mode).
+- Crypto: Initialize the Crypto module (only executed in Secure mode).
+- Usb: Initialize the Usb module (only executed when using USB download method).
+
+Obtaining BootInfo
+---------------------------------------------------
+
+The MCU Boot process for obtaining BootInfo is shown in the figure below:
+
+.. image:: media_en/BootInfo.png
+    :align: center
+
+BootStrap is configured based on hardware dip switches. The value of AonBootInfo is stored in the Aon register and is invalid by default. The value of BootCount is also stored in the Aon register and is accumulated by the BootRom.
+
+In the case of BootMode3, the boot mode is set to NonSecure. In BootMode1, it is set to Secure.
+
+
+PmicGpio Configuration
+----------------------------------
+
+Due to the Serial download mode, the SPL image needs to be downloaded to the Main domain. At this point, it is necessary to power on the Main domain in advance, so the Main domain's Pmic must be enabled, followed by calling the function to power on the Main domain.
+
+Loading the Image
+----------------------------------
+
+The method of loading the image is determined based on BootInfo:
+
+- BootDownloadSrc has two options: Flash and Serial.
+
+- In Serial mode, BootSrc is divided into two types: Uart and Usb.
+
+Verification and Execution of Image
+--------------------------------------------------------------------
+
+In both NonSecure (Flash) and Secure modes, the image needs to be verified.
+
+In NonSecure Flash mode, it is necessary to perform CRC verification on both the Header and Code of the image.
+
+In Secure mode:
+
+- First, the Hash of the image Header is calculated, and then the Header's Hash is verified through signature verification.
+
+- After the image Header verification is successful, the same process is applied to the image's Code.
+
+- Once both the image Header and Code verifications are successful, the execution jumps to the image's execution address to run the corresponding image.
+
+Key Replacement
+----------------------------------
+
+.. For details about the key replacement process used on the SBL side, see :doc:`Secure Boot <../../../j6_security/secure_boot/j6_security_secure_boot_introduction_en>`.
+
+MCU Boot
+----------------------------------
+
+MCU Boot is divided into two stages: SBL Boot and MCU Boot.
+
+In Flash download mode, the SBL stage is responsible for downloading, verifying, and running the MCU image; the MCU Boot stage is responsible for downloading, verifying, and running the SPL image.
+
+In Serial download mode, the SBL stage downloads and verifies the SPL and MCU images, then runs the MCU image. Considering that the SPL image also needs to use the USB driver after startup, to avoid the simultaneous operation of two USB drivers, the SPL image will not execute immediately after loading, but will be executed in the MCU Boot stage.
+
+.. attention::
+
+	In Secure mode, when booting from Flash, the MCU image must ensure that the Crypto and the IPC and related interrupts used by Crypto are functioning correctly. Otherwise, a signature verification failure will occur when the MCU image verifies the SPL image.
+
+Main Boot
+----------------------------------
+
+After the SPL image completes DDR initialization, it writes a marker in the Aonsram. The MCU image has a task that continuously monitors whether the marker is set. Once the marker is set, initialization operations for modules that require DDR, such as PwrIf and Scmi, will be performed. When the SPL image finishes running and Main Boot enters the BL31 stage, it checks if the ScmiProcess in the MCU image is running, with a 10-second wait. Once the Scmi initialization is complete and the ScmiProcess is running, BL31 will continue execution.
+
+Abnormal Reboot Description
+----------------------------------------
+
+The reason for the reboot recorded during the MCU Boot stage is uniformly logged as SBL Panic and the SBL version in the boot log performs the reboot process in cases of image download and verification failure.
+
+Examples of image download failure scenarios:
+1.  The parsed image address is an abnormal address, such as using a 32M flash but the image address is between 32M and 64M;
+2.  The image length is an abnormal data, causing it to exceed the flash address range.
+
+Examples of image verification failure scenarios:
+1.  The image is corrupted, leading to verification failure.
+2.  The SRAM where the image is stored is abnormal, causing image verification failure. For example, if the vdsp SRAM storing the SPL image is abnormal or not properly initialized, it can cause the SPL image verification to fail.
+3.  Key replacement causes image signature verification failure.
+4.  Disabling interrupts used by Crypto causes failure when calling the Crypto interface for Hash calculation or signature verification.
+
+MCU Boot Entering Recovery Partition Mechanism
+----------------------------------------------------------------
+
+.. _MCU Boot Entering Recovery Partition Mechanism:
+
+The MCU Boot will enter the Recovery partition under the following conditions:
+
+1.  BootCount is greater than 6.
+2.  The recovery_cmd flag in the Aon register is set to 0x5.
+3.  The Slot data parsed from the Misc partition indicates that both A and B partitions are marked as corrupted.
+
+Rom BootCount Description
+----------------------------------------
+
+.. _Rom BootCount Description:
+
+1. The main and backup partitions are determined based on the ROM BootCount. This count register increments automatically during ROM startup.
+2. In MCU Only mode, during the Autosar phase when determining the startup mode (normal/mcu only), if it is MCU only, the MCU will reset the ROM BootCount to 0.
+3. Before rebooting in response to the reset command, U-Boot will reset the ROM BootCount to 0.
+4. The ROM BootCount will be cleared to 0 only when the kernel is entered normally. If the test case fails to enter the kernel normally, the Bl_ClearBootCount interface needs to be actively called on the MCU side to clear the ROM BootCount to 0.

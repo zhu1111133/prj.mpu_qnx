@@ -1,0 +1,755 @@
+Integration Guide
+=====================================================================
+
+**Mcu Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances8**: These instances are open to users and configurable via the EB tool. Other instances are reserved for MCU system services and are not open to users unless modifications are made to the related code.
+
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+|   MCU IPC Instance      | EB Configurable |      Using Modules   |               Interrupt Handling Function            |    Opposite End    |
++=========================+=================+======================+======================================================+====================+
+|  Ipc_ShmCfgInstances0   |        Yes      |          CAN         |  ISR(Ipc_CpuIpc0Ch0Isr): Ipc_Driver_CpuIpc0Ch0Isr()  |   acore instance0  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+|  Ipc_ShmCfgInstances1   |        Yes      |  Regulatory Reserve  |  ISR(Ipc_CpuIpc0Ch1Isr): Ipc_Driver_CpuIpc0Ch1Isr()  |   acore instance1  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+|  Ipc_ShmCfgInstances2   |        Yes      |  Regulatory Reserve  |  ISR(Ipc_CpuIpc0Ch2Isr): Ipc_Driver_CpuIpc0Ch2Isr()  |   acore instance2  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_ShmCfgInstances 3-8 |        Yes      |     Test Reserve     |  ISR(Ipc_CpuIpc0Ch3Isr): Ipc_Driver_CpuIpc0Ch3Isr()  |  acore instance3-8 |
+|                         |                 |                      |  ISR(Ipc_CpuIpc0ChxIsr): Ipc_Driver_CpuIpc0ChxIsr()  |                    |
+|                         |                 |                      |  ISR(Ipc_CpuIpc0Ch8Isr): Ipc_Driver_CpuIpc0Ch8Isr()  |                    |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance0 |        No       |        Crypto        |  ISR(Ipc_HsmIpc1Ch4Isr): Ipc_Driver_HSMIpc1Ch4Isr()  |         HSM        |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance1 |        No       |       HSM Diag       |  ISR(Ipc_HsmIpc1Ch5Isr): Ipc_Driver_HSMIpc1Ch5Isr()  |         HSM        |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance2 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch9Isr): Ipc_Driver_CpuIpc0Ch9Isr()  |  acore instance9   |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance3 |        No       |       TimeSync       | ISR(Ipc_CpuIpc0Ch10Isr): Ipc_Driver_CpuIpc0Ch10Isr() |  acore instance10  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance4 |        No       |         Ota          | ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11Isr() |  acore instance11  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance5 |        No       |         Qga          | ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12Isr() |  acore instance12  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance6 |        No       |        Safetylib     | ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13Isr() |  acore instance13  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance7 |        No       |        Safetylib     | ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14Isr() |  acore instance14  |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+|      Housekeeping       |        No       |      Housekeeping    | ISR(Ipc_CpuIpc0Ch15Isr): Housekeeping_IrqHandler()   | acore Housekeeping |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+|                         |                 |                      |    ISR(Ipc_CpuIpc1Ch0Isr): ScmiIpc_Irq0Handler()     |                    |
+|          scmi           |        No       |          Scmi        |    ISR(Ipc_CpuIpc1Ch1Isr): ScmiIpc_Irq1Handler()     |     acore scmi     |
+|                         |                 |                      |    ISR(Ipc_CpuIpc1Ch2Isr): ScmiIpc_Irq2Handler()     |                    |
++-------------------------+-----------------+----------------------+------------------------------------------------------+--------------------+
+
+
+EB Configuration
+---------------------------------------------------------------------
+
+Each channel can have a maximum of 8 buffers, with a buffer size not exceeding 8 KB.
+
+Example: IpcGenral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Use the corresponding checkboxes in IpcGeneral to enable or disable specific features in the IPC driver.
+
+.. image:: media_en/IpcGeneral.png
+    :align: center
+
+Example: IpcInstance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Configure parameters in IpcGeneral to define the features of current instance.
+
+.. image:: media_en/IpcInstance_General.png
+    :align: center
+
+.. image:: media_en/IpcInstance_Detail.png
+    :align: center
+
+In IpcInstance, configuration items such as "ChannelNum", "Use Receive Irq", and "Async Send" need to be set as needed.
+
+Example: IpcChannel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Configure parameters in IpcGeneral to define the features of current channel.
+
+.. image:: media_en/IpcChannel_General.png
+    :align: center
+
+.. image:: media_en/IpcChannel_Detail.png
+    :align: center
+
+In IpcInstance, configuration items such as "Receive Callback", "BufNum", and "BufSize" need to be set as needed.
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+Each IPC instance must be initialized by its respective application. The IPC initialization function should be called after the DMA module has been initialized.
+The IPC module does not require scheduling functionality.
+
+Timing Diagram
+---------------------------------------------------------------------
+The timing figure below illustrate the order of data sending and reception using IPC:
+
+Data Sending and Poll Reception
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/Ipc_Poll_Recv.png
+    :align: center
+
+Data Sending and Interrupt Reception
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/Ipc_irq_recv.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+|             Section name              |  Type of section   |                                                Description                                                 |     |
++=======================================+====================+============================================================================================================+=====+
+| IPC_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration Data | Start of Memory Section for Config Data                                                                    |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data                                                                      |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_START_SEC_CODE                    | Code               | Start of memory Sectionfor Code                                                                            |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_CODE                     | Code               | End of memory Section forCode                                                                              |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.           |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                      |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data                                                                   |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section forConstant Data                                                                     |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset. |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_VAR_INIT_UNSPECIFIED     | Variable           | End of above section.                                                                                      |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_START_SEC_MDMA_UNSPECIFIED        | Variable           | Used for mdma default buf                                                                                  |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+| IPC_STOP_SEC_MDMA_UNSPECIFIED         | Variable           | End of above section.                                                                                      |     |
++---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
+
+
+Multicore Support
+---------------------------------------------------------------------
+
+Restrictions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* All three cores support IPC sending.
+
+* IPC reception supports up to two cores in combinations of Core0 + Core1 or Core0 + Core2. Core1 + Core2 is not supported, and EB will perform validations.
+
+* IPC sending is active and does not require interrupts.
+
+* IPC reception is passive and requires interrupts, which must be assigned to the corresponding core for IPC and MDMA interrupts.
+
+IPC Multicore Sending
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Issues:
+
+* MDMA has only two sending resources. Multiple cores or tasks may result in contention for these resources.
+
+* Critical section protection is needed for simultaneous multi-channel sendings.
+
+IPC Multicore Sending Interface Implementation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Implement spinlock protection so that only one IPC channel transmits at a time, avoiding contention for MDMA resources and ensuring critical section safety.
+
+.. code:: c
+
+    void IpcMuticore_MdmaSend(uint32 InstanceId, uint32 ChannelId, uint8 *Buf, uint32 Size)
+    {
+        Std_ReturnType RetVal = E_OK;
+        uint32 timeout = 0;
+        RetVal = Ipc_MDMA_CheckRemoteCoreReady(InstanceId);
+        if(RetVal == E_OK)
+        {
+            GetSpinlock(Spinlock_Ipc);
+            RetVal = Ipc_MDMA_TryGetHwResource(InstanceId, ChannelId, Size);
+            if(RetVal == E_OK)
+            {
+                timeout = 30 + Size / 100 * 2;     //mdma speed 100MB/S
+                RetVal = Ipc_MDMA_SendMsg(InstanceId, ChannelId, Size, Buf, timeout);
+                if(RetVal != E_OK)
+                {
+                    LogSync("Instance %d channel %d send failed, retval is %d\r\n", InstanceId, ChannelId, RetVal);
+                }
+            }
+            else
+            {
+                LogSync("Instance %d channel %d get source failed, retval is %d\r\n", InstanceId, ChannelId, RetVal);
+            }
+            ReleaseSpinlock(Spinlock_Ipc);
+        }
+    }
+
+
+.. attention::
+
+    Avoid nested spinlock usage!
+
+
+Spinlock Implementation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+On the same core, task preemption may lead to multiple tasks attempting to send data imultaneously. If task1 has already acquired the spin lock, and task2 tries to acquire it again, it will cause a deadlock.
+
+.. image:: media_en/Ipc_Muticore0.png
+    :align: center
+
+Use interrupt disabling to prevent task scheduling issues.
+
+.. image:: media_en/Ipc_Muticore1.png
+    :align: center
+
+Applications choose which core to use.
+
+.. image:: media_en/Ipc_Muticore2.png
+    :align: center
+
+Impact on Performance
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Check the EB spinlock implementation method. If the spinlock cannot be acquired, interrupts will be enabled, so high-priority tasks will not be affected, but lower-priority tasks will be blocked.
+
+.. image:: media_en/Ipc_Muticore3.png
+    :align: center
+
+Test results show that when sending 4096 bytes at a time, the sending time is stable between 34-28 microseconds, indicating that the spinlock does not wait for too long.
+
+Timeout Calculation for IPC Sending
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The DMA hardware requires the transfer address to be 16-byte aligned. Based on this requirement, tests show that the maximum bandwidth for IPC MDMA transmission is 100MB/s. Therefore, the send timeout can be calculated using the bandwidth, doubling the theoretical transmission time as a redundancy buffer, and adding a 30-microsecond base offset to prevent the input parameters from being too small, as shown below:
+
+.. code:: c
+
+    timeout = 30 + Size / 100 * 2;     //mdma speed 100MB/S
+
+.. attention::
+
+    The DMA hardware requires the transfer address to be 16-byte aligned. The buffer should be defined as follows, with the start address and size both 16-byte aligned:
+    static uint8 __attribute__((aligned(16))) Ipc_Send_Buf[8192];
+
+
+IPC Multicore Reception
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* IPC reception supports up to two cores in combinations of Core0 + Core1 or Core0 + Core2. Core1 + Core2 is not supported, and EB will perform validations.
+
+* Both IPC and MDMA interrupts must be bound to the respective cores.
+
+EB Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Enable the `IpcMdmaMuticoreReceiveEn` configuration to allow the driver to use multi-core reception. If this is not enabled, only core0 will handle single-core reception.
+
+.. image:: media_en/Ipc_Muticore4.png
+    :align: center
+
+* Set the receiving core combination through the `OtherReceiveCoreId` selection:
+
+    * Select `Ipc_Receive_Core1` to configure the receiving core combination as Core0 + Core1. 
+
+    * Select `Ipc_Receive_Core2` to configure the receiving core combination as Core0 + Core2. 
+
+.. image:: media_en/Ipc_Muticore5.png
+    :align: center
+
+.. image:: media_en/Ipc_Muticore6.png
+    :align: center
+
+* Configure the receiving core for each instance: 
+
+.. image:: media_en/Ipc_Muticore7.png
+    :align: center
+
+.. attention::
+
+    If the core combination is set to Core0 + Core1, the instance cannot be configured for core2, and EB will perform validation for this.
+
+.. image:: media_en/Ipc_Muticore8.png
+    :align: center
+
+Interrupt Core Binding
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+IPC Interrupt Core Binding
+"""""""""""""""""""""""""""""""""""""""""""""""""""
+
+For example, if Instance0, Instance1, and Instance2 receive on Core1, bind the `Ipc_CpuIpc0Ch0Isr`, `Ipc_CpuIpc0Ch1Isr`, and `Ipc_CpuIpc0Ch2Isr` to Core1.
+
+.. image:: media_en/Ipc_Muticore9.png
+    :align: center
+
+
+**Note:** The corresponding IPC interrupt function must be implemented:
+
+.. code:: c
+
+    ISR(Ipc_CpuIpc0Ch0Isr) {
+        Ipc_Driver_CpuIpc0Ch0Isr();
+    }
+
+    ISR(Ipc_CpuIpc0Ch1Isr) {
+        Ipc_Driver_CpuIpc0Ch1Isr();
+    }
+
+    ISR(Ipc_CpuIpc0Ch2Isr) {
+        Ipc_Driver_CpuIpc0Ch2Isr();
+    }
+
+
+MDMA Interrupt Core Binding
+"""""""""""""""""""""""""""""""""""""""""""""""""""
+
+* `Mdma1_Ch0Isr` is fixed to Core0. 
+
+* `Mdma1_Ch1Isr` is bound to another core based on the core combination:  
+
+    * For Core0 + Core1, bind `Mdma1_Ch1Isr` to Core1. 
+
+    * For Core0 + Core2, bind `Mdma1_Ch1Isr` to Core2.
+
+For example, for Core0 + Core1, configure as follows: 
+
+.. image:: media_en/Ipc_Muticore10.png
+    :align: center
+
+.. attention::
+
+    If the EB `IpcMdmaMuticoreReceiveEn` configuration is not enabled, IPC operates in single-core reception mode, supporting only Core0. In this case, both `Mdma1_Ch0Isr` and `Mdma1_Ch1Isr` are bound to Core0. 
+
+
+**Note:** The corresponding MDMA interrupt function must be implemented:
+
+.. code:: c
+
+    ISR(Mdma1_Ch0Isr) {
+        Dma_Lld_MdmaISR(&MdmaChList[1][0]);
+    }
+
+    ISR(Mdma1_Ch1Isr) {
+        Dma_Lld_MdmaISR(&MdmaChList[1][1]);
+    }
+
+
+.. attention::
+
+    `Mdma0_Ch0Isr` and `Mdma0_Ch1Isr` are reserved as interrupt resources for IPC sending. IPC sending does not require interrupts, so no configuration is needed.
+
+
+Critical Section Protection
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The IPC driver provides the following critical section protection interfaces. Different interfaces protect different critical section resources. For details about the critical section content protected by `SchM_xxxx_Ipc_ExclusiveZone_xx`, please refer to: :ref:`share region <share_region>`.  
+
+Customers can implement these interfaces based on their usage scenarios. For example, if the multi-core sending interface is already protected by a spinlock, all interfaces can be set to use the interrupt disabling method here.
+
+.. code:: c
+
+    void SchM_Enter_Ipc_ExclusiveZone_00(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_00(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_01(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_01(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_02(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_02(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_03(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_03(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_04(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_04(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_05(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_05(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_06(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_06(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+    void SchM_Enter_Ipc_ExclusiveZone_07(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+    void SchM_Exit_Ipc_ExclusiveZone_07(void)
+    {
+        OsHal_ResumeAllInterrupts();
+    }
+
+
+IPC Buffer Management
+---------------------------------------------------------------------
+
+Data Structures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The buffer is managed through `BufferHandler` and `BufferRing`, with the relationship as follows:
+
+    `BufHandler` represents a single buffer.
+
+    `BufferRing` is used to manage buffers.
+
+.. image:: media_en/Ipc_Append0.png
+    :align: center
+
+BufHandler Data Structure: Represents a buffer.
+
+.. code:: c
+
+    typedef struct {
+        uint16 PoolId;    /*Memory pool ID it belongs to */
+        uint16 BufId;     /*Buffer ID within the memory pool */
+        uint32 DataSize;  /*Data size written into the buffer */
+    }Ipc_ShmBufHandlerType;
+
+Ring Data Structure:
+  * Front == Rear indicates the ring is empty. Front + 1 % size == Rear indicates the ring is full.
+  * The push operates `Front`, and the pop operates `Rear`.
+
+.. code:: c
+
+    typedef struct {
+        volatile uint32 Front;/**< Front index */
+        volatile uint32 Rear;/**< Rear index */
+    }Ipc_RingType;
+
+An IPC channel consists of two buffer rings:
+
+.. image:: media_en/Ipc_Append1.png
+    :align: center
+
+**Pool Buffer Ring**: 
+Manages free buffers in the channel.  
+- Sending process: The sender retrieves a free buffer with a `pop` operation before sending.  
+- Receiving process: The receiver releases a buffer with a `push` operation after use. 
+
+**Channel Buffer Ring**:
+Manages buffers currently in transmission in the channel.  
+- Sending process: The sender pops a free buffer from the pool buffer ring, pushes it to the channel buffer ring, and notifies the receiver via the mailbox.  
+- Receiving process: The receiver pops the buffer from the channel buffer ring, uses it, and pushes and returns it back to the pool buffer ring.
+`Channel Buffer Ring` manages data in transmission. `Pool Buffer Ring` manages free buffers.
+
+**Remote and Local Ring Distinction**:
+- **Local:** Readable and writable by MCU; read-only for Acore.  
+- **Remote:** Readable and writable by Acore; read-only for MCU.  
+
+Buffer Flow Process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+**Example: MCU Sending to Acore**:
+
+1. Initial State
+
+    Assume each channel has four buffers configured.  
+
+    Pool buffer ring: Four free buffers available.
+
+   Channel buffer ring: No buffers available, Because no data is being transmitted.
+
+.. image:: media_en/Ipc_Append2.png
+    :align: center
+
+2. MCU Sending
+
+    MCU pops a free buffer from the pool buffer ring, and then the pool local ring Rear pointer ++. 
+
+    MCU pushes the buffer to the channel buffer ring, and then the channel local ring Front pointer ++. 
+
+.. image:: media_en/Ipc_Append3.png
+    :align: center
+
+3. Acore Receiving and Releasing
+
+    Acore pops the buffer from the channel buffer ring, and the channel remote ring Rear pointer ++.
+
+    After use, Acore pushes the buffer back to the pool buffer ring,  and the pool remote ring Front pointer ++.
+
+.. image:: media_en/Ipc_Append4.png
+    :align: center
+
+
+SRAM Buffer Optimization
+---------------------------------------------------------------------
+
+Buffer Size Optimization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Overview
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When the MCU receives IPC data, DMA transfers the IPC data from the IPC buffer in DDR to the Default Buffer in SRAM:
+
+.. image:: media_en/Ipc_DefBuf.png
+    :align: center
+
+All channels in an instance must have IPC buffers of the same size. The size of the Default Buffer is flexible. By default, The size of EB Default Buffer is equal to the size of IPC buffer, as follows: 
+
+.. image:: media_en/Ipc_DefBuf1.png
+    :align: center
+
+In fact, the maximum data size transmitted by different Channels may be inconsistent, for example:
+
+- `Instance0Channel0`: 8 KB  
+- `Instance0Channel1`: 4 KB  
+- `Instance0Channel2`: 1 KB 
+
+In this scenario, the IPC Buffer is uniformly configured to 8K, but the Default Buffer does not need to adopt the default configuration of 8K. Users can customize the size of the Default Buffer: 
+
+.. image:: media_en/Ipc_DefBuf2.png
+    :align: center
+
+
+EB Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Enable `SpecifiesDefaultBufSizeEnable` to allow users to customize the Default Buffer size. Otherwise, the Default Buffer size will match the IPC Buffer size.
+
+.. image:: media_en/Ipc_DefBuf3.png
+    :align: center
+
+* Use `SpecifiesDefaultBufSize` to specify the Default Buffer size.
+
+.. image:: media_en/Ipc_DefBuf4.png
+    :align: center
+
+.. attention::
+
+    The size specified in `SpecifiesDefaultBufSize` must be 16-byte aligned, and EB will perform validations.
+
+
+Data size must not exceed the Default Buffer size. Otherwise, reception will fail. The "pkg_size_max" field in the Acore configuration file can be set to avoid this issue.
+
+.. code:: c
+
+    "config_0": {
+            "name": "cpu2mcu_ins0ch0",
+            "instance": 0,
+            "channel": 0,
+            "pkg_size_max": 1024,
+            "fifo_size": 64000,
+            "fifo_type": 0,
+            "ipcf_dev_path":"/dev/ipcdrv",
+            "ipcf_dev_name":"ipcdrv"
+    }
+
+.. attention::
+
+    If the data size exceeds the Default Buffer size, the driver will perform packet loss processing. The Default Buffer and IPC Buffer will not be released. If the number of erroneous packets exceeds the number of Default Buffers or IPC Buffers, the IPC Channel will be unable to receive data and must be restarted to recover.
+
+
+
+Buffer Count Optimization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Default Buffers in SRAM are used to cache IPC data from the other end. Configure Default Buffer count based on the transmission frequency and MCU processing speed.
+
+Use the `ConsecutiveCount` field in EB to configure the Default Buffer count: 
+
+.. image:: media_en/Ipc_DefBuf5.png
+    :align: center
+
+
+IPC Debugging
+---------------------------------------------------------------------
+
+Environment Dependencies: 
+
+    Software: Trace32
+
+    Hardware: Lauterbach
+
+Checking IPC Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+View the array Ipc_Lld_ShmPrivData. Each element in the array represents an instance, and the InstanceCfg pointer within it points to the configuration of that instance.
+
+The following figure shows how to find the configuration for Instance3.
+
+.. image:: media_en/Ipc_Append5.png
+    :align: center
+
+Checking Instance Readiness
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* MCU Side
+
+Check the array Ipc_Lld_ShmPrivData, and the ShmState.State variable for the corresponding instance:
+
+0x49504346 indicates the instance is ready.
+
+.. image:: media_en/Ipc_Append6.png
+    :align: center
+
+* Acore Side
+
+Check the first four bytes starting from the RemoteCtlAddr address. If the value is 0x49504346, the instance is ready.
+
+.. image:: media_en/Ipc_Append7.png
+    :align: center
+
+.. image:: media_en/Ipc_Append8.png
+    :align: center
+
+Checking Free Buffer Usage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Check the array Ipc_Lld_ShmPrivData, specifically the Channels.Pools.HandlerQueue variable of the corresponding instance, which manages the free buffers:
+
+.. code:: c
+
+    typedef struct {
+        Ipc_RingType *LocalRing;    /*Ring operated by the MCU*/
+        Ipc_RingType *RemoteRing;   /*Ring operated by Acore*/
+        uint16 BufHandlerNum;       /*Maximum number of buffers managed by the ring*/
+        uint16 BufHandlerSize;      /*Size of each buffer handler*/
+    }Ipc_QueueType;
+
+.. image:: media_en/Ipc_Append9.png
+    :align: center
+
+
+* MCU -> Check Acore Free Buffer
+
+The MCU sends to Acore: The MCU pops a free buffer, sends it to the Acore, and then the Acore pushes it back after use. 
+
+ .. note::
+     
+    mcu pop operation: LocalRing -> Rear++
+
+    acore pop operation: RemoteRing -> Front++
+
+    Pool full condition: (RemoteRing ->Front + 1) % BufHandlerNum == LocalRing -> Rear
+
+    Pool empty condition: RemoteRing ->Front == LocalRing -> Rear
+
+RemoteRing ->Front + 1 == LocalRing -> Rear, indicating the free buffer is currently full. 
+
+.. image:: media_en/Ipc_Append10.png
+    :align: center
+
+* Acore -> Check MCU Free Buffer
+
+The Acore sends to MCU: The Acore pops a free buffer, sends it to the MCU, and then the MCU pushes it back after use. 
+
+ .. note::
+     
+    mcu push operation: LocalRing    -> Front++
+
+    acore pop operation: RemoteRing -> Rear++
+
+    pool full condition: (LocalRing  ->Front + 1) % BufHandlerNum == RemoteRing -> Rear
+
+    pool empty condition: LocalRing ->Front == RemoteRing->Rear
+
+(LocalRing  ->Front + 1) % 9 == RemoteRing -> Rear, indicating the free buffer is currently full. 
+
+.. image:: media_en/Ipc_Append11.png
+    :align: center
+
+Checking Buffer Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The key is to locate the starting address of the channel buffer, which can be obtained by viewing the **Ipc_InstancexChanArray** array. Each element of the array represents information about one channel of Instancex.
+
+For example, to view the information for Instance3 Channel3: Check the **Ipc_Instance3ChanArray[3]** element.
+
+.. image:: media_en/Ipc_Append12.png
+    :align: center
+
+* MCU -> Acore
+
+To view the starting address of the buffer for Instance3 Channel3: Check **Ipc_Instance3ChanArray[3].Pools.LocalDataAddr**.
+
+.. image:: media_en/Ipc_Append13.png
+    :align: center
+
+* Acore -> MCU
+
+To view the starting address of the buffer for Instance3 Channel3:  Check **Ipc_Instance3ChanArray[3].Pools.RemoteDataAddr**.
+
+.. image:: media_en/Ipc_Append14.png
+    :align: center
+
+Common IPC Error Codes
+---------------------------------------------------------------------
+* IPC_E_PARAM_ERROR (0x3u)
+
+Description: Parameter error.
+
+Cause: Incorrect configuration parameters, such as an invalid Instance ID or Channel ID, or attempting to use MDMA for transmission when MDMA is configured as false.
+
+* IPC_E_DRIVER_NOT_INIT (0x2u)
+
+Description: IPC driver not initialized.
+
+Cause: IPC initialization function not called, or IPC initialization failed.
+
+* IPC_E_CHANNEL_NOT_OPEN (0x5u)
+
+Description: Instance not open.
+
+Cause: After calling the close function, the open function was not called again to reopen.
+
+* IPC_E_NO_BUF_ERROR (0x7u)
+
+Description: No free buffer available during IPC transmission. 
+
+Cause: Improper critical section protection in IPC, leading to the MCU acquiring too many buffers or the Acore not releasing buffers. 
+
+* IPC_E_INSTANCE_NOT_READY_ERROR (0x9u)
+
+Description: The peer IPC is not ready. 
+
+Cause: Inconsistent IPC configurations between the two ends, or the peer IPC has not been initialized.
+
+* IPC_E_TIMEOUT_ERROR (0xBu)
+
+Description: Transmission timeout. 
+
+Cause: In synchronous mode, the Acore did not respond with an ACK signal, or the critical section protection function for IPC was improperly implemented.
+
+* IPC_E_DEVICE_BUSY (0xCu)
+
+Description: The IPC instance is busy transmitting data.
+
+Cause: The IPC instance is still transmitting data, but another transmission attempt is initiated before the current one is completed.
+
+* IPC_E_MDMA_BUSY (0xDu)
+
+Description: MDMA is busy and unable to acquire MDMA resources.
+
+Cause: There are only two MDMA channels available. Multiple tasks transmitting simultaneously can lead to insufficient MDMA resources. In this case, retrying to acquire resources might resolve the issue.
+
+Others
+---------------------------------------------------------------------
+NA

@@ -1,0 +1,49 @@
+Debug Information
+====================
+
+Hbmem supports querying relevant debug information through the `sys` node.
+
+Viewing Current ION Memory Allocation
+----------------------------------------
+.. code:: shell
+
+  cat /sys/kernel/debug/heaps/all_heap_info
+
+Reading/Writing Memory Directly
+----------------------------------
+
+Direct Memory Access Using Devmem Tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+  devmem -h
+
+
+.. image:: ./media_en/image17.png
+   :align: center
+   :alt:
+
+Writing Directly to Memory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+  devmem 0xE0000000 32 0x12345678
+
+
+.. image:: ./media_en/image18.png
+   :align: center
+   :alt:
+
+Reading Memory
+~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+  devmem 0xE0000000
+
+
+.. image:: ./media_en/image19.png
+   :align: center
+   :alt:

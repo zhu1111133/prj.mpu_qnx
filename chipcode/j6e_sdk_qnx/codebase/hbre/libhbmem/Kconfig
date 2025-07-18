@@ -1,0 +1,38 @@
+menu "libhbmem"
+
+config HB_PKG_LIBHBMEM
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    bool "Build package libhbmem"
+    default y
+
+config HB_PKG_LIBHBMEM_USE_REMOTE
+    depends on HB_PKG_LIBHBMEM
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_LIBHBMEM_VERSION
+    depends on HB_PKG_LIBHBMEM
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_LIBHBMEM_DEV_DEB
+    depends on HB_PKG_LIBHBMEM && !HB_PKG_LIBHBMEM_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_LIBHBMEM_RUNTIME_DEB
+    depends on HB_PKG_LIBHBMEM && !HB_PKG_LIBHBMEM_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_LIBHBMEM_SRC_TAR
+    depends on HB_PKG_LIBHBMEM && !HB_PKG_LIBHBMEM_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_LIBHBMEM_PATH
+    depends on HB_PKG_LIBHBMEM && !HB_PKG_LIBHBMEM_USE_REMOTE
+    string "Path to package libhbmem"
+    default "hbre/libhbmem"
+
+endmenu

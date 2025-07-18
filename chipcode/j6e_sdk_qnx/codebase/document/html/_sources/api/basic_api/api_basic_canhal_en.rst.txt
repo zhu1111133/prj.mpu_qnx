@@ -1,0 +1,322 @@
+CanHal
+=========
+
+Header file：canhal/hobot_can_hal.h
+
+Link library：libcanhal.so
+
+CanHal Userspace API Description
+-----------------------------------
+
+Basic features:
+
+- The J6X CAN controller is located in the Rcore. CAN2IPC software in Rcore receives CAN data and forwards it to Acore through inter-core communication. To ensure reliable data transmission, the transparent transmission protocol includes checksum, packet loss detection, and timeout judgment mechanisms. In addition, in order to reduce the CPU overhead caused by high-frequency data transmission, the MCU side specifies a period to complete data acquisition, packaging and sending operations in accordance with the transparent protocol. The Acore side receives and parses the original CAN frame through canhal. This article describes canhal's interface.
+
+- Support users to obtain can frame data by passing in target parameters
+
+- Support users to send raw data by passing in target parameters
+
+- Support users to send can frame data by passing in target parameters
+
+- Supports the simultaneous selection of multiple data collection methods through configuration
+
+
+.. _CanHal_Error_code:
+
+CanHal Userspace API Error code
+----------------------------------
+
+.. code:: c
+
+         ERROR_CODE_UNKNOWN = -1,                     /* unknow error                */
+         ERROR_CODE_SUCCESS = 0,                      /* no error                    */
+         ERROR_CODE_CONFIG_FILE_INVALID = -100,       /* config file invalid         */
+         ERROR_CODE_CONFIG_FILE_NOT_EXIST = -101,     /* config file not exist       */
+         ERROR_CODE_TARGET_NOT_EXIST = -200,          /* target name not exist       */
+         ERROR_CODE_IO_CHANNEL_INVALID_ID = -201,     /* io channel invalid          */
+         ERROR_CODE_IO_CHANNEL_NOT_EXIST = -202,      /* io channel not exist        */
+         ERROR_CODE_IO_CHANNEL_CONFIG_INVALID = -203, /* io channel config invalid   */
+         ERROR_CODE_IO_CHANNEL_NOT_INITED = -204,     /* io channel not inited       */
+         ERROR_CODE_IO_CHANNEL_INITED_ALREDY = -205,  /* io channel inited already   */
+         ERROR_CODE_IO_CHANNEL_INIT_FAILED = -206,    /* io channel init failed      */
+         ERROR_CODE_INIT_HAL_GROUP_FAILED = -301,     /* init hal group failed       */
+         ERROR_CODE_CONFIG_HAL_GROUP_FAILED = -302,   /* config hal group failed     */
+         ERROR_CODE_DEV_BSP_API_FAILED = -303,        /* dev bsp api failed          */
+         ERROR_CODE_DEV_NO_CHANNEL_CONFIG = -304,     /* no dev channel config       */
+         ERROR_CODE_DEV_CONFIG_NO_GROUP = -305,       /* dev config need group       */
+         ERROR_CODE_DEV_CONFIG_NO_MSGS = -306,        /* dev config need msgs        */
+         ERROR_CODE_DEV_CONFIG_NO_FILTERS = -307,     /* dev config need filters     */
+         ERROR_CODE_DEV_INITED_ALREADY = -308,        /* dev inited already          */
+         ERROR_CODE_DEV_NOT_INITED = -309,            /* dev not inited              */
+         ERROR_CODE_DEV_RECONNECT = -310,             /* dev reconnected             */
+         ERROR_CODE_BASIC_COM_LOAD_DEV_FAILED = -311, /* basic com load dev failed   */
+         ERROR_CODE_SEND_INVALID_PTR = -400,          /* send invalid pointer        */
+         ERROR_CODE_SEND_BUFFER_OVERFLOW = -401,      /* send buffer overflow        */
+         ERROR_CODE_PROTO_INVALID = -402,             /* proto invalid               */
+         ERROR_CODE_PROTO_NOT_SUPPORT = -403,         /* proto not support           */
+         ERROR_CODE_CACHE_INVALID = -404,             /* cache invalid               */
+         ERROR_CODE_CHECKSUM_ABNORMAL = -405,         /* checksum abnormal           */
+         ERROR_CODE_SEQUENCE_ABNORMAL = -406,         /* sequence abnormal           */
+         ERROR_CODE_CACHE_TOO_SMALL = -407            /* cache too small             */
+
+CanHal Userspace API Introduction
+------------------------------------
+
+canInit
+~~~~~~~~~~~~
+
+【Function Declaration】
+
+int canInit();
+
+【Parameter Description】
+
+- N/A
+
+【Return value】
+
+- 0：success
+
+- not 0：fail，return error number
+
+
+..
+
+【Function Declaration】
+
+Init of function, apply for relevant resources
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+
+canDeInit
+~~~~~~~~~~~~~~
+
+【Function Declaration】v
+
+void canDeInit();
+
+【Parameter Description】
+
+- [IN] N/A
+
+..
+
+【Return value】
+
+- N/A
+
+..
+
+【Function description】
+
+Function logout, releasing related resources
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+      
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+   canDeInit();
+
+canRecvMsgRaw
+~~~~~~~~~~~~~~~~~~~
+
+【Function declaration】
+
+int canRecvMsgRaw(const char \*target, uint8_t \*rx_buf, hobot::canhal::Pack_Info \*pack);
+
+【Parameter description】
+
+- [IN] target
+
+- [IN] rx_buf
+
+- [IN] pack info pointer pack
+
+..
+
+【Return value】
+
+- 0：success
+
+- not 0：fail, return error number
+
+
+
+【Function description】
+
+Receive raw data
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgRaw(target, rx_buf, &pack);
+
+canSendMsgRaw
+~~~~~~~~~~~~~~~~~~~
+
+【Function declaration】
+
+int canSendMsgRaw(const char \*target, uint8_t \*tx_buf, hobot::canhal::Pack_Info \*pack);
+
+【Parameter description】
+
+- [IN] target
+
+- [IN] tx_buf
+
+- [IN] pack info pointer pack
+
+
+..
+
+【Return value】
+
+- 0 or positive number：the number of data successfully sent
+
+- negative：fail
+
+
+..
+
+【Function description】
+
+Call the interface of the canhal object to send raw data
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgRaw(target, rx_buf, &pack);
+
+canRecvMsgFrame
+~~~~~~~~~~~~~~~~~~~
+
+【Function declaration】
+
+int canRecvMsgFrame(const char \*target, hobot::canhal::CanFrame \*frame, hobot::canhal::Pack_Info \*pack);
+
+【Parameter description】
+
+- [IN] target
+
+- [IN] rx_buf
+
+- [IN] pack info pointer pack
+
+..
+
+【Return value】
+
+- 0：success
+
+- not 0：fail and return error number
+
+
+
+【Function description】
+
+Call the interface for reading canframe data of the canhal object
+
+Assigning values to package information
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgFrame(target, frame, &pack);
+
+canSendMsgFrame
+~~~~~~~~~~~~~~~~~~~
+
+【Function declaration】
+
+int canSendMsgFrame(const char \*target, uint8_t \*tx_buf, hobot::canhal::Pack_Info \*pack);
+
+【Parameter description】
+
+- [IN] target
+
+- [IN] tx_buf
+
+- [IN] pack info pointer pack
+
+
+..
+
+【Return value】
+
+- 0 or positive number：the number of data successfully sent
+
+- negative：fail
+
+
+..
+
+【Function description】
+
+Call the interface for sending canframe data of the canhal object
+
+
+
+
+
+
+
+【Example code】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgFrame(target, tx_buf, &pack);
+
+
+
