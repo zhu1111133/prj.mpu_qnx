@@ -1,0 +1,5 @@
+j6e-pdma-base.o: \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-pdma/j6e-pdma-base.c \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/public/hw/dma.h \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-pdma/j6e-pdma.h \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-pdma/slogf.h

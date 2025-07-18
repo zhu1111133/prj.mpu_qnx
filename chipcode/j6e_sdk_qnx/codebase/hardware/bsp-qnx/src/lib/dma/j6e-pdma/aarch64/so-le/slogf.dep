@@ -1,0 +1,3 @@
+slogf.o: \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-pdma/slogf.c \
+ /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-pdma/slogf.h
