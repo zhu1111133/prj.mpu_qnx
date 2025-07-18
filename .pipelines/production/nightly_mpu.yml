@@ -89,6 +89,9 @@ stages:
           - script: |
               echo "Starting the build process..."
               # ./build.sh -P jetour_qnx -c clean
+              mkdir ~/.local/
+              rm -rf ~/.local/build-python3-env
+              ln -sf /build-python3-env ~/.local/
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
             env:
