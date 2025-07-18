@@ -95,37 +95,39 @@ parameters:
           unittest_variants: ["dummy"]
 
 stages:
-- ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/custom/stages/build/build.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_full.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_baseline.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/unittest/unittest.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/coverage/coverage.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/doxygen/doxygen.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
 
-# - template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
+  - stage: build_mpu_qnx
+    displayName: 'MPU Build'
+    jobs:
+      - job: build_job
+        displayName: 'Run build script'
+        pool:
+            name: $(large_pool)
+        workspace:
+          clean: all
+        container: default_image
+        steps:
+          - checkout: self
+            lfs: true
+            displayName: "Checkout Repository with Git LFS"
 
-# - template: ../lib/custom/stages/utils/generate_splunk_reports.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
+          - script: |
+              echo "Download license file"
+              curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+              mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+              touch ~/.flexlmrc
+              echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+            displayName: 'Download QNX license'
 
-# - template: ../lib/custom/stages/utils/trigger_mpu_sync.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
+          - script: |
+              echo "Starting the build process..."
+              # ./build.sh -P jetour_qnx -c clean
+              ./build.sh -P jetour_qnx
+            displayName: 'Execute build script'
+            env:
+              TERM: xterm-256color
+              TERMINFO: /etc/terminfo
+
 
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:
