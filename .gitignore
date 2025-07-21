@@ -74,4 +74,4 @@ chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/aarch64/le/fsencrypt_
 chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/aarch64/le/hb_st_server
 .env
 .build/
-docs/build/
+tools/docs/build/

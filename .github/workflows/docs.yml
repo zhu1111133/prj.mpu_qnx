@@ -58,7 +58,7 @@ jobs:
         echo login ${{ secrets.ARTIFACTORY_USER }} >> ~/.netrc &&\
         echo password ${{ secrets.ARTIFACTORY_TOKEN }} >> ~/.netrc &&\
         chmod og-rw ~/.netrc &&\
-        cd /workspaces && ./docs/generate_sphinx_doc.sh &&\
+        cd /workspaces && ./tools/docs/generate_sphinx_doc.sh &&\
         rm ~/.netrc"
     
     - name: Setup Python

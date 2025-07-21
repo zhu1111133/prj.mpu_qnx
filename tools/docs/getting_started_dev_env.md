@@ -17,7 +17,7 @@
 NOTE: Make sure .devcontainer is initialized successfully.
 
     ```bash
-    bash docs/generate_sphinx_doc.sh
+    bash ./tools/docs/generate_sphinx_doc.sh
     ```
 
 - Any error while building .devcontainer, please do run following to install required packages

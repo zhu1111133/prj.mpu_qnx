@@ -34,7 +34,7 @@ from das_metamodel.needs import REQ as requirement
 
 # path config
 mcu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
-build_path = Path(f"{mcu_repo}/docs/build/")
+build_path = Path(f"{mcu_repo}/tools/docs/build/")
 sys.path.append(mcu_repo)
 metamodel_path = build_path / "metamodel"
 ontology_path = metamodel_path / "ontologies"
@@ -82,7 +82,7 @@ exclude_patterns = multi_glob(
 
 # -- Options for HTML output ---------------------------------------------------------------------------------
 
-html_theme = "sphinx_book_theme"  # other options see docs/config/themes.py
+html_theme = "sphinx_book_theme"  # other options see tools/docs/source/config/themes.py
 html_theme_options = theme_options(html_theme)
 html_static_path = ["docs/assets/"]
 html_js_files = ["versioning.js"]  # activate our custom version selector
@@ -111,7 +111,7 @@ extensions = [
 ]
 
 # Plantuml
-plantuml = "java -Djava.awt.headless=true -jar "+mcu_repo+ "/docs/plantuml/plantuml-mit-1.2025.0.jar"
+plantuml = "java -Djava.awt.headless=true -jar "+mcu_repo+ "docs/plantuml/plantuml-mit-1.2025.0.jar"
 plantuml_output_format = "svg"
 
 # Myst

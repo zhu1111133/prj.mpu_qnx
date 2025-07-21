@@ -18,13 +18,13 @@ if [ -z "$BUILD_DIR" ]; then
     BUILD_DIR=.build/html
 fi
 
-SPHINX_DOC_PATH=$REPO_ROOT/docs
+SPHINX_DOC_PATH=$REPO_ROOT/tools/docs
 
 echo "Changing directory to $SPHINX_DOC_PATH"
 cd $SPHINX_DOC_PATH
 
 echo "Invoking doc gen script."
-SPHINX_DOC_PATH=$REPO_ROOT/docs/source
+SPHINX_DOC_PATH=$REPO_ROOT/tools/docs/source
 
 echo "Starting Sphinx documentation generation process..."
 cd $REPO_ROOT
