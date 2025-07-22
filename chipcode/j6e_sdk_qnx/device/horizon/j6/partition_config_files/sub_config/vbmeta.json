@@ -29,7 +29,7 @@
 	},
 	"vbmeta_midtrim": {
 		"components":[],
-		"depends": ["boot", "system", "basesystem", "bsw", "asw", "sys_param", "firmware"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "bsw_a", "asw_a", "sys_param_a", "firmware_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],
