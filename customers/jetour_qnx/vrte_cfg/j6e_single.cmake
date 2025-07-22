@@ -140,7 +140,8 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
     set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
-    set(SOMEIP_SOMEIP_CFG_FILE_PRP "someip_proc_exe_someip_gateway__prp_class1_SWCL_flatcfg.bin")
+    #set(SOMEIP_SOMEIP_CFG_FILE_PRP "someip_proc_exe_someip_gateway__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
+    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${VRTE_SDK_ROOT}/dummy_bins/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin") # Dummy bins remove once project related is configured
 
     # SAF
     set(PHM_CFG_FILE_PRP "${FLATCFG_DIR}/phm__${SWCL2_NAME}_flatcfg.bin")
@@ -164,6 +165,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(NM_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/nm__FlexibleSafety_flatcfg.bin")
     set(COMCLIENT_NM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_nm__${SWCL2_NAME}_flatcfg.bin")
     set(LOG_NM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_nm__${SWCL2_NAME}_flatcfg.bin")
+
     ################################################################ PRP ##################################################
 
 
@@ -232,7 +234,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         ${COM_CFG_FILE_PRP}
         ${LOG_SOMEIP_CFG_FILE_PRP}
         ${COMCLIENT_SOMEIP_CFG_FILE_PRP}
-        ${SOMEIP_SOMEIP_CFG_FILE_PRP}
+        ${SOMEIP_SOMEIP_CFG_FILE_PRP} # need to set project related when someip is configured 
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/rb-com/etc/ecu-cfg"
         OPTIONAL
     )
