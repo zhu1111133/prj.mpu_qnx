@@ -108,7 +108,7 @@ platform_build()
                     ret=$?
                 fi
             else
-            $HR_TOP_DIR/build.sh docker allwithvrte
+            $HR_TOP_DIR/build.sh docker all
                 ret=$?
                 if [ $ret -eq 0 ] && $BUILD_HR_OTAPKG; then
                     echo "Build ota pkg $BUILD_HR_OTAPKG"
