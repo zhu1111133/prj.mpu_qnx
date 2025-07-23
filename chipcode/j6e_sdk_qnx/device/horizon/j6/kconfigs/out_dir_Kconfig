@@ -85,6 +85,31 @@ config DEPLOY_APPSDK_DIR
 	string "AppSDK middle output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/AppSDK"
 
+config DEPLOY_ASW_DIR
+	string
+	string "asw output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/asw"
+
+config DEPLOY_BSW_DIR
+	string
+	string "bsw output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/opt"
+
+config DEPLOY_FIRMWARE_DIR
+	string
+	string "firmware output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/firmware"
+
+config DEPLOY_LOG_DIR
+	string
+	string "log output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/log"
+
+config DEPLOY_SYS_PARAM_DIR
+	string
+	string "sys_param output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/sys_param"
+
 config TARGET_PRODUCT_DIR
 	string
 	string "final output dir" if ADVANCE
