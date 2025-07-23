@@ -1,9 +1,0 @@
-STATE=experimental
-INSTALLDIR=aarch64le/usr/lib/
-INSTALLNAME=libdma-j6e-mdmaS.a
-NAME=libdma-j6e-mdmaS.a
-USER=builder
-HOST=docker-n6
-DATE=2025/01/23-08:07:14-EST
-TAGID=BSP_horizon-hobotj6x_be-800_1010323_8
-DESCRIPTION=DMA engine driver

@@ -431,8 +431,6 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 	adma = (sdhci_adma64_t *)( (uintptr_t)adma - desc_sz );
 	adma->attr |= SDHCI_ADMA2_END;
 
-	__cpu_membarrier();
-
 	sdhci_out32( sdhc->base + SDHCI_ADMA_ADDRL, (uint32_t)(sdhc->admap + cfg->bmstr_xlat) );
 	if( ( sdhc->flags & SF_USE_ADMA64 ) ) {
 		sdhci_out32( sdhc->base + SDHCI_ADMA_ADDRH, (uint32_t)((sdhc->admap + cfg->bmstr_xlat) >> 32) );
@@ -924,15 +922,6 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 	}
 
 	if( hc->signal_voltage == signal_voltage ) {
-		if( signal_voltage == SIGNAL_VOLTAGE_3_3 ) {
-			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 3.3V", __FUNCTION__ );
-		}
-		else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
-			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 1.8V", __FUNCTION__ );
-		}
-		else {
-		    sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already: %u, return EOK", __FUNCTION__, signal_voltage );
-		}
 		return( EOK );
 	}
 
@@ -943,7 +932,6 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: switch 3.3V failure", __FUNCTION__ );
 			return( EIO );
 		}
-		sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 3.3V OK", __FUNCTION__ );
 	}
 	else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
 			// disable clock
@@ -969,7 +957,6 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 					// If DAT[3:0] level is 1111b, then the switch succeeded
 				if( ( ( sdhci_in32( base + SDHCI_PSTATE ) & SDHCI_PSTATE_DLSL_MSK ) == SDHCI_PSTATE_DLSL_MSK ) || (hc->flags & HC_FLAG_DEV_MMC) ) {
 					hc->signal_voltage = signal_voltage;
-					sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 1.8V OK", __FUNCTION__ );
 					return( EOK );
 				}
 			}
@@ -1100,7 +1087,6 @@ static int sdhci_tune( sdio_hc_t *hc, const uint32_t op )
 	if( status || ( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) ) {
 		hctl2 &= ~( SDHCI_HCTL2_TUNED_CLK | SDHCI_HCTL2_EXEC_TUNING );
 		sdhci_out16( base + SDHCI_HCTL2, hctl2 );
-		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tuning failure (%d 0x%x)", __FUNCTION__, status, hctl2 );
 		status = EIO;
 	}
 

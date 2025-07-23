@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright (c) 2007,2008,2024, BlackBerry Limited. All rights reserved.
+ * Copyright 2007, 2008, QNX Software Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -18,6 +18,7 @@
  * http://licensing.qnx.com/license-guide/ for other information.
  * $
  */
+
 /*
  *  dcmd_sim_sdmmc.h   Non-portable low-level devctl definitions
  *
@@ -78,7 +79,6 @@ typedef struct _sdmmc_card_register {
 #define SDMMC_REG_TYPE_CSD		0x01
 #define SDMMC_REG_TYPE_EXT_CSD	0x02
 #define SDMMC_REG_TYPE_SCR		0x03
-#define SDMMC_REG_TYPE_SDS		0x04
 #define SDMMC_CARD_TYPE_UNKNOWN	0x0
 #define SDMMC_CARD_TYPE_MMC		0x1
 #define SDMMC_CARD_TYPE_SD		0x2

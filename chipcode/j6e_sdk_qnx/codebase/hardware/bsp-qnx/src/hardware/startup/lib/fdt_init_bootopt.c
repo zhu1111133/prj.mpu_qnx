@@ -58,6 +58,9 @@ fdt_init_bootopt(void) {
 
     fdt_size = fdt_totalsize(fdt_paddr);
 
+	kprintf("fdt_paddr:0x%l\n", fdt_paddr);
+	kprintf("fdt_size: 0x%l\n", fdt_size);
+
     if (fdt_check_header((void*)fdt_paddr) || (fdt_size == 0)) {
         /*
          * If there is wrong fdt header found in the given fdt contents,

@@ -29,5 +29,5 @@
  */
 uint32_t aarch64_cpuspeed(void)
 {
-    return 2000;    // 2GHz
+    return 1800;    // 2GHz
 }

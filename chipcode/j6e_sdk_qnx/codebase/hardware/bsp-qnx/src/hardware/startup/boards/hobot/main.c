@@ -20,9 +20,10 @@
  * http://licensing.qnx.com/license-guide/ for other information.
  * $
  */
-
 #include "startup.h"
 #include "board.h"
+#include "hobot_startup.h"
+char *hobot_machine_string;
 
 /*
  * main()
@@ -40,7 +41,7 @@
 int main(const int argc, char **const argv, const char **const envv) {
     const struct callout_slot callouts[] = {
         {
-            .offset  = offsetof(struct callout_entry, reboot),
+            .offset  = (unsigned int)offsetof(struct callout_entry, reboot),
             .callout = &reboot_psci_smc
         },
     };
@@ -64,19 +65,23 @@ int main(const int argc, char **const argv, const char **const envv) {
     uint32_t options = 0;
     uint32_t  wdt_timeout = HORIZON_WDT_USE_DEFAULT;
 
-    add_callout_array(callouts, sizeof(callouts));
+    add_callout_array(callouts, (unsigned int)sizeof(callouts));
+    init_board_early();
 
     /*
      * Initialize debugging output
      */
-    select_debug(debug_devices_uart, sizeof(debug_devices_uart));
-
+    select_debug(debug_devices_uart, (unsigned int)sizeof(debug_devices_uart));
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS] ## violation reason SYSSW_V_4.7_01
     while ((opt = getopt(argc, argv, COMMON_OPTIONS_STRING "W:")) != -1) {
         switch (opt) {
-            case 'W':
+            case (int)'W':
                 options |= HORIZON_WDT_ENABLE;
                 if (optarg != NULL) {
                     /* unit is ms, mimum is 5ms */
+                    //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS] ## violation reason SYSSW_V_22.9_01
+                    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS] ## violation reason SYSSW_V_22.8_01
+                    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS]  ## violation reason SYSSW_V_4.7_01
                     wdt_timeout = (uint32_t)strtoul(optarg, &optarg, 0);
                 }
                 break;
@@ -106,15 +111,15 @@ int main(const int argc, char **const argv, const char **const envv) {
      * Initialize SMP
      */
     init_smp();
-    if (shdr->flags1 & STARTUP_HDR_FLAGS1_VIRTUAL) {
+    if (shdr->flags1 & (uint32_t)STARTUP_HDR_FLAGS1_VIRTUAL) {
+        board_mmu_enable();
         init_mmu();
     }
 
     init_intrinfo();
     init_qtime();
-    init_cacheattr();
+    //init_cacheattr();
     init_cpuinfo();
-    init_hwinfo();
 
     add_typed_string(_CS_MACHINE, HOBOT_BOARD_NAME);
 
@@ -124,12 +129,13 @@ int main(const int argc, char **const argv, const char **const envv) {
      * before transferring control to the next program.
      */
     init_system_private();
+    board_mmu_disable();
 
     /*
      * This is handy for debugging a new version of the startup program.
      * Commenting this line out will save a great deal of code.
      */
-    print_syspage();
+    //print_syspage();
 
     return 0;
 }

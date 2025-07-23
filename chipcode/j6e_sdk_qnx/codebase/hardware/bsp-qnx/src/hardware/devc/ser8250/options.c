@@ -26,6 +26,7 @@ options(const int argc, char *argv[]) {
 	int opt, i, enabled_cnt = 0, numports = 0;
 	unsigned fifo_tx = DEFAULT_TX_FIFO_SIZE; /* Default TX FIFO size */
 	unsigned fifo_rx = DEFAULT_RX_TRIG_LVL;  /* Default RX FIFO trigger level */
+	unsigned dma_channel = DEFAULT_NOT_USE_DMA;
 	DEV_8250 *device_list[MAX_DEVICES];
 	static TTYINIT devinit = {
         .port = 0,
@@ -57,7 +58,7 @@ options(const int argc, char *argv[]) {
 
 	while(optind < argc) {
 		/* Process dash options. */
-		while((opt = getopt(argc, argv, IO_CHAR_SERIAL_OPTIONS "t:T:")) != -1) {
+		while((opt = getopt(argc, argv, IO_CHAR_SERIAL_OPTIONS "t:T:D:")) != -1) {
 			switch(ttc(TTC_SET_OPTION, &devinit, opt)) {
 			case 't':
 				fifo_rx = (unsigned)strtoul(optarg, NULL, 0);
@@ -81,6 +82,9 @@ options(const int argc, char *argv[]) {
 				devinit.fifo &= 0x0000000F;
 				devinit.fifo |= (fifo_tx << DEV_TX_FIFO_SHIFT);
 				break;
+			case 'D':
+				dma_channel = (unsigned)strtoul(optarg, NULL, 0);
+				devinit.reserved2 = dma_channel + 1;
 			default:
 				/* the other options has parsed by ttc function */
 				break;

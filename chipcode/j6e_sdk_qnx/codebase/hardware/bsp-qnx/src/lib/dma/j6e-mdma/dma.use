@@ -1,6 +1,0 @@
-j6e-mdma - MDMA Controller driver for the j6e platform
-
-Seed resource before use the lib
-resource_seed dma=dwc-mdma,0,3
-
-

@@ -45,6 +45,9 @@ CCFLAGS_gcc_qcc = -O2 -Wc,-fomit-frame-pointer
 CCFLAGS_$(BUILDENV) = -DBUILDENV_$(BUILDENV)
 CCFLAGS += $(CCFLAGS_$(COMPILER_TYPE)_$(COMPILER_DRIVER)) $(CCFLAG_$(PADDR_SIZE)) $(CCFLAGS_$(BUILDENV))
 
+# DEFINES += -DUSE_above4G
+# DEFINES += -DENABLE_QNX_SMMU
+CCFLAGS += $(DEFINES)
 # Manually add __ssp_fail to the linker's undefined symbol list so that we link to the implementation of __ssp_fail in libstartup.a
 # rather than the one in libc.a
 LDFLAGS_gcc_qcc = -Wl,-Map,$@.map -Wl,--undefined=__ssp_fail

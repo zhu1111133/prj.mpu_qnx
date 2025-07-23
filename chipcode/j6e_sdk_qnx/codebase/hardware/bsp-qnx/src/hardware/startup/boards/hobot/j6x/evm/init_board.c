@@ -25,106 +25,46 @@
  * init_board.c
  *  Board specific configuration
  */
+#include <string.h>
 #include "startup.h"
 #include "board.h"
+#include "aarch64/hobot_j6b.h"
 
-#define ARRAY_SIZE(x)                   (sizeof(x) / sizeof((x)[0]))
 
-#ifdef  HOBOT_RESERVE_RAM
-struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE] = {
-    {.paddr = 0xA0000000, .size = 0x00100000, .name = "configure_region"},
-    {.paddr = 0xA0100000, .size = 0x01000000, .name = "atf_region"},
-    {.paddr = 0xA1100000, .size = 0x00F00000, .name = "spl"},
-    {.paddr = 0xA2000000, .size = 0x08000000, .name = "optee_region"},
-    {.paddr = 0xAB000000, .size = 0x00100000, .name = "acore_cfg"},
-    {.paddr = 0xAB200000, .size = 0x00200000, .name = "uboot"},
-    {.paddr = 0xB0000000, .size = 0x04000000, .name = "dsp0_ddr_reserved"},
-    {.paddr = 0xC0000000, .size = 0x02600000, .name = "pcie0"},
-    {.paddr = 0xC4000000, .size = 0x02600000, .name = "pcie1"},
-    {.paddr = 0xC6800000, .size = 0x00100000, .name = "hsm_log"},
-    {.paddr = 0x9A000000, .size = 0x06000000, .name = "bpu_region"},
-#if 0
-    {.paddr = 0x82000000, .size = 0x00200000, .name = "dtb"},
-    {.paddr = 0x400000000, .size = 0x80000000, .name = "ion_reserved"},
-    {.paddr = 0x800000000, .size = 0x80000000, .name = "ion_carveout"},
-    {.paddr = 0xC80000000, .size = 0x20000000, .name = "ion_cma"}
-#endif
-    {.paddr = 0, .size = 0, .name = NULL}
-};
-#endif
-
-static inline void set_pinctrl_func_reg(const uint32_t val, const uintptr_t addr)
+static int hb_ddr_bank_get(struct mem_region *ram_region)
 {
-    out32(addr, val << FUNC_SHIFT);
+	uint32_t i = 0;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
+
+	if (ram_region == NULL) {
+		return -1;
+	}
+
+	for (i = 0; i < MAX_RAM_REGIONS; i++) {
+		if (boot_flags_p->ddr_bank[i].size == 0UL)
+			break;
+
+		ram_region[i].paddr = boot_flags_p->ddr_bank[i].start;
+		ram_region[i].size  = boot_flags_p->ddr_bank[i].size;
+		strcpy(ram_region[i].name, "ram_bank");
+	}
+
+	return 0;
 }
 
-static inline void set_pinctrl_ctrl_reg(const uint32_t st, const uint32_t pu, const uint32_t pd, const uint32_t ie, const uint32_t ds, const uintptr_t addr)
+//coverity[HIS_VOCF:SUPPRESS]## violation reason SYSSW_V_VOCF_04
+void init_board_early()
 {
-    const uint32_t val = (ds << DS_SHIFT) | (ie << IE_SHIFT) | (pd << PD_SHIFT) | (pu << PU_SHIFT) | (st << ST_SHIFT);
-
-    out32(addr, val);
-}
-
-static void mmc_pinmux_init(void)
-{
-    struct pinreg const sdemmc_pins[] = {
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_CLK_FUNC, .pconf_addr = SD_CLK_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_CMD_FUNC, .pconf_addr = SD_CMD_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA0_FUNC, .pconf_addr = SD_DATA0_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA1_FUNC, .pconf_addr = SD_DATA1_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA2_FUNC, .pconf_addr = SD_DATA2_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA3_FUNC, .pconf_addr = SD_DATA3_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA4_FUNC, .pconf_addr = SD_DATA4_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA5_FUNC, .pconf_addr = SD_DATA5_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA6_FUNC, .pconf_addr = SD_DATA6_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA7_FUNC, .pconf_addr = SD_DATA7_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = OFF, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SD_DATA_STRB_FUNC, .pconf_addr = SD_DATA_STRB_CTRL},
-    };
-
-    struct pinreg const sdemmc_rst_pin[] = {
-       {.func =FUNC_3, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = EMMC_PERI_RSTO_FUNC, .pconf_addr = EMMC_PERI_RSTO_CTRL},
-    };
-
-    for (uint32_t i = 0; i < ARRAY_SIZE(sdemmc_pins); i++) {
-        set_pinctrl_func_reg(sdemmc_pins[i].func, sdemmc_pins[i].pmux_addr);
-        set_pinctrl_ctrl_reg(sdemmc_pins[i].st, sdemmc_pins[i].pu, sdemmc_pins[i].pd,
-            sdemmc_pins[i].ie, sdemmc_pins[i].ds, sdemmc_pins[i].pconf_addr);
-    }
-
-    out32(SD_POWER_MODE_ADDR, POWER_MODE_1_V_8);
-
-    for (uint32_t i = 0; i < ARRAY_SIZE(sdemmc_rst_pin); i++) {
-        set_pinctrl_func_reg(sdemmc_rst_pin[i].func, (sdemmc_rst_pin[i].pmux_addr));
-        set_pinctrl_ctrl_reg(sdemmc_rst_pin[i].st, sdemmc_rst_pin[i].pu, sdemmc_rst_pin[i].pd,
-            sdemmc_rst_pin[i].ie, sdemmc_rst_pin[i].ds, sdemmc_rst_pin[i].pconf_addr);
-    }
-}
-
-static void spi_pinmux_init(void)
-{
-    struct pinreg const spi_pins[] = {
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI0_CSN0_FUNC, .pconf_addr = SPI0_CSN0_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI0_CSN1_FUNC, .pconf_addr = SPI0_CSN1_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI0_MOSI_FUNC, .pconf_addr = SPI0_MOSI_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SPI0_MISO_FUNC, .pconf_addr = SPI0_MISO_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI0_SCLK_FUNC, .pconf_addr = SPI0_SCLK_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI1_CSN0_FUNC, .pconf_addr = SPI1_CSN0_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI1_CSN1_FUNC, .pconf_addr = SPI1_CSN1_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI1_MOSI_FUNC, .pconf_addr = SPI1_MOSI_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = ON, .ds = DS_8, .pmux_addr = SPI1_MISO_FUNC, .pconf_addr = SPI1_MISO_CTRL},
-        {.func = FUNC_0, .st = OFF, .pu = ON, .pd = OFF, .ie = OFF, .ds = DS_8, .pmux_addr = SPI1_SCLK_FUNC, .pconf_addr = SPI1_SCLK_CTRL},
-    };
-
-    for (uint32_t i = 0; i < ARRAY_SIZE(spi_pins); i++) {
-        set_pinctrl_func_reg(spi_pins[i].func, spi_pins[i].pmux_addr);
-        set_pinctrl_ctrl_reg(spi_pins[i].st, spi_pins[i].pu, spi_pins[i].pd,
-            spi_pins[i].ie, spi_pins[i].ds, spi_pins[i].pconf_addr);
-    }
+    ram_rgns[0].paddr = HBT_SDRAM0_BASE;
+    ram_rgns[0].size = HBT_SDRAM0_SIZE;
+    strncpy(ram_rgns[0].name, "ram0", MEM_REGION_NAME_SIZE);
+    // ram_rgns[1].paddr = HBT_SDRAM1_BASE;
+    // ram_rgns[1].size = HBT_SDRAM1_SIZE;
+    // strncpy(ram_rgns[1].name, "ram1", MEM_REGION_NAME_SIZE);
+	hobot_machine_string = "hobot_j6b_fpga";
 }
 
 void init_board(void)
 {
-    mmc_pinmux_init();
-    spi_pinmux_init();
-
 }

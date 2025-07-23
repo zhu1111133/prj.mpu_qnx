@@ -108,12 +108,12 @@ static int hobot_phy_write_phy_reg(const uintptr_t base, const uint8_t addr, con
 static int hobot_phy_init(const sdio_hc_t * const hc)
 {
     struct hobot_phy_cfg const phycfg[] = {
-        { .reg = SDHCI_HOBOT_PHY_DLY_SD_DEFAULT, .val = 1 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_SDR,   .val = 15 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_DDR,   .val = 25 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_STROBE,     .val = 18 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_SDCLK,      .val = 53 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_HSMMC,      .val = 31 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_SD_DEFAULT, .val = 0 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_SDR,   .val = 3 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_DDR,   .val = 1 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_STROBE,     .val = 22 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_SDCLK,      .val = 0 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_HSMMC,      .val = 28 },
     };
 
     sdhci_hc_t  const *sdhc;
@@ -271,7 +271,8 @@ static int hobot_init(sdio_hc_t *hc)
     hc->clk_max = 200000000;
     hc->clk_min = hc->clk_max / SDHCI_CLK_MAX_DIV_SPEC_VER_3;
 
-    hc->caps |= HC_CAP_HS200 | HC_CAP_HS400 | HC_CAP_HS400ES;
+//    hc->caps |= HC_CAP_HS200 | HC_CAP_HS400 | HC_CAP_HS400ES;
+    hc->caps &= ~HC_CAP_DDR50; /* use HS for stable */
     hc->caps &= ~HC_CAP_CD_INTR;
 
     hobot_phy_init(hc);

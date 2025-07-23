@@ -47,9 +47,18 @@ cache_sizes(unsigned csel, unsigned *nsets, unsigned *assoc, unsigned *lsize)
 {
 	aa64_sr_wr32(csselr_el1, csel);
 	isb();
+#if 0
 	unsigned const ccsidr = aa64_sr_rd32(ccsidr_el1);
 	*nsets = ((ccsidr >> 13) & 0x7fff) + 1;
 	*assoc = ((ccsidr >> 3) & 0x3ff) + 1;
+#else
+	//https://developer.arm.com/documentation/ddi0601/2025-03/AArch64-Registers/CCSIDR-EL1--Current-Cache-Size-ID-Register
+	//TODO: add compatibility wo FEAT_CCIDX
+	unsigned long const ccsidr = aa64_sr_rd64(ccsidr_el1);
+	kprintf("ccsidr:%v\n", ccsidr);
+	*nsets = ((ccsidr >> 32) & 0xffffff) + 1;
+	*assoc = ((ccsidr >> 3) & 0x1fffff) + 1;
+#endif
 	*lsize = 1 << ((ccsidr & 7) + 4);
 }
 
@@ -187,6 +196,7 @@ init_one_cpuinfo(unsigned cpunum)
 		cpu->speed = cpu_freq / 1000000;
 	} else {
 		cpu->speed = aarch64_cpuspeed();
+		cpu_freq = cpu->speed * 1000 * 1000;
 	}
 
 	if (debug_flag) {

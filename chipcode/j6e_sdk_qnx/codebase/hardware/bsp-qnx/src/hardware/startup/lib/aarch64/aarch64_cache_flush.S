@@ -30,7 +30,6 @@
 	.align	2
 
 	.global aarch64_cache_flush
-
 aarch64_cache_flush:
 	mrs		x0, clidr_el1
 	and		w3, w0, #0x07000000
@@ -49,12 +48,12 @@ loop1:
 	mrs		x1, ccsidr_el1
 	and		w2, w1, #7
 	add		w2, w2, #4
-	ubfx	w4, w1, #3, #10
+	ubfx	w4, w1, #3, #21
 	clz		w5, w4
 	lsl		w9, w4, w5
 	lsl		w16, w8, w5
 loop2:
-	ubfx	w7, w1, #13, #15
+	ubfx	x7, x1, #32, #24
 	lsl		w7, w7, w2
 	lsl		w17, w8, w2
 loop3:

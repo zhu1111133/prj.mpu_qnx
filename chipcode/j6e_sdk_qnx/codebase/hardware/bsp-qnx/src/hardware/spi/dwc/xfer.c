@@ -43,7 +43,7 @@ static void dw_device_reset(const dw_spi_t *const spi)
  *
  *  Sets the bit corresponding to slv to 1.
  */
-static int32_t dw_spi_select_slave(const dw_spi_t *const spi, const int slv)
+int32_t dw_spi_select_slave(const dw_spi_t *const spi, const int slv)
 {
     /* check if spi busy */
     if (dw_spi_busy(spi)) {
@@ -63,7 +63,7 @@ static int32_t dw_spi_select_slave(const dw_spi_t *const spi, const int slv)
  *
  *  @return            EOK --success otherwise fail.
  */
-static int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uint32_t tnbytes, const uint32_t rnbytes)
+int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uint32_t tnbytes, const uint32_t rnbytes)
 {
     static const uint32_t dscales[] = {0, 0, 1, 2, 2};
 
@@ -153,6 +153,10 @@ int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, cons
     const spi_cfg_t *const  cfg = &spi_dev->devinfo.cfg;
     int                     status = EOK;
 
+#ifdef  DW_DMA
+    spi->dma_active = false;
+#endif
+
     /* Module busy */
     if (dw_spi_busy(spi) == true) {
         spi_slogf(_SLOG_ERROR, "%s: Controller is busy", __func__);
@@ -168,8 +172,14 @@ int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, cons
         return status;
     }
 
+    /* Disable DMA transaction on SPI when non-DMA and DMA co-exits */
+    dw_write32(spi, DW_SPI_DMACR, 0);
+
     /* Enable FIFO Interrupts and SPI */
     dw_device_reset(spi);
+
+    /* Cancel SPI select slave */
+    dw_write32(spi, DW_SPI_SER, 0UL);
 
     /* Prefill transmit FIFO */
     spi_slogf(_SLOG_DEBUG1, "%s: Starting prefill transmit FIFO", __func__);

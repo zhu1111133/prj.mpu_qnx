@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright (c) 2007,2008,2024, BlackBerry Limited. All rights reserved.
+ * Copyright 2007, 2008, QNX Software Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -586,6 +586,5 @@ extern int sdio_pci_detach_device( sdio_hc_t *hc );
 
 // libc
 extern uint64_t _syspage_time( clockid_t clock_id );
-// card.c 
-extern int sd_app_sd_status( sdio_dev_t * const dev, uint32_t * const sds );
+
 #endif

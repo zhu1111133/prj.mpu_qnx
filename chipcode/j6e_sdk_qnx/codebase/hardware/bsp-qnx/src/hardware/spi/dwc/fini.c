@@ -33,6 +33,11 @@ void dw_fini(void *const hdl)
     dw_spi_t  *const spi = hdl;
     dw_spi_enable(spi, DW_SPI_DISABLE);
 
+#ifdef DW_DMA
+    /* Clean up DMA */
+    dw_spi_fini_dma(spi);
+#endif
+
     /* Reset interrupt status */
     dw_read32(spi, DW_SPI_TXOICR);
     dw_read32(spi, DW_SPI_RXOICR);

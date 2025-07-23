@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2013, 2023, BlackBerry Limited.
  * Copyright (c) 2016, Freescale Semiconductor, Inc.
- * Copyright 2017-2022, 2024 NXP
+ * Copyright (c) 2017-2022, NXP.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -368,9 +368,7 @@ static int imx_sdhcx_intr_event(sdio_hc_t *const hc)
         sdio_hc_event(hc, HC_EV_CD);
     }
 
-    pthread_mutex_lock(&hc->mutex);
     cmd = hc->wspc.cmd;
-    pthread_mutex_unlock(&hc->mutex);
     if (cmd == NULL) {
         return (EOK);
     }

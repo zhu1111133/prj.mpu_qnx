@@ -20,6 +20,8 @@
 #ifndef _DW_VARIANT_H_
 #define _DW_VARIANT_H_
 
+#define DW_DMA
+
 #include <dwc/dwc-spi.h>
 
 #define DW_SPI_MIN_FIFO_LENGTH                  (8)               // Min FIFO depth for designware SPI device

@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright (c) 2007,2008,2024, BlackBerry Limited. All rights reserved.
+ * Copyright 2007, 2008, QNX Software Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -23,8 +23,8 @@
 #include <atomic.h>
 #include <string.h>
 #include <malloc.h>
+
 #include <internal.h>
-#include <gulliver.h>
 
 static int _sdio_synchronize( struct sdio_device * const device, int const io, int const ncmds )
 {
@@ -775,23 +775,4 @@ int sdio_connect( sdio_connect_parm_t * const parm, struct sdio_connection **con
 	memcpy( &sdio_ctrl.connect_parm, parm, sizeof( sdio_connect_parm_t ) );
 
 	return( _sdio_connect( parm, connection ) );
-}
-int sdio_app_read_status( struct sdio_device* const device, uint32_t *rsp )
-{
-	int				status;
-	int				idx;
-	status = _sdio_synchronize( device, !0, 1 );
-	if( status != EOK ) {
-		return( status );
-	}
-
-	status = sd_app_sd_status( device->dev, rsp );
-
-	for( idx = 0; idx < 16; idx++ ) {
-		rsp[idx] = ENDIAN_BE32( rsp[idx] );
-	}
-
-	_sdio_synchronize( device, !0, -1 );
-
-	return( status );
 }

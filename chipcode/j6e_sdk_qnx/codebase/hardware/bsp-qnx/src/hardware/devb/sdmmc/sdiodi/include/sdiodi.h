@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright (c) 2007, 2008, 2024, BlackBerry Limited. All rights reserved.
+ * Copyright 2007, 2008, QNX Software Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -458,7 +458,6 @@ extern int				sdio_mmc_gen_man( struct sdio_device *device, uint8_t op, void *bu
 extern int				sdio_hc_info( const struct sdio_device *device, sdio_hc_info_t *info );
 extern int				sdio_dev_info( const struct sdio_device *device, sdio_dev_info_t *info );
 extern int				sdio_retune( struct sdio_device *device );
-extern int				sdio_app_read_status( struct sdio_device* const device, _Uint32t *rsp );
 #define SDIO_CACHE_DISABLE	0
 #define SDIO_CACHE_ENABLE	1
 #define SDIO_CACHE_FLUSH	2

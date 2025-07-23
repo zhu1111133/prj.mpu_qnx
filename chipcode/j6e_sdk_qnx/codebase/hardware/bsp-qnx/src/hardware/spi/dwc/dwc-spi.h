@@ -35,8 +35,15 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 #include <hw/inout.h>
+#define dma_addr_t _dma_addr_t
+#include "osal.h"
+#undef dma_addr_t
 #include <hw/io-spi.h>
 
+#undef  _SLOG_DEBUG1
+#define _SLOG_DEBUG1                             8                // excessive details for debugging
+#undef  _SLOG_DEBUG2
+#define _SLOG_DEBUG2                             8                // excessive details for debugging
 #define _SLOG_DEBUG3                             8                // excessive details for debugging
 
 /* Default Macros */
@@ -45,6 +52,7 @@
 #define DW_SCK_DIV_MIN                          (0x2)
 #define DW_SCK_DIV_MAX                          (0xffff)
 #define SPI_DFS_DEFAULT                         (8)               // Default spi data frame size
+#define CHANNEL_ID_MAX                          (0xffffffffu)
 
 #define DW_NBIT_ROUNDER                         (7)
 
@@ -58,6 +66,7 @@
 
 /* Synopsys DW SSI component versions (FourCC sequence) */
 #define DW_HSSI_102A                            (0x3130322AU)
+#define DW_SPI_PRIORITY                         (0)
 
 //*****************************************************************************************
 // Register Values
@@ -172,6 +181,18 @@
 #define SPI_INTR_CONTINUE                       (1)
 #define SPI_INTR_ERR                            (2)
 
+/* Bit fields in DMACR */
+#define DW_SPI_DMA_RDMAE                        (1u << 0)
+#define DW_SPI_DMA_TDMAE                        (1u << 1)
+
+typedef struct {
+    dma_functions_t     dma_funcs;
+    dma_attach_flags    dma_flags;
+    void                *rx_ch_handle;
+    void                *tx_ch_handle;
+    uint32_t            rx_channel;
+    uint32_t            tx_channel;
+} dw_dma_t;
 
 typedef struct
 {
@@ -199,6 +220,14 @@ typedef struct
     uint32_t        cs_max;                                       // Chip select max
     bool            sste;                                         // Slave select toggle enable
     uint32_t        fifo_len;                                     // Length of the receive fifo
+#ifdef  DW_DMA
+    bool            dma_active;
+    dw_dma_t        dma;
+#endif
+    struct dentry   *debugfs;                                     // Debug sys fs
+    uint32_t module_id;
+    osal_spinlock_t spi_stl_spinlock;
+    bool enable_stl;
 } dw_spi_t;
 
 static inline uint32_t dw_read32(const dw_spi_t *const spi, const uint32_t offset)
@@ -222,6 +251,8 @@ void    dw_write_fifo(const dw_spi_t *const spi, const uint32_t len);
 bool    dw_spi_busy(const dw_spi_t *const spi);
 void    dw_spi_enable(const  dw_spi_t *const spi, const uint32_t enable_value);
 int32_t dw_spi_deselect_slave(const dw_spi_t *const spi);
+int32_t dw_spi_select_slave(const dw_spi_t *const spi, const int slv);
+int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uint32_t tnbytes, const uint32_t rnbytes);
 
 /* Function interface for io-spi */
 void dw_fini(void *const hdl);
@@ -229,4 +260,13 @@ void dw_drvinfo(const void *const hdl, spi_drvinfo_t *info);
 void dw_devinfo(const void *const hdl, const spi_dev_t *const spi_dev, spi_devinfo_t *const info);
 int  dw_setcfg(const void *const hdl, spi_dev_t *spi_dev, const spi_cfg_t *const cfg);
 int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, const uint32_t tnbytes, const uint32_t rnbytes);
+
+#ifdef  DW_DMA
+int dw_spi_init_dma(dw_spi_t *spi);
+void dw_spi_fini_dma(dw_spi_t *spi);
+int dw_spi_dmaxfer(void *const hdl, spi_dev_t *spi_dev, dma_addr_t *addr, const uint32_t tnbytes, const uint32_t rnbytes);
+int dw_spi_dma_allocbuf(void *const hdl, dma_addr_t *addr, const uint32_t len);
+int dw_spi_dma_freebuf(void *const hdl, dma_addr_t *addr);
+#endif
+
 #endif /* _DW_SPI_H_ */

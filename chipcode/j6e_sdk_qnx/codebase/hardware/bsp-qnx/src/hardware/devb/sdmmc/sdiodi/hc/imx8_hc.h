@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2013, 2023, BlackBerry Limited.
  * Copyright (c) 2016, Freescale Semiconductor, Inc.
- * Copyright 2017, 2019-2021 NXP
+ * Copyright (c) 2017, 2019-2021, NXP.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in

@@ -19,11 +19,18 @@
  */
 
 #include <dwc_variant.h>
+#include "spi-dw-stl.h"
+#include "hobot_diag.h"
+#include "pinctrl-client.h"
+
+extern int32_t dw_spi_debugfs_init(dw_spi_t *dws);
 
 enum {
     OPTION_CS_MAX,
     OPTION_SSTE,
     OPTION_LOOPBACK,
+    OPTION_RX_CHANNEL,
+    OPTION_TX_CHANNEL,
     NUM_OPTIONS
 };
 
@@ -105,6 +112,10 @@ static int dw_process_args(dw_spi_t *spi, char *options)
         [OPTION_CS_MAX]             = "cs_max",             /* Chip select max */
         [OPTION_SSTE]               = "sste",               /* Slave select Toggle enable */
         [OPTION_LOOPBACK]           = "loopback",           /* Loopback interface for testing */
+#ifdef  DW_DMA
+        [OPTION_RX_CHANNEL]         = "dma_rx_chan",        /* Receive channel ID for DMA */
+        [OPTION_TX_CHANNEL]         = "dma_tx_chan",        /* Transmit channel ID for DMA */
+#endif
         [NUM_OPTIONS]               = NULL
     };
 
@@ -146,6 +157,14 @@ static int dw_process_args(dw_spi_t *spi, char *options)
             case OPTION_LOOPBACK:
                 spi->loopback = true; /* Enable loopback mode, used for testing */
                 break;
+#ifdef  DW_DMA
+            case OPTION_RX_CHANNEL:
+                spi->dma.rx_channel = (uint32_t)strtoul(value, NULL, 0);
+                break;
+            case OPTION_TX_CHANNEL:
+                spi->dma.tx_channel = (uint32_t)strtoul(value, NULL, 0);
+                break;
+#endif
             default:
                 spi_slogf(_SLOG_ERROR, "%s: wrong option", __func__);
                 return EINVAL;
@@ -206,6 +225,23 @@ static int dw_init_device(dw_spi_t *const spi)
     /* get fifo size */
     spi->fifo_len = dw_spi_get_fifo_len(spi);
 
+#ifdef  DW_DMA
+    if (bus->funcs->dma_xfer != NULL) {
+        /* check valid dma threshold */
+        if (spi->bus->dma_thld > spi->fifo_len) {
+            spi_slogf(_SLOG_WARNING, "%s: SPI DMA threshold %d is greater than fifo len %d on bus.", __func__, spi->bus->dma_thld, spi->fifo_len);
+            spi->bus->dma_thld = (uint8_t)(spi->fifo_len / SPI_FIFO_LEN_DIV);
+            spi_slogf(_SLOG_INFO, "%s: SPI DMA threshold will be configured as %d on bus.", __func__, spi->bus->dma_thld);
+        }
+
+        /* Init DMA */
+        status = dw_spi_init_dma(spi);
+        if (status != EOK) {
+            spi_slogf(_SLOG_ERROR, "%s: dw_spi_init_dma failed", __func__);
+        }
+    }
+#endif
+
     /* Attach SPI interrupt */
     status = dw_attach_intr(spi);
     if (status != EOK) {
@@ -213,6 +249,44 @@ static int dw_init_device(dw_spi_t *const spi)
     }
 
     return status;
+}
+
+int
+hobot_spi_parse_devicetree(dw_spi_t *spi)
+{
+    int ret = 0;
+    struct device_node *dev_node = NULL;
+    struct resource res;
+    ret = libfdt_init_once();
+    if (ret) {
+        spi_slogf(_SLOG_ERROR, "libfdt_init_once error: %d", ret);
+        return -1;
+    }
+
+    while ((dev_node = of_find_compatible_node(dev_node, NULL, "hobot,hb-dw-spi")) != NULL) {
+        ret = of_address_to_resource(dev_node, 0, &res);
+        if (ret) {
+            spi_slogf(_SLOG_ERROR, "of_address_to_resource error: %d", ret);
+            return -1;
+        }
+        if (res.start == spi->pbase) {
+            spi_slogf(_SLOG_DEBUG1, "find spi-0x%x dts node", res.start);
+            ret = of_property_read_u32(dev_node, "module-id", &spi->module_id);
+            if (ret) {
+                spi_slogf(_SLOG_ERROR, "of_property_read_u32 error: %d", ret);
+                return -1;
+            }
+            ret = devm_pinctrl_set(dev_node->index, "default");
+            if (ret < 0) {
+                spi_slogf(_SLOG_ERROR, "devm_pinctrl_set error: %d", ret);
+                return -1;
+            }
+            spi_slogf(_SLOG_DEBUG1, "set spi-0x%x pinctrl successed", res.start);
+            return 0;
+        }
+    }
+
+    return -1;
 }
 
 /**
@@ -261,6 +335,10 @@ int spi_init(spi_bus_t *bus)
     spi->map_size          = SPI0_SIZE;
     spi->cs_max            = SPI_CS_MAX_DEF;
     spi->sste              = false;
+#ifdef  DW_DMA
+    spi->dma.rx_channel    = CHANNEL_ID_MAX;
+    spi->dma.tx_channel    = CHANNEL_ID_MAX;
+#endif
 
     /* Process args, override the defaults */
     if (bus->bs != NULL) {
@@ -271,6 +349,14 @@ int spi_init(spi_bus_t *bus)
             return status;
         }
     }
+
+#ifdef  DW_DMA
+    if ((spi->dma.tx_channel != CHANNEL_ID_MAX) && (spi->dma.rx_channel != CHANNEL_ID_MAX)) {
+        bus->funcs->dma_xfer        = dw_spi_dmaxfer;
+        bus->funcs->dma_allocbuf    = dw_spi_dma_allocbuf;
+        bus->funcs->dma_freebuf     = dw_spi_dma_freebuf;
+    }
+#endif
 
     /* Check the device interrupt number */
     if (spi->bus->irq <= 0) {
@@ -309,6 +395,12 @@ int spi_init(spi_bus_t *bus)
 
     /* Save driver structure to drvhdl */
     bus->drvhdl = spi;
+
+    (void)hobot_spi_parse_devicetree(spi);
+
+    (void)dw_spi_debugfs_init(spi);
+
+    (void)hobot_spi_stl_init(spi);
 
     return status;
 }

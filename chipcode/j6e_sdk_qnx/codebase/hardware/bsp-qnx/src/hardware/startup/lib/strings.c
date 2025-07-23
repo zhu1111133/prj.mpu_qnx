@@ -53,7 +53,12 @@ del_typed_string(int type_index) {
 	i = find_typed_string(type_index);
 	if(i < 0) return(0);
 	j = i + sizeof(uint32_t);
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstringop-overread"
 	j += strlen(&p[j]) + 1;
+#pragma GCC diagnostic pop
+
 	j = ROUND(j, sizeof(uint32_t));
 	end = find_typed_string(_CS_NONE);
 	while(j < end) {

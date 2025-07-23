@@ -1,9 +1,0 @@
-j6e-pdma - pDMA Controller driver for the j6e platform
-
-Seed resource before use the lib
-resource_seed dma=dwc-pdma,0,27
-
-could set dma IST thread priorty by init options(const char *options),example:
-init("priority=50")
-
-

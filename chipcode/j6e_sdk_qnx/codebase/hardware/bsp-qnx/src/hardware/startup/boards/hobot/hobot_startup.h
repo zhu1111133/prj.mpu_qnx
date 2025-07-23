@@ -34,4 +34,7 @@ void init_raminfo(void);
 void init_intrinfo(void);
 void init_hwinfo(void);
 
+extern char *hobot_machine_string;
+extern void init_board_early(void);
+
 #endif //__HOBOT_STARTUP_H_INCLUDED

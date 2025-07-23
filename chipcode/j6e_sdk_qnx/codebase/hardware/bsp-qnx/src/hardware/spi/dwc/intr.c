@@ -19,6 +19,7 @@
  */
 
 #include <dwc_variant.h>
+#include "hobot_diag.h"
 
 /**
  *  @brief             Read SPI FIFO for 8 bit per word mode.
@@ -184,6 +185,13 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 
     /* Get interrupt status */
     const uint32_t value = dw_read32(spi, DW_SPI_SR);
+#ifdef IRQMISMATCH_CHECK
+    const uint32_t status = dw_read32(spi, DW_SPI_ISR);
+
+    if (status == 0) {
+        diag_send_event_software(spi->module_id, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+    }
+#endif
 
     // Check Interrupt valid
     if ((value & DW_SPI_SR_TX_ERR) != 0) {
@@ -254,9 +262,12 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 int dw_wait(dw_spi_t *const spi)
 {
     struct timespec     timeout;
-    const uint64_t      ns_timeout = spi->xtime_us * 50 * 1000UL;    /* timeout in ns. 50 times for transation time */
+    const uint64_t      ns_timeout = spi->xtime_us * 1000 * 1000UL;    /* timeout in ns. 1000 times for transation time */
     spi_bus_t *const    bus = spi->bus;
     int                 status;
+#ifdef DW_DMA
+    dw_dma_t *const     dma = &spi->dma;
+#endif
 
     nsec2timespec(&timeout, clock_gettime_mon_ns() + ns_timeout);
 
@@ -268,25 +279,59 @@ int dw_wait(dw_spi_t *const spi)
         if (status == -1) {
             spi_slogf(_SLOG_ERROR, "%s: sem_timedwait_monotonic failed: %s", __func__, strerror(errno));
             status = errno;
+#ifdef DW_DMA
+            if (spi->dma_active) {
+                dma->dma_funcs.xfer_abort(dma->rx_ch_handle);
+                dma->dma_funcs.xfer_abort(dma->tx_ch_handle);
+            }
+#endif
             break;
         } else {
-            spi_slogf(_SLOG_DEBUG3, "%s: Processing interrupts", __func__);
-            /* Received SPI interrupt event */
-            status = dw_process_interrupts(spi);
-            InterruptUnmask(spi->bus->irq, spi->iid);
+#ifdef DW_DMA
+            if (spi->dma_active) {
+                spi_slogf(_SLOG_DEBUG2, "%s: DMA xfer is done", __func__);
 
-            if (status == SPI_INTR_CONTINUE) {
-                spi_slogf(_SLOG_DEBUG3, "%s: SPI transfer continue ...", __func__);
-            } else if (status == SPI_INTR_DONE) {
-                /* Transfer is completed */
-                spi_slogf(_SLOG_DEBUG2, "%s: SPI transfer is completed", __func__);
-                status = EOK;
+                spi->rlen = spi->xlen - dma->dma_funcs.bytes_left(dma->rx_ch_handle);
+
+                /* xfer_complete is used by some DMA lib to clear INT flags.
+                 * It returns EOK on success, -1 on failure. Errors are logged in DMA lib.
+                 * */
+                status = dma->dma_funcs.xfer_complete(dma->rx_ch_handle);
+                if (status == -1) {
+                    spi_slogf(_SLOG_ERROR, "%s: RX xfer_complete with an error", __func__);
+                    status = EIO;
+                    break;
+                }
+
+                status = dma->dma_funcs.xfer_complete(dma->tx_ch_handle);
+                if (status == -1) {
+                    spi_slogf(_SLOG_ERROR, "%s: TX xfer_complete with an error", __func__);
+                    status = EIO;
+                    break;
+                }
                 break;
-            } else {
-                /* Transfer failed */
-                spi_slogf(_SLOG_ERROR, "%s: SPI transfer failed", __func__);
-                status = EIO;
-                break;
+            }
+            else
+#endif
+            {
+                spi_slogf(_SLOG_DEBUG3, "%s: Processing interrupts", __func__);
+                /* Received SPI interrupt event */
+                status = dw_process_interrupts(spi);
+                InterruptUnmask(spi->bus->irq, spi->iid);
+
+                if (status == SPI_INTR_CONTINUE) {
+                    spi_slogf(_SLOG_DEBUG3, "%s: SPI transfer continue ...", __func__);
+                } else if (status == SPI_INTR_DONE) {
+                    /* Transfer is completed */
+                    spi_slogf(_SLOG_DEBUG2, "%s: SPI transfer is completed", __func__);
+                    status = EOK;
+                    break;
+                } else {
+                    /* Transfer failed */
+                    spi_slogf(_SLOG_ERROR, "%s: SPI transfer failed", __func__);
+                    status = EIO;
+                    break;
+                }
             }
         }
     }

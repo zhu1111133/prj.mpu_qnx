@@ -1,5 +1,0 @@
-j6e-mdma.o: \
- /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-mdma/j6e-mdma.c \
- /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/public/hw/dma.h \
- /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-mdma/j6e-mdma.h \
- /builds/workspace/BSP_horizon-hobotj6x_be-800/code/lib/dma/j6e-mdma/slogf.h

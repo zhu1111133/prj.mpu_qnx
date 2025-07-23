@@ -1,6 +1,6 @@
 /*
  * $QNXLicenseC:
- * Copyright (c) 2014,2024, BlackBerry Limited. All rights reserved.
+ * Copyright 2014, QNX Software Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"). You
  * may not reproduce, modify or distribute this software except in
@@ -2351,7 +2351,6 @@ int sdmmc_card_register_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	int						len;
 	uint8_t					*dptr;
 	uint8_t					data[512];
-	uint32_t				data_sds[16];
 
 	ext		= (SIM_SDMMC_EXT *)hba->ext;
 	cr		= ccb->cam_devctl_data;
@@ -2401,20 +2400,6 @@ int sdmmc_card_register_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 				}
 				else {
 					memcpy( dptr, sdio_get_raw_scr( ext->device ), min( len, SD_SCR_SIZE ) );
-				}
-				break;
-
-			case SDMMC_REG_TYPE_SDS:
-				if( ext->instance.ident.dtype != DEV_TYPE_SD ) {
-					ccb->cam_devctl_status	= ENOTSUP;
-				}
-				else {
-					if( sdio_app_read_status( ext->device,data_sds) == EOK ) {
-						memcpy( dptr, data_sds, min( len, sizeof(data_sds) ) );
-					}
-					else {
-						ccb->cam_devctl_status	= EIO;
-					}
 				}
 				break;
 
