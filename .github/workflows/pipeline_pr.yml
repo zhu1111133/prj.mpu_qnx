@@ -1,0 +1,16 @@
+name: 🔀 Pipeline (PullRequest)
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions: write-all
+
+jobs:
+
+  docs:
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit
