@@ -20,7 +20,7 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/dx-docker-stable-local/sofa-base:2025.08.26.183417-slim"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/docs-as-code:2025-06-25.051403-base"
       ref:
         type: string
         required: false

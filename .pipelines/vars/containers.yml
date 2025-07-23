@@ -1,10 +1,3 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
-# The reproduction, distribution and utilization of this file as well
-# as the communication of its contents to others without express
-# authorization is prohibited. Offenders will be held liable for the
-# payment of damages. All rights reserved in the event of the grant of
-# a patent, utility model or design.
-
 # Copyright (C) 2024 Robert Bosch GmbH.
 # The reproduction, distribution and utilization of this file
 # as well as the communication of its contents to others without
@@ -14,4 +7,4 @@
 
 variables:
   - name: buildContainer
-    value: "artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/mpu:2025-07-28.063730-base"
+    value: "artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/docs-as-code:2025-06-25.051403-base"
