@@ -1,0 +1,105 @@
+{
+    // Place your sphinx-needs-basics workspace snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body
+    // Pay attention that Sphinx-needs snippet directives + attributes are aligned with infomodel + warning checks
+    // in folder /tools/documentation/src/sphinx_pace/needs/*.py
+    //
+    // Resources for snippet documentation:
+    //
+    // Code snippet syntax: https://macromates.com/manual/en/snippets
+    // VSCode documentation on code snippets: https://code.visualstudio.com/docs/editor/userdefinedsnippets
+    //
+    // description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope
+    // is left empty or omitted, the snippet gets applied to all languages. The prefix is what is
+    // used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+    // $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders.
+    // Placeholders with the same ids are connected.
+    // Example:
+    // "Print to console": {
+    // 	"scope": "javascript,typescript",
+    // 	"prefix": "log",
+    // 	"body": [
+    // 		"console.log('$1');",
+    // 		"$2"
+    // 	],
+    // 	"description": "Log output to console"
+    // }
+    // Variant Management:
+    // For variant tagging use cases please check the next file:
+    // docs/developer/process_lib/product_engineering/variant_management/index.rst
+    "Software Requirements": {
+        "scope": "restructuredtext",
+        "prefix": [
+            "req-sw"
+        ],
+        "body": [
+            ".. req-sw:: ${1:<REQUIREMENT TITLE>}",
+            "    :id: REQ_SW_${2:<TEXT>}_$RANDOM",
+            "    :da_safety_integrity:  ${3|<SELECT>,QM,ASIL_A,ASIL_B,ASIL_C,ASIL_D|}",
+            "    :derives: REQ_SYS_${4:<ID>}",
+            "    :da_general_comment: ${5:<TEXT>}",
+            "    :da_safety_relevance: ${6|<SELECT>,FUSA, FUSA_FFI, NO, SEE_COMMENT, SOTIF|}",
+            "    :da_security_relevance: ${7|<SELECT>,Yes, No|}",
+            "    :da_status: ${8|<SELECT>,Agreed, Draft, N/A, Negotiate, Obsolete, Rejected, Submitted|}",
+            "    :da_verification_criteria: ${9:<TEXT>}",
+            "    :da_cfr_index: ${10|<SELECT>,High, Low|}",
+            "    :tags: ${11:<TEXT>}",
+            "    :da_safety_comment: ${12:<TEXT>}",
+            "    :da_test_platform: ${13|<SELECT>,ADAS_HiL, ADAS_SiL, BSW_HoL, BSW_SoL, CLARA_HiL, Debugger_HoL, Debugger_SoL, Portal Robot, Recompute_PoL, Recompute_SoL, Replay_HoL, Review, SystemHIL_CANoe , VIVA, Vehicle, Video_HoL, Video_PiL|}",
+            "    :da_ticket: ${14:<TEXT>}",
+            "    :da_feature_name: ${15:<TEXT>}",
+            "    :da_variation_point: ${16:<TEXT>}",
+            "",
+            "   ${17:<REQUIREMENT TEXT. Use structured natural language, formulate complete but concise, be consistent.>}\n",
+            "   .. note:: ${18:<(OPTIONAL) INFORMATIVE REMARKS>}"
+        ],
+        "description": "Software Requirements Sphinx-Needs Directive"
+    },
+    "Software Test": {
+        "scope": "cpp",
+        "prefix": [
+            "test-case"
+        ],
+        "body": [
+            "/// \\@rst",
+            "/// .. test-case:: ${1:<TEST SPECIFICATION TITLE>}",
+            "///    :id: TEST_CASE_${2:<ID>}",
+            "///    :instruction: ${3:<TEXT>}",
+            "///    :expected_result: ${4:<TEXT>}",
+            "///    :da_feature_name: ${5:<TEXT>}",
+            "///    :da_safety_integrity: ${6|<SELECT>,ASIL A, ASIL B, ASIL C, ASIL D, QM|}",
+            "///    :da_safety_relevance: ${7|<SELECT>,FUSA, FUSA_FFI, NO, SEE_COMMENT, SOTIF|}",
+            "///    :da_test_platform: ${8|<SELECT>,ADAS_HiL, ADAS_SiL, BSW_HoL, BSW_SoL, CLARA_HiL, Debugger_HoL, Debugger_SoL, Portal Robot, Recompute_PoL, Recompute_SoL, Replay_HoL, Review, SystemHIL_CANoe , VIVA, Vehicle, Video_HoL, Video_PiL|}",
+            "///    :test_regression: ${9|<SELECT>,CAT2, CAT3, CAT4, CAT5, Engineering Drop, Failsafe, Nightly, Nightly + PR, No regression, Pull Request, Weekly|}",
+            "///    :precondition: ${10:<TEXT>}",
+            "///    :test_design_technique: ${11|<SELECT>,Boundary value analysis, Cause-effect graphing, Classification tree technique, Combinatorial testing, Condition testing, Decision table testing, Decision testing, Equivalence partitioning, Error guessing, Metamorphic testing, Modified condition/decision testing, Multiple condition testing, Other, Random testing , Requirements-based testing, State transition testing, Statement testing, Syntax testing, Use-case testing|}",
+            "///    :test_input: ${12:<TEXT>}",
+            "///    :test_level: ${13|<SELECT>,Software Integration test level, Software integration test level, Software qualification test level, Software unit test level, System integration test level, System qualification test level, System test level validation, Validation test level|}",
+            "///    :verifies: REQ_SW_${14:<ID>}",
+            "///    :da_status: ${15|<SELECT>,Approved, In design, In review, Not yet started|}",
+            "///    :duration: ${16:<TEXT>}",
+            "///    :test_category: ${17:<TEXT>}",
+            "///    :postcondition: ${18:<TEXT>}",
+            "///    :automation: ${19|<SELECT>,Automated testing, Manual testing|}",
+            "///    :test_env: ${20:<TEXT>}",
+            "///    :test_data: ${21:<TEXT>}",
+            "///    :test_specification: ${22:<TEXT>}",
+            "///    :test_outcome: ${23:<TEXT>}",
+            "///    :tags: ${24:<TEXT>}",
+            "///    :da_variation_point: ${25:<TEXT>}",
+            "///",
+            "///    **Test Design**\n///",
+            "///    ${26:Describe the test design (only if test-design element is not used)}\n///",
+            "///    **Pre-Conditions**\n///",
+            "///    ${27:State all necessary pre-conditions to perform this test.}\n///",
+            "///    **Test Steps**\n///",
+            "///    ${28:Describe and number the test steps.}\n///",
+            "///    **Expected Results/Behaviour**\n///",
+            "///    ${29:Associate expected Results/Behaviour to test steps}.\n///",
+            "///    **Post-Conditions**\n///",
+            "///    ${30:Name relevant post conditions if applicable.}\n///",
+            "/// \\@endrst",
+            "$TM_SELECTED_TEXT"
+        ],
+        "description": "Template for Software Tests"
+    }
+}
