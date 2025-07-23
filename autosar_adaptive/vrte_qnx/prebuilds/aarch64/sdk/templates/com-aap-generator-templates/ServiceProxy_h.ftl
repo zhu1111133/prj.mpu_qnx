@@ -26,6 +26,9 @@ ${licenseHeader}
 #include "ara/com/ProxyMethod.hpp"
 </#if>
 
+<#-- This line is for status viewing purpose, till DDS is fully implemented -->
+// DDS VRTE-FS option (-dds) option is ${cliargs["dds_generation"]?string}
+
 <#list namespaceList as namespace>
 namespace ${namespace.symbol?lower_case} 
 {

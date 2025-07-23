@@ -1,7 +1,7 @@
 /**
  * \\file      typed_interface_serializer_util.h
  *
- * \\copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+ * \\copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
  *
  * \\authors   This file was generated with VRTE typed interface API Generator.
  *
@@ -85,7 +85,6 @@ public:
     }
 
     template<typename T, std::size_t N>
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Array may be larger than threshold, depending on the template parameters.", true);
     static size_t computeSerializedSize(const ara::core::Array<T, N>&) {
         static_assert((std::is_integral<T>::value == true) || (std::is_floating_point<T>::value == true), "T is integral or floating point");
         return sizeof(T) * N;
@@ -116,7 +115,6 @@ public:
     }
 
     template<typename T, std::size_t N>
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Array may be larger than threshold, depending on the template parameters.", true);
     static bool serialize(uint8_t* targetbuffer, size_t maxsize, const ara::core::Array<T, N>& object) {
         uint8_t* targetbuffer_end = targetbuffer + maxsize;
         T dummy {};

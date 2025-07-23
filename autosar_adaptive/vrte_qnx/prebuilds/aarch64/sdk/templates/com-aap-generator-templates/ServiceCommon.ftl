@@ -15,9 +15,6 @@ ${licenseHeader}
 #include ${im.include('"ara/com/types.h"')}
 #include ${im.include('"ara/runtime.h"')}
 #include ${im.include('"utils/HashFnv1a.hpp"')}
-<#if methods?has_content>
-#include ${im.include('"ara/com/exceptions.hpp"')}
-</#if>
 //------------------
 <#list im.includes as include>
 #include ${include}
@@ -41,14 +38,19 @@ ${licenseHeader}
 <#if knownErrorDomains?has_content>
 // Include directories for known error domains
   <#list knownErrorDomains as knownErrorDomain>
-<#--- Tested in ProxyAppError_CT.cpp AppErrorIncludes --->  
-#include "${knownErrorDomain.shortName?lower_case}_error_domain.hpp"
+    <#-- Construct the namespace path -->
+      <#assign errorDomainNamespacePath = "">
+      <#list knownErrorDomain.namespaces as namespace>
+        <#assign errorDomainNamespacePath = errorDomainNamespacePath + "${namespace.symbol?lower_case}/">
+      </#list>
+<#--- Tested in ProxyAppError_CT.cpp AppErrorIncludes --->
+#include "${errorDomainNamespacePath}${knownErrorDomain.shortName?lower_case}_error_domain.hpp"
   </#list>
 </#if>
 
 <#list namespaceList as namespace>
 namespace ${im.pushNameSpace(namespace)} {
-</#list> 
+</#list>
 
 <#if methods?has_content>
 /**
@@ -65,7 +67,7 @@ using Output${method.shortName} = void;
 	  <#else>
 using Output${method.shortName} = struct Output${method.shortName} {
 		<#list outArgs as args>
-	  ${im.cppTypeName(args.type)} ${args.shortName};
+	  ${im.cppTypeName(args.type)} ${args.shortName}{};
     </#list>
 	};
 	  </#if></#if>

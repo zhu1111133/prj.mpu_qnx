@@ -37,10 +37,8 @@ public:
     /** @brief Get the current subscription state. */
     SubscriberPublicState getSubscriptionState() const
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return getSubscriptionState(utils::NoLock{});
     }
 
@@ -59,11 +57,9 @@ public:
      */
     void unsubscribe()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         unsubscribe(utils::NoLock{});
     }
 
@@ -97,10 +93,8 @@ protected:
      */
     void subscribe()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         subscribe(utils::NoLock{});
     }
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.impl.SchemaValidation">
+   <property name="AppFunctionName" value="schema"/>
+   <property name="AppFunctionDescription" value="autosar schema validation"/>
+   <property name="AppFunctionDetailedDescription" value="vrte schema validation&lt;br&gt;&gt; vrte_fs -i /workspace/p123/compa.arxml -i /workspace/p123/compb.arxml schema"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.impl.SchemaValidation"/>
+   </service>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.impl.SchemaValidation"/>
+</scr:component>

@@ -1,18 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2021-2025 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
-//
-/// @file      SamplePtrE2E.hpp
-/// @brief     Class for Sample Pointers
-/// @copyright Robert Bosch GmbH 2021
-/// @author    mtk2abt
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 
 #ifndef SAMPLE_PTR_E2E_HPP
 #define SAMPLE_PTR_E2E_HPP
@@ -25,10 +20,9 @@ namespace e2e
 {
 /**
  * @brief SamplePtr class that is used in the someip serialize event receiver.
- * The purpose of this class is to hide the setting of Profile Check Status
- * from applications.
- * !!! Adding members to this class should be avoided as it could introduce
- * errors when moving objects. Members should be added to base class !!!
+ * The purpose of this class is to hide the setting of Profile Check Status from applications.
+ * !!! Adding members to this class should be avoided as it can introduce errors when moving objects. Members should be
+ * added to base class !!!
  */
 template<typename SampleType>
 class SamplePtrE2E : public ara::com::SamplePtr<SampleType>

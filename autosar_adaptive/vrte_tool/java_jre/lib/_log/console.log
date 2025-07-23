@@ -1,0 +1,9 @@
+INFO: vrteb 
+
+INFO: System info:
+IBM Semeru Runtime Open Edition 11.0.12+7
+Eclipse OpenJ9 VM openj9-0.27.0
+
+ERROR: No 'CMakeLists.txt' is available in the root folder of the project 
+'/home/uxn2kor/opt/VRTE/R25-04/Tools/java_jre/lib'
+Configure it manually by using '-s' option.

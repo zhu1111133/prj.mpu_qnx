@@ -1,0 +1,11 @@
+@STATEMACHINE | EV_ID_STATEMACHINE_ZERO | 0
+
+##################################################################################################################
+# Special events fro CEventLoop
+##################################################################################################################
+
+# Stop the event loop thread.
+@EVENT | EV_EVENT_THREAD_STOP   | EV_VERSION | EV_ALL | EV_LOGGING_OFF | EV_ID_STATEMACHINE_ZERO | 0xDEAD00000
+
+# Ignore any incoming events after this one.
+@EVENT | EV_EVENT_THREAD_IGNORE | EV_VERSION | EV_ALL | EV_LOGGING_OFF | EV_ID_STATEMACHINE_ZERO | 0xFEED00000

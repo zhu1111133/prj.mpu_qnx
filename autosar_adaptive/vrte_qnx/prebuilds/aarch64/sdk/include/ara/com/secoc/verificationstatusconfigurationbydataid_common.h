@@ -3,7 +3,7 @@
 /*
 **********************************************************************************************************************
 *
-* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved. 
+* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020-2025. All rights reserved. 
 * The reproduction, distribution and utilization of this document as well as the communication of its contents to 
 * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages. 
 * All rights reserved in the event of the grant of a patent, utility model or design. 
@@ -24,7 +24,6 @@
 #include "ara/com/types.h"
 #include "ara/runtime.h"
 #include "utils/HashFnv1a.hpp"
-#include "ara/com/exceptions.hpp"
 //------------------
 #include <cstdint>
 #include "ara/com/secoc/impl_type_overridestatus.h"

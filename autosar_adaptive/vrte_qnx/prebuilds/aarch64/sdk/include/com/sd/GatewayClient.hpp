@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
+// @copyright (c) 2022-2025 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -13,7 +13,7 @@
 #ifndef COM_SD_GATEWAYCLIENT_HPP
 #define COM_SD_GATEWAYCLIENT_HPP
 
-#include "Client.hpp"
+#include "PipcClient.hpp"
 #include "pipc/sd/Runtime.hpp"
 
 #include <cstdint>
@@ -34,16 +34,15 @@ namespace sd
  * From the ARA perspective it acts as a Client providing SD services,
  * from the PIPC perspective it acts as a User App.
  */
-class GatewayClient : public Client, public pipc::rte::IApp
+class GatewayClient : public PipcClient, public pipc::rte::IApp
 {
 public:
-    using BaseClass  = Client;
+    using BaseClass  = PipcClient;
     using ProviderId = pipc::session::ProviderId;
 
 public:
     /** @brief Constructor with registration at the Runtime. */
     GatewayClient(FindServiceDispatcher& findServiceDispatcher,
-                  NetworkBindingEnum binding,
                   const pipc::session::ProviderId& providerId,
                   pipc::transport::Port port,
                   pipc::rte::IRuntime& runtime = pipc::sd::Runtime::GetInstance());
@@ -51,36 +50,38 @@ public:
     /**
      * @brief Do an unregistration at the pipc runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    void doUnregistration();
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    void doUnregistration() override;
 
     /**
      * @brief Register a skeleton.
      *
-     * @param versionedServiceId
-     * @param versionedInstanceId
+     * @param instance
      * @return Result<void> Whether the registration was successful.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    Result<void> registerSkeleton(VersionedServiceId versionedServiceId, VersionedInstanceId versionedInstanceId);
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    Result<void> registerSkeleton(const com::config::ProvidedInstance& instance) override;
 
+    void unregisterSkeleton(const com::config::ProvidedInstance& instance) override;
     /**
      * @brief Register a proxy.
      *
      * @remark Stub for future implementations
      *
-     * @param versionedServiceId
-     * @param versionedInstanceId
+     * @param RequiredInstance
      * @return Result<void> Whether the registration was successful.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    Result<void> registerProxy(VersionedServiceId versionedServiceId, VersionedInstanceId versionedInstanceId);
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    Result<void> registerProxy(const com::config::RequiredInstance& instance) override;
+
+     /**
+     * @brief Start offering a service.
+     */
+    void offerService(const com::config::ProvidedInstance& instance) override;
+    /**
+     * @brief Stop offering a service.
+     */
+    void stopOfferService(const com::config::ProvidedInstance& instance) override;
 
     /**
      * @brief Request FindService with an RequiredVersionedInstanceIdContainer.
@@ -89,26 +90,33 @@ public:
      * @param requiredInstanceIds
      * @return Result<ServiceHandleContainer> Returned service handles.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    Result<ServiceHandleContainer> findService(VersionedServiceId versionedServiceId,
-                                               const RequiredVersionedInstanceIdContainer& requiredInstanceIds);
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    Result<ServiceHandleContainer> findService(const com::config::RequiredInstance& instance) override;
+
+    Result<ServiceHandleContainer> findService(const ara::com::InstanceIdentifierContainer& instanceIdentifiers,
+                                              const char* interfaceName) override;
 
     /**
      * @brief Request StartFindService with an RequiredVersionedInstanceIdContainer.
      *
      * @param findServiceHandler
-     * @param versionedServiceId
-     * @param requiredInstanceIds
+     * @param RequiredInstance
      * @return Result<FindServiceHandle> The received find service handle.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    Result<FindServiceId> startFindService(const FindServiceHandler& findServiceHandler,
-                                           VersionedServiceId versionedServiceId,
-                                           const RequiredVersionedInstanceIdContainer& requiredInstanceIds);
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    Result<FindServiceHandle> startFindService(const FindServiceHandler& findServiceHandler,
+                                          const com::config::RequiredInstance& instance) override;
+    
+    Result<FindServiceHandle> startFindService(const FindServiceHandler& findServiceHandler,
+                                          const ara::com::InstanceIdentifierContainer& instanceIdentifiers,
+                                          const char* interfaceName) override;
+
+    void stopFindService(FindServiceHandle findServiceHandle) override;
+
+    void sdSync() override;
+
+    Result<void> checkProxyGrant(const com::config::RequiredInstance& instance) override;
+
 
     /** @brief Overrides of the pipc::rte::IApp interface. */
     const ProviderId& getProviderId() override;
@@ -127,12 +135,26 @@ public:
 
 private:
     /**
+     * @brief Resolve a list of instance identifiers to a list of required SOME/IP service instances.
+     *
+     * Translates a list of instance identifiers to a list of required SOME/IP service instances.
+     *
+     * Returns an error if no instances were found or if any of the instance identifiers cannot be
+     * resolved to a valid required instance.
+     *
+     * @param instanceIdentifiers The list of instance identifiers.
+     * @param interfaceName The name of the interface.
+     * @return Result<SomeIpRequiredServiceInstanceContainer> List of required service instances or the error.
+     */
+    static Result<SomeIpRequiredServiceInstanceContainer> GetRequiredServiceInstances(
+        const ara::com::InstanceIdentifierContainer& instanceIdentifiers,
+        const char* interfaceName);
+
+    /**
      * @brief Do a registration at the pipc runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
-    void doRegistration();
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
+    void doRegistration() override;
 
     /**
      * @brief Wait until the connection to the SD Server is established.

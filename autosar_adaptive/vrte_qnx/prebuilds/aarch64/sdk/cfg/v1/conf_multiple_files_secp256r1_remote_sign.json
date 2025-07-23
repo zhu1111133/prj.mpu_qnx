@@ -1,0 +1,35 @@
+{
+    "container_format": "0x0306",
+    "artefacts": [
+        {
+            "value": "_tmp/artefact_1"
+        },
+        {
+            "value": "_tmp/artefact_2"
+        },
+        {
+            "value": "_tmp/artefact_3"
+        },
+        {
+            "value": "_tmp/artefact_4"
+        },
+        {
+            "value": "_tmp/artefact_5"
+        }
+    ],
+    "block_size": 6000,
+    "output": "_tmp/swpkg.bin",
+    "estimated_speed": 125,
+    "local_signature": "off",
+    "certificate_size": "606",
+    "hash_type": "SHA256",
+    "signature_type": "SECP256R1",
+    "swpkg_name": "auth_swp",
+    "arxml_dir": "_build/tests/VRTE_BT/v1/testdata/manifest/auth_swp_hashes_in_bit",
+    "dsl_scope": "upd",
+    "dsl": [
+        {
+            "value": "tests/VRTE_BT/dsls/upd.ecucfgdsl"
+        }
+    ]
+}

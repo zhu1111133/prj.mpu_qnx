@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -202,10 +202,11 @@ public:
         {
             auto subscriberIdx      = endpoint.idx(subscriber);
             bool callSubscribersCbk = deactivateSubscriber(subscriberIdx);
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_INFO() << "Deactivated subscriber " << static_cast<uint32_t>(subscriberIdx) << " due to disconnect";
-            // clang-format on
+            PIPC_LOG_INFO() << "Deactivated subscriber " << static_cast<uint32_t>(subscriberIdx)
+                            << " due to disconnect";
+
             if (hasSubscribersCbk_ && callSubscribersCbk)
             {
                 hasSubscribersCbk_(false);
@@ -239,10 +240,9 @@ public:
         {
             SubscriberMsg& subscriberMsg = pdu.payload();
             uint8_t msgIndex             = subscriberMsg.index();
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_DEBUG() << "PublisherPtmpLayer: Received a msg with id " << static_cast<size_t>(msgIndex);
-            // clang-format on
 
             SubscriberMsgs::Type type{static_cast<SubscriberMsgs::Type>(msgIndex)};
             switch (type)
@@ -269,10 +269,8 @@ public:
             }
             default:
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                PIPC_LOG_ERROR() << "PublisherPtmpLayer: Received invalid subscriber message." ;
-                // clang-format on
+                PIPC_LOG_ERROR() << "PublisherPtmpLayer: Received invalid subscriber message.";
                 returnCode = ReturnCode::kInvalidSubscriptionMsg;
                 break;
             }
@@ -292,9 +290,8 @@ public:
      * @remark
      * Data messages are only sent to subscribers, which are actively subscribed.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 13, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 13, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     template<typename TMsg,
              size_t NEndpoints,
              typename T0,
@@ -311,10 +308,8 @@ public:
     {
         if (EXPECT_UNLIKELY(!isOffering))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "PublisherPtmpLayer: Tried to send an event while not offering subscription.";
-            // clang-format on
             return ReturnCode::kServiceNotOffered;
         }
 
@@ -332,10 +327,8 @@ public:
                 auto ret = subscriberEntry->getEndpoint().sendDatagram(msg);
                 if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
                 {
-                    // clang-format off
                     // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                    PIPC_LOG_ERROR() << "Error sending to socket: " << ToString(ret) ;
-                    // clang-format on
+                    PIPC_LOG_ERROR() << "Error sending to socket: " << ToString(ret);
                 }
             }
             subscriberEntry++;
@@ -442,10 +435,8 @@ protected:
         auto ret = subscriber.send(msg);
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "PublisherPtmpLayer: Error during transmission! " << ToString(ret) ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "PublisherPtmpLayer: Error during transmission! " << ToString(ret);
         }
     }
 

@@ -3,9 +3,11 @@
 //-----------------------------------------------------------------------------
 // Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
 //=============================================================================
 //
 /// @file      include/bosch/vrte/stm/eh/eventhandlerproject.hpp
@@ -55,7 +57,7 @@ public:
     /// @param[in] f_persistency:   Reference to Persistency Handler
     CEventHandlerProject(pluginmanager::CIPluginManager&    f_pluginManager,
                          ecucfg::CIConfigManager&           f_configManager,
-                         CIEventNames&                      f_eventNames,
+                         const CIEventNames&                f_eventNames,
                          persistency::CIPersistencyHandler& f_persistency);
 
     /// @brief  Destructor

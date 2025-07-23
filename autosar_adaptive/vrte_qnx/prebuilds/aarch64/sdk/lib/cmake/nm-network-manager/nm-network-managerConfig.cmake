@@ -34,10 +34,11 @@ endmacro()
 ####################################################################################
 
 # Specify the path of the arxml file provided by nm-network-manager
-set_and_check(NM_NETWORK_MANAGER_ARXML_DIR "${PACKAGE_PREFIX_DIR}/share/arxml")
+set_and_check(NM_NETWORK_MANAGER_ARXML_DIR "${PACKAGE_PREFIX_DIR}/share/arxml/base")
 set(NM_NETWORK_MANAGER_ARXMLS
     "${NM_NETWORK_MANAGER_ARXML_DIR}/nm-aap-network-manager-network_state.hadl"
     "${NM_NETWORK_MANAGER_ARXML_DIR}/nm-aap-network-manager-network_state.arxml"
+    "${NM_NETWORK_MANAGER_ARXML_DIR}/Deployment.arxml"
 )
 
 # Provide the paths to our DSLs

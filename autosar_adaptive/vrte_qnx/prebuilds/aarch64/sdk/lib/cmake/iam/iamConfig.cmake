@@ -17,6 +17,9 @@
 # (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
 #  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
 
+# set version of the offered libs
+set(sec_aap_iam_VERSION "@PROJECT_VERSION@")
+
 # build the current directory path
 get_filename_component(IAM_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
 # build include directory path

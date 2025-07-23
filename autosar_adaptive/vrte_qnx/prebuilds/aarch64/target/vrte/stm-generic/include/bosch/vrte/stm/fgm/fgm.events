@@ -1,0 +1,12 @@
+@STATEMACHINE | FG_GENERIC_EVENT_ID | 14
+
+########################################################################################################
+# One event per possible state request
+########################################################################################################
+@EVENT | EV_FGM_SET_FG_STATE_SUCCESS                    | EV_VERSION | EV_FGM | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000000001
+@EVENT | EV_FGM_SET_FG_STATE_FAIL                       | EV_VERSION | EV_FGM | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000000002
+@EVENT | EV_FGM_SET_FG_STATE_INVALID                    | EV_VERSION | EV_FGM | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000000003
+# 21.11.2023 / Changed EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS from EV_FGM to EV_ALL because the FGM needs to
+#              evaluate this event on its own as well. Means this event is also sent back to the FGM for self evaluation.
+@EVENT | EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS | EV_VERSION | EV_ALL | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000000004
+@EVENT | EV_FGM_INITIAL_MACHINESTATE_TRANSITION_FAIL    | EV_VERSION | EV_FGM | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000000005

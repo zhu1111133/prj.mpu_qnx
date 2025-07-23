@@ -21,10 +21,11 @@
 #include "ucm/ipc/message.h"
 #include "ucm/ipc/lib/fun/string.h"
 
-// RULECHECKER_comment(1, 5, check_pragma_usage, "suppressed warnings from auto generated files", false);
+// RULECHECKER_comment(1, 6, check_pragma_usage, "suppressed warnings from auto generated files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wswitch-default"
+#pragma GCC diagnostic ignored "-Wmissing-braces"
 #include "pipc_sa/pimp/Socket.hpp"
 #pragma GCC diagnostic pop
 
@@ -47,7 +48,8 @@ constexpr unsigned long PIPC_MAXPAYLOAD = sizeof(Message);
 // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860: The value assigned to this variable is used.
 constexpr unsigned long PIPC_QUEUE_SIZE = 8UL;
 
-using PIPC_SOCKET = pipc_sa::pimp::Socket<PIPC_MAXPAYLOAD, PIPC_QUEUE_SIZE, true>;
+using PIPC_SOCKET =
+    pipc_sa::pimp::Socket<PIPC_MAXPAYLOAD, PIPC_QUEUE_SIZE, true>;
 
 /// @brief Helper class for pipc
 class Pipc
@@ -66,10 +68,11 @@ public:
     /// @param socket p-ipc socket
     /// @param name Name of the socket
     /// @param socket_mode Permissions for the socket
-    /// @return 
+    /// @return
     static pipc_sa::ReturnCode pipc_server_connect(PIPC_SOCKET& socket,
-                                    const lib::fun::string& name,
-                                    mode_t socket_mode) noexcept;
+                                                   const lib::fun::string& name,
+                                                   mode_t socket_mode) noexcept;
+
 private:
     /// @brief Set the ACL for the socket
     /// @param fd fd of the socket

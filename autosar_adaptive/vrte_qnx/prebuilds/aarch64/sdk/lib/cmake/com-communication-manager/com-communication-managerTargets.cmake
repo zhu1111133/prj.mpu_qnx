@@ -59,8 +59,9 @@ endif()
 add_library(COM::com-communication-manager SHARED IMPORTED)
 
 set_target_properties(COM::com-communication-manager PROPERTIES
+  INTERFACE_COMPILE_DEFINITIONS "PIPC_USE_ARA_DEPS=1"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/com;${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "Threads::Threads;\$<\$<PLATFORM_ID:Linux>:rt>;pipc::pipc"
+  INTERFACE_LINK_LIBRARIES "Threads::Threads;\$<\$<PLATFORM_ID:Linux>:rt>;pipc::pipc;vrte::crc"
 )
 
 if(CMAKE_VERSION VERSION_LESS 2.8.12)

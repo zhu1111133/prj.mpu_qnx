@@ -456,6 +456,7 @@ public:
 
     virtual ara::core::Result<void> Reset() noexcept = 0;
 
+    /// @traceid{SWS_CRYPT_EXT_00024}@tracestatus{draft}
     /// @brief Executes one-shot symmetric message en/decryption on the provided message (@c dataIn)
     /// using the SymmetricKey previously deployed by SetKey() and the optional initialization
     /// vector @c iv; then writes the processed data into dataOut. Returns the number of Bytes

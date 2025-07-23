@@ -117,7 +117,7 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/storage/</VALUE>
+                      <VALUE>/data</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <PROCESS-ARGUMENTS>
@@ -152,7 +152,7 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/storage/</VALUE>
+                      <VALUE>/data</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <PROCESS-ARGUMENTS>

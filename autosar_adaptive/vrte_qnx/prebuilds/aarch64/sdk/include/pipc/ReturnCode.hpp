@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -45,6 +45,7 @@ enum class ReturnCode : uint8_t
     kQueueEmpty,
     kQueueFull,
     // PIMP errors
+    kQueueAlmostFull,
     kQueueStateCorrupt,
     kQueuePayloadCorrupt,
     // Network layer errors
@@ -97,25 +98,26 @@ static inline const char* ToString(ReturnCode code)
                                     "OutOfMemory",               // 20
                                     "QueueEmpty",                // 21
                                     "QueueFull",                 // 22
-                                    "QueueStateCorrupt",         // 23
-                                    "QueuePayloadCorrupt",       // 24
-                                    "NetworkError",              // 25
-                                    "TransportError",            // 26
-                                    "PortInUse",                 // 27
-                                    "PortOutOfBounds",           // 28
-                                    "SessionError",              // 29
-                                    "NotConnected",              // 30
-                                    "ServiceNotOffered",         // 31
-                                    "AppError",                  // 32
-                                    "InvalidSubscriptionMsg",    // 33
-                                    "ExecutorAlreadyRegistered", // 34
-                                    "NoExecutorRegistered",      // 35
-                                    "SdInvalidInput",            // 36
-                                    "SdIamGrantDenied",          // 37
-                                    "SdRegistryFull",            // 38
-                                    "SdAlreadyRegistered",       // 39
-                                    "SdFailToAddPermission",     // 40
-                                    "PermissionArrayOverflow",   // 41
+                                    "QueueAlmostFull",           // 23
+                                    "QueueStateCorrupt",         // 24
+                                    "QueuePayloadCorrupt",       // 25
+                                    "NetworkError",              // 26
+                                    "TransportError",            // 27
+                                    "PortInUse",                 // 28
+                                    "PortOutOfBounds",           // 29
+                                    "SessionError",              // 30
+                                    "NotConnected",              // 31
+                                    "ServiceNotOffered",         // 32
+                                    "AppError",                  // 33
+                                    "InvalidSubscriptionMsg",    // 34
+                                    "ExecutorAlreadyRegistered", // 35
+                                    "NoExecutorRegistered",      // 36
+                                    "SdInvalidInput",            // 37
+                                    "SdIamGrantDenied",          // 38
+                                    "SdRegistryFull",            // 39
+                                    "SdAlreadyRegistered",       // 40
+                                    "SdFailToAddPermission",     // 41
+                                    "PermissionArrayOverflow",   // 42
                                     "UnknownCode"};
 
     constexpr size_t lastIdx = (sizeof(strings) / sizeof(const char*)) - 1U;

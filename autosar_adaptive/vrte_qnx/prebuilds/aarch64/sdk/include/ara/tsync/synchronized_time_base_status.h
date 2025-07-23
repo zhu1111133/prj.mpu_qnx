@@ -1,7 +1,7 @@
 // =============================================================================
 //  C O P Y R I G H T
 // -----------------------------------------------------------------------------
-// (c) [2021-2024] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+// (c) [2021-2025] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -27,7 +27,7 @@ class TsyncAccessMediator;
 
 /**
  * @brief Enumeration that is used to express the communication state of a time base.
- * @traceid{SWS_TS_01050}@tracestatus{valid}
+ * @traceid{SWS_TS_01050}
  */
 enum class SynchronizationStatus : std::uint32_t {
     /// @brief The TB is not synchronized until startup (inital state)
@@ -45,7 +45,7 @@ enum class SynchronizationStatus : std::uint32_t {
 
 /**
  * @brief Enumeration that is used to express the leap jump of a time base.
- * @traceid{SWS_TS_01051}@tracestatus{valid}
+ * @traceid{SWS_TS_01051}
  */
 enum class LeapJump : std::uint32_t {
     /// @brief No adjustment back or greater than a certain threshold has been made
@@ -60,7 +60,7 @@ enum class LeapJump : std::uint32_t {
 
 /**
  * @brief This class represents a snapshot of a time point including his states.
- * @traceid{SWS_TS_01052}@tracestatus{valid}
+ * @traceid{SWS_TS_01052}
  */
 class SynchronizedTimeBaseStatus final {
    public:
@@ -122,8 +122,6 @@ class SynchronizedTimeBaseStatus final {
     SynchronizedTimeBaseStatus& operator=(const SynchronizedTimeBaseStatus&) noexcept;
     /**
      * @brief Destructor of SynchronizedTimeBaseStatus
-     *
-     * @traceid{SWS_TS_01062}
      */
     ~SynchronizedTimeBaseStatus() = default;
 
@@ -131,10 +129,10 @@ class SynchronizedTimeBaseStatus final {
     friend class TsyncAccessMediator;
     SynchronizedTimeBaseStatus() noexcept;
 
-    SynchronizationStatus sync_status_;
-    LeapJump leap_jump_;
-    ara::tsync::Timestamp creation_time_;
-    ara::core::Span<const ara::core::Byte> user_data_;
+    SynchronizationStatus sync_status_{};
+    LeapJump leap_jump_{};
+    ara::tsync::Timestamp creation_time_{};
+    ara::core::Span<const ara::core::Byte> user_data_{};
 };
 
 } /* namespace tsync */

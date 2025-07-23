@@ -4,142 +4,186 @@
 <#assign fullInterfaceName><#list namespaceList as namespace>${namespace.symbol}.</#list>${name}</#assign>
 
 <#macro fulltype input><@compress single_line=true>
-    <#list input.namespaces as symbol>${symbol.symbol?lower_case}::</#list>${input.shortName}
+    ${im.cppTypeName(input)}
 </@compress></#macro>
 
-<#-- This is a helper macro to generate the serializer global variables -->
-<#macro generateSerializerGlobalVariables>
-<#if serializer??>
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-    <#if someipTransformationProps.sizeOfStringLengthField == 1>
-        <#assign sizeStringLengthField="1U">
-    <#elseif someipTransformationProps.sizeOfStringLengthField == 2>
-        <#assign sizeStringLengthField="2U">
-    <#elseif someipTransformationProps.sizeOfStringLengthField == 4 || someipTransformationProps.sizeOfStringLengthField == 0>
-        <#assign sizeStringLengthField="4U">
-    </#if>
-    
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-    <#if !someipTransformationProps.isSetSizeOfArrayLengthField()>
+<#-- Helper macro to declare component transformation props -->
+<#macro generateSerializerComponentVariables componentName transformationProps>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if !transformationProps.isSetSizeOfArrayLengthField()>
         <#assign sizeArrayLengthField="4U">
         <#assign sizeVectorLengthField="4U">
         <#assign sizeMapLengthField="4U">
-    <#elseif someipTransformationProps.sizeOfArrayLengthField == 0>
+    <#elseif transformationProps.sizeOfArrayLengthField == 0>
         <#assign sizeArrayLengthField="0U">
         <#assign sizeVectorLengthField="4U">
         <#assign sizeMapLengthField="4U">
-    <#elseif someipTransformationProps.sizeOfArrayLengthField == 1>
+    <#elseif transformationProps.sizeOfArrayLengthField == 1>
         <#assign sizeArrayLengthField="1U">
         <#assign sizeVectorLengthField="1U">
         <#assign sizeMapLengthField="1U">
-    <#elseif someipTransformationProps.sizeOfArrayLengthField == 2>
+    <#elseif transformationProps.sizeOfArrayLengthField == 2>
         <#assign sizeArrayLengthField="2U">
         <#assign sizeVectorLengthField="2U">
         <#assign sizeMapLengthField="2U">
-    <#elseif someipTransformationProps.sizeOfArrayLengthField == 4>
+    <#elseif transformationProps.sizeOfArrayLengthField == 4>
         <#assign sizeArrayLengthField="4U">
         <#assign sizeVectorLengthField="4U">
         <#assign sizeMapLengthField="4U">
     </#if>
-    
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-    <#if someipTransformationProps.sizeOfStructLengthField == 0>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if transformationProps.sizeOfStringLengthField == 1>
+        <#assign sizeStringLengthField="1U">
+    <#elseif transformationProps.sizeOfStringLengthField == 2>
+        <#assign sizeStringLengthField="2U">
+    <#elseif transformationProps.sizeOfStringLengthField == 4 || transformationProps.sizeOfStringLengthField == 0>
+        <#assign sizeStringLengthField="4U">
+    </#if>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if transformationProps.sizeOfStructLengthField == 0>
         <#assign sizeStructLengthField="0U">
-    <#elseif someipTransformationProps.sizeOfStructLengthField == 1>
+    <#elseif transformationProps.sizeOfStructLengthField == 1>
         <#assign sizeStructLengthField="1U">
-    <#elseif someipTransformationProps.sizeOfStructLengthField == 2>
+    <#elseif transformationProps.sizeOfStructLengthField == 2>
         <#assign sizeStructLengthField="2U">
-    <#elseif someipTransformationProps.sizeOfStructLengthField == 4>
+    <#elseif transformationProps.sizeOfStructLengthField == 4>
         <#assign sizeStructLengthField="4U">
     </#if>
-    
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-    <#if someipTransformationProps.sizeOfUnionLengthField == 1>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if transformationProps.sizeOfUnionLengthField == 1>
         <#assign sizeUnionLengthField="1U">
-    <#elseif someipTransformationProps.sizeOfUnionLengthField == 2>
+    <#elseif transformationProps.sizeOfUnionLengthField == 2>
         <#assign sizeUnionLengthField="2U">
-    <#elseif someipTransformationProps.sizeOfUnionLengthField == 4 || someipTransformationProps.sizeOfUnionLengthField == 0>
+    <#elseif transformationProps.sizeOfUnionLengthField == 4 || transformationProps.sizeOfUnionLengthField == 0>
         <#assign sizeUnionLengthField="4U">
     </#if>
-    
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-    <#if someipTransformationProps.sizeOfUnionTypeSelectorField == 1 || someipTransformationProps.sizeOfUnionTypeSelectorField == 0>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if transformationProps.sizeOfUnionTypeSelectorField == 1 || transformationProps.sizeOfUnionTypeSelectorField == 0>
         <#assign sizeUnionTypeSelectorField="1U">
-    <#elseif someipTransformationProps.sizeOfUnionTypeSelectorField == 2>
+    <#elseif transformationProps.sizeOfUnionTypeSelectorField == 2>
         <#assign sizeUnionTypeSelectorField="2U">
-    <#elseif someipTransformationProps.sizeOfUnionTypeSelectorField == 4>
+    <#elseif transformationProps.sizeOfUnionTypeSelectorField == 4>
         <#assign sizeUnionTypeSelectorField="4U">
     </#if>
-
     <#-- For implementation details and rationale, see the technical spec 'TPS_MANI_01186' (available in the AUTOSAR repository),
-         particularly section 3.18.3.2. Refer to this document before modifying the expression logic. -->
-    <#assign isDynamicLengthFieldSize = someipTransformationProps.isDynamicLengthFieldSize!false/>
-    
-<#else>
-    <#assign sizeStringLengthField="4U">
-    <#assign sizeArrayLengthField="4U">
-    <#assign sizeVectorLengthField="4U">
-    <#assign sizeMapLengthField="4U">
-    <#assign sizeStructLengthField="0U">
-    <#assign sizeUnionLengthField="4U">
-    <#assign sizeUnionTypeSelectorField="1U">
-    <#assign isDynamicLengthFieldSize=false />
-</#if>
-
-<#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
-<#if someipTransformationProps??>
-    <#if someipTransformationProps.byteOrder??>
-        <#if someipTransformationProps.byteOrder == "MOST-SIGNIFICANT-BYTE-FIRST">
+        particularly section 3.18.3.2. Refer to this document before modifying the expression logic. -->
+    <#assign isDynamicLengthFieldSize = transformationProps.isDynamicLengthFieldSize!false/>
+    <#--  SWS_VRTE_TOOLING_APSOMEIP_PROPS_STOP_CON  -->
+    <#if transformationProps.byteOrder??>
+        <#if transformationProps.byteOrder == "MOST-SIGNIFICANT-BYTE-FIRST">
             <#assign byteOrder="::com::serializer::ByteOrder::kBigEndian">
-        <#elseif someipTransformationProps.byteOrder == "MOST-SIGNIFICANT-BYTE-LAST">
+        <#elseif transformationProps.byteOrder == "MOST-SIGNIFICANT-BYTE-LAST">
             <#assign byteOrder="::com::serializer::ByteOrder::kLittleEndian">
-        <#elseif someipTransformationProps.byteOrder == "OPAQUE">
+        <#elseif transformationProps.byteOrder == "OPAQUE">
             <#assign byteOrder="::com::serializer::ByteOrder::kOpaque">
         </#if>
     <#else>
         <#assign byteOrder="::com::serializer::ByteOrder::kBigEndian">
     </#if>
-<#else>
-    <#assign byteOrder="::com::serializer::ByteOrder::kBigEndian">
+
+// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Variable used for possible creation of interface components.", true)
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] Variable used for possible creation of interface components.
+static constexpr uint8_t sizeUnionTypeField_${componentName}{${sizeUnionTypeSelectorField}};
+// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Variable used for possible creation of interface components.", true)
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] Variable used for possible creation of interface components.
+static constexpr ::com::serializer::SerializerSettings someipSettings_${componentName} {
+    ${byteOrder},
+    ${sizeStringLengthField},
+    ${sizeArrayLengthField},
+    ${sizeVectorLengthField},
+    ${sizeMapLengthField},
+    ${sizeStructLengthField},
+    ${sizeUnionLengthField},
+    ${isDynamicLengthFieldSize?c}};
+</#macro>
+
+<#-- This is a helper macro to generate the serializer global variables -->
+<#macro generateSerializerGlobalVariables>
+<@defineSomeipTransformationPropsComponents />
+<#if events_with_TransformationProps??>
+    <#list events_with_TransformationProps as event, transformationProps>
+        <#if event?? && transformationProps??>
+            <@generateSerializerComponentVariables event.shortName transformationProps/>
+        </#if>
+    </#list>
 </#if>
+<#if methods_with_TransformationProps??>
+    <#list methods_with_TransformationProps as method, transformationPropsMap>
+        <#if method?? && transformationPropsMap??>
+            <#list transformationPropsMap as type, transformationProps>
+                <#if transformationProps??>
+                    <@generateSerializerComponentVariables method.shortName+"_"+type transformationProps/>
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+<#if fields_with_TransformationProps??>
+</#if>
+    <#list fields_with_TransformationProps as field, transformationProps>
+        <#if field?? && transformationProps??>
+            <@generateSerializerComponentVariables field.shortName transformationProps/>
+        </#if>
+    </#list>
+</#if>
+// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Variable used for possible creation of interface components.", true)
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] Variable used for possible creation of interface components.
+static constexpr uint8_t sizeUnionTypeField{1U};
+// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Variable used for possible creation of interface components.", true)
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] Variable used for possible creation of interface components.
+static constexpr ::com::serializer::SerializerSettings someipSettings {
+    ::com::serializer::ByteOrder::kBigEndian,
+    4U,
+    4U,
+    4U,
+    4U,
+    0U,
+    4U,
+    false};
 
-#ifndef UNIT_TESTING
-// It is not specified in SWS_CM what is the default value. It is assumed to be 4.
-// Also, it is not specified what to do if the sizeOfUnionLengthField is 0
+// Note: For TLV-enabled IPC deployments where struct data types are used, the value of the size of the struct length
+// field will be overwritten to 4 bytes. This is done to include a length field for handling optional members,
+// simplifying the implementation by using a 4-byte length field for all TLV-structs. Even though the value is set to 0
+// here, it will be modified during runtime if the conditions for TLV serialization are met.
+// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Variable used for possible creation of interface components.", true)
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] Variable used for possible creation of interface components.
+static constexpr ::com::serializer::SerializerSettings ipcSettings {
+    ::com::serializer::ByteOrder::kOpaque,
+    4U,
+    0U,
+    4U,
+    4U,
+    0U,
+    4U,
+    false};
+</#macro>
 
-// In the SWS_CM it is mentioned that this value can be 0, 1, 2 or 4, but it is not 
-// mentioned based on what transformation props setting
-// There is also a desyncronization between SWS_CM and SOMEIP protocol. In the SOMEIP 
-// protocol the type selector field can have the values 1, 2 or 4.
-// clang-format off
-// RULECHECKER_comment(2, 1, check_single_use_pod_variable, "This variable is required when using a parameter of type Variant.", true)
-// coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to the variable is used.
-static constexpr uint8_t sizeUnionTypeField{${sizeUnionTypeSelectorField}};
-// clang-format on
-static constexpr ::com::serializer::SerializerSettings settings{
-    ${byteOrder},
-    ${sizeStringLengthField},
-    ${sizeArrayLengthField},
-    ${sizeVectorLengthField},
-    ${sizeMapLengthField},
-    ${sizeStructLengthField},
-    ${sizeUnionLengthField},
-    ${isDynamicLengthFieldSize?c}};
-#else
-// clang-format off
-// coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to the variable is used.
-static uint8_t sizeUnionTypeField{${sizeUnionTypeSelectorField}};
-// clang-format on
-static ::com::serializer::SerializerSettings settings{
-    ${byteOrder},
-    ${sizeStringLengthField},
-    ${sizeArrayLengthField},
-    ${sizeVectorLengthField},
-    ${sizeMapLengthField},
-    ${sizeStructLengthField},
-    ${sizeUnionLengthField},
-    ${isDynamicLengthFieldSize?c}};
-#endif
+<#macro defineSomeipTransformationPropsComponents>
+<#assign componentsWithSomeipTransformationProps = []>
+<#if events_with_TransformationProps??>
+    <#list events_with_TransformationProps as event, transformationProps>
+        <#if event?? && transformationProps??>
+            <#assign componentsWithSomeipTransformationProps = componentsWithSomeipTransformationProps + [event.shortName]>
+        </#if>
+    </#list>
+</#if>
+<#if methods_with_TransformationProps??>
+    <#list methods_with_TransformationProps as method, transformationPropsMap>
+        <#if method?? && transformationPropsMap??>
+            <#list transformationPropsMap as type, transformationProps>
+                <#if transformationProps??>
+                    <#assign componentsWithSomeipTransformationProps = componentsWithSomeipTransformationProps + [method.shortName+"_"+type]>
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+</#if>
+<#if fields_with_TransformationProps??>
+    <#list fields_with_TransformationProps as field, transformationProps>
+        <#if field?? && transformationProps??>
+            <#assign componentsWithSomeipTransformationProps = componentsWithSomeipTransformationProps + [field.shortName]>
+        </#if>
+    </#list>
+</#if>
 </#macro>
 
 <#macro defineSkeletonComponents>
@@ -224,7 +268,12 @@ static ::com::serializer::SerializerSettings settings{
                 <#if compuMethodCategory?has_content>
                     <#switch compuMethodCategory>
                         <#case "TEXTTABLE"><#return "ENUM"/><#break>
+                        <#--
+                        /**********************************************************************/
+                        /** THIS SECTION IS COMMENTED OUT BECAUSE BITFIELDS ARE NOT SUPPORTED.*/
+                        /**********************************************************************/
                         <#case "BITFIELD_TEXTTABLE"><#return "BITFIELD"/><#break>
+                        -->
                     </#switch> 
                 </#if>
             </#if>
@@ -384,9 +433,7 @@ static ::com::serializer::SerializerSettings settings{
                 </#list>
             </#if>
             <#assign eventStructMember += ".${mapping.getDataPrototypeInServiceInterfaceRef().getElementInImplDatatype().targetDataPrototype.shortName}"/>
-        <#else>
-            <#-- TODO: Remove this condition once https://dev.azure.com/bosch-denso-common/VRTE-Adaptive/_workitems/edit/73675 is closed and rolled out -->
-            <#stop "DataPrototypeInServiceInterfaceRef dosent have any childs for one of the event mapping!">
+            <#--  SWS_VRTE_TOOLING_VALIDATIONCONSTRAINTS_SRVINST_SIGNAL_MAPPING  -->
         </#if>
         <#assign currentEventISignalNames = getS2SEventISingalNames(s2s_eventMappings, instanceId, eventId) />
         <#assign currentEventISignalGroupNames = getS2SEventISingalGroupNames(s2s_eventSignalGroupMappings, instanceId, eventId) />
@@ -513,12 +560,7 @@ static ::com::serializer::SerializerSettings settings{
 -->
 <#function isTlvEnabled structName>
     <#local isEnabled = false>
-
-    <#-- This if condition is used for backward compatibility with old version of the APIs -->
-    <#if tlvDataDefinitionMap?? && !(tlvStructCppDataDefinitionMap??)>
-        <#local isEnabled = tlvDataDefinitionMap?keys?seq_contains(structName)>
-    <#-- This condition is for newer versions of the tool APIs -->
-    <#elseif tlvStructCppDataDefinitionMap??>
+    <#if tlvStructCppDataDefinitionMap??>
         <#list tlvStructCppDataDefinitionMap as cppImplDataTypeElement, tlvDataId>
             <#if cppImplDataTypeElement.eContainer().shortName == structName>
                 <#local isEnabled = true>
@@ -530,10 +572,9 @@ static ::com::serializer::SerializerSettings settings{
 </#function>
 
 <#--
-  findTlvStructDataId Function:
+  findTlvStructMemberDataId Function:
 
-  This function is used to find the TLV struct data ID based on the struct and member names.
-  It supports backwards compatibility with old versions of the APIs.
+  This function is used to find the TLV struct's member data ID based on the struct and member names.
 
   Parameters:
     - struct: The TLV struct object.
@@ -541,132 +582,104 @@ static ::com::serializer::SerializerSettings settings{
 
     Returns a The TLV data ID if found, -1 otherwise.
  -->
-<#function findTlvStructDataId struct member>
-    <#-- This condition is for newer versions of the tool APIs [>=10.12.0] -->
+<#function findTlvStructMemberDataId struct member>
     <#if tlvStructCppDataDefinitionMap??>
-        <#list tlvStructCppDataDefinitionMap as CppImplementationDataType, TlvDataId>
-            <#if CppImplementationDataType.eContainer().shortName == struct.shortName && CppImplementationDataType.shortName == member.shortName>
+        <#list tlvStructCppDataDefinitionMap as StructElement, TlvDataId>
+            <#if member.equals(StructElement)>
                 <#return TlvDataId>
             </#if>
         </#list>
-        <#return -1>
-    <#-- This if condition is used for backward compatibility with old version of the APIs [10.9.1] -->
-    <#else>
-        <#return (tlvDataDefinitionMap[struct.shortName][member.shortName])!-1>
     </#if>
+    <#return -1>
 </#function>
 
 <#--
-  computeSerializationSizeCall Function:
+  findTlvMethodArgumentDataId Function:
 
-  Constructs a code snippet for computing the serialized size of a given subelement.
-  This function does not perform serialization but prepares the code required to
-  calculate the size for buffer allocation purposes.
+  This function is used to find the method's argument data ID based on the method and argument names.
 
   Parameters:
-    - subelementName: The name or expression representing the subelement whose size is to be computed.
-    - isCppHandled: Boolean indicating whether the size computation is handled by C++ library functions.
-    - isStruct: Boolean indicating whether the subelement is a structure with a custom size computation function.
+    - methodName: The name of the method for which the Data ID needs to be found.
+    - argumentName: The name of the method's argument.
 
-  Returns a string representing the code to compute the serialized size of the subelement.
-  The returned code snippet will vary depending on whether the subelement is handled by C++,
-  is a structure, or requires a default size computation call.
+  Returns the TLV Data ID if found, -1 otherwise.
 -->
-<#function computeSerializationSizeCall subelementName isCppHandled isStruct>
-    <#if isCppHandled>
-        <#return "::com::serializer::computeSerializedSize(" + subelementName + ", settings, lengthFieldSize, true);">
-    <#elseif isStruct>
-        <#return "computeSerializedSize(&(" + subelementName + "), lengthFieldSize, true);">
-    <#else>
-        <#return "computeSerializedSize(&(" + subelementName + "), lengthFieldSize);">
+<#function findTlvMethodArgumentDataId methodName argumentName>
+    <#if tlvMethodArgsDataDefinitionMap??>
+        <#list tlvMethodArgsDataDefinitionMap as methodEntry, argumentDataMap>
+            <#if methodEntry == methodName>
+                <#list argumentDataMap as argEntry, tlvDataId>
+                    <#if argEntry == argumentName>
+                        <#return tlvDataId>
+                    </#if>
+                </#list>
+            </#if>
+        </#list>
     </#if>
+    <#return -1>
 </#function>
 
 <#--
-  serializeStructElement Macro:
+  countTlvMethodOutArgs Function:
 
-  Generates the C++ code required to serialize a given subelement. If the subelement is optional
-  and does not have a value, the function will skip serialization and return early. Otherwise,
-  it will compute the serialized size, check buffer capacity, write the appropriate TLV tag, and
-  serialize the subelement's content into the target buffer.
+  This function is used to count all the output arguments with a TLV Data ID for a particular method.
 
   Parameters:
-    - subelementName: The name or expression representing the subelement to be serialized.
-    - isOptional: Boolean indicating whether the subelement is optional (i.e., it may or may not have a value).
-    - isCppHandled: Boolean indicating whether the serialization logic is handled by a C++ library function.
-    - hasTlvArgs: Boolean indicating whether the subelement serialization functions have an argument indicating TLV serialization.
-    - tlvDataId: The TLV Data ID associated with the subelement, used for creating the TLV tag.
-    - wireTypeFunc: A function or expression that computes the wire type for the subelement.
--->
-<#macro serializeStructElement subelementName isOptional isCppHandled hasTlvArgs tlvDataId wireTypeFunc>
-    <#if isOptional>
-        if (${subelementName}.has_value())
-        <#-- Dereference the optional subelement -->
-        <#local dereference = "*" + subelementName>
-    <#else>
-        <#-- Use the subelement name directly -->
-        <#local dereference = subelementName>
-    </#if>
-        {
-        <#if isCppHandled>
-            length = ::com::serializer::computeSerializedSize(${dereference}, settings, lengthFieldSize, true);
-        <#elseif hasTlvArgs>
-            length = computeSerializedSize(&(${dereference}), lengthFieldSize, true);
-        <#else>
-            length = computeSerializedSize(&(${dereference}), lengthFieldSize);
-        </#if>
-            // clang-format off
-            // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t. 
-            if ((total_written + length + tlvTagLength) > maxsize)
-            // clang-format on
-            {
-                return false;
-            }
-            wireType = ${wireTypeFunc}(settings, lengthFieldSize);
+    - method: The method for which the number of argument with Data ID needs to be found.
 
-            // Rationale for the Coverity comments (m5-0-15) below:
-            // The use of STL iterators and operations would eliminate the warning;
-            // however, they result in suboptimal performance for the current use case.
-            
-            // clang-format off
-            // coverity[autosar_cpp14_m5_0_15_violation] Pointer arithmetic is used for performance reasons. Refer to the rationale above.
-            if (!::com::serializer::writeTag(targetbuffer + total_written, wireType, ${tlvDataId}U))
-            {
-                return false;
-            }
-            // clang-format off
-            // coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to the variable is used.
-            total_written += tlvTagLength;
-            // clang-format on
-            // clang-format off
-            // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
-            if ((length + total_written) > maxsize)
-            // clang-format on
-            {
-                return false;
-            }
-        <#if isCppHandled>
-            // clang-format off
-            // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here only with indexing operator, which is compliant.
-            if (!::com::serializer::serialize(${dereference}, &targetbuffer[total_written], length, settings, true))
-            // clang-format on
-        <#elseif hasTlvArgs>
-            // clang-format off
-            // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here only with indexing operator, which is compliant.
-            if (!serialize(&targetbuffer[total_written], length, &(${dereference}), true))
-            // clang-format on
-        <#else>
-            // clang-format off
-            // coverity[autosar_cpp14_m5_0_15_violation:FALSE] The pointer is arithmetic happens here only with indexing operator, which is compliant.
-            if (!serialize(&targetbuffer[total_written], length, &(${dereference})))
-            // clang-format on
+  Returns the number of arguments with valid TLV Data ID.
+-->
+<#function countTlvMethodOutArgs method>
+    <#local argumentCount = 0>
+    <#if tlvMethodArgsDataDefinitionMap?? && method.arguments?size gt 0>
+        <#assign argumentDataMap = tlvMethodArgsDataDefinitionMap[method.shortName]>
+        <#if argumentDataMap??>
+            <#list method.arguments as argument>
+                <#if argument.direction == "OUT" || argument.direction == "INOUT">
+                    <#local tlvDataId = argumentDataMap[argument.shortName]>
+                    <#if tlvDataId?is_number && tlvDataId gte 0>
+                        <#local argumentCount = argumentCount + 1>
+                    </#if>
+                </#if>
+            </#list>
         </#if>
-            {
-                return false;
-            }
-            // clang-format off
-            // coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to the variable is used.
-            total_written += length;
-            // clang-format on
-        }
+    </#if>
+    <#return argumentCount>
+</#function>
+
+<#function componentHasSomeipTransformationProps componentName>
+    <#list componentsWithSomeipTransformationProps as name>
+        <#if name == componentName>
+            <#return true/>
+        </#if>
+    </#list>
+    <#return false/>
+</#function>
+
+<#function getComponentSizeUnionTypeField componentName>
+    <#if componentHasSomeipTransformationProps(componentName) == true>
+        <#return "sizeUnionTypeField_${componentName}"/>
+    </#if>
+    <#return "sizeUnionTypeField"/>
+</#function>
+
+<#function getSerializerComponentSettings iname componentName deploymentType>
+    <#if deploymentType == "SOMEIP">
+        <#if componentHasSomeipTransformationProps(componentName) == true>
+            <#return "${iname?lower_case}_SD::someipSettings_${componentName}"/>
+        <#else>
+            <#return "${iname?lower_case}_SD::someipSettings"/>
+        </#if>
+    <#else>
+        <#return "${iname?lower_case}_SD::ipcSettings"/>
+    </#if>
+</#function>
+
+<#macro generateSerializerComponentSettings iname componentName deploymentType>
+    <#if deploymentType == "SOMEIP" && componentHasSomeipTransformationProps(componentName) == false>
+        Logger::GetInstance().LogWarn() << "No SomeipTransformationProp mapped to "
+                                           "${iname}::${componentName}, "
+                                           "default settings will be used!";
+    </#if>
+    <#assign settings = getSerializerComponentSettings(name, componentName, deploymentType) />
 </#macro>

@@ -81,23 +81,19 @@ public:
      *
      * @return true if the creation was successful, false otherwise
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_max_parameters, "The parameters two to four are passed to a subfunction.", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_max_parameters, "The parameters two to four are passed to a subfunction.", true)
     bool create(utils::StringView path, mode_t mode, size_t size, bool exclusive = false)
     {
         path_        = path;
         size_        = size;
         bool success = false;
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect)
         int flags = O_CREAT | O_RDWR;
         if (exclusive)
         {
-            // clang-format off
-            /* RULECHECKER_comment(2, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect) */
-            // clang-format on
+            // RULECHECKER_comment(1, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect)
             flags |= O_EXCL;
         }
 
@@ -134,9 +130,8 @@ public:
      *
      * @return true if successful, false if failed - errno will store the error.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     bool close()
     {
         return (psx::close(fd_) == 0);
@@ -147,9 +142,8 @@ public:
      *
      * @return true if successful, false if failed - errno will store the error.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "posix call alters the state of the object", true_no_defect)
     bool unlink()
     {
         return (psx::unlink(path_.data()) == 0);

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2025 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -36,6 +36,7 @@ public:
     using ComErrc               = ara::com::ComErrc;
     using EventCfgSomeIp        = com::config::someip::Event;
     using S2SEventConfig        = com::s2s::S2SEventConfig;
+    using SomeipEventContext    = com::binding::SomeipEventContext;
     using S2SE2EProtectorConfig = s2s::S2SE2EProtectorConfig;
     using S2SSerializer         = com::serializer::IS2SSerializer<SampleType>;
     using Logger                = com::utils::Logger;
@@ -56,10 +57,15 @@ public:
                       UniquePtr<S2SSerializer>&& s2sSerializer,
                       std::vector<com::s2s::S2SE2EProtectorConfig>&& e2eProtectors)
         : BaseClass(context, eventCfg),
+          // coverity[MISSING_COPY_OR_ASSIGN] QNX vector has no copy_construction.
           s2sCfg_(s2sCfg),
           s2sSerializer_(std::move(s2sSerializer)),
           e2eProtectorsCfg_(std::move(e2eProtectors)),
-          iSignalOutBuffer_(s2sSerializer_->GetISignalOutBufferSize())
+          iSignalOutBuffer_(s2sSerializer_->GetISignalOutBufferSize()),
+          ctxSomeIp_(SomeipEventContext{context.majorVer,
+                                        eventCfg.sessionHandling(),
+                                        eventCfg.transportProtocol(),
+                                        eventCfg.segmentLength()})
     {
     }
 
@@ -73,9 +79,7 @@ public:
      * @param data the data to be sent by the publisher
      * @return relevant ComErrc or returns void Result to represent successful Send
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     ara::core::Result<void> Send(const SampleType& data) override
     {
         if (!s2sCfg_.isConfigurationValid)
@@ -86,10 +90,10 @@ public:
         }
 
         // size of the sample (+8 [header length])
-        if ((s2sCfg_.pduLength + binding::SerializedSample::GetHeaderSize()) > this->maxSampleSize_)
+        if ((s2sCfg_.pduLength + binding::SerializedSample::GetTotalReserved()) > this->maxSampleSize_)
         {
             Logger::GetInstance().LogError() << this->readableComponentId_ << " Serialized sample of size "
-                                             << s2sCfg_.pduLength + binding::SerializedSample::GetHeaderSize()
+                                             << s2sCfg_.pduLength + binding::SerializedSample::SOMEIP_HEADER_SIZE
                                              << " is bigger than configured maxSampleSize of " << this->maxSampleSize_;
             return ara::core::Result<void>::FromError(ComErrc::kCommunicationStackError);
         }
@@ -105,32 +109,43 @@ public:
 
         binding::SerializedSample* samplePtr = sample.get();
 
-        // clang-format off
+        // coverity[autosar_cpp14_a4_7_1_violation] No data loss because (pduLength + SOMEIP_HEADER_SIZE) must be less than or equal to maxSampleSize_, which is uint32_t.
+        uint32_t totalSize = static_cast<uint32_t>(s2sCfg_.pduLength + binding::SerializedSample::SOMEIP_HEADER_SIZE);
         // coverity[autosar_cpp14_m0_3_2_violation:FALSE] There is the case when the check of the size of the header is happening before attempting to resize the object. If the values are invalid, the method will return when checking the header sizes.
-        samplePtr->resize(s2sCfg_.pduLength, this->maxSampleSize_ - binding::SerializedSample::GetHeaderSize());
-        // clang-format on
+        samplePtr->resize(totalSize, this->maxSampleSize_);
+
+        // coverity[cert_exp34_c_violation] sample is already checked, so samplePtr cannot be nullptr.
+        if (!binding::SomeipHeaderGen::addHeader(samplePtr->data(), totalSize, ctxSomeIp_))
+        {
+            Logger::GetInstance().LogError()
+                << this->readableComponentId_ << " Could not add Application Someip header";
+            return ara::core::Result<void>::FromError(ComErrc::kCommunicationStackError);
+        }
 
         // initialize pdu with bit pattern before adding signals
-        static_cast<void>(memset(samplePtr->data(), static_cast<int>(s2sCfg_.unusedBitPattern), samplePtr->size()));
+        // coverity[cert_exp34_c_violation] sample is already checked, so samplePtr->payload() cannot be nullptr.
+        static_cast<void>(
+            memset(samplePtr->payload(), static_cast<int>(s2sCfg_.unusedBitPattern), samplePtr->payloadSize()));
 
         for (auto iSignalConfig = s2sCfg_.iSignalConfigs.begin(); iSignalConfig != s2sCfg_.iSignalConfigs.end();
              ++iSignalConfig)
         {
             bool success = s2sSerializer_->GetISignalData(iSignalOutBuffer_,
                                                           &data,
-                                                          iSignalConfig->iSignalName,
+                                                          iSignalConfig->iSignalHash,
                                                           iSignalConfig->length);
 
             if (!success)
             {
                 Logger::GetInstance().LogWarn() << this->readableComponentId_ << " Error while getting signal data for "
-                                                << iSignalConfig->iSignalName << ", do not send message";
+                                                << iSignalConfig->iSignalHash << ", do not send message";
                 return ara::core::Result<void>::FromError(ComErrc::kCommunicationStackError);
             }
 
             com::s2s::printS2SBuffer(iSignalOutBuffer_.data(), iSignalOutBuffer_.size(), "Before packing ");
 
-            success = com::s2s::putISignalDataToPdu(samplePtr->data(), iSignalOutBuffer_, *iSignalConfig);
+            // coverity[cert_exp34_c_violation] sample is already checked, so samplePtr->payload() cannot be nullptr.
+            success = com::s2s::putISignalDataToPdu(samplePtr->payload(), iSignalOutBuffer_, *iSignalConfig);
 
             if (!success)
             {
@@ -145,7 +160,7 @@ public:
         for (auto protectorCfg = e2eProtectorsCfg_.begin(); protectorCfg != e2eProtectorsCfg_.end(); protectorCfg++)
         {
             e2e::ProtectStatus protectStatus
-                = (protectorCfg->protector->protect)(samplePtr->data(protectorCfg->startPosition),
+                = (protectorCfg->protector->protect)(samplePtr->payload(protectorCfg->startPosition),
                                                      static_cast<std::size_t>(protectorCfg->length),
                                                      nullptr,
                                                      0U);
@@ -158,7 +173,8 @@ public:
             }
         }
 
-        com::s2s::printS2SBuffer(samplePtr->data(), samplePtr->size(), "Sending S2S event data ");
+        // coverity[cert_exp34_c_violation] sample is already checked, so samplePtr->payload() cannot be nullptr.
+        com::s2s::printS2SBuffer(samplePtr->payload(), samplePtr->payloadSize(), "Sending S2S event data ");
         //  send to shared memory
         this->publisher_.send(std::move(sample));
         return ara::core::Result<void>{};
@@ -203,6 +219,8 @@ private:
     std::vector<com::s2s::S2SE2EProtectorConfig> e2eProtectorsCfg_;
     /** @brief Preallocated buffer to compose the output signal. */
     std::vector<uint8_t> iSignalOutBuffer_;
+    /** @brief Someip event configuration. */
+    SomeipEventContext ctxSomeIp_;
 };
 } // namespace binding_pipc
 } // namespace com

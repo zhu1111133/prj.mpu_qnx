@@ -2,7 +2,7 @@
 /**
  * \\file     ${name?lower_case}.h
  *
- * \\copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+ * \\copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
  *
  * \\authors  This file was generated with VRTE typed interface API Generator.
  *
@@ -16,6 +16,7 @@
 #include <ara/diag/cancellation_handler.h>
 #include <ara/diag/generic_routine.h>
 #include <ara/diag/meta_info.h>
+#include <ara/diag/reentrancy.h>
 <#list im.includes as include>
 #include ${include}
 </#list>
@@ -73,36 +74,30 @@ namespace ${namespace.symbol?lower_case} {
 class ${name} : public <@TYPE_araDiagGenericRoutine/> {
 public:
     <#if start?has_content>
-	// RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
     struct StartOutput {
     <#if start.arguments?has_content>
-	// RULECHECKER_comment(1, 30, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true);
     <@ProcessStruct start.arguments/>
     </#if>
     };
     </#if>
     <#if stop?has_content>
 
-    // RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
 	struct StopOutput {
     <#if stop.arguments?has_content>
-	// RULECHECKER_comment(1, 30, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true);
     <@ProcessStruct stop.arguments/>
     </#if>
     };
     </#if>
     <#if requestResult?has_content>
 
-    // RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
 	struct RequestResultsOutput {
     <#if requestResult.arguments?has_content>
-	// RULECHECKER_comment(1, 30, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true);
     <@ProcessStruct requestResult.arguments/>
     </#if>
     };
     </#if>
 
-    explicit ${name}(const ara::core::InstanceSpecifier& instanceSpecifier);
+    explicit ${name}(const ara::core::InstanceSpecifier& instanceSpecifier, ara::diag::ReentrancyType = ara::diag::ReentrancyType::kNot);
 
     ~${name}( ) override
     {
@@ -119,20 +114,14 @@ public:
     ${name}& operator=( ${name}&& ) = delete;
 
     <#if start?has_content>
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
     virtual <@TYPE_araCoreFuture/><StartOutput> Start(<#if start.arguments?has_content><@ProcessVirtualPublicFnDeclaration start.arguments/></#if> <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler) = 0;
     </#if>
 
     <#if stop?has_content>
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
     virtual <@TYPE_araCoreFuture/><StopOutput> Stop(<#if stop.arguments?has_content><@ProcessVirtualPublicFnDeclaration stop.arguments/></#if> <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler) = 0;
     </#if>
 
     <#if requestResult?has_content>
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
     virtual <@TYPE_araCoreFuture/><RequestResultsOutput> RequestResults(<#if requestResult.arguments?has_content><@ProcessVirtualPublicFnDeclaration requestResult.arguments/></#if> <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler) = 0;
     </#if>
 
@@ -168,15 +157,12 @@ private:
 </#macro>
 
 <#macro RoutineCtrlFutureVarDeclaration FnName>
-    // RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
     static <@TYPE_araCoreResult/><<@TYPE_araDiagGenericRoutineOperationOutput/>> onRoutineControl${FnName}OperationOutputFutureReady(<@FutureParameter FnName/>);
 </#macro>
 <#macro FutureParameter FnName><@TYPE_araCoreFuture/><${FnName}Output> routineControl${FnName}OutputFuture</#macro>
 
 <#macro ProcessVirtualPrivateFnDeclaration FnName>
-    // RULECHECKER_comment(3, 1, check_parameter_name_match, "see PWI #27098", false);
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
+    // RULECHECKER_comment(1, 1, check_parameter_name_match, "see PWI #27098", false);
     <@TYPE_araCoreFuture/><<@TYPE_araDiagGenericRoutineOperationOutput/>> ${FnName}( <@TYPE_stdUint16_t/> routineId, <@TYPE_araCoreSpan/><const <@TYPE_stdUint8_t/>> requestData, <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler ) override;
 </#macro>
 <#----------------------------------------------------------------------------------------------------------------------------------------------

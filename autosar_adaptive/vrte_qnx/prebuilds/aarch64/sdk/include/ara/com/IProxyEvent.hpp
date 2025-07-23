@@ -1,18 +1,14 @@
-//=============================================================================
+//=====================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2020-2024 by Robert Bosch GmbH. All rights reserved.
+//-------------------------------------------------------------------------------------
+// @copyright (c) 2021-2024 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
-//
-/// @file      IProxyEvent.hpp
-/// @brief     Interface class for proxy events
-/// @copyright Robert Bosch GmbH 2020
-/// @author    crg2fe
-//=============================================================================
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=====================================================================================
 
 #ifndef ARA_COM_IPROXY_EVENT_HPP
 #define ARA_COM_IPROXY_EVENT_HPP
@@ -69,7 +65,6 @@ public:
     using SubscriptionState = ara::com::SubscriptionState;
     using SMState           = ara::com::e2e::SMState;
 
-    // clang-format off
     //
     // extended rational for the check_friend_declaration rulechecker comments:
     // - there is the Bridge pattern implemented in order to decouple the functionalities from the base ones
@@ -78,18 +73,13 @@ public:
     // - the same for field subscriber: the usage of the main methods is involved, therefore there is the need
     //   of accessing them from here, so friend declaration is needed as the data is encapsulated.
     //
-    // clang-format on
 
     /** \brief ProxyEvent needs to access protected methods */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed to access the protected methods of the ProxyEvent.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed to access the protected methods of the ProxyEvent.", true)
     friend class ProxyEvent<SampleType>;
 
     /** \brief FieldSubscriber needs to access protected methods */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed to access the protected methods of the FieldSubscriber.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed to access the protected methods of the FieldSubscriber.", true)
     friend class ::com::binding::FieldSubscriber<SampleType>;
 
     IProxyEvent() = default;
@@ -305,7 +295,6 @@ public:
                 // Thus, it is better to break.
                 case GetSampleReturnCode::kIpcTransportError:
                 case GetSampleReturnCode::kSomeIpHeaderBroken:
-                case GetSampleReturnCode::kE2EError:
                     result = ara::core::Result<std::size_t>::FromError(MakeErrorCode(ComErrc::kCommunicationStackError));
                     break;
                 case GetSampleReturnCode::kSerializerError:
@@ -364,7 +353,6 @@ protected:
         kIpcTransportError,  ///< Error of the underlying IPC transport mechanism. Quite unlikely.
         kSerializerError,    ///< (De-)Serialization error. Sever configuration error.
         kSomeIpHeaderBroken, ///< Missmatch in received SOME/IP header. Very unlikely.
-        kE2EError            ///< E2E check error (e.g. wrong crc, wrong length, wrong Data ID).
     };
 
     /**

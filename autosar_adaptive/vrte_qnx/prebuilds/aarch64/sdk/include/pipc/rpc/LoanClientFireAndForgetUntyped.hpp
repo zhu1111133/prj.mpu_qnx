@@ -35,10 +35,8 @@ private:
     using SamplePtr = loan::SamplePtr<utils::Placeholder>;
 
 public:
-    // clang-format off
     // coverity[autosar_cpp14_m3_4_1_violation] The definition is needed here in order to serve later.
     using Creditor      = loan::Creditor<MaxLoans>;
-    // clang-format on
     using ReplyDatagram = transport::Datagram<ReplyMsg<LoanId>>;
     using LayerState    = protocol::LayerState;
     using Mutex         = typename BaseClass::Mutex;
@@ -51,9 +49,8 @@ public:
     /**
      * @brief Do a registration at the runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void doRegistration()
     {
         auto receiveReplyCallback
@@ -64,9 +61,8 @@ public:
     /**
      * @brief Send a request based on a given sample pointer.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr&& sample)
     {
         return sendRequest(sample);
@@ -77,9 +73,8 @@ public:
      *
      * Variant without locking the mutex.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr&& sample, utils::NoLock)
     {
         return sendRequest(sample, utils::NoLock{});
@@ -91,9 +86,8 @@ protected:
      *
      * Internal method, also used by inheriting classes.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr& sample)
     {
         RequestId requestId{};
@@ -106,9 +100,8 @@ protected:
      * Internal method, also used by inheriting classes.
      * Variant without locking the mutex.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr& sample, utils::NoLock)
     {
         RequestId requestId{};
@@ -127,25 +120,19 @@ private:
      */
     void receiveReply(network::Socket& socket, ReplyDatagram msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         if (EXPECT_UNLIKELY(this->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client FF: Got reply msg with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client FF: Got reply msg with invalid identity.";
             return;
         }
         if (EXPECT_UNLIKELY(!this->isConnected()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client FF: Got reply msg while not connected." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client FF: Got reply msg while not connected.";
             return;
         }
 
@@ -155,10 +142,9 @@ private:
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
             // TODO: A loan might be stuck forever, what to do in such case?
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client FF: Error restituting loan from reply msg: " << ToString(ret) ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client FF: Error restituting loan from reply msg: " << ToString(ret);
         }
     }
 };

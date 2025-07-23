@@ -3,9 +3,9 @@
 #ifndef GRANTPARSER_HPP
 #define GRANTPARSER_HPP
 
+#include "ara/core/map.h"
 #include "grantCOMObject.hpp"
 #include "iam_flatcfg_generated.h"
-#include <unordered_map>
 
 namespace ara {
 namespace iam {
@@ -35,7 +35,7 @@ protected:
   /*https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_wiki/wikis/VRTE-Infrastructure.wiki/25499/2023-12-11-Meeting-Minutes#*/
   IGrantParser &operator=(IGrantParser &&) = default;
 
-  const std::unordered_map<std::string, ara::iam::grant::Operations>
+  const ara::core::Map<std::string, ara::iam::grant::Operations>
       operationTypeMap = {
           {"Offer", ara::iam::grant::Operations::offerService},
           {"Find", ara::iam::grant::Operations::findService},

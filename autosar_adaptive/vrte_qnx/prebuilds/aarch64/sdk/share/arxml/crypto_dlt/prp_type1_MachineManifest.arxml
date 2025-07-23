@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
+                      <DLT-ECU-REF DEST="DLT-ECU">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</DLT-ECU-REF>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                    <CRYPTO-MODULE-INSTANTIATION>
+                      <SHORT-NAME>CryptoModuleInstantiation_PrpClass1</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="CRYPTO">
+                          </SDG>
+                          <SDG GID="RB:VRTE"/>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <CRYPTO-PROVIDERS>
+                        <CRYPTO-PROVIDER>
+                          <SHORT-NAME>WOLFCRYPT_PROVIDER</SHORT-NAME>
+                          <KEY-SLOTS>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PublicKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PrivateKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_priv.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                          </KEY-SLOTS>
+                        </CRYPTO-PROVIDER>
+                      </CRYPTO-PROVIDERS>
+                    </CRYPTO-MODULE-INSTANTIATION>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_0</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_0</SHORT-NAME>
+                          <CPU-USAGE>100</CPU-USAGE>
+                          <MEM-USAGE>1000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                  <PROCESSORS>
+                    <PROCESSOR>
+                      <SHORT-NAME>Processor_0</SHORT-NAME>
+                      <CORES>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>ProcessorCore_0</SHORT-NAME>
+                          <CORE-ID>1</CORE-ID>
+                        </PROCESSOR-CORE>
+                      </CORES>
+                    </PROCESSOR>
+                  </PROCESSORS>
+                  <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+                </MACHINE>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>MachineFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/MachineFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>DefaultFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/DefaultFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>PlatformFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>
+                <DLT-ECU>
+                  <SHORT-NAME>FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</SHORT-NAME>
+                  <APPLICATIONS>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_UCMM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>UCM Master</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>UCMM</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                  </APPLICATIONS>
+                </DLT-ECU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>MachineDesign</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <COMMUNICATION-CONNECTORS>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>IdsrApplicationEndpoint</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>32323</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_MD_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                  </COMMUNICATION-CONNECTORS>
+                  <SERVICE-DISCOVERY-CONFIGS>
+                    <SOMEIP-SERVICE-DISCOVERY>
+                      <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</MULTICAST-SD-IP-ADDRESS-REF>
+                      <SOMEIP-SERVICE-DISCOVERY-PORT>30490</SOMEIP-SERVICE-DISCOVERY-PORT>
+                    </SOMEIP-SERVICE-DISCOVERY>
+                  </SERVICE-DISCOVERY-CONFIGS>
+                </MACHINE-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CommuncationClusters</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

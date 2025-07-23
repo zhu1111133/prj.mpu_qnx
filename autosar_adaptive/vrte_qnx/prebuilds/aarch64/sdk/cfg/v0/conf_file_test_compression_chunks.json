@@ -1,0 +1,17 @@
+{
+    "container_format": "0x0106",
+    "artefacts": [
+        {
+            "value": "tests/VRTE_BT/v0/testdata/artefacts/xaap",
+            "method": "compressChunks"
+        }
+    ],
+    "compress": "zlib",
+    "key_store": "scripts/v0/test_keys/RSA2048",
+    "block_size": 6000,
+    "verification": "off",
+    "output": "_tmp/swpkg.bin",
+    "estimated_speed": 125,
+    "arxml_dir": "tests/VRTE_BT/testdata/manifest/auth_swp",
+    "swpkg_name": "auth_swp"
+}

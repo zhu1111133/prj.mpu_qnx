@@ -3,6 +3,7 @@
 #ifndef GRANT_HPP
 #define GRANT_HPP
 
+#include "IamLogger.hpp"
 #include <iostream>
 #include <utility>
 
@@ -35,7 +36,7 @@ public:
       return true;
     }
     return false;
-  };
+  }
 
   /// @brief Returns subject from subject object pair
   /// @retval  Returns subject
@@ -62,15 +63,17 @@ public:
   Grant<T1, T2> &operator=(Grant<T1, T2> &&) = default;
 };
 
-/// @brief method overide for cout of subject and object
+/// @brief method overide for LogStream of subject and object
 /// @param[in] grant
-/// @retval  ostream
+/// @retval  LogStream
 template <typename T1, typename T2>
-std::ostream &operator<<(std::ostream &os, const Grant<T1, T2> &grant) {
-  os << "Subject-> " << grant.getSubject() << " Object-> " << grant.getObject()
-     << std::endl;
-  return os;
+ara::log::LogStream &operator<<(ara::log::LogStream &logStream,
+                                const Grant<T1, T2> &grant) {
+  logStream << "Subject-> " << grant.getSubject() << " Object-> "
+            << grant.getObject();
+  return logStream;
 }
+
 } // namespace grant
 } // namespace iam
 } // namespace ara

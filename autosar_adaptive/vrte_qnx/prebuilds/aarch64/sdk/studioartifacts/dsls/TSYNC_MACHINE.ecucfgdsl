@@ -3,7 +3,7 @@
  * =====================================================================================
  * C O P Y R I G H T
  * -------------------------------------------------------------------------------------
- * © [2023] Robert Bosch GmbH and DENSO CORPORATION. All rights reserved.
+ * © [2023-2025] Robert Bosch GmbH and DENSO CORPORATION. All rights reserved.
  *
  * The reproduction, distribution and utilization of this file as
  * well as the communication of its contents to others without express
@@ -17,7 +17,8 @@
 // 1.0 - Maintain machine configuration
 // 2.0 - Overhauled machine configuration
 // 3.0 - Added support for sub-TLV and CRC configuration
-structure(TSYNC, 3.0, FBS) {
+// 3.1 - Added suppor for sequence counter jump width configuration
+structure(TSYNC, 3.1, FBS) {
 
 	container<GlobalTimeDomain> globalTimeDomain(3)
 	container<EthernetCommunicationConnector> ethernetCommunicationConnector(4)
@@ -87,7 +88,8 @@ structure(TSYNC, 3.0, FBS) {
 		uint timeLeapHealingCounter(4)
 		double timeLeapPastThreshold(5)
 		enum<GlobalTimeCrcValidationEnum> crcValidated(6)
-		container<SubTlvConfig> subTlvConfig(7)
+		uint globalTimeSequenceCounterJumpWidth(7)
+		container<SubTlvConfig> subTlvConfig(8)
 	}
 
 	node EthernetCommunicationConnector {
@@ -113,7 +115,7 @@ structure(TSYNC, 3.0, FBS) {
 
 }
 
-transform(TSYNC, 3.0) {
+transform(TSYNC, 3.1) {
    function default_bool(bool value, bool default) : bool {
         return (value != null ? value : default)
     }
@@ -193,6 +195,8 @@ transform(TSYNC, 3.0) {
 				set timeLeapHealingCounter
 				set timeLeapPastThreshold
 				set crcValidated = crcValidated ?: "crcIgnored"
+				set globalTimeSequenceCounterJumpWidth = it.sdg("GLOBAL-TIME-SEQUENCE-COUNTER-JUMP-WIDTH")
+
 				new subTlvConfig {
 					set statusSubTlv = default_bool(it.sdg("STATUS-SUB-TLV"), false)
 					set timeSubTlv = default_bool(it.sdg("TIME-SUB-TLV"), false)

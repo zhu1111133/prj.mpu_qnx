@@ -1,14 +1,14 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// @copyright (c) 2020-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
 // authorization is prohibited. Offenders will be held liable for the
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
-//=============================================================================
+//==================================================================================================
 //
 /// @file      FieldSubscriber.hpp
 /// @brief     Generic implementation for a Field Subscriber
@@ -21,6 +21,10 @@
 #include "ara/com/IProxyEvent.hpp"
 #include "ara/com/IProxyField.hpp"
 #include "ara/com/IProxyMethod.hpp"
+#include "pipc/Config.hpp"
+#include "utils/Logger.hpp"
+
+#include <ara/core/pmr/self_managed_resource.h>
 
 namespace com
 {
@@ -66,10 +70,14 @@ public:
     using GetterType   = ara::com::IProxyMethod<FieldType>;
     // TODO: Make setter input 'const FieldType&'
     using SetterType = ara::com::IProxyMethod<FieldType, FieldType>;
+    using Logger     = com::utils::Logger;
 
     using NotifierUniquePtr = UniquePtr<NotifierType>;
     using GetterUniquePtr   = UniquePtr<GetterType>;
     using SetterUniquePtr   = UniquePtr<SetterType>;
+
+    using SelfManagedResource = std::shared_ptr<ara::core::pmr::self_managed_resource>;
+    using PromiseAlloc        = ara::core::pmr::polymorphic_allocator<FieldType>;
 
     void init() override
     {
@@ -218,9 +226,7 @@ public:
         }
         else
         {
-            ara::core::Promise<FieldType> promise;
-            promise.SetError(ComErrc::kServiceNotAvailable);
-            return std::move(promise.get_future());
+            return createError(getPromiseResource_, getPromiseAllocator_);
         }
     }
 
@@ -233,9 +239,7 @@ public:
         }
         else
         {
-            ara::core::Promise<FieldType> promise;
-            promise.SetError(ComErrc::kServiceNotAvailable);
-            return promise.get_future();
+            return createError(setPromiseResource_, setPromiseAllocator_);
         }
     }
 
@@ -277,9 +281,44 @@ protected:
         }
     }
 
+    /** @brief Helper function to create a Future that contains kServiceNotAvailable error. */
+    template<typename ResourceType, typename AllocType>
+    ara::core::Future<FieldType> createError(ResourceType resource, AllocType alloc)
+    {
+        // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
+        // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
+        std::lock_guard<std::mutex> lk(promiseMutex_);
+        if (resource->probe_allocation(requiredPromiseStorage_))
+        {
+            ara::core::Promise<FieldType> promise(std::allocator_arg, alloc);
+            promise.SetError(ComErrc::kServiceNotAvailable);
+            return promise.get_future();
+        }
+        else
+        {
+            Logger::GetInstance().LogError() << "No more space to create a promise!";
+            return ara::core::Future<FieldType>();
+        }
+    }
+
     NotifierUniquePtr notifier{}; ///< The notifier event
     GetterUniquePtr getter{};     ///< The getter method
     SetterUniquePtr setter{};     ///< The setter method
+
+    /** @brief Mutex to protect concurrent promise creation. */
+    std::mutex promiseMutex_{};
+    /** @brief Required storage space to create a promise for Set(). */
+    static constexpr size_t requiredPromiseStorage_{ara::core::pmr::get_size_of_promise_instance<FieldType>()};
+    /** @brief Promise Memory resource for Set(). */
+    SelfManagedResource setPromiseResource_{ara::core::pmr::self_managed_resource::CreateInstance(
+        ara::core::pmr::get_storage_requirement_of_promise<FieldType, pipc::PIPC_MAX_CONCURRENT_CLIENT_REQUESTS>())};
+    /** @brief Promise allocator for Set(). */
+    PromiseAlloc setPromiseAllocator_{setPromiseResource_.get()};
+    /** @brief Promise Memory resource for Get(). */
+    SelfManagedResource getPromiseResource_{ara::core::pmr::self_managed_resource::CreateInstance(
+        ara::core::pmr::get_storage_requirement_of_promise<FieldType, pipc::PIPC_MAX_CONCURRENT_CLIENT_REQUESTS>())};
+    /** @brief Promise allocator for Get(). */
+    PromiseAlloc getPromiseAllocator_{getPromiseResource_.get()};
 };
 
 } // namespace binding

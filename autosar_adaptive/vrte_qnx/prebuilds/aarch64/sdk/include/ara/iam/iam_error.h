@@ -13,7 +13,13 @@ namespace iam {
 /// ara::iam.
 enum class IamErrc : ara::core::ErrorDomain::CodeType {
   kNoError = 0U,
-  KParsingFailure,
+  kEnvVarNull = 1U,
+  kSwClusterError = 2U,
+  kNoSwClusterFound = 3U,
+  kFlatcfgLoadError = 4U,
+  kGetIAMEcuCfgNull = 5U,
+  kParseEcucfgPipcConfigError = 6U,
+  kParseEcucfgSomeipConfigError = 7U
 };
 
 /// @brief Exception type thrown for Iam errors.
@@ -62,8 +68,31 @@ public:
     case Errc::kNoError:
       message = "No error!";
       break;
-    case Errc::KParsingFailure:
-      message = "Iam Initializaion failed during parsing";
+    case Errc::kEnvVarNull:
+      message = "Iam Initializaion failed during parsing - Config Path Null";
+      break;
+    case Errc::kSwClusterError:
+      message =
+          "Iam Initializaion failed during parsing - Software Cluster Error";
+      break;
+    case Errc::kNoSwClusterFound:
+      message =
+          "Iam Initializaion failed during parsing - No Software Cluster Found";
+      break;
+    case Errc::kFlatcfgLoadError:
+      message = "Iam Initializaion failed during parsing - Flatcfg Load Error";
+      break;
+    case Errc::kGetIAMEcuCfgNull:
+      message =
+          "Iam Initializaion failed during parsing - IAM Ecucfg Buffer null";
+      break;
+    case Errc::kParseEcucfgPipcConfigError:
+      message = "Iam Initializaion failed during parsing - Parsing ECUCFG PIPC "
+                "configuration Failed";
+      break;
+    case Errc::kParseEcucfgSomeipConfigError:
+      message = "Iam Initializaion failed during parsing - Parsing SomeIP PIPC "
+                "configuration Failed";
       break;
     default:
       message = "Unknown error!";
@@ -71,7 +100,13 @@ public:
     }
     return message;
   }
-
+// clang-format off
+#if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
+/* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
+#pragma CTC ANNOTATION This function cannot be covered in tests because once an exception is raised,code excecution flow will never return back to line 87
+#pragma CTC SKIP
+#endif
+  // clang-format on
   /// @brief throws exception of error code
   /// @param[in] errorCode  an error code identifier from the @c IamErrc
   /// enumeration
@@ -79,6 +114,12 @@ public:
   ThrowAsException(const ara::core::ErrorCode &errorCode) const override {
     core::ThrowOrTerminate<Exception>(errorCode);
   }
+// clang-format off
+#if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
+/* RULECHECKER_comment(1:0,1:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
+#pragma CTC ENDSKIP
+#endif
+  // clang-format on
 };
 
 namespace internal {
@@ -87,7 +128,7 @@ constexpr IamErrorDomain g_iamErrorDomain{};
 /// @brief Return a reference to the global IamErrorDomain.
 /// @returns the IamErrorDomain
 inline constexpr const ara::core::ErrorDomain &GetIamErrorDomain() noexcept {
- return internal::g_iamErrorDomain;
+  return internal::g_iamErrorDomain;
 }
 
 /// @brief Makes Error Code instances from the Iam Error Domain.

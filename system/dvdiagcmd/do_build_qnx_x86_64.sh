@@ -85,6 +85,6 @@ echo BUILD_CMAKE_BUILDOPTIONS=${BUILD_CMAKE_BUILDOPTIONS}
 echo BUILD_NATIVE_OPTIONS=${BUILD_NATIVE_OPTIONS}
 
 # vrteb.sh install -a ${BUILD_TARGET} ${BUILD_OPTIONS}  -m ${ROOT_DIR}/init_tools.sh -Dsdk.qnx.profile1.path=${RB_QNX_HOME} -Dqnx.sdk.path=${RB_QNX_HOME} -Dvrte.sdk.fs1.aarch64.path=${ROOT_DIR}/_dep_QNX_aarch64 -Dvrte.sdk.fs1.x86_64.path=${ROOT_DIR}/_dep_QNX_x86_64 --c ${BUILD_CMAKE_GENOPTIONS} --cb ${BUILD_CMAKE_BUILDOPTIONS} -- ${BUILD_NATIVE_OPTIONS}
-vrteb.sh install -o ${ROOT_DIR}/build -s ${ROOT_DIR}  -a ${BUILD_TARGET} ${BUILD_OPTIONS} --c -DUSE_WOLFSSL_LIC_AVAILABLE=OFF > compile.log
+vrteb.sh install -o ${ROOT_DIR}/build -s ${ROOT_DIR}  -a ${BUILD_TARGET} ${BUILD_OPTIONS} > compile.log
 
  

@@ -1,20 +1,23 @@
-//=====================================================================================
+//==========================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
 // authorization is prohibited. Offenders will be held liable for the
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
-//=====================================================================================
+//==========================================================================================
 
 #ifndef COM_BINDING_CALLERCLASSFIREFORGETSERIALIZED_HPP
 #define COM_BINDING_CALLERCLASSFIREFORGETSERIALIZED_HPP
 
 #include "SerializedSample.hpp"
 #include "serializer/ArgumentDeserializerCarrier.hpp"
+#include "serializer/DeserializeInputArguments.hpp"
+#include "serializer/SerializerUtils.hpp"
+#include "utils/Apply.hpp"
 
 #include <functional>
 #include <iostream>
@@ -23,6 +26,7 @@ namespace com
 {
 namespace binding
 {
+
 /**
  * @brief Helper class for deserialization & apply within a FF method.
  *
@@ -33,16 +37,31 @@ template<typename... Args>
 class CallerClassFireForgetSerialized
 {
 public:
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Procedure callerfunction() of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    /* RULECHECKER_comment(2, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true) */
-    // clang-format on
-    static void callerfunction(std::function<void(const Args...)>& m_func,
-                               uint64_t offset,
-                               const binding::SerializedSample& serializedSample,
-                               serializer::ArgumentDeserializerCarrier<sizeof...(Args), Args...>* deserializercarrierp)
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Procedure callerfunction() of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+    // RULECHECKER_comment(1, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data.", true)
+    static void callerfunction(
+        std::function<void(const Args...)>& m_func,
+        uint64_t offset,
+        const binding::SerializedSample& serializedSample,
+        // coverity[autosar_cpp14_a8_4_10_violation] deserializercarrierp cannot be nullptr here, converting to reference implies refactoring the ServiceSkeleton_cpp FTL template file.
+        serializer::ArgumentDeserializerCarrier<sizeof...(Args), Args...>* deserializercarrierp)
     {
-        callstackbuilder<sizeof...(Args), true, Args...>{m_func, offset, serializedSample, *deserializercarrierp};
+        // coverity[autosar_cpp14_m0_1_2_violation] The code is reachable because the input data ensures the value of `tlvDataId` is valid through prior validation.
+        if (deserializercarrierp->tlvDataId >= 0U
+            && deserializercarrierp->tlvDataId != com::serializer::DEFAULT_TLV_DATA_ID)
+        {
+            std::tuple<Args...> args;
+            if (::com::serializer::ArgumentDeserializerTlv<sizeof...(Args), Args...>::deserialize(
+                    // coverity[autosar_cpp14_a4_7_1_violation] The calculation will not cause wrap-around because the maximum value of the offset is 20 and SOMEIP_HEADER_SIZE is 8.
+                    args, offset + SerializedSample::SOMEIP_HEADER_SIZE, serializedSample, deserializercarrierp))
+            {
+                ::com::utils::Apply(m_func, args);
+            }
+        }
+        else
+        {
+            callstackbuilder<sizeof...(Args), true, Args...>{m_func, offset, serializedSample, *deserializercarrierp};
+        }
     }
 
 private:
@@ -53,10 +72,8 @@ private:
     class callstackbuilder<0, false, Tss...>
     {
     public:
-        // clang-format off
-        // RULECHECKER_comment(3, 1, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-        /* RULECHECKER_comment(2, 7, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 7, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+        // RULECHECKER_comment(1, 7, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true)
         callstackbuilder(callstackbuilder<1,
                                           (1U == sizeof...(Args)),
                                           typename std::tuple_element<sizeof...(Args) - 1U, std::tuple<Args...>>::type,
@@ -73,10 +90,8 @@ private:
     class callstackbuilder<0, true, Tss...>
     {
     public:
-        // clang-format off
-        // RULECHECKER_comment(3, 1, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-        /* RULECHECKER_comment(2, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 4, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+        // RULECHECKER_comment(1, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true)
         callstackbuilder(std::function<void()>& m_func,
                          uint64_t,
                          const binding::SerializedSample&,
@@ -90,10 +105,8 @@ private:
     class callstackbuilder<N, false, T1, Ts...>
     {
     public:
-        // clang-format off
-        // RULECHECKER_comment(3, 1, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-        /* RULECHECKER_comment(2, 9, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 9, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+        // RULECHECKER_comment(1, 9, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true)
         callstackbuilder(
             callstackbuilder<N + 1U,
                              ((N + 1U) == sizeof...(Args)),
@@ -106,17 +119,16 @@ private:
             : r_callstackbuilder(csb)
         {
             uint32_t readbytes;
-            if ((serializedSample.size() >= offset)
-                && (std::numeric_limits<uint32_t>::max() >= (serializedSample.size() - offset)))
+            if ((serializedSample.payloadSize() >= offset)
+                && (std::numeric_limits<uint32_t>::max() >= (serializedSample.payloadSize() - offset)))
             {
                 // TODO: Remove type casts once the interface has size_t
-                bool ok = (adc.desp)->deserialize((serializedSample.data() + offset),
-                                                  // clang-format off
-                                                  // coverity[autosar_cpp14_a4_7_1_violation] no data loss since the check that the difference results in a positive value is done before as a precondition for the current branch.
-                                                  static_cast<uint32_t>(serializedSample.size() - offset),
-                                                  // clang-format on
-                                                  &parametervalue,
-                                                  readbytes);
+                bool ok = (adc.desp)->deserialize(
+                    (serializedSample.payload() + offset),
+                    // coverity[autosar_cpp14_a4_7_1_violation] no data loss since the check that the difference results in a positive value is done before as a precondition for the current branch.
+                    static_cast<uint32_t>(serializedSample.payloadSize() - offset),
+                    &parametervalue,
+                    readbytes);
                 if ((ok) && (std::numeric_limits<uint64_t>::max() - offset >= readbytes))
                 {
                     callstackbuilder<N - 1U, false, Ts...>{*this,
@@ -150,28 +162,25 @@ private:
     class callstackbuilder<sizeof...(Args), true, T1, Ts...>
     {
     public:
-        // clang-format off
-        // RULECHECKER_comment(3, 1, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-        /* RULECHECKER_comment(2, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 4, check_max_parameters, "Constructor of the callstackbuilder class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+        // RULECHECKER_comment(1, 4, check_cheap_to_copy_in_parameter, "SerializedSample reference points to variable sized data", true)
         callstackbuilder(std::function<void(const T1, const Ts...)>& m_func,
                          uint64_t offset,
                          const binding::SerializedSample& serializedSample,
                          serializer::ArgumentDeserializerCarrier<sizeof...(Args), T1, Ts...>& adc)
             : func(m_func)
         {
-            if ((serializedSample.size() >= offset)
-                && (std::numeric_limits<uint32_t>::max() >= (serializedSample.size() - offset)))
+            if ((serializedSample.payloadSize() >= offset)
+                && (std::numeric_limits<uint32_t>::max() >= (serializedSample.payloadSize() - offset)))
             {
                 uint32_t readbytes;
                 // TODO: Remove type casts once the interface has size_t
-                bool ok = (adc.desp)->deserialize((serializedSample.data(offset)),
-                                                  // clang-format off
-                                                  // coverity[autosar_cpp14_a4_7_1_violation] no data loss since the check that the difference results in a positive value is done before as a precondition for the current branch.
-                                                  static_cast<uint32_t>(serializedSample.size() - offset),
-                                                  // clang-format on
-                                                  &parametervalue,
-                                                  readbytes);
+                bool ok = (adc.desp)->deserialize(
+                    (serializedSample.payload(offset)),
+                    // coverity[autosar_cpp14_a4_7_1_violation] no data loss since the check that the difference results in a positive value is done before as a precondition for the current branch.
+                    static_cast<uint32_t>(serializedSample.payloadSize() - offset),
+                    &parametervalue,
+                    readbytes);
                 if ((ok) && (std::numeric_limits<uint64_t>::max() - offset >= readbytes))
                 {
                     callstackbuilder<sizeof...(Args) - 1U, false, Ts...>{*this,

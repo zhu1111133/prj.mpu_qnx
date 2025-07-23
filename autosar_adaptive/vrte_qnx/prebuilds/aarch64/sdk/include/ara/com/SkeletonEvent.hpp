@@ -1,12 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2020-2024 by Robert Bosch GmbH. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2021-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 //
 /// @file      SkeletonEvent.hpp
 /// @brief     Front end class for skeleton events
@@ -48,8 +49,7 @@ template<typename SampleType_T>
 class SkeletonEvent
 {
     // Make the Skeleton Factory & Skeleton a friend class
-    
-    // clang-format off
+
     //
     // extended rational for the check_friend_declaration rulechecker comments:
     // - there is the Bridge pattern implemented in order to decouple the functionalities from the base ones
@@ -59,16 +59,11 @@ class SkeletonEvent
     // - skeleton, as an object's type, is used as different instances in the skeleton factory class, and in order
     //   for the current class to properly operate with the skeletons, also the protected methods of the skeleton
     //   need to be available in this case.
-    // clang-format on
-    
+
     template<ara::com::NetworkBindingEnum NetworkBinding>
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of SkeletonFactory.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of SkeletonFactory.", true)
     friend class ::com::service_deployment::SkeletonFactory;
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Skeleton.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Skeleton.", true)
     friend class ::com::service_deployment::Skeleton;
 
 public:
@@ -84,9 +79,7 @@ public:
     }
 
     /** \brief Redirection to the event implementation's \see Send() method */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     ara::core::Result<void> Send(const SampleType& data)
     {
         return pImpl->Send(data);

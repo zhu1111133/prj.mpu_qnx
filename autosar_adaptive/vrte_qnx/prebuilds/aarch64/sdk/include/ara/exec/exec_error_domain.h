@@ -288,9 +288,10 @@ inline void ExecErrorDomain::ThrowAsException(ara::core::ErrorCode const& errorC
 
 namespace internal
 {
-/* RULECHECKER_comment(2, 1, check_static_object_dynamic_initialization, "This implementation is safe because it does not depend on the order in which constructors and initializers are called.", true); */
-// coverity[autosar_cpp14_a2_10_4_violation:FALSE] This variable name overlaps with a variable defined in the conan package.
-static const ExecErrorDomain g_ExecErrorDomain;
+    /* RULECHECKER_comment(3, 1, check_static_object_dynamic_initialization, "This implementation is safe because it does not depend on the order in which constructors and initializers are called.", true); */
+    // coverity[autosar_cpp14_a2_10_4_violation:FALSE] This variable name overlaps with a variable defined in the conan package.
+    // coverity[autosar_cpp14_m3_4_1_violation:FALSE] Global, as per Specification of Adaptive Platform Core
+    static const ExecErrorDomain g_ExecErrorDomain;
 }
 
 /**

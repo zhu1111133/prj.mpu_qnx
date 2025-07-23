@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -78,10 +78,9 @@ public:
     template<size_t N, typename... TLayers>
     inline void onNotification(PtpEndpoint<TLayers...>& endpoint, StateChange change)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-        PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Received notification " << protocol::ToString(change) ;
-        // clang-format on
+        PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Received notification " << protocol::ToString(change);
+
         // We were not connected yet
         if (state_ == SubscriberInternalState::kInvalid)
         {
@@ -92,10 +91,8 @@ public:
                 // immediate connection request
                 if (subscriptionState_ == SubscriberPublicState::kSubscriptionPending)
                 {
-                    // clang-format off
                     // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Requesting connection" ;
-                    // clang-format on
+                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Requesting connection";
                     static_cast<void>(endpoint.template getLayer<N - 1U>().template requestActivation<N - 1U>(endpoint));
                 }
             }
@@ -105,10 +102,9 @@ public:
                 state_ = SubscriberInternalState::kNotSubscribed;
                 if (subscriptionState_ == SubscriberPublicState::kSubscriptionPending)
                 {
-                    // clang-format off
                     // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Sending subscription request" ;
-                    // clang-format on
+                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Sending subscription request";
+
                     state_             = SubscriberInternalState::kSubscriptionPending;
                     subscriptionState_ = SubscriberPublicState::kSubscriptionPending;
                     static_cast<void>(this->sendSubscriptionIndication<N>(endpoint));
@@ -123,10 +119,9 @@ public:
                 state_ = SubscriberInternalState::kInvalid;
                 if (subscriptionState_ == SubscriberPublicState::kSubscribed)
                 {
-                    // clang-format off
                     // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Switching to subscription pending" ;
-                    // clang-format on
+                    PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Switching to subscription pending";
+
                     subscriptionState_ = SubscriberPublicState::kSubscriptionPending;
                     auto& callback     = subscriptionStateChangeCbk_.read();
                     if (callback)
@@ -137,10 +132,9 @@ public:
             }
             else
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                PIPC_LOG_ERROR() << "SubscriberPtpLayer: Unexpected ConnectionIdle notification while already connected";
-                // clang-format on
+                PIPC_LOG_ERROR()
+                    << "SubscriberPtpLayer: Unexpected ConnectionIdle notification while already connected";
             }
         }
     }
@@ -195,11 +189,9 @@ public:
             subscriptionState_ = SubscriberPublicState::kNotSubscribed;
             if (resultSend != ReturnCode::kOk)
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
                 PIPC_LOG_ERROR() << "SubscriberPtpLayer: could not sent UnsubscriptionIndication: "
-                                 << ToString(resultSend) ;
-                // clang-format on
+                                 << ToString(resultSend);
                 return resultSend;
             }
 
@@ -229,10 +221,10 @@ public:
         bool msgUnderstood         = false;
         PublisherMsg& publisherMsg = pdu.payload();
         auto msgIndex              = publisherMsg.index();
-        // clang-format off
+
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
         PIPC_LOG_DEBUG() << "SubscriberPtpLayer: Received a message with idx " << static_cast<size_t>(msgIndex);
-        // clang-format on
+
         if (state_ == SubscriberInternalState::kSubscriptionPending)
         {
             if (msgIndex == static_cast<uint8_t>(PublisherMsgs::Type::kSubscriptionAcknowledge))
@@ -277,12 +269,10 @@ public:
 
         if (!msgUnderstood)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_ERROR() << "SubscriberPtpLayer: Couldn't understand publisher message (internal state "
                              << static_cast<size_t>(state_) << ", publisher message " << static_cast<size_t>(msgIndex)
-                             << ")" ;
-            // clang-format on
+                             << ")";
             return ReturnCode::kAppError;
         }
 
@@ -319,11 +309,10 @@ protected:
         auto resultSend = endpoint.send(pdu);
         if (resultSend != ReturnCode::kOk)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_ERROR() << "SubscriberPtpLayer: could not sent SubscriptionIndication: " << ToString(resultSend);
-            // clang-format on
         }
+
         return resultSend;
     }
 

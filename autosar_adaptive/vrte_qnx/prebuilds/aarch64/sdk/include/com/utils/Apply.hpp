@@ -16,6 +16,7 @@ namespace utils
  * @brief Expand an index_sequence and apply the integers to a callable.
  */
 template<class F, size_t... Is>
+// coverity[autosar_cpp14_a7_1_5_violation] The usage of auto for the function signature is compliant with existing AUTOSAR guidelines.
 constexpr auto IdxApplyImpl(F&& f, std::index_sequence<Is...>)
 {
     return f(std::integral_constant<size_t, Is>{}...);
@@ -30,6 +31,7 @@ constexpr auto IdxApplyImpl(F&& f, std::index_sequence<Is...>)
  * @return constexpr auto
  */
 template<size_t N, class F>
+// coverity[autosar_cpp14_a7_1_5_violation] The usage of auto for the function signature is compliant with existing AUTOSAR guidelines.
 constexpr auto IdxApply(F&& f)
 {
     return IdxApplyImpl(f, std::make_index_sequence<N>{});
@@ -45,8 +47,10 @@ constexpr auto IdxApply(F&& f)
  * @return constexpr auto
  */
 template<class Tuple, class F>
+// coverity[autosar_cpp14_a7_1_5_violation] The usage of auto for the function signature is compliant with existing AUTOSAR guidelines.
 constexpr auto Apply(F&& f, Tuple& t)
 {
+    // coverity[autosar_cpp14_a7_1_5_violation] The usage of auto for the lambda is compliant with existing AUTOSAR guidelines.
     return IdxApply<std::tuple_size<Tuple>{}>([&](auto... Is) { return f(std::get<Is>(t)...); });
 }
 

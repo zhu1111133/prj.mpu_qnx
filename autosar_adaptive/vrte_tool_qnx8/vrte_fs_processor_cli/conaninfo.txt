@@ -1,0 +1,23 @@
+[settings]
+
+
+[requires]
+
+
+[options]
+    release_type=internal
+
+[full_settings]
+
+
+[full_requires]
+
+
+[full_options]
+    release_type=internal
+
+[recipe_hash]
+    f5ba393a74101ad5406fbdf20a6b73ef
+
+[env]
+

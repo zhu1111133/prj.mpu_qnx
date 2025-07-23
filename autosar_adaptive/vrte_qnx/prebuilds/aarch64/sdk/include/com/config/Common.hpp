@@ -22,22 +22,16 @@ namespace com
 namespace config
 {
 /** @brief Special value for requesting no available Instance Ids. */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr InstanceId NO_INSTANCE_IDS{0xFFFFFFFFU};
-// clang-format on
 
 /** @brief Special value for requesting no minor version. */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr MinorVersion NO_MINOR_VERSION{0xFFFFFFFFU};
-// clang-format on
 
 /** @brief Special value for requesting any minor version. */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr MinorVersion ANY_MINOR_VERSION{0xFFFFFFFFU};
-// clang-format on
 
 /**
  * @brief service ID and major version.
@@ -75,9 +69,7 @@ struct VersionedServiceId
 /**
  * @brief InstanceId and minor version.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-// clang-format on
+// RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
 struct VersionedInstanceId
 {
     /** @brief The instance id. */
@@ -135,9 +127,7 @@ struct RequiredVersionedInstanceId
  * The context is a container, which consists of all information relevant
  * to the deployment, but not specific to Events, Fields or Methods.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-// clang-format on
+// RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
 struct DeploymentContext
 {
     const char* serviceName;      ///< The name of the deployed service.

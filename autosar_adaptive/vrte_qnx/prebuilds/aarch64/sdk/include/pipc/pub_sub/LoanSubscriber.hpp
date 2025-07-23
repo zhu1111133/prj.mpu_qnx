@@ -60,11 +60,9 @@ public:
      */
     bool tryReceive(SamplePtr& ptr)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         return tryReceive(ptr, utils::NoLock{});
     }
 
@@ -87,9 +85,8 @@ public:
         reinterpret_cast can be inserted without problems. The type 'loan::LoanedSamplePtr<const utils::Placeholder>: is
         a more generic placeholder.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A specific sample pointer is converted into a generic sample pointer. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A specific sample pointer is converted into a generic sample pointer. See rationale.", true)
         InternalSamplePtr* tmp = reinterpret_cast<InternalSamplePtr*>(&ptr);
         auto ret               = this->getAppLayer().getMailbox().try_pop(*tmp);
         if (ret == ReturnCode::kOk)

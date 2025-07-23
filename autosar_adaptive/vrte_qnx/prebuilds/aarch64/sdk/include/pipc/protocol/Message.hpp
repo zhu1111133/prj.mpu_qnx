@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -238,7 +238,7 @@ public:
     using Header = typename utils::Variadic::Type<N, TLayers...>::type::Header;
 
     /** @brief Get a reference to the layer's header. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "function cannot be static.", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "function cannot be static.", false);
     constexpr Header<NLayer>& header() const
     {
         return getHeader<NLayer>();
@@ -283,10 +283,9 @@ public:
          - Required to store the address value of “storage_” in an integer type variable.
          - 'storage_' is created with the correct size and correct memory placement.
         */
-        // clang-format off
-        /* RULECHECKER_comment(4, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable. See rationale.", true) */
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "Access to TPayload is possible here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(3, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable. See rationale.", true)
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "Access to TPayload is possible here. See rationale.", true)
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] This reinterpret_cast should not cause any problems.
         return *reinterpret_cast<TPayload*>(reinterpret_cast<size_t>(&storage_) + offset);
     }
@@ -311,18 +310,15 @@ public:
          - Required to store the address value of “storage_” in an integer type variable.
          - 'storage_' is created with the correct size and correct memory placement.
         */
-        // clang-format off
-        /* RULECHECKER_comment(4, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable. See rationale.", true) */
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "Access to TPayload is possible here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(3, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable. See rationale.", true)
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "Access to TPayload is possible here. See rationale.", true)
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] This reinterpret_cast should not cause any problems.
         return *reinterpret_cast<TPayload*>(reinterpret_cast<size_t>(&storage_) + offset);
     }
 
     /** @brief Equal operator (used mainly for testing). */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline bool operator==(const Message<TPayload, NLayer, TLayers...>& other) const
     {
         // Getting tired of parameter pack unrolling...
@@ -343,31 +339,29 @@ public:
 
     /** @brief explicit conversion to a different message. */
     template<typename TOtherPayload, size_t NOtherLayer>
-    explicit constexpr operator Message<TOtherPayload, NOtherLayer, TLayers...>&()
+    explicit constexpr operator Message<TOtherPayload, NOtherLayer, TLayers...> &()
     {
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
         The 'static_assert(NLayer <sizeof...(TLayers),...' ensures that the NOtherLayer does not exceed the number of
         TLayers. This makes a reinterpret_cast possible and does not pose a problem.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "An existing message is converted into a message of a different type. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "An existing message is converted into a message of a different type. See rationale.", true)
         return *reinterpret_cast<Message<TOtherPayload, NOtherLayer, TLayers...>*>(this);
     }
 
     /** @brief explicit conversion to a different message. */
     template<typename TOtherPayload, size_t NOtherLayer>
-    explicit constexpr operator const Message<TOtherPayload, NOtherLayer, TLayers...>&() const
+    explicit constexpr operator const Message<TOtherPayload, NOtherLayer, TLayers...> &() const
     {
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
         The 'static_assert(NLayer <sizeof...(TLayers),...' ensures that the NOtherLayer does not exceed the number of
         TLayers. This makes a reinterpret_cast possible and does not pose a problem.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "An existing message is converted into a message of a different type. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "An existing message is converted into a message of a different type. See rationale.", true)
         return *reinterpret_cast<const Message<TOtherPayload, NOtherLayer, TLayers...>*>(this);
     }
 
@@ -391,10 +385,9 @@ public:
         appropriate address, including the correct layerOffset for the header<N> is then calculated in addr. The second
         reinterpret_cast should not cause any problems.
         */
-        // clang-format off
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable form. See rationale.", true) */
-        /* RULECHECKER_comment(2, 3, check_reinterpret_cast, "Interpret the memory at the calculated address addr as header<N>. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "Set the address to storage_ in a calculable form. See rationale.", true)
+        // RULECHECKER_comment(1, 3, check_reinterpret_cast, "Interpret the memory at the calculated address addr as header<N>. See rationale.", true)
         size_t addr = reinterpret_cast<size_t>(&storage_) + internal::LayerOffset<TPayload, N, TLayers...>();
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] This reinterpret_cast should not cause any problems.
         return *reinterpret_cast<Header<N>*>(addr);
@@ -402,20 +395,16 @@ public:
 
 private:
     /** @brief Check the N-th header for operator==. */
-    // clang-format off
-    /* RULECHECKER_comment(3, 2, check_member_function_missing_static, "function cannot be static", false); */
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_member_function_missing_static, "function cannot be static", false);
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<size_t N>
     inline typename std::enable_if<N <= NLayer, bool>::type checkHeader(const Message& other) const
     {
         return (getHeader<N>() == other.getHeader<N>());
     }
 
-    // clang-format off
-    /* RULECHECKER_comment(3, 2, check_member_function_missing_static, "function cannot be static", false); */
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_member_function_missing_static, "function cannot be static", false);
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<size_t N>
     inline typename std::enable_if<(N > NLayer), bool>::type checkHeader(const Message&) const
     {
@@ -433,9 +422,8 @@ private:
     }
 
     /** @brief The storage for the message. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     std::aligned_storage_t<Size(), internal::MsgAlign<TPayload, NLayer, TLayers...>()> storage_{};
 };
 

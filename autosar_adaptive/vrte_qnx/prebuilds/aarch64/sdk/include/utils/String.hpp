@@ -502,7 +502,7 @@ public:
         // coverity[non_const_printf_format_string] format string is guaranteed to be correct in this project
         // coverity[autosar_cpp14_a4_7_1_violation] In the design, it is ensured that may wrap do not occur.
         Integer const additionalLen = snprintf(&buf[len], CAPACITY - len, format, args...);
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureTheresNoEncodingErrorOrReNulTerminate cannot be forced to fail. Uncovered route is reviewed that it matches design>
@@ -520,7 +520,7 @@ public:
 
         // coverity[autosar_cpp14_a4_7_1_violation] In the design, it is ensured that may wrap do not occur.
         size_t const newLen = len + static_cast<size_t>(additionalLen);
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #pragma CTC ANNOTATION < UT can not cover true state as BoundsCheckNewLenOrReNulTerminate cannot be forced to fail.Uncovered route is reviewed that it matches design>
@@ -531,9 +531,9 @@ public:
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #pragma CTC ENDSKIP
         #endif
-// clang-format on
+        // clang-format on
 
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureThereAreNoNulTerminatorsInRangeOrReNulTerminate cannot be forced to fail. Uncovered route is reviewed that it matches design>
@@ -578,7 +578,7 @@ public:
         TRY(EnsureNotNullptr(format));
 
         Integer const additionalLen = vsnprintf(buf + len, CAPACITY - len, format, argp);
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureTheresNoEncodingErrorOrReNulTerminate cannot be forced tofail. Uncovered route is reviewed that it matches design>
@@ -631,7 +631,7 @@ public:
         // coverity[autosar_cpp14_a4_7_1_violation] In the design, it is ensured that may wrap do not occur.
         Integer const additionalLen = snprintf(&buf[len], CAPACITY - len, format, args...);
 
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureTheresNoEncodingErrorOrReNulTerminate cannot be forced to fail. Uncovered route is reviewed that it matches design>
@@ -650,7 +650,7 @@ public:
         size_t const unsaturatedNewLen = len + static_cast<size_t>(additionalLen);
         size_t const newLen = SaturateNewLen(unsaturatedNewLen);
 
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureThereAreNoNulTerminatorsInRangeOrReNulTerminate cannot be forced to fail. Uncovered route is reviewed that it matches design>
@@ -696,7 +696,7 @@ public:
         TRY(EnsureNotNullptr(format));
 
         Integer const additionalLen = vsnprintf(&buf[len], CAPACITY - len, format, argp);
-// clang-format off
+        // clang-format off
         #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
         /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
         #    pragma CTC ANNOTATION <UT can not cover true state as EnsureThereAreNoNulTerminatorsInRangeOrReNulTerminate cannot be forced to fail. Uncovered route is reviewed that it matches design>
@@ -883,6 +883,23 @@ public:
         diffOut = strncmp(AsStr(), other, len + 1u);
         return StdReturnType::OK;
     }
+    /// @brief Retrieves a character, which is located at a certain index, from the internal array.
+    /// @warning No one may modify the String during the duration of this call.
+    /// @param a index from the array
+    /// @param[out] character located at the certain index
+    /// @return Whether a charater was successfully retrieved from the array
+    StdReturnType GetCharAtIndex(size_t const index, char& c)
+    {
+        if (index < len)
+        {
+            c = buf[index];
+            return StdReturnType::OK;
+        }
+        else
+        {
+            return StdReturnType::GENERAL_ERROR;
+        }
+    }
 
 private:
     /// @brief Only set the length of the string and don't nul-terminate it.
@@ -1051,7 +1068,7 @@ private:
     /// properly initialized. The final byte of buf always needs to be a
     /// nul-terminator.
     char buf[CAPACITY]{'\0'};
-};
+}; // namespace utils
 } // namespace utils
 
 } // namespace exm

@@ -1,7 +1,7 @@
 // =============================================================================
 //  C O P Y R I G H T
 // -----------------------------------------------------------------------------
-// @copyright (c) 2021-2023 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2021-2025 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
 //  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 //  distribution is an offensive act against international law and may be
@@ -36,7 +36,7 @@ class ITimeBaseReader;
  * IntstanceSpecifier.
  *
  * It allows to get the current time_point, the rate deviation, the current status and the received user data
- * @traceid{SWS_TS_01000}@tracestatus{valid}
+ * @traceid{SWS_TS_01000}
  */
 class SynchronizedTimeBaseConsumer final {
    public:
@@ -98,7 +98,7 @@ class SynchronizedTimeBaseConsumer final {
     /**
      * @brief Method to obtain the current rate deviation of the clock.
      * @returns The current rate deviation.
-     * @traceid{SWS_TS_01008}@tracestatus{valid}
+     * @traceid{SWS_TS_01008}
      */
     double GetRateDeviation() const noexcept;
 
@@ -116,7 +116,7 @@ class SynchronizedTimeBaseConsumer final {
      * leap or userdata).
      *
      * A maximum of one notifier can be registered. Every further registration overwrites the current registration.
-     * @traceid{SWS_TS_01010}@tracestatus{valid}
+     * @traceid{SWS_TS_01010}
      */
     void RegisterStatusChangeNotifier(std::function<void(const SynchronizedTimeBaseStatus&)> notifier) noexcept;
 
@@ -132,7 +132,7 @@ class SynchronizedTimeBaseConsumer final {
      * @param[in] notifier  The function to unregister.
      *
      * A maximum of one notifier can be registered. Every further registration overwrites the current registration.
-     * @traceid{SWS_TS_01012}@tracestatus{valid}
+     * @traceid{SWS_TS_01012}
      */
     void RegisterSynchronizationStateChangeNotifier(
         std::function<void(const SynchronizationStatus&)> notifier) noexcept;
@@ -148,7 +148,7 @@ class SynchronizedTimeBaseConsumer final {
      *
      * A maximum of one notifier can be registered. Every further registration overwrites the current registration.
      * @param[in] notifier  The function to be called if the TimeBaseStatus has changed.
-     * @traceid{SWS_TS_01014}@tracestatus{valid}
+     * @traceid{SWS_TS_01014}
      */
     void RegisterTimeLeapNotifier(std::function<void(const SynchronizedTimeBaseStatus&)> notifier) noexcept;
 
@@ -181,7 +181,7 @@ class SynchronizedTimeBaseConsumer final {
      * A maximum of one notifier can be registered. Every further registration overwrites the current registration.
      * The Tsync will not do any queuing. If needed it has to be done within the notifier.
      * @param[in] notifier  The function to be called.
-     * @traceid{SWS_TS_01018}@tracestatus{valid}
+     * @traceid{SWS_TS_01018}
      */
     void RegisterTimePrecisionMeasurementNotifier(
         std::function<void(const TimePrecisionMeasurement&)> notifier) noexcept;
@@ -194,7 +194,6 @@ class SynchronizedTimeBaseConsumer final {
 
    private:
     std::unique_ptr<ITimeBaseReader> time_base_reader_;
-    mutable void* time_base_handle_ = nullptr;
 };
 
 } /* namespace tsync */

@@ -111,11 +111,8 @@ public:
     /// @returns actual length of the IV (now set to the algorithm context) in bits
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    // RULECHECKER_comment(1, 2, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual std::size_t
     GetActualIvBitLength(ara::core::Optional<CryptoObjectUid> ivUid) const noexcept = 0;
-    // clang-format on
 };
 
 } // namespace cryp

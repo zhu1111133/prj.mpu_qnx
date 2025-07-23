@@ -126,10 +126,8 @@ public:
     template<typename T = TRequest, typename = typename std::enable_if<!std::is_void<T>::value>::type>
     ReturnCode sendRequest(const T& request, RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest(request, requestId, utils::NoLock{});
     }
 
@@ -174,10 +172,8 @@ public:
     template<typename T = TRequest, typename = typename std::enable_if<std::is_void<T>::value>::type>
     ReturnCode sendRequest(RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest<TRequest>(requestId, utils::NoLock{});
     }
 
@@ -218,10 +214,8 @@ public:
      */
     inline ReturnCode sendRequest(SamplePtrRequest&& request, RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return BaseClass::sendRequest(static_cast<loan::SamplePtr<utils::Placeholder>&>(request),
                                       requestId,
                                       utils::NoLock{});

@@ -22,14 +22,15 @@
 #include "utils/PrimaryConfig.hpp"
 #include "exm/psc/ProcessStateClientErrorCodes.hpp"
 #include "pipc_sa/shmem/MappedPtr.hpp"
-#include "log/Log.hpp"
 
 namespace exm
 {
 namespace psc
 {
+/* RULECHECKER_comment(2, 1, check_single_use_pod_variable, "Not used in this repository, but is used throughout the project.", true); */
 // coverity[autosar_cpp14_a0_1_1_violation:FALSE] This value is used subsequently.
 constexpr unsigned long PIPC_MAXPAYLOAD = 48UL; ///< pipc_sa::Socket max payload size
+/* RULECHECKER_comment(6, 1, check_single_use_pod_variable, "Not used in this repository, but is used throughout the project.", true); */
 // coverity[autosar_cpp14_a0_1_1_violation:FALSE] This value is used subsequently.
 // The pipc queue size must be a power of 2 by the pipc specification.
 // Originally, the number needed is 800, but it is rounded up to 1024.

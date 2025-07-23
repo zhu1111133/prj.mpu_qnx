@@ -10,12 +10,11 @@
 #define FLATBUFFERS_DO_PRAGMA_(x) _Pragma(#x)
 #define FLATBUFFERS_DO_PRAGMA(x) FLATBUFFERS_DO_PRAGMA_(x)
 
-#ifdef __CTC__
-  #define FLATBUFFERS_CTC_ANNOTATION(justification_literal) \
-    FLATBUFFERS_DO_PRAGMA(CTC ANNOTATION justification_literal) FLATBUFFERS_REQUIRE_SEMICOLON
-#else
+// #ifdef __CTC__
+//   #define FLATBUFFERS_CTC_ANNOTATION(justification_literal) FLATBUFFERS_DO_PRAGMA(CTC ANNOTATION justification_literal) FLATBUFFERS_REQUIRE_SEMICOLON
+// #else
   #define FLATBUFFERS_CTC_ANNOTATION(justification_literal) FLATBUFFERS_REQUIRE_SEMICOLON
-#endif
+// #endif
 
 #ifdef __CTC__
   #define FLATBUFFERS_EXCLUDE_COVERAGE_START(justification_literal) \
@@ -161,21 +160,21 @@ namespace flatbuffers {
     #if __has_include(<string_view>) && (__cplusplus >= 201606 || (defined(_HAS_CXX17) && _HAS_CXX17))
       #include <string_view>
       namespace flatbuffers {
-        typedef std::string_view string_view;
+        using string_view = std::string_view;
       }
       #define FLATBUFFERS_HAS_STRING_VIEW 1
     // Check for std::experimental::string_view (in c++14, compiler-dependent)
     #elif __has_include(<experimental/string_view>) && (__cplusplus >= 201411)
       #include <experimental/string_view>
       namespace flatbuffers {
-        typedef std::experimental::string_view string_view;
+        using string_view = std::experimental::string_view;
       }
       #define FLATBUFFERS_HAS_STRING_VIEW 1
     // Check for absl::string_view
     #elif __has_include("absl/strings/string_view.h")
       #include "absl/strings/string_view.h"
       namespace flatbuffers {
-        typedef absl::string_view string_view;
+        using string_view = absl::string_view;
       }
       #define FLATBUFFERS_HAS_STRING_VIEW 1
     #endif
@@ -242,16 +241,16 @@ namespace flatbuffers {
 // Our default offset / size type, 32bit on purpose on 64bit systems.
 // Also, using a consistent offset type maintains compatibility of serialized
 // offset values between 32bit and 64bit systems.
-typedef uint32_t uoffset_t;
+using uoffset_t = uint32_t;
 
 // Signed offsets for references that can go in both directions.
-typedef int32_t soffset_t;
+using soffset_t = int32_t;
 
 // Offset/index used in v-tables, can be changed to uint8_t in
 // format forks to save a bit of space if desired.
-typedef uint16_t voffset_t;
+using voffset_t = uint16_t;
 
-typedef uintmax_t largest_scalar_t;
+using largest_scalar_t = uintmax_t;
 
 // In 32bits, this evaluates to 2GB - 1
 #define FLATBUFFERS_MAX_BUFFER_SIZE ((1ULL << (sizeof(::flatbuffers::soffset_t) * 8U - 1U)) - 1U)
@@ -288,17 +287,23 @@ template<typename T> T EndianSwap(T t) {
   if (sizeof(T) == 1U) {   // Compile-time if-then's.
     return t;
   } else if (sizeof(T) == 2U) {
-    union { T t; uint16_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP16(u.i);
-    return u.t;
+    uint16_t i;
+    std::memcpy(&i, &t, sizeof(T));
+    i = FLATBUFFERS_BYTESWAP16(i);
+    std::memcpy(&t, &i, sizeof(T));
+    return t;
   } else if (sizeof(T) == 4U) {
-    union { T t; uint32_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP32(u.i);
-    return u.t;
+    uint32_t i;
+    std::memcpy(&i, &t, sizeof(T));
+    i = FLATBUFFERS_BYTESWAP32(i);
+    std::memcpy(&t, &i, sizeof(T));
+    return t;
   } else if (sizeof(T) == 8U) {
-    union { T t; uint64_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP64(u.i);
-    return u.t;
+    uint64_t i;
+    std::memcpy(&i, &t, sizeof(T));
+    i = FLATBUFFERS_BYTESWAP64(i);
+    std::memcpy(&t, &i, sizeof(T));
+    return t;
   } else {
     FLATBUFFERS_ASSERT(0);
     return t;

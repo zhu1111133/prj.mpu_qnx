@@ -23,39 +23,7 @@
                               <VALUE>null</VALUE>
                             </TEXT-VALUE-SPECIFICATION>
                           </INIT-VALUE>
-                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                        <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                          <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/StateManagement/stm_database/FG_list_PrepareUpdate</DATA-ELEMENT-REF>
-                          <INIT-VALUE>
-                            <TEXT-VALUE-SPECIFICATION>
-                              <VALUE>null</VALUE>
-                            </TEXT-VALUE-SPECIFICATION>
-                          </INIT-VALUE>
-                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                        <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                          <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/StateManagement/stm_database/FG_list_VerifyUpdate</DATA-ELEMENT-REF>
-                          <INIT-VALUE>
-                            <TEXT-VALUE-SPECIFICATION>
-                              <VALUE>null</VALUE>
-                            </TEXT-VALUE-SPECIFICATION>
-                          </INIT-VALUE>
-                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                        <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                          <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/StateManagement/stm_database/FG_list_PrepareRollback</DATA-ELEMENT-REF>
-                          <INIT-VALUE>
-                            <TEXT-VALUE-SPECIFICATION>
-                              <VALUE>null</VALUE>
-                            </TEXT-VALUE-SPECIFICATION>
-                          </INIT-VALUE>
-                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                        <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
-                          <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/StateManagement/stm_database/rapid_shutdown_session</DATA-ELEMENT-REF>
-                          <INIT-VALUE>
-                            <TEXT-VALUE-SPECIFICATION>
-                              <VALUE>true</VALUE>
-                            </TEXT-VALUE-SPECIFICATION>
-                          </INIT-VALUE>
-                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                        </PERSISTENCY-DATA-REQUIRED-COM-SPEC>                        
                       </REQUIRED-COM-SPECS>
                       <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/StateManagement/stm_database</PROVIDED-REQUIRED-INTERFACE-TREF>
                     </PR-PORT-PROTOTYPE>
@@ -63,28 +31,10 @@
                 </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
                 <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
                   <SHORT-NAME>stm_database</SHORT-NAME>
-                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
-                  <REDUNDANCY>REDUNDANT</REDUNDANCY>
                   <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
                   <DATA-ELEMENTS>
                     <PERSISTENCY-DATA-ELEMENT>
                       <SHORT-NAME>update_session</SHORT-NAME>
-                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
-                    </PERSISTENCY-DATA-ELEMENT>
-                    <PERSISTENCY-DATA-ELEMENT>
-                      <SHORT-NAME>FG_list_PrepareUpdate</SHORT-NAME>
-                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
-                    </PERSISTENCY-DATA-ELEMENT>
-                    <PERSISTENCY-DATA-ELEMENT>
-                      <SHORT-NAME>FG_list_VerifyUpdate</SHORT-NAME>
-                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
-                    </PERSISTENCY-DATA-ELEMENT>
-                    <PERSISTENCY-DATA-ELEMENT>
-                      <SHORT-NAME>FG_list_PrepareRollback</SHORT-NAME>
-                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
-                    </PERSISTENCY-DATA-ELEMENT>
-                    <PERSISTENCY-DATA-ELEMENT>
-                      <SHORT-NAME>rapid_shutdown_session</SHORT-NAME>
                       <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
                     </PERSISTENCY-DATA-ELEMENT>
                   </DATA-ELEMENTS>

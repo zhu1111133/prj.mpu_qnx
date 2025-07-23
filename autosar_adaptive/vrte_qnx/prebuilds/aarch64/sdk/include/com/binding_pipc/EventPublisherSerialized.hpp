@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2020-2025, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -96,9 +96,7 @@ public:
      * @param data the data to be sent by the publisher
      * @return relevant ComErrc or returns void Result to represent successful Send
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     ara::core::Result<void> Send(const SampleType& data) override
     {
         // Calculate sizes
@@ -113,7 +111,7 @@ public:
             return ara::core::Result<void>::FromError(ComErrc::kCommunicationStackError);
         }
         uint32_t sampleSerializeStart{static_cast<uint32_t>(E2EHeaderLength)};
-        uint32_t totalSize{sampleSize + sampleSerializeStart};
+        uint32_t totalSize{sampleSize + sampleSerializeStart}; // in Bytes
 
         if (ctxSomeIp_)
         {
@@ -160,6 +158,7 @@ public:
 
         if (ctxSomeIp_)
         {
+            // coverity[cert_exp34_c_violation] sample is already checked, so sampleData cannot be nullptr
             if (!binding::SomeipHeaderGen::addHeader(sampleData, totalSize, *ctxSomeIp_))
             {
                 Logger::GetInstance().LogError()

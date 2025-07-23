@@ -36,16 +36,22 @@
 // The word AUTOSAR and the AUTOSAR logo are registered trademarks.
 // --------------------------------------------------------------------------
 
+/// @copyright 2024 Robert Bosch GmbH. All rights reserved.
+
 #ifndef ARA_PER_KEY_VALUE_STORAGE_H_
 #define ARA_PER_KEY_VALUE_STORAGE_H_
 
-#include "ara/per/per_error_domain.h"
-#include "ara/per/shared_handle.h"
+#include <ara/per/per_error_domain.h>
+#include <ara/per/shared_handle.h>
+#include <ara/per/serde.h>
 
-#include "ara/core/instance_specifier.h"
-#include "ara/core/result.h"
-#include "ara/core/string.h"
-#include "ara/core/vector.h"
+#include <ara/core/abort.h>
+#include <ara/core/instance_specifier.h>
+#include <ara/core/result.h>
+#include <ara/core/string.h>
+#include <ara/core/vector.h>
+
+#include <limits>
 
 namespace ara
 {
@@ -234,10 +240,6 @@ public:
     ara::core::Result<void>
     SetValue(ara::core::StringView key, const T& value) noexcept;
 
-    template <class T>
-    ara::core::Result<void>
-    SetValueLocal(ara::core::StringView key, const T& value) noexcept;
-
     /// @brief Removes a key and the associated value from this Key-Value Storage.
     ///
     /// RemoveKey may be delayed by an ongoing call from another thread to RemoveAllKeys, SyncToStorage, or
@@ -414,24 +416,27 @@ public:
     /// @error PerErrc::kEncryptionFailed Returned if the decryption of stored data fails.
     virtual ara::core::Result<void>
     DiscardPendingChanges() noexcept = 0;
+
     /// @brief FetchValueFromRamtable
+    /// @details Type is checked and error is returned on mismatch.
     ///
     /// @param key key position where the value should be located
     /// @param kvs_type bits that defines the type
     /// @return correct value corresponding to key or error
     ///
     virtual ara::core::Result<ara::core::Vector<uint8_t>>
-    FetchValueFromRamtable(ara::core::StringView, uint16_t&) const noexcept = 0;
+    FetchValueFromRamtable(ara::core::StringView key, uint16_t kvs_type) const noexcept = 0;
 
     /// @brief SetValueToRamtable
+    /// @details Type is checked and error is returned on mismatch.
     ///
     /// @param key key position where the value should be located
     /// @param value value to set
     /// @param kvs_type bits that defines the type
     /// @return result of operation
     ///
-    virtual void
-    SetValueToRamtable(ara::core::StringView, const ara::core::Vector<uint8_t>&, uint16_t&) noexcept = 0;
+    virtual ara::core::Result<void>
+    SetValueToRamtable(ara::core::StringView key, ara::core::Span<const uint8_t> value, uint16_t kvs_type) noexcept = 0;
 
     /// @brief Return whether the KVS is writable
     ///
@@ -441,7 +446,130 @@ public:
     /// @returns const bool : true if the KVS is writable, false if not
     virtual bool
     IsWritable() const noexcept = 0;
+
+protected:
+    /// @brief Helper class to abstract away the type from a value for serialization.
+    struct AnyValue
+    {
+        const void *objectPtr;
+        std::size_t serializedSize;
+        std::uint64_t typeIdentity;
+        ara::core::Result<std::size_t> (*serialize) (const void *ptr, ara::core::Span<unsigned char> buf) noexcept;
+    };
+
+    /// @brief Behaves identically to SetValue, but does not check if the
+    ///        storage is writable.
+    template <class T>
+    ara::core::Result<void>
+    SetValueWithoutWritableCheck(ara::core::StringView key, const T& value) noexcept;
+
+    /// @brief Behaves identically to SetValue but only accepts the value in a
+    ///        type agnostic form.
+    virtual ara::core::Result<void>
+    SetValueAny(ara::core::StringView key, AnyValue value) noexcept = 0;
 };
+
+template <class T>
+ara::core::Result<T>
+KeyValueStorage::GetValue(ara::core::StringView key) const noexcept
+{
+    // helper usings
+    using namespace ara::core;
+    using SerdeT = apext::per::Serde<T>;
+
+#ifdef __CTC__
+#pragma CTC ANNOTATION "The Abort call is tested but code coverage doesn't include it"
+#pragma CTC SKIP
+#endif  // __CTC__
+    // check type identity is ok (temporary limitation for now)
+    // keep this here so that stacktrace for abort message includes T's type information
+    if (SerdeT::Identity() > std::numeric_limits<uint16_t>::max())
+    {
+        ara::core::Abort("Identity has a restricted value (greater than UINT16_MAX); "
+                         "custom types (other than enums) are not currently supported");
+    }
+#ifdef __CTC__
+    #pragma CTC ENDSKIP
+#endif  // __CTC__
+
+    // get the bytes
+    const auto identity = static_cast<uint16_t>(SerdeT::Identity());
+    auto vecRes = FetchValueFromRamtable(key, identity);
+    if (!vecRes.HasValue())
+    {
+        return Result<T>::FromError(vecRes.Error());
+    }
+    auto& vec = vecRes.Value();
+
+    // deserialize
+    // use double static_cast to avoid sca violation from reinterpret_cast in public code
+    auto *vecData = static_cast<const unsigned char *>(static_cast<const void *>(vec.data()));
+    ara::core::Span<const unsigned char> span { vecData, vec.size() };
+
+    // cast result
+    auto deRes = SerdeT::Deserialize(span);
+    if (!deRes.HasValue())
+    {
+        return Result<T>::FromError(deRes.Error());
+    }
+    return { std::move(deRes).Value().object };
+}
+
+template <class T>
+ara::core::Result<void>
+KeyValueStorage::SetValue(ara::core::StringView key, const T& value) noexcept
+{
+    // check if storage is writable
+    if (!IsWritable())
+    {
+        return ara::core::Result<void>::FromError(PerErrc::kIllegalWriteAccess);
+    }
+
+    // defer to unchecked function
+    return SetValueWithoutWritableCheck(key, value);
+}
+
+template <class T>
+ara::core::Result<void>
+KeyValueStorage::SetValueWithoutWritableCheck(ara::core::StringView key, const T& value) noexcept
+{
+    // helper usings
+    using namespace ara::core;
+    using SerdeT = apext::per::Serde<T>;
+
+#ifdef __CTC__
+    #pragma CTC ANNOTATION "The Abort call is tested but code coverage doesn't include it"
+    #pragma CTC SKIP
+#endif  // __CTC__
+    // check type identity is ok (temporary limitation for now)
+    // keep this here so that stacktrace for abort message includes T's type information
+    if (SerdeT::Identity() > std::numeric_limits<uint16_t>::max())
+    {
+        ara::core::Abort("Identity has a restricted value (greater than UINT16_MAX); "
+                         "custom types (other than enums) are not currently supported");
+    }
+#ifdef __CTC__
+    #pragma CTC ENDSKIP
+#endif  // __CTC__
+
+    // type agnostic serialization function
+    const auto do_serialize = [](const void *ptr, Span<unsigned char> buf) noexcept -> Result<std::size_t> {
+        // use double static_cast to avoid sca violation from reinterpret_cast in public code
+        const T& obj = *static_cast<const T*>(static_cast<const void *>(ptr));
+        return SerdeT::Serialize(obj, buf);
+    };
+
+    // set up Any type
+    AnyValue any {
+        &value,
+        SerdeT::Size(value),
+        SerdeT::Identity(),
+        do_serialize
+    };
+
+    // perform actual SetValue
+    return SetValueAny(key, any);
+}
 
 /// @brief Opens a Key-Value Storage.
 ///
@@ -490,7 +618,7 @@ namespace internal
 ///
 /// It clears the RAM DB of the KVS.
 ///
-/// @param[in] Shared pointer to the KvsImpl member of the KVS.
+/// @param[in] kvsImpl Shared pointer to the KvsImpl member of the KVS.
 /// @returns A Result of void. In case of an error, it contains any of the errors defined below, or a vendor
 ///          specific error.
 ara::core::Result<void>

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -25,10 +25,11 @@ namespace binding_pipc
 /**
  * @brief Serialized method client implementation with non-void inputs.
  *
+ * @tparam supportsTlv TLV enable check
  * @tparam TOutput Output arg type
  * @tparam TArgs Input arg types
  */
-template<typename TOutput, typename... TArgs>
+template<bool supportsTlv, typename TOutput, typename... TArgs>
 class MethodClientSerialized : public MethodClientSerializedBase<TOutput, TArgs...>
 {
 public:
@@ -82,21 +83,30 @@ public:
      */
     ara::core::Future<TOutput> operator()(const TArgs... args) override
     {
+        auto promiseRes = this->createPromise();
+        if (!promiseRes.HasValue())
+        {
+            Logger::GetInstance().LogError() << this->readableComponentId_ << "No more space to create a promise!";
+            return ara::core::Future<TOutput>();
+        }
+        ara::core::Promise<TOutput> promise = std::move(promiseRes).Value();
+
         if (this->methodClientImpl_.isGrantDenied())
         {
             Logger::GetInstance().LogError() << this->readableComponentId_ << " Iam grant denied for this method.";
-            ara::core::Promise<TOutput> promise{};
             // @ID{[SWS_CM_EXT_90001]}
             promise.SetError(ara::com::ComErrc::kGrantEnforcementError);
             return promise.get_future();
         }
 
-        using SerializationHelper = MethodArgumentSerializationHelper<sizeof...(TArgs), sizeof...(TArgs), TArgs...>;
+        using SerializationHelper
+            = MethodArgumentSerializationHelper<supportsTlv, sizeof...(TArgs), sizeof...(TArgs), TArgs...>;
         // calculate the serialized size of the arguments:
         uint32_t argumentSizes[sizeof...(TArgs)];
 
         size_t e2eHeaderLength{this->protector_->getE2EHeaderLength()};
-        size_t sampleSize      = e2eHeaderLength
+        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the result is over the max of size_t.
+        size_t sampleSize = e2eHeaderLength + binding::SerializedSample::SOMEIP_HEADER_SIZE
                             + SerializationHelper::calculateSize(argumentSizes, *(serializerCarrier_.get()), args...);
 
         if (EXPECT_UNLIKELY(
@@ -108,7 +118,6 @@ public:
                 << " Serialized client data doesn't fit into allocated slots: " << sampleSize << " vs. "
                 << (this->maxRequestSize_ - binding::SerializedSample::GetHeaderSize())
                 << " Consider changing the size configuration for this method.";
-            ara::core::Promise<TOutput> promise;
             // @ID{[SWS_CM_EXT_10440]}
             promise.SetError(ara::com::ComErrc::kNetworkBindingFailure);
             return promise.get_future();
@@ -121,7 +130,6 @@ public:
                 << this->readableComponentId_
                 << " Could not allocate slot for method call.  Configured maximum parallel messages are: "
                 << this->methodClientImpl_.MaxSamples();
-            ara::core::Promise<TOutput> promise;
             // @ID{[SWS_CM_EXT_10440]}
             promise.SetError(ara::com::ComErrc::kNetworkBindingFailure);
             return promise.get_future();
@@ -133,13 +141,11 @@ public:
         a 'SamplePool' object and its member 'sampleStorage_' via an 'mmap'-call. The local 'samplePtr' variable holds,
         so to speak, a generic pointer to any sample type. For this reason, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true)
         auto& sample = *reinterpret_cast<binding::SerializedSample*>(samplePtr.get());
         // HINT: Size was already checked before
         static_cast<void>(sample.resize(sampleSize));
-        bool serializationOk = SerializationHelper::serializeArguments(sample.data(e2eHeaderLength),
+        bool serializationOk = SerializationHelper::serializeArguments(sample.payload(e2eHeaderLength),
                                                                        0U,
                                                                        argumentSizes,
                                                                        *(serializerCarrier_.get()),
@@ -148,19 +154,16 @@ public:
         {
             Logger::GetInstance().LogError()
                 << this->readableComponentId_ << " Serialization of call arguments failed.";
-            ara::core::Promise<TOutput> promise;
             // @ID{[SWS_CM_EXT_10440]}
             promise.SetError(ara::com::ComErrc::kNetworkBindingFailure);
             return promise.get_future();
         }
-        
-        // clang-format off
+
         // The full packet will look like this (each part multiple bytes):
-        // ARA :                [ E2E HEADER | SERIALIZED_PAYLOAD ]
-        // PIPC: [ SAMPLE_SIZE  |         SAMPLE                  ]
-        // clang-format on
-        
-        return this->sendRequest(sample, std::move(samplePtr));
+        // ARA : [ SOME/IP Msg Header Part 2 | E2E HEADER | SERIALIZED_PAYLOAD ]
+        // PIPC: [ SAMPLE_SIZE  |                    SAMPLE                    ]
+
+        return this->sendRequest(sample, std::move(samplePtr), std::move(promise));
     }
 
 protected:
@@ -172,8 +175,8 @@ protected:
  *
  * @tparam TOutput  output arg type
  */
-template<typename TOutput>
-class MethodClientSerialized<TOutput> : public MethodClientSerializedBase<TOutput>
+template<bool supportsTlv, typename TOutput>
+class MethodClientSerialized<supportsTlv, TOutput> : public MethodClientSerializedBase<TOutput>
 {
 public:
     using BaseClass = MethodClientSerializedBase<TOutput>;
@@ -219,16 +222,24 @@ public:
      */
     ara::core::Future<TOutput> operator()() override
     {
+        auto promiseRes = this->createPromise();
+        if (!promiseRes.HasValue())
+        {
+            Logger::GetInstance().LogError() << this->readableComponentId_ << "No more space to create a promise!";
+            return ara::core::Future<TOutput>();
+        }
+        ara::core::Promise<TOutput> promise = std::move(promiseRes).Value();
+
         if (this->methodClientImpl_.isGrantDenied())
         {
             Logger::GetInstance().LogError() << this->readableComponentId_ << " Iam grant denied for this method.";
-            ara::core::Promise<TOutput> promise{};
             // @ID{[SWS_CM_EXT_90001]}
             promise.SetError(ara::com::ComErrc::kGrantEnforcementError);
             return promise.get_future();
         }
 
-        const std::size_t sampleSize{this->protector_->getE2EHeaderLength()};
+        size_t e2eHeaderLength{this->protector_->getE2EHeaderLength()};
+        const std::size_t sampleSize{e2eHeaderLength + binding::SerializedSample::SOMEIP_HEADER_SIZE};
         if (EXPECT_UNLIKELY(
                 (std::numeric_limits<std::size_t>::max() - sampleSize < binding::SerializedSample::GetHeaderSize())
                 || (sampleSize + binding::SerializedSample::GetHeaderSize() > this->maxRequestSize_)))
@@ -238,7 +249,6 @@ public:
                 << " Serialized client data doesn't fit into allocated slots: " << sampleSize << " vs. "
                 << (this->maxRequestSize_ - binding::SerializedSample::GetHeaderSize())
                 << " Consider changing the size configuration for this method.";
-            ara::core::Promise<TOutput> promise;
             // @ID{[SWS_CM_EXT_10440]}
             promise.SetError(ara::com::ComErrc::kNetworkBindingFailure);
             return promise.get_future();
@@ -251,7 +261,6 @@ public:
                 << this->readableComponentId_
                 << " Could not allocate a slot for method call. Configured maximum parallel messages are: "
                 << this->methodClientImpl_.MaxSamples();
-            ara::core::Promise<TOutput> promise;
             // @ID{[SWS_CM_EXT_10440]}
             promise.SetError(ara::com::ComErrc::kNetworkBindingFailure);
             return promise.get_future();
@@ -263,17 +272,15 @@ public:
         a 'SamplePool' object and its member 'sampleStorage_' via an 'mmap'-call. The local 'samplePtr' variable holds,
         so to speak, a generic pointer to any sample type. For this reason, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A generic sample pointer is interpreted as a more specific SerializedSample pointer. See rationale.", true)
         auto& sample = *reinterpret_cast<binding::SerializedSample*>(samplePtr.get());
         static_cast<void>(sample.resize(sampleSize));
 
         // The full packet will look like this (each part multiple bytes):
-        // ARA :                [ E2E HEADER ]
-        // PIPC: [ SAMPLE_SIZE  |   SAMPLE   ]
+        // ARA : [ SOME/IP Msg Header Part 2 | E2E HEADER ]
+        // PIPC: [ SAMPLE_SIZE  |         SAMPLE          ]
 
-        return this->sendRequest(sample, std::move(samplePtr));
+        return this->sendRequest(sample, std::move(samplePtr), std::move(promise));
     }
 };
 

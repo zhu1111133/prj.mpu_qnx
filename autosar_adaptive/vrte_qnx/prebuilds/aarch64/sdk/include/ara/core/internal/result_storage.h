@@ -67,18 +67,9 @@ class ResultStorage final {
 
    public:
     /// @brief Default constructs value of type @a T
-    /// @note Participates in overload resolution if T is default-constructible
-    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
-    template <typename U = T, typename std::enable_if<std::is_default_constructible<U>::value>::type* = nullptr>
+    // RULECHECKER_comment(1, 2, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
     constexpr ResultStorage() noexcept(std::is_nothrow_default_constructible<T>::value)
         : value_{}, contained_type_(ResultStorageType::kValue) {
-    }
-
-    /// @brief Default constructor for backward compatibility - will be deprecated in future!
-    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
-    template <typename U = T, typename std::enable_if<!std::is_default_constructible<U>::value>::type* = nullptr>
-    constexpr ResultStorage() noexcept(std::is_nothrow_default_constructible<T>::value)
-        : contained_type_(ResultStorageType::kValue) {
     }
 
     /// @brief Constructs value
@@ -231,13 +222,13 @@ class ResultStorage final {
                 error_.~E();
                 ::new (std::addressof(error_)) E(std::move(other.error_));
                 other.error_.~E();
-                new (&other.error_) E(std::move(error_of_this));
+                ::new (std::addressof(other.error_)) E(std::move(error_of_this));
             } else {
                 error_.~E();
                 ::new (std::addressof(value_)) T(std::move(other.value_));
                 contained_type_ = ResultStorageType::kValue;
                 other.value_.~T();
-                new (&other.error_) E(std::move(error_of_this));
+                ::new (std::addressof(other.error_)) E(std::move(error_of_this));
                 other.contained_type_ = ResultStorageType::kError;
             }
         }
@@ -360,18 +351,9 @@ class ResultStorage<T, E, true> final {
 
    public:
     /// @brief Default constructs value of type @a T
-    /// @note Participates in overload resolution if T is default-constructible
-    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
-    template <typename U = T, typename std::enable_if<std::is_default_constructible<U>::value>::type* = nullptr>
+    // RULECHECKER_comment(1, 2, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
     constexpr ResultStorage() noexcept(std::is_nothrow_default_constructible<T>::value)
         : value_{}, contained_type_(ResultStorageType::kValue) {
-    }
-
-    /// @brief Default constructor for backward compatibility - will be deprecated in future!
-    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
-    template <typename U = T, typename std::enable_if<!std::is_default_constructible<U>::value>::type* = nullptr>
-    constexpr ResultStorage() noexcept(std::is_nothrow_default_constructible<T>::value)
-        : contained_type_(ResultStorageType::kValue) {
     }
 
     /// @brief Constructs value
@@ -445,7 +427,7 @@ class ResultStorage<T, E, true> final {
                 error_ = other.error_;
             } else {
                 error_.~E();
-                ::new (std::addressof(error_)) E(other.error_);
+                ::new (std::addressof(value_)) T(other.value_);
                 contained_type_ = ResultStorageType::kValue;
             }
         }
@@ -485,6 +467,7 @@ class ResultStorage<T, E, true> final {
     }
 
     /// @brief Destructs ResultStorage
+    // defaulted since T & E are trivially destructible in this specialization of ResultStorage
     ~ResultStorage() = default;
 
     /// @brief Exchanges the contents of the ResultStorage with those of @a other
