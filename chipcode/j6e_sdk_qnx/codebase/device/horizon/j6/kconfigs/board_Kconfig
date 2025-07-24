@@ -12,6 +12,8 @@ choice
         bool "MATRIX"
     config EVM
         bool "EVM"
+    config MPC4
+        bool "MPC4"
 endchoice
 
 config HR_BASE_BOARD_TYPE
@@ -20,6 +22,7 @@ config HR_BASE_BOARD_TYPE
     default "fpga" if FPGA
     default "matrix" if MATRIX
     default "evm" if EVM
+    default "mpc4" if MPC4
 
 config HR_SUB_BOARD_TYPE
     string "HR_SUB_BOARD_TYPE"

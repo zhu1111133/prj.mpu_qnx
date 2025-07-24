@@ -60,6 +60,7 @@ function build_dtb () {
 function build_dtb_all () {
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-fpga.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-evm-onebox.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4A-onebox.dts
 }
 
 function all()

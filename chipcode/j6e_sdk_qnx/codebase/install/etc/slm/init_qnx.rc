@@ -65,6 +65,12 @@ service i2c1 /usr/bin/i2c-j6 -I1 --u1 -v 5
     type i2c_j6_t
     id 1001 1001
 
+service i2c2 /usr/bin/i2c-j6 -I2 --u2 -v 5
+    depend service pinctrl
+    waitfor /dev/i2c2
+    type i2c_j6_t
+    id 1001 1001
+
 service gpio /usr/bin/gpio
     depend service pinctrl
     waitfor /dev/gpio

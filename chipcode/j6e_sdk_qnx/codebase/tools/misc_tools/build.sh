@@ -18,6 +18,9 @@ function mk_fpt
 	cp ${SRC_PATH}/provision_tool/provision_tool/dh-robotics-winusb.zip ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp -rf ${SRC_PATH}/provision_tool/efusemap_parse_tool ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp ${PART_CRYPT_KEY_PATH}/efuse/* ${PRODUCT_IMAGE_DIR}/provision_tool/
+
+	cp ${SRC_PATH}/xmodem_tools/usb_serial_download_secure_${HR_BASE_BOARD_TYPE}.sh ${PRODUCT_IMAGE_DIR}/usb_serial_download_secure.sh
+	cpfiles ${SRC_PATH}/fastboot_tools/flash_all_${HR_BASE_BOARD_TYPE}.sh ${PRODUCT_IMAGE_DIR}/
 }
 
 function all

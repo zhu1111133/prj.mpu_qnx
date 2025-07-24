@@ -144,11 +144,11 @@ static void hb_fetch_boardinfo(struct sci_boot_flags *boot_flags_p)
 #endif
 	const char *soc_name = "J6B";
 	const char *pcie_mode = "rc";
-	const char *hw_name = "EVM_ONEBOX";
+	const char *hw_name = "MPC4";
 	const char *version = "V1.0";
 	const char *bootsrc = "emmc";
-	const char *fdt_feat = "hobot-j6b-evm";
-	const char *pxe_label = "j6b-evm-onebox-kernel";
+	const char *fdt_feat = "hobot-j6b-mpc4A";
+	const char *pxe_label = "j6b-mpc4-onebox-kernel";
 	memcpy(boot_flags_p->soc_name, soc_name, strlen(soc_name)+1);
 	memcpy(boot_flags_p->pcie_mode, pcie_mode, strlen(pcie_mode)+1);
 	memcpy(boot_flags_p->hw_name, hw_name, strlen(hw_name)+1);

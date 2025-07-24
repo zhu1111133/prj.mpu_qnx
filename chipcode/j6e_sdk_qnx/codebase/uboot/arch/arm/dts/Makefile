@@ -1217,7 +1217,8 @@ dtb-$(CONFIG_ARCH_QEMU) += qemu-arm.dtb qemu-arm64.dtb
 
 dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
 dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-fpga.dtb \
-			hobot-j6b-evm.dtb
+			hobot-j6b-evm.dtb \
+			hobot-j6b-mpc4A.dtb
 dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-matrix.dtb \
 			hobot-j6p-hdc366-A-000.dtb  \
 			hobot-j6p-hdc366-B-000.dtb
