@@ -401,6 +401,7 @@
 [type=link] /lib/libmailbox_stl.so.1=libmailbox_stl.so
 #[uid=0 gid=0 perms=755] /sbin/devb-ufs=${DEPLOY_ROOTFS_DIR}/sbin/devb-ufs
 [uid=0 gid=0 perms=755] /sbin/watchdog=${DEPLOY_ROOTFS_DIR}/sbin/watchdog
+[uid=0 gid=0 perms=755] /sbin/watchdog_test=${DEPLOY_ROOTFS_DIR}/sbin/watchdog_test
 [uid=0 gid=0 perms=755] /sbin/bpu=${DEPLOY_ROOTFS_DIR}/sbin/bpu
 [uid=0 gid=0 perms=755] /sbin/spi-dwc-hobotj6x=${DEPLOY_ROOTFS_DIR}/sbin/spi-dwc-hobotj6x
 [uid=0 gid=0 perms=755] /sbin/io-usb-otg=${DEPLOY_ROOTFS_DIR}/sbin/io-usb-otg
