@@ -1,0 +1,612 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "aSH+UG8stQ1WlAe3JKdtB+VgMdEtAS/jGN3xvpLxDAbN/QCCakQrv6/eXxLJL+k0td43lTjDqjO9o32birEs8g==",
+      "size": "1649"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ZcgqYtpK3NqbDDCrLuCA8M/rlJ8f8zfRw1f1cq7UU7lESNNy0gVR6weHEISGjYU2C59s3araZ8gvy1ouhEMwbQ==",
+      "size": "3351"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libgestures.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "211592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UQ+99r1vEIvT9tsr4ny4cPgm+zfn4Db5THxMSLPzc0Bm+z0TYfCg/ZbLzP9M57PtmEHhRZMet0fJvoN+K07Ksg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libgestures.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "52864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "l/gL5d0dEei3qdujbo4aN6XTx1Yzh6ef2DhZvKI0bAN1x2ZAnaH0Mlldhs46JWoNJ1Dg4oEqnX0Dl52B6BUD7g==",
+      "buildID": "cb44c18bfd42eac89ba2ca345d2b5515",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libinputevents.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "160752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YQfEwGhAFIpXLlWgdU282BEfwTWtWWdVaav0IC45ppd6EA/wJD8mI660bsswPvxfhuPyckFBo2cSpJFJXL3K4Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libinputevents.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "46592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VDu/P7HGFGaFN63TYo7N0w7AvCPF/fXouowKtCEVuQ1NooekJk4ma4Qcu/ZkWBLAKdXXfnwd0dm74vS1Ejxl+w==",
+      "buildID": "9ae217af06ce79b12e68c5ab28fcd83d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-calib.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "39688",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "B5bxPvO8HQ1rCXxm1o+J8JVq/zbM14TXeeALtLU36v/uzRj+4DFsLTXxd1s5SVC/j21XQGYjlwB76tHKLv620g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-calib.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "17208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DSx/kkVh/vzywj0JxZCC9l4atadWKFo7VoijEqFsDlKmENKZI4+7B7IVQJetHB8g4HQ+2mjyxSfxDEspVyx+Kw==",
+      "buildID": "87371e352b5bfec152dd2802abe98b99",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-devi.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "34176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ksgIER4MfXVW9JFUWpR837nVU7ljNsrFm7dInEU9xKSIiA/nWRxA48ZWxyRYO6mNtdh8mgbBrR5ZsfLS2QB/Rg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-devi.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13512",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "g6REkWsg3wZ6pG4upQYAeVXulVTU9FQlvWM3MwuTggastaffEZ/5Z2j7fZFqI9qF7dG9CfybZh8iMIkIAzE+VQ==",
+      "buildID": "8f1414177a137807f2675c20c0b3316a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fake.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "36464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "J+j2ROoujAXEspnvUldUBbEcbrRsKsU9CvxU++z6rNgIwChnHkaVU26ADaZPhDqMAI5JA3Fyf27CQmfuTqbMeA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fake.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+s8E+B4Q1APpM1X1ldNFjbwSSrPvSCwsLiH+pXyy8Gwot+WaqL0EEe+ICRQr5X9c7P8CQUlaOvByResOoUgAVg==",
+      "buildID": "7d250c58ad9f81e9a20bfa0133592955",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-hid.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "119032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Hgrf9ooFgfCUFoE+u0OlHI+rDPDV2nMMhO7caV8GlndAZlcxKr2cUtG+ZUDrgeULaGlPY2RTGkYk7QSpl6CFMg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-hid.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "39032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UZuKm49gxCm/a5ouBE8Pog7jtxMUgjtzRSegrubVr2GL1V/ZbcF4tIhIFxptmvyM4M88Mpgr9e6MYK6mRUhF4g==",
+      "buildID": "5d868d9e4560ad7909729e3d202117c6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-inject.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "94736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7yCL4Lgli6Ab88F5LqOLyNEiGamE1nG+4Yv9s/NKdBJMU2IOKFeE0jQkIe8UwI/3HZcwYj09aSE8tc5VZJOEfw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-inject.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "27288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7WnysCqv48CXrAVA3fqHaChYfERr7a8Ad2T/xVyNnVIqNSOED+Ei/klv0cX4i2izUX5Fi6Q1XB7rkW9YXQiHNw==",
+      "buildID": "360caf896d9428f9540451f16eb689fa",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fd.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "37432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fB16TI4f+tpBPIF/gF4onmI2RavxHawEfb2wcQ0qXAKeNAvURd4PoYi2R4we6ON0WV0l87u1Qb4iK1divU/BqA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fd.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hdJozHNCOWTzi7wsvJ1xyOUJh8NM6fD1lO+h49IBQOzxMXBpofFdKisCM/z9YksUoCisoJCgtfBZyKToO8r4Sw==",
+      "buildID": "2376efbacbfe85497cb83c7ff89cca5a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/system/config/scaling.conf",
+      "size": "2475",
+      "digestSHA512": "2Aw7e10Jth8PfYPcib8OFwX86g0rTB4WMl/ueW7RJEjv/D/LCMNvDV11mLGn/qzYSLKHb4hdQkFaCsffcdqpLQ==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/bucket.h",
+      "size": "4702",
+      "digestSHA512": "zPLK16+NNtcvNXsu40Ekv9M6ECqw0lcQINwL2n5hnohp64NUQytyDHjxpuYwvU4LJ34LdC2w2/hJpXAbhtGkkA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/defaults.h",
+      "size": "2119",
+      "digestSHA512": "yDKGebHrGiZGU1IbcqO/rgoDLVJG7pVXT8iiPmrP7mSPeJea6BYrXXhgSZ1t2fRILq8MUkp6+AFmXM2ga0m+CA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/double_tap.h",
+      "size": "4528",
+      "digestSHA512": "m4BxPdGizgRzH+H3WvX7lshbBbXTq5dtEmHkqXyr4R/6DxHwM7XhJyRbIpAhFO9ffmd+ulCMFPikF1an0RDylg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/event_list.h",
+      "size": "5667",
+      "digestSHA512": "Bt/dD21F/7fsv66sBXkWBwwcNmjAXoFJJv19KicEXzLpO6p9SFfaR60doBcLgs2u9TvHtEnRDWZzzl6zJ+PeWA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/long_press.h",
+      "size": "3331",
+      "digestSHA512": "iTJgmGmr8AAWU6h2Ek9keaoUbChbK8alZ2QgWh1M0vMJyZdVCIOeJXJ3FZ8Z9z86BNuYeN5LlIQDaP6WxuvVrw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/pinch.h",
+      "size": "3696",
+      "digestSHA512": "pj/dmaoaBd6orU6goISSqCp2TAUfuZ3RwvHeB/TJW8txr5zMdEzoPH5DafrcomB8aCmFbtkcXapYi/NBzZTy3Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/press_and_tap.h",
+      "size": "3875",
+      "digestSHA512": "TASQdIGE8avnlCHnSU3lecxFoFhDHbJMvelaph3yi7zfi5AL0RyYX+x0Hc4v4yVXb/UDCtOEBRc1kX5m0Lcgsw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/rotate.h",
+      "size": "3608",
+      "digestSHA512": "6LEP3lGQNjcU4yOOc2wEIJOxovSH+oMJmcu6mwXaK7H9GF52eZeMyOe6+hCH7Cr3klzpCDcL7bVSLIqkIy/xFg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/set.h",
+      "size": "5091",
+      "digestSHA512": "TCTxTG3w2C0Uo98VfocZeHFAqTLX9Zr5qY3r2baLD6gWVmOGfHtlgk4cp7h6rJCq3WtSfP5bdZp+OvCGNnfSbg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/swipe.h",
+      "size": "4098",
+      "digestSHA512": "0a+CbYggEJBY/8U+H6pqqqpkqbEtJTYz5aFdDWicALPxSwYQAzc/WiOeKfM4Sua3xYoXGvYjfA8DzroUimuo0w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/tap.h",
+      "size": "3113",
+      "digestSHA512": "hluBt7iqtXFm3EmGc965he5KNuj7gDOJnhcDjhuZTc5yiBNkNk25sC0Ck7Pm9RrCIp50NThfhcR/kQqdTcHBCw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/timer.h",
+      "size": "5505",
+      "digestSHA512": "4u4QfCn/ESi1f66H4bFZDdwtCq8UVbbCDvStG+rtTH3BNUgrseopzVbrWHA9uVTtJrZEJbiH+Udrtmvs7icE0A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/triple_tap.h",
+      "size": "4402",
+      "digestSHA512": "QUfblfsPed2iDxJxTU0/z/T/nZlsOG4yoDBkfOhH2VteD2+hs8jiuEkL3msfCbVT2LSXZU/ZPzpft70qXOQ1oQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/two_finger_double_tap.h",
+      "size": "5326",
+      "digestSHA512": "xHVokbc3eN6woD6ETeEVX7NKfXpEhaRZoBJGf/cCcRqcHXE/EdyIwSki6CZmuQP0A5PQLYcsyR/dxpqrIjhIeA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/two_finger_pan.h",
+      "size": "3477",
+      "digestSHA512": "gA+URiN3ouEU/2QckDbYu7kxtOZzNPeHONDyInDW4L58AfCGXjLfJ3Vrvux8meB3qW1PggtqNMQKE9PHfCtQJQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/two_finger_tap.h",
+      "size": "4067",
+      "digestSHA512": "wWM0LWqcQjEYSHqpAEtT7UWzRt+vzQszjIROp1uL+UbFtaNozGqPzzK86IrSaIAd6nv6FDfx7TSJ+Klv+fMdBw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/gestures/types.h",
+      "size": "16106",
+      "digestSHA512": "rGYpsZ/wTvoKLG/S2aIJDTMlgPewhiWQuD06n6PlzOT4pawMK1+JCUNuzpEQ2PCLfl8U3lxaQe5rYsCJWkPrdw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/calib.h",
+      "size": "6192",
+      "digestSHA512": "yKGt0Ot+M0N2udOPmvbWc+lUzc35QdIk/2cWCwubnA25hQHFovIZDyI91JDheRO25CbZcP8ybLjF0b44kI1hng==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/client.h",
+      "size": "1753",
+      "digestSHA512": "HR8WzSXPwhp8NlnC0f3fJJB41Mqy5Xq71OmUvU15HBNk3LyNMLV3MFDFDy0ijymWUl/xsqO6v68vxYKn90oEeA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/event_types.h",
+      "size": "5793",
+      "digestSHA512": "gl1Lg8oowVufgYxn2wqC0zmOiOBPZfys/7vwCnvnXdWNzBuFo7pwR7ZjWnA1PyTh7VNTgnC1L5HaXJZVn4zyZQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/inputtrace.h",
+      "size": "6542",
+      "digestSHA512": "yAd1LM/D6o3cAhoSq3SE8bU/2H8wjWRt/Xpj7INuGexFgqBF7KqmtXlUduZjKt5qdwUa/tlqNmt3qf6Yapk6EA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/mtouch_client.h",
+      "size": "2563",
+      "digestSHA512": "X/tZE0M6yoqBVo/OjvkkxbA4SOlJPk0qLx72PhqhRdnlQQ3uddRDbyehcPK3bn20/idteOckcmuG6qBhxy4/4A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/mtouch_driver.h",
+      "size": "27631",
+      "digestSHA512": "hTY/UM6iCfTUKd5QrO6G8DtcVrfiygef71ogjOqiMoipq4qAHb/WGpIgX+t5tkFqZWUWHJqOK556lgh2rHERPw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/mtouch_log.h",
+      "size": "6872",
+      "digestSHA512": "3poiVa1sESuDYaQKBOjehv1aA1mOIAqxgA438MQ43NdfhzCruHe07zuw6pILLAJT5/EKkBRSkqKvUyRtDLGMdg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/mtouch_params.h",
+      "size": "5228",
+      "digestSHA512": "pNSIj6nHPf7bswshRj/rwlvl9Yx0GxnmST/194B/oji9Zf8ZpfNVSksB+JrtT269JHcVlO18Z9vhuT+lQyf79Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/parseopts.h",
+      "size": "4746",
+      "digestSHA512": "PLgniqmT61/d7CaEQmw3w6gUamh0Hcs3MS/rDhHcVNppkLaF4n0T6Pv6YTKF3eLwWbvAGE8rtbv+7hMesGUQsA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/input/screen_helpers.h",
+      "size": "3608",
+      "digestSHA512": "gcuRJgNl1MWGDxz6NNdNZt0cXUFDkY5qtCpf9O6Y+cjGnvbH/+DfpAK44bQ+jAAvNtbhvpGuYuBA+d8pQcPJAw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libgestures.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "210112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ioEm48prWebkCDesSxk2kLYQBlzVZo0a+5FUDKsLdSOeB8dGbz641gKpRNseXRE0Fbs1HKNRBAlP5x7Iy2Yprg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libgestures.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "51208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NlJTFUkkY4e9IpDTfBT7oxvijVEWYWckPUqsCZqXZU7zsgI8pkvcmWmWh1K2rNfNOLq9JxRTYdesxyiYghuUqg==",
+      "buildID": "a273cbb2d9b1f56478d70e6dadc8039c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libinputevents.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "158552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gubrMhk7WYuE96ivU9EsMdMJC8sscusYS5sttsZljvadkfv13g25WV2cDOdbWDkdYynSf/iHdG7f7d9wGT8/FQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libinputevents.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "45424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iKzdiuU00X61pfwHd6Ni8gn1qaRRmY6e5E+/Jm3IvmsLDry3k9nFHUgzfOT4V8pEeu3NjzI6sLLBm+WmjBUApQ==",
+      "buildID": "6251a08335cbab637d6684132f335865",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-calib.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "40040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6Lphl6Pt1n0mJBY53DN7eLZPpJJEYQ+UIWu5IUZJ5r+O1EfJhbkDN+4ki4r+uKezLF+tDaDaaI9AEWIeDA81gA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-calib.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "16880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XpYO469MwLQFM6TcQGACzygthACk4UlAkSayBcsErN5HXjHMebSOqDfTh/9AHPjOkNsbzMRngcdpYw6HXW2/lg==",
+      "buildID": "9b1656cf29cf504d134d32665a31a6f2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-devi.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "33752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CMbX/JELWEkjtlWXudXftV2Zf/gMd60sIn4Gi5fCkYSqql7uX/u0prth/95M0S4mf8l1VjJETd52a8YODLltMg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-devi.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ztCKarIDIN7WjtWtqIQMfaJ3ZygFreranWaIQ1fPFn8NL6WQFZ6MS9j5zjdbdTi9ZadsFI+m4YUuZtCBXDqshw==",
+      "buildID": "0a944d3e66a42823ebfa2dfa4dab1da5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fake.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "35696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tAnLm0rO7J0eRhf0uo76QmpHVdrqXtRsDU0rgRGWHwAW5DIwGDG4QOv7EvUjM1vNZa+xFXoP700ZMhC1R3Z2+g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fake.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13136",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sQUnXLe1KWzK+7JHj2/17ui6S/rC/C4mkGxw+7HnP8oGurFQwQnKXvoqtQieS71m4Z7V+KqQQcjauCQnzMBTtw==",
+      "buildID": "b7170f068ac30682cf993e45b258f651",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-hid.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "117008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Wu3vSmNEOuG6kFI+85IfZQ7EMZagEitUiSWAZnk+BD2xEWpd85LRT2ooNGUEfYPKiIEqBETaS6UAMXq7Oy/VFg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-hid.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "38200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QkK0WKpTKXa1y3u1yCGvfpl36KZwOUHilVI/I9Z0Fcpz4XajGFEPOzcFW+2do58QmCz0+kjkt//eTTmXlsuSMg==",
+      "buildID": "552b99cb7d0d5ba7fd2123ed31c35a6c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-inject.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "99152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rK4pVA+QAo6S0xy4nVYyvUNSK+B8rPVv5JSSFgoXgRVZ9ttQO2ri1TNDDksRarsdD+pucvW7ZMFUCnzefT8CIg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-inject.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "31016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EQ5pBWzXb19V+dBxmU79WUYtqHl+HfOmfkMdc3lTmQ7HAUL27fqR97boS2spjK9Xf/sP6VEieOm+mPetsxrP/g==",
+      "buildID": "c0ebe187b053dd447e67613a5d8d9087",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fd.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "36448",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "i5T3MA4udemAtYxF96vtI6cdkxrkrebraZjI0kNWz0icFx0PAB/pQhrh+fSegnHERk4cXba4m0UFYfNFTQ23Jw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fd.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jPKRz+CrsiOET4ir6fKkUGPMuIwVEE+1B7Eu/yddAB9BpKPD2qyr0IaLKEbxtAfoX52iP0jw4J//3o6Oetjx8Q==",
+      "buildID": "87af69db603f69e6c1d1dfa2c6baa7b3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.device_input/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libgestures.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libgestures.so.1",
+      "digestSHA512": "wSgZSsBoecG7+lLd71fQ8/fyHCycwAA6Zwad7glSu7tdqFLatftS0n47+KXAiYvpjOOv7FrrNH7rWpjA8aFo/g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libinputevents.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libinputevents.so.1",
+      "digestSHA512": "AOhrpMDR1EQVxp4fTjbuaZITG3S9XDkR5YxkkHvjf1m1CwctaQBQbg+yTtQBwJPgaPWh/fvQWlSUVIZ96wZjdQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-calib.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "20",
+      "linkto": "libmtouch-calib.so.1",
+      "digestSHA512": "LB//veQNzBMMDtUjQTFWotnOFC8GU9FZhaxkkJRp6pRfOxQbP2l2zsp9BvgWmeco00N2+VupuUiEwJXjjZCX6g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-devi.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libmtouch-devi.so.1",
+      "digestSHA512": "qh996bfhF4mDQubiwXYsFxhSCqJ9ePQTMS4Z0eaVMldc7LFfdCZZ9KeLZ5bRHbMzLed9D6Ip2wRnk2rh+4f3/A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fake.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libmtouch-fake.so.1",
+      "digestSHA512": "hsyZbfYwoXcE7mJ8kG7rFixEwT7+LOfO4XdyU81JYF6pYMFCYeEIkyP5YskWbRxccaZtSZ7yFKw0mlyfXhCZfA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-hid.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libmtouch-hid.so.1",
+      "digestSHA512": "kIKOCwJzfzwGSGD33qk4WY/bed+7CsmewU07BYCA15R8KliBIc9KLh9mLekd+7SUmAy7F5fcWMzYZ/cNpN0VSA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-inject.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "21",
+      "linkto": "libmtouch-inject.so.1",
+      "digestSHA512": "HnjYpzUJKBo1J1aro0iKCsusB4CRZ32FatiVju/xQIwCFqUJgRSZTcS0g+xUNQ3IhXs6d/ESm/xIjN++pJoCvg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmtouch-fd.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libmtouch-fd.so.1",
+      "digestSHA512": "2OIZT5I2WXOwJpneA8yFU+kqavQWCQz2gVdr7F4HmU0/TVMj5AgoDLD/qKnuqA9Kr6pItUxueykMC1+Miyg+Cg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libgestures.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libgestures.so.1",
+      "digestSHA512": "wSgZSsBoecG7+lLd71fQ8/fyHCycwAA6Zwad7glSu7tdqFLatftS0n47+KXAiYvpjOOv7FrrNH7rWpjA8aFo/g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libinputevents.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libinputevents.so.1",
+      "digestSHA512": "AOhrpMDR1EQVxp4fTjbuaZITG3S9XDkR5YxkkHvjf1m1CwctaQBQbg+yTtQBwJPgaPWh/fvQWlSUVIZ96wZjdQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-calib.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "20",
+      "linkto": "libmtouch-calib.so.1",
+      "digestSHA512": "LB//veQNzBMMDtUjQTFWotnOFC8GU9FZhaxkkJRp6pRfOxQbP2l2zsp9BvgWmeco00N2+VupuUiEwJXjjZCX6g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-devi.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libmtouch-devi.so.1",
+      "digestSHA512": "qh996bfhF4mDQubiwXYsFxhSCqJ9ePQTMS4Z0eaVMldc7LFfdCZZ9KeLZ5bRHbMzLed9D6Ip2wRnk2rh+4f3/A=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fake.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libmtouch-fake.so.1",
+      "digestSHA512": "hsyZbfYwoXcE7mJ8kG7rFixEwT7+LOfO4XdyU81JYF6pYMFCYeEIkyP5YskWbRxccaZtSZ7yFKw0mlyfXhCZfA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-hid.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libmtouch-hid.so.1",
+      "digestSHA512": "kIKOCwJzfzwGSGD33qk4WY/bed+7CsmewU07BYCA15R8KliBIc9KLh9mLekd+7SUmAy7F5fcWMzYZ/cNpN0VSA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-inject.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "21",
+      "linkto": "libmtouch-inject.so.1",
+      "digestSHA512": "HnjYpzUJKBo1J1aro0iKCsusB4CRZ32FatiVju/xQIwCFqUJgRSZTcS0g+xUNQ3IhXs6d/ESm/xIjN++pJoCvg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmtouch-fd.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libmtouch-fd.so.1",
+      "digestSHA512": "2OIZT5I2WXOwJpneA8yFU+kqavQWCQz2gVdr7F4HmU0/TVMj5AgoDLD/qKnuqA9Kr6pItUxueykMC1+Miyg+Cg=="
+    }
+  ]
+}

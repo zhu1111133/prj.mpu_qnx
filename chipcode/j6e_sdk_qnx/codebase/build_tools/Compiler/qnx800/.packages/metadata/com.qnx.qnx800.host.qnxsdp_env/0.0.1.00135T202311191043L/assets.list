@@ -1,0 +1,5 @@
+AssetDescriptor.json
+qnxsdp-env.sh
+qnxsdp-env.bat
+target/qnx/etc/qversion
+META-INF/buildinfo

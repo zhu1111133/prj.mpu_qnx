@@ -1,0 +1,55 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "addon",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.fdt/3.0.0.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1362",
+      "digestSHA512": "0GSbBzFvdgg4+1oc7YB8M30QGSGVNazz/oSa+iNtVEBxcTfAjMcxOwCKn29O+tO21hVd8PHQ/OlMTrMs0mARAw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.fdt/3.0.0.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "193",
+      "digestSHA512": "8KeAZK967TocrDx/4yfpF9NwRvJdRG60U6aQGZkkjYGZG71EB/WPcSFxalKVUXDwX5xW6s4+lC1XrkiBVjm8Iw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-fdt.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "489312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jpXZBgqWUDO/RmtzOx0RFezxQ4ZsqZYzBhkPdlVdvDjNV/xj0+t3r/ETnAHwFwHtNVK9rT900t1Fax+YlzfXRw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-fdt.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "108112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sHX5M35XzLgahsXJS5FR79BKQL8PQHeEsq2a37lWqi3YKcoredB6RQZqEztBOifNZfK0wxvS6sbENNMfA7UZng==",
+      "buildID": "2f9105e473d961fa437b23439b85868a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.hw.fdt/3.0.0.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_hw-fdt.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "108032",
+      "linkto": "pci_hw-fdt.so.3.0",
+      "digestSHA512": "vYEAs6/+3jgoLx8oW9RwfuyX5k1I7gk+B5L383I9Jlcapgg9Fh4I/WVn6jZJ/8mlAp52d43Z4luNG/w1zTICpA=="
+    }
+  ]
+}

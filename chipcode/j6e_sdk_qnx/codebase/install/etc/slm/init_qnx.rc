@@ -1,0 +1,129 @@
+# init.rc
+
+service secpolpush /bin/secpolpush
+    oneshot
+
+service slog /bin/slogger2
+    waitfor /dev/shmem/slogger2
+    type slogger2_t
+
+service pipe /sbin/pipe
+    waitfor /dev/pipe
+    type pipe_t
+
+service boardinfo /sbin/boardinfo
+    waitfor /sys/class/boardinfo
+    type boardinfo_t
+    id 1001 1001
+
+service emmc /sbin/devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@
+    waitfor /dev/hd0
+
+service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=16m,cache=512k,vnode=256
+    waitfor /dev/ram0
+    depend service emmc
+    type ramdisk_t
+
+service mount /etc/init.d/mountall.sh mount
+    waitfor /userdata
+    depend service emmc
+    depend service ramdisk
+    oneshot
+
+service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
+    waitfor /dev/ser1
+    type devc_ser8250_dw_t
+
+
+service mqueue /sbin/mqueue
+    waitfor /dev/mqueue
+    type mqueue_t
+
+service random /usr/sbin/random
+    waitfor /dev/random
+    type random_t
+
+service regmap /usr/bin/regmap
+    waitfor /dev/regmap
+    type regmap_t
+    id 1001 1001
+
+service pinctrl /usr/bin/pinctrl
+    waitfor /dev/pinctrl
+    type pinctrl_t
+    id 1001 1001
+
+service i2c0 /usr/bin/i2c-j6 -I0 --u0 -v 5
+    depend service pinctrl
+    waitfor /dev/i2c0
+    type i2c_j6_t
+    id 1001 1001
+
+service i2c1 /usr/bin/i2c-j6 -I1 --u1 -v 5
+    depend service pinctrl
+    waitfor /dev/i2c1
+    type i2c_j6_t
+    id 1001 1001
+
+service gpio /usr/bin/gpio
+    depend service pinctrl
+    waitfor /dev/gpio
+    type gpio_t
+    id 1001 1001
+
+service hb_mem_mgr /usr/bin/hb_mem_mgr
+    waitfor /dev/hbmem
+    type hb_mem_mgr_t
+    id 1001 1001
+
+service mailbox /usr/bin/mailbox
+    waitfor /dev/ipcdrv
+    type mailbox_t
+    id 1001 1001
+
+service devc-pty /usr/sbin/devc-pty
+    type devc_pty_t
+
+service rtc /system/sbin/rtc
+    type rtc_t
+    id 1001 1001
+
+service pps /system/sbin/pps
+    type pps_t
+    id 1001 1001
+
+service global_time /system/sbin/global_time
+    type global_time_t
+    id 1001 1001
+
+service eth /usr/bin/io-sock -m fdt -m phy_fdt -d dwceqos
+    depend service pinctrl
+    waitfor /dev/io-sock
+    type io_sock_t
+
+service bpu  /usr/bin/bpu
+    depend service hb_mem_mgr
+    depend service mailbox
+    waitfor /dev/bpu
+    type bpu_t
+
+service hobot_vspi /sbin/hobot_vspi
+    waitfor /sys/class/vspiflash/part
+    type hobot_vspi_t
+    id 1001 1001
+
+service byname /etc/init.d/mountall.sh byname
+    depend service hobot_vspi
+    oneshot
+
+service remoteproc /system/sbin/remoteproc
+    waitfor /dev/vdsp0
+    depend service regmap
+    depend service hb_mem_mgr
+    type remoteproc_t
+    id 1001 1001
+
+service remoteproctsync /system/bin/hrut_remoteproc_timesync
+    depend service remoteproc
+    type hrut_remoteproc_timesync_t
+    id 1001 1001
