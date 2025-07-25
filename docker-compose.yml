@@ -75,12 +75,10 @@ services:
         # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
         # Otherwise docker will create missing folders/files as root user
             - ${HOME}/.vscode-server:${HOME}/.vscode-server
-            - ${HOME}/.mpc4/ccache:${HOME}/.cache/ccache
             - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
             - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
             - ${HOME}/.qnx:${HOME}/.qnx
             - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
-            - ${HOME}/.gnupg:${HOME}/.gnupg
             - ${HOME}/.netrc:${HOME}/.netrc
             - ${HOME}/.gitconfig:${HOME}/.gitconfig
             - ${HOME}/.gitconfig.d:${HOME}/.gitconfig.d

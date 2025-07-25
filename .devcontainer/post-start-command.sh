@@ -16,7 +16,10 @@ USER_NAME="${USER_NAME:-user}"
 GROUP_ID="${GROUP_ID:-$(id -g)}"
 GROUP_NAME="${GROUP_NAME:-${USER_NAME}}"
 
-mkdir ~/.local/
+# Check if ~/.local exists, create if it doesn't
+if [ ! -d ~/.local/ ]; then
+    mkdir ~/.local/
+fi
 rm -rf ~/.local/build-python3-env
 ln -sf /build-python3-env ~/.local/
 
