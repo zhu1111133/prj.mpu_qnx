@@ -75,23 +75,11 @@ services:
         # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
         # Otherwise docker will create missing folders/files as root user
             - ${HOME}/.vscode-server:${HOME}/.vscode-server
-            - ${HOME}/.mpc4/ccache:${HOME}/.cache/ccache
             - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
             - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
             - ${HOME}/.qnx:${HOME}/.qnx
             - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
-            - ${HOME}/.gnupg:${HOME}/.gnupg
-
             - ${HOME}/.netrc:${HOME}/.netrc
-            # ccache
-            - ${CCACHE_DIR:-/home/${USER}/.ccache}:${CCACHE_DIR:-/home/${USER}/.ccache}
-            # conan
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}/}.conan
-            - ${CONAN_HOME:-/home/${USER}/.conan2}:${CONAN_HOME:-/home/${USER}/.conan2}
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan_debugging:${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
-            # Bash
-            - ${HOME}/.bashrc:${HOME}/.bashrc
-            - ${HOME}/.bashrc_aliases:${HOME}/.bashrc_aliases
             - ${HOME}/.gitconfig:${HOME}/.gitconfig
             - ${HOME}/.gitconfig.d:${HOME}/.gitconfig.d
             - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt
@@ -108,6 +96,4 @@ services:
             - USER=${USER:-}
             - PASSWORD=${PASSWORD:-}
             - TERM=xterm-256color
-            - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
-
 
