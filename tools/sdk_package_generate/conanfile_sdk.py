@@ -13,16 +13,38 @@
 from conans import tools
 from conan import ConanFile
 import os
+import glob
 
 class J6ESDKConanfile(ConanFile):
     name = "J6ESDK"
-    version = "12.3.0"
+    version = "12.3.0_noCamSys2"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
         sdk_root_path = "../../chipcode/j6e_sdk_qnx/"
 
-        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
+        # Exclude all header files from camsys (files are owned by HR Camera Stack Repo)
+        camSysHeaderList = ([os.path.basename(p) for p in glob.glob(os.path.join(sdk_root_path, "hbre/camsys/**/*.h"), recursive=True) if os.path.isfile(p)])
+
+        if len(camSysHeaderList) == 0:
+            print("Error: List of camera stack header files is empty")
+            exit(1)
+
+        camSysHeaderList.append("stl_service.h")
+        #print(camSysHeaderList)
+
+        # Exclude all so files from camsys (files are owned by HR Camera Stack Repo)
+        camSysLibList = ([os.path.basename(p) for p in glob.glob(os.path.join(sdk_root_path, "hbre/camsys/**/*.so*"), recursive=True) if os.path.isfile(p)])
+
+        if len(camSysLibList) == 0:
+            print("Error: List of camera stack header files is empty")
+            exit(1)
+        
+        prefix = "*"
+        suffix = "*"
+        camSysLibList = [ f'{prefix}{fileName}{suffix}' for fileName in camSysLibList ]
+
+        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes=camSysHeaderList)
         # Only debug build available. Exclude libs for other build_types
         if (self.settings.build_type == "Debug"):
             libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
@@ -30,8 +52,8 @@ class J6ESDKConanfile(ConanFile):
             libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
         else:
             raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
-        self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"))
-        self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
+        self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"), excludes=camSysLibList)
+        self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"), excludes=camSysLibList)
         self.copy("conanfile_sdk.py", dst="conan", src=".")
         self.copy("make_sdk_package.sh", dst="conan", src=".")
         self.copy("*", dst="conan/conan_profiles", src="conan_profiles")
