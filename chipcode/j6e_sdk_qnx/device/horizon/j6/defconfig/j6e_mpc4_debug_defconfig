@@ -7,7 +7,7 @@
 #
 # Docker configurations
 #
-export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest_0430"
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx:latest_0430"
 
 #
 # horizon
