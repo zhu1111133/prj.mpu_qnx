@@ -89,9 +89,11 @@ stages:
             displayName: 'Download QNX license'
 
           - script: |
-              echo "Starting the build process..."
-              # ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
+              echo "Starting the SDK compilation process..."
+              source build_tools/Compiler/qnx800/qnxsdp-env.sh
+              echo "3" | make lunch
+              source envsetup.sh
+              bdall
             displayName: 'Execute build script'
 
           - script: |
