@@ -78,18 +78,18 @@
     "key_material_header_element_4": {
         "KeyNo": "0x4",
         "KeyVersion": "0x0",
-        "KeyType": "0x32",
-        "CurveType": "0x0",
-        "KeyBitLen": "0x2000",
-        "KeyElmLen0": "0x0",
-        "KeyElmLen1": "0x0",
-        "KeyElmLen2": "0x0",
-        "KeyUsage": "0xa",
-        "KeyFlags": "0x0",
+        "KeyType": "0x2",
+        "CurveType": "0xa",
+        "KeyBitLen": "0x100",
+        "KeyElmLen0": "0x40",
+        "KeyElmLen1": "0x00",
+        "KeyElmLen2": "0x00",
+        "KeyUsage": "0x0",
+        "KeyFlags": "0x7BF",
         "KeyOwner": "0x2",
         "Reserve": "0x0",
-        "KeyFileName": "ca/CERT_EC_P256_ROOT_for_host.der",
-        "KeyTypeName": "CERT"
+        "KeyFileName": "ecc/test.pem",
+        "KeyTypeName": "ECDSA_PUB"
     },
     "key_material_header_element_5": {
         "KeyNo": "0x5",
