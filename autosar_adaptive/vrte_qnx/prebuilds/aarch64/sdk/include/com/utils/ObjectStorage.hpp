@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -37,9 +37,7 @@ private:
     /**
      * @brief Structure that encapsulates the sample and the id.
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 5, check_incomplete_data_member_construction, "The SampleInfo struct is needed and operated here.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 5, check_incomplete_data_member_construction, "The SampleInfo struct is needed and operated here.", true)
     struct SampleInfo
     {
         SampleType* sample;
@@ -116,7 +114,6 @@ public:
             return LoanedPtr{};
         }
 
-
         typename LoanedPtr::deleter_type deleter{&ObjectStorage::ResetLoanedObject,
                                                  this,
                                                  pipc::loan::LoanId{0U, sampleInfo.id}};
@@ -166,9 +163,7 @@ private:
      */
     void resetObject(pipc::loan::SampleId sampleId)
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The general storage address is reinterpreted as a SampleType address. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The general storage address is reinterpreted as a SampleType address. See rationale.", true)
         auto ptr{reinterpret_cast<SampleType*>(&storage_[static_cast<uint32_t>(sampleId)])};
         ptr->~SampleType();
 
@@ -199,10 +194,11 @@ private:
 
         // block the slot
         freearray_[nextFree] = false;
-        // clang-format off
         // coverity[autosar_cpp14_a5_2_5_violation] The next free slot will be in array's limits, since the check is performed above (used_ == N)
+        // coverity[cert_str31_c_violation] The array is large enough to accommodate the data, ensuring there is no risk of buffer overflow.
+        // coverity[cert_str50_cpp_violation] The array is large enough to accommodate the data, ensuring there is no risk of buffer overflow.
+        // coverity[overrun-buffer-arg:FALSE] The storage_ array is sized based on the template parameter N, and nextFree is guaranteed to be within bounds due to the checks performed in getSample().
         SampleType* sample = new (&storage_[nextFree]) SampleType;
-        // clang-format on
 
         // Update amount
         static_cast<void>(used_.fetch_add(1U, std::memory_order_release));
@@ -210,9 +206,7 @@ private:
         return SampleInfo{sample, nextFree};
     }
 
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     StorageSlot storage_[N]{};   ///< The storage (an array of StorageSlot), one element should be always free
     bool freearray_[N]{};        ///< Markers for free slots per array position
     std::atomic<size_t> used_{}; ///< No. of currently used slots

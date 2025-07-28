@@ -1,5 +1,5 @@
-/// @copyright 2022-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
-structure(LIBARADIAG, 4.0, "draft", FBS) {
+/// @copyright 2022-2025 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+structure(LIBARADIAG, 6.0, "released", FBS) {
 	container<Session> sessions(3)
 	container<SecurityLevel> securityLevels(4)
 	container<DiagnosticOperationCycle> operationCycles(5)
@@ -83,7 +83,7 @@ structure(LIBARADIAG, 4.0, "draft", FBS) {
 	}
 }
 
-transform(LIBARADIAG, 4.0) {
+transform(LIBARADIAG, 6.0) {
 	var<int16> maxSizeInt16 = 32767
 	var<int16> minSizeInt16 = - 32768
 	var<uint16> maxSizeUint16 = 65535

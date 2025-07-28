@@ -1,8 +1,9 @@
-# template date 2019/02/28 13:50
-#
 # Connecting Applications to DLT library cmake config
 #
-# Exported variables are:
+# Targets:
+# xaap::log-dlt                 DLT User Library from COVESA DLT, meant for use by non-AUTOSAR components
+#
+# DEPRECATED Variables:
 # LOG_DLT_LIB_FOUND           	True when LOG_DLT_LIB was found
 # LOG_DLT_LIB_INCLUDE_DIRS    	Include directories of LOG_DLT_LIB and its dependencies
 # LOG_DLT_LIB_LIBRARY_DIRS    	Library directories of LOG_DLT_LIB and its dependencies
@@ -15,31 +16,52 @@
 # ! BECAUSE THEY MAY BE PASSED TO THE WHOLE PROJECT                                               !
 # !                                                                                               !
 # ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
- 
-# set version of the offered libs
-set(log-dlt-lib_VERSION 2.18.8)
 
-# libraries need to come with absolute directories
-# (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
-#  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
- 
+
+####### Expanded from @PACKAGE_INIT@ by configure_package_config_file() #######
+####### Any changes to this file will be overwritten by the next CMake run ####
+####### The input file was log-dlt-libConfig.cmake.in                            ########
+
+get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+
+macro(set_and_check _var _file)
+  set(${_var} "${_file}")
+  if(NOT EXISTS "${_file}")
+    message(FATAL_ERROR "File or directory ${_file} referenced by variable ${_var} does not exist !")
+  endif()
+endmacro()
+
+macro(check_required_components _NAME)
+  foreach(comp ${${_NAME}_FIND_COMPONENTS})
+    if(NOT ${_NAME}_${comp}_FOUND)
+      if(${_NAME}_FIND_REQUIRED_${comp})
+        set(${_NAME}_FOUND FALSE)
+      endif()
+    endif()
+  endforeach()
+endmacro()
+
+####################################################################################
+
+# log-dlt-lib targets
+include("${CMAKE_CURRENT_LIST_DIR}/log-dlt-libTargets.cmake")
+
+check_required_components(log-dlt-lib)
+
+# DEPRECATED LOG_DLT_LIB variables
+# set version of the offered libs
+set(log-dlt-lib_VERSION 5.0.34)
+
 # build the current directory path
 get_filename_component(log-dlt-lib_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
-# build include directory path
 get_filename_component(log-dlt-lib_INCLUDE_DIR  "${log-dlt-lib_CONFIG_DIR}/../../../include" ABSOLUTE)
-# build lib directory path
 get_filename_component(log-dlt-lib_LIBRARY_DIRS "${log-dlt-lib_CONFIG_DIR}/../../" ABSOLUTE)
- 
-# find the librb-dlt.so library, usage of find_library to ensure the library is really existing in the file system
-# (get_filename_component only generates a path without testing for existance)
-# the name of the library has to be given without lib and file extension (e.g. libara_exec.so is becoming ara_exec)
-find_library(log-dlt-lib_LIBRARY NAMES rb-dlt PATHS ${log-dlt-lib_LIBRARY_DIRS})
- 
+  
 # build list of all libraries
-set(log-dlt-lib_LIBRARIES ${log-dlt-lib_LIBRARY})
+set(log-dlt-lib_LIBRARIES xaap::log-dlt)
  
 # build path of all include directories
-set(log-dlt-lib_INCLUDE_DIRS ${log-dlt-lib_INCLUDE_DIR})
+get_target_property(log-dlt-lib_INCLUDE_DIRS xaap::log-dlt INTERFACE_INCLUDE_DIRECTORIES)
  
 # handle the QUIETLY and REQUIRED arguments and set log-dlt-lib_FOUND to TRUE
 # if all listed variables are TRUE

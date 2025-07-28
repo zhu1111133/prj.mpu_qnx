@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -193,9 +193,8 @@ constexpr typename std::enable_if<((I == N) && (alignof(T) == 1U)), void>::type 
  *
  * @tparam Types Types of the contained fields.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_incomplete_data_member_construction, "Field cannot be initialized because TrivialTuple must be trivial.", true) */
-// clang-format on
+
+// RULECHECKER_comment(1, 2, check_incomplete_data_member_construction, "Field cannot be initialized because TrivialTuple must be trivial.", true)
 template<typename... Types>
 class TrivialTuple
 {
@@ -223,28 +222,23 @@ public:
         N-th type from 'Types'. In the template function Type, a static_assert ensures that the index 'N' still fits in
         the number of 'Types'. Therefore, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(3, 3, check_reinterpret_cast, "The N-th element is accessed from the basic address of 'storage_'. See rationale.", true) */
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "The N-th element is accessed from the basic address of 'storage_'. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(2, 3, check_reinterpret_cast, "The N-th element is accessed from the basic address of 'storage_'. See rationale.", true)
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast_extended, "The N-th element is accessed from the basic address of 'storage_'. See rationale.", true)
         size_t addr = reinterpret_cast<size_t>(&storage_) + internal::OffsetAsStruct<N, Types...>();
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] This reinterpret_cast is well defined.
         return *reinterpret_cast<ElementType<N>*>(addr);
     }
 
     /** @brief Equal operator (used mainly for testing). */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline bool operator==(const TrivialTuple& other) const
     {
         return check<0, sizeof...(Types)>(other);
     }
 
     /** @brief Unequal operator (used mainly for testing). */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline bool operator!=(const TrivialTuple& other) const
     {
         return !operator==(other);
@@ -281,9 +275,7 @@ private:
     }
 
     /** @brief The storage for the tuple. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "SCA warning triggered by standard library implementation.", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true)
     std::aligned_storage_t<internal::SizeAsStruct<Types...>(), Variadic::MaxAlign<Types...>()> storage_;
 };
 
@@ -677,9 +669,8 @@ constexpr auto& Get(Tuple<Types...>& tuple)
     'Type', a static_assert checks whether 'N' is also smaller than the number of types in 'Types'.
     Therefore, the following reinterpret-cast is well defined.
     */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_reinterpret_cast, "The N-th element is accessed here starting from the base address of 'tuple'. See rationale.", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_reinterpret_cast, "The N-th element is accessed here starting from the base address of 'tuple'. See rationale.", true)
     size_t addr = reinterpret_cast<size_t>(&tuple) + internal::OffsetAsStruct<N, Types...>();
     return *reinterpret_cast<typename Variadic::Type<N, Types...>::type*>(addr);
 }

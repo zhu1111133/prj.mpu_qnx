@@ -92,7 +92,6 @@ public:
     * @uptrace{RS_Diag_04178}
     * @uptrace{RS_Diag_04186}
     */
-   // RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    ara::core::Result<void> SetNotifier( std::function<void (void)> notifier ) const;
 
    /**

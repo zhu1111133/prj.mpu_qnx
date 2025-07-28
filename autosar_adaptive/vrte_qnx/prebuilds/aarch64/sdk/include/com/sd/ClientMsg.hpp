@@ -35,9 +35,7 @@ namespace ClientMsgs
 struct RegisterServiceRequest
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     RegisterServiceRequest() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -61,9 +59,7 @@ struct RegisterServiceRequest
 struct UnregisterServiceNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     UnregisterServiceNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -88,9 +84,7 @@ struct UnregisterServiceNotification
 struct StartOfferServiceNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     StartOfferServiceNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -116,9 +110,7 @@ struct StartOfferServiceNotification
 struct StopOfferServiceNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     StopOfferServiceNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -144,9 +136,7 @@ struct StopOfferServiceNotification
 struct FindServiceRequest
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     FindServiceRequest() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -176,9 +166,7 @@ struct FindServiceRequest
 struct StartFindServiceRequest
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     StartFindServiceRequest() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -208,22 +196,16 @@ struct StartFindServiceRequest
 struct StopFindServiceNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     StopFindServiceNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 3, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 3, check_union_object, "Union is used for achieving desired behavior.", true);
     constexpr StopFindServiceNotification(FindServiceId findServiceId) : findServiceId(findServiceId)
     {
     }
-    
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     FindServiceId findServiceId; /**< The findServiceId. */
 };
 
@@ -233,9 +215,7 @@ struct StopFindServiceNotification
 struct VersionedInstanceIdList
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     VersionedInstanceIdList() = default;
 
     InstanceId instanceIds[3];        /**< The instance Ids. */
@@ -256,9 +236,7 @@ struct SyncIndication
 struct CheckProxyGrant
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     CheckProxyGrant() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -298,9 +276,7 @@ using Container = pipc::utils::TrivialVariant<RegisterServiceRequest,
 /**
  * @brief Create a datagram for a ClientMsg of type T and return it.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true) */
-// clang-format on
+// RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true)
 template<typename T, typename... Args>
 inline pipc::transport::Datagram<Container> CreateDatagram(pipc::transport::Port port, Args&&... args)
 {

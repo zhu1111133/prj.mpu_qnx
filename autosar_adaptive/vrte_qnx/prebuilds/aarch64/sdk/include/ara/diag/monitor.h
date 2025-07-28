@@ -236,7 +236,6 @@ public:
     * @traceid{SWS_DM_00548}@tracestatus{draft}
     * @uptrace{RS_AP_00137}@uptrace{RS_Diag_04179}
     */
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    // RULECHECKER_comment(1, 1, check_clean_global_namespace, "false positive, see PWI #27172 of VRTE Infrastructure Project", false);
    Monitor( const ara::core::InstanceSpecifier& specifier, std::function<void (InitMonitorReason)> initMonitor, std::function<int8_t ( void )> getFaultDetectionCounter );
 
@@ -339,9 +338,9 @@ private:
     *
     * @returns Pointer to a monitor skeleton instance with designated instance specifier and diagnostic monitor
     */
-   std::unique_ptr<bosch::vrte::dia::rb_diag_eventmanagement::ara_com::CAraComRbDiagMonitorSkeleton> getMonitorSkeleton( const ara::core::InstanceSpecifier& f_specifier, const LIBARADIAGFlatBuffer::DiagnosticMonitor* f_monitor_p ) const;
+   std::unique_ptr<bosch::vrte::dia::rb_diag_eventmanagement::ara_com::CAraComRbDiagMonitorSkeleton> getMonitorSkeleton( const ara::core::autosar::InstanceSpecifier& f_instanceSpecifier, const LIBARADIAGFlatBuffer::DiagnosticMonitor* f_monitor_p ) const;
 
-   std::shared_ptr<bosch::vrte::dia::rb_diag_eventmanagement::CMonitor> impl { nullptr };
+   std::shared_ptr<bosch::vrte::dia::rb_diag_eventmanagement::CMonitor> m_impl_sp { nullptr };
    bool                                                                 m_initMonitorCallbackFlag { false };
    std::shared_ptr<const LIBARADIAGFlatBuffer::DiagnosticMonitor>       m_monitorCfg_sp { nullptr };
 };

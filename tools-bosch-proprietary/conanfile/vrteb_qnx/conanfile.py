@@ -10,7 +10,7 @@ class VrtebConan(ConanFile):
     exports_sources = "*"
 
     def source(self):
-        self.run("cp -a /home/zme2szh/workspace/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev/autosar_adaptive/vrte_tool_r2408_qnx8/vrteb/* .")
+        self.run("cp -a /home/zme2szh/workspace/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev/autosar_adaptive/vrte_tool_qnx8/vrteb/* .")
         pass
 
     def package(self):

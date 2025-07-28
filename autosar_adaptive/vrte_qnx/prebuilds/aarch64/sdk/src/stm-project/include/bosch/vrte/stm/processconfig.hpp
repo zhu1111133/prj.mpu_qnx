@@ -41,10 +41,15 @@ static constexpr const char* SW_COMPONENT_PROTOTYPE_PHM_SHORT_NAME{"SwComponentP
 // coverity[autosar_cpp14_m3_4_1_violation] project's configuration, should be defined in global scope.
 static constexpr const char* SW_COMPONENT_PROTOTYPE_DIAG_SHORT_NAME{"SwComponentPrototype_stm_diag"};
 
+/// @brief Short name of the Software Component Prototype for NM related ports
+// coverity[autosar_cpp14_m3_4_1_violation] project's configuration, should be defined in global scope.
+static constexpr const char* SW_COMPONENT_PROTOTYPE_NM_SHORT_NAME{"SW_Component_NM"};
+
 // Disabled due to ecu reset not being implemented with the state machine concept yet. Details in feature #63946.
 /// @brief Short name of the Software Component Prototype for EcuResetRequest related ports
 // coverity[autosar_cpp14_m3_4_1_violation] project's configuration, should be defined in global scope.
-// static constexpr const char* SW_COMPONENT_PROTOTYPE_ECURESET_SHORT_NAME{"SwComponentPrototype_stm_ecureset"};
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] variable is used, but Coverity does not detect all references
+static constexpr const char* SW_COMPONENT_PROTOTYPE_ECURESET_SHORT_NAME{"SwComponentPrototype_stm_ecureset"};
 
 /// @brief Short name of the Executable defined for state management in execution manifest
 // coverity[autosar_cpp14_m3_4_1_violation] project's configuration, should be defined in global scope.
@@ -52,6 +57,7 @@ static constexpr const char* STM_EXECUTABLE_SHORT_NAME{"rb_stm"};
 
 /// @brief Name of port used to access persistency
 // coverity[autosar_cpp14_m3_4_1_violation] project's configuration, should be defined in global scope.
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] variable is used, but Coverity does not detect all references
 static constexpr const char* PER_RPORT_NAME{"stm_db_port"};
 
 /// @brief Name of Key to store the current status of an update session [true|false]

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2025 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -91,7 +91,10 @@ public:
         auto result{ara::com::runtime::ResolveInstanceIDs(instanceSpec)};
         if (!result.HasValue())
         {
-            throw std::runtime_error("Instance ID could not be found during Skeleton construction.");
+            Logger::GetInstance().LogWarn() << "Instance ID for Instance Specifier "
+                                                   + std::string(instanceSpec.ToString().data())
+                                                   + " could not be found during Skeleton construction.";
+            result.Error().ThrowAsException();
         }
         checkSizeOfInstanceIdContainer(result.Value().size());
         instanceIdContainer_ = result.Value();
@@ -136,20 +139,16 @@ public:
     /**
      * @brief Extra initialization steps.
      */
-    // clang-format off
     // coverity[autosar_cpp14_m0_1_8_violation] Prepare an init() method to match the SkeletonWithMethods class, as serviceSkeleton_cpp.ftl is designed to generate the same code whether the user chooses the Skeleton or SkeletonWithMethods class as a base class.
     static void init()
-    // clang-format on
     {
     }
 
     /**
      * @brief Extra deinitialization steps.
      */
-    // clang-format off
     // coverity[autosar_cpp14_m0_1_8_violation] Prepare an deinit() method to match the SkeletonWithMethods class, as serviceSkeleton_cpp.ftl is designed to generate the same code whether the user chooses the Skeleton or SkeletonWithMethods class as a base class.
     static void deinit()
-    // clang-format on
     {
     }
 
@@ -159,6 +158,7 @@ protected:
     {
         if (size != 1U)
         {
+            // coverity[CHECKER_FOR_THROW_OPERATOR] Throw is allowed by AUTOSAR specification, and is used to notify the user of constructor generation failures.
             throw std::runtime_error("Only one instance id is supported for Skeleton construction.");
         }
     }
@@ -166,9 +166,7 @@ protected:
     /** @brief The instance identifier container used by the Skeleton. */
     InstanceIdentifierContainer instanceIdContainer_;
     /** @brief Implicit instance configurations. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_scattered_data_member_initialization, "wi 43652 - Initialized in the construction initializer according to the A12-1-2 rule.", false); */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_scattered_data_member_initialization, "wi 43652 - Initialized in the construction initializer according to the A12-1-2 rule.", false);
     ::com::config::implicit::ProvidedServiceInstance implicitInstance_;
     /** @brief Variant containting the actual provided instance configuration. */
     ::com::config::ProvidedInstance providedInstance_;

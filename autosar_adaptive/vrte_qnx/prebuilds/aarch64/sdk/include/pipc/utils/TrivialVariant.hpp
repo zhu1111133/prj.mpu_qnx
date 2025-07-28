@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -44,9 +44,7 @@ public:
      * We have to extend this with parameter pack unrolling to test the
      * actual contents.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline bool operator==(const TrivialVariant& other) const
     {
         return (index() == other.index());
@@ -58,9 +56,7 @@ public:
      * @remark
      * If a type is already present in the variant, it is not destroyed.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename T>
     inline T& emplace(const T& val)
     {
@@ -76,9 +72,7 @@ public:
      * @remark
      * If a type is already present in the variant, it is not destroyed.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename T, typename... Args>
     inline T& emplace(Args&&... args)
     {
@@ -107,9 +101,8 @@ public:
         template type 'typname T' for this method is also included in the 'typename type'. This allows the reinterpret
         cast to be carried out without hesitation.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The memory of 'storage_' is reinterpreted as type 'T'. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The memory of 'storage_' is reinterpreted as type 'T'. See rationale.", true)
         return *reinterpret_cast<T*>(&storage_);
     }
 
@@ -121,18 +114,15 @@ public:
 
 private:
     /** @brief The storage for the variant. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     typename std::aligned_storage<Variadic::MaxSize<Types...>(), Variadic::MaxAlign<Types...>()>::type storage_{};
     /** @brief The index of the type currently held. */
     uint8_t idx_{0xFFU};
 };
 
 /** @brief Getter function for variants. */
-// clang-format off
-/* RULECHECKER_comment(4, 1, check_reinterpret_cast, "The generic variant parameter is reinterpreted as a special type of 'Types'.", true) */
-// clang-format on
+
+// RULECHECKER_comment(3, 1, check_reinterpret_cast, "The generic variant parameter is reinterpreted as a special type of 'Types'.", true)
 template<size_t N, typename... Types>
 inline auto Get(TrivialVariant<Types...>& variant)
     -> decltype(*reinterpret_cast<typename Variadic::Type<N, Types...>::type*>(&variant))&
@@ -145,9 +135,8 @@ inline auto Get(TrivialVariant<Types...>& variant)
     the method 'Type', a static_assert checks whether 'N' is also smaller than the number of types in 'Types'. For this
     reason, the following reinterpret-cast can be performed without hesitation.
     */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The morge generic variant parameter is reinterpreted as a special type of 'Types'. See rationale.", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The morge generic variant parameter is reinterpreted as a special type of 'Types'. See rationale.", true)
     return *reinterpret_cast<typename Variadic::Type<N, Types...>::type*>(&variant);
 }
 

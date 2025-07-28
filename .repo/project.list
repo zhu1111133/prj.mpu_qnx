@@ -3,7 +3,7 @@ ai-tools
 autosar_adaptive/vrte_linux
 autosar_adaptive/vrte_qnx
 autosar_adaptive/vrte_tool
-autosar_adaptive/vrte_tool_r2408_qnx8
+autosar_adaptive/vrte_tool_qnx8
 build
 chipcode/j6e_sdk/boschadpter
 chipcode/j6e_sdk/build_tools/android_tools

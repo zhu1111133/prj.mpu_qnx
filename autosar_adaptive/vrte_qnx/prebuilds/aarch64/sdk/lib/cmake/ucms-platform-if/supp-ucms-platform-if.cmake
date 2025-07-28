@@ -27,7 +27,7 @@ endif(NOT DEFINED ucms-build_FOUND)
 if(NOT TARGET UCM::ucms-platform-if-supp)
   add_library(UCM::ucms-platform-if-supp INTERFACE IMPORTED GLOBAL)
   # This shall be aligned to .hadl file TransferData size minus 4k for COM headers
-  target_compile_definitions(UCM::ucms-platform-if-supp INTERFACE UCMS_TRANSFER_SIZE_MAX=126976)
+  target_compile_definitions(UCM::ucms-platform-if-supp INTERFACE UCMS_TRANSFER_SIZE_MAX=2097152)
 
   # target_link_libraries(UCM::ucms-platform-if-supp
   # )

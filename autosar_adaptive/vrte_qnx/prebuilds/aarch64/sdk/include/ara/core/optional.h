@@ -39,7 +39,7 @@ constexpr nullopt_t nullopt{nullopt_t::placeholder()};
 ///
 /// @traceid{SWS_CORE_01033}
 template <typename T>
-class Optional final : private internal::OptionalConstructorsBase<T>,
+class Optional final : private internal::OptionalAssignmentsBase<T>,
                        private internal::DisableCopy<T>,
                        private internal::DisableCopyAssign<T>,
                        private internal::DisableMove<T>,
@@ -51,7 +51,7 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     static_assert(std::is_destructible<T>::value, "T should be destructible");
 
     /// @brief Type alias for the optional base class
-    using Base = internal::OptionalConstructorsBase<T>;
+    using Base = internal::OptionalAssignmentsBase<T>;
 
    public:
     /// @brief Type alias for the contained type T
@@ -363,8 +363,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @brief Swaps contained value and initialization status with those of @a other
     ///
     /// @param other other Optional instance
-    void swap(Optional& other) noexcept(
-        std::is_nothrow_move_constructible<T>::value&& internal::is_nothrow_swappable<T>::value) {
+    void swap(Optional& other) noexcept(std::is_nothrow_move_constructible<T>::value &&
+                                        is_nothrow_swappable<T>::value) {
         using std::swap;
         if (this->data_.is_initialized() && other.data_.is_initialized()) {
             swap(**this, *other);
@@ -388,7 +388,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @returns a pointer to the contained value
     constexpr const T* operator->() const {
         if (!this->data_.is_initialized()) {
-            ara::core::Abort("[core-types][Optional<T>][FATAL] const operator->() called on uninitialized Optional instance");
+            ara::core::Abort(
+                "[core-types][Optional<T>][FATAL] const operator->() called on uninitialized Optional instance");
         }
         return std::addressof(this->data_.get());
     }
@@ -412,7 +413,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @returns a const reference to the contained value
     constexpr const T& operator*() const& {
         if (!this->data_.is_initialized()) {
-            ara::core::Abort("[core-types][Optional<T>][FATAL] const lval operator*() called on uninitialized Optional instance");
+            ara::core::Abort(
+                "[core-types][Optional<T>][FATAL] const lval operator*() called on uninitialized Optional instance");
         }
         return this->data_.get();
     }
@@ -424,7 +426,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @returns a reference to the contained value
     constexpr T& operator*() & {
         if (!this->data_.is_initialized()) {
-            ara::core::Abort("[core-types][Optional<T>][FATAL] lval operator*() called on uninitialized Optional instance");
+            ara::core::Abort(
+                "[core-types][Optional<T>][FATAL] lval operator*() called on uninitialized Optional instance");
         }
         return this->data_.get();
     }
@@ -436,7 +439,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @returns an rvalue reference to the contained value
     constexpr T&& operator*() && {
         if (!this->data_.is_initialized()) {
-            ara::core::Abort("[core-types][Optional<T>][FATAL] rval operator*() called on uninitialized Optional instance");
+            ara::core::Abort(
+                "[core-types][Optional<T>][FATAL] rval operator*() called on uninitialized Optional instance");
         }
         return std::move(this->data_.get());
     }
@@ -448,7 +452,8 @@ class Optional final : private internal::OptionalConstructorsBase<T>,
     /// @returns a const rvalue reference to the contained value
     constexpr const T&& operator*() const&& {
         if (!this->data_.is_initialized()) {
-            ara::core::Abort("[core-types][Optional<T>][FATAL] const rval operator*() called on uninitialized Optional instance");
+            ara::core::Abort(
+                "[core-types][Optional<T>][FATAL] const rval operator*() called on uninitialized Optional instance");
         }
         return std::move(this->data_.get());
     }
@@ -998,14 +1003,14 @@ constexpr bool operator>=(const U& v, const Optional<T>& x) {
 /// @param rhs Another Optional instance
 ///
 /// @traceid{SWS_CORE_01096}
-template <class T, typename std::enable_if_t<std::is_move_constructible<T>::value && internal::is_swappable<T>::value(),
-                                             bool> = true>
+template <class T,
+          typename std::enable_if_t<std::is_move_constructible<T>::value && is_swappable<T>::value, bool> = true>
 inline void swap(Optional<T>& lhs, Optional<T>& rhs) noexcept(noexcept(lhs.swap(rhs))) {
     lhs.swap(rhs);
 }
 
-template <class T, typename std::enable_if_t<
-                       !(std::is_move_constructible<T>::value && internal::is_swappable<T>::value()), bool> = true>
+template <class T,
+          typename std::enable_if_t<!(std::is_move_constructible<T>::value && is_swappable<T>::value), bool> = true>
 void swap(Optional<T>& lhs, Optional<T>& rhs) = delete;
 
 /// @brief Create an Optional object from a value

@@ -1,0 +1,418 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.6.2
+Build-Jdk-Spec: 17
+Bundle-ManifestVersion: 2
+Bundle-Name: %Plugin.name
+Bundle-SymbolicName: org.eclipse.emf.transaction;singleton:=true
+Bundle-Version: 1.10.0.202409160716
+Bundle-Activator: org.eclipse.emf.transaction.internal.EMFTransactionPlu
+ gin$Implementation
+Bundle-Vendor: %Plugin.providerName
+Bundle-Localization: plugin
+Require-Bundle: org.eclipse.core.runtime;bundle-version="[3.4.0,4.0.0)";
+ visibility:=reexport,org.eclipse.emf.edit;bundle-version="[2.3.0,3.0.0)
+ ";visibility:=reexport,org.eclipse.emf.ecore.change;bundle-version="[2.
+ 3.0,3.0.0)";visibility:=reexport,org.eclipse.emf.validation;bundle-vers
+ ion="[1.2.0,2.0.0)";visibility:=reexport
+Eclipse-LazyStart: true
+Bundle-ActivationPolicy: lazy
+Export-Package: org.eclipse.emf.transaction,org.eclipse.emf.transaction.
+ impl,org.eclipse.emf.transaction.internal;x-friends:="org.eclipse.emf.t
+ ransaction.tests",org.eclipse.emf.transaction.internal.l10n;x-friends:=
+ "org.eclipse.emf.transaction.tests",org.eclipse.emf.transaction.util
+Automatic-Module-Name: org.eclipse.emf.transaction
+Eclipse-SourceReferences: scm:git:https://github.com/eclipse-emfservices
+ /emf-transaction.git;path="bundles/org.eclipse.emf.transaction";commitI
+ d=5707e5f031a80d89743d77f3db5a5f5980b6ae2f
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=17))"
+
+Name: org/eclipse/emf/transaction/util/Lock$2.class
+SHA-256-Digest: WY+TwniwIJSU2IzdzpilqIqmFH8B57xJs2yKpoirzv4=
+
+Name: plugin.xml
+SHA-256-Digest: X0+HO730gQQ6eTUTGqssYKM54Pq44ujoZbNmBHRZoQA=
+
+Name: org/eclipse/emf/transaction/impl/ResourceSetManager.class
+SHA-256-Digest: 5DwUKqT2ofkr6WFvQXbGzn9w9KrjNZT9so6OHjwjM6k=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$1.
+ class
+SHA-256-Digest: 5sWvGAsaZKoApLw69y95ZADiZpbZO0bsW5PhbfOITUo=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$3.class
+SHA-256-Digest: PnqBGKM01bRczXunylqfa4oxFNy8/5lp9DI0L8rZwuU=
+
+Name: schema/editingDomains.exsd
+SHA-256-Digest: owrCxORYUsiATwvL501+gryjUHoBKBZMQcaP6M7OZNY=
+
+Name: org/eclipse/emf/transaction/util/Lock.class
+SHA-256-Digest: sODN+k7S930jOcB0ofOws2OFL1DeAD6Gq0rPoLa6Els=
+
+Name: about.ini
+SHA-256-Digest: 5I7aDOYtski9BSZ5YaVncF7zRWHm8Q4bwDriYJaThtw=
+
+Name: org/eclipse/emf/transaction/RunnableWithResult$Impl.class
+SHA-256-Digest: WGBT6ya+BBtl4CCdABkRx4ckMndJJ/XSvJ/sMqAAKPo=
+
+Name: org/eclipse/emf/transaction/impl/AbstractTransactionalCommandStack
+ .class
+SHA-256-Digest: 6fGuH+FkOCVr01z5rcOz53KCBB3UTiQe/nSUbeC8mJA=
+
+Name: META-INF/maven/org.eclipse.emf.transaction.plugins/org.eclipse.emf
+ .transaction/pom.properties
+SHA-256-Digest: anbC2dBGc+GkSVa29hlIs+ovA9Yy2UBK8bwX+F3qoyQ=
+
+Name: org/eclipse/emf/transaction/impl/EMFCommandTransaction.class
+SHA-256-Digest: b+iU4z935c2mPyNOqnfk/xelgm/5wcwv3ZTEGqWmOrg=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$6.class
+SHA-256-Digest: kJjBob8mSG/387QHOGatHPXeU426Ap0r1zRyxmEwxk4=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomain$Factory.cla
+ ss
+SHA-256-Digest: mRTA8Feu/ljXuE4LMtxr7C8h4gfjXTvTehDkOPGJnsQ=
+
+Name: org/eclipse/emf/transaction/ResourceContentTypeFilter$1Cache.class
+SHA-256-Digest: mATvwgMZgpEHkfW2synG0n7fjut4lLAvNS2iw/X0oIo=
+
+Name: org/eclipse/emf/transaction/internal/ValidateEditOption.class
+SHA-256-Digest: /YkG8cekGCFUSMgwYAc/6EpsvdBb960cdmshER5jZlw=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$Re
+ gistryImpl.class
+SHA-256-Digest: rZdscLqD4s5743sVd9BDeEUIZlupkXJVl/MO87holi0=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomain$DefaultOpti
+ ons.class
+SHA-256-Digest: jLJ8Hom3vNimANWTPJdgNvhVXlwboSv1A6gvIz4gT5s=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalCommandStackImpl.cla
+ ss
+SHA-256-Digest: SVYWf5V5pLCIhI6q153zV1zORzFJclmo8LhMHexZTNw=
+
+Name: org/eclipse/emf/transaction/impl/InternalLifecycle.class
+SHA-256-Digest: yOeai1ANysTdm/apbhG5vThkKFPNg4I4kGz900Umc4M=
+
+Name: org/eclipse/emf/transaction/util/BasicTransactionOptionMetadata.cl
+ ass
+SHA-256-Digest: np6CXqTwZ/1D70g2xgALV/o5tlEik+gP84JMp3wAAlo=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomainEvent.class
+SHA-256-Digest: 8qpTfTr00m+2x0WWYD7EOjm+KxR9KBLesuKGvV+KjxQ=
+
+Name: org/eclipse/emf/transaction/util/Lock$AcquireJob.class
+SHA-256-Digest: IndUWcRyVcM4izCA0TwLX1Avf9s/zdBR8011S8Zyfgs=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$12.class
+SHA-256-Digest: U84xMYFfow6M1EJjhl3I24mPwYwMb+3fnk48Tk86rZE=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$Custom.class
+SHA-256-Digest: rlQyzVaBzltTYYgQB1EojD1zCwkWbCMo16RiNLeSgWg=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$1.class
+SHA-256-Digest: RZw7yaca0PEVl6BfES7tVeG1rLb6ONNZcC88qkiEzes=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$Fa
+ ctoryImpl$ResourceSetDomainLink.class
+SHA-256-Digest: ILwXdE10/ZLmhHICVHuTTBDWvMyixu6KQtiYD0Wjgxk=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl.cl
+ ass
+SHA-256-Digest: 8wqH3lozA+oI5WLVPzkTq77BOAIvpmJl/QZop7VAoZU=
+
+Name: org/eclipse/emf/transaction/util/Queue$Wait.class
+SHA-256-Digest: cCVjnZkOc/2VPEFqc0VibDbkPjVaQ+H8OpiuhB0Eu7s=
+
+Name: org/eclipse/emf/transaction/DemultiplexingListener.class
+SHA-256-Digest: LvrTapT7h1m/yIzEZakVpM3O/Sv+1EaoMxumBb16auc=
+
+Name: org/eclipse/emf/transaction/Transaction$OptionMetadata.class
+SHA-256-Digest: zrq+a8qklgbLArAbz+OtZukZTlXbEd1sMVVUp8rqlZo=
+
+Name: org/eclipse/emf/transaction/impl/InternalTransaction.class
+SHA-256-Digest: q9WyQvEC+3RcO3yoI7sSL5ZOgLj0LRzc4TSiCNR9FIM=
+
+Name: org/eclipse/emf/transaction/impl/package.html
+SHA-256-Digest: ciAKVcyFNnECmMw/uGwmHLby+2K/WaeK7vCybI7opJU=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$13.class
+SHA-256-Digest: tKmYTaoLRlVHaq92IDhLMBaXV8/LdlS6d0vLKd/qsj0=
+
+Name: .options
+SHA-256-Digest: /qF7boj5N7sPtgDP9q3jkigGzGnSis1WvgHRHxhld8k=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$8.class
+SHA-256-Digest: 1MkV4wEz5LdNrVHmfMtsVKwNaf9HmWiZ0nc+pRneZ54=
+
+Name: about.mappings
+SHA-256-Digest: 3kjvQzbY2Dtzh4ecJtPwv85KHivGkZLo7Ek7SY50MAA=
+
+Name: org/eclipse/emf/transaction/impl/TransactionValidator$Factory.clas
+ s
+SHA-256-Digest: X1UlEFOnEDLybiDE/3L7POjBfqanSMm7f5miiZN8Px0=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$Va
+ lidatorFactoryImpl.class
+SHA-256-Digest: ptampdfpGND5tUZQ6dS6z2TJvFHvABORy9eryuiequw=
+
+Name: org/eclipse/emf/transaction/util/TransactionUtil.class
+SHA-256-Digest: h/H62iiGHzFODBkpKDBl+hoHLSSksxHb0NcM+/mq588=
+
+Name: org/eclipse/emf/transaction/util/TriggerCommand.class
+SHA-256-Digest: NstvjlRQkLUDOVxr9nHzsViLFMqlD8djdev9U5bWUTk=
+
+Name: org/eclipse/emf/transaction/impl/TransactionChangeRecorder.class
+SHA-256-Digest: 6exSjWAXr7t0wc03BgBhNvO1JoD0SdtdZqyZeEQNpJE=
+
+Name: org/eclipse/emf/transaction/NotificationFilter.class
+SHA-256-Digest: XN7fWfNfC6BGy+wRl/yU3sZx4oGks+9UlS+Y+0Nv4BU=
+
+Name: org/eclipse/emf/transaction/RecordingCommand.class
+SHA-256-Digest: hHXRhU00Y1DWmaZ+zCM/asJt9oUXzlsRbkhzAr8ctNs=
+
+Name: org/eclipse/emf/transaction/internal/EMFTransactionPlugin.class
+SHA-256-Digest: 8+EYS7BgdGXQSOP3cofib9pc/ggBnJ9QeBh+VDXLJCs=
+
+Name: org/eclipse/emf/transaction/util/CompositeChangeDescription.class
+SHA-256-Digest: wCGY8Jdc2BTXGOLnlPil5eVPDgIagDEXNDwgOZLt9Fc=
+
+Name: org/eclipse/emf/transaction/impl/TriggerCommandTransaction.class
+SHA-256-Digest: J3LKFA26p9uXGtmNZ0XayHfY38DfrSOAc9bSGooierQ=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomain$Lifecycle.c
+ lass
+SHA-256-Digest: G3sJftEAXA1WaChUcfpWVUwBTd797SrJqhBw5oLV8lU=
+
+Name: modeling32.png
+SHA-256-Digest: saSrfvJ79Uzl2BFpCbuVBho1UTuf14LrjD+wGJG44Ok=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$2.class
+SHA-256-Digest: vv/1eigpjKgUfeYiHXmXYKfNiWnw68OgE4GnVKon6uI=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$14.class
+SHA-256-Digest: UvsWiGNRYy7FgYLkDCZMGs7H7wpAFdvjhmZCHvwnE1A=
+
+Name: org/eclipse/emf/transaction/util/ValidateEditSupport.class
+SHA-256-Digest: SCIYIRQxdJNzNR5tonmXCzxV82a/cyKk5RQaCIggA28=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomain$Registry.cl
+ ass
+SHA-256-Digest: pB/PCob6Zf10IlcGvi0TPUZxL+zWZkuW90fzZuQYpuA=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$9.class
+SHA-256-Digest: OYj39ZSGeN3vveEX2LETkwJ9e4yReuPml1XDn9vTOAk=
+
+Name: org/eclipse/emf/transaction/internal/l10n/Messages.class
+SHA-256-Digest: oAuwPbj4kxn/VXBWTFlTWMw6PG8C8FmH0/f7e9TtV10=
+
+Name: org/eclipse/emf/transaction/ExceptionHandler.class
+SHA-256-Digest: YWVkm1axlvxj3lgK1Q5BU6ej2TioZTRud4IspeKlPZQ=
+
+Name: org/eclipse/emf/transaction/internal/EMFTransactionPlugin$Implemen
+ tation.class
+SHA-256-Digest: nY5sUlZtReA/XyRgX/N+eAVqMxJ7/MQx3uhuIexaCX4=
+
+Name: org/eclipse/emf/transaction/util/EmptyLock.class
+SHA-256-Digest: pwO68Vr6ORPEcvwlB6bJHkSHSgiQOvigUFZ9BIqi7yk=
+
+Name: org/eclipse/emf/transaction/internal/BlockChangePropagationOption.
+ class
+SHA-256-Digest: dPaPi6cB0KlegrKyr71RgAuuiUDVdE+R4ca5m3ADskM=
+
+Name: org/eclipse/emf/transaction/RunnableWithResult.class
+SHA-256-Digest: xqxP8A4CnaeSLF2t0OLkl7ZExRf+0CPaHCpfJOkkWoA=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$1P
+ recommitRunnable.class
+SHA-256-Digest: 8/MZz5uP9AVJrOLchcsvW+we8g8Eec87bSm00vqQk4M=
+
+Name: about.properties
+SHA-256-Digest: c599Z68B7Qw079YioXTRvqAS421THTY/iSCOsCzPSu8=
+
+Name: org/eclipse/emf/transaction/util/BasicTransactionOptionMetadataReg
+ istry.class
+SHA-256-Digest: XHICE/kDnB62NT6RNLPDB4lIw0GUCxPATpLmp6KjMME=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$Li
+ fecycleImpl.class
+SHA-256-Digest: 5WbAaavGQTZ6W4Dym1yfNqPdYRB5HtZ/bGNMTriVq/Q=
+
+Name: org/eclipse/emf/transaction/internal/ITransactionLock.class
+SHA-256-Digest: 5KFv3q2TbNCano0CwarhwTf2e1A9Q5u0XXqAEp6Erlo=
+
+Name: org/eclipse/emf/transaction/impl/ReadOnlyValidatorImpl.class
+SHA-256-Digest: fUcUk5ONxcw1k0QuhiNsOXYTP/9ZCGvYgtCxcvV40HQ=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$Fa
+ ctoryImpl.class
+SHA-256-Digest: hnVGhadstG0VZVQMilzpfFeOwrS36zXEgMzN3br6los=
+
+Name: org/eclipse/emf/transaction/ResourceSetListenerImpl.class
+SHA-256-Digest: R2UCPOWqmuojAAZescUhYZ+mBzIAYKcVCHk+LsoIzPU=
+
+Name: org/eclipse/emf/transaction/impl/EditingDomainManager.class
+SHA-256-Digest: Oa/NmXpNNEm6nWGb8I+nsBL73OUrP3Wp/fSV0wtZoBg=
+
+Name: org/eclipse/emf/transaction/TransactionChangeDescription.class
+SHA-256-Digest: Nm8YLOnbfhf7hZv4dtB4dfRXJSNDFtVZ/b9/dGQVSSg=
+
+Name: org/eclipse/emf/transaction/internal/EMFTransactionDebugOptions.cl
+ ass
+SHA-256-Digest: pEFfcMegTSXbSnueG5CwcTinDS7Drd7U7JK8xyxNWE0=
+
+Name: org/eclipse/emf/transaction/ResourceSetListener.class
+SHA-256-Digest: GpK55LaTbrv+95BJgAUPtiNI6R8QhqCO1FQC91hpq24=
+
+Name: org/eclipse/emf/transaction/ResourceSetListener$Internal.class
+SHA-256-Digest: rEMYJPIxgzrcHHFNX5CtFFMgF63U5eWVUfjbJCrmKDM=
+
+Name: org/eclipse/emf/transaction/internal/l10n/Messages.properties
+SHA-256-Digest: e06EUpWN2M83nvbGaoWlKPAy6DVdSFIvlCxIGbIy3sg=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomain.class
+SHA-256-Digest: DpB9zHT7ACKfk2kDWtMS7wIaTzP3T2vZTE9RbWbbEfU=
+
+Name: org/eclipse/emf/transaction/ResourceSetChangeEvent.class
+SHA-256-Digest: vkoVEIkFD9hp2WFNtHB82yjeS7Q2gt99tbqkJZXM9rA=
+
+Name: org/eclipse/emf/transaction/TransactionalCommandStack.class
+SHA-256-Digest: QsrytlcBp0iRsenf4UZyuhMXAKLw+5RVY6aJgmBTgzA=
+
+Name: plugin.properties
+SHA-256-Digest: mXTyjUADloUfgxXPHHpnxXCcW3LgUrcJFWDWPT3q670=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomainListenerImpl
+ .class
+SHA-256-Digest: k32Nmsn1/jArdRFWdPcs+a867JZDrOMmj7qhJMwHk4w=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$11.class
+SHA-256-Digest: 7lMT2d5FIPS8+vbUqsgkGBPw+mrKaZqZUYZ4wbvrlLc=
+
+Name: schema/listeners.exsd
+SHA-256-Digest: tEw/bJ8Vv3GT8f8T5NdTmZXShMxgwYRmxn251bZDQHM=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$7.class
+SHA-256-Digest: eLCNWxjgjlq7ICtWgP7IX3ey0S7QkqF5ICdPyr6tldo=
+
+Name: org/eclipse/emf/transaction/impl/TransactionImpl.class
+SHA-256-Digest: QrBT6eldlOvn6brKIX/sHzf5xyPqOc9fWxbLf0tzFwU=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$4.class
+SHA-256-Digest: QHIG91pY/9luzJez1CW9nF6i4dQaA/mOe0rkJ6lI9so=
+
+Name: org/eclipse/emf/transaction/impl/TransactionalEditingDomainImpl$2.
+ class
+SHA-256-Digest: ZlUjnNJnGY7TYN/fjfYGpRV82UFXGhkrGf+246gOm2A=
+
+Name: org/eclipse/emf/transaction/internal/Tracing.class
+SHA-256-Digest: waDARCm/Hl6qlIARNbb5nujSh3txs3kmbql8nfX0OVI=
+
+Name: org/eclipse/emf/transaction/internal/AllowChangePropagationBlockin
+ gOption.class
+SHA-256-Digest: qN0jy5Cagj+NYdirxC+r8q1TAT/3OZtI0W+egUF9IzI=
+
+Name: org/eclipse/emf/transaction/ResourceContentTypeFilter.class
+SHA-256-Digest: oDNfKh8pMrHet3vmcGhqVEFQu2bwlweMwhQpdLDp6S0=
+
+Name: org/eclipse/emf/transaction/util/Lock$AcquireRule.class
+SHA-256-Digest: 5aW3kCt9Q/h3HgotVn4hdIZjm0qJ318csywUs0rG8Xk=
+
+Name: org/eclipse/emf/transaction/RollbackException.class
+SHA-256-Digest: Ne+kFJmi8eDElgwYAVIgC+kQQTTQoglbkBdxKWatL9c=
+
+Name: org/eclipse/emf/transaction/impl/TransactionValidator$1.class
+SHA-256-Digest: ZKEM2YyrJs+H1PBLgflU4ScXnS3/lqKQ7tbbmre/ycE=
+
+Name: org/eclipse/emf/transaction/internal/EMFTransactionStatusCodes.cla
+ ss
+SHA-256-Digest: oqCgeB733aDplsxSNvE1T4+tPsAzalXUCIc8R/vuf7Q=
+
+Name: org/eclipse/emf/transaction/util/Queue.class
+SHA-256-Digest: 9UUJybbyOfoTxQRs5otvBBp+yEaSED1WDJQcpnzF/m8=
+
+Name: org/eclipse/emf/transaction/package.html
+SHA-256-Digest: p+aUtvoyAeCaHvUjarCoXCAhfei4YojXi5vwEUEKv9A=
+
+Name: org/eclipse/emf/transaction/util/ConditionalRedoCommand.class
+SHA-256-Digest: eyeb+agPy+2aM2y+tfp33RvmrWje7mOghdkA5HYH4pE=
+
+Name: org/eclipse/emf/transaction/util/Adaptable.class
+SHA-256-Digest: OCdHZBlT9gi+KU/K65Su1O21PUtkicBOXC2CyBJJrj0=
+
+Name: org/eclipse/emf/transaction/impl/InternalTransactionalCommandStack
+ .class
+SHA-256-Digest: tXsPygCcMwEJAkypvuYK7rUFBT813363rfphY3xS/+A=
+
+Name: org/eclipse/emf/transaction/util/ConditionalRedoCommand$Compound.c
+ lass
+SHA-256-Digest: BCHe0A+YWzCFkwKGbd5QUCZ3/9CnuVKPuCT7Zfo7KIA=
+
+Name: org/eclipse/emf/transaction/util/Lock$Access.class
+SHA-256-Digest: JRtXKW0EPdUzVg1UB6rl5wX6Z+OwsfpCWAfGjbu2y4E=
+
+Name: org/eclipse/emf/transaction/Transaction.class
+SHA-256-Digest: xeEaNMLomXbtGOS5wBgwvjOHDa/O1Vft+jYoVgcWiHk=
+
+Name: org/eclipse/emf/transaction/TransactionalEditingDomainListener.cla
+ ss
+SHA-256-Digest: fvbM8Fm7sLMj7JIE4Kxe92k4k4Bt9/SyalIXDNYrz/0=
+
+Name: org/eclipse/emf/transaction/impl/PrivilegedRunnable.class
+SHA-256-Digest: +TrAwy/HokKA5D9vTiAulATAFtYY3CYnZuLIHlo3YEk=
+
+Name: org/eclipse/emf/transaction/TriggerListener.class
+SHA-256-Digest: lA/NF+1/Hkli/kttp7zJDX07TYEmxrXl6xBDk/RXH1s=
+
+Name: org/eclipse/emf/transaction/util/CommandChangeDescription.class
+SHA-256-Digest: YA6nP5Aw6xqxwA6dh9gFiyzRDJILdh+779Ga6EsdL3g=
+
+Name: org/eclipse/emf/transaction/util/package.html
+SHA-256-Digest: 058HzPp8Qz/uzhry3G6LGVSqtC4ysV5nAQsO8EqZmuQ=
+
+Name: about.html
+SHA-256-Digest: dpfSRjG7sb9+W1pyeraaqH2B2yKu/iQOpNASkV0hW/U=
+
+Name: META-INF/maven/org.eclipse.emf.transaction.plugins/org.eclipse.emf
+ .transaction/pom.xml
+SHA-256-Digest: xtxfVFATNEzOb+IiIfbvUfh4qAcK4ORRMrfl+dKb0Gs=
+
+Name: org/eclipse/emf/transaction/Transaction$OptionMetadata$Registry$1.
+ class
+SHA-256-Digest: bMycpTAjmN+V2nVTUO9TzLgPDJCX9A4DTawEmIiPHRw=
+
+Name: org/eclipse/emf/transaction/Transaction$OptionMetadata$Registry.cl
+ ass
+SHA-256-Digest: sHOraAsg+xKXA1o0DU0Wf5VSRZm8/3u1YQDV/J/tyzo=
+
+Name: org/eclipse/emf/transaction/util/Lock$1.class
+SHA-256-Digest: N9KKyZiY279bwCVnbPH2K1bTESxW+5xJbStfV6VLrJY=
+
+Name: org/eclipse/emf/transaction/impl/InternalTransactionalEditingDomai
+ n.class
+SHA-256-Digest: Zpplu9PvAqdzp+4ZhMQ+YTOS9LQSrL+JSUKsRC9kfvY=
+
+Name: org/eclipse/emf/transaction/util/ValidateEditSupport$Default.class
+SHA-256-Digest: ihx/QQiZtamTtzqIPB3YDI0wegh9scz3hvGWHYfT5bU=
+
+Name: org/eclipse/emf/transaction/ReadFilter.class
+SHA-256-Digest: hJeQxN0e3T9hGrFnfEjiJAkZDXgDn/GKISEX9hGEciU=
+
+Name: org/eclipse/emf/transaction/impl/FilterManager.class
+SHA-256-Digest: mMnuSvCU4BJANhyYv/0vsIolr9Meb/QiG5orRp65jF8=
+
+Name: org/eclipse/emf/transaction/impl/ReadWriteValidatorImpl$Notificati
+ onTree.class
+SHA-256-Digest: tqmrA+rnjBl5tCqwKn3SCkqpftRay6zAzKOYtOI8k9o=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$5.class
+SHA-256-Digest: D25R7zN7rjkALQJLlKpYxi2o/xttWNoCOpwtsa8Wv7s=
+
+Name: org/eclipse/emf/transaction/impl/TransactionValidator.class
+SHA-256-Digest: Sk0GL5eCGBE0pg+YS3wU/WgkqMaC4v6IRJev9tIl8jo=
+
+Name: org/eclipse/emf/transaction/NotificationFilter$10.class
+SHA-256-Digest: 5qSoT1DhZTz1qxcQLMXubH4w6T/hCeVoSLWTJu6fvB8=
+
+Name: org/eclipse/emf/transaction/impl/ReadWriteValidatorImpl.class
+SHA-256-Digest: jcWx5g/nKngtjrnpdQIgkRy//cFzR2wsMmHY1uc5V0A=
+

@@ -1,0 +1,137 @@
+@import "bosch-typography.css";
+
+@media (min-width: 1200px) {
+
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl {
+        max-width: 100% !important;
+    }
+}
+
+/* fix ugly link hover in sphinx-book-theme */
+
+nav.bd-links li>a:hover {
+    text-decoration: none;
+}
+
+div.bd-container div.sidebar-primary__section a:hover {
+    text-decoration: none;
+}
+
+.prev-next-info {
+    font-size: 0.8em;
+}
+
+.prev-next-area a p.prev-next-title {
+    text-decoration: none;
+    font-weight: 300;
+}
+
+.prev-next-area a:hover p.prev-next-title {
+    text-decoration: none !important;
+    font-weight: 300;
+}
+
+.extra_footer a {
+    text-decoration: none;
+}
+
+.extra_footer a:hover {
+    text-decoration: none;
+}
+
+/* custom version switcher */
+
+.rst-current-version {
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+    position: relative;
+    cursor: pointer;
+}
+
+.rst-other-versions {
+    margin-top: 1em;
+}
+
+.rst-other-versions {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.rst-other-versions dd a {
+    text-decoration: none;
+}
+
+.rst-other-versions dd a:hover {
+    text-decoration: none;
+}
+
+/* search button fixes */
+
+.bd-search {
+    margin-left: -15px;
+    margin-right: -15px;
+    padding: 1rem 15px;
+    border: 0px;
+}
+
+.search-button__kbd-shortcut {
+    visibility: hidden;
+}
+
+.search-button {
+    visibility: hidden;
+    width: 0;
+    margin: 0 -0.5rem 0 -0.5rem;
+}
+
+/* fix unwanted gap when custom banner is present */
+
+.bd-header .navbar-item {
+    height: auto;
+}
+
+/* other unsorted fixes */
+
+div.bd-sidebar-primary {
+    overflow: auto;
+}
+
+div.bd-sidebar-primary::-webkit-scrollbar {
+    width: .3rem;
+    height: .3rem
+}
+
+div.bd-sidebar-primary::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: .25rem
+}
+
+div.bd-sidebar-primary::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0
+}
+
+div.bd-sidebar-primary:not(:hover)::-webkit-scrollbar-thumb {
+    visibility: hidden
+}
+
+#site-navigation .bd-sidebar__bottom,
+#site-navigation .bd-sidebar__top {
+    padding: 0 1rem 0 1.5rem
+}
+
+#site-navigation .bd-sidebar__bottom {
+    margin-top: auto;
+    margin-bottom: 2em
+}
+
+.svg-inline--fa {
+    margin-right: 0.5rem;
+}
+
+.bd-footer {
+    visibility: hidden;
+}

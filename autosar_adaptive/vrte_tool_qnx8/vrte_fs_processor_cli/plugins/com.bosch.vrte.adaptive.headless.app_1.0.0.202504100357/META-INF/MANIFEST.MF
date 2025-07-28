@@ -1,0 +1,41 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.6.1
+Build-Jdk-Spec: 21
+Bundle-ManifestVersion: 2
+Bundle-Name: %pluginName
+Bundle-SymbolicName: com.bosch.vrte.adaptive.headless.app;singleton:=tru
+ e
+Automatic-Module-Name: com.bosch.vrte.adaptive.headless.app
+Bundle-Version: 1.0.0.202504100357
+Bundle-Localization: plugin
+Require-Bundle: org.eclipse.core.runtime,org.eclipse.core.resources;bund
+ le-version="3.11.1",org.eclipse.emf.common;bundle-version="2.12.0",org.
+ artop.aal.converters,org.artop.aal.autosar40,org.artop.aal.autosar40.se
+ rvices,org.artop.aal.autosar40.converters,org.artop.aal.autosar450,org.
+ artop.aal.autosar450.services,org.artop.aal.gautosar,org.artop.aal.gaut
+ osar.services,org.artop.aal.serialization,org.eclipse.sphinx.emf.worksp
+ ace,com.google.inject,com.bosch.vrte.adaptive.core.base.services,com.bo
+ sch.vrte.adaptive.core.cli.api,com.bosch.vrte.adaptive.usagelicense,org
+ .eclipse.emf.ecore,com.bosch.vrte.adaptive.autosar.util,com.bosch.vrte.
+ adaptive.validation.core
+Export-Package: com.bosch.vrte.adaptive.headless.app,com.bosch.vrte.adap
+ tive.headless.app.impl,com.bosch.vrte.adaptive.headless.app.migrator,ne
+ t.sourceforge.argparse4j,net.sourceforge.argparse4j.inf,org.fusesource.
+ jansi
+Bundle-ClassPath: .,lib/argparse4j_4.8.1.x.jar,lib/jansi-2.4.1.jar
+Service-Component: OSGI-INF/com.bosch.vrte.adaptive.headless.app.Command
+ RunnableHelperImpl.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.im
+ pl.LoaderCommand.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl
+ .MainCommand.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl.Pro
+ jectValidationCmdLine.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app
+ .impl.SchemaValidation.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.ap
+ p.migrator.VersionMigrator.xml
+Bundle-ActivationPolicy: lazy
+Eclipse-BundleShape: dir
+Import-Package: org.apache.log4j;version="1.2.15",org.osgi.service.compo
+ nent.annotations;version="1.2.0"
+Bundle-Vendor: %providerName
+Bundle-License: Eclipse Public License 2.0;link="https://www.eclipse.org
+ /legal/epl-2.0/"
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=21))"
+

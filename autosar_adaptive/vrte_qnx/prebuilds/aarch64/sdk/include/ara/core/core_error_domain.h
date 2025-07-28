@@ -132,8 +132,8 @@ class CoreErrorDomain final : public ErrorDomain {
     /// @traceid{SWS_CORE_05244}
 #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
 /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
-#    pragma CTC ANNOTATION The end of this function cannot not be reached by tests when Abort() is called instead of an exception.
-#    pragma CTC SKIP
+#pragma CTC ANNOTATION The end of this function cannot not be reached by tests when Abort() is called instead of an exception.
+#pragma CTC SKIP
 #endif
     void ThrowAsException(ErrorCode const& errorCode) const noexcept(false) override {
         /// @traceid{SWS_CORE_10953}
@@ -141,9 +141,8 @@ class CoreErrorDomain final : public ErrorDomain {
     }
 #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
 /* RULECHECKER_comment(1:0,1:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
-#    pragma CTC ENDSKIP
+#pragma CTC ENDSKIP
 #endif
-
 };
 
 namespace internal {

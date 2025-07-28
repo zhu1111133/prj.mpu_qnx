@@ -56,20 +56,16 @@ public:
           smState_(E2ESMState::kStateMDisabled),
           dispatcher_{},
           receiveHandler_{},
-          // clang-format off
           // coverity[cert_exp34_c_violation] The Adaptive Studio will check for valid configuration so conversion of config.name() to c_str cannot be nullptr in the code.
           // coverity[NULL_RETURNS] The Adaptive Studio will check for valid configuration so conversion of config.name() to c_str cannot be nullptr in the code.
           readableComponentId_({deploymentContext, config.name()->c_str()})
-          // clang-format on
     {
         dispatcher_.registerCallback([this]() { this->internalReceiveHandler(); });
     }
 
     /** \brief Constructor with stride as input.*/
     template<typename ContextT, typename ConfigT>
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false);
     EventSubscriberBase(const ContextT& deploymentContext, const ConfigT& config, size_t stride)
         : ara::com::IProxyEvent<SampleType>(),
           subscriber_(ProviderIdGenerator::Generate(deploymentContext, config),
@@ -78,13 +74,18 @@ public:
           smState_(E2ESMState::kStateMDisabled),
           dispatcher_{},
           receiveHandler_{},
-          // clang-format off
           // coverity[cert_exp34_c_violation] The Adaptive Studio will check for valid configuration so conversion of config.name() to c_str cannot be nullptr in the code.
           // coverity[NULL_RETURNS] The Adaptive Studio will check for valid configuration so conversion of config.name() to c_str cannot be nullptr in the code.
           readableComponentId_({deploymentContext, config.name()->c_str()})
-          // clang-format on
     {
         dispatcher_.registerCallback([this]() { this->internalReceiveHandler(); });
+    }
+
+    /** \brief Destructor for correctly handling different proxy types. */
+    ~EventSubscriberBase()
+    {
+        UnsetReceiveHandler();
+        UnsetSubscriptionStateChangeHandler();
     }
 
     void init() override

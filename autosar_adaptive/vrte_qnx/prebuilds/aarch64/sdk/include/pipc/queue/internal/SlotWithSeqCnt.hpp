@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -84,9 +84,8 @@ struct SlotWithSeqCnt final
     SlotWithSeqCnt& operator=(SlotWithSeqCnt&&) = delete;
 
     /** @brief Construct an object in-place. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "the placement new is a non-const operation", false) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "the placement new is a non-const operation", false)
     template<typename... Args>
     void construct(Args&&... args) noexcept
     {
@@ -105,9 +104,8 @@ struct SlotWithSeqCnt final
         sizeof(T). Therefore, the reference of the '&storage_' variable can be reinterpreted as 'T*' without hesitation.
         It lies in the responsibility of the caller to have constructed the object first.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The storage_object is reinterpreted as a template-T object. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The storage_object is reinterpreted as a template-T object. See rationale.", true)
         reinterpret_cast<T*>(&storage_)->~T();
     }
 
@@ -120,17 +118,14 @@ struct SlotWithSeqCnt final
         sizeof(T). Therefore, the content of the 'storage_' variable can be reinterpreted as R-Value object 'T&&'
         without hesitation. It lies in the responsibility of the caller to have constructed the object first.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The storage-variable is converted to an R-value reference. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The storage-variable is converted to an R-value reference. See rationale.", true)
         return reinterpret_cast<T&&>(storage_);
     }
 
     /** @brief Used as a sync mechanism between emplace and pop. */
     alignas(utils::GetAlignment<size_t, CacheAligned>()) std::atomic<size_t> turn_;
-    // clang-format off
-    // RULECHECKER_comment(3, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     /** @brief stores the values of the Queue. */
     typename std::aligned_storage<sizeof(T), alignof(T)>::type storage_{};
 };

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
+// @copyright (c) 2023-2024 ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -23,9 +23,7 @@ namespace utils
 class ComErrcConverter final
 {
 public:
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_max_cyclomatic_complexity, "The logic within each case is simple and does not contribute to a high complexity.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "The logic within each case is simple and does not contribute to a high complexity.", true_no_defect)
     static ::ara::com::ComErrc fromPipcReturnCode(::pipc::ReturnCode returnCode)
     {
         ::ara::com::ComErrc comErrc{::ara::com::ComErrc::kOk};
@@ -33,6 +31,9 @@ public:
         switch (returnCode)
         {
         case ::pipc::ReturnCode::kOk:
+            comErrc = ::ara::com::ComErrc::kOk;
+            break;
+        case ::pipc::ReturnCode::kQueueAlmostFull:
             comErrc = ::ara::com::ComErrc::kOk;
             break;
         case ::pipc::ReturnCode::kMaxSamplesReached:

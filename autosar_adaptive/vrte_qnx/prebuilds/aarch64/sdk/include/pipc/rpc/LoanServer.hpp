@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -77,13 +77,12 @@ public:
     {
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
-        The type 'utils::Command<void(utils::Placeholder&, TRep&, const TReq&)>' and the type 'GenericExecutor' are followed by
-        the type 'utils::Command<void(utils::Placeholder&, utils:::Placeholder&, t consutils:placeholder:>'. Both are related
-        and can be transferred into each other without problems by a reinterpret_cast.
+        The type 'utils::Command<void(utils::Placeholder&, TRep&, const TReq&)>' and the type 'GenericExecutor' are
+        followed by the type 'utils::Command<void(utils::Placeholder&, utils:::Placeholder&, t consutils:placeholder:>'.
+        Both are related and can be transferred into each other without problems by a reinterpret_cast.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A special executor is interpreted as an generic executor. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A special executor is interpreted as an generic executor. See rationale.", true)
         GenericExecutor* tmp = reinterpret_cast<GenericExecutor*>(&executor);
         return BaseClass::registerExecutor(*tmp);
     }

@@ -12,7 +12,7 @@ namespace utils
 /**
  * @brief Simple support class to create a logging instance singleton
  *
- * @TODO: This creates a single instance per process. Does the user know it will get a logger object? Is it configurable?
+ * @todo: This creates a single instance per process. Does the user know it will get a logger object? Is it configurable?
  */
 class Logger
 {
@@ -37,6 +37,14 @@ public:
     static ara::log::Logger& GetInstance(
         ara::core::StringView ctxId          = ara::core::StringView("COM"),
         ara::core::StringView ctxDescription = ara::core::StringView("Logger for COM Libraries"));
+
+    /**
+     * @brief Static call to check if log level is enabled.
+     *
+     * @param logLevel The level to be checked     
+     * @return true if yes and false otherwise.
+     */
+    static bool IsEnabled(ara::log::LogLevel logLevel);
 
 private:
     /** @brief Com logger. */

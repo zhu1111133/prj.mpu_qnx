@@ -1,11 +1,13 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2021-2022 by DENSO CORPORATION. All rights reserved.
+// Copyright (c) 2021-2025 DENSO CORPORATION. All rights reserved.
 //
-// This file is property of DENSO CORPORATION. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
 //=============================================================================
 
 /**
@@ -19,6 +21,7 @@
 
 #include <ara/core/string.h>
 #include <ara/core/vector.h>
+#include <ara/core/span.h>
 #include <functional>
 #include <memory>
 
@@ -61,7 +64,6 @@ using event_group_t = eventgroup_id_t;
 using port_t = uint16_t;
 using byte_t = uint8_t;
 
-using time_t    = uint32_t;
 using ip_addr_t = uint32_t;
 
 using threshold_t = uint8_t;
@@ -71,6 +73,7 @@ using delay_t = uint32_t;
 
 using byte_vector_t     = ara::core::Vector<uint8_t>;
 using byte_vector_ptr_t = std::shared_ptr<byte_vector_t>;
+using byte_span_t       = ara::core::Span<const uint8_t>;
 
 /**
  * \struct config_param_s
@@ -120,9 +123,6 @@ struct service_instance_s
 
 using ip_endpoint_t      = std::pair<ara::core::String, port_t>;
 using service_instance_t = service_instance_s;
-/* RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "since the move constructor is executed and it's not an expensive copy", false) */
-using udp_send_cbk_t = std::function<
-    void(byte_vector_t, const ip_endpoint_t&, const ip_endpoint_t&, e_send_trigger, const service_instance_t)>;
 
 /**
  * \struct service_discovery_config_s
@@ -130,7 +130,6 @@ using udp_send_cbk_t = std::function<
  */
 struct service_discovery_config_s
 {
-    /* RULECHECKER_comment(1, 4, check_non_private_non_pod_field, "Making member variables private and implementing Setter/Getter will increase complexity and decrease performance.", true) */
     uint16_t port                                = 0;
     ara::core::String src_ipv4_address           = "";
     ara::core::String dst_ipv4_multicast_address = "";
@@ -143,7 +142,6 @@ struct service_discovery_config_s
  */
 struct event_endpoint_s
 {
-    /* RULECHECKER_comment(1, 3, check_non_private_non_pod_field, "Making member variables private and implementing Setter/Getter will increase complexity and decrease performance.", true) */
     ip_endpoint_t tcp{};       // IP address and port for TCP communication
     ip_endpoint_t udp{};       // IP address and port for UDP communication
     ip_endpoint_t multicast{}; // Multicast IP address and port
@@ -167,7 +165,6 @@ struct event_endpoint_s
  */
 struct source_endpoint_s
 {
-    /* RULECHECKER_comment(1, 3, check_non_private_non_pod_field, "Making member variables private and implementing Setter/Getter will increase complexity and decrease performance.", true) */
     ara::core::String ip_addr = "";
     port_t tcp_port           = 0;
     port_t udp_port           = 0;
@@ -191,7 +188,6 @@ struct source_endpoint_s
  */
 struct so_addr_info
 {
-    /* RULECHECKER_comment(1, 4, check_non_private_non_pod_field, "Making member variables private and implementing Setter/Getter will increase complexity and decrease performance.", true) */
     bool is_reliable          = false;
     int port                  = 0;
     ara::core::String addr    = "";

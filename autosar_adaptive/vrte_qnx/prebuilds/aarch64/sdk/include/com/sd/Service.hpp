@@ -1,7 +1,7 @@
 //===============================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2022-2025, Robert Bosch GmbH ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -9,7 +9,6 @@
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
 //=====================================================================================
-
 
 #ifndef COM_SD_SERVICE_HPP
 #define COM_SD_SERVICE_HPP
@@ -43,39 +42,29 @@ using IpcRequiredServiceInstanceContainer    = Vector<const com::config::ipc::Re
  *
  * This identifier is needed to later cancel the FindService request.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 65, check_union, "Union used for achieving desired behaviour.", true); */
-// clang-format on
+// RULECHECKER_comment(1, 65, check_union, "Union used for achieving desired behaviour.", true);
 union FindServiceId
 {
-    // clang-format off
-    /* RULECHECKER_comment(4, 1, check_union_object, "Union used for achieving desired behaviour.", true); */
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "Not possible to initialize multiple union types.", true); */
-    // clang-format on
+    // RULECHECKER_comment(3, 1, check_union_object, "Union used for achieving desired behaviour.", true);
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Not possible to initialize multiple union types.", true);
     /** @brief Default constructor. */
     FindServiceId() = default;
 
-    // clang-format off
-    /* RULECHECKER_comment(3, 3, check_incomplete_data_member_construction, "Not possible to initialize multiple union types.", true); */
-    // clang-format on
+    // RULECHECKER_comment(2, 3, check_incomplete_data_member_construction, "Not possible to initialize multiple union types.", true);
     /** @brief Constructor with an uint16. */
     constexpr FindServiceId(uint16_t id) : fullId{id}
     {
     }
 
     /** @brief Smaller than Operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 4, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 4, check_union_object, "Union is used for achieving desired behavior.", true);
     bool operator<(FindServiceId other) const
     {
         return fullId < other.fullId;
     }
 
     /** @brief Comparison Operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 4, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 4, check_union_object, "Union is used for achieving desired behavior.", true);
     bool operator==(FindServiceId other) const
     {
         return fullId == other.fullId;
@@ -83,18 +72,14 @@ union FindServiceId
 
     // this is also added because now the constructor is marked as explicit. Thus, to get rid of the warnings at build
     // time saying that the comparison is not possible.
-    // clang-format off
-    /* RULECHECKER_comment(2, 4, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 4, check_union_object, "Union is used for achieving desired behavior.", true);
     bool operator!=(FindServiceId other) const
     {
         return fullId != other.fullId;
     }
 
     /** @brief Conversion to uint16 Operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 4, check_union_object, "Union is used for achieving desired behavior.", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 4, check_union_object, "Union is used for achieving desired behavior.", true)
     explicit operator uint16_t() const
     {
         return fullId;
@@ -112,9 +97,7 @@ union FindServiceId
 };
 
 /** @brief Value of an invalid find service id. */
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_union_object, "Union used for achieving desired behaviour.", true); */
-// clang-format on
+// RULECHECKER_comment(1, 1, check_union_object, "Union used for achieving desired behaviour.", true);
 static constexpr FindServiceId INVALID_FINDSERVICE_ID{0xFFFFU};
 
 } // namespace sd

@@ -30,8 +30,8 @@ function build_all() {
 	
 	set -e -o pipefail
 	
-	# vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb -DUSE_WOLFSSL_LIC_AVAILABLE=OFF
-    vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	# vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH -DUSE_WOLFSSL_LIC_AVAILABLE=OFF
+    vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH
 }
 
 function post_build() {

@@ -8,6 +8,8 @@ find_dependency(Threads)
 # External dependencies
 find_dependency(log-framework-if)
 find_dependency(core-types)
+find_dependency(vrte_crc_lib)
+find_dependency(com-someip)
 # TODO: Provide own Config.cmake file for pipc
 include("${CMAKE_CURRENT_LIST_DIR}/../pipc/pipcTargets.cmake")
 
@@ -20,7 +22,9 @@ set(COM_FTL_ARG --ftlpath ${COM_FTL_DIR})
 
 # Providing DSL and FTL info
 set(com-communication-manager_DSLS_DIR "${com-communication-manager_CONFIG_DIR}/../../../studioartifacts/dsls")
-set(com-communication-manager_COM_DSLS "${com-communication-manager_DSLS_DIR}/COM.ecucfgdsl")
+set(com-communication-manager_COM_DSLS
+    "${com-communication-manager_DSLS_DIR}/COM.ecucfgdsl"
+    "${COM-SOMEIP_DSLS}")
 set(com-communication-manager_COMCLIENT_DSLS "${com-communication-manager_DSLS_DIR}/COMCLIENT.ecucfgdsl")
 set(com-communication-manager_FTL_DIRS ${com-communication-manager_TEMPLATES_DIR})
 
@@ -90,6 +94,7 @@ find_library(PIPC NAMES pipc PATHS ${com-communication-manager_LIBRARY_DIRS})
 set(com-communication-manager_LIBRARIES
     ${RB_COM_COMMUNICATION_MANAGER}
     ${PIPC}
+    ${VRTE_CRC_LIB_LIBRARIES}
     ${LOG_FRAMEWORK_IF_LIBRARIES}
     ${CORE_TYPES_LIBRARIES}
     Threads::Threads

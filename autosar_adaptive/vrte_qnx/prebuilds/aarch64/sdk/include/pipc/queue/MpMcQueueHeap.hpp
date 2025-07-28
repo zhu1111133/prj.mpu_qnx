@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -83,9 +83,9 @@ public:
     ~MpMcQueueHeap() noexcept = default;
 
     /** @brief Copy and move is not allowed. */
-    MpMcQueueHeap(const MpMcQueueHeap&)             = delete;
-    MpMcQueueHeap& operator=(const MpMcQueueHeap&)  = delete;
-    MpMcQueueHeap(const MpMcQueueHeap&&)            = delete;
+    MpMcQueueHeap(const MpMcQueueHeap&) = delete;
+    MpMcQueueHeap& operator=(const MpMcQueueHeap&) = delete;
+    MpMcQueueHeap(const MpMcQueueHeap&&)           = delete;
     MpMcQueueHeap& operator=(const MpMcQueueHeap&&) = delete;
 
     /** @brief Wrapper for calling a push on an object. */

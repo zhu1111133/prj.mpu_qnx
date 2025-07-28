@@ -1,7 +1,7 @@
 // =============================================================================
 //  C O P Y R I G H T
 // -----------------------------------------------------------------------------
-// (c) [2021-2024] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+// (c) [2021-2025] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -14,10 +14,7 @@
 #define ARA_TSYNC_SYNCHRONIZED_TIMEBASE_PROVIDER_H_
 
 #include <chrono>
-#include <condition_variable>
 #include <memory>
-#include <mutex>
-#include <thread>
 
 #include "ara/core/future.h"
 #include "ara/core/instance_specifier.h"
@@ -29,9 +26,10 @@
 namespace ara {
 namespace tsync {
 
-// forward declaration
+// forward declarations
 class ITimeBaseWriter;
 class ITimeBaseReader;
+class TsyncNamedSemaphore;
 
 /**
  * @brief Class SynchronizedTimeBaseProvider is the access to the synchronized timebase referenced by the
@@ -177,7 +175,7 @@ class SynchronizedTimeBaseProvider final {
    private:
     std::unique_ptr<ITimeBaseWriter> time_base_writer_;
     std::unique_ptr<ITimeBaseReader> time_base_reader_;
-    mutable void *time_base_handle_ = nullptr;
+    std::unique_ptr<TsyncNamedSemaphore> transmission_sem_;
 };
 
 }  // namespace tsync

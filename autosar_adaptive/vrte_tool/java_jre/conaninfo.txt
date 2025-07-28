@@ -1,0 +1,23 @@
+[settings]
+    os=Linux
+
+[requires]
+
+
+[options]
+
+
+[full_settings]
+    os=Linux
+
+[full_requires]
+
+
+[full_options]
+
+
+[recipe_hash]
+    041053d761c63b94899b5149b5c0b9b6
+
+[env]
+

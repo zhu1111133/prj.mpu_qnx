@@ -1,0 +1,17 @@
+@STATEMACHINE | EH_STATEMACHINE_ID_DEFAULT       | 0
+@STATEMACHINE | SUPERVISON_HANDLER_INTERFACE_ID  | 1
+@STATEMACHINE | DIAGMONITOR_INTERFACE_ID         | 10
+@STATEMACHINE | EH_GENERIC_EVENT_ID              | 14
+
+###############################################################################################################
+# EH  internal events, not an enum, since it will be extended by the user
+###############################################################################################################
+@EVENT | EH_INTERNAL_INVALID                    | EV_VERSION | EV_EH | EV_LOGGING_ON | EH_STATEMACHINE_ID_DEFAULT | 0x000000000
+
+#######################################################################################################
+# Supervison Handler events
+#######################################################################################################
+@EVENT | EV_EH_CLIENT_REGISTERED   | EV_VERSION | EV_EH | EV_LOGGING_ON | SUPERVISON_HANDLER_INTERFACE_ID | 0x000000001
+@EVENT | EV_EH_CLIENT_DEREGISTERED | EV_VERSION | EV_EH | EV_LOGGING_ON | SUPERVISON_HANDLER_INTERFACE_ID | 0x000000002
+
+@EVENT | EV_EH_SET_FG_STATE                     | EV_VERSION | EV_EH | EV_LOGGING_ON | EH_GENERIC_EVENT_ID        | 0x000000000

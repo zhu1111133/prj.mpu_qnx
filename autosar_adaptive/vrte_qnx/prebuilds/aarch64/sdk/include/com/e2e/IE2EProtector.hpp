@@ -1,10 +1,7 @@
-#ifndef IE2EPROTECTOR_HPP
-#define IE2EPROTECTOR_HPP
-
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2020-2024 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
+// @copyright (c) 2020-2025 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -12,6 +9,9 @@
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
 //=====================================================================================
+
+#ifndef IE2EPROTECTOR_HPP
+#define IE2EPROTECTOR_HPP
 
 #include "e2e/e2e_types.hpp"
 
@@ -77,7 +77,7 @@ public:
         = 0;
 
     /**
-     * @brief Computes the e2e-protection header and stores it in the beginning of the buffer(for the client side in
+     * @brief Computes the e2e-protection header and stores it in the beginning of the buffer (for the client side in
      * case of method communication)
      *
      * The length of the buffer is the return value from getE2EHeaderLength + the length of the payload.
@@ -104,7 +104,7 @@ public:
         = 0;
 
     /**
-     * @brief Computes the e2e-protection header and stores it in the beginning of the buffer(for the server side in
+     * @brief Computes the e2e-protection header and stores it in the beginning of the buffer (for the server side in
      * case of method communication)
      *
      * The length of the buffer is the return value from getE2EHeaderLength + the length of the payload.

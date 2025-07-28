@@ -28,7 +28,7 @@ function build_all() {
     # fi
     set -e -o pipefail
 
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH
 
 	#if [ $? -eq 0 ]; then
     #    install_package

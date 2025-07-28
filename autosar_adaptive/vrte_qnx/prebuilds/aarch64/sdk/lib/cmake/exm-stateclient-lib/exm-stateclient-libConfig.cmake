@@ -1,8 +1,9 @@
-# template date 2019/02/28 13:50
-#
 # Connecting Applications to exm-aap-execution-manager config
 #
-# Exported variables are:
+# Targets:
+# xaap::exec-stateclient              Library based on the AUTOSAR Execution Client API
+#
+# DEPRECATED variables are:
 # EXM_STATECLIENT_LIB_FOUND           True when exm-aap-execution-manager was found
 # EXM_STATECLIENT_LIB_INCLUDE_DIRS    Include directories of exm-aap-execution-manager and its dependencies
 # EXM_STATECLIENT_LIB_LIBRARY_DIRS    Library directories of exm-aap-execution-manager and its dependencies
@@ -16,10 +17,45 @@
 # !                                                                                               !
 # ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
 
-# libraries need to come with absolute directories
-# (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
-#  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
 
+####### Expanded from @PACKAGE_INIT@ by configure_package_config_file() #######
+####### Any changes to this file will be overwritten by the next CMake run ####
+####### The input file was exm-stateclient-libConfig.cmake.in                            ########
+
+get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+
+macro(set_and_check _var _file)
+  set(${_var} "${_file}")
+  if(NOT EXISTS "${_file}")
+    message(FATAL_ERROR "File or directory ${_file} referenced by variable ${_var} does not exist !")
+  endif()
+endmacro()
+
+macro(check_required_components _NAME)
+  foreach(comp ${${_NAME}_FIND_COMPONENTS})
+    if(NOT ${_NAME}_${comp}_FOUND)
+      if(${_NAME}_FIND_REQUIRED_${comp})
+        set(${_NAME}_FOUND FALSE)
+      endif()
+    endif()
+  endforeach()
+endmacro()
+
+####################################################################################
+
+###########################################################
+########### Add Secondary level dependencies ##############
+include(CMakeFindDependencyMacro)
+find_dependency(core-types REQUIRED)
+find_dependency(safe-json-parser-lib REQUIRED) # xaap::exec-thclt also needs to be exported.
+
+# exm-stateclient-lib targets
+include("${CMAKE_CURRENT_LIST_DIR}/exm-stateclient-libTargets.cmake")
+
+check_required_components(exm-stateclient-lib)
+
+###########################################################
+################ DEPRECATED Variables #####################
 # build the current directory path
 get_filename_component(EXM_STATECLIENT_LIB_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
 # build include directory path
@@ -27,54 +63,11 @@ get_filename_component(EXM_STATECLIENT_LIB_INCLUDE_DIR  "${EXM_STATECLIENT_LIB_C
 # build lib directory path
 get_filename_component(EXM_STATECLIENT_LIB_LIBRARY_DIRS "${EXM_STATECLIENT_LIB_CONFIG_DIR}/../../" ABSOLUTE)
 
-# find the EXM_STATECLIENT_LIB library, usage of find_library to ensure the library is really existing in the file system
-# (get_filename_component only generates a path without testing for existance)
-# the name of the library has to be given without lib and file extension (e.g. libara_exec.so is becoming ara_exec)
-
-
-###########################################################
-########### Add Secondary level dependencies ##############
-find_package(core-types)
-if(core-types_FOUND)
-    message(STATUS "core-types was found")
-else()
-    message(FATAL_ERROR "ara-core was not found, please check your dependency config file!")
-endif()
-
-find_package(safe-json-parser-lib)
-if(SAFE_JSON_PARSER_LIB_FOUND)
-    message(STATUS "safe-json-parser-lib was found")
-else()
-    message(FATAL_ERROR "safe-json-parser was not found, please check your dependency config file!")
-endif()
-
-
-###########################################################
-################ build list of all libraries ##############
-
-find_library(EXM_STATECLIENT_LIB_LIBRARY_STATE_CLIENT NAMES rb-state-client PATHS ${EXM_STATECLIENT_LIB_LIBRARY_DIRS})
-# nothing to append
-
-find_library( EXM_STATECLIENT_LIB_LIBRARY_ARA_EXEC_STATE_CLIENT NAMES rb-ara-exec-state-client PATHS ${EXM_STATECLIENT_LIB_LIBRARY_DIRS})
-list(  APPEND EXM_STATECLIENT_LIB_LIBRARY_ARA_EXEC_STATE_CLIENT "${core-types_LIBRARIES}")
-list(  APPEND EXM_STATECLIENT_LIB_LIBRARY_ARA_EXEC_STATE_CLIENT "${ECUCFG_LIB_LIBRARIES}")
-list(  APPEND EXM_STATECLIENT_LIB_LIBRARY_ARA_EXEC_STATE_CLIENT "${EXM_AAP_EXECUTION_MANAGER_LIBRARY_STATE_CLIENT}")
-
-set(EXM_STATECLIENT_LIB_LIBRARIES
-    ${EXM_STATECLIENT_LIB_LIBRARY_STATE_CLIENT}
-    ${EXM_STATECLIENT_LIB_LIBRARY_ARA_EXEC_STATE_CLIENT})
-
+set(EXM_STATECLIENT_LIB_LIBRARIES xaap::exec-stateclient)
 
 ###########################################################
 ################ include path #############################
-set(        EXM_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}")
-list(APPEND EXM_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}/ara/exec")
-list(APPEND EXM_COMMON_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}/exm")
-list(APPEND EXM_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}/ldr")
-list(APPEND EXM_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}/rep")
-list(APPEND EXM_STATECLIENT_LIB_INCLUDE_DIRS "${EXM_STATECLIENT_LIB_INCLUDE_DIR}/utils")
-list(APPEND EXM_STATECLIENT_LIB_INCLUDE_DIRS "${CORE_TYPES_INCLUDE_DIR}")
-
+get_target_property(EXM_STATECLIENT_LIB_INCLUDE_DIRS xaap::exec-stateclient INTERFACE_INCLUDE_DIRECTORIES)
 
 ############################################################################################
 # handle the QUIETLY and REQUIRED arguments and set EXM_AAP_EXECUTION_MANAGER_COMMON_STATECLIENT_LIB_FOUND to TRUE

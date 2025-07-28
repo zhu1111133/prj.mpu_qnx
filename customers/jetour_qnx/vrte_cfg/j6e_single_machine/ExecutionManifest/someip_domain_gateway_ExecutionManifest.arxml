@@ -39,9 +39,7 @@
                         <SDGS>
                           <SDG GID="VRTE">
                             <SDG GID="dependencies">
-                              <SD GID="RUNNING">rb_phmd</SD>
                               <SD GID="RUNNING">arapipcd</SD>
-                              <SD GID="RUNNING">dlt_daemon</SD>
                             </SDG>
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
@@ -52,6 +50,10 @@
                       <STATE-DEPENDENT-STARTUP-CONFIGS>
                         <STATE-DEPENDENT-STARTUP-CONFIG>
                           <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
                             <FUNCTION-GROUP-STATE-IREF>
                               <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                               <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
@@ -74,7 +76,7 @@
                             </FUNCTION-GROUP-STATE-IREF>
                             <FUNCTION-GROUP-STATE-IREF>
                               <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
                             </FUNCTION-GROUP-STATE-IREF>
                           </FUNCTION-GROUP-STATE-IREFS>
                           <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/someip_domain_gateway_StartupConfigSet_someip_domain_gateway_StartupConfig</STARTUP-CONFIG-REF>
@@ -87,11 +89,8 @@
                         <PROCESS-TO-MACHINE-MAPPING>
                           <SHORT-NAME>someip_domain_gateway_FlexibleSafety_Mapping</SHORT-NAME>
                           <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
-                          <PERSISTENCY-CENTRAL-STORAGE-URI>/persis/metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
+                          <PERSISTENCY-CENTRAL-STORAGE-URI>/opt/vrte/usr/str-metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                          <SHALL-RUN-ON-REFS>
-                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/RB/VRTE/Machines/FlexibleSafety/Processor/ProcessorCore_0</SHALL-RUN-ON-REF>
-                          </SHALL-RUN-ON-REFS>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
                     </PROCESS-TO-MACHINE-MAPPING-SET>
@@ -100,8 +99,6 @@
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
@@ -123,12 +120,8 @@
                           <VALUE>someip_domain_gateway</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DSOMEIP_CONFIGURATION</KEY>
-                          <VALUE>/opt/vrte/rb-com/etc/ecu-cfg/FlexibleSafety_MD_someip.json</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
-                          <VALUE>/opt/vrte/rb-com/lib:/opt/vrte/lib:/opt/vrte/usr/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                          <VALUE>/opt/vrte/lib:/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
@@ -136,65 +129,20 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/data/</VALUE>
+                          <VALUE>/data</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
                       <TIMEOUT>
-                        <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
-                        <EXIT-TIMEOUT-VALUE>2.0</EXIT-TIMEOUT-VALUE>
+                        <ENTER-TIMEOUT-VALUE>45.0</ENTER-TIMEOUT-VALUE>
+                        <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
-                  <ELEMENTS>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SOMEIP_FILE_someip_domain_gateway_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_COM</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SOMEIP_REMOTE_someip_domain_gateway_dltMapping</SHORT-NAME>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SOMEIP_GGCR_someip_domain_gateway_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_GGCR</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SOMEIP_PIPC_someip_domain_gateway_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_PIPC</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>DltContext_SOMEIP_SOIP_someip_domain_gateway_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_SOIP</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                  </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
@@ -206,63 +154,6 @@
                   <CONTEXT-DESCRIPTION>DltContext for SOMEIP</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>pSOM</CONTEXT-ID>
                 </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SOMEIP_COM</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP COM</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>COM</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SOMEIP_GGCR</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP GGCR</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>GGCR</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SOMEIP_PIPC</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP PIPC</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>PIPC</CONTEXT-ID>
-                </DLT-CONTEXT>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_SOMEIP_SOIP</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP SOIP</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>SOIP</CONTEXT-ID>
-                </DLT-CONTEXT>
-              </ELEMENTS>
-            </AR-PACKAGE>
-            <AR-PACKAGE>
-              <SHORT-NAME>DltLogSinks</SHORT-NAME>
-              <ELEMENTS>
-                <DLT-LOG-SINK>
-                  <SHORT-NAME>someip_domain_gateway_DltLogFile</SHORT-NAME>
-                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
-                  <ADMIN-DATA>
-                    <SDGS>
-                      <SDG GID="VRTE">
-                        <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
-                        <SD GID="logTraceMaxFileSize">24000000</SD>
-                        <SD GID="syncBehavior">ON_MSG</SD>
-                        <SD GID="maxNoFiles">20</SD>
-                      </SDG>
-                    </SDGS>
-                  </ADMIN-DATA>
-                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                  <PATH>/tmp</PATH>
-                </DLT-LOG-SINK>
-                <DLT-LOG-SINK>
-                  <SHORT-NAME>someip_domain_gatewat_DltLogRemote</SHORT-NAME>
-                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
-                  <ADMIN-DATA>
-                    <SDGS>
-                      <SDG GID="VRTE">
-                        <SD GID="logTraceMaxFileSize">0</SD>
-                        <SD GID="maxNoFiles">1</SD>
-                        <SD GID="syncBehavior">ON_MSG</SD>
-                      </SDG>
-                    </SDGS>
-                  </ADMIN-DATA>
-                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
-                </DLT-LOG-SINK>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>

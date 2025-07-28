@@ -13,4 +13,4 @@ if [ -d $OUT_DIR/ ]; then
 fi
 
 set -e -o pipefail
-vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH

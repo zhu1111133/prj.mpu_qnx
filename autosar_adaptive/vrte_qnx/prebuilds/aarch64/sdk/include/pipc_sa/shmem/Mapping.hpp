@@ -48,7 +48,7 @@ public:
     }
 
     /** @brief No copy operations. */
-    Mapping(const Mapping&)            = delete;
+    Mapping(const Mapping&) = delete;
     Mapping& operator=(const Mapping&) = delete;
 
     /** @brief Move constructor. */
@@ -112,9 +112,7 @@ public:
      *
      * @return kOk if create succeeded, posix error translated to the corresponding ReturnCode otherwise.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_max_parameters, "The parameters two to four are passed to a subfunction.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_max_parameters, "The parameters two to four are passed to a subfunction.", true_no_defect)
     ReturnCode create(const char* name, int oflag, mode_t mode, size_t size)
     {
         if (setName(static_cast<utils::StringView>(name)) != ReturnCode::kOk)
@@ -138,9 +136,7 @@ public:
 
         auto originalMask = psx::umask(0117U);
 
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect)
         fd_ = psx::shm_open(name_.data(), O_CREAT | O_RDWR | O_EXCL, mode);
 
         static_cast<void>(psx::umask(originalMask));
@@ -154,11 +150,13 @@ public:
         if (ret != 0)
         {
             static_cast<void>(psx::close(fd_));
+            static_cast<void>(psx::shm_unlink(name_.data()));
             return utils::ErrnoToReturnCode(psx::get_errno());
         }
         auto err = mapAndLock(oflag);
         if (err != 0)
         {
+            static_cast<void>(psx::shm_unlink(name_.data()));
             return utils::ErrnoToReturnCode(err);
         }
         return ReturnCode::kOk;
@@ -273,9 +271,7 @@ private:
             break;
         case O_RDWR:
         default:
-            // clang-format off
-            /* RULECHECKER_comment(2, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect) */
-            // clang-format on
+            // RULECHECKER_comment(1, 2, check_bitop_type, "operators use signed operands because we are not allowed to modify their values", true_no_defect)
             prot = (PROT_READ | PROT_WRITE);
             break;
         }
@@ -290,9 +286,7 @@ private:
     int mapAndLock(int oflag)
     {
         addr_ = psx::mmap(nullptr, size_, OflagToProt(oflag), MAP_SHARED, fd_, 0);
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_c_style_cast, "This is the definition provided by the OS and does a C-style cast.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_c_style_cast, "This is the definition provided by the OS and does a C-style cast.", true)
         if (addr_ == MAP_FAILED)
         {
             int errnoValue = psx::get_errno();
@@ -300,16 +294,14 @@ private:
             static_cast<void>(psx::close(fd_));
             return errnoValue;
         }
-        // clang-format off
+
         // coverity[cert_mem52_cpp_violation:FALSE] The error value of the mmap function is MAP_FAILED, therefore there is no need to check nullptr.
         if (psx::mlock(addr_, size_) == -1)
-        // clang-format on
         {
             int errnoValue = psx::get_errno();
-            // clang-format off
+
             // coverity[cert_mem52_cpp_violation:FALSE] The error value of the mmap function is MAP_FAILED, therefore there is no need to check nullptr.
             static_cast<void>(psx::munmap(addr_, size_));
-            // clang-format on
             addr_ = nullptr;
             static_cast<void>(psx::close(fd_));
             return errnoValue;

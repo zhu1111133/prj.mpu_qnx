@@ -45,13 +45,15 @@ class Result final {
     using error_type = E;
 
     /// @brief Default constructor.
-    /// Constructs a new Result instance via value-initialization. HasValue() returns true.
+    /// Constructs a default Result instance via value-initialization. HasValue() returns true.
     ///
-    /// @note If T is not default-constructible, the contained value will be uninitialized.
+    /// @note This constructor participates in overload resolution only if T is default-constructible.
     ///
     /// @traceid{SWS_AUTOSAR_CORETYPES_EXT_222468}
     // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "tagged union is used, see AZB #45913", false)
-    Result() noexcept(std::is_nothrow_default_constructible<T>::value) = default;
+    template <typename U = T, typename std::enable_if<std::is_default_constructible<U>::value>::type* = nullptr>
+    Result() noexcept(std::is_nothrow_default_constructible<T>::value) : storage_() {
+    }
 
     /// @brief Construct a new Result from the specified value (given as lvalue).
     ///
@@ -134,6 +136,7 @@ class Result final {
     static Result FromValue(T const& t) {
         return Result(t);
     }
+
     /// @brief Build a new Result from the specified value (given as rvalue).
     ///
     /// @param t  the value to put into the Result
@@ -609,7 +612,7 @@ class Result final {
     }
 
    private:
-    internal::ResultStorage<T, E> storage_;
+     internal::ResultStorage<T, E> storage_;
 };
 
 /// @brief Specialization of class Result for "void" values

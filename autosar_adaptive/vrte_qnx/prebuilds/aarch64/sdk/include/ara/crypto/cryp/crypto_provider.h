@@ -333,11 +333,8 @@ public:
     /// @error CryptoErrorDomain::kInvalidArgument  if unsupported combination of object type and
     ///                algorithm ID presents in the list
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    // RULECHECKER_comment(1, 2, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual ara::core::Result<VolatileTrustedContainer::Uptr>
     AllocVolatileContainer(std::pair<AlgId, CryptoObjectType> theObjectDef) noexcept = 0;
-    // clang-format on
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -950,7 +947,19 @@ public:
     /// identification
     /// @threadsafety{Thread-safe}
     virtual ara::core::Result<std::size_t> GetProviderID(ara::core::Optional<ReadOnlyMemRegion> in,
-                                                  ReadWriteMemRegion idData) noexcept = 0;
+                                                         ReadWriteMemRegion idData) noexcept = 0;
+
+    /// @traceid{SWS_CRYPT_EXT_00048}@tracestatus{draft}
+    /// @brief Export generated secret seed.
+    /// @param[in] seed SecretSeed
+    /// @param[out] out the output data containing the raw Secret Key Material
+    /// @returns how much data has been writen to output parameter out
+    /// @error ara::crypto::CryptoErrc::kIncompatibleObject if user has not specified the flag
+    /// kAllowExport
+    /// @error ara::crypto::CryptoErrc::kUnsupported if export not supported by provider
+    /// @threadsafety{Thread-safe}
+    virtual ara::core::Result<std::size_t> SerializeSecretSeed(const SecretSeed& seed,
+                                                               ReadWriteMemRegion out) noexcept = 0;
 };
 
 } // namespace cryp

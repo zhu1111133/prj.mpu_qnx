@@ -102,7 +102,6 @@ public:
     * @uptrace{RS_Diag_04151}
     */
 
-   // RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
    struct EventStatusByte final
    {
       uint8_t eventStatus { 0x00U };
@@ -213,7 +212,6 @@ public:
     * @uptrace{RS_Diag_04183}
     * @uptrace{RS_AP_00139}
     */
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    // RULECHECKER_comment(1, 1, check_clean_global_namespace, "false positive, see PWI #27172 of VRTE Infrastructure Project", false);
    ara::core::Result<void> SetEventStatusChangedNotifier( std::function<void (EventStatusByte)> notifier ) const;
 
@@ -261,7 +259,6 @@ public:
     *
     * @return Return the current debouncing state of this event.
     *
-    * @dynmalloc
     * @traceid{SWS_DM_00654}@tracestatus{draft}
     * @uptrace{RS_Diag_04068}
     * @uptrace{RS_Diag_04225}
@@ -285,7 +282,6 @@ public:
     * @brief Returns the current value of Fault Detection Counter of this event.
     * @returns current FaultDetectionCounter value.
     *
-    * @dynmalloc
     * @traceid{SWS_DM_00656}@tracestatus{draft}
     * @uptrace{RS_Diag_04068}
     * @uptrace{RS_AP_00139}

@@ -82,9 +82,8 @@ public:
      * @todo
      * As always, error reporting...
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in base class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_parameter_name_match, "Argument name is omitted in base class because it is not used. This is allowed according to the A0-1-5 example.", false)
     void init(bool standalone) override
     {
         if (standalone)
@@ -101,16 +100,12 @@ public:
     /**
      * @brief Send data to all subscribers.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline ReturnCode send(const T& value)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on    
         return send(value, utils::NoLock{});
     }
 
@@ -122,18 +117,14 @@ public:
      * @todo
      * Return an error if allocation has failed.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline ReturnCode send(const T& value, utils::NoLock)
     {
         auto samplePtr = allocate();
         if (EXPECT_UNLIKELY(!samplePtr))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Publisher: Sample allocation failed during send." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Publisher: Sample allocation failed during send.";
             return ReturnCode::kMaxSamplesReached;
         }
         *samplePtr = value;
@@ -145,11 +136,9 @@ public:
      */
     inline ReturnCode send(SamplePtr&& samplePtr)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on     
         return send(std::move(samplePtr), utils::NoLock{});
     }
 

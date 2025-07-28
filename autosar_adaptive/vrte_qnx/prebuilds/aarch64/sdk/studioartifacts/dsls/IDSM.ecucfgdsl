@@ -1,4 +1,4 @@
-structure(IDSM, 1.0, "draft") {
+structure(IDSM, 1.0) {
     container<EIdsmModuleInstantiation> idsmModuleInstantiation(1)
     container<ESecurityEventDefinition> securityEventDefinition(2)
     container<FunctionGroup> FunctionGroup(3)
@@ -161,7 +161,7 @@ transform (IDSM, 1.0) {
     							set thresholdIntervalLength = it.intervalLength
     							set thresholdNumber = it.thresholdNumber
     						}
-    						on state{
+    						on state {
     							list<string> stat = []
     							foreach blockIfStateActiveAps is FunctionGroupStateInFunctionGroupSetInstanceRef  {
     								on targetModeDeclaration {
@@ -176,4 +176,10 @@ transform (IDSM, 1.0) {
     		}
     	} 
     }
+
+	/* Added at the direction of the Tool team */
+	validate Referrable with "com.bosch.vrte.adaptive.constraints.security" {
+		do check(it)
+	}
+
 }

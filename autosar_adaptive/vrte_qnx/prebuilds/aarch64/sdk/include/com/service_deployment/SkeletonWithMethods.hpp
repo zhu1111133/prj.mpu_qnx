@@ -1,12 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// (c) 2022, Robert Bosch GmbH & DENSO Corporation. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2022, Robert Bosch GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 //
 /// @file      Skeleton.hpp
 /// @brief     Library part of the skeleton class
@@ -91,7 +92,7 @@ public:
      * @remark
      * @ID{[SWS_CM_EXT_10470_1]}
      */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "static doesn't work with virtual", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "static doesn't work with virtual", false);
     virtual void E2EErrorHandler(ara::com::e2e::E2EErrorCode, ara::com::e2e::DataID, ara::com::e2e::MessageCounter)
     {
     }
@@ -99,9 +100,7 @@ public:
     /**
      * @brief Extra initialization steps.
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 5, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
-    // clang-format on
+    // RULECHECKER_comment(1, 5, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
     void init()
     {
         methodQueue_.start();
@@ -111,9 +110,7 @@ public:
     /**
      * @brief Extra deinitialization steps.
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 5, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
-    // clang-format on
+    // RULECHECKER_comment(1, 5, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
     void deinit()
     {
         methodQueue_.stop();
@@ -121,9 +118,7 @@ public:
     }
 
     /** @brief Number of methods in the service interface */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_single_use_pod_variable, "This variable is required for component tests.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_single_use_pod_variable, "This variable is required for component tests.", true);
     static constexpr size_t Methods{NMethods};
 
 protected:

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -74,9 +74,7 @@ class CustomProviderId : public session::ProviderId
     using BaseClass = session::ProviderId;
 
 public:
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename... TArgs>
     CustomProviderId(TArgs&&... args) noexcept : BaseClass(Context)
     {
@@ -113,9 +111,9 @@ public:
             is used in user code. The exact type is erased during message transfer, so that it has to be converted
             back. The 'context' is used to identify the correct (user) type.
             */
-            // clang-format off
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The ProviderId object is reinterpreted (back) as a CustomProviderId type. See rationale 2 above.", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(2, 1, check_reinterpret_cast, "The ProviderId object is reinterpreted (back) as a CustomProviderId type. See rationale 2 above.", true)
+
             return reinterpret_cast<const CustomProviderId*>(&providerId);
         }
     }
@@ -125,9 +123,8 @@ public:
      */
     Format& value() noexcept
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The CustomerProviderId object is reinterpreted as a template format type. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "The CustomerProviderId object is reinterpreted as a template format type. See rationale.", true)
+
         return *reinterpret_cast<Format*>(this);
     }
 
@@ -136,9 +133,8 @@ public:
      */
     const Format& value() const noexcept
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The CustomerProviderId object is reinterpreted as a template format type. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "The CustomerProviderId object is reinterpreted as a template format type. See rationale.", true)
+
         return *reinterpret_cast<const Format*>(this);
     }
 

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -60,9 +60,8 @@ public:
         since the instances already exist (as obj_ and obj) and we do not interpret or use the resulting uint64_t in any
         other way but for copying.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 3, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 3, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true)
         uint64_t* src = reinterpret_cast<uint64_t*>(&obj_);
         uint64_t* inv = reinterpret_cast<uint64_t*>(&inv_);
         uint64_t* dst = reinterpret_cast<uint64_t*>(&obj);
@@ -71,7 +70,7 @@ public:
         {
             auto tmp = *src++;
             *dst++   = tmp;
-            success = success && (tmp == ~(*inv++));
+            success  = success && (tmp == ~(*inv++));
         }
         return success;
     }
@@ -104,9 +103,8 @@ public:
         since the instances already exist (as obj_ and obj) and we do not interpret or use the resulting uint64_t in any
         other way but for copying.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 3, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 3, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true)
         const uint64_t* src = reinterpret_cast<const uint64_t*>(&obj);
         uint64_t* dst       = reinterpret_cast<uint64_t*>(&obj_);
         uint64_t* inv       = reinterpret_cast<uint64_t*>(&inv_);
@@ -139,9 +137,8 @@ public:
         since the instances already exist (as obj_ and obj) and we do not interpret or use the resulting uint64_t in any
         other way but for copying.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true)
         uint64_t* obj = reinterpret_cast<uint64_t*>(&obj_);
         uint64_t* inv = reinterpret_cast<uint64_t*>(&inv_);
         bool valid    = true;
@@ -161,9 +158,8 @@ public:
         since the instances already exist (as obj_ and obj) and we do not interpret or use the resulting uint64_t in any
         other way but for copying.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true)
         uint64_t* obj = reinterpret_cast<uint64_t*>(&obj_);
         uint64_t* inv = reinterpret_cast<uint64_t*>(&inv_);
         for (size_t i = sizeof(T) / 8UL; i > 0UL; i--)

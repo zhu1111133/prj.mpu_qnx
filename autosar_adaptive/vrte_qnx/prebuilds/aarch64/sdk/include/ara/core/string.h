@@ -1409,77 +1409,88 @@ std::basic_istream<CharT, Traits>& getline(std::basic_istream<CharT, Traits>&& i
     return result;
 }
 
-using size_type = String::size_type;
+namespace internal {
+// To distinguish success/failure after call
+class SaveErrNo final {
+   public:
+    SaveErrNo() : errno_(errno) {
+        errno = 0;
+    }
+    SaveErrNo(SaveErrNo const&) = delete;
+    SaveErrNo(SaveErrNo&&) = delete;
+    SaveErrNo& operator=(SaveErrNo const&) = delete;
+    SaveErrNo& operator=(SaveErrNo&&) = delete;
+    ~SaveErrNo() {
+        errno = errno_;
+    }
+    std::int32_t errno_;
+};
 
-// TODO: Move to internal namespace
+// RULECHECKER_comment(3, 1, check_max_parameters, "This member function is defined following the AUTOSAR standard, which allows for some functions to have more than three parameters. Therefore, the check_max_parameters warning may be suppressed for this specific function.", true)
+template <typename TRet, typename Func,
+          typename std::enable_if<std::is_floating_point<TRet>::value, int>::type* = nullptr>
+inline TRet CallFunction(Func f, const char* c_str, char** endptr, int) {
+    return f(c_str, endptr);
+}
+
+// RULECHECKER_comment(3, 1, check_max_parameters, "This member function is defined following the AUTOSAR standard, which allows for some functions to have more than three parameters. Therefore, the check_max_parameters warning may be suppressed for this specific function.", true)
+template <typename TRet, typename Func,
+          typename std::enable_if<!std::is_floating_point<TRet>::value, int>::type* = nullptr>
+inline TRet CallFunction(Func f, const char* c_str, char** endptr, int base) {
+    return f(c_str, endptr, base);
+}
+
 /// @brief This function shall never be called directly.
-/// Function is called in stoi, stol, stoll, stoul, stoull, stof, stod stold.
-// RULECHECKER_comment(2, 3, check_max_parameters, "This member function is defined following the AUTOSAR standard, which allows for some functions to have more than three parameters. Therefore, the check_max_parameters warning may be suppressed for this specific function.", true)
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-template <typename TRet, typename Ret = TRet, typename... Base>
-Ret strConvHelper(ara::core::StringView conversion_tostring_function,
-                  TRet (*c_str_conv_f)(const char*, char**, Base...), const char* c_str, std::size_t* pos,
-                  Base... base) {
-    // coverity[autosar_cpp14_a0_1_1_violation] The initial value of "ret" is not used, but initialization is required.
-    Ret ret{static_cast<Ret>(0)};
+// RULECHECKER_comment(2, 2, check_max_parameters, "This member function is defined following the AUTOSAR standard, which allows for some functions to have more than three parameters. Therefore, the check_max_parameters warning may be suppressed for this specific function.", true)
+template <typename TRet, typename Ret = TRet, typename Func>
+Ret StrConvHelper(ara::core::StringView conversion_tostring_function, Func c_str_conv_f, const char* c_str,
+                  std::size_t* pos, int base = 0) {
     if (c_str_conv_f == nullptr) {
-        // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour. AUTOSAR.15-5-2A
         Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) +
                ": c_str_conv_f nullptr check failed")
-                  .c_str());  //justify this abort
-    } else {
-        // To distinguish success/failure after call
-        class SaveErrNo final {
-           public:
-            SaveErrNo() : errno_(errno) {
-                errno = 0;
-            }
-            SaveErrNo(SaveErrNo const&) = delete;
-            SaveErrNo(SaveErrNo&&) = delete;
-            SaveErrNo& operator=(SaveErrNo const&) = delete;
-            SaveErrNo& operator=(SaveErrNo&&) = delete;
-            ~SaveErrNo() {
-                if (errno == 0) {
-                    errno = errno_;
-                }
-            }
-            std::int32_t errno_;
-        };
-        // coverity[autosar_cpp14_m0_1_3_violation] The object errno_ is being used to initialize the constructor and destructor of it's corresponding class. The destructor would save the error number in the event strConvHelper() exits. AUTOSAR.0-1-3M
-        // coverity[autosar_cpp14_m0_1_9_violation] The object errno_ is being used to initialize the constructor and destructor of it's corresponding class. As such, this is not dead code. AUTOSAR.0-1-9M
-        const SaveErrNo save_errno{};
-        char* endptr{nullptr};
+                  .c_str());
+    }
 
-        TRet tmp{c_str_conv_f(c_str, &endptr, base...)};
+    const SaveErrNo save_errno{};
+    char* endptr{nullptr};
 
-        if (endptr == c_str) {
-            // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-            // coverity[autosar_cpp14_m0_3_2_violation:FALSE] Checking errno is not meaningful if Abort() is invoked, see PWI 62175.
-            Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) +
-                   ": endptr is equal to c_str")
-                      .c_str());
-        } else if (errno == ERANGE) {
-            // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-            // coverity[autosar_cpp14_m0_3_2_violation:FALSE] Checking errno is not meaningful if Abort() is invoked, see PWI 62175.
-            Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) + ": errno = ERANGE")
-                      .c_str());
-        } else if (!(tmp <= std::numeric_limits<Ret>::max()) || !(tmp >= std::numeric_limits<Ret>::min())) {
-            // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-            // coverity[autosar_cpp14_m0_3_2_violation:FALSE] Checking errno is not meaningful if Abort() is invoked, see PWI 62175.
-            Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) + ": tmp is out_of_range")
-                      .c_str());
-        } else {
-            ret = static_cast<Ret>(tmp);
-        }
+    // Needed because conversion functions for integral and floating point types have different signatures
+    TRet tmp = CallFunction<TRet>(c_str_conv_f, c_str, &endptr, base);
 
-        if (pos != nullptr) {
-            // coverity[autosar_cpp14_m5_0_15_violation] Pointer arithmetic difference is allowed on members of same array.
-            // coverity[autosar_cpp14_m5_0_17_violation] Both operand pointers are pointing to the same array.
-            std::ptrdiff_t diff{endptr - c_str};
-            *pos = static_cast<std::size_t>(std::abs(diff));
-        }
-    }  // coverity[autosar_cpp14_m0_3_2_violation] This method has tests implemented to check and verify the errno information. AUTOSAR.0-3-2M
-    return ret;
+    if (endptr == c_str) {
+        Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) +
+               ": String could not be converted")
+                  .c_str());
+    } else if (errno == ERANGE || !(tmp >= std::numeric_limits<Ret>::min() && tmp <= std::numeric_limits<Ret>::max())) {
+        Abort(("[core-types][String<T>][FATAL] " + String(conversion_tostring_function) +
+               ": Converted value is out of range of the return type")
+                  .c_str());
+    }
+
+    if (pos != nullptr) {
+        std::ptrdiff_t diff{endptr - c_str};
+        *pos = static_cast<std::size_t>(std::abs(diff));
+    }
+
+    return static_cast<Ret>(tmp);
+}
+}  // namespace internal
+
+/// @brief Interprets a signed integer value in the ara::core::String str
+/// @param str the string to convert
+/// @param pos  address of an integer to store the number of characters processed
+/// @param base  the number base
+/// @returns Integer value corresponding to the content of str
+/// @throws std::invalid_argument if no conversion could be performed
+/// @throws std::out_of_range if the converted value would fall outside the
+/// range of the result type or if errno is set to ERANGE..
+template <typename Allocator>
+inline int stoi(BasicString<Allocator> const& str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long, int>(StringView("ara::core::stoi"), &std::strtol, str.c_str(), pos, base);
+}
+
+inline int stoi(const char* str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long, int>(StringView("ara::core::stoi"), &std::strtol, str, pos, base);
 }
 
 /// @brief Interprets a signed integer value in the ara::core::String str
@@ -1490,16 +1501,13 @@ Ret strConvHelper(ara::core::StringView conversion_tostring_function,
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline int stoi(BasicString<Allocator> const& str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper<long, int>(StringView("ara::core::stoi"), &std::strtol, str.c_str(), pos, base);
+inline long stol(BasicString<Allocator> const& str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long>(StringView("ara::core::stol"), &std::strtol, str.c_str(), pos, base);
 }
 
-inline int stoi(const char* str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper<long, int>(StringView("ara::core::stoi"), &std::strtol, str, pos, base);
+inline long stol(const char* str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long>(StringView("ara::core::stol"), &std::strtol, str, pos, base);
 }
 
 /// @brief Interprets a signed integer value in the ara::core::String str
@@ -1510,36 +1518,13 @@ inline int stoi(const char* str, size_type* pos = nullptr, int base = 10) {
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline long stol(BasicString<Allocator> const& str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stol"), &std::strtol, str.c_str(), pos, base);
+inline long long stoll(BasicString<Allocator> const& str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long long>(StringView("ara::core::stoll"), &std::strtoll, str.c_str(), pos, base);
 }
 
-inline long stol(const char* str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stol"), &std::strtol, str, pos, base);
-}
-
-/// @brief Interprets a signed integer value in the ara::core::String str
-/// @param str the string to convert
-/// @param pos  address of an integer to store the number of characters processed
-/// @param base  the number base
-/// @returns Integer value corresponding to the content of str
-/// @throws std::invalid_argument if no conversion could be performed
-/// @throws std::out_of_range if the converted value would fall outside the
-/// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-template <typename Allocator>
-inline long long stoll(BasicString<Allocator> const& str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoll"), &std::strtoll, str.c_str(), pos, base);
-}
-
-inline long long stoll(const char* str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoll"), &std::strtoll, str, pos, base);
+inline long long stoll(const char* str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<long long>(StringView("ara::core::stoll"), &std::strtoll, str, pos, base);
 }
 
 /// @brief Interprets an unsigned integer value in the ara::core::String str
@@ -1550,16 +1535,14 @@ inline long long stoll(const char* str, size_type* pos = nullptr, int base = 10)
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline unsigned long stoul(BasicString<Allocator> const& str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoul"), &std::strtoul, str.c_str(), pos, base);
+inline unsigned long stoul(BasicString<Allocator> const& str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<unsigned long>(StringView("ara::core::stoul"), &std::strtoul, str.c_str(), pos,
+                                                  base);
 }
 
-inline unsigned long stoul(const char* str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoul"), &std::strtoul, str, pos, base);
+inline unsigned long stoul(const char* str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<unsigned long>(StringView("ara::core::stoul"), &std::strtoul, str, pos, base);
 }
 
 /// @brief Interprets an unsigned integer value in the ara::core::String str
@@ -1570,16 +1553,14 @@ inline unsigned long stoul(const char* str, size_type* pos = nullptr, int base =
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline unsigned long long stoull(BasicString<Allocator> const& str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoull"), &std::strtoull, str.c_str(), pos, base);
+inline unsigned long long stoull(BasicString<Allocator> const& str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<unsigned long long>(StringView("ara::core::stoull"), &std::strtoull, str.c_str(),
+                                                       pos, base);
 }
 
-inline unsigned long long stoull(const char* str, size_type* pos = nullptr, int base = 10) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stoull"), &std::strtoull, str, pos, base);
+inline unsigned long long stoull(const char* str, String::size_type* pos = nullptr, int base = 10) {
+    return internal::StrConvHelper<unsigned long long>(StringView("ara::core::stoull"), &std::strtoull, str, pos, base);
 }
 
 /// @brief Interprets a floating point value in the ara::core::String str
@@ -1590,16 +1571,13 @@ inline unsigned long long stoull(const char* str, size_type* pos = nullptr, int 
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline float stof(BasicString<Allocator> const& str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stof"), &std::strtof, str.c_str(), pos);
+inline float stof(BasicString<Allocator> const& str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<float>(StringView("ara::core::stof"), &std::strtof, str.c_str(), pos);
 }
 
-inline float stof(const char* str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stof"), &std::strtof, str, pos);
+inline float stof(const char* str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<float>(StringView("ara::core::stof"), &std::strtof, str, pos);
 }
 
 /// @brief Interprets a floating point value in the ara::core::String str
@@ -1610,16 +1588,13 @@ inline float stof(const char* str, size_type* pos = nullptr) {
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline double stod(BasicString<Allocator> const& str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stod"), &std::strtod, str.c_str(), pos);
+inline double stod(BasicString<Allocator> const& str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<double>(StringView("ara::core::stod"), &std::strtod, str.c_str(), pos);
 }
 
-inline double stod(const char* str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stod"), &std::strtod, str, pos);
+inline double stod(const char* str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<double>(StringView("ara::core::stod"), &std::strtod, str, pos);
 }
 
 /// @brief Interprets a floating point value in the ara::core::String str
@@ -1630,44 +1605,14 @@ inline double stod(const char* str, size_type* pos = nullptr) {
 /// @throws std::invalid_argument if no conversion could be performed
 /// @throws std::out_of_range if the converted value would fall outside the
 /// range of the result type or if errno is set to ERANGE..
-// coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
 template <typename Allocator>
-inline long double stold(BasicString<Allocator> const& str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stold"), &std::strtold, str.c_str(), pos);
+inline long double stold(BasicString<Allocator> const& str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<long double>(StringView("ara::core::stold"), &std::strtold, str.c_str(), pos);
 }
 
-inline long double stold(const char* str, size_type* pos = nullptr) {
-    // coverity[autosar_cpp14_a15_5_2_violation:TRUE] ara::core::abort() is called to ensure that we don’t run into undefined behaviour from strConvHelper() method. AUTOSAR.15-5-2A
-    return strConvHelper(StringView("ara::core::stold"), &std::strtold, str, pos);
+inline long double stold(const char* str, String::size_type* pos = nullptr) {
+    return internal::StrConvHelper<long double>(StringView("ara::core::stold"), &std::strtold, str, pos);
 }
-
-namespace {
-template <typename T, typename Allocator, typename std::enable_if<std::is_integral<T>::value>::type* = nullptr>
-BasicString<Allocator> to_string_impl(const T& value, const Allocator& alloc, const char* format) {
-    // The decimal representation of an integral n-bit number has at most log10(2)*n digits.
-    // Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
-    // Just to be safe, one char is allocated for the null-terminator and one for a minus sign
-    const std::size_t n = sizeof(T) * 3U + 2U;
-    char buffer[n];
-
-    std::snprintf(buffer, n, format, value);
-
-    return BasicString<Allocator>{buffer, alloc};
-}
-
-template <typename T, typename Allocator, typename std::enable_if<std::is_floating_point<T>::value>::type* = nullptr>
-BasicString<Allocator> to_string_float_impl(const T& value, const Allocator& alloc, const char* format) {
-    // It is not obvious how many digits the decimal representation of
-    // a floating point number has. We use a constant to determine the maximum length.
-    const std::size_t n = std::numeric_limits<T>::max_exponent10 + 20U;
-    char buffer[n];
-
-    std::snprintf(buffer, n, format, value);
-
-    return BasicString<Allocator>{buffer, alloc};
-}
-}  // namespace
 
 /// @brief Converts an integer value to a string
 /// @tparam Allocator the allocator type
@@ -1676,7 +1621,15 @@ BasicString<Allocator> to_string_float_impl(const T& value, const Allocator& all
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(int value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%d");
+    // The decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // Just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(int) * 3U + 2U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%d", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts a long value to a string
@@ -1686,7 +1639,15 @@ BasicString<Allocator> to_string(int value, const Allocator& alloc = Allocator{}
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(long value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%ld");
+    // The decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // Just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(long) * 3U + 2U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%ld", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts a long long value to a string
@@ -1696,7 +1657,15 @@ BasicString<Allocator> to_string(long value, const Allocator& alloc = Allocator{
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(long long value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%lld");
+    // The decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // Just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(long long) * 3U + 2U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%lld", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts an unsigned value to a string
@@ -1706,7 +1675,15 @@ BasicString<Allocator> to_string(long long value, const Allocator& alloc = Alloc
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(unsigned value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%u");
+    // The decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // Just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(unsigned) * 3U + 2U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%u", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts an unsigned long value to a string
@@ -1716,7 +1693,15 @@ BasicString<Allocator> to_string(unsigned value, const Allocator& alloc = Alloca
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(unsigned long value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%lu");
+    // the decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(unsigned long) * 3u + 2u;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%lu", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts an unsigned long long value to a string
@@ -1726,7 +1711,15 @@ BasicString<Allocator> to_string(unsigned long value, const Allocator& alloc = A
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(unsigned long long value, const Allocator& alloc = Allocator{}) {
-    return to_string_impl(value, alloc, "%llu");
+    // the decimal representation of an integral n-bit number has at most log10(2)*n digits.
+    // here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+    // just to be safe, one char is allocated for the null-terminator and one for a minus sign
+    const std::size_t n = sizeof(unsigned long long) * 3u + 2u;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%llu", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts a float value to a string
@@ -1736,7 +1729,14 @@ BasicString<Allocator> to_string(unsigned long long value, const Allocator& allo
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(float value, const Allocator& alloc = Allocator{}) {
-    return to_string_float_impl(value, alloc, "%f");
+    // It is not obvious how many digits the decimal representation of
+    // a floating point number has. We use a constant to determine the maximum length.
+    const std::size_t n = static_cast<std::size_t>(std::numeric_limits<float>::max_exponent10) + 20U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%f", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts a double value to a string
@@ -1746,7 +1746,14 @@ BasicString<Allocator> to_string(float value, const Allocator& alloc = Allocator
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(double value, const Allocator& alloc = Allocator{}) {
-    return to_string_float_impl(value, alloc, "%f");
+    // It is not obvious how many digits the decimal representation of
+    // a floating point number has. We use a constant to determine the maximum length.
+    const std::size_t n = static_cast<std::size_t>(std::numeric_limits<double>::max_exponent10) + 20U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%f", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 /// @brief Converts a long double value to a string
@@ -1756,42 +1763,26 @@ BasicString<Allocator> to_string(double value, const Allocator& alloc = Allocato
 /// @return the string representation of the value
 template <typename Allocator = std::allocator<char>>
 BasicString<Allocator> to_string(long double value, const Allocator& alloc = Allocator{}) {
-    return to_string_float_impl(value, alloc, "%Lf");
+    // It is not obvious how many digits the decimal representation of
+    // a floating point number has. We use a constant to determine the maximum length.
+    const std::size_t n = static_cast<std::size_t>(std::numeric_limits<long double>::max_exponent10) + 20U;
+    char buffer[n];
+
+    std::snprintf(buffer, n, "%Lf", value);
+
+    return BasicString<Allocator>{buffer, alloc};
 }
 
 }  // namespace core
 }  // namespace ara
 
-/// @brief Specialization of std::hash for ara::core::String
-///
-/// The c++ library string hash function is reused.
-template <>
-struct std::hash<ara::core::internal::basic_string<char, std::char_traits<char>, std::allocator<char>>> {
-    using result_type = std::size_t;
-
-    /// @brief Function call operator to retrieve the hash value of ara::core::String.
-    ///
-    /// By providing this, ara::core::String can be used in std::unordered_map and std::unordered_set.
-    ///
-    /// @param k  the ara::core::String to be hashed.
-    /// @returns the hash value
-    // RULECHECKER_comment(1, 1, check_member_function_in_struct, "This member function is required to calculate the hash value for any ara::core::String object, and must be defined as part of this struct specialization as per ISO C++.", true)
-    result_type operator()(ara::core::String const& s) const noexcept {
-        using std::hash;
-        return hash<std::string>()(s.value_);
-    }
-};
-
-/// @brief Specialization of std::hash for ara::core::BasicString
-///
-/// FNV is used, because the c++ library does not provide anything for
-/// custom allocator basic_string.
-/// Could be switched if available.
-///
-/// https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
-/// https://datatracker.ietf.org/doc/html/draft-eastlake-fnv-17.html
+/// @brief Specialization of std::hash for ara::core::internal::basic_string<CharT, Traits, Allocator>
+/// @note ara::core::String corresponds ara::core::internal::basic_string<char, std::char_traits<char>, std::allocator<char>>;
+/// @tparam CharT character type
+/// @tparam Traits character traits
+/// @tparam Allocator allocator
 template <typename CharT, typename Traits, typename Allocator>
-// RULECHECKER_comment(1, 1, check_template_specialization_location, "This is a specialization of the std::hash struct for our custom ara::core::internal::basic_string class, which must be defined in this header as per ISO C++.", true)
+// RULECHECKER_comment(1, 1, check_template_specialization_location, "Template specialization cannot be declared in the same file as the primary template.", true)
 struct std::hash<ara::core::internal::basic_string<CharT, Traits, Allocator>> {
     using result_type = std::size_t;
 
@@ -1799,20 +1790,8 @@ struct std::hash<ara::core::internal::basic_string<CharT, Traits, Allocator>> {
     ///
     /// @param k  the ara::core::String to be hashed.
     /// @returns the hash value
-    // RULECHECKER_comment(1, 1, check_member_function_in_struct, "This member function is required to calculate the hash value for any ara::core::internal::basic_string object, and must be defined as part of this struct specialization as per ISO C++.", true)
-    result_type operator()(ara::core::internal::basic_string<CharT, Traits, Allocator> const& s) const noexcept {
-        static_assert(sizeof(size_t) == static_cast<size_t>(8), "FNV constants only defined for 64 bit arch");
-        const size_t FNV_offset_basis = 0xcbf29ce484222325;
-        const size_t FNV_prime = 0x100000001b3ULL;
-        const char* b = s.value_.c_str();
-
-        size_t tmp = FNV_offset_basis;
-        while (*b != '\0') {
-            tmp ^= static_cast<size_t>(*b);
-            tmp *= FNV_prime;
-            b++;
-        }
-        return tmp;
+    result_type operator()(ara::core::internal::basic_string<CharT, Traits, Allocator> const& k) const noexcept {
+        return ara::core::internal::string_hasher_impl(k.c_str(), k.length());
     }
 };
 

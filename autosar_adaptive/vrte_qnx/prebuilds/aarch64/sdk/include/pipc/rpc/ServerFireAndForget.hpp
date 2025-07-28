@@ -60,9 +60,8 @@ public:
     /**
      * @brief Do a registration at the runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void doRegistration()
     {
         auto callbackReceiveRequest
@@ -100,24 +99,21 @@ public:
         ReturnCode ret;
 
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
             std::lock_guard<std::mutex> lock(this->mutex_);
-            // clang-format on
             ret = pendingRequests_.try_pop(request);
         }
         if (ret == ReturnCode::kOk)
         {
-            execute(request);
-            validRequestCnt_--;
-        }
-        else
-        {
-            // only decrement if there are invalid method pendings in the method queue, otherwise processNextRequest()
-            // was called when no request has been made
-            if (invalidRequestCnt_ > 0U)
+            pendingRequestCnt_--;
+            if (useExecutingRequestCnt_)
             {
-                invalidRequestCnt_--;
+                executingRequestCnt_++;
+            }
+            execute(request);
+            if (useExecutingRequestCnt_)
+            {
+                executingRequestCnt_--;
             }
         }
 
@@ -142,16 +138,15 @@ public:
         ret = pendingRequests_.try_pop(request);
         if (ret == ReturnCode::kOk)
         {
-            execute(request);
-            validRequestCnt_--;
-        }
-        else
-        {
-            // only decrement if there are invalid method pendings in the method queue, otherwise processNextRequest()
-            // was called when no request has been made
-            if (invalidRequestCnt_ > 0U)
+            pendingRequestCnt_--;
+            if (useExecutingRequestCnt_)
             {
-                invalidRequestCnt_--;
+                executingRequestCnt_++;
+            }
+            execute(request);
+            if (useExecutingRequestCnt_)
+            {
+                executingRequestCnt_--;
             }
         }
 
@@ -163,17 +158,14 @@ public:
      *
      * @return ReturnCode tells if NoExecutorRegistered or reuturning the Provider ReturnCode for calling startOffer().
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     ReturnCode startOffer()
     {
         if (EXPECT_UNLIKELY(!executor_))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Can't offer without an executor." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Can't offer without an executor.";
             return ReturnCode::kNoExecutorRegistered;
         }
         return BaseClass::startOffer();
@@ -203,11 +195,9 @@ private:
     /** @brief Function for receiving a request. */
     inline void receiveRequest(Socket& socket, const RequestDatagram& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         auto clientEndpoint = endpoint_.get(msg.payload().sessionId);
         if (EXPECT_UNLIKELY(!clientEndpoint))
         {
@@ -216,44 +206,36 @@ private:
 
         if (EXPECT_UNLIKELY(clientEndpoint->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: SessionId doesn't match." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: SessionId doesn't match.";
             return;
         }
 
         if (EXPECT_UNLIKELY(!this->isOffering()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Unexpected Request msg received." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Unexpected Request msg received.";
             return;
         }
-        // clang-format off
+
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
-        if (EXPECT_UNLIKELY(validRequestCnt_ + invalidRequestCnt_ >= PIPC_MAX_PENDING_RPC_REQUESTS))
-        // clang-format on
+        if (EXPECT_UNLIKELY(pendingRequestCnt_ + executingRequestCnt_ >= PIPC_MAX_PENDING_RPC_REQUESTS))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: The limit for the maximum number of valid and invalid pending requests has been reached." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: The limit for the maximum number of valid and invalid pending requests "
+                                "has been reached.";
             return;
         }
 
         ReturnCode ret = pendingRequests_.try_emplace(msg.payload());
         if (EXPECT_UNLIKELY(ret == ReturnCode::kQueueFull))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_INFO() << "Rpc Server: pending requests Queue is full." ;
-            // clang-format on
+            PIPC_LOG_INFO() << "Rpc Server: pending requests Queue is full.";
             return;
         }
 
-        validRequestCnt_++;
+        pendingRequestCnt_++;
 
         if (static_cast<bool>(requestReceivedCbk_))
         {

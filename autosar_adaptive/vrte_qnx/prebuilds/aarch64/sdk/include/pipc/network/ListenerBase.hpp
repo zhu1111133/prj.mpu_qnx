@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2024 ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -18,6 +18,7 @@
 #include "pipc/utils/Command.hpp"
 #include "pipc/utils/ErrorHandler.hpp"
 #include "pipc/utils/Expect.hpp"
+#include "pipc/utils/FastSemaphore.hpp"
 #include "pipc/utils/Optional.hpp"
 #include "pipc/utils/Placeholder.hpp"
 
@@ -105,15 +106,13 @@ public:
      * is finished before a new one is scheduled.
      *
      * @param command The arguments for the set command function.
-     * @return bool True if the command was scheduled, false if not.
      */
     void scheduleCommand(Command command)
     {
         auto state = state_.load(std::memory_order_acquire);
         if (state != State::kRunning)
         {
-            utils::ErrorHandler::CriticalError(utils::ErrorType::kGeneral,
-                                               "Trying to schedule a command while not in state kRunning.");
+            return;
         }
         command_.set(command);
         state_.store(State::kCommand, std::memory_order_release);
@@ -160,9 +159,7 @@ protected:
      */
     ReturnCode poll()
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_union_object, "SCA warning triggered by std::aligned_storage in Socket::SlotStorage.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by std::aligned_storage in Socket::SlotStorage.", true)
         typename Socket::SlotStorage tmp;
         auto ret = socket_.tryReceive(tmp);
         if (EXPECT_LIKELY(ret == ReturnCode::kOk))
@@ -174,9 +171,8 @@ protected:
             the following reinterpret cast, the target memory is interpreted as a more general "utils::Placeholder"
             type. This allows a general message to be received via the method call receive.
             */
-            // clang-format off
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The local tmp variable is interpreted as a generic message type. See rationale.", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The local tmp variable is interpreted as a generic message type. See rationale.", true)
             utils::Placeholder* msg = reinterpret_cast<utils::Placeholder*>(&tmp);
             static_cast<void>(receiver_.receive(socket_, *msg));
         }
@@ -191,10 +187,8 @@ protected:
     }
 
     /** @brief Listen on the socket until a closed state is recognized. */
-    // clang-format off
     // coverity[autosar_cpp14_a8_4_10_violation] Using pointer because of the void type of variable ptr, ptr can not be NULL
     static void* listen(void* ptr)
-    // clang-format on
     {
         /*
         Rationale for RULECHECKER_comment check_reinterpret_cast below:
@@ -203,9 +197,7 @@ protected:
         the start_routine(), and the address of the Listener is passed as the argument of the start_routine(). The
         listen() function will always receive as argument an address of a Listener object.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The void pointer is converted into a pointer of ListenerBase. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The void pointer is converted into a pointer of ListenerBase. See rationale.", true)
         ListenerBase* obj = reinterpret_cast<ListenerBase*>(ptr);
         do
         {
@@ -238,6 +230,9 @@ protected:
                 break;
             }
         } while (true);
+
+        obj->stopListen_.post();
+
         return ptr;
     }
 
@@ -249,6 +244,8 @@ protected:
     utils::Command<void(utils::Placeholder&)> command_{};
     /** @brief Current state of the listener. */
     std::atomic<State> state_;
+    /** @brief Semaphore to notify about no longer listening to the socket. */
+    utils::FastSemaphore stopListen_{0, false};
 };
 
 } // namespace network

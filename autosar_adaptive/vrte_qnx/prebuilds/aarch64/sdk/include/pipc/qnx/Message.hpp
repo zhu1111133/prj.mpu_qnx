@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -37,7 +37,7 @@ struct Message
     }
 
     /** @brief QNX pulse information. */
-    /* RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true) */
+    // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true)
     struct _pulse pulse
     {
     };
@@ -50,7 +50,7 @@ template<>
 struct Message<void>
 {
     /** @brief QNX pulse information. */
-    /* RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true) */
+    // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true)
     struct _pulse pulse
     {
     };

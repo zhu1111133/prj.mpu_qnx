@@ -46,9 +46,7 @@ public:
         }
 
         /** @brief Constructor with all fields. */
-        // clang-format off
-        // RULECHECKER_comment(2, 1, check_max_parameters, "Constructor of the EntryInfo class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_max_parameters, "Constructor of the EntryInfo class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
         EntryInfo(FirstLevelKey* key, const Member& value, EntryInfo* prev, EntryInfo* next, bool occupied)
             : key{key}, value{value}, prev{prev}, next{next}, occupied{occupied}
         {
@@ -170,7 +168,7 @@ public:
 
         // Insert the value in front
         auto currentHead{key.template getFirstEntry<Member>()};
-        auto& newHead    = entries_[index_];
+        auto& newHead = entries_[index_];
         // The list might be empty, so check before updating pointers
         if (currentHead != nullptr)
         {
@@ -334,6 +332,7 @@ private:
     /** @brief Number of occupied entries. */
     size_t size_{0UL};
     /** @brief Iterator to the end of the array. */
+    // coverity[autosar_cpp14_a5_2_5_violation] The invalidIt_ iterator is intentionally set to an out-of-bounds state (entries_[MaxMembers]) to represent an invalid iterator, which aligns with its intended use as indicated by its name.
     Iterator invalidIt_{entries_[MaxMembers], entries_[MaxMembers]};
     /** @brief Entries array. */
     mutable std::array<EntryInfo, MaxMembers> entries_{};

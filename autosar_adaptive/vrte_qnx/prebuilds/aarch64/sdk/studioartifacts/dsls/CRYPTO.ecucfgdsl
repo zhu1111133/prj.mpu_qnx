@@ -10,7 +10,7 @@
 // of a patent, utility model or design.
 //=====================================================================================
 
-structure(CRYPTO, 2.0, "draft") {
+structure(CRYPTO, 2.2) {
   container<Process> Process(2)
   container<CryptoKeySlotInterface> CryptoKeySlotInterface(3)
   container<CryptoCertificateInterface> CryptoCertificateInterface(4)
@@ -30,6 +30,7 @@ structure(CRYPTO, 2.0, "draft") {
   irefcontainer<CryptoProviderToPortPrototypeIref> irefCryptoProviderToPortPrototype(1)
   irefcontainer<CryptoCertificateToPortPrototypeIref> irefCryptoCertificateToPortPrototype(2)
   container<KeySlotISpecs> KeySlotISpecs(20)
+  container<CertSlotISpecs> CertSlotISpecs(21)
 
   node Process(ARPATH, 10) {
     string shortName(0)
@@ -80,12 +81,31 @@ structure(CRYPTO, 2.0, "draft") {
   }
 
   node CryptoModuleInstantiation(ARPATH, 30) {
-  /* CRYPTO;0.1 - (Unsigned) Current max running number of key slots */
-    uint vrte_maxKeySlotNum(0)
-    /* CRYPTO;0.1 - (Unsigned) Number of maximal concurrently running threads */
-    uint vrte_maxNumberOfThreads(1)
-    /* CRYPTO;0.1 - (Unsigned) Size of IPC Buffers in kByte */
-    uint vrte_ipcBufferSize(2)
+    /* IPC Shared Memory Buffer Size in kByte */
+    uint vrte_ipcShmBufferSize(0)
+    /* IPC Timeout Value */
+    uint vrte_ipcTimeoutValue(1)
+    /*API Global Memory Pool Size */
+    uint vrte_apiGlobalMemPoolSize(2)
+    /*API Crypto Providers Count */
+    uint vrte_apiCryptoProvidersCount(3)
+    /*API Crypto Contexts Count */
+    uint vrte_apiCryptoContextsCount(4)
+    /*API Crypto Objects Count */
+    uint vrte_apiCryptoObjectsCount(5)
+    /*API IO Interfaces Count */
+    uint vrte_apiIoInterfacesCount(6)
+    /*API Volatile Trusted Containers Count */
+    uint vrte_apiVolatileTrustedContainersCount(7)
+    /*API Key Storage Providers Count */
+    uint vrte_apiKeyStorageProvidersCount(8)
+    /*API Crypto X509 Impl Count */
+    uint vrte_apiCryptoX509ImplCount(9)
+    /*API Keyslots Count */
+    uint vrte_apiKeyslotsCount(10)
+
+
+
     container<CryptoCertificateRefs> cryptoCertificateRefs(0)
     container<CryptoProviderRefs> cryptoProviderRefs(1)
     container<CryptoCertificateToCryptoKeySlotMapping> certificateToKeySlotMapping(2)
@@ -101,9 +121,8 @@ structure(CRYPTO, 2.0, "draft") {
     bool cryptoCertificateHasWriteAccess(2)
     string vrte_deploymentType(3)
     string vrte_deploymentDetails(4)
-    uint vrte_CertSlotNum(5)
-    string mappedInstanceSpecifier(6)
-    string associatedProvider(7)
+    string mappedPrivateKeyInstanceSpecifier(5)
+    string associatedProvider(6)
   }
 
   node CryptoProviderRefs(SHORTNAME, 34) {
@@ -113,6 +132,8 @@ structure(CRYPTO, 2.0, "draft") {
 
   node CryptoProvider(ARPATH, 35) {
       string shortName(0)
+      /* IPC Timeout Value */
+      uint vrte_ipcTimeoutValue(1)
   }
 
   node CryptoKeySlotRefs(SHORTNAME, 36) {
@@ -229,37 +250,44 @@ structure(CRYPTO, 2.0, "draft") {
   node CryptoCertificateToPortPrototypeIrefOWNERS(ARPATH, 52) {
     reference<CryptoCertificateToPortPrototypeMapping> irefOwner(0)
   }
-    
-    node KeySlotISpecs(NONE, 61) {
-        string instanceSpecifier(0)
-        string keySlotARPath(1)
-    }
-    
+
+  node KeySlotISpecs(NONE, 61) {
+    string instanceSpecifier(0)
+    string keySlotARPath(1)
+  }
 
   node RO_UID(NONE, 62) {
     uint ro_uid(0)
   }
-  
+
+  node CertSlotISpecs(NONE, 63) {
+    string instanceSpecifier(0)
+    string certSlotARPath(1)
+  }
 
 }
 
 
-transform(CRYPTO, 2.0) {
+transform(CRYPTO, 2.2) {
   SoftwareCluster rootswcl = null
   var<SoftwareCluster> currentSwcl = null
   list<Process> comProcesses = []
+  list<Process> diaProcesses = []
 
   // Temporary lists to validate CryptoProviderToPortPorototypeMapping values
   list<string> cp_mappedInstanceSpecifierList = [] //list of mapped instance specifiers
   list<string> cp_mappedProviderList = [] // list of mapped Crypto Providers
   list<string> cp_mappingList = [] // list of mapped CryptoProviderToPortPorototypeMapping
-  
-  // Temporary lists to validate CryptoProviderToPortPorototypeMapping values
-  list<string> cp_KeySlotValidationList = [] // list Keyslots which already have an application mapped 
 
-  // unsigned integer counter variable for Cert Slot
-  uint certSlotCount = 0
-  
+  // Temporary lists to validate CryptoProviderToPortPorototypeMapping values
+  list<string> cp_KeySlotValidationList = [] // list Keyslots which already have an application mapped
+
+  // Temporary lists to validate CertificateToKeyslotMapping and CertificateToPortPrototypeMapping
+  list<string> cp_mappedPrivateKeyInstanceSpecifierLists = [] // lists of instanceSpecifier for private key
+
+  // Temporary lists to validate uidRWAccess values
+  list<uint> cp_uidRWAccessList = [] // list uidRWAccess for Keyslots which already have an application mapped 
+
   rootentrypoint SoftwareCluster as swcl {
     file filename(swcl) {
       rootswcl = swcl
@@ -273,7 +301,7 @@ transform(CRYPTO, 2.0) {
     }
   }
 
-entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPrototypeMapping {
+  entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPrototypeMapping {
     set cryptoCertificate
     set iref = it.iref(it.process, it.portPrototype)
     set process
@@ -299,28 +327,40 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
   }
 
   entrypoint CryptoModuleInstantiation new CryptoModuleInstantiation {
-    set vrte_ipcBufferSize = it.sdg("ipcBufferSize")
-    set vrte_maxKeySlotNum = it.sdg("maxKeySlotNum")
-    set vrte_maxNumberOfThreads = it.sdg("maxNumberOfThreads")
+    //Parse Global Config
+    set vrte_ipcShmBufferSize = it.sdg("/GLOBAL_CONFIG/IPC/SHM_BUFFER_SIZE")
+    set vrte_ipcTimeoutValue = it.sdg("/GLOBAL_CONFIG/IPC/TIMEOUT_VALUE")
+    set vrte_apiGlobalMemPoolSize = it.sdg("/GLOBAL_CONFIG/API/GLOBAL_MEM_POOL_SIZE")
+    set vrte_apiCryptoProvidersCount = it.sdg("/GLOBAL_CONFIG/API/CRYPTO_PROVIDERS_COUNT")
+    set vrte_apiCryptoContextsCount = it.sdg("/GLOBAL_CONFIG/API/CRYPTO_CONTEXTS_COUNT")
+    set vrte_apiCryptoObjectsCount = it.sdg("/GLOBAL_CONFIG/API/CRYPTO_OBJECTS_COUNT")
+    set vrte_apiIoInterfacesCount = it.sdg("/GLOBAL_CONFIG/API/IOINTERFACES_COUNT")
+    set vrte_apiVolatileTrustedContainersCount = it.sdg("/GLOBAL_CONFIG/API/VOLATILETRUSTEDCONTAINERS_COUNT")
+    set vrte_apiKeyStorageProvidersCount = it.sdg("/GLOBAL_CONFIG/API/KEYSTORAGEPROVIDERS_COUNT")
+    set vrte_apiCryptoX509ImplCount = it.sdg("/GLOBAL_CONFIG/API/CRYPTO_X509IMPL_COUNT")
+    set vrte_apiKeyslotsCount = it.sdg("/GLOBAL_CONFIG/API/KEYSLOTS_COUNT")
 
     // get the COM process via a SDG reference on the CryptoModuleInstantiation
     for p in it.sdgs("COM") {
       comProcesses += p
     }
     
+    for p in it.sdgs("DIA") {
+      diaProcesses += p
+    }
+
     foreach certificateToKeySlotMappings new certificateToKeySlotMapping {
       set cryptoCertificate
       set cryptoKeySlot = cryptoKeySlots[0]
     }
 
     foreach cryptoCertificates new cryptoCertificateRefs {
-      certSlotCount = certSlotCount + 1
       set cryptoCertificate = it
     }
 
     foreach cryptoProviders {
       foreach keySlots {
-      	        do ondemand
+      	do ondemand
       }
     }
 
@@ -338,20 +378,20 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
     set process
     set shortName
     set providerShortName = cryptoProvider.shortName
-    var<string> instanceSpecifier = irefkey(it.process, it.portPrototype)
+    var<string> instanceSpecifier = irefkey(it.portPrototype)
     set mappedInstanceSpecifier = instanceSpecifier
 
     // validate if the instance specifier is not duplicate
-    if "null" == indexof(cp_mappedInstanceSpecifierList, instanceSpecifier) {
-        cp_mappedInstanceSpecifierList += instanceSpecifier
-        cp_mappedProviderList += cryptoProvider.shortName
-        cp_mappingList += it.shortName
-    } else {
-        var<uint> index  = cp_mappedInstanceSpecifierList.indexof(instanceSpecifier)
-        error "TPS_MANI_03262 : Attempt to map RPortPrototype "+quote(it.portPrototype.targetPortPrototype.shortName) + " to Crypto Provider "+quote(cryptoProvider.shortName)+" in "+quote(it.shortName)
-        error "TPS_MANI_03262 : But "+quote(it.portPrototype.targetPortPrototype.shortName) + " is already mapped to Crypto Provider "+quote(cp_mappedProviderList[index])+" in "+quote(cp_mappingList[index])
+      if "null" ==  indexof (cp_mappedInstanceSpecifierList, instanceSpecifier) {
+      cp_mappedInstanceSpecifierList += instanceSpecifier
+      cp_mappedProviderList += cryptoProvider.shortName
+      cp_mappingList += it.shortName
+      } else {
+      var<uint> index  = cp_mappedInstanceSpecifierList.indexof(instanceSpecifier)
+      error "TPS_MANI_03262 : Attempt to map RPortPrototype "+quote(it.portPrototype.targetPortPrototype.shortName) + " to Crypto Provider "+quote(cryptoProvider.shortName)+" in "+quote(it.shortName)
+      error "TPS_MANI_03262 : But "+quote(it.portPrototype.targetPortPrototype.shortName) + " is already mapped to Crypto Provider "+quote(cp_mappedProviderList[index])+" in "+quote(cp_mappingList[index])
     }
- }
+  }
 
   irefentrypoint CryptoProviderToPortPrototypeMapping(Process p, PortPrototypeInExecutableInstanceRef iref) for irefCryptoProviderToPortPrototype {
     set executable_shortName = portPrototype.base.shortName
@@ -367,18 +407,121 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
     set shortName
     set vrte_deploymentDetails = it.sdg("deploymentDetails")
     set vrte_deploymentType = it.sdg("deploymentType")
-    set vrte_CertSlotNum = certSlotCount
     set associatedProvider =  it.sdg("associatedProvider")
+    list<uint> uidsROAccess = []
+    list<uint> uidsRWAccess = []
+	  var<bool> certUsedInThisSwcl = false
 
     referredby CryptoCertificateToPortPrototypeMapping with cryptoCertificate{
       if(! exists(it.process)) {
-				warn " A process is not mapped for the certslot \n" + it.cryptoCertificate.shortName + "\n please map an appropriate process to application certslot. \n this shall be converted to an error soon! "
+			warn " A process is not mapped for the certslot \n" + it.cryptoCertificate.shortName + "\n please map an appropriate process to application certslot. \n this shall be converted to an error soon! "
 			}
-			set mappedInstanceSpecifier = irefkey(it.process, it.portPrototype)
+	  
+	  if(exists(it.process.sdg("uid"))) {
+      	uidsROAccess += it.process.sdg("uid")
+      	
+      	if (it.writeAccess == true){
+      		if(uidsRWAccess.size() == 0){
+      			uidsRWAccess += it.process.sdg("uid")
+      			}
+      		else {
+      			warn " Only one process at a time is allowed to have RW Access. "
+      			}
+      		}
+      }
+      else {
+      	warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+      	}
+	  
+	  // We only want to add the slot + mapping, if it is managed by this SWCL
+      if exists(indexof(currentSwcl.containedProcess, it.process)) {
+      	do ondemand
+      	}
       set  cryptoCertificateHasWriteAccess = it.writeAccess
     }
+
+    referredby CryptoCertificateToCryptoKeySlotMapping with cryptoCertificate{
+      if(! exists(it.cryptoKeySlots)) {
+				warn " A keyslot is not mapped to the certslot \n" + it.cryptoCertificate.shortName + ".\n Please map an appropriate keyslot to application certslot."
+	    }
+	    var<string> privateKeyArPath = ""
+	    foreach keyslot in cryptoKeySlots {
+	      if(enum("PRIVATE-KEY", "CryptoObjectTypeEnum") == keyslot.cryptoObjectType) {
+	        privateKeyArPath = keyslot.arpath()
+        }
+	    }
+	    if (privateKeyArPath != "") {
+	    	// Privatekey instance specifier is the arpath of the privatekeyslot
+		    set mappedPrivateKeyInstanceSpecifier = replaceall(privateKeyArPath + "/", "/", "\\$")
+	    } else {
+	  	  warn "No Private Key mapping found in the CertificateToKeyslotMapping for certificate  \n" + it.cryptoCertificate.shortName
+	    }
+    }
+    
+    referredby ComCertificateToCryptoCertificateMapping with cryptoCertificate {
+    	if(exists(it.category)){			
+			if it.category == "CM"{
+				foreach process in comProcesses {
+					if(exists(process.sdg("uid"))) {
+						uidsROAccess += process.sdg("uid")
+					}
+					else {
+						warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+					}
+	
+					// We only want to add the slot + mapping, if it is used by this SWCL
+					if exists(indexof(currentSwcl.containedProcess, process)) {
+						certUsedInThisSwcl = true
+					}
+				}
+				if certUsedInThisSwcl {
+					do ondemand
+				}			
+			}
+			
+			else if it.category == "DOIP"{
+				foreach process in diaProcesses {
+					if(exists(process.sdg("uid"))) {
+						uidsROAccess += process.sdg("uid")
+					}
+					else {
+						warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+					}
+	
+					// We only want to add the slot + mapping, if it is used by this SWCL
+					if exists(indexof(currentSwcl.containedProcess, process)) {
+						certUsedInThisSwcl = true
+					}
+				}
+				if certUsedInThisSwcl {
+					do ondemand
+				}			
+			}
+			
+			else{
+				warn "The currently set mapping category is not supported, please ensure the mapping is set to either 'CM' for COM processes or 'DOIP' for DIA processes."
+			}
+		}
+		else{
+			warn "Category does not exist for given Certificate Mapping, please ensure the mapping is set to either 'CM' for COM processes or 'DOIP' for DIA processes."
+		}
+	}
+    
   }
 
+  ondemand CryptoCertificateToPortPrototypeMapping {
+    var<string> iSpec = irefkey(it.portPrototype)
+      new CertSlotISpecs {
+        set instanceSpecifier = iSpec
+        set certSlotARPath = cryptoCertificate.arpath()
+      }
+  }
+  
+  ondemand ComCertificateToCryptoCertificateMapping new CertSlotISpecs {
+  	set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
+    set certSlotARPath = cryptoCertificate.arpath()
+  }
+  
   ondemand CryptoCertificateInterface new CryptoCertificateInterface {
     set isPrivate
     set writeAccess
@@ -405,6 +548,7 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 
   ondemand CryptoProvider new CryptoProvider {
    set shortName
+   set vrte_ipcTimeoutValue = it.sdg("/CONFIG/IPC_TIMEOUT_VALUE")
   }
 
   ondemand CryptoProviderInterface new CryptoProviderInterface {
@@ -428,11 +572,13 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
   validate Referrable with "com.bosch.vrte.adaptive.constraints.crypto" {
     do check(it)
   }
-    
-    ondemand CryptoKeySlot {
+
+  ondemand CryptoKeySlot {
+    // uidRWAccess is initialized to 0, if there is no KeySlotToPortPrototypeMapping configured for a KeySlot uidRWAccess will be 0
 		var<uint> uidRWAccess = 0
 		list<uint> uidsROAccess = []
 		var<bool> slotUsedInThisSwcl = false
+		var<string> cryptoProviderName = ""
 
 		referredby CryptoKeySlotToPortPrototypeMapping with keySlot {
 			if(! exists(it.process)) {
@@ -440,18 +586,25 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 			}
 
 			if(exists(it.process.sdg("uid"))) {
-				uidRWAccess = it.process.sdg("uid")
 
 				// validate if the instance specifier is not duplicate
 				if "null" == indexof(cp_KeySlotValidationList, keySlot.arpath()) {
 					cp_KeySlotValidationList += keySlot.arpath()
-				}
-				else {
-
-					warn "CryptoKeySlot " + quote(keySlot.shortName) + "Mapped in " + quote(it.shortName) + " is already mapped to an Application "
-					warn "It is against the AUTOSAR recommendations to map more than one Application process to a single keyslot, only one application Process shall be considered and may result in unintended behavior "
-					warn "Please correct the mapping! "
-
+          // There shall be only one uidRWAccess for a KeySlot and this is added to a global list
+          cp_uidRWAccessList += it.process.sdg("uid")
+        }
+				else 
+        {
+          // Overall across all the SWCLs there shall be only one KeySlotToPortPrototypeMapping for a KeySlot.
+          // So for a KeySlot there shall be only one uidRWAccess. 
+          // if a different uidRWAccess is configured for a KeySlot this shall be reported to user as a warning/error.
+          var<uint> index1 = cp_KeySlotValidationList.indexof(keySlot.arpath())
+          if(cp_uidRWAccessList[index1] != it.process.sdg("uid"))
+          {
+            warn "CryptoKeySlot " + quote(keySlot.shortName) + "Mapped in " + quote(it.shortName) + " is already mapped to an Application "
+            warn "It is against the AUTOSAR recommendations to map more than one Application process to a single keyslot, only one application Process shall be considered and may result in unintended behavior "
+            warn "Please correct the mapping! "
+          }
 				}
 			}
 			else {
@@ -465,22 +618,81 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 		}
 
 		referredby ComSecOcToCryptoKeySlotMapping with cryptoKeySlot {
-			foreach process in comProcesses {
-				if(exists(process.sdg("uid"))) {
-					uidsROAccess += process.sdg("uid")
+			if (cryptoKeySlot.slotType == enum("MACHINE", "CryptoKeySlotTypeEnum")){
+				foreach process in comProcesses {
+					if(exists(process.sdg("uid"))) {
+						uidsROAccess += process.sdg("uid")
+					}
+					else {
+						warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+					}
+	
+					// We only want to add the slot + mapping, if it is used by this SWCL
+					if exists(indexof(currentSwcl.containedProcess, process)) {
+						slotUsedInThisSwcl = true
+					}
 				}
-				else {
-					warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
-				}
-
-				// We only want to add the slot + mapping, if it is used by this SWCL
-				if exists(indexof(currentSwcl.containedProcess, process)) {
-					slotUsedInThisSwcl = true
+	
+				if slotUsedInThisSwcl {
+					do ondemand
 				}
 			}
-
-			if slotUsedInThisSwcl {
-				do ondemand
+			else{
+				warn "Configured KeySlot has to be of of machine type."
+			}
+		
+		}
+		
+		referredby ComKeyToCryptoKeySlotMapping with keySlot {
+			if (keySlot.slotType == enum("MACHINE", "CryptoKeySlotTypeEnum")){
+				if(exists(it.category)){
+					if it.category == "CM"{
+						foreach process in comProcesses {
+							if(exists(process.sdg("uid"))) {
+								uidsROAccess += process.sdg("uid")
+							}
+							else {
+								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+							}
+			
+							// We only want to add the slot + mapping, if it is used by this SWCL
+							if exists(indexof(currentSwcl.containedProcess, process)) {
+								slotUsedInThisSwcl = true
+							}
+						}
+						if slotUsedInThisSwcl {
+							do ondemand
+						}			
+					}
+					
+					else if it.category == "DOIP"{
+						foreach process in diaProcesses {
+							if(exists(process.sdg("uid"))) {
+								uidsROAccess += process.sdg("uid")
+							}
+							else {
+								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+							}
+			
+							// We only want to add the slot + mapping, if it is used by this SWCL
+							if exists(indexof(currentSwcl.containedProcess, process)) {
+								slotUsedInThisSwcl = true
+							}
+						}
+						if slotUsedInThisSwcl {
+							do ondemand
+						}			
+					}
+					else{
+						warn "The currently set mapping category is not supported, please ensure the mapping is set to either 'CM' for COM processes or 'DOIP' for DIA processes."
+					}
+				}
+				else{
+					warn "Category does not exist for given KeySlot Mapping, please ensure the mapping is set to either 'CM' for COM processes or 'DOIP' for DIA processes."
+					}
+				}
+			else{
+				warn "Configured KeySlot has to be of of machine type."
 			}
 		}
 
@@ -498,31 +710,38 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 							slotUsedInThisSwcl = false
 							if exists(indexof(currentSwcl.containedProcess, process)) {
 								slotUsedInThisSwcl = true
-								if(exists(process.sdg("uid"))) {
-									uidsROAccess += process.sdg("uid")
-								}
-								else {
-									warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
-								}
+
+							}
+
+							if(exists(process.sdg("uid"))) {
+								uidsROAccess += process.sdg("uid")
+							}
+							else {
+								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
 							}
 						}
 					}
 				}
 
 				is PersistencyKeyValuePair {
+
 					referredby PersistencyKeyValueStorage with keyValuePairs {
+
 						referredby PersistencyPortPrototypeToKeyValueStorageMapping with keyValueStorage {
+
 							// We only want to add the slot + mapping, if it is used by this SWCL
 							// reset for each element
 							slotUsedInThisSwcl = false
 							if exists(indexof(currentSwcl.containedProcess, process)) {
 								slotUsedInThisSwcl = true
-								if(exists(process.sdg("uid"))) {
-									uidsROAccess += process.sdg("uid")
-								}
-								else {
-									warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
-								}
+
+							}
+
+							if(exists(process.sdg("uid"))) {
+								uidsROAccess += process.sdg("uid")
+							}
+							else {
+								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
 							}
 						}
 					}
@@ -543,12 +762,14 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 						slotUsedInThisSwcl = false
 						if exists(indexof(currentSwcl.containedProcess, process)) {
 							slotUsedInThisSwcl = true
-							if(exists(process.sdg("uid"))) {
-								uidsROAccess += process.sdg("uid")
-							}
-							else {
-								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
-							}
+
+						}
+
+						if(exists(process.sdg("uid"))) {
+							uidsROAccess += process.sdg("uid")
+						}
+						else {
+							warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
 						}
 					}
 				}
@@ -560,12 +781,13 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 						slotUsedInThisSwcl = false
 						if exists(indexof(currentSwcl.containedProcess, process)) {
 							slotUsedInThisSwcl = true
-							if(exists(process.sdg("uid"))) {
-								uidsROAccess += process.sdg("uid")
-							}
-							else {
-								warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
-							}
+
+						}
+						if(exists(process.sdg("uid"))) {
+							uidsROAccess += process.sdg("uid")
+						}
+						else {
+							warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
 						}
 					}
 				}
@@ -573,6 +795,103 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 			if slotUsedInThisSwcl {
 				do ondemand
 			}
+		}
+
+		referredby CryptoCertificateToCryptoKeySlotMapping with  cryptoKeySlots {
+			var<bool> usedinSWCL = false
+	      if(! exists(it.cryptoCertificate)) {
+				warn " A Certificate is not mapped for the keyslot \n" + it.cryptoKeySlots[0].shortName + ".\n Please map an appropriate certificate to keyslot."
+		  }
+
+		  // We identify the private key associated with the certificate
+		  var<string> privateKeyArPath = ""
+		  foreach keyslot in cryptoKeySlots {
+		    if(enum("PRIVATE-KEY", "CryptoObjectTypeEnum") == keyslot.cryptoObjectType) {
+		      privateKeyArPath = keyslot.arpath()
+            }
+		  }
+
+		  // We additionally define instance specifier only for the private key
+		  if (privateKeyArPath != "") {
+			  on cryptoCertificate {
+			  	referredby CryptoCertificateToPortPrototypeMapping with cryptoCertificate {
+			  		if(! exists(it.process)) {
+						  warn " A process is not mapped for the certificate \n" + it.cryptoCertificate.shortName + "\n please map an appropriate process to application certificate. \n this shall be converted to an error soon! "
+					  }
+            else {
+		            if(exists(it.process.sdg("uid"))) {
+		              uidsROAccess += it.process.sdg("uid")
+
+		            }
+		            else {
+		              warn "please set a valid UID for the process  \n" + it.process.shortName + "\n this shall be converted to an error soon! "
+		            }
+                
+              if exists(indexof(currentSwcl.containedProcess, it.process)){
+                usedinSWCL = true
+              }
+			  	  }
+          }
+			  	referredby ComCertificateToCryptoCertificateMapping with cryptoCertificate {
+			  		if(exists(it.category)){			
+						if it.category == "CM"{
+							foreach process in comProcesses {
+								if(exists(process.sdg("uid"))) {
+									uidsROAccess += process.sdg("uid")
+								}
+								else {
+									warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+								}
+				
+								// We only want to add the slot + mapping, if it is used by this SWCL
+								if exists(indexof(currentSwcl.containedProcess, process)) {
+									usedinSWCL = true
+								}
+							}	
+						}
+						else if it.category == "DOIP"{
+							foreach process in diaProcesses {
+								if(exists(process.sdg("uid"))) {
+									uidsROAccess += process.sdg("uid")
+								}
+								else {
+									warn "please set a valid UID for the process  \n" + process.shortName + "\n this shall be converted to an error soon! "
+								}
+								// We only want to add the slot + mapping, if it is used by this SWCL
+								if exists(indexof(currentSwcl.containedProcess, process)) {
+									usedinSWCL = true
+								}			
+							}
+						}
+					}
+			 	}
+			 	// We only want to add the slot + mapping, if it is managed by this SWCL
+	            if usedinSWCL {
+	            	var<string> iSpec = replaceall(privateKeyArPath + "/", "/", "\\$")
+	            	// validate if the instance specifier is not duplicate
+					if "null" == indexof(cp_mappedPrivateKeyInstanceSpecifierLists, iSpec) {
+						cp_mappedPrivateKeyInstanceSpecifierLists += iSpec
+						new KeySlotISpecs{
+							  set keySlotARPath = privateKeyArPath
+							  // Process name for the Process which maps the associated certificate is identified to create the instance specifier
+							  set instanceSpecifier = iSpec
+						}
+					}
+					else {
+						print "iSpec already existing for the private key"
+					}
+	            }
+		  	}
+	  	}
+		else
+		  {
+		  	 warn "No Private Key mapping found in the CertificateToKeyslotMapping for certificate  \n" + it.cryptoCertificate.shortName
+		  }
+	  }
+
+	  // Associated crypto provider is identified if the keyslot is aggregated under a provider
+	  referredby CryptoProvider with keySlots {
+			cryptoProviderName = it.shortName
 		}
 
 		uidsROAccess = unique(uidsROAccess)
@@ -593,12 +912,19 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 			set shortName
 			set slotCapacity
 			set slotType
-			set associatedProvider = it.parent().shortName
+			set associatedProvider = cryptoProviderName
 			foreach allowedUsage in keySlotContentAllowedUsages new keySlotContentAllowedUsage {
 				set cryptoAllowedKeyslotUsage = allowedUsage.allowedKeyslotUsage
 			}
-
-			set rw_uid = uidRWAccess
+      
+      // There shall be only one KeySlotToPortPrototypeMapping configured for a KeySlot, this is obtained from cp_KeySlotValidationList
+      // if there is no KeySlotToPortPrototypeMapping configured for a KeySlot, uidRWAccess will be 0
+      var<uint> index2 = cp_KeySlotValidationList.indexof(arpath())
+      if(index2 != null)
+      {
+        uidRWAccess = cp_uidRWAccessList[index2]
+      }
+      set rw_uid = uidRWAccess
 			for uidROAccess in uidsROAccess {
 				new ro_uids {
 					set ro_uid = uidROAccess
@@ -606,8 +932,8 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 			}
 		}
 	}
-    
-    ondemand CryptoKeySlotToPortPrototypeMapping {
+
+  ondemand CryptoKeySlotToPortPrototypeMapping {
 		new CryptoKeySlotToPortPrototypeMapping {
 			set cryptoKeySlot = keySlot
 			set iref = it.iref(it.process, it.portPrototype)
@@ -615,26 +941,36 @@ entrypoint CryptoCertificateToPortPrototypeMapping new CryptoCertificateToPortPr
 			set shortName
 		}
 		new KeySlotISpecs {
-      set instanceSpecifier = irefkey(process, it.portPrototype)
+      set instanceSpecifier = irefkey(it.portPrototype)
       set keySlotARPath = keySlot.arpath()
 		}
 	}
-    
-    ondemand ComSecOcToCryptoKeySlotMapping new KeySlotISpecs {
-      // Actually we should probably do the reverse ? -> replace the $ in the ISpecs with / (currently we do this during runtime)
-      // Double escape \ - even the replacement string seems to be a regex
-      // Some workaround, since the in code logic, will expect a trailing "/", which it will remove
-      set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
-      set keySlotARPath = cryptoKeySlot.arpath()
-    }
-    
-      ondemand PersistencyDeploymentToCryptoKeySlotMapping new KeySlotISpecs {
-      set keySlotARPath = cryptoKeySlot.arpath()
-      set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
-    }
-    
-      ondemand PersistencyDeploymentElementToCryptoKeySlotMapping new KeySlotISpecs {
-      set keySlotARPath = cryptoKeySlot.arpath()
-      set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
-    }
+
+  ondemand ComSecOcToCryptoKeySlotMapping new KeySlotISpecs {
+    // Actually we should probably do the reverse ? -> replace the $ in the ISpecs with / (currently we do this during runtime)
+    // Double escape \ - even the replacement string seems to be a regex
+    // Some workaround, since the in code logic, will expect a trailing "/", which it will remove
+    set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
+    set keySlotARPath = cryptoKeySlot.arpath()
+  }
+  
+  ondemand ComKeyToCryptoKeySlotMapping new KeySlotISpecs {
+    // Actually we should probably do the reverse ? -> replace the $ in the ISpecs with / (currently we do this during runtime)
+    // Double escape \ - even the replacement string seems to be a regex
+    // Some workaround, since the in code logic, will expect a trailing "/", which it will remove
+    set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
+    set keySlotARPath = keySlot.arpath()
+  }
+
+    ondemand PersistencyDeploymentToCryptoKeySlotMapping new KeySlotISpecs {
+    set keySlotARPath = cryptoKeySlot.arpath()
+    set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
+  }
+
+    ondemand PersistencyDeploymentElementToCryptoKeySlotMapping new KeySlotISpecs {
+    set keySlotARPath = cryptoKeySlot.arpath()
+    set instanceSpecifier = replaceall(arpath() + "/", "/", "\\$")
+  }
+
+
 }

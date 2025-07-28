@@ -9,7 +9,7 @@
  * prosecuted under federal law. Its content is company confidential.
  *==============================================================================
  */
-structure(STR, 8.0,"draft") {
+structure(STR, 11.2) {
     container<Process> Process(3)
     container<PersistencyKeyValueStorageInterface> PersistencyKeyValueStorageInterface(4)
     container<PersistencyFileStorageInterface> PersistencyFileStorageInterface(5)
@@ -75,12 +75,17 @@ structure(STR, 8.0,"draft") {
         /* Storage location (path) for the Key Value storage. / Type=string. */
         string uri(4)
         /* Size of memory pool for Key-Value Storage. (Not used) / Type=uint, dimension=kByte */
-        uint vrte_kvsMemSize(5)
+        uint32 memoryPoolSize(5)
         /* value pattern: {majorVersion}.{minorVersion}.{patchVersion}{separator and additional labels} */
         string version(6)
         container<PersistencyKeyValuePair> keyValuePair(0)
         /* envelope: PersistencyRedundancyCrc + PersistencyRedundancyMOutOfN */
         container<PersistencyRedundancyHandling> redundancyHandling(1,NOSORT)
+        string encryptionKeySlot(21)
+        string encryptionAlgId(22)
+        string verificationKeySlot(23)
+        string verificationAlgId(24)
+        string verificationHash(25)
     }
 
     node PersistencyKeyValuePair(SHORTNAME, 41) {
@@ -95,13 +100,16 @@ structure(STR, 8.0,"draft") {
         string initValue_numerical(6)
         string initValue_text(7)
         container<PersistencyKeyInitValueElement> initValue_array(0,NOSORT)
+        string encryptionKeySlot(21)
+        string encryptionAlgId(22)
+        string verificationKeySlot(23)
+        string verificationAlgId(24)
+        string verificationHash(25)
     }
 
     node PersistencyRedundancyHandling(INDEX, 42) {
         /* Algorithm that is used to calculate the CRC/Hash. */
         string crc_algorithmFamily(0)
-        /* Length of the algorithm that is used to calculate the CRC/Hash. / Type: uint, Dimension: bit */
-        uint crc_length(1)
         /* Count of identical redundunt copies required for recovery. / Type: uint */
         uint mn_m(2)
         /* Total count of redundant copies / Type: uint */
@@ -173,6 +181,12 @@ structure(STR, 8.0,"draft") {
         container<PersistencyFile> file(0)
         /* envelope: PersistencyRedundancyCrc + PersistencyRedundancyMOutOfN */
         container<PersistencyRedundancyHandling> redundancyHandling(1,NOSORT)
+        uint32 concurrentOpenFileLimit(7)
+        string encryptionKeySlot(21)
+        string encryptionAlgId(22)
+        string verificationKeySlot(23)
+        string verificationAlgId(24)
+        string verificationHash(25)
     }
 
     node PersistencyFile(SHORTNAME, 51) {
@@ -183,6 +197,11 @@ structure(STR, 8.0,"draft") {
         string fileName(2)
         /* literal as string */
         enum<PersistencyElementLevelUpdateStrategyEnum> updateStrategy(3)
+        string encryptionKeySlot(21)
+        string encryptionAlgId(22)
+        string verificationKeySlot(23)
+        string verificationAlgId(24)
+        string verificationHash(25)
     }
 
     node PersistencyPortPrototypeToFileStorageMapping(ARPATH, 55) {
@@ -252,7 +271,7 @@ structure(STR, 8.0,"draft") {
     }
 }
 
-transform(STR, 8.0) {
+transform(STR, 11.2) {
     rootentrypoint SoftwareCluster as swcl {
         foreach p in containedProcess {
             file filename(swcl,p) {
@@ -267,10 +286,6 @@ transform(STR, 8.0) {
     rootentrypoint PersistencyFileStorage {}
     rootentrypoint PersistencyKeyValueStorageInterface {}
     rootentrypoint PersistencyKeyValueStorage {}
-
-
-
-
 
     entrypoint PersistencyPortPrototypeToFileStorageMapping new PersistencyPortPrototypeToFileStorageMapping {
         set shortName
@@ -303,16 +318,53 @@ transform(STR, 8.0) {
         set updateStrategy
         set uri
         set version
+        set concurrentOpenFileLimit = sdg(it, "FileStorageOpenFiles")?:0
 
         var retval = validateUriString(uri)
 
         foreach files new file {
+            referredby PersistencyDeploymentElementToCryptoKeySlotMapping with persistencyDeploymentElement do entrypoint
             set shortName
             set fileName
             set contentUri
             set updateStrategy
 
-            var retval = validateUriString(contentUri)
+            if (contentUri != null) {
+                var retval = validateUriString(contentUri)
+            }
+
+            var<string> verification_key_slot = null
+            var<string> verification_hash = null
+            var<string> verification_alg_id = null
+
+            var<string> encryption_key_slot = null
+            var<string> encryption_alg_id = null
+
+            var<CryptoKeySlotUsageEnum> key_slot_usage = null
+
+            referredby PersistencyDeploymentElementToCryptoKeySlotMapping with persistencyDeploymentElement{
+                key_slot_usage = keySlotUsage
+                if key_slot_usage != null {
+                    if key_slot_usage == enum("verification", "CryptoKeySlotUsageEnum"){
+                        verification_alg_id = sdg(it, "CryptoAlgId")?:null
+                        var _ = emitWarningCryptoUsage("Verification", "persistency element", verification_alg_id)
+                        verification_key_slot = it.arpath()
+                        verification_hash = verificationHash
+                    }
+                    if key_slot_usage == enum("encryption", "CryptoKeySlotUsageEnum")
+                    {
+                        encryption_alg_id = sdg(it, "CryptoAlgId")?:null
+                        var _ = emitWarningCryptoUsage("Encryption", "persistency element", encryption_alg_id)
+                        encryption_key_slot = it.arpath()
+                    }
+                }
+            }
+            set encryptionKeySlot = encryption_key_slot
+            set encryptionAlgId = encryption_alg_id
+
+            set verificationKeySlot = verification_key_slot
+            set verificationAlgId = verification_alg_id
+            set verificationHash = verification_hash
         }
 
         foreach redundancyHandlings new redundancyHandling {
@@ -322,11 +374,43 @@ transform(STR, 8.0) {
                 set mn_m = m
                 set mn_n = n
             }
-            is PersistencyRedundancyCrc{
+            is PersistencyRedundancyCrc {
                 set crc_algorithmFamily = algorithmFamily
-                set crc_length = length
             }
         }
+
+        var<string> verification_key_slot = null
+        var<string> verification_hash = null
+        var<string> verification_alg_id = null
+
+        var<string> encryption_key_slot = null
+        var<string> encryption_alg_id = null
+
+        var<CryptoKeySlotUsageEnum> key_slot_usage = null
+
+    	referredby PersistencyDeploymentToCryptoKeySlotMapping with persistencyDeployment{
+            key_slot_usage = keySlotUsage
+            if key_slot_usage != null {
+                if key_slot_usage == enum("verification", "CryptoKeySlotUsageEnum"){
+                    verification_alg_id = sdg(it, "CryptoAlgId")?:null
+                    var _ = emitWarningCryptoUsage("Verification", "persistency storage", verification_alg_id)
+                    verification_key_slot = it.arpath()
+                    verification_hash = verificationHash
+                }
+                if key_slot_usage == enum("encryption", "CryptoKeySlotUsageEnum")
+                {
+                    encryption_alg_id = sdg(it, "CryptoAlgId")?:null
+                    var _ = emitWarningCryptoUsage("Encryption", "persistency storage", encryption_alg_id)
+                    encryption_key_slot = it.arpath()
+                }
+            }
+        }
+
+        set encryptionKeySlot = encryption_key_slot
+        set encryptionAlgId = encryption_alg_id
+        set verificationKeySlot = verification_key_slot
+        set verificationAlgId = verification_alg_id
+        set verificationHash = verification_hash
     }
 
     ondemand PersistencyKeyValueStorageInterface new PersistencyKeyValueStorageInterface {
@@ -338,8 +422,14 @@ transform(STR, 8.0) {
             set shortName
             set updateStrategy
             on type {
-                set typeKind = type(it)
-                set typeName = it.shortName
+                if (isEnumDataType(it)) {
+                    set typeName = "enum"
+                    set typeKind = it.category
+                } else {
+                    var t = baseType(it)
+                    set typeKind = t.category
+                    set typeName = t.shortName
+                }
             }
         }
     }
@@ -357,7 +447,9 @@ transform(STR, 8.0) {
             set fileName
             set updateStrategy
 
-            var retval = validateUriString(contentUri)
+            if (contentUri != null) {
+                var retval = validateUriString(contentUri)
+            }
         }
     }
 
@@ -367,7 +459,7 @@ transform(STR, 8.0) {
         set minimumSustainedSize = minimumSustainedSize
         set updateStrategy
         set uri
-        set vrte_kvsMemSize = it.sdg("kvsMemSize")
+        set memoryPoolSize = sdg(it, "KeyValueStorageMemorySpace")?:0
         set version
 
         var retval = validateUriString(uri)
@@ -379,18 +471,17 @@ transform(STR, 8.0) {
                 set mn_m = m
                 set mn_n = n
             }
-            is PersistencyRedundancyCrc{
+            is PersistencyRedundancyCrc {
                 set crc_algorithmFamily = algorithmFamily
-                set crc_length = length
             }
         }
-
         foreach keyValuePairs new keyValuePair {
             set shortName
             set updateStrategy
             on initValue {
-                set initValue_kind = type(it)
-                set initValue_name = it.shortLabel
+                var t = baseType(it)
+                set initValue_kind = type(t)
+                set initValue_name = t.shortLabel
                 is TextValueSpecification {
                     set initValue_text = value
                 }
@@ -399,23 +490,96 @@ transform(STR, 8.0) {
                 }
                 is ArrayValueSpecification  {
                     foreach elements new initValue_array {
-                        set value_kind = type(it)
                         is TextValueSpecification {
+                            set value_kind = type(it)
                             set value_name = it.shortLabel
                             set value_text = value
                         }
                         is NumericalValueSpecification {
-                            set value_name = it.shortLabel
+                            var t = baseType(it)
+                            set value_kind = type(t)
+                            set value_name = t.shortLabel
                             set value_numerical = value
                         }
                     }
                 }
             }
             on valueDataType {
-                set initValue_typeName = it.shortName
-                set initValue_typeKind = type(it)
+                if (isEnumDataType(it)) {
+                    set initValue_typeKind = it.category
+                    set initValue_typeName = "enum"
+                } else {
+                    var t = baseType(it)
+                    set initValue_typeKind = t.category
+                    set initValue_typeName = t.shortName
+                }
+
+            }
+            var<string> verification_key_slot = null
+            var<string> verification_hash = null
+            var<string> verification_alg_id = null
+
+            var<string> encryption_key_slot = null
+            var<string> encryption_alg_id = null
+
+            var<CryptoKeySlotUsageEnum> key_slot_usage = null
+
+            referredby PersistencyDeploymentElementToCryptoKeySlotMapping with persistencyDeploymentElement{
+                key_slot_usage = keySlotUsage
+                if key_slot_usage != null {
+                    if key_slot_usage == enum("verification", "CryptoKeySlotUsageEnum"){
+                        verification_alg_id = sdg(it, "CryptoAlgId")?:null
+                        var _ = emitWarningCryptoUsage("Verification", "persistency element", verification_alg_id)
+                        verification_key_slot = it.arpath()
+                        verification_hash = verificationHash
+                    }
+                    if key_slot_usage == enum("encryption", "CryptoKeySlotUsageEnum")
+                    {
+                        encryption_alg_id = sdg(it, "CryptoAlgId")?:null
+                        var _ = emitWarningCryptoUsage("Encryption", "persistency element", encryption_alg_id)
+                        encryption_key_slot = it.arpath()
+                    }
+                }
+            }
+            set encryptionKeySlot = encryption_key_slot
+            set encryptionAlgId = encryption_alg_id
+
+            set verificationKeySlot = verification_key_slot
+            set verificationAlgId = verification_alg_id
+            set verificationHash = verification_hash
+        }
+
+        var<string> verification_key_slot = null
+        var<string> verification_hash = null
+        var<string> verification_alg_id = null
+
+        var<string> encryption_key_slot = null
+        var<string> encryption_alg_id = null
+
+        var<CryptoKeySlotUsageEnum> key_slot_usage = null
+
+    	referredby PersistencyDeploymentToCryptoKeySlotMapping with persistencyDeployment{
+            key_slot_usage = keySlotUsage
+            if key_slot_usage != null {
+                if key_slot_usage == enum("verification", "CryptoKeySlotUsageEnum"){
+                    verification_alg_id = sdg(it, "CryptoAlgId")?:null
+                    var _ = emitWarningCryptoUsage("Verification", "persistency storage", verification_alg_id)
+                    verification_key_slot = it.arpath()
+                    verification_hash = verificationHash
+                }
+                if key_slot_usage == enum("encryption", "CryptoKeySlotUsageEnum")
+                {
+                    encryption_alg_id = sdg(it, "CryptoAlgId")?:null
+                    var _ = emitWarningCryptoUsage("Encryption", "persistency storage", encryption_alg_id)
+                    encryption_key_slot = it.arpath()
+                }
             }
         }
+        set encryptionKeySlot = encryption_key_slot
+        set encryptionAlgId = encryption_alg_id
+        set verificationKeySlot = verification_key_slot
+        set verificationAlgId = verification_alg_id
+        set verificationHash = verification_hash
     }
 
     irefentrypoint PersistencyPortPrototypeToFileStorageMapping(Process p, PortPrototypeInExecutableInstanceRef iref) for IREF4FileStoragePortPrototype {
@@ -521,7 +685,6 @@ transform(STR, 8.0) {
                 }
             }
         }
-
         is PPortPrototype on providedInterface {
             set interface_name = it.shortName
             is PersistencyKeyValueStorageInterface {
@@ -540,12 +703,26 @@ transform(STR, 8.0) {
                 set interface_keyValue = it
             }
         }
-
     }
 
+    function isEnumDataType(StdCppImplementationDataType dataType) : bool {
+        if (dataType.category != "TYPE_REFERENCE") {
+            return false
+        }
 
+        on dataType {
+            on swDataDefProps {
+                foreach swDataDefPropsVariants on compuMethod {
 
-
+                    // enum is mapping, so it has a text table compuMethod
+                    if (category == "TEXTTABLE") {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
+    }
 
     function validateUriString(string uriString) : bool {
         var path = ""
@@ -590,5 +767,19 @@ transform(STR, 8.0) {
 
     validate Referrable with "com.bosch.vrte.adaptive.str.ecucfg.constraint" {
         do check(it)
+    }
+
+    function emitWarningCryptoUsage(string usage, string type, string alg_id): bool {
+        if (alg_id == null)
+        {
+            warn usage + " has been configured on a " + type + ", but no additional CrypotAlgId SDG has been set. " + usage + " will not be performed."
+        }
+    }
+
+    function baseType(CppImplementationDataType dt) : CppImplementationDataType {
+        if (dt.category == "TYPE_REFERENCE") {
+            return baseType(dt.typeReference)
+        }
+        return dt
     }
 }

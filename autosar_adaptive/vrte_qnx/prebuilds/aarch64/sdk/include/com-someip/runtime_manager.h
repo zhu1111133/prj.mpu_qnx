@@ -50,12 +50,6 @@ public:
     std::shared_ptr<application> create_application(const ara::core::String& apl_name = "");
 
     /**
-     * \brief Creates SOME/IP message
-     * \return SOME/IP message
-     */
-    static std::shared_ptr<message> create_message();
-
-    /**
      * \brief Deletes SOMEI/IP application
      * \param[in] apl_name Application name
      */
@@ -63,9 +57,7 @@ public:
 
 private:
     bool m_cfg_loaded = false;
-    std::map<ara::core::String, std::shared_ptr<application>> m_apl_map{};
-
-    mutable std::mutex m_apl_map_mutex{};
+    std::shared_ptr<application> m_apl_impl{nullptr};
 };
 
 } // namespace someip

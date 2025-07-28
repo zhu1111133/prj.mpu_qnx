@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -18,9 +18,9 @@
 #include "pipc/Config.hpp"
 #include "pipc/network/NodeId.hpp"
 #include "pipc/sd/ServerMsg.hpp"
+#include "pipc/utils/ListenerThread.hpp"
 #include "pipc/utils/Registry.hpp"
-#include "SdThreadPool.hpp"
-#include "ListenerThread.hpp"
+#include "pipc/utils/ThreadPool.hpp"
 
 namespace pipc
 {
@@ -35,7 +35,7 @@ class ProcConnectionRegistry : public utils::Registry<ProcSocketId, ProcConnecti
 {
 public:
     using ConnectionMode = pimp::ConnectionMode;
-    using Listener = ProcConnectionListener<transport::MsgDispatcher>;
+    using Listener       = network::ConnectionListener<transport::MsgDispatcher>;
 
     /**
      * @brief Adds a new connection to the registry.
@@ -64,24 +64,21 @@ public:
                 == ReturnCode::kOk)
             {
                 connectionEntry->socket.setPeerUID(connectionInfo.peerUID);
-                connectionEntry->listener.init();
-                auto command = ListenerThread::Command::create<decltype(&Listener::Listen), &Listener::Listen>(connectionEntry->listener);
-                return threadPool_.assignThreadToExecute(command);
+                return startEntryListener(*connectionEntry);
             }
             else
             {
                 // Remove the last element because connect was not successful
-                // clang-format off
                 // coverity[autosar_cpp14_a4_7_1_violation:FALSE] The size_ is already incremented within get(), so it will never be 0.
                 size_--;
-                // clang-format on
             }
         }
         else
         {
+            // Try reconnect
             if (connectionEntry->socket.getConnectionMode() == connectionInfo.connectionMode)
             {
-                return true;
+                return startEntryListener(*connectionEntry);
             }
             else
             {
@@ -90,6 +87,25 @@ public:
             }
         }
         return false;
+    }
+
+    /**
+     * @brief Decrease the number of running listener threads.
+     *
+     */
+    void decreaseRunningThreadCnt()
+    {
+        // coverity[autosar_cpp14_a4_7_1_violation] The decrease will never happen when no threads are run. If there is one, then the decrement won't wrap.
+        runningThreadCnt_--;
+    }
+
+    /**
+     * @brief Getter for the number of running proc listener threads.
+     *
+     */
+    size_t getRunningThreadCnt() const
+    {
+        return runningThreadCnt_;
     }
 
     /**
@@ -104,8 +120,36 @@ public:
     }
 
 private:
+    /**
+     * @brief Initialize the proc listener and assign to thread pool.
+     *
+     */
+    // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used by addConnection().
+    bool startEntryListener(ProcConnectionEntry& connectionEntry)
+    {
+        connectionEntry.listener.init();
+        auto command = utils::ListenerThread::ListenerCommand::create<decltype(&Listener::Listen), &Listener::Listen>(
+            connectionEntry.listener);
+        bool res = threadPool_.assignThreadToExecute(command);
+        if (res)
+        {
+            // coverity[autosar_cpp14_a4_7_1_violation] The increase will never happen when no threads are run. If there is one, then the increment won't wrap.
+            runningThreadCnt_++;
+        }
+        return res;
+    }
+
     /** @brief Listener threads pool. */
-    SdThreadPool<PIPC_MAX_PROC_CONNECTIONS> threadPool_{};
+    utils::ThreadPool<PIPC_MAX_PROC_CONNECTIONS> threadPool_{};
+
+    /**
+     * @brief Counter for how many ListenerThreads are in running state from the registry.
+     *
+     * @remark
+     * Not atomic since sd operations on registry are done on the same thread,
+     * with the exception of threadSync() where a mutex is used.
+     */
+    size_t runningThreadCnt_{0U};
 };
 
 } // namespace sd

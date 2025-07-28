@@ -26,8 +26,8 @@ template<typename TMethodQueue, typename TOutput, typename... TArgs>
 class MethodServer : public MethodServerBase<TOutput>, public ara::com::ISkeletonMethod<TOutput, TArgs...>
 {
 private:
-    using BaseClass    = MethodServerBase<TOutput>;
-    using PipcServer   = typename BaseClass::PipcServer;
+    using BaseClass  = MethodServerBase<TOutput>;
+    using PipcServer = typename BaseClass::PipcServer;
 
 public:
     /** \brief Declarations for readability and forwarding to derived classes */

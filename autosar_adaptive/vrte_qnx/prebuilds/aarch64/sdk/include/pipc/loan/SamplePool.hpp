@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -130,10 +130,8 @@ public:
     /** @brief Create the SamplePool in shmem. */
     void create(mode_t mode)
     {
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
         auto ret = sampleStorage_.create(psx::GetOflag<T>(), mode, stride_ * sampleSlots_);
-        // clang-format on
         if (ret == ReturnCode::kOk)
         {
             for (SampleId i = 0U; i < sampleSlots_; i++)
@@ -152,17 +150,14 @@ public:
     /** @brief Open an existing SamplePool in shmem. */
     void open()
     {
-        PIPC_LOG_VERBOSE() << "Opening sample pool at path" << sampleStorage_.getName()
-                           << ", size "
-                           // clang-format off
-        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
-                           << stride_ * sampleSlots_ ;
-        // clang-format on
+        PIPC_LOG_VERBOSE()
+            << "Opening sample pool at path" << sampleStorage_.getName()
+            << ", size "
+            // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
+            << stride_ * sampleSlots_;
 
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
         auto ret = sampleStorage_.open(psx::GetOflag<T>(), stride_ * sampleSlots_);
-        // clang-format on
         if (ret == ReturnCode::kOk)
         {
             for (SampleId i = 0U; i < sampleSlots_; i++)
@@ -195,12 +190,10 @@ public:
             memory at which the sample to be accessed is stored. The variable stride_ contains the "aligned" size of the
             type T. The correct alignment is calculated in the method adjustStride(), whereby no errors occur.
             */
-            // clang-format off
-            /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "A newly calculated sample address can be accessed as type T. See rationale.", true) */
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "A newly calculated sample address can be accessed as type T. See rationale.", true) */
+            // RULECHECKER_comment(3, 1, check_reinterpret_cast, "A newly calculated sample address can be accessed as type T. See rationale.", true)
+            // RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "A newly calculated sample address can be accessed as type T. See rationale.", true)
             // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around and data loss because there is no case the arg is over the max of size_t.
             T* ptr = reinterpret_cast<T*>(reinterpret_cast<size_t>(sampleStorage_.get()) + sampleId * stride_);
-            // clang-format on
             new (ptr) T(std::forward<Args>(args)...);
             return SamplePtr<T>{ptr,
                                 Deleter{Deleter::Command::template create<decltype(&Fifo::Try_push), &Fifo::Try_push>(
@@ -234,20 +227,17 @@ public:
         the sample to be accessed is stored. The variable stride_ contains the "aligned" size of the type T. The correct
         alignment is calculated in the method adjustStride(), whereby no errors occur.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "A newly calculated sample address can be accessed as type T. See rationale.", true) */
+
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "A newly calculated sample address can be accessed as type T. See rationale.", true)
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around and data loss because there is no case the arg is over the max of size_t.
         return reinterpret_cast<size_t>(sampleStorage_.get()) + sampleId * stride_;
-        // clang-format on
     }
 
     /** @brief Return the capacity of the sample storage in Bytes. */
     size_t capacity() const
     {
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
         return stride_ * sampleSlots_;
-        // clang-format on
     }
 
     /** @brief Return the current size of the pool (as no. of available samples). */

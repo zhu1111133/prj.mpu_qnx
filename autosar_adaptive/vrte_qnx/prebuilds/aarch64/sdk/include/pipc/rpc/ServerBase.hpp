@@ -71,6 +71,14 @@ public:
         return ret;
     }
 
+    /**
+     * @brief Function to override useExecutingRequestCnt.
+     */
+    void setUseExecutingRequestCnt(bool useExecutingRequestCnt)
+    {
+        useExecutingRequestCnt_ = useExecutingRequestCnt;
+    }
+
 protected:
     /**
      * @brief Register the command to be called when a client's disconnect notification is received.
@@ -114,8 +122,7 @@ protected:
             }
             else
             {
-                validRequestCnt_--;
-                invalidRequestCnt_++;
+                pendingRequestCnt_--;
             }
         }
         // Move back all valid requests to the pendingRequests queue
@@ -127,21 +134,16 @@ protected:
             // return value ignored: pendingRequests cannot be full, since it had been emptied earlier
             static_cast<void>(pendingRequests.try_emplace(validPending_rpcRequest));
         }
-        
-        // Empty validRequestCnt to avoid inconsistencies
-        if (validRequestCnt_ > 0U) 
-        {
-            invalidRequestCnt_ += validRequestCnt_;
-            validRequestCnt_ = 0U;
-        }
     }
 
     /** @brief Callback function called upon Request Reception - gives the command to process the next request. */
     RequestReceivedCmd requestReceivedCbk_{};
-    /** @brief Counter for all the method calls (the pending ones as well as the ones being processed). */
-    std::atomic<size_t> validRequestCnt_{0};
-    /** @brief Counter for the invalid method call requests in the method queue. */
-    std::atomic<size_t> invalidRequestCnt_{0};
+    /** @brief Counter for the pending requests. */
+    std::atomic<size_t> pendingRequestCnt_{0U};
+    /** @brief Counter for the methods in execution. */
+    std::atomic<size_t> executingRequestCnt_{0U};
+    /** @brief Flag to determine if the executingRequestCnt_ shall be used. */
+    bool useExecutingRequestCnt_{true};
 };
 
 } // namespace rpc

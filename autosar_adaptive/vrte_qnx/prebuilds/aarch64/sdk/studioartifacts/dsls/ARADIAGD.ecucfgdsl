@@ -1,5 +1,5 @@
-/// @copyright 2022-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
-structure(ARADIAGD, 4.0, "draft", FBS) {
+/// @copyright 2022-2025 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+structure(ARADIAGD, 6.0, "released", FBS) {
 	///
 	/// plugin dia_vrte_rbdm_flatcfg
 	///
@@ -212,11 +212,13 @@ structure(ARADIAGD, 4.0, "draft", FBS) {
 		string gid(3)
 		uint8 doIpProtocolVersion(4)
 		uint16 serverAddress(5) // equivalent to doIpSaLocal in the Cpp parser
-		uint16 port(6)
-		string vin(7)
-		bool oemSpecificRoutingActivationResponseBytesUsed(8)
-		bool gidVinStatusByteUsed(9)
-		container<DoIpServer> doIpServer(10)
+		uint16 portTcp(6)
+		uint16 portUdp(7)
+		string vin(8)
+		bool oemSpecificRoutingActivationResponseBytesUsed(9)
+		bool gidVinStatusByteUsed(10)
+		container<DoIpServer> doIpServer(11)
+		container<TlsCipherSuite> tlsCipherSuites(12)
 	}
 
 	node DoIpServer {
@@ -234,8 +236,16 @@ structure(ARADIAGD, 4.0, "draft", FBS) {
 		container<TesterSaToTesterCfg> testerSaToTesterCfg(10)
 	}
 
+	node TlsCipherSuite {
+		uint16 cipherSuiteId(0)
+		uint16 priority(1)
+		string certificateInstanceSpecifier(2)
+	}
+
 	node RouteNumberToRouteTarget {
 		uint16 targetSa(0)
+		uint16 targetSaEnd(1)
+		enum<RequestTypeEnum> requestType(2)
 	}
 
 	node TesterSaToTesterCfg {
@@ -274,6 +284,19 @@ structure(ARADIAGD, 4.0, "draft", FBS) {
 		container<Thread> uCoreThread(0)
 	}
 
+	///
+	/// plugin dia_vrteplugin_dcm
+	///
+	container<DiaVrtepluginDcm> dia_vrteplugin_dcm(7)
+
+	node DiaVrtepluginDcm {
+		container<DcmDataProvider> dcmDataProviders(0)
+	}
+
+	node DcmDataProvider {
+		uint16 dataIdentifier(0)
+		string dataProvider(1)
+	}
 
 	///
 	/// plugin dia_vrteplugin_dem
@@ -476,11 +499,6 @@ structure(ARADIAGD, 4.0, "draft", FBS) {
 		SUPPLIER_VALIDATION(1, "SUPPLIER_VALIDATION")
 	}
 
-	enum RequestType {
-		PHYSICAL(0, "PHYSICAL")
-		FUNCTIONAL(1, "FUNCTIONAL")
-	}
-
 	node WriteDataByIdentifier {
 		uint16 dataIdentifier(0)
 		string rbdiagProcessIdentifier(1)
@@ -499,7 +517,7 @@ structure(ARADIAGD, 4.0, "draft", FBS) {
 }
 
 
-transform(ARADIAGD, 4.0) {
+transform(ARADIAGD, 6.0) {
 	var<string> memoryDestinationVar = "null" // memory destination name
 	var<bool> dtcForMemoryDestination = false // flag shows if memory destination has DTC or not
 	var<DiagnosticContributionSet> diagnosticExtractVar = null // reference to DiagnosticContributionSet
@@ -514,6 +532,7 @@ transform(ARADIAGD, 4.0) {
 			new dia_vrte_rbdm_flatcfg do subentrypoint
 			new dia_vrteplugin_rbdiag_eventmanagement do subentrypoint
 			new dia_vrteplugin_rbdiag_udsservices do subentrypoint
+			new dia_vrteplugin_dcm do subentrypoint
 			new dia_vrteplugin_dem do subentrypoint
 		}
 	}
@@ -560,13 +579,7 @@ transform(ARADIAGD, 4.0) {
 					foreach diagnosticCommonPropsVariants {
 						set maxNumberOfResponsePending = exists(maxNumberOfRequestCorrectlyReceivedResponsePending) ? maxNumberOfRequestCorrectlyReceivedResponsePending : 255
 						set responseOnSecondDeclinedRequest = responseOnSecondDeclinedRequest
-						on diagnosticExtractVar foreach elements on diagnosticCommonElement {
-							is DiagnosticMemoryDestination {
-								if shortName == "PrimaryMemory" {
-									set clearDtcLimitation = long(clearDtcLimitation)
-								}
-							}
-						}
+						set clearDtcLimitation = 1
 					}
 				}
 			}
@@ -818,6 +831,8 @@ transform(ARADIAGD, 4.0) {
 		listReadDtcCategoryVal += 0x17
 		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
 		listReadDtcCategoryVal += 0x18
+		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_EXT_DATA_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x19
 
 		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
 			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticReadDTCInformation")
@@ -1665,6 +1680,36 @@ transform(ARADIAGD, 4.0) {
 	}
 
 	///
+	/// plugin dia_vrte_plugin_dcm
+	///
+	subentrypoint SoftwareCluster for DiaVrtepluginDcm {
+		on diagnosticExtract {
+			do elements.diagnosticCommonElement.subentrypoint()
+		}
+	}
+
+	/// Make sure the data associated with DCM context is obtained
+	subentrypoint DiagnosticProvidedDataMapping for DiaVrtepluginDcm {
+		if(dataProvider.exists()) {
+			if(noempty(dataProvider) == "DCM_SESSION") {
+				new dcmDataProviders {
+					set dataProvider = dataProvider
+					on dataElement {
+						referredby DiagnosticParameter with dataElements {
+							referredby DiagnosticDataIdentifier with dataElements {
+								set dataIdentifier = it.id
+							}
+						}
+					}
+				}
+			}
+		}
+		else {
+			error "dataProvider is empty!"
+		}
+	}
+
+	///
 	/// plugin dia_vrte_plugin_dem
 	///
 	subentrypoint SoftwareCluster for DiaVrtepluginDem {
@@ -2126,6 +2171,27 @@ transform(ARADIAGD, 4.0) {
 		}
 	}
 
+	subentrypoint TlsSecureComProps for DoIP {
+		foreach tlsCipherSuites new tlsCipherSuites {
+			set cipherSuiteId = getCipherSuiteId(cipherSuiteShortLabel)
+			set priority = exists(priority) ? priority : 65535
+			if(exists(it.certificate))
+			{
+				on certificate {
+					referredby ComCertificateToCryptoCertificateMapping with cryptoServiceCertificate
+					{
+						set certificateInstanceSpecifier = replace(arpath(), "/", "")
+					}
+				
+				}
+			} 
+			else
+			{
+				error "cryptoServiceCertificate not configured!"
+			}
+		}
+	}
+
 	subentrypoint SoftwareCluster for DoIP {
 		set VINfromDID = isVINPresent()
 		foreach moduleInstantiations {
@@ -2140,55 +2206,68 @@ transform(ARADIAGD, 4.0) {
 					set ethernetName = it.sdg("ethernetName")
 				}
 				else {
-					error "ethernetName is missing"
+					set ethernetName = ""
+					print("ethernet device name not set. DoIP tester can communicate on all available interfaces.")
 				}
 
 				foreach networkInterfaces {
 					on networkConfiguration {
+						var<bool> portTcpExists = false
+						var<bool> portUdpExists = false
+						var<bool> isTlsEnabled = false
+
 						on communicationConnector {
 							foreach apApplicationEndpoints {
 								on tpConfiguration {
 									is TcpTp {
 										on tcpTpPort {
-											set port = portNumber
+											set portTcp = portNumber
+											portTcpExists = true
+										}
+									}
+									is UdpTp {
+										on udpTpPort {
+											set portUdp = portNumber
+											portUdpExists = true
 										}
 									}
 								}
 							}
 						}
+
+						if exists(it.sdg("/xAAP/PF/SecureComPropsForTcpRef")) {
+							isTlsEnabled = true
+							var tlsSecureComPropsRef = it.sdg("/xAAP/PF/SecureComPropsForTcpRef")
+							on tlsSecureComPropsRef {
+								do subentrypoint()
+							}
+						}
+
+						if(! portTcpExists) {
+							if(isTlsEnabled) {
+								set portTcp = 3496
+							}
+							else {
+								set portTcp = 13400
+							}
+						}
+
+						if(! portUdpExists) {
+							set portUdp = 13400
+						}
 					}
-					set gidVinStatusByteUsed = vehicleIdentificationSyncStatus
+					// The optional VIN / GID synchronization status byte of the vehicle identification response is not supported
+					set gidVinStatusByteUsed = false
 				}
+
 				new doIpServer {
 					set tcpMaxMessageSize = maxRequestBytes + 8
 					var<uint8> numberOfReceivedPhysicalAddresses = 0
 					foreach requestConfigurations {
 						new routeNumberToRouteTarget {
 							set targetSa = startAddress
-							if(false == exists(endAddress)) {
-								fatal "endAddress is not defined"
-							}
-							// Temporary check that startAddress equals endAddress, because our SW is not yet able to handle ranges in DoIP.
-							if(startAddress != endAddress) {
-								fatal "startAddress (0x" + hex(startAddress) + ") and endAddress (0x" + hex(endAddress) + ") need to be identical for the time being. It is planned to allow ranges in future. Then this check can be removed."
-							}
-							if(false == exists(requestType)) {
-								fatal "requestType is not defined"
-							}
-							// According to ISO 13400:2-2012, the range 0xE000 - 0xEFFF is functional. Give an error, if this does not fit.
-							// In near future, the customer can define the requestType arbitrarily, but currently he has to stick to this definition. 
-							if((requestType == enum("FUNCTIONAL", "RequestType")) &&((startAddress<0xE000) ||(startAddress> 0xEFFF))) {
-								fatal "requestType is configured as 'functional' although it should be 'physical' for address 0x" + hex(startAddress)
-							}
-							if((requestType == enum("PHYSICAL", "RequestType")) &&((startAddress >= 0xE000) &&(startAddress <= 0xEFFF))) {
-								fatal "requestType is configured as 'physical' although it should be 'functional' for address 0x" + hex(startAddress)
-							}
-							if(requestType == enum("PHYSICAL", "RequestType")) {
-								numberOfReceivedPhysicalAddresses += 1
-							}
-							if(numberOfReceivedPhysicalAddresses> 1) {
-								fatal "More than one physicalAdress has been configured. It is only allowed to have one physical address configured."
-							}
+							set targetSaEnd = endAddress
+							set requestType
 						}
 					}
 					foreach networkInterfaces {
@@ -2599,42 +2678,6 @@ transform(ARADIAGD, 4.0) {
 						}
 						index = index + 1
 					}
-				}
-			}
-
-			is DiagnosticReadDTCInformation {
-				new genericServices {
-					set serviceId = 25 // ReadDTCInformation (0x19) service
-					set hasSubFuncId = true
-					set subFuncId = getSubFuncIdForReadDTCInformation(it)
-					set rbdiagInstanceSpecifier = instanceSpecifier
-					set rbdiagProcessIdentifier = processIdentifier
-				}
-			}
-
-			is DiagnosticClearDiagnosticInformation {
-				new genericServices {
-					set serviceId = 20 // ClearDiagnosticInformation (0x14) service
-					set hasSubFuncId = false
-					set rbdiagInstanceSpecifier = instanceSpecifier
-					set rbdiagProcessIdentifier = processIdentifier
-				}
-			}
-
-			is DiagnosticControlDTCSetting {
-				new genericServices {
-					set serviceId = 133 // ControlDTCSetting (0x85) service
-					set hasSubFuncId = true
-					set subFuncId = 1
-					set rbdiagInstanceSpecifier = instanceSpecifier
-					set rbdiagProcessIdentifier = processIdentifier
-				}
-				new genericServices {
-					set serviceId = 133 // ControlDTCSetting (0x85) service
-					set hasSubFuncId = true
-					set subFuncId = 2
-					set rbdiagInstanceSpecifier = instanceSpecifier
-					set rbdiagProcessIdentifier = processIdentifier
 				}
 			}
 		}
@@ -3084,37 +3127,6 @@ transform(ARADIAGD, 4.0) {
 		else {
 			error "Invalid CommunicationControl category / subFuncNumber, category: " + category
 		}
-	}
-
-	///
-	/// @brief : API to get the value of the category of ReadDTCInformation based on the configuration
-	/// @params : reportType : reference to DiagnosticReadDTCInformation node having configured category
-	/// @return : Value of the configured category of DiagnosticReadDTCInformation
-	///
-	function getSubFuncIdForReadDTCInformation(DiagnosticReadDTCInformation readDTC) : uint {
-		var<string> categoryVar = readDTC.category
-		list<string> listReadDtcCategory = []
-		list<uint> listReadDtcCategoryVal = []
-		listReadDtcCategory += "Reserved"
-		listReadDtcCategoryVal += 0x00
-		listReadDtcCategory += "REPORT_NUMBER_OF_DTC_BY_STATUS_MASK"
-		listReadDtcCategoryVal += 0x01
-		listReadDtcCategory += "REPORT_DTC_BY_STATUS_MASK"
-		listReadDtcCategoryVal += 0x02
-		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_IDENTIFICATION"
-		listReadDtcCategoryVal += 0x03
-		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
-		listReadDtcCategoryVal += 0x04
-		listReadDtcCategory += "REPORT_DTC_EXT_DATA_RECORD_BY_DTC_NUMBER"
-		listReadDtcCategoryVal += 0x06
-		listReadDtcCategory += "REPORT_SUPPORTED_DTC"
-		listReadDtcCategoryVal += 0x0A
-		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_BY_STATUS_MASK"
-		listReadDtcCategoryVal += 0x17
-		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
-		listReadDtcCategoryVal += 0x18
-		index = indexof(listReadDtcCategory, categoryVar)
-		return listReadDtcCategoryVal[index]
 	}
 
 	///
@@ -3583,7 +3595,7 @@ transform(ARADIAGD, 4.0) {
 					}
 					else if("DEM_CURRENT_FDC" == noempty(it.dataProvider)) {
 						dataElementType = 4 // as "DEM_CURRENT_FDC"
-					}					
+					}
 				}
 			}
 		}
@@ -3645,6 +3657,54 @@ transform(ARADIAGD, 4.0) {
 			}
 		}
 		return extDataParameterTupleList
+	}
+
+	///
+	/// @brief : Function to map cipherSuiteShortLabel to cipherSuiteId as hex number according IANA spec
+	/// @params : string cipherSuiteShortLabel
+	/// @return : cipherSuiteId uint16 value
+	///
+	function getCipherSuiteId(string cipherSuiteShortLabel) : uint16 {
+		if("TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384" == cipherSuiteShortLabel) {
+			return 0xC024
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256" == cipherSuiteShortLabel) {
+			return 0xC02B
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384" == cipherSuiteShortLabel) {
+			return 0xC02C
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_NULL_SHA" == cipherSuiteShortLabel) {
+			return 0xC006
+		}
+		if("TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA" == cipherSuiteShortLabel) {
+			return 0xC009
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_AES_128_CCM" == cipherSuiteShortLabel) {
+			return 0xC0AC
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8" == cipherSuiteShortLabel) {
+			return 0xC0AE
+		}
+		else if("TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256" == cipherSuiteShortLabel) {
+			return 0xCCA9
+		}
+		else if("TLS_AES_128_GCM_SHA256" == cipherSuiteShortLabel) {
+			return 0x1301
+		}
+		else if("TLS_AES_256_GCM_SHA384" == cipherSuiteShortLabel) {
+			return 0x1302
+		}
+		else if("TLS_CHACHA20_POLY1305_SHA256" == cipherSuiteShortLabel) {
+			return 0x1303
+		}
+		else if("TLS_AES_128_CCM_SHA256" == cipherSuiteShortLabel) {
+			return 0x1304
+		}
+		else if("TLS_AES_128_CCM_8_SHA256" == cipherSuiteShortLabel) {
+			return 0x1305
+		}
+		error "cipherSuiteShortLabel as " + cipherSuiteShortLabel + " is not correct"
 	}
 
 	rootentrypoint DiagnosticCommonElement {

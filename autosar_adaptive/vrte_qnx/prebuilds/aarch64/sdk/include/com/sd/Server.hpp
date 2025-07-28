@@ -265,9 +265,7 @@ protected:
      *
      * @return The FindServiceId of the requester.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 3, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 3, check_union_object, "Union is used for achieving desired behavior.", true);
     FindServiceId addServiceRequester(ServiceInfo& service,
                                       pipc::network::Socket& socket,
                                       PendingRequestInstances::Iterator requestedInstanceIdsIt);
@@ -301,21 +299,17 @@ protected:
     /** @brief Logic for receiving a RegisterServiceRequest message. */
     void receiveRegisterServiceRequest(pipc::network::Socket& socket, const ClientMsgs::RegisterServiceRequest& msg);
 
-
     /** @brief Logic for receiving a UnregisterServiceNotification message. */
     void receiveUnregisterServiceNotification(pipc::network::Socket& socket,
                                               const ClientMsgs::UnregisterServiceNotification& msg);
-
 
     /** @brief Logic for receiving a StartOfferServiceNotification message. */
     void receiveStartOfferServiceNotification(pipc::network::Socket& socket,
                                               const ClientMsgs::StartOfferServiceNotification& msg);
 
-
     /** @brief Logic for receiving a StopOfferServiceNotification message. */
     void receiveStopOfferServiceNotification(pipc::network::Socket& socket,
                                              const ClientMsgs::StopOfferServiceNotification& msg);
-
 
     /** @brief Logic for receiving a FindServiceRequest message. */
     void receiveFindServiceRequest(pipc::network::Socket& socket, const ClientMsgs::FindServiceRequest& msg);
@@ -323,9 +317,7 @@ protected:
     /** @brief Logic for receiving a StartFindServiceRequest message. */
     void receiveStartFindServiceRequest(pipc::network::Socket& socket, const ClientMsgs::StartFindServiceRequest& msg);
 
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on HERE
+    // RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     /** @brief Logic for receiving a StopFindServiceNotification message. */
     void receiveStopFindServiceNotification(pipc::network::Socket& socket, ClientMsgs::StopFindServiceNotification msg);
 
@@ -335,9 +327,7 @@ protected:
     /** @brief Logic for receiving a SyncIndication message. */
     void receiveSyncIndication(pipc::network::Socket& socket);
 
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     /** @brief Logic for receiving a checkProxyGrant message. */
     void receiveCheckProxyGrant(pipc::network::Socket& socket, const ClientMsgs::CheckProxyGrant& msg);
 
@@ -426,14 +416,6 @@ protected:
     PendingRequestInstances requiredInstances_{};
     /** @brief Mutex for accessing the pending requests list. */
     std::mutex pendingRequestsMutex_{};
-    /**
-     * @brief Mutex for sending multi-part messages.
-     *
-     * @remark
-     * A multi-part FindServiceNotification could interleave with
-     * a multi-part (Start-)FindServiceReply without this mutex.
-     */
-    std::mutex txMutex_{};
     /** @brief The PIPC Port used to communicate to the SD Clients. */
     pipc::transport::Port port_;
 

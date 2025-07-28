@@ -146,7 +146,6 @@ public:
     * @uptrace{RS_Diag_04251}
     * @uptrace{RS_AP_00128}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    virtual ara::core::Future<std::tuple<ara::core::Span<ara::core::Byte>, ara::core::Span<ara::core::Byte>>> VerifyCertificateUnidirectional( ara::core::Byte                        CommunicationConfiguration,
                                                                                                                                               ara::core::Span<const ara::core::Byte> ClientCertificate,
                                                                                                                                               ara::core::Span<const ara::core::Byte> ClientChallenge,
@@ -207,7 +206,6 @@ public:
     * @uptrace{RS_Diag_04251}
     * @uptrace{RS_AP_00128}
     */
-   // RULECHECKER_comment(7, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    virtual ara::core::Future<std::tuple<ara::core::Span<ara::core::Byte>,
                                         ara::core::Span<ara::core::Byte>,
                                         ara::core::Span<ara::core::Byte>,
@@ -267,7 +265,6 @@ public:
     * @uptrace{RS_Diag_04251}
     * @uptrace{RS_AP_00128}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    virtual ara::core::Result<ara::core::Span<ara::core::Byte>> VerifyOwnership( ara::core::Span<const ara::core::Byte> clientPOWN,
                                                                                 ara::core::Span<const ara::core::Byte> clientEphemeralPublicKey,
                                                                                 const MetaInfo&                        metaInfo,
@@ -291,7 +288,6 @@ public:
     * @traceid{SWS_DM_01129}@tracestatus{draft}
     * @uptrace{RS_Diag_04251}
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    virtual ara::core::Result<void> TransmitCertificate( ara::core::Span<const ara::core::Byte> CertificateData,
                                                         const MetaInfo&                        metaInfo,
                                                         CancellationHandler                    cancellationHandler ) = 0;

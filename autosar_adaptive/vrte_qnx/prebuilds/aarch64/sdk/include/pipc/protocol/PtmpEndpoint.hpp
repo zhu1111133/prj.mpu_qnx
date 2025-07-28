@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -132,15 +132,12 @@ public:
      * If endpoint does not relate to an entry of the called instance, the
      * behavior is undefined.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Address of endpoint is used to calculate result", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Address of endpoint is used to calculate result", true)
     EndpointId idx(const PtpEndpoint& endpoint)
     {
-        // clang-format off
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast_extended, "An addresses are reinterpreted into the type size_t, which results in no page defects.", true) */
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "An addresses are reinterpreted into the type size_t, which results in no page defects.", true) */
-        // clang-format on
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "An addresses are reinterpreted into the type size_t, which results in no page defects.", true)
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "An addresses are reinterpreted into the type size_t, which results in no page defects.", true)
         size_t diff{reinterpret_cast<size_t>(&endpoint) - reinterpret_cast<size_t>(&endpointEntries_)};
         EndpointId idx{0U};
         if ((std::numeric_limits<EndpointId>::max() * sizeof(PtpEndpointEntry)) >= diff)
@@ -227,10 +224,9 @@ public:
         If the "msg" object is of type "PtmpEndpoint::Message<...>", a reinterpretation as "TNewMsg*" can be performed.
         The use is the responsibility of the caller.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true) */
-        // clang-format on
-        auto& pdu       = *reinterpret_cast<TNewMsg*>(&msg);
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true)
+        auto& pdu = *reinterpret_cast<TNewMsg*>(&msg);
         return nextLayer.template receive<static_cast<size_t>(LayerType::kNetwork)>(*this,
                                                                                     pdu,
                                                                                     std::forward<TArgs>(args)...);
@@ -254,10 +250,9 @@ public:
         as 'TNewMsg*' is not a problem. In other words, if the method 'receive()' is passed any variable of
         type 'PtmpEndpoint::Message<...>'.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true) */
-        // clang-format on
-        auto& pdu       = *reinterpret_cast<TNewMsg*>(&msg);
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true)
+        auto& pdu = *reinterpret_cast<TNewMsg*>(&msg);
         return nextLayer.template receive<static_cast<size_t>(LayerType::kNetwork)>(*this,
                                                                                     pdu,
                                                                                     std::forward<TArgs>(args)...);

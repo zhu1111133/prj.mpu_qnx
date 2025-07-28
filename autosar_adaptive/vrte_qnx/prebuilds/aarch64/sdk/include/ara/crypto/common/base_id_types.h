@@ -302,7 +302,7 @@ const AllowedUsageFlags kAllowKeyExporting{0x0100U};
 ///
 const AllowedUsageFlags kAllowKeyImporting{0x0200U};
 
-/// @traceid{SWS_CRYPT_XXXXX}@tracestatus{draft}
+/// @traceid{SWS_CRYPT_40991}@tracestatus{draft}
 /// @uptrace{RS_CRYPTO_02111}
 /// @brief The key can be exported (if not set export is not possible)
 ///

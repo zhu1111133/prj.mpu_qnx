@@ -117,8 +117,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_AP_00119}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed(
       ara::core::Span<const std::uint8_t> securityAccessDataRecord,
       const MetaInfo&                     metaInfo,
@@ -146,8 +144,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_AP_00119}
     */
-   // RULECHECKER_comment(4, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<KeyCompareResultType> CompareKey(
       ara::core::Span<const std::uint8_t> key,
       const MetaInfo&                     metaInfo,

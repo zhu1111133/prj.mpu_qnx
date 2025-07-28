@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -68,10 +68,8 @@ public:
      * @remark
      * The default layer does not contribute any header information.
      */
-    // clang-format off
     // coverity[autosar_cpp14_m0_1_8_violation] This function is required because it is called in a common function with other object functions.
     static constexpr void prepare(Header&)
-    // clang-format on
     {
     }
 

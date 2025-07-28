@@ -50,12 +50,13 @@ enum class IPC_ErrorCode : uint8_t
     kUcmsIpcTimeout,
     kUcmsIpcMessageTooLarge,
     kUcmsIpcNotInitialized,
+    kUcmsIpcReturnError,
     // Errors from flatcfg
     kCfgGeneral
 };
 
-
-static inline char const* error_message(IPC_ErrorCode ) noexcept {
+static inline char const* error_message(IPC_ErrorCode) noexcept
+{
     return "";
 }
 

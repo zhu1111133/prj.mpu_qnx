@@ -12,54 +12,71 @@
 
 # Connecting Applications to ara-timesync tsync-lib CMake config
 #
+# Targets:
+# xaap::tsync                AUTOSAR Adaptive Platform Time Synchronization - Library
+#
 # Exported variables are:
+# tsync-lib_DSLS             DSL directory of Adaptive TimeSynchronization
+#
+# DEPRECATED Variables:
 # tsync-lib_FOUND            True when the ara-tsync library is found via CMake
 # tsync-lib_INCLUDE_DIRS     Include directories of the ara-tsync library and its dependencies
 # tsync-lib_LIBRARY_DIRS     Library directories of the ara-tsync library and its dependencies
 # tsync-lib_LIBRARIES        All required libraries of ara-tsync library and its dependencies
 # tsync-lib_VERSION          The ara-tsync library version
-# tsync-lib_DSLS             DSL directory of Adaptive TimeSynchronization
 #
 # NOTE: DO NOT SET TSYNC_EXPORTS OR TSYNC_LINKER_EXPORTS BECAUSE THEY MAY BE PASSED TO THE WHOLE PROJECT
 
-# set version of the offered libs
-set(tsync-lib_VERSION )
+
+####### Expanded from @PACKAGE_INIT@ by configure_package_config_file() #######
+####### Any changes to this file will be overwritten by the next CMake run ####
+####### The input file was tsync-libConfig.cmake.in                            ########
+
+get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+
+macro(set_and_check _var _file)
+  set(${_var} "${_file}")
+  if(NOT EXISTS "${_file}")
+    message(FATAL_ERROR "File or directory ${_file} referenced by variable ${_var} does not exist !")
+  endif()
+endmacro()
+
+macro(check_required_components _NAME)
+  foreach(comp ${${_NAME}_FIND_COMPONENTS})
+    if(NOT ${_NAME}_${comp}_FOUND)
+      if(${_NAME}_FIND_REQUIRED_${comp})
+        set(${_NAME}_FOUND FALSE)
+      endif()
+    endif()
+  endforeach()
+endmacro()
+
+####################################################################################
 
 ########################## dependencies ##########################
-find_package(core-types CONFIG)
-find_package(tsync-ptp-lib CONFIG)
+include(CMakeFindDependencyMacro)
+find_dependency(core-types REQUIRED)
 
+# tsync-lib targets
+include("${CMAKE_CURRENT_LIST_DIR}/tsync-libTargets.cmake")
+
+check_required_components(tsync-lib)
+
+# DEPRECATED tsync-lib variables
+set(tsync-lib_LIBRARIES xaap::tsync)
+get_target_property(tsync-lib_INCLUDE_DIRS xaap::tsync INTERFACE_INCLUDE_DIRECTORIES)
+
+# set version of the offered libs
+set(tsync-lib_VERSION 6.2.4)
 
 # libraries need to come with absolute directories
 # (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
 #  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
 
-# build the current directory path
 get_filename_component(tsync-lib_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
-# build include directory path
 get_filename_component(tsync-lib_INCLUDE_DIR  "${tsync-lib_CONFIG_DIR}/../../../include" ABSOLUTE)
-# build lib directory path
 get_filename_component(tsync-lib_LIBRARY_DIRS "${tsync-lib_CONFIG_DIR}/../../" ABSOLUTE)
 get_filename_component(tsync-lib_DSL_DIR "${tsync-lib_CONFIG_DIR}/../../../studioartifacts/dsls" ABSOLUTE)
-
-# find the librb-tsync.so library, usage of find_library to ensure the library is really existing in the file system
-# (get_filename_component only generates a path without testing for existance)
-# the name of the library has to be given without lib and file extension (e.g. libstdc++.so becomes stdc++)
-find_library(tsync-lib_LIBRARY NAMES rb-tsync PATHS ${tsync-lib_LIBRARY_DIRS})
-
-# build list of all libraries
-set(tsync-lib_LIBRARIES
-    ${core-types_LIBRARIES}
-    ${tsync-ptp-lib_LIBRARIES}
-    ${tsync-lib_LIBRARY}
-)
-
-# build path of all include directories
-set(tsync-lib_INCLUDE_DIRS
-    ${core-types_INCLUDE_DIRS}
-    ${tsync-ptp-lib_INCLUDE_DIRS}
-    ${tsync-lib_INCLUDE_DIR}
-)
 
 # handle the QUIETLY and REQUIRED arguments and set tsync-lib_FOUND to TRUE
 # if all listed variables are TRUE

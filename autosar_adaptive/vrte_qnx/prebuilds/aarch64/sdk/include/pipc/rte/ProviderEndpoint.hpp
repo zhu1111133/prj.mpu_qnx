@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -59,10 +59,9 @@ public:
      */
     void disconnect(const Socket& socket)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-        PIPC_LOG_INFO() << "Disconnecting socket: " << socket.getName() ;
-        // clang-format on
+        PIPC_LOG_INFO() << "Disconnecting socket: " << socket.getName();
+
         for (auto& entry : this->getEndpointEntries())
         {
             if (entry.isValid() && (entry.getEndpoint().getNetworkLayer().getSocket() == &socket))

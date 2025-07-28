@@ -26,54 +26,26 @@
                       <LOG-SINK-REFS>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dm_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Network</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Console</LOG-SINK-REF>
-                        <!-- <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Console</LOG-SINK-REF> -->
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Network</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dummy_fg_app_DLTLogChannel</LOG-SINK-REF>
-                        <!-- <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
-                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</LOG-SINK-REF> -->
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</LOG-SINK-REF>
                       </LOG-SINK-REFS>
                     </LOG-AND-TRACE-INSTANTIATION>
-                    <NM-INSTANTIATION>
-                      <SHORT-NAME>NM_Instantiation_PN1</SHORT-NAME>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="NM-CONFIG">
-                            <SDG GID="SERVICE-INSTANCE-ID-TO-NM-NETWORK-HANDLE-MAPPING">
-                              <SD GID="InstanceId">60000</SD>
-                              <SDG GID="NmNetworkHandleRef">
-                                <SDX-REF DEST="NM-NETWORK-HANDLE">/RB/VRTE/Machines/FlexibleSafety/NM_Instantiation_PN1/NM_NetworkHandle_PN1</SDX-REF>
-                              </SDG>
-                            </SDG>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <NETWORK-HANDLES>
-                        <NM-NETWORK-HANDLE>
-                          <SHORT-NAME>NM_NetworkHandle_PN1</SHORT-NAME>
-                          <VLAN-REFS>
-                            <VLAN-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</VLAN-REF>
-                          </VLAN-REFS>
-                        </NM-NETWORK-HANDLE>
-                      </NETWORK-HANDLES>
-                    </NM-INSTANTIATION>
                     <CRYPTO-MODULE-INSTANTIATION>
                       <SHORT-NAME>CryptoModuleInstantiation_PrpClass1</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
-                          <SDG GID="CRYPTO">
-                            <SD GID="maxKeySlotNum">100</SD>
-                            <SD GID="ipcBufferSize">1216</SD>
-                            <SD GID="maxNumberOfThreads">7</SD>
+                          <SDG GID="GLOBAL_CONFIG">
+                            <SDG GID="IPC">
+                              <SD GID="SHM_BUFFER_SIZE">1024</SD>
+                            </SDG>
+                            <SDG GID="API">
+                              <SD GID="GLOBAL_MEM_POOL_SIZE">1024</SD>
+                            </SDG>
                           </SDG>
-                          <SDG GID="RB:VRTE"/>
                         </SDGS>
                       </ADMIN-DATA>
                       <CRYPTO-CERTIFICATES>
@@ -289,36 +261,6 @@
                                       <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/eccP256_pub.bin</SD>
                                       <SD GID="deploymentType">SWKeyFile</SD>
                                       <SD GID="keySlotNum">56</SD>
-                                    </SDG>
-                                  </SDG>
-                                </SDGS>
-                              </ADMIN-DATA>
-                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
-                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
-                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
-                              <KEY-SLOT-ALLOWED-MODIFICATION>
-                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
-                                <EXPORTABILITY>true</EXPORTABILITY>
-                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
-                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
-                              </KEY-SLOT-ALLOWED-MODIFICATION>
-                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
-                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
-                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
-                            </CRYPTO-KEY-SLOT>
-                            <CRYPTO-KEY-SLOT>
-                              <SHORT-NAME>UCM_pkgmgr_Verifier_PublicKey</SHORT-NAME>
-                              <ADMIN-DATA>
-                                <SDGS>
-                                  <SDG GID="RB:VRTE">
-                                    <SDG GID="CRYPTO">
-                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucm_verifier_Pub.bin</SD>
-                                      <SD GID="deploymentType">SWKeyFile</SD>
-                                      <SD GID="keySlotNum">57</SD>
                                     </SDG>
                                   </SDG>
                                 </SDGS>
@@ -987,66 +929,6 @@
                               <SLOT-CAPACITY>256</SLOT-CAPACITY>
                               <SLOT-TYPE>APPLICATION</SLOT-TYPE>
                             </CRYPTO-KEY-SLOT>
-                            <CRYPTO-KEY-SLOT>
-                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PublicKey</SHORT-NAME>
-                              <ADMIN-DATA>
-                                <SDGS>
-                                  <SDG GID="RB:VRTE">
-                                    <SDG GID="CRYPTO">
-                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_pub.bin</SD>
-                                      <SD GID="deploymentType">SWKeyFile</SD>
-                                      <SD GID="keySlotNum">78</SD>
-                                    </SDG>
-                                  </SDG>
-                                </SDGS>
-                              </ADMIN-DATA>
-                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
-                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
-                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
-                              <KEY-SLOT-ALLOWED-MODIFICATION>
-                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
-                                <EXPORTABILITY>true</EXPORTABILITY>
-                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
-                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
-                              </KEY-SLOT-ALLOWED-MODIFICATION>
-                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
-                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
-                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
-                            </CRYPTO-KEY-SLOT>
-                            <CRYPTO-KEY-SLOT>
-                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PrivateKey</SHORT-NAME>
-                              <ADMIN-DATA>
-                                <SDGS>
-                                  <SDG GID="RB:VRTE">
-                                    <SDG GID="CRYPTO">
-                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_priv.bin</SD>
-                                      <SD GID="deploymentType">SWKeyFile</SD>
-                                      <SD GID="keySlotNum">79</SD>
-                                    </SDG>
-                                  </SDG>
-                                </SDGS>
-                              </ADMIN-DATA>
-                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
-                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
-                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
-                              <KEY-SLOT-ALLOWED-MODIFICATION>
-                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
-                                <EXPORTABILITY>false</EXPORTABILITY>
-                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
-                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
-                              </KEY-SLOT-ALLOWED-MODIFICATION>
-                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
-                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
-                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
-                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
-                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
-                            </CRYPTO-KEY-SLOT>
                           </KEY-SLOTS>
                         </CRYPTO-PROVIDER>
                       </CRYPTO-PROVIDERS>
@@ -1087,7 +969,10 @@
                                 <SD GID="rejectUpdateFGList">MachineFG;PlatformFG</SD>
                                 <SD GID="startupTimeout">30</SD>
                                 <SD GID="actionListTimeout">30</SD>
-                                <SD GID="safeMemoryInMB">8</SD>
+                                <SD GID="safeMemoryInMB">5</SD>
+                                <SD GID="loadDiagMonitorIf">false</SD>
+                                <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
+                                <SD GID="loadNetworkStateIf">false</SD>
                               </SDG>
                               <SDG GID="StateMachineDefinitions">
                                 <SDG-CAPTION>
@@ -1418,12 +1303,6 @@
                                   <SD GID="affectedState">Agent1/S_Off</SD>
                                   <SDG GID="actionItem">
                                     <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">DefaultFG/Off</SD>
-                                  </SDG>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
                                       <SHORT-NAME>actionItem_1</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">PlatformFG/Off</SD>
@@ -1436,12 +1315,6 @@
                                   <SD GID="affectedState">Agent1/S_On</SD>
                                   <SDG GID="actionItem">
                                     <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">DefaultFG/On</SD>
-                                  </SDG>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
                                       <SHORT-NAME>actionItem_1</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">PlatformFG/On</SD>
@@ -1452,12 +1325,6 @@
                                     <SHORT-NAME>ActionItemList_8</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent1/S_Verify</SD>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">DefaultFG/Verify</SD>
-                                  </SDG>
                                   <SDG GID="actionItem">
                                     <SDG-CAPTION>
                                       <SHORT-NAME>actionItem_1</SHORT-NAME>
@@ -1498,24 +1365,6 @@
                         </SDGS>
                       </ADMIN-DATA>
                     </GENERIC-MODULE-INSTANTIATION>
-                    <!-- <IDSM-MODULE-INSTANTIATION UUID="">
-                      <SHORT-NAME>idsmModuleInstantiation</SHORT-NAME>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG>
-                            <SD GID="MinBuffer">1</SD>
-                            <SD GID="MaxBuffer">10</SD>
-                            <SD GID="SendPort">50002</SD>
-                            <SD GID="TMin">1000</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <NETWORK-INTERFACE-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/ARRoot/PlatformModuleEthernetEndpoint</NETWORK-INTERFACE-REF>
-                      <REPORTABLE-SECURITY-EVENT-REFS>
-                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping1</REPORTABLE-SECURITY-EVENT-REF>
-                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping2</REPORTABLE-SECURITY-EVENT-REF>
-                      </REPORTABLE-SECURITY-EVENT-REFS>
-                    </IDSM-MODULE-INSTANTIATION> -->
                     <GENERIC-MODULE-INSTANTIATION>
                       <SHORT-NAME>PhmModuleInstantiation</SHORT-NAME>
                       <ADMIN-DATA>
@@ -1535,664 +1384,29 @@
                         </SDGS>
                       </ADMIN-DATA>
                     </GENERIC-MODULE-INSTANTIATION>
-                    <!-- <UCM-MODULE-INSTANTIATION>
-                      <SHORT-NAME>UcmModuleInstantiation</SHORT-NAME>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="xAAP">
-                            <SDG-CAPTION>
-                              <SHORT-NAME>xAAP_0</SHORT-NAME>
-                            </SDG-CAPTION>
-                            <SDG GID="UCMS">
-                              <SDG-CAPTION>
-                                <SHORT-NAME>UCMS_0</SHORT-NAME>
-                              </SDG-CAPTION>
-                              <SDG GID="Devices">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>Devices</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SDG GID="Device">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Device_0</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">0</SD>
-                                  <SD GID="type">POSIX_blkdev</SD>
-                                  <SD GID="node">/dev/loop0</SD>
-                                  <SD GID="exclusive_io">false</SD>
-                                  <SD GID="sync_io">false</SD>
-                                  <SD GID="align_io">false</SD>
-                                  <SD GID="erase">false</SD>
-                                  <SD GID="size">471859200</SD>
-                                  <SD GID="block_size">512</SD>
-                                  <SD GID="erase_size">512</SD>
-                                  <SD GID="address">0x00000000</SD>
-                                  <SDG GID="MemSlots">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>MemSlots</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_0</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">0</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x00000000</SD>
-                                      <SD GID="swc_group">install_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_1</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">1</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x00A00000</SD>
-                                      <SD GID="swc_group">install_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_2</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">2</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x01400000</SD>
-                                      <SD GID="swc_group">install_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_3</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">3</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x01E00000</SD>
-                                      <SD GID="swc_group">fail_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_4</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">4</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x02800000</SD>
-                                      <SD GID="swc_group">remove_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_5</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">5</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x03200000</SD>
-                                      <SD GID="swc_group">remove_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_6</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">6</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x03C00000</SD>
-                                      <SD GID="swc_group">swc_1_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_7</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">7</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x04600000</SD>
-                                      <SD GID="swc_group">remove_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_8</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">8</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x05000000</SD>
-                                      <SD GID="swc_group">remove_fail_rollback_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_9</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">9</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x05A00000</SD>
-                                      <SD GID="swc_group">get_history_install_pkg_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_10</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">10</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x06400000</SD>
-                                      <SD GID="swc_group">get_history_install_pkg2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_11</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">11</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x06E00000</SD>
-                                      <SD GID="swc_group">update_revert_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_12</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">12</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x07800000</SD>
-                                      <SD GID="swc_group">update_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_13</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">13</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x08200000</SD>
-                                      <SD GID="swc_group">install_pkg_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_14</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">14</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x08C00000</SD>
-                                      <SD GID="swc_group">install_pkg2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_15</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">15</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x09600000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_16</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">16</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0A000000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc2_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_17</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">17</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0AA00000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc3_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_18</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">18</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="offset">0x0B400000</SD>
-                                      <SD GID="swc_group">get_history_verify_swc4_img</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_19</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">19</SD>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="swc_group">reboot_success_img</SD>
-                                      <SD GID="offset">0x0BE00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_20</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">20</SD>
-                                      <SD GID="swc_group">reboot_no_response_img</SD>
-                                      <SD GID="offset">0x0C800000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_21</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">21</SD>
-                                      <SD GID="swc_group">reboot_reject_img</SD>
-                                      <SD GID="offset">0x0D200000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_22</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">22</SD>
-                                      <SD GID="swc_group">ipc_install_swc_img</SD>
-                                      <SD GID="offset">0x0DC00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_23</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">23</SD>
-                                      <SD GID="swc_group">ipc_install_rollback_img</SD>
-                                      <SD GID="offset">0x0E600000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_24</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">24</SD>
-                                      <SD GID="swc_group">activate_nochecksum_img</SD>
-                                      <SD GID="offset">0x0F000000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_25</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">25</SD>
-                                      <SD GID="swc_group">activate_verification_img</SD>
-                                      <SD GID="offset">0x0FA00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_26</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">26</SD>
-                                      <SD GID="swc_group">rollback_verification_img</SD>
-                                      <SD GID="offset">0x10400000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_27</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">27</SD>
-                                      <SD GID="swc_group">enable_verification_img</SD>
-                                      <SD GID="offset">0x10E00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_28</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">28</SD>
-                                      <SD GID="swc_group">nochecksum_img</SD>
-                                      <SD GID="offset">0x11800000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_29</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">29</SD>
-                                      <SD GID="swc_group">corrupt_verification_img</SD>
-                                      <SD GID="offset">0x12200000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_30</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">30</SD>
-                                      <SD GID="swc_group">disable_verification_img</SD>
-                                      <SD GID="offset">0x12C00000</SD>
-                                    </SDG>
-                                    <SDG GID="MemSlot">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>MemSlot_31</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="max_size">10485760</SD>
-                                      <SD GID="type">None</SD>
-                                      <SD GID="id">31</SD>
-                                      <SD GID="swc_group">error_check_img</SD>
-                                      <SD GID="offset">0x13600000</SD>
-                                    </SDG>
-                                  </SDG>
-                                </SDG>
-                              </SDG>
-                              <SDG GID="General">
-                                <SD GID="path_scratch_folder">/opt/vrte/ucm-pkgmanager/data</SD>
-                                <SD GID="path_swc_db_folder">/opt/vrte/ucm-pkgmanager/ucmdb</SD>
-                                <SD GID="fc_stm_enable">true</SD>
-                                <SD GID="fc_crypto_enable">false</SD>
-                                <SD GID="fc_exm_enable">true</SD>
-                                <SD GID="transfer_block_size">64512</SD>
-                                <SD GID="path_initial_update_manifest">/opt/vrte/ucm-pkgmanager/init_manifests</SD>
-                                <SD GID="write_verification">Never</SD>
-                                <SD GID="transfer_persist_frequency">10</SD>
-                                <SD GID="mem_maximum_number_of_transactions">10</SD>
-                                <SD GID="mem_maximum_number_of_artefacts">16</SD>
-                                <SD GID="mem_maximum_size_of_update_manifest">64</SD>
-                                <SD GID="mem_pool_size">8</SD>
-                                <SD GID="tmo_prepare_rollback_maximum_number_of_retries">3</SD>
-                                <SD GID="tmo_prepare_rollback_retry_interval_time">10</SD>
-                                <SD GID="tmo_prepare_update_maximum_number_of_retries">3</SD>
-                                <SD GID="tmo_prepare_update_retry_interval_time">10</SD>
-                                <SD GID="tmo_verify_update_maximum_number_of_retries">3</SD>
-                                <SD GID="tmo_verify_update_retry_interval_time">10</SD>
-                                <SD GID="dep_update_management">ucm_pkgmanager/RootSwComponentPrototypeUCMS/PPortPackageManagement</SD>
-                                <SD GID="dep_update_request">1</SD>
-                                <SDG GID="ref_ucms_process">
-                                  <SDX-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/ucm_pkgmanager</SDX-REF>
-                                </SDG>
-                                <SD GID="api_processing_mode">Event</SD>
-                              </SDG>
-                              <SDG GID="Pipeline">
-                                <SD GID="ppl_generic_timeout">10</SD>
-                                <SD GID="ppl_service_timeout">3600</SD>
-                              </SDG>
-                              <SDG GID="Images">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>Images</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_0</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">0</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_swc_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_1</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">1</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_revert_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_2</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">2</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_rollback_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_3</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">3</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">fail_rollback_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_4</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">4</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_swc_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_5</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">5</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_revert_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_6</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">6</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">swc_1_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_7</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">7</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_rollback_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_8</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">8</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">remove_fail_rollback_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_9</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">9</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_install_pkg_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_10</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">10</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_install_pkg2_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_11</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">11</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">update_revert_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_12</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">12</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">update_swc_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_13</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">13</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_pkg_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_14</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">14</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">install_pkg2_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_15</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">15</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_16</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">16</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc2_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_17</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">17</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc3_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_18</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">18</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">get_history_verify_swc4_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_19</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">19</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_success_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_20</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">20</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_no_response_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_21</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">21</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">reboot_reject_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_22</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">22</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">ipc_install_swc_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_23</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">23</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">ipc_install_rollback_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_24</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">24</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">activate_nochecksum_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_25</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">25</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">activate_verification_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_26</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">26</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">rollback_verification_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_27</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">27</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">enable_verification_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_28</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">28</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">nochecksum_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_29</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">29</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">corrupt_verification_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_30</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">30</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">disable_verification_img</SD>
-                                </SDG>
-                                <SDG GID="Image">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Image_31</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="id">31</SD>
-                                  <SD GID="mount_ro">true</SD>
-                                  <SD GID="swc_group">error_check_img</SD>
-                                </SDG>
-                              </SDG>
-                            </SDG>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <IDENTIFIER>UCMS_FlexibleSafety</IDENTIFIER>
-                      <MAX-NUMBER-OF-PARALLEL-TRANSFERS>4</MAX-NUMBER-OF-PARALLEL-TRANSFERS>
-                      <UCM-SOFTWARE-VERSION>3.11.0-0</UCM-SOFTWARE-VERSION>
-                    </UCM-MODULE-INSTANTIATION> -->
+                    <IAM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>IAMModuleInstantiation</SHORT-NAME>
+                      <GRANT-REFS>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Controller_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Controller_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Agent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Agent_01_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutController_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_StopUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
+                      </GRANT-REFS>
+                      <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
+                    </IAM-MODULE-INSTANTIATION>
                     <DO-IP-INSTANTIATION>
                       <SHORT-NAME>DoIpInstantiation</SHORT-NAME>
                       <ADMIN-DATA>
@@ -2293,10 +1507,6 @@
                       <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/MachineFG</TYPE-TREF>
                     </MODE-DECLARATION-GROUP-PROTOTYPE>
                     <MODE-DECLARATION-GROUP-PROTOTYPE S="">
-                      <SHORT-NAME>DefaultFG</SHORT-NAME>
-                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/DefaultFG</TYPE-TREF>
-                    </MODE-DECLARATION-GROUP-PROTOTYPE>
-                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
                       <SHORT-NAME>PlatformFG</SHORT-NAME>
                       <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
                     </MODE-DECLARATION-GROUP-PROTOTYPE>
@@ -2314,11 +1524,6 @@
                       <SHORT-NAME>DltApplication_STM</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>State Management</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>STM</APPLICATION-ID>
-                    </DLT-APPLICATION>
-                    <DLT-APPLICATION>
-                      <SHORT-NAME>DltApplication_NMAp</SHORT-NAME>
-                      <APPLICATION-DESCRIPTION>UdpNm logger</APPLICATION-DESCRIPTION>
-                      <APPLICATION-ID>NMAp</APPLICATION-ID>
                     </DLT-APPLICATION>
                     <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_PHM</SHORT-NAME>
@@ -2345,65 +1550,8 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-                    <DLT-APPLICATION>
-                      <SHORT-NAME>DltApplication_STMD</SHORT-NAME>
-                      <APPLICATION-DESCRIPTION>rb-stm-dummy-fg-app</APPLICATION-DESCRIPTION>
-                      <APPLICATION-ID>STMD</APPLICATION-ID>
-                      <CONTEXTS>
-                        <DLT-CONTEXT-REF-CONDITIONAL>
-                          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/SoftwareClusters/DltContext_TEST</DLT-CONTEXT-REF>
-                        </DLT-CONTEXT-REF-CONDITIONAL>
-                      </CONTEXTS>
-                    </DLT-APPLICATION>
-                    <!-- <DLT-APPLICATION>
-                      <SHORT-NAME>DltApplication_UCMS</SHORT-NAME>
-                      <APPLICATION-DESCRIPTION>UCM subordinate</APPLICATION-DESCRIPTION>
-                      <APPLICATION-ID>UCMS</APPLICATION-ID>
-                    </DLT-APPLICATION>
-                    <DLT-APPLICATION>
-                      <SHORT-NAME>DltApplication_UCMM</SHORT-NAME>
-                      <APPLICATION-DESCRIPTION>UCM Master</APPLICATION-DESCRIPTION>
-                      <APPLICATION-ID>UCMM</APPLICATION-ID>
-                    </DLT-APPLICATION> -->
                   </APPLICATIONS>
                 </DLT-ECU>
-              </ELEMENTS>
-            </AR-PACKAGE>
-            <AR-PACKAGE>
-              <SHORT-NAME>NM_Config_MA1_pkg</SHORT-NAME>
-              <ELEMENTS>
-                <NM-HANDLE-TO-FUNCTION-GROUP-STATE-MAPPING UUID="">
-                  <SHORT-NAME>NM_Handler_PN1_To_FG</SHORT-NAME>
-                  <FUNCTION-GROUP-IREFS>
-                    <FUNCTION-GROUP-IREF>
-                      <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
-                    </FUNCTION-GROUP-IREF>
-                  </FUNCTION-GROUP-IREFS>
-                  <NM-HANDLE-REF DEST="NM-NETWORK-HANDLE">/RB/VRTE/Machines/FlexibleSafety/NM_Instantiation_PN1/NM_NetworkHandle_PN1</NM-HANDLE-REF>
-                </NM-HANDLE-TO-FUNCTION-GROUP-STATE-MAPPING>
-                <NM-CONFIG UUID="">
-                  <SHORT-NAME>NM_config_MA1</SHORT-NAME>
-                  <NM-CLUSTERS>
-                    <UDP-NM-CLUSTER>
-                      <SHORT-NAME>UDP_NmCluster_MA1</SHORT-NAME>
-                      <NM-NODES>
-                        <UDP-NM-NODE S="">
-                          <SHORT-NAME>UDP_MN_Node1</SHORT-NAME>
-                          <CATEGORY></CATEGORY>
-                          <MACHINE-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-REF>
-                          <NM-COORDINATOR-ROLE>ACTIVE</NM-COORDINATOR-ROLE>
-                          <NM-NODE-ID>1</NM-NODE-ID>
-                          <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
-                        </UDP-NM-NODE>
-                      </NM-NODES>
-                      <NETWORK-CONFIGURATION S="">
-                        <IPV-4-MULTICAST-IP-ADDRESS>224.244.224.245</IPV-4-MULTICAST-IP-ADDRESS>
-                        <IPV-6-MULTICAST-IP-ADDRESS></IPV-6-MULTICAST-IP-ADDRESS>
-                        <UDP-PORT>7700</UDP-PORT>
-                      </NETWORK-CONFIGURATION>
-                    </UDP-NM-CLUSTER>
-                  </NM-CLUSTERS>
-                </NM-CONFIG>
               </ELEMENTS>
             </AR-PACKAGE>
             <AR-PACKAGE>
@@ -2490,6 +1638,8 @@
                       </AP-APPLICATION-ENDPOINTS>
                     </ETHERNET-COMMUNICATION-CONNECTOR>
                   </COMMUNICATION-CONNECTORS>
+                  <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
+                  <PNC-PREPARE-SLEEP-TIMER>3.0</PNC-PREPARE-SLEEP-TIMER>
                   <SERVICE-DISCOVERY-CONFIGS>
                     <SOMEIP-SERVICE-DISCOVERY>
                       <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</MULTICAST-SD-IP-ADDRESS-REF>
@@ -2514,7 +1664,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>192.168.62.11</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>192.168.115.20</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
@@ -2525,7 +1675,7 @@
                               <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
