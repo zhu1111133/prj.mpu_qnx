@@ -95,12 +95,9 @@ public:
     /// @error CryptoErrc::kInvalidInputSize  if this context does not support the size of @c input
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    //RULECHECKER_comment(1, 2, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual ara::core::Result<SecretSeed::Uptrc> DecapsulateSeed(ReadOnlyMemRegion input,
     		ara::core::Optional<AllowedUsageFlags> allowedUsage
     ) const noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_21412}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02102}
@@ -119,15 +116,12 @@ public:
     /// @error CryptoErrc::kInvalidInputSize  if this context does not support the size of @c input
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    //RULECHECKER_comment(1, 6, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false) 
     virtual ara::core::Result<SymmetricKey::Uptrc> DecapsulateKey(ReadOnlyMemRegion input,
     	CryptoAlgId keyingDataAlgId,
         KeyDerivationFunctionCtx& kdf,
 		CryptoAlgId kekAlgId,
 		ara::core::Optional<AllowedUsageFlags> allowedUsage
     ) const noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_21413}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02001}

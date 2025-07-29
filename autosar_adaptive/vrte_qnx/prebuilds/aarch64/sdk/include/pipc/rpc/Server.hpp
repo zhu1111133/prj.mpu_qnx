@@ -93,10 +93,9 @@ public:
     {
         if (EXPECT_UNLIKELY(!executor_))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Can't offer without an executor." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Can't offer without an executor.";
+
             return ReturnCode::kNoExecutorRegistered;
         }
         return BaseClass::startOffer();
@@ -120,10 +119,8 @@ public:
         // client endpoint's refCount.
         // We release it in-between to enable parallel execution of requests.
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
             std::lock_guard<std::mutex> lock(this->mutex_);
-            // clang-format on
             ret = pendingRequests_.try_pop(request);
             if (ret == ReturnCode::kOk)
             {
@@ -134,6 +131,11 @@ public:
 
         if (ret == ReturnCode::kOk)
         {
+            pendingRequestCnt_--;
+            if (useExecutingRequestCnt_)
+            {
+                executingRequestCnt_++;
+            }
             RpcReply reply;
             reply.requestId = request.requestId;
             reply.data.emplace();
@@ -145,24 +147,15 @@ public:
                 clientEndpointEntry.getEndpoint().sendDatagram(reply);
             }
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
                 std::lock_guard<utils::Mutex> lock{this->mutex_};
-                // clang-format on
                 clientEndpointEntry.decrementRefCount();
             }
-            validRequestCnt_--;
-        }
-        else
-        {
-            // only decrement if there are invalid method pendings in the method queue, otherwise processNextRequest()
-            // was called when no request has been made
-            if (invalidRequestCnt_ > 0)
+            if (useExecutingRequestCnt_)
             {
-                invalidRequestCnt_--;
+                executingRequestCnt_--;
             }
         }
-
         return !pendingRequests_.empty();
     }
 
@@ -187,6 +180,12 @@ public:
         ret = pendingRequests_.try_pop(request);
         if (ret == ReturnCode::kOk)
         {
+            pendingRequestCnt_--;
+            if (useExecutingRequestCnt_)
+            {
+                executingRequestCnt_++;
+            }
+
             RpcReply reply;
             reply.requestId = request.requestId;
             reply.data.emplace();
@@ -194,15 +193,9 @@ public:
             auto& clientEndpointEntry = endpoint_.getEndpointEntries()[request.sessionId];
             clientEndpointEntry.getEndpoint().sendDatagram(reply);
 
-            validRequestCnt_--;
-        }
-        else
-        {
-            // only decrement if there are invalid method pendings in the method queue, otherwise processNextRequest()
-            // was called when no request has been made
-            if (invalidRequestCnt_ > 0)
+            if (useExecutingRequestCnt_)
             {
-                invalidRequestCnt_--;
+                executingRequestCnt_--;
             }
         }
 
@@ -266,50 +259,39 @@ private:
     /** @brief Function for receiving a request. */
     inline void receiveRequest(Socket& socket, const RequestDatagram& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
-        
-        // clang-format off
+
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-        PIPC_LOG_DEBUG() << "Rpc Server: Received a request." ;
-        // clang-format on
+        PIPC_LOG_DEBUG() << "Rpc Server: Received a request.";
 
         if (EXPECT_UNLIKELY(!this->isOffering()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Received a request while not offering." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Received a request while not offering.";
             return;
         }
 
         auto clientEndpoint = endpoint_.get(msg.payload().sessionId);
         if (EXPECT_UNLIKELY(!clientEndpoint))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Received a request with invalid sessionId." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Received a request with invalid sessionId.";
             return;
         }
 
         if (EXPECT_UNLIKELY(clientEndpoint->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Received a request from invalid socket." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Received a request from invalid socket.";
             return;
         }
 
-        if (EXPECT_UNLIKELY(validRequestCnt_ + invalidRequestCnt_ >= PIPC_MAX_PENDING_RPC_REQUESTS))
+        if (EXPECT_UNLIKELY(pendingRequestCnt_ + executingRequestCnt_ >= PIPC_MAX_PENDING_RPC_REQUESTS))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: The limit for the maximum number of valid and invalid pending requests has been reached." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: The limit for the maximum number of valid and invalid pending requests "
+                                "has been reached.";
             RpcReply reply;
             reply.requestId = msg.payload().requestId;
             reply.data.reset();
@@ -320,10 +302,9 @@ private:
         ReturnCode ret = pendingRequests_.try_emplace(msg.payload());
         if (EXPECT_UNLIKELY(ret == ReturnCode::kQueueFull))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Server: Pending requests queue is full." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Server: Pending requests queue is full.";
+
             // Sending empty reply to notify the client that the request is dropped
             RpcReply reply;
             reply.requestId = msg.payload().requestId;
@@ -332,7 +313,7 @@ private:
             return;
         }
 
-        validRequestCnt_++;
+        pendingRequestCnt_++;
 
         if (requestReceivedCbk_)
         {

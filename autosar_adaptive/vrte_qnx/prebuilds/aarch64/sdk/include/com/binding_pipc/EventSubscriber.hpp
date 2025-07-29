@@ -1,4 +1,4 @@
-/// @copyright : 2022 Robert Bosch GmbH. All rights reserved.
+/// @copyright : 2020 Robert Bosch GmbH. All rights reserved.
 
 #ifndef COM_BINDING_PIPC_EVENT_SUBSCRIBER_HPP
 #define COM_BINDING_PIPC_EVENT_SUBSCRIBER_HPP

@@ -79,6 +79,10 @@ if(NOT TARGET UCMS::ccflags-common)
     INTERFACE UCMS_API_ARA_VERSION=${UCMS_API_ARA_VERSION}
     INTERFACE UCMS_STM_ARA_VERSION=${UCMS_STM_ARA_VERSION}
 
+    INTERFACE $<$<BOOL:${VRTE_SW}>:UCMS_BUILD_SW=1>
+    INTERFACE $<$<BOOL:${VRTE_UT}>:UCMS_BUILD_UT=1>
+    INTERFACE $<$<BOOL:${VRTE_CT}>:UCMS_BUILD_CT=1>
+    INTERFACE $<$<BOOL:${VRTE_BT}>:UCMS_BUILD_BT=1>
     INTERFACE $<$<BOOL:${UCMS_GTEST_TESTING}>:UCMS_GTEST_TESTING=1>
     INTERFACE $<$<BOOL:${UCMS_GTEST_SOURCES}>:UCMS_GTEST_SOURCES=1>
     INTERFACE $<$<BOOL:${UCMS_SYSLOG_ENABLE}>:UCMS_SYSLOG_ENABLE=1>
@@ -90,6 +94,8 @@ if(NOT TARGET UCMS::ccflags-common)
     INTERFACE $<$<CONFIG:Release>:BUILD_TYPE_RELEASE>
     INTERFACE $<$<CONFIG:MinsizeRel>:BUILD_TYPE_MINSIZEREL>
     INTERFACE $<$<CONFIG:RelWithDebInfo>:BUILD_TYPE_RELWITHDEBINFO>
+
+    INTERFACE $<$<COMPILE_LANGUAGE:CXX>:_LIBCPP_CHAR_TRAITS_REMOVE_BASE_SPECIALIZATION>
 
     # INTERFACE $<$<CONFIG:Debug>:BUILD_TYPE_STRING=\"Debug\">
     # INTERFACE $<$<CONFIG:Release>:BUILD_TYPE_STRING=\"Release\">
@@ -110,7 +116,12 @@ if(NOT TARGET UCMS::ccflags-common)
     # INTERFACE $<$<COMPILE_LANGUAGE:C>:-ffunction-sections>
     # INTERFACE $<$<COMPILE_LANGUAGE:C>:-fasynchronous-unwind-tables>
 
-    INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
+    # INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
+    # everything that is not QNX
+    INTERFACE $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<STREQUAL:${CMAKE_CXX_COMPILER_ID},QCC>>>:-std=c++14>
+    # if this is not set QNX < 8.0 defaults to c++11, for QNX >= 8.0 default is c++17
+    INTERFACE $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<STREQUAL:${CMAKE_CXX_COMPILER_ID},QCC>,$<VERSION_LESS:${CMAKE_CXX_COMPILER_VERSION},12.0>>:-std=c++14>
+
     # INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-fvisibility-inlines-hidden>
     # INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-fasynchronous-unwind-tables>
 
@@ -177,14 +188,12 @@ if(NOT TARGET UCMS::ccflags-strict)
     INTERFACE -Wlogical-op
     INTERFACE -Wcast-align
     INTERFACE -Wconversion
-    INTERFACE -Wdeprecated
     INTERFACE -Winvalid-pch
     INTERFACE -Wswitch-bool
     INTERFACE -Wfloat-equal
     INTERFACE -Wswitch-enum
     INTERFACE -Wwrite-strings
     INTERFACE -Wpointer-arith
-    INTERFACE -Wuninitialized
     INTERFACE -Wswitch-default
     INTERFACE -Wmissing-braces
     INTERFACE -Wstrict-aliasing
@@ -196,6 +205,10 @@ if(NOT TARGET UCMS::ccflags-strict)
     INTERFACE -Wstrict-aliasing=3
     INTERFACE -Wformat-nonliteral
     INTERFACE -Wimplicit-fallthrough
+
+    INTERFACE $<$<AND:$<STREQUAL:${CMAKE_CXX_COMPILER_ID},QCC>,$<VERSION_GREATER_EQUAL:${CMAKE_CXX_COMPILER_VERSION},12.0>>:-Wno-uninitialized -Wno-infinite-recursion -Wno-deprecated>
+    INTERFACE $<$<AND:$<STREQUAL:${CMAKE_CXX_COMPILER_ID},QCC>,$<NOT:$<VERSION_GREATER_EQUAL:${CMAKE_CXX_COMPILER_VERSION},12.0>>>:-Wuninitialized -Wdeprecated>
+    INTERFACE $<$<NOT:$<STREQUAL:${CMAKE_CXX_COMPILER_ID},QCC>>:-Wuninitialized -Wdeprecated>
 
     INTERFACE $<$<COMPILE_LANGUAGE:C>:-Wimplicit>
     INTERFACE $<$<COMPILE_LANGUAGE:C>:-Wstrict-prototypes>

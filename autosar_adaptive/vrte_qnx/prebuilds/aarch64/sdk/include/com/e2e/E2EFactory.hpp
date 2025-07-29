@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2020-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2020-2025 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -36,9 +36,7 @@ namespace e2e
  * @return If provided configuration is valid , return a pointer to the E2E-protector instance  , otherwise return a
  * disabled protector
  */
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter is casted to sub class", true) */
-// clang-format on
+// RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter is casted to sub class", true)
 std::unique_ptr<IE2EProtector> getE2EProtector(const ProfileConfig& cde);
 
 /**
@@ -52,9 +50,7 @@ std::unique_ptr<IE2EProtector> getE2EProtector(const ProfileConfig& cde);
  * @return If provided configuration is valid , return a pointer to the E2E-checker instance , otherwise return a
  * disabled checker
  */
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter is casted to sub class", true) */
-// clang-format on
+// RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter is casted to sub class", true)
 std::unique_ptr<IE2EChecker> getE2EChecker(const ProfileConfig& cde);
 
 /**
@@ -63,6 +59,9 @@ std::unique_ptr<IE2EChecker> getE2EChecker(const ProfileConfig& cde);
  * If the protection props contains a profile that is not supported, or if there is no protectionProps,
  * a E2EProtector or E2EChecker with Profile disabled will be returned.
  */
+// RULECHECKER_comment(4, 1, check_max_control_nesting_depth, "Nested conditionals required by design.", true)
+// RULECHECKER_comment(3, 1, check_max_cyclomatic_complexity, "The logic within each statement is simple and does not contribute to a high complexity.", true)
+// RULECHECKER_comment(2, 1, check_max_maintainable_code_lines, "The extensive code is a necessary consequence of the numerous if statements required to support the diverse range of E2E profiles.", true)
 template<typename ProtectionPropsT, typename FactoryT>
 auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, FactoryT& factory)
     -> decltype(factory(ProfileConfig_Disabled()))
@@ -97,7 +96,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
                     && (maxDataLength <= std::numeric_limits<uint16_t>::max())
                     && (maxDeltaCounter <= std::numeric_limits<uint16_t>::max()))
                 {
-                    ProfileConfig_04 profile_04{protection->dataId(),                   // dataId
+                    // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                    ProfileConfig_04 profile_04{protection->dataIds()->data()[0],       // dataId
                                                 static_cast<uint16_t>(minDataLength),   // minDataLength
                                                 static_cast<uint16_t>(maxDataLength),   // maxDataLength
                                                 static_cast<uint16_t>(maxDeltaCounter), // maxDeltaCounter
@@ -114,7 +114,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
             }
             if (protection->profileConfig()->profileName()->str() == "PROFILE_05")
             {
-                uint32_t dataId{protection->dataId()};
+                // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                uint32_t dataId{protection->dataIds()->data()[0]};
                 uint32_t dataLength{protection->dataLength()};
                 uint32_t maxDeltaCounter{protection->profileConfig()->maxDeltaCounter()};
 
@@ -138,7 +139,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
             }
             if (protection->profileConfig()->profileName()->str() == "PROFILE_06")
             {
-                uint32_t dataId{protection->dataId()};
+                // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                uint32_t dataId{protection->dataIds()->data()[0]};
                 uint32_t minDataLength{protection->minDataLength()};
                 uint32_t maxDataLength{protection->maxDataLength()};
                 uint32_t maxDeltaCounter{protection->profileConfig()->maxDeltaCounter()};
@@ -166,7 +168,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
             }
             if (protection->profileConfig()->profileName()->str() == "PROFILE_07")
             {
-                ProfileConfig_07 profile_07{protection->dataId(),                           // dataId
+                // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                ProfileConfig_07 profile_07{protection->dataIds()->data()[0],               // dataId
                                             protection->minDataLength(),                    // minDataLength
                                             protection->maxDataLength(),                    // maxDataLength
                                             protection->profileConfig()->maxDeltaCounter(), // maxDeltaCounter
@@ -176,7 +179,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
             }
             if (protection->profileConfig()->profileName()->str() == "PROFILE_11")
             {
-                uint32_t dataId{protection->dataId()};
+                // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                uint32_t dataId{protection->dataIds()->data()[0]};
                 uint32_t dataLength{protection->dataLength()};
                 uint32_t maxDeltaCounter{protection->profileConfig()->maxDeltaCounter()};
 
@@ -199,6 +203,60 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
                         << ", dataLength=" << dataLength << ", maxDeltaCounter=" << maxDeltaCounter;
                 }
             }
+            if (protection->profileConfig()->profileName()->str() == "PROFILE_22")
+            {
+                std::array<uint8_t, 16U> dataIdList{};
+                // coverity[cert_exp34_c_violation] The return value of protection->dataIds() cannot be nullptr.
+                if ((protection->dataIds()->data() != nullptr) && (protection->dataIds()->size() == 16U))
+                {
+                    // coverity[cert_exp34_c_violation] The return value of protection->dataIds() cannot be nullptr.
+                    if (!std::all_of(protection->dataIds()->cbegin(),
+                                     protection->dataIds()->cend(),
+                                     [](uint32_t dataId) -> bool {
+                                         return dataId <= std::numeric_limits<uint8_t>::max();
+                                     }))
+                    {
+                        utils::Logger::GetInstance().LogError()
+                            << "Profile 22 requires a valid list of data IDs with values less than or equal to 255.";
+                        break;
+                    }
+
+                    // coverity[cert_exp34_c_violation] The return value of protection->dataIds() cannot be nullptr.
+                    auto data_ptr = protection->dataIds()->data();
+                    for (uint8_t i{0U}; i < 16U; ++i)
+                    {
+                        // coverity[autosar_cpp14_m5_0_15_violation] The pointer is arithmetic happens here by using the indexing operator, which is compliant.
+                        // coverity[cert_exp34_c_violation] The return value of protection->dataIds() cannot be nullptr.
+                        dataIdList[i] = static_cast<uint8_t>(data_ptr[i] & 0xFFU);
+                    }
+                }
+                else
+                {
+                    utils::Logger::GetInstance().LogError()
+                        << "Profile 22 requires a valid list of exactly 16 data IDs.";
+                    break;
+                }
+
+                uint32_t dataLength{protection->dataLength()};
+                uint32_t maxDeltaCounter{protection->profileConfig()->maxDeltaCounter()};
+
+                if ((dataLength <= std::numeric_limits<uint8_t>::max() + 1U)
+                    && (maxDeltaCounter <= std::numeric_limits<uint8_t>::max()))
+                {
+                    ProfileConfig_22 profile_22{dataIdList,
+                                                static_cast<uint16_t>(dataLength),
+                                                static_cast<uint8_t>(maxDeltaCounter),
+                                                0U,
+                                                sm};
+                    return factory(profile_22);
+                }
+                else
+                {
+                    utils::Logger::GetInstance().LogError()
+                        << "Value of Profile 22 configuration is too large. dataLength=" << dataLength
+                        << ", maxDeltaCounter=" << maxDeltaCounter;
+                }
+            }
             if (protection->profileConfig()->profileName()->str() == "PROFILE_04m")
             {
                 uint32_t minDataLength{protection->minDataLength()};
@@ -209,7 +267,8 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
                     && (maxDataLength <= std::numeric_limits<uint16_t>::max())
                     && (maxDeltaCounter <= std::numeric_limits<uint16_t>::max()))
                 {
-                    ProfileConfig_04m profile_04m{protection->dataId(),                   // dataId
+                    // coverity[cert_exp34_c_violation] The return value of dataIds()->data() cannot be nullptr.
+                    ProfileConfig_04m profile_04m{protection->dataIds()->data()[0],       // dataId
                                                   static_cast<uint16_t>(minDataLength),   // minDataLength
                                                   static_cast<uint16_t>(maxDataLength),   // maxDataLength
                                                   protection->sourceId(),                 // sourceId
@@ -234,13 +293,11 @@ auto getE2E(const ProtectionPropsT* protectionProps, uint16_t componentId, Facto
 }
 
 /**
- * @brief Get a Event E2EProtector.
+ * @brief Get event's E2EProtector.
  *
  * The IPC variant will always return a E2EProtector with Profile disabled.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-// clang-format on
+// RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
 template<typename InstanceT, typename EventT, typename = com::config::EnableIfIpcEvent<EventT>>
 std::unique_ptr<IE2EProtector> getEventE2EProtector(const InstanceT&, const EventT&)
 {
@@ -248,13 +305,11 @@ std::unique_ptr<IE2EProtector> getEventE2EProtector(const InstanceT&, const Even
 }
 
 /**
- * @brief Get a Event E2EChecker.
+ * @brief Get event's E2EChecker.
  *
  * The IPC variant will always return a E2EChecker with Profile disabled.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-// clang-format on
+// RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
 template<typename InstanceT, typename EventT, typename = com::config::EnableIfIpcEvent<EventT>>
 std::unique_ptr<IE2EChecker> getEventE2EChecker(const InstanceT&, const EventT&)
 {
@@ -262,13 +317,11 @@ std::unique_ptr<IE2EChecker> getEventE2EChecker(const InstanceT&, const EventT&)
 }
 
 /**
- * @brief Get a Method E2EProtector.
+ * @brief Get method's E2EProtector.
  *
  * The IPC variant will always return a E2EProtector with Profile disabled.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-// clang-format on
+// RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
 template<typename InstanceT, typename MethodT, typename = com::config::EnableIfIpcMethod<MethodT>>
 std::unique_ptr<IE2EProtector> getMethodE2EProtector(const InstanceT&, const MethodT&)
 {
@@ -276,13 +329,11 @@ std::unique_ptr<IE2EProtector> getMethodE2EProtector(const InstanceT&, const Met
 }
 
 /**
- * @brief Get a Method E2EChecker.
+ * @brief Get method's E2EChecker.
  *
  * The IPC variant will always return a E2EChecker with Profile disabled.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-// clang-format on
+// RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
 template<typename InstanceT, typename MethodT, typename = com::config::EnableIfIpcMethod<MethodT>>
 std::unique_ptr<IE2EChecker> getMethodE2EChecker(const InstanceT&, const MethodT&)
 {
@@ -290,7 +341,7 @@ std::unique_ptr<IE2EChecker> getMethodE2EChecker(const InstanceT&, const MethodT
 }
 
 /**
- * @brief Get a Event E2EProtector.
+ * @brief Get event's E2EProtector.
  */
 template<typename InstanceT, typename EventT, typename = com::config::EnableIfNotIpcEvent<EventT>, typename = EventT>
 std::unique_ptr<IE2EProtector> getEventE2EProtector(const InstanceT& instance, const EventT& event)
@@ -300,7 +351,7 @@ std::unique_ptr<IE2EProtector> getEventE2EProtector(const InstanceT& instance, c
 }
 
 /**
- * @brief Get a Event E2EChecker.
+ * @brief Get event's E2EChecker.
  */
 template<typename InstanceT, typename EventT, typename = com::config::EnableIfNotIpcEvent<EventT>, typename = EventT>
 std::unique_ptr<IE2EChecker> getEventE2EChecker(const InstanceT& instance, const EventT& event)
@@ -310,7 +361,7 @@ std::unique_ptr<IE2EChecker> getEventE2EChecker(const InstanceT& instance, const
 }
 
 /**
- * @brief Get a Method E2EProtector.
+ * @brief Get method's E2EProtector.
  */
 template<typename InstanceT, typename MethodT, typename = com::config::EnableIfNotIpcMethod<MethodT>, typename = MethodT>
 std::unique_ptr<IE2EProtector> getMethodE2EProtector(const InstanceT& instance, const MethodT& method)
@@ -320,7 +371,7 @@ std::unique_ptr<IE2EProtector> getMethodE2EProtector(const InstanceT& instance, 
 }
 
 /**
- * @brief Get a Method E2EChecker.
+ * @brief Get method's E2EChecker.
  */
 template<typename InstanceT, typename MethodT, typename = com::config::EnableIfNotIpcMethod<MethodT>, typename = MethodT>
 std::unique_ptr<IE2EChecker> getMethodE2EChecker(const InstanceT& instance, const MethodT& method)

@@ -18,10 +18,12 @@
 #ifndef UCMS_IPC__UCMS_IPC_CFG__FLATCFG__H_
 #define UCMS_IPC__UCMS_IPC_CFG__FLATCFG__H_
 
-// RULECHECKER_comment(1, 6, check_pragma_usage, "AZB-59047 - suppressed warnings from auto generated files", false);
+// RULECHECKER_comment(1, 8, check_pragma_usage, "AZB-59047 - suppressed warnings from auto generated files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
+#pragma GCC diagnostic ignored "-Wpedantic"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include "flatcfg/flatcfg.h"
 #include "ucm/gen/flatc/ucmsipc_flatcfg_generated.h"
 #pragma GCC diagnostic pop

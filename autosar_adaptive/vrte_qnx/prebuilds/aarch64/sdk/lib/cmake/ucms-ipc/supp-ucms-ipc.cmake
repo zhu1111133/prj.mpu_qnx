@@ -65,15 +65,6 @@ endif(NOT DEFINED core-types_FOUND)
 if(NOT TARGET UCMS::ucms-ipc_ccflags)
   add_library(UCMS::ucms-ipc_ccflags INTERFACE IMPORTED GLOBAL)
 
-  target_compile_options(UCMS::ucms-ipc_ccflags
-    INTERFACE $<$<COMPILE_LANGUAGE:C>:-std=c11>
-    INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
-  )
-
-  target_link_options(UCMS::ucms-ipc_ccflags
-    INTERFACE  $<$<PLATFORM_ID:QNX>:-lang-c++>
-  )
-
   target_compile_definitions(UCMS::ucms-ipc_ccflags
     INTERFACE _XOPEN_SOURCE=700
     INTERFACE _POSIX_C_SOURCE=200809L

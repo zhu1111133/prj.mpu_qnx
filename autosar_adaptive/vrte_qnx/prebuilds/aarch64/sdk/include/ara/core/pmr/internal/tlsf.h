@@ -485,6 +485,7 @@ class Control final {
     /// As a VERY rough starting point on how large the pool should be, use the formula
     /// Pool size in bytes = 1.03 * maximum number of allocated objects / 10 * sizeof(largest allocated object)
     /// If this is not sufficient, tests are necessary to find out how much memory is actually needed
+    /// @warning The size of the memory area cannot exceed 4227858432 bytes. If it does, the function will abort.
     /// @param mem_area Pointer to the memory area to be used
     /// @param size Size of the memory area
     void initialize_memory(void* mem_area, std::size_t size) {
@@ -505,6 +506,15 @@ class Control final {
         }
         // Subtract size of both initial headers
         usable_size_ = size - 2UL * internal::USED_BLOCK_HEADER_SIZE;
+
+        // Size of largest block that can be allocated using TLSF
+        constexpr std::size_t max_block_size =
+            (1UL << (ara::core::tlsf::internal::MAX_FLI)) -
+            (1UL << (ara::core::tlsf::internal::MAX_FLI - 1UL)) / ara::core::tlsf::internal::MAX_SLI;
+        if (usable_size_ > max_block_size) {
+            ara::core::Abort(
+                "[core-types][internal::TLSF::Control][FATAL] initialize_memory() - The memory area is too large for the TLSF allocator");
+        }
 
         internal::Block* blk{static_cast<internal::Block*>(mem_area)};
         first_physical_block_ = blk;

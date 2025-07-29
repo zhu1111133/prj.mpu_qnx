@@ -83,11 +83,8 @@
                     <PROCESS-TO-MACHINE-MAPPING>
                       <SHORT-NAME>dlt_qnx_system_FlexibleSafety_Mapping</SHORT-NAME>
                       <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
-                      <PERSISTENCY-CENTRAL-STORAGE-URI>/persist/metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
+                      <PERSISTENCY-CENTRAL-STORAGE-URI>/opt/vrte/usr/str-metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_qnx_system</PROCESS-REF>
-                      <SHALL-RUN-ON-REFS>
-                        <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/RB/VRTE/Machines/FlexibleSafety/Processor/ProcessorCore_0</SHALL-RUN-ON-REF>
-                      </SHALL-RUN-ON-REFS>
                     </PROCESS-TO-MACHINE-MAPPING>
                   </PROCESS-TO-MACHINE-MAPPINGS>
                 </PROCESS-TO-MACHINE-MAPPING-SET>
@@ -108,7 +105,7 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
-                      <VALUE>/opt/vrte/dev-aap-dlt/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                      <VALUE>/opt/vrte/lib:/lib</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
@@ -116,14 +113,14 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/data/</VALUE>
+                      <VALUE>/data</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
-                  <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
+                  <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
                   <TERMINATION-BEHAVIOR>PROCESS-IS-SELF-TERMINATING</TERMINATION-BEHAVIOR>
                   <TIMEOUT>
-                    <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                    <ENTER-TIMEOUT-VALUE>20.0</ENTER-TIMEOUT-VALUE>
                     <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
                   </TIMEOUT>
                 </STARTUP-CONFIG>

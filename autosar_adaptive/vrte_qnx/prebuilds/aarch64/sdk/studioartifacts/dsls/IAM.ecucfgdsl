@@ -17,7 +17,7 @@
 
 /* Structure definition for IAM begins */
 
-structure(IAM, 1.0, "draft") { // indices 1 to 9 are reserved for Enums , Irefs etc
+structure(IAM, 1.0) { // indices 1 to 9 are reserved for Enums , Irefs etc
 
 /*section 1 : Metmodel element IAMModuleInstantiation */
 //base classes not defined here as we dont require them for current scope

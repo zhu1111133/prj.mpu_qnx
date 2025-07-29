@@ -47,7 +47,7 @@ public:
       return true;
     }
     return false;
-  };
+  }
   ~GrantReqCOMObject() = default;
   GrantReqCOMObject(const GrantReqCOMObject &rhs) = default;
   GrantReqCOMObject &operator=(const GrantReqCOMObject &) = default;
@@ -67,16 +67,16 @@ public:
   T1 getOperationId() const { return this->OperationId; }
 };
 
-/// @brief method overide for cout of grant ServiceId and grant OperationId
+/// @brief method overide for LogStream of grant ServiceId and grant OperationId
 /// @param[in] grantReq
-/// @retval  ostream
+/// @retval  LogStream
 template <typename T1, typename T2, typename T3>
-std::ostream &operator<<(std::ostream &os,
-                         const GrantReqCOMObject<T1, T2, T3> &grantReq) {
-  os << " ServiceId-> " << grantReq.getServiceId() << " InstanceId-> "
-     << grantReq.getInstanceId() << " OperationId-> "
-     << grantReq.getOperationId();
-  return os;
+ara::log::LogStream &operator<<(ara::log::LogStream &logStream,
+                                const GrantReqCOMObject<T1, T2, T3> &grantReq) {
+  logStream << " ServiceId-> " << grantReq.getServiceId() << " InstanceId-> "
+            << grantReq.getInstanceId() << " OperationId-> "
+            << grantReq.getOperationId();
+  return logStream;
 }
 
 } // namespace grant

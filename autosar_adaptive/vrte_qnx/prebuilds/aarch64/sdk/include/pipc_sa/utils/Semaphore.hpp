@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -103,7 +103,7 @@ public:
         int ret;
         do
         {
-            ret = psx::sem_timedwait(&sem_, &tm.get());
+            ret = psx::sem_clockwait(&sem_, &tm.get());
         } while ((ret == -1) && (psx::get_errno() == EINTR));
         if (ret == 0)
         {
@@ -113,7 +113,7 @@ public:
         {
             if (psx::get_errno() != ETIMEDOUT)
             {
-                ErrorHandler::CriticalError(ErrorType::kPosix, "sem_timedwait");
+                ErrorHandler::CriticalError(ErrorType::kPosix, "sem_clockwait");
             }
             return false;
         }
@@ -129,6 +129,14 @@ public:
         {
             ErrorHandler::CriticalError(ErrorType::kPosix, "sem_post");
         }
+    }
+
+    /**
+     * @brief Post on the semaphore without checking the return code.
+     */
+    void postNoErrorCheck()
+    {
+        static_cast<void>(psx::sem_post(&sem_));
     }
 
     /**
@@ -167,7 +175,7 @@ public:
 
 private:
     /** @brief The POSIX Semaphore. */
-    /* RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true) */
+    // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by standard library implementation.", true)
     sem_t sem_{};
     /** @brief Flag if the semaphore is shared between processes. */
     int pshared_{0};

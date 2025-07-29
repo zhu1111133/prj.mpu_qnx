@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/diagnostic_monitor/diagnosticmonitorplugin.hpp
 /// @brief     Diagnostic Monitor plugin header
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -54,6 +54,9 @@ public:
 
     /// @brief see CIPluginExternalInterfaceBase for documentation
     void destroyExternalInterfaces() override;
+
+    /// @brief see CIPluginExternalInterfaceBase for documentation
+    ara::core::Vector<ara::core::String> getDependencyVersion() const override;
 
 private:
     // External interface implementation instance

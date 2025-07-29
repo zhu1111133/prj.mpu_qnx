@@ -22,11 +22,14 @@
 
 #include "flatbuffers/vrte.h"
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include "ara/core/map.h"
 #include "ara/core/result.h"
 #include "ara/core/string.h"
-#include "ara/core/string_view.h"
+#include <ara/core/string_view.h>
 #include "ara/core/vector.h"
+#pragma GCC diagnostic pop
 
 #include <algorithm>
 #include <cctype>

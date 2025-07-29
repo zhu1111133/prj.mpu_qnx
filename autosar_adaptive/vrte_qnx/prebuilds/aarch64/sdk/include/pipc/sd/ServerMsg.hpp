@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -40,9 +40,8 @@ namespace ServerMsgs
 struct RegisterProviderReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     RegisterProviderReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -63,9 +62,8 @@ struct RegisterProviderReply
 struct RegisterUserReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     RegisterUserReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -86,9 +84,8 @@ struct RegisterUserReply
 struct ProviderOnlineNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     ProviderOnlineNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -112,9 +109,8 @@ struct ProviderOnlineNotification
 struct ProviderOfflineNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     ProviderOfflineNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -131,14 +127,11 @@ struct ProviderOfflineNotification
 struct SocketOnlineNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     SocketOnlineNotification() = default;
 
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Parameters cannot be grouped together.", true);
-    // clang-format on
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Parameters cannot be grouped together.", true);
     /** @brief Constructor needed for emplacement semantics. */
     constexpr SocketOnlineNotification(uid_t peerUID,
                                        ProcSocketId socketId,
@@ -161,9 +154,8 @@ struct SocketOnlineNotification
 struct SocketOfflineNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     SocketOfflineNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -188,10 +180,8 @@ struct ConnectionRefusedNotification
 {
 };
 
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a locally defined enum class, should be kept here for better readability and maintenance.
 enum class Type : uint8_t
-// clang-format on
 {
     kRegisterProviderReply,
     kRegisterUserReply,
@@ -215,9 +205,8 @@ using Container = utils::TrivialVariant<RegisterProviderReply,
 /**
  * @brief Create a datagram for a ServerMsg of type T and return it.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true) */
-// clang-format on
+
+// RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true)
 template<typename T, typename... Args>
 transport::Datagram<Container> CreateDatagram(Args&&... args)
 {

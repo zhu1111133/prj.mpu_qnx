@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -54,21 +54,19 @@ public:
         In the construct method, an object of type T is created with the placement new operator at the address obj_.
         The alignment is not a problem here, since obj_ is already of the type "std:aligned_storage<sizeof(T),
         alignof(T)>:type", which means that the correct alignment for the type T already exists. The memory at obj_ can
-        now also be used by a reinterpret_cast to the type T as such. May lead to undefined behavior if construct 
+        now also be used by a reinterpret_cast to the type T as such. May lead to undefined behavior if construct
         (or another placement new) is not call before using T*. This lies in the responsibility of the caller.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The memory at the address obj_ is re-interpreted as type T, see Additional information.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The memory at the address obj_ is re-interpreted as type T, see Additional information.", true)
         return reinterpret_cast<T*>(&obj_);
     }
 
     /**
      * @brief Construct an object by emplacing it.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "the placement new is a non-const operation",false) */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "the placement new is a non-const operation",false)
     template<typename... Args>
     inline void construct(Args&&... args) noexcept
     {

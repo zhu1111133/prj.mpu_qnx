@@ -264,11 +264,10 @@ public:
    /// @traceid{SWS_DM_00523}@tracestatus{draft}
    /// @uptrace{RS_AP_00119}
    /// @uptrace{RS_AP_00132}
-   // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    void ThrowAsException( const ara::core::ErrorCode& errorCode ) const noexcept( false ) override
    {
       ara::core::ThrowOrTerminate<Exception>( errorCode );
-      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above )
+      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above );
    }
 };
 
@@ -360,11 +359,10 @@ public:
    /// @traceid{SWS_DM_00995}@tracestatus{draft}
    /// @uptrace{RS_AP_00119}
    /// @uptrace{RS_AP_00132}
-   // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    void ThrowAsException( const ara::core::ErrorCode& errorCode ) const noexcept( false ) override
    {
       ara::core::ThrowOrTerminate<Exception>( errorCode );
-      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above )
+      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above );
    }
 };
 
@@ -457,11 +455,10 @@ public:
    /// @traceid{SWS_DM_01002}@tracestatus{draft}
    /// @uptrace{RS_AP_00119}
    /// @uptrace{RS_AP_00132}
-   // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    void ThrowAsException( const ara::core::ErrorCode& errorCode ) const noexcept( false ) override
    {
       ara::core::ThrowOrTerminate<Exception>( errorCode );
-      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above )
+      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above );
    }
 };
 

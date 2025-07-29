@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      include/bosch/vrte/stm/ecucfg/configmanagerproject.hpp
 /// @brief     Config Manager Project header file
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -70,9 +70,9 @@ public:
     size_t getStmSafeMemoryPoolSize() const;
 
     /// @brief This method gets the data information from STM ECUCFG file
-    ///
-    /// @return                     Success (true) or Failure (false)
-    bool loadDataFromEcuCfg();
+    /// @param f_forceReload boolean to either force the reload or not
+    /// @return Success (true) or Failure (false)
+    bool loadDataFromEcuCfg(bool f_forceReload);
 
     /// @brief loads the STM-NM configuration into an internal data base. Before loading any previous configuration is
     /// removed.
@@ -84,6 +84,11 @@ public:
     ///
     /// @return vector containing the state machine service instance specifiers
     const Vector<ServiceInstanceSpecifier> getStateMachineServiceInstanceSpecifiers() const override;
+
+    /// @brief Returns the state network state instance specifiers that have been parsed from the ARXML configuration
+    ///
+    /// @return vector containing the network state instance specifiers
+    const Vector<ServiceInstanceSpecifier> getNetworkStateInstanceSpecifiers() const override;
 
     /// @brief Returns the state machine notifications that have been parsed from the ARXML configuration
     ///
@@ -117,13 +122,12 @@ public:
     bool getFGDataInfo(FunctionGroupInfo& f_fgInfo, const String& f_fgname) const override;
 
     /// @brief Please check CIConfigManager for documentation of this method.
-    bool reloadEcuCfg() override;
+    /// @param f_forceReload boolean to either force the reload or not
+    /// @return Success (true) or Failure (false)
+    bool reloadEcuCfg(bool f_forceReload) override;
 
     /// @brief Please check CIConfigManager for documentation of this method
-    bool getStmConfigParameter(String&       f_parameterValue,
-                               const String& f_parameterName,
-                               const String& f_shortNameOfMachine,
-                               const String& f_shortNameOfStmModuleInstantiation) const override;
+    bool getStmConfigParameter(String& f_parameterValue, const String& f_parameterName) const override;
 
     /// @brief Get the configured value of the Alive-Reference-Cyle used by the alive supervision.
     std::chrono::milliseconds getAliveReferenceCycle() const;
@@ -135,18 +139,28 @@ public:
     /// @brief Get the configured value of the Expected-Alive-Indications used by the alive supervision
     uint32_t getExpectedAliveIndications() const;
 
+    /// @brief This method loads the cached STM EcuCfg that has been converted into usable flat buffer structure
+    bool loadStmFlatBufferCache(std::vector<std::shared_ptr<void>>& f_swClBufferList) const;
+
+    /// @brief Get the vector containing the disabled plugins in the configuration
+    const Vector<String> getDisabledPlugins() const override;
+
 private:
-    Vector<FunctionGroupInfo>           m_fgDataInfoList{};
-    std::shared_ptr<CNMConfig>          m_configStorage;
-    mutable std::mutex                  m_ecucfgMutex{};
-    StmConfigInfo                       m_stmConfiguration{};
-    std::chrono::milliseconds           m_aliveReferenceCycle = std::chrono::milliseconds(500);
-    uint32_t                            m_expectedAliveIndications{2U};
-    bool                                m_clear_fgList = false;
-    Vector<StateMachineInfo>            m_stmStateMachines{};
-    Vector<StateMachineActionItemList>  m_stmStateMachinesActionItemLists{};
-    Vector<StateMachineNotification>    m_stmStateMachinesNotifications{};
-    Vector<ServiceInstanceSpecifier>    m_stmStateMachineServiceInstanceSpecifiers{};
+    Vector<FunctionGroupInfo>                  m_fgDataInfoList{};
+    std::shared_ptr<CNMConfig>                 m_configStorage;
+    mutable std::mutex                         m_ecucfgMutex{};
+    StmConfigInfo                              m_stmConfiguration{};
+    std::chrono::milliseconds                  m_aliveReferenceCycle = std::chrono::milliseconds(500);
+    uint32_t                                   m_expectedAliveIndications{2U};
+    bool                                       m_clear_fgList = false;
+    Vector<StateMachineInfo>                   m_stmStateMachines{};
+    Vector<StateMachineActionItemList>         m_stmStateMachinesActionItemLists{};
+    Vector<StateMachineNotification>           m_stmStateMachinesNotifications{};
+    Vector<ServiceInstanceSpecifier>           m_stmStateMachineServiceInstanceSpecifiers{};
+    Vector<ServiceInstanceSpecifier>           m_stmNetworkStateInstanceSpecifiers{};
+    mutable std::vector<std::shared_ptr<void>> m_cachedSwClBufferList{};
+    mutable bool                               m_isSwClBufferListLoaded = false;
+    Vector<String>                             m_disabledPlugins{};
 
     /// @brief This method gets the FG information from STM Flatbufer.
     /// @param f_buffer Pointer to STMEcucfg data structure from Flatcfg
@@ -265,19 +279,23 @@ private:
     /// @param f_stateMachineInfo STM State Machine information obj.
     /// @param f_stateMachineDefinition Pointer to StateMachineStateDefinitions data structure from Flatcfg.
     void loadStateMachineRestartState(StateMachineInfo&                             f_stateMachineInfo,
-                                     const STMFlatBuffer::StateMachineDefinitions& f_stateMachineDefinition);
+                                      const STMFlatBuffer::StateMachineDefinitions& f_stateMachineDefinition);
 
     /// @brief This method gets the STM State Machine State ContinueUpdate from STM Flatbufer.
     /// @param f_stateMachineInfo STM State Machine information obj.
     /// @param f_stateMachineDefinition Pointer to StateMachineStateDefinitions data structure from Flatcfg.
     void loadStateMachineContinueUpdate(StateMachineInfo&                             f_stateMachineInfo,
-                                     const STMFlatBuffer::StateMachineDefinitions& f_stateMachineDefinition);
-    
+                                        const STMFlatBuffer::StateMachineDefinitions& f_stateMachineDefinition);
+
     /// @brief This method gets the STM State Machine AfterUpdate from STM Flatbufer.
     /// @param f_stateMachineInfo STM State Machine information obj.
     /// @param f_stateMachineDefinition Pointer to StateMachineStateDefinitions data structure from Flatcfg.
     void loadStateMachineAfterUpdate(StateMachineInfo&                             f_stateMachineInfo,
                                      const STMFlatBuffer::StateMachineDefinitions& f_stateMachineDefinition);
+
+    /// @brief This method loads the plugins according to the configuration
+    /// @param f_stmConfig Generic module instantiation
+    void loadPlugins(const STMFlatBuffer::GenericModuleInstantiation& f_stmConfig);
 };
 
 }  // namespace ecucfg

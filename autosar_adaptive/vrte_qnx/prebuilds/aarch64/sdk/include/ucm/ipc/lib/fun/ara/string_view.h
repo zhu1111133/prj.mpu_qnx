@@ -19,7 +19,11 @@
 #ifndef UCMS_IPC__UCM_IPC_LIB_FUN_ARA__STRING_VIEW_H_
 #define UCMS_IPC__UCM_IPC_LIB_FUN_ARA__STRING_VIEW_H_
 
+// RULECHECKER_comment(1, 4, check_pragma_usage, "AZB-59047 - suppressed warnings to error from external library", false);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include <ara/core/string_view.h>
+#pragma GCC diagnostic pop
 
 namespace bosch {
 namespace vrte {
@@ -28,7 +32,6 @@ namespace lib {
 namespace fun {
 
 using string_view = ::ara::core::StringView;
-
 
 }  // namespace fun
 }  // namespace lib

@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by DENSO Corporation. All rights reserved.
+// Copyright (c) 2018-2025 by DENSO Corporation. All rights reserved.
 //
 // This file is property of DENSO Corporation. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/trigger_out_state_machine/trigger_out_state_machine_plugin.hpp
 /// @brief     TriggerOut interface plugin header
-/// @copyright DENSO Corporation 2018-2024
+/// @copyright DENSO Corporation 2018-2025
 /// @author    PiNTeam
 //
 //=============================================================================
@@ -31,8 +31,7 @@ namespace stm
 {
 namespace eh
 {
-/* RULECHECKER_comment(2, 1, check_multiple_non_interface_bases,
-"CIPluginExternalInterfaceBase is an interface class. Analysed with PWI #34953", false);*/
+/* RULECHECKER_comment(1, 1, check_multiple_non_interface_bases, "CIPluginExternalInterfaceBase is an interface class. Analysed with PWI #34953", false);*/
 class CTriggerOutStateMachinePlugin : public pluginmanager::CIPluginExternalInterfaceBase, public pluginmanager::CPlugin
 {
 public:
@@ -51,6 +50,9 @@ public:
 
     /// @brief see CIPluginExternalInterfaceBase for documentation
     void destroyExternalInterfaces() override;
+
+    /// @brief see CIPluginExternalInterfaceBase for documentation
+    ara::core::Vector<ara::core::String> getDependencyVersion() const override;
 
 private:
     // External interface implementation instance

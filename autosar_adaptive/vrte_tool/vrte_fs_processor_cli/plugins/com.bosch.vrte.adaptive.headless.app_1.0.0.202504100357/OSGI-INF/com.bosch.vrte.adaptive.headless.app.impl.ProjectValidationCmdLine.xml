@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.impl.ProjectValidationCmdLine">
+   <property name="AppFunctionName" value="projectValidation"/>
+   <property name="AppFunctionDetailedDescription" value="vrte project validation&#x0D;&#x0A;Project Validation run all validation constraints that are registered in the Autosar Project.&#x0D;&#x0A;For filtering the constraints by category the parameter --categoryfilter (or -caf) has to be passed to the commandline.&#x0D;&#x0A;For filtering the constraints by identifier the parameter --constrfilter (or -cof) has to be passed to the commandline.&#x0D;&#x0A;Constraint and Category filters can be combined.&#x0D;&#x0A;Example:&#x0D;&#x0A;vrte_fs -b &lt;PathToARXMLfiles&gt; -fp &quot;**.arxml&quot; projectValidation -caf &lt;CategoryId&gt; -cof &lt;ConstraintId&gt;"/>
+   <property name="AppFunctionDescription" value="vrte Project Validation"/>
+   <property name="AppFunctionParam_categoryfilter" value="categoryfilter,caf,STRING,?,validation constraint filter by category id"/>
+   <property name="AppFunctionParam_constrfilter" value="constrfilter,cof,STRING,?,validation constraint filter by constraint id"/>
+   <property name="AppFunctionParam_categories" value="categories,cat,,?,categories for print"/>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.impl.ProjectValidationCmdLine"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.impl.ProjectValidationCmdLine"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+</scr:component>

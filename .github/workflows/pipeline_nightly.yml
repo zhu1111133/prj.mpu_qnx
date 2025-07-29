@@ -1,0 +1,10 @@
+name: Nightly Build
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+jobs:
+  docs:
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit

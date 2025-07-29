@@ -1,7 +1,7 @@
-//=============================================================================
+//==================================================================================================
 //  C O P Y R I G H T
-//-----------------------------------------------------------------------------
-//  Copyright (c) 2022-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+//  Copyright (c) 2021-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 //  The reproduction, distribution and utilization of this file as
 //  well as the communication of its contents to others without express

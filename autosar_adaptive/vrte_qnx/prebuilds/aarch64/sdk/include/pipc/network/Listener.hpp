@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -45,15 +45,14 @@ public:
     }
 
     /** @brief Start listening. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 18, check_union_object, "Union data type (for pthread_attr_t) is needed, there is no other representation than this one.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 18, check_union_object, "Union data type (for pthread_attr_t) is needed, there is no other representation than this one.", true);
     void start()
     {
         this->state_.store(BaseClass::State::kRunning, std::memory_order_release);
         pthread_attr_t attr;
         pthread_attr_init(&attr);
-        pthread_attr_setstacksize(&attr, 16384U);
+        pthread_attr_setstacksize(&attr, 32768U);
         int result = pthread_create(&thread_, &attr, *this->listen, this);
         if (result == 0)
         {

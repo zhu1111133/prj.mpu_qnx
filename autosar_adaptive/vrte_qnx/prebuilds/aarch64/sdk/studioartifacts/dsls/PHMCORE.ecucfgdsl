@@ -12,6 +12,7 @@
  * =====================================================================================
  */
 
+// phmcore_structure_start
 structure(PHMCORE, 2.0) {
     container<Watchdog> watchdogs(1)
     container<PhmConfig> config(2)
@@ -41,6 +42,7 @@ structure(PHMCORE, 2.0) {
         uint16 bufferSizeGlobalSupervision (8)                  // 10 - UINT16_MAX (SDG limit)
     }
 }
+// phmcore_structure_end
 
 transform(PHMCORE, 2.0) {
     // Generic constants

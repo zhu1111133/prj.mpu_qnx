@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -14,13 +14,17 @@
 #define COM_BINDING_METHODQUEUE_HPP
 
 #include "ara/com/e2e/types.h"
+#include "com/Config.hpp"
 #include "com/ErrorHandler.hpp"
 #include "com/Types.hpp"
 #include "pipc/Config.hpp"
 #include "pipc/utils/Command.hpp"
 #include "pipc/utils/Placeholder.hpp"
 #include "utils/FixedSizeQueue.hpp"
+#include "utils/Logger.hpp"
 #include "utils/ThreadPool.hpp"
+
+#include <ara/core/pmr/self_managed_resource.h>
 
 namespace com
 {
@@ -38,25 +42,24 @@ template<size_t NMethods>
 class MethodQueue final
 {
 public:
+    using Logger = com::utils::Logger;
     using E2EErrorHandler
         = std::function<void(ara::com::e2e::E2EErrorCode, ara::com::e2e::DataID, ara::com::e2e::MessageCounter)>;
-    using Command = pipc::utils::Command<void(pipc::utils::Placeholder&)>;
-    using Mode    = ara::com::MethodCallProcessingMode;
+    using Command             = pipc::utils::Command<void(pipc::utils::Placeholder&)>;
+    using Mode                = ara::com::MethodCallProcessingMode;
+    using SelfManagedResource = std::shared_ptr<ara::core::pmr::self_managed_resource>;
+    using PromiseAlloc        = ara::core::pmr::polymorphic_allocator<bool>;
 
     /**
      * @brief Constructor for a new method queue object.
      *
      * @param mode The method call processing mode.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "mode_ member is manually initialized in the constructor, because it can have multiple values, thus a default value is difficult to be established.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "mode_ member is manually initialized in the constructor, because it can have multiple values, thus a default value is difficult to be established.", true_no_defect)
     MethodQueue(Mode mode) : threadPool_{}, commandQueue_{}, e2eErrorHandler_{}
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_2_violation] This determination formula checks within the range of enum.
         if (mode <= Mode::kEventSingleThread)
-        // clang-format on
         {
             mode_ = mode;
         }
@@ -158,7 +161,14 @@ public:
      */
     Future<bool> ProcessNextMethodCall()
     {
-        Promise<bool> promise;
+        auto promiseRes = createPromise();
+        if (!promiseRes.HasValue())
+        {
+            Logger::GetInstance().LogError() << "No more space to create a promise!";
+            return ara::core::Future<bool>();
+        }
+
+        Promise<bool> promise = std::move(promiseRes).Value();
 
         if (mode_ == ara::com::MethodCallProcessingMode::kPoll)
         {
@@ -170,7 +180,7 @@ public:
         }
 
         return promise.get_future();
-    };
+    }
 
     /**
      * @brief Function to register e2e error handler
@@ -219,15 +229,41 @@ private:
         lk.lock();
         bool queueEmpty{commandQueue_.empty()};
         return !queueEmpty;
-    };
+    }
 
+    /**
+     * @brief Create a Promise object
+     */
+    ara::core::Result<ara::core::Promise<bool>> createPromise()
+    {
+        // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
+        // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
+        std::lock_guard<std::mutex> lk(promiseMutex_);
+        if (promiseResource_->probe_allocation(requiredPromiseStorage_))
+        {
+            ara::core::Promise<bool> promise(std::allocator_arg, promiseAllocator_);
+            return ara::core::Result<ara::core::Promise<bool>>::FromValue(std::move(promise));
+        }
+        else
+        {
+            return ara::core::Result<ara::core::Promise<bool>>::FromError(ara::com::ComErrc::kCommunicationStackError);
+        }
+    }
+
+    /** @brief Mutex to protect concurrent promise creation. */
+    std::mutex promiseMutex_{};
+    /** @brief Required storage space to create a promise. */
+    static constexpr size_t requiredPromiseStorage_{ara::core::pmr::get_size_of_promise_instance<bool>()};
+    /** @brief Promise Memory resource. */
+    SelfManagedResource promiseResource_{ara::core::pmr::self_managed_resource::CreateInstance(
+        ara::core::pmr::get_storage_requirement_of_promise<bool, MAX_PROCESS_NEXT_METHOD_CALL_PROMISES>())};
+    /** @brief Promise allocator. */
+    PromiseAlloc promiseAllocator_{promiseResource_.get()};
     /** @brief internal thread-pool used to get threads for executing methods callbacks. */
     utils::ThreadPool threadPool_;
     /** @brief Queue used to store the incoming method calls. */
     com::utils::FixedSizeQueue<Command, (pipc::PIPC_MAX_PENDING_RPC_REQUESTS * NMethods)> commandQueue_;
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "std::mutex can not initialize with default initializer in c++17.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "std::mutex can not initialize with default initializer in c++17.", true_no_defect)
     /** @brief Mutex to protect access to the invocation queue. */
     std::mutex queueMutex_;
     /** @brief Error handler callback. */

@@ -465,6 +465,7 @@ class LogStream final {
     static constexpr std::size_t impl_size_ = 400U;
     // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860: The value assigned to this variable is used.
     static constexpr std::size_t alignment_ = 8U;
+    // RULECHECKER_comment(1, 1, check_union_object, "For heap allocation removal, it is neccessary to be used directly from c++ library.", true)
     std::aligned_storage_t<impl_size_, alignment_> impl_buf_{};
     bosch::vrte::log::ILogStreamImpl* impl_{};
 };

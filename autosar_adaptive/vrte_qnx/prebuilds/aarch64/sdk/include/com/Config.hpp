@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2024 ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023-2024 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -36,6 +36,10 @@ constexpr size_t COM_MAX_SD_REQUESTS{512UL};
 /** @brief The max. length of a short name. */
 // coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to this variable is used.
 constexpr size_t MAX_SHORT_NAME_LENGTH{128UL};
+
+/** @brief The max. number of promises that can be created during ProcessNextMethodCall(). */
+// coverity[autosar_cpp14_a0_1_1_violation:FALSE] The value assigned to this variable is used.
+constexpr size_t MAX_PROCESS_NEXT_METHOD_CALL_PROMISES{64U};
 
 } // namespace com
 

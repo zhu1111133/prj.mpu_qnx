@@ -67,18 +67,16 @@ class Mutex {
     ///       platform specific initializer are used so that static mutexes
     ///       are initialized as part of static non-local initialization.
     /// @note The default mutex attributes defined by PTHREAD_MUTEX_INITIALIZER
-    ///       vary between implementations, so it is not used.
+    ///       vary between platforms, therefore it is not used for all supported platforms.
+    //
     /// @attention proof of correctness for aarch64 is pending TBC in WI - 66748
 #if defined(__x86_64__) && !defined(__QNX__)
     // RULECHECKER_comment(1, 1, check_union_object, "No alternative possible. The pthread_mutex_t struct uses a union.", true)
     pthread_mutex_t mutex_ = {{0, 0U, 0, 0U, 34, 0, 0, {0, 0}}};
-#elif defined(__x86_64__) && defined(__QNX__)
-    // RULECHECKER_comment(1, 1, check_union_object, "No alternative possible. The pthread_mutex_t struct uses a union.", true)
-    pthread_mutex_t mutex_ = PTHREAD_MUTEX_INITIALIZER;
 #elif defined(__aarch64__) && !defined(__QNX__)
     // RULECHECKER_comment(1, 1, check_union_object, "No alternative possible. The pthread_mutex_t struct uses a union.", true)
     pthread_mutex_t mutex_ = {{0, 0U, 0, 0U, 34, 0, {0, 0}}};
-#elif defined(__aarch64__) && defined(__QNX__)
+#elif defined(__QNX__)
     // RULECHECKER_comment(1, 1, check_union_object, "No alternative possible. The pthread_mutex_t struct uses a union.", true)
     pthread_mutex_t mutex_ = PTHREAD_MUTEX_INITIALIZER;
 #else

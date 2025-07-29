@@ -24,7 +24,9 @@
 #include "ara/core/string.h"
 #include "ara/core/vector.h"
 
+#include "PscProfilingMemHelper.hpp"
 #include "utils/NoisyResource.hpp"
+
 namespace exm
 {
 namespace psc
@@ -34,16 +36,20 @@ class PscTag
 {
 };
 
+#ifndef __TEST_PROFILING_MEMORY__
 /// Type alias for exm-processstate-client library GlobalSafeMemoryPool
 using PscMemoryPool = ara::core::pmr::GlobalSafeMemoryPool<PscTag>;
+#else
+using PscMemoryPool = exm::psc::PscProfilingMemHelper;
+#endif
 
 /// @brief Initialize the PscMemoryPool
 inline void InitPscMemoryPool()
 {
-    const std::size_t memoryPoolCapacity{static_cast<size_t>(2 * 1024U * 1024U)}; // 1 MB size
-
+#ifndef __TEST_PROFILING_MEMORY__
     if (!PscMemoryPool::get().is_initialized())
     {
+        const std::size_t memoryPoolCapacity{static_cast<size_t>(2U) * static_cast<size_t>(1024U) * static_cast<size_t>(1024U)}; // 2 MB size
         PscMemoryPool::get().initialize(memoryPoolCapacity);
 
         /// TO BE LATER ENABLED ONLY FOR EXM DEBUG/DEVELOPMENT
@@ -51,11 +57,15 @@ inline void InitPscMemoryPool()
         // (not only this library)
         // ara::core::pmr::create_default_memory_resource<exm::utils::NoisyResource>();
     }
+#else
+    (void)PscMemoryPool::get(); // force initialization of static instance at beginning for thread safety
+#endif
 }
 
 /// @brief Deinitialize the PscMemoryPool
 inline void DeInitPscMemoryPool()
 {
+#ifndef __TEST_PROFILING_MEMORY__
     if (PscMemoryPool::get().is_initialized())
     {
         PscMemoryPool::get().deinitialize();
@@ -65,6 +75,7 @@ inline void DeInitPscMemoryPool()
         // Make sure that all memory has been deallocated before destroying the resource
         // ara::core::pmr::destroy_default_memory_resource();
     }
+#endif
 }
 
 } // namespace psc

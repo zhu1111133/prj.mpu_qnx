@@ -30,6 +30,7 @@ set(VRTE_ARCH_ROOT "$ENV{VRTE_ARCH_ROOT}")
 set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
 set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
+message(STATUS "RB_INSTALL_PATH=$ENV{RB_INSTALL_PATH}")
 include(${VRTE_ARCH_ROOT}/prebuild.cmake)
 include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
 include(vrteb_strip_debug)
@@ -53,5 +54,6 @@ endif()
 
 install(DIRECTORY  ${VRTE_ARCH_ROOT}/target/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
 
+#comment out for VRTE only build
 include(${RB_CFG_PATH}/j6e_single.cmake)
 

@@ -11,7 +11,7 @@
  * of a patent, utility model or design.
  *==================================================================================== 
  */
-structure(EXM, 4.0, "draft") {
+structure(EXM, 4.1, "draft") {
 
 /* StateMachine for FunctionGroup */
   container<ModeGroup> ModeGroup(3)
@@ -211,10 +211,16 @@ structure(EXM, 4.0, "draft") {
 
 }
 
-transform(EXM, 4.0) {
+transform(EXM, 4.1) {
   list<string> allProcesses = []
   rootentrypoint SoftwareCluster {
     file filename(it) {
+
+      list<ModeDeclarationGroupPrototype> modeDeclarationGroups = it.claimedFunctionGroups
+    	foreach modeDeclarations in modeDeclarationGroups {
+    		do type.ondemand()
+    	}
+
       foreach containedProcess {
         do entrypoint
         referredby ProcessToMachineMapping with process on machine do ondemand
@@ -380,23 +386,27 @@ transform(EXM, 4.0) {
           }
         }
       }
-      foreach functionGroupStates new functionGroupStateDependency {
-        set functionGroupSetName = base.shortName // base is FunctionGroupSet and not Machine
-        on contextModeDeclarationGroupPrototype {
-          set stateMachine_prototypeName = type.arpath()
-          set stateMachine = type
-          set stateMachine_name = type.arpath() 
+      if (p.functionClusterAffiliation != 'EXECUTION_MANAGEMENT') {
+        foreach functionGroupStates new functionGroupStateDependency {
+          set functionGroupSetName = base.shortName // base is FunctionGroupSet and not Machine
+          on contextModeDeclarationGroupPrototype {
+            set stateMachine_prototypeName = type.arpath()
+            set stateMachine = type
+            set stateMachine_name = type.arpath() 
+          }
+          on targetModeDeclaration {
+            set stateDeclaration = it
+            set stateName = arpath(it)
+            set stateValue = it.value
+          }
+          // check CONSTR_3423: Each StateDependentStartupConfig of a Process shall reference at least one ModeDeclaration 
+          // in the role StateDependentStartupConfig.functionGroupState.
+          if !exists(targetModeDeclaration) {
+            warn "CONSTR_3423: Each StateDependentStartupConfig for process " + p.shortName + " should reference at least one ModeDeclaration in FunctionGroupState"
+          }
         }
-        on targetModeDeclaration {
-          set stateDeclaration = it
-          set stateName = arpath(it)
-          set stateValue = it.value
-        }
-        // check CONSTR_3423: Each StateDependentStartupConfig of a Process shall reference at least one ModeDeclaration 
-        // in the role StateDependentStartupConfig.functionGroupState.
-        if !exists(targetModeDeclaration) {
-          warn "CONSTR_3423: Each StateDependentStartupConfig for process " + p.shortName + " should reference at least one ModeDeclaration in FunctionGroupState"
-        }
+      } else {
+        info "Process with functionClusterAffiliation set to EXECUTION_MANAGEMENT does not need FunctionGroupStateDependency"
       }
       on resourceConsumption {
         foreach heapUsages is WorstCaseHeapUsage new heapUsage {

@@ -1,7 +1,7 @@
 //==============================================================================================
 // C O P Y R I G H T
 //----------------------------------------------------------------------------------------------
-// (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+// (c) [2021-2025] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as well as the communication of
 // its contents to others without express authorization is prohibited. Offenders will be held
@@ -46,14 +46,14 @@ class SteadyClock final {
     /// @traceid{SWS_CORE_06411}
     using duration = std::chrono::duration<rep, period>;
 
-    /// @brief Represents represents a point in time. Stores a value of type duration indicating
+    /// @brief Represents a point in time. Stores a value of type duration indicating
     /// the time interval from the start of the Clock's epoch.
     ///
     /// @traceid{SWS_CORE_06414}
     using time_point = std::chrono::time_point<SteadyClock, duration>;
 
     /// @brief public static member constant, represents a flag denoting whether
-    /// this type represents a steady clock. It's value is always true.
+    /// this type represents a steady clock. Its value is always true.
     ///
     /// @traceid{SWS_CORE_06431}
     // RULECHECKER_comment(2, 1, check_single_use_pod_variable, "This data-member is provided as specified by the AUTOSAR Adaptive Standard", true)

@@ -37,7 +37,7 @@
 <project groups="platform-hr-linux" remote="platform-adcc-hr" name="vrte_linux" path="autosar_adaptive/vrte_linux" revision="rb-platform-adcc-hr-architecture-maindev"/>
 <project groups="platform-hr-qnx" remote="platform-adcc-hr" name="vrte_linux" path="autosar_adaptive/vrte_qnx" revision="rb-platform-adcc-hr-architecture-qnx-maindev"/>
 <project groups="platform-hr-linux" remote="platform-adcc-hr" name="vrte_linux/vrte_tool" path="autosar_adaptive/vrte_tool" revision="rb-platform-adcc-hr-architecture-maindev"/>
-<project groups="platform-hr-qnx" remote="platform-adcc-hr" name="vrte_linux/vrte_tool" path="autosar_adaptive/vrte_tool_r2408_qnx8" revision="rb-platform-adcc-hr-architecture-vrte_tool_r2408_qnx8-maindev"/>
+<project groups="platform-hr-qnx" remote="platform-adcc-hr" name="vrte_linux/vrte_tool" path="autosar_adaptive/vrte_tool_qnx8" revision="rb-platform-adcc-hr-architecture-vrte_tool_qnx8-maindev"/>
 
 <project groups="platform-hr" remote="platform-adcc-hr" name="boschadpter" path="chipcode/j6e_sdk/boschadpter" revision="rb-platform-adcc-hr-architecture-maindev"/>
 <project groups="platform-hr" remote="platform-adcc-hr" name="boschadpter" path="chipcode/j6e_sdk_qnx/boschadpter" revision="rb-platform-adcc-hr-architecture-qnx-v0.2.1-maindev"/>

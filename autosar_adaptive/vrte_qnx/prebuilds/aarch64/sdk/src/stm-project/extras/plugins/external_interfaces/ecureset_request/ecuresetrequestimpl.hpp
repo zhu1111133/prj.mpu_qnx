@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/ecureset_request/ecuresetrequestimpl.hpp
 /// @brief     ECUResetRequest skeleton header
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -21,8 +21,10 @@
 #include "bosch/vrte/stm/ecucfg/specificprojectconfig.hpp"
 #include "bosch/vrte/stm/eh/iexternalinterface.hpp"
 #include "bosch/vrte/stm/eventloop.hpp"
+#include "bosch/vrte/stm/timeout.hpp"
 #include "bosch/vrte/stm/types.hpp"
 
+#include "ara/core/pmr/safe_memory_resource.h"
 #include "ara/core/promise.h"
 #include "ara/diag/cancellation_handler.h"
 #include "ara/diag/ecu_reset_request.h"
@@ -50,6 +52,8 @@ class CIPersistencyHandler;
 namespace eh
 {
 
+using PromiseEcu = ara::core::Promise<void, ara::core::ErrorCode>;
+
 class CIEventHandler;
 // RULECHECKER_comment(1, 1, check_multiple_non_interface_bases, "Analysed with PWI #34953", false);
 class CEcuResetRequestImpl : public CIExternalInterface, public ara::diag::EcuResetRequest
@@ -64,7 +68,7 @@ public:
 
     DELETE_COPY_MOVE_CONSTRUCTORS_AND_ASSIGNMENT_OPS(CEcuResetRequestImpl);
 
-    /// @brief      Method to accept events from internal Stm components e.g cm, fgm, etc via EH
+    /// @brief      Method to accept events from SMM via EH
     /// @details    The event message is 64 bit variable which format can be found in src/inc/bosch/vrte/stm/event.hpp
     /// @param[in] f_event: Received 64-bit event
     /// @param[in] f_data : Event payload
@@ -120,15 +124,25 @@ public:
 private:
     CIEventHandler& m_eh;
     const String    m_name;
+    uint32_t        m_requestedResetType;
 
     CEventLoop m_events;
 
     ara::core::Promise<void, ara::core::ErrorCode> m_promise;
     bool                                           m_requestActive{false};
-    std::mutex                                     m_mutex;
+    bool                                           m_diagSession{false};
+    bool                                           m_timeoutExceeded{false};
+
+    std::mutex m_mutex;
 
     /// @brief Number of seconds to wait for the answer of a EcuReset request sent by the Diag
     std::chrono::milliseconds m_ecuresetResponseTimeout;
+    CTimeout                  m_ecuresetTimeoutThread;
+
+    // Memory resource used by the allocator. It has to be made sure that it outlives both promise and future
+    ara::core::pmr::safe_memory_resource promiseResource_{8192};
+    // Allocator used to allocate promise. It has to be made sure that it outlives both promise and future
+    ara::core::pmr::polymorphic_allocator<PromiseEcu> promiseAllocator_{&promiseResource_};
 };
 
 }  // namespace eh

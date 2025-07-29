@@ -17,8 +17,10 @@
 #include "ara/com/ISkeletonField.hpp"
 #include "ara/com/ISkeletonMethod.hpp"
 #include "ara/core/promise.h"
+#include "pipc/Config.hpp"
 #include "utils/Logger.hpp"
 
+#include <ara/core/pmr/self_managed_resource.h>
 #include <atomic>
 #include <mutex>
 
@@ -70,6 +72,9 @@ public:
     using GetterUniquePtr   = UniquePtr<GetterType>;
     using SetterUniquePtr   = UniquePtr<SetterType>;
     using Logger            = com::utils::Logger;
+
+    using SelfManagedResource = std::shared_ptr<ara::core::pmr::self_managed_resource>;
+    using PromiseAlloc        = ara::core::pmr::polymorphic_allocator<FieldType>;
 
     void init() override
     {
@@ -166,7 +171,15 @@ public:
                 future.wait();
                 auto futureResult = future.GetResult();
 
-                ara::core::Promise<FieldType> promise;
+                setterPromiseMutex_.lock();
+                if (!setterPromiseResource_->probe_allocation(requiredPromiseStorage_))
+                {
+                    setterPromiseMutex_.unlock();
+                    Logger::GetInstance().LogError() << "No more space to create a promise for Set()!";
+                    return ara::core::Future<FieldType>();
+                }
+                ara::core::Promise<FieldType> promise(std::allocator_arg, setterPromiseAllocator_);
+                setterPromiseMutex_.unlock();
 
                 if (futureResult.HasValue())
                 {
@@ -360,7 +373,15 @@ protected:
         hasDefaultGetter_ = true;
 
         std::function<ara::core::Future<FieldType>()> defaultGetter = [this]() -> ara::core::Future<FieldType> {
-            ara::core::Promise<FieldType> promise;
+            getterPromiseMutex_.lock();
+            if (!getterPromiseResource_->probe_allocation(requiredPromiseStorage_))
+            {
+                getterPromiseMutex_.unlock();
+                Logger::GetInstance().LogError() << "No more space to create a promise for Get()!";
+                return ara::core::Future<FieldType>();
+            }
+            ara::core::Promise<FieldType> promise(std::allocator_arg, getterPromiseAllocator_);
+            getterPromiseMutex_.unlock();
             // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
             std::lock_guard<std::mutex> guard(fieldValueLock_);
             promise.set_value(this->value_);
@@ -408,6 +429,23 @@ protected:
      * @ID{[SWS_CM_EXT_00129_1]}
      */
     bool setHandlerValid_{false};
+
+    /** @brief Mutex to protect concurrent promise creation for Set(). */
+    std::mutex setterPromiseMutex_{};
+    /** @brief Mutex to protect concurrent promise creation for Get(). */
+    std::mutex getterPromiseMutex_{};
+    /** @brief Required storage space to create a promise for Set(). */
+    static constexpr size_t requiredPromiseStorage_{ara::core::pmr::get_size_of_promise_instance<FieldType>()};
+    /** @brief Promise Memory resource for Set(). */
+    SelfManagedResource setterPromiseResource_{ara::core::pmr::self_managed_resource::CreateInstance(
+        ara::core::pmr::get_storage_requirement_of_promise<FieldType, pipc::PIPC_MAX_PENDING_RPC_REQUESTS>())};
+    /** @brief Promise allocator for Set(). */
+    PromiseAlloc setterPromiseAllocator_{setterPromiseResource_.get()};
+    /** @brief Promise Memory resource for Get(). */
+    SelfManagedResource getterPromiseResource_{ara::core::pmr::self_managed_resource::CreateInstance(
+        ara::core::pmr::get_storage_requirement_of_promise<FieldType, pipc::PIPC_MAX_PENDING_RPC_REQUESTS>())};
+    /** @brief Promise allocator for Get(). */
+    PromiseAlloc getterPromiseAllocator_{getterPromiseResource_.get()};
 };
 
 } // namespace binding

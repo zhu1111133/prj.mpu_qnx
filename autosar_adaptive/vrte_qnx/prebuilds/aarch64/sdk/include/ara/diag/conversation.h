@@ -113,10 +113,8 @@ public:
     * @uptrace{RS_Diag_04209}
     * @uptrace{RS_Diag_04210}
     */
-   // RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
    struct ConversationIdentifierType
    {
-      // RULECHECKER_comment(1, 3, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true);
       ara::core::String diagnosticProtocolKind {};
       std::uint16_t     diagnosticServerAddress = 0x00U;
       std::uint16_t     testerAddress           = 0x00U;
@@ -132,7 +130,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04170}
     */
-   // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    static ara::core::Result<ConversationRef> GetConversation( const MetaInfo& metaInfo );
 
    /**
@@ -178,7 +175,6 @@ public:
     * @uptrace{RS_AP_00139}
     * @uptrace{RS_Diag_04169}
     */
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    // RULECHECKER_comment(1, 1, check_clean_global_namespace, "false positive, see PWI #27172", false);
    ara::core::Result<void> SetActivityNotifier( std::function<void (ActivityStatusType)> notifier ) const;
 
@@ -203,7 +199,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04208}
     */
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    // RULECHECKER_comment(1, 1, check_clean_global_namespace, "false positive, see PWI #27172", false);
    ara::core::Result<void> SetDiagnosticSessionNotifier( std::function<void (SessionControlType)> notifier ) const;
 
@@ -240,7 +235,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04208}
     */
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    // RULECHECKER_comment(1, 1, check_clean_global_namespace, "false positive, see PWI #27172", false);
    ara::core::Result<void> SetSecurityLevelNotifier( std::function<void (SecurityLevelType)> notifier ) const;
 

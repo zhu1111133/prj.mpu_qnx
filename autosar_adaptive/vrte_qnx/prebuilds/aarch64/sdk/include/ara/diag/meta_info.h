@@ -193,7 +193,7 @@ public:
     * @traceid{SWS_DM_00980}@tracestatus{draft}
     * @uptrace{RS_Diag_04170}
     */
-   ~MetaInfo() noexcept = default;
+   ~MetaInfo() noexcept;
 
 private:
    const bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::MetaInfoType& m_metaInfo;

@@ -1,9 +1,7 @@
-/**
- * @file
- * @copyright 2021 Robert Bosch GmbH. All rights reserved.
- */
-#ifndef ARA_DIAG_GENERIC_DATA_ELEMENT_H_INCLUDED
-#define ARA_DIAG_GENERIC_DATA_ELEMENT_H_INCLUDED
+//! @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+#ifndef LIBS_RB_DIAG_INCLUDE_BOSCH_VRTE_DIA_GENERIC_DATA_ELEMENT_H_INCLUDED
+#define LIBS_RB_DIAG_INCLUDE_BOSCH_VRTE_DIA_GENERIC_DATA_ELEMENT_H_INCLUDED
 
 #include <ara/core/future.h>
 #include <ara/core/instance_specifier.h>
@@ -35,8 +33,6 @@ public:
     * @uptrace{RS_Diag_04169}
     * @uptrace{RS_Diag_04172}
     */
-   // RULECHECKER_comment(2, 10, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true)
-   // RULECHECKER_comment(1, 10, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true)
    struct OperationOutput
    {
       /**
@@ -122,8 +118,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_Diag_04172}
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<OperationOutput> ReadGenericDataElement( const ara::diag::MetaInfo&     metaInfo,
                                                                       ara::diag::CancellationHandler cancellationHandler ) = 0;
 
@@ -170,4 +164,4 @@ private:
 
 } //namespace bosch
 
-#endif
+#endif // LIBS_RB_DIAG_INCLUDE_BOSCH_VRTE_DIA_GENERIC_DATA_ELEMENT_H_INCLUDED

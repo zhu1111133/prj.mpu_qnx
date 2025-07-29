@@ -91,6 +91,12 @@
                     <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
                   </FUNCTION-GROUP-STATE-IREF>
                 </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
               </STATE-REFERENCES>
             </SUPERVISION-MODE-CONDITION>
             <SUPERVISION-MODE-CONDITION>
@@ -111,7 +117,7 @@
               <ALIVE-SUPERVISIONS>
                 <ALIVE-SUPERVISION>
                   <SHORT-NAME>AliveSupervision_se0_stm_main_Prototype0</SHORT-NAME>
-                  <ALIVE-REFERENCE-CYCLE>4</ALIVE-REFERENCE-CYCLE>
+                  <ALIVE-REFERENCE-CYCLE>4.0</ALIVE-REFERENCE-CYCLE>
                   <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution_demoApps/PlatformHealthManagementContribution/SupervisionCheckpoint_se0_stm_main_alive</CHECKPOINT-REF>
                   <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
                   <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>

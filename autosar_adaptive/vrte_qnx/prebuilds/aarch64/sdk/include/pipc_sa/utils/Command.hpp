@@ -65,9 +65,7 @@ struct reinterpret<T&, U&, typename std::enable_if<!std::is_same<T, U>::value>::
 {
     static inline constexpr U& value(T& t)
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Helper function. The argument is casted to the generic type or casted back to the original type in the call() method of Command", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Helper function. The argument is casted to the generic type or casted back to the original type in the call() method of Command", true)
         return reinterpret_cast<U&>(t);
     }
 };
@@ -78,9 +76,7 @@ struct reinterpret<T&&, U&&, typename std::enable_if<!std::is_same<T, U>::value>
     template<typename Q>
     static inline constexpr U&& value(Q&& t)
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Helper function. The argument is casted to the generic type or casted back to the original type in the call() method of Command", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Helper function. The argument is casted to the generic type or casted back to the original type in the call() method of Command", true)
         return reinterpret_cast<U&&>(std::forward<Q>(t));
     }
 };
@@ -212,14 +208,16 @@ public:
      *
      * @param genericArg0 The argument to store to be passed as first parameter when the function is called
      */
-    // clang-format off
-        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the command can be executed. arg needs to stand for the generic argument that is passed for the lambda,
-        // as it is an abstract definition of running a particular lambda construction, with unknown argument types at this point.
-        // Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following conversions between the 2 types below:
-        // - from Arg& to GenericArg0*
-        // The element is converted to the original type in the call() method.
-        /* RULECHECKER_comment(2, 6, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true) */
-    // clang-format on
+
+    // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the
+    // command can be executed. arg needs to stand for the generic argument that is passed for the lambda, as it is an
+    // abstract definition of running a particular lambda construction, with unknown argument types at this point. Conversion
+    // of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following
+    // conversions between the 2 types below:
+    // - from Arg& to GenericArg0*
+    // The element is converted to the original type in the call() method.
+
+    // RULECHECKER_comment(1, 4, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true)
     template<typename Lambda,
              typename Arg,
              std::enable_if_t<std::is_convertible<Lambda, GenericFunctionType>::value, bool> = true>
@@ -239,14 +237,15 @@ public:
                                   && !std::is_convertible<Lambda, ReturnType (*)(GenericArgs...)>::value,
                               bool> = true>
     Command(CreateWithLambda, Lambda&& lambda, Arg& arg0)
-        // clang-format off
-        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the command can be executed. arg needs to stand for the generic argument that is passed for the lambda,
-        // as it is an abstract definition of running a particular lambda construction, with unknown argument types at this point.
-        // Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following conversions between the 2 types below:  
+        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so
+        // the command can be executed. arg needs to stand for the generic argument that is passed for the lambda, as it
+        // is an abstract definition of running a particular lambda construction, with unknown argument types at this
+        // point. Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs
+        // the following conversions between the 2 types below:
         // - from Arg& to GenericArg0*
         // The element is converted to the original type in the call() method.
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true)
         : Command{reinterpret_cast<GenericArg0*>(&arg0), lambdaCallWithArg0(lambda, &Lambda::operator())}
     {
     }
@@ -258,14 +257,15 @@ public:
     template<typename Function, Function fn, typename Arg>
     static Command create(Arg& arg0)
     {
-        // clang-format off
-        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the command can be executed. arg needs to stand for the generic argument that is passed for the lambda,
-        // as it is an abstract definition of running a particular lambda construction, with unknown argument types at this point.
-        // Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following conversions between the 2 types below: 
+        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so
+        // the command can be executed. arg needs to stand for the generic argument that is passed for the lambda, as it
+        // is an abstract definition of running a particular lambda construction, with unknown argument types at this
+        // point. Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs
+        // the following conversions between the 2 types below:
         // - from Arg& to GenericArg0*
         // The element is converted to the original type in the call() method.
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true)
         return Command{reinterpret_cast<GenericArg0*>(&arg0), &FunctionWrapper<Arg&, Function, fn, Function>::call};
     }
 
@@ -280,14 +280,15 @@ public:
              std::enable_if_t<std::is_convertible<Lambda, GenericFunctionType>::value, bool> = true>
     static Command create(Lambda&& lambda, Arg& arg0)
     {
-        // clang-format off
-        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the command can be executed. arg needs to stand for the generic argument that is passed for the lambda,
-        // as it is an abstract definition of running a particular lambda construction, with unknown argument types at this point.
-        // Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following conversions between the 2 types below: 
+        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so
+        // the command can be executed. arg needs to stand for the generic argument that is passed for the lambda, as it
+        // is an abstract definition of running a particular lambda construction, with unknown argument types at this
+        // point. Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs
+        // the following conversions between the 2 types below:
         // - from Arg& to GenericArg0*
         // The element is converted to the original type in the call() method.
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true)
         return Command{reinterpret_cast<GenericArg0*>(&arg0), lambda};
     }
 
@@ -302,14 +303,15 @@ public:
              std::enable_if_t<!std::is_convertible<Lambda, GenericFunctionType>::value, bool> = true>
     static Command create(Lambda&& lambda, Arg& arg0)
     {
-        // clang-format off
-        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so the command can be executed. arg needs to stand for the generic argument that is passed for the lambda,
-        // as it is an abstract definition of running a particular lambda construction, with unknown argument types at this point.
-        // Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs the following conversions between the 2 types below: 
+        // Reinterpret cast is used for the arguments of the lambda construction to be converted to their base type so
+        // the command can be executed. arg needs to stand for the generic argument that is passed for the lambda, as it
+        // is an abstract definition of running a particular lambda construction, with unknown argument types at this
+        // point. Conversion of the args0 of type Arg to type GenericArg0 used in constructor of class Command performs
+        // the following conversions between the 2 types below:
         // - from Arg& to GenericArg0*
         // The element is converted to the original type in the call() method.
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Argument arg0 is casted to the generic type GenericArg0 used for the constructor of the class Command, it's casted back to the original type in the call() method.", true)
         return Command{reinterpret_cast<GenericArg0*>(&arg0), lambdaCallWithArg0(lambda, &Lambda::operator())};
     }
 
@@ -337,9 +339,7 @@ public:
     template<typename Q = ReturnType, typename... Args>
     typename std::enable_if<std::is_same<Q, void>::value, Q>::type operator()(Args&&... fnargs) const
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Specific arguments are casted to the generic type. They are casted back in the call() method", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Specific arguments are casted to the generic type. They are casted back in the call() method", true)
         wrapper(*arg0, internal::reinterpret<Args, GenericArgs>::value(std::forward<Args>(fnargs))...);
     }
 
@@ -347,9 +347,7 @@ public:
     template<typename Q = ReturnType, typename... Args>
     typename std::enable_if<!std::is_same<Q, void>::value, Q>::type operator()(Args&&... fnargs) const
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Specific arguments are casted to the generic type. They are casted back in the call() method", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Specific arguments are casted to the generic type. They are casted back in the call() method", true)
         return wrapper(*arg0, internal::reinterpret<Args, GenericArgs>::value(std::forward<Args>(fnargs))...);
     }
 
@@ -387,13 +385,14 @@ private:
         // a wrapper around the original function fn with a generic signature
         static ReturnType call(GenericArg0& genericArg0, GenericArgs... genericArgs)
         {
-            // clang-format off
             // The generic arguments (usually void* or utils::Placeholder&) are casted (back) to their original type.
-            // This cast is well-defined in this context because we are simply reinterpreting the memory representation of the object, without modifying the actual data or violating any alignment requirements.
-            // Conversion of the genericArg0 of type GenericArg0 to type Arg0& used in the function wrapper fn() performs the following conversions between the 2 types below:
+            // This cast is well-defined in this context because we are simply reinterpreting the memory representation
+            // of the object, without modifying the actual data or violating any alignment requirements. Conversion of
+            // the genericArg0 of type GenericArg0 to type Arg0& used in the function wrapper fn() performs the
+            // following conversions between the 2 types below:
             // - from GenericArg0 to Arg0&
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true)
             return fn(reinterpret_cast<Arg0&>(genericArg0),
                       internal::reinterpret<GenericArgs, Args>::value(genericArgs)...);
         }
@@ -412,13 +411,15 @@ private:
 
         // a wrapper around the original function fn with a generic signature
         static ReturnType call(GenericArg0& genericArg0, GenericArgs... genericArgs)
-        { // clang-format off
+        {
             // The generic arguments (usually void* or utils::Placeholder&) are casted (back) to their original type.
-            // This cast is well-defined in this context because we are simply reinterpreting the memory representation of the object, without modifying the actual data or violating any alignment requirements.
-            // Conversion of the (genericArg0).fn* of type Fn* to type Arg0& used as part of the return type uses the following conversions between the 2 types below:
+            // This cast is well-defined in this context because we are simply reinterpreting the memory representation
+            // of the object, without modifying the actual data or violating any alignment requirements. Conversion of
+            // the (genericArg0).fn* of type Fn* to type Arg0& used as part of the return type uses the following
+            // conversions between the 2 types below:
             // - from Fn* to Arg0&
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true)
             return (reinterpret_cast<Arg0&>(genericArg0)
                     .*fn)(internal::reinterpret<GenericArgs, Args>::value(genericArgs)...);
         }
@@ -438,12 +439,12 @@ private:
         // a wrapper around the original function fn with a generic signature
         static ReturnType call(GenericArg0& genericArg0, GenericArgs... genericArgs)
         {
-            // clang-format off
             // The generic arguments (usually void* or utils::Placeholder&) are casted (back) to their original type.
-            // This cast is well-defined in this context because we are simply reinterpreting the memory representation of the object, without modifying the actual data or violating any alignment requirements.
+            // This cast is well-defined in this context because we are simply reinterpreting the memory representation
+            // of the object, without modifying the actual data or violating any alignment requirements.
             // - from Fn* to Arg0&
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true)
             return (reinterpret_cast<const Arg0&>(genericArg0)
                     .*fn)(internal::reinterpret<GenericArgs, Args>::value(genericArgs)...);
         }
@@ -468,19 +469,20 @@ private:
         //       the static variable 'staticLambda' is unique for each lambda type - but as each lambda has
         //       its own unique type, every lambda generates a different 'lambdaCallWithArg0' and a different static
         //       variable.
-        // clang-format off
+
         // RULECHECKER_comment(2, 1, check_static_object_dynamic_initialization, "Static initialisation is needed for the lambda function.", true)
         // coverity[autosar_cpp14_a0_1_1_violation:FALSE] The static variable for which lambda is assigned is used for each lambda type (having its own unique type), thus every lambda generates a different, new static variable. See extended rational.
         static ReturnType (*staticLambda)(Arg0, Args...) = lambda;
-        // clang-format on
+
         return [](GenericArg0& genericArg0, GenericArgs... genericArgs) -> ReturnType {
-            // clang-format off
-        // The generic arguments (usually void* or utils::Placeholder&) are casted (back) to their original type.
-        // This cast is well-defined in this context because we are simply reinterpreting the memory representation of the object, without modifying the actual data or violating any alignment requirements.
-        // Conversion of the genericArg0 of type GenericArg0 to type Arg0& used in the function staticLambda() performs the following conversions between the 2 types below:
-        // - from GenericArg0 to Arg0&
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true) */
-            // clang-format on
+            // The generic arguments (usually void* or utils::Placeholder&) are casted (back) to their original type.
+            // This cast is well-defined in this context because we are simply reinterpreting the memory representation
+            // of the object, without modifying the actual data or violating any alignment requirements. Conversion of
+            // the genericArg0 of type GenericArg0 to type Arg0& used in the function staticLambda() performs the
+            // following conversions between the 2 types below:
+            // - from GenericArg0 to Arg0&
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Generic arguments are casted back to their original type", true)
             return staticLambda(reinterpret_cast<Arg0&>(genericArg0),
                                 internal::reinterpret<GenericArgs, Args>::value(genericArgs)...);
         };

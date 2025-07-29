@@ -67,6 +67,9 @@ public:
     /// @brief Function to get the requested state value of TriggerOut_StateMachineSkeleton Field
     ara::core::Future<ara::sm::StateMachineStateType> getStateRequestValue(void);
 
+    // We define an allocator used later to allocate the promise.
+    ara::core::pmr::polymorphic_allocator<ara::sm::StateMachineStateType> promiseAllocator_{bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+
 protected:
     String                         m_stateMachineName;
     uint32_t                       m_serviceInstanceId;

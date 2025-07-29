@@ -176,6 +176,12 @@ private:
     CEventLoop m_events;
     // Exclude State List info
     Vector<String> m_excludeStateList{};
+    // Boolean for checking if there is at least one monitor initialized
+    bool m_isFirstMonitorInitialized{false};
+    // Flag which can be set to stop to participate in the STM alive
+    // supervision and thereby force a reset of the STM via the PHM.
+    std::atomic<bool> m_sendAliveTokenResponse;
+
 
     // Mapping of kFailed error events to Diagnostic Monitor instance
     Map<Event, String> m_failedEventsToMonitorTable{};

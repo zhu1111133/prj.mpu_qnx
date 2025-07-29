@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2025 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -37,16 +37,12 @@ namespace com
 using ComErrc = ara::com::ComErrc;
 
 template<typename T>
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a type definition, should be kept here for better readability and maintenance.
 using Result = ara::core::Result<T>;
-// clang-format on
 
 template<typename T>
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a type definition, should be kept here for better readability and maintenance.
 using Promise = ara::core::Promise<T>;
-// clang-format on
 
 template<typename T>
 using Future = ara::core::Future<T>;
@@ -71,7 +67,7 @@ using MinorVersion = uint32_t;
 using InstanceId   = uint32_t;
 
 /** @brief Special value for requesting all available Instance Ids. */
-static constexpr InstanceId ALL_INSTANCE_IDS{0xFFFFFFFFU};
+static constexpr InstanceId ALL_INSTANCE_IDS{ara::com::INVALID_INSTANCE_ID};
 
 /**
  * @brief Definition of a Service Handle.
@@ -98,9 +94,7 @@ class ServiceHandle : public InstanceIdentifier
 {
 public:
     /** @brief Constructor with an id, minor version and a deployment type. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_max_parameters, "Constructor of the ServiceHandle class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 5, check_max_parameters, "Constructor of the ServiceHandle class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     ServiceHandle(ara::com::DeploymentType deploymentType,
                   InstanceId instanceId,
                   uint16_t serviceId,
@@ -139,10 +133,8 @@ private:
  *
  * Used so that we can instantiate more easily a Instance Identifier with SOMEIP deployment.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a class to instantiate InstanceIdentifier with SOMEIP deployment, should be kept here for better readability and maintenance.
 class SomeipInstanceIdentifier : public InstanceIdentifier
-// clang-format on
 {
 public:
     SomeipInstanceIdentifier(InstanceId instanceId, uint16_t serviceId)
@@ -156,14 +148,29 @@ public:
  *
  * Used so that we can instantiate more easily a Instance Identifier with IPC deployment.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a class to instantiate InstanceIdentifier with IPC deployment, should be kept here for better readability and maintenance.
 class IpcInstanceIdentifier : public InstanceIdentifier
-// clang-format on
 {
 public:
     IpcInstanceIdentifier(InstanceId instanceId, uint16_t serviceId)
         : InstanceIdentifier(instanceId, serviceId, ara::com::DeploymentType::IPC)
+    {
+    }
+};
+
+/**
+ * @brief Definition of Dds Instance Identifier.
+ *
+ * Used so that we can instantiate more easily a Instance Identifier with DDS deployment.
+ */
+// clang-format off
+// coverity[autosar_cpp14_m3_4_1_violation] This is a class to instantiate InstanceIdentifier with DDS deployment, should be kept here for better readability and maintenance.
+class DdsInstanceIdentifier : public InstanceIdentifier
+// clang-format on
+{
+public:
+    DdsInstanceIdentifier(InstanceId instanceId, uint16_t serviceId)
+        : InstanceIdentifier(instanceId, serviceId, ara::com::DeploymentType::DDS)
     {
     }
 };

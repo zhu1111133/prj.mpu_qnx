@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/update_request/updatepersistency.hpp
 /// @brief     Handling persisted SOTA values.
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    STM Team
 //
 //=============================================================================
@@ -51,6 +51,7 @@ public:
     ///                         reading from persistency failed.
     bool isUpdateSessionActive() const;
 
+    /// @todo Rename this to setUpdateSessionActive(bool f_updateActive);
     /// @brief Clear stored verify step fg list and unset active update session.
     ///
     /// @param f_updateActive   Whether an active update session shall be persisted.

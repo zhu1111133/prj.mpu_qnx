@@ -88,7 +88,7 @@ public:
     /// 
     virtual ExtensionService::Uptr GetExtensionService() const noexcept = 0;
 
-    /// @traceid{SWS_CRYPT_21311}@tracestatus{draft}
+    /// @traceid{SWS_CRYPT_EXT_00049}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02007}
     /// @brief Produce a common secret seed via execution of the key-agreement algorithm between this private key
     ///           and a public key of another side.
@@ -102,12 +102,9 @@ public:
     /// @error CryptoErrc::kIncompatibleObject  if the public and private keys correspond to different algorithms
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    //RULECHECKER_comment(1, 2, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual ara::core::Result<SecretSeed::Uptrc> AgreeSeed(const PublicKey& otherSideKey,
     		ara::core::Optional<AllowedUsageFlags> allowedUsage
     ) const noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_21312}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02115}
@@ -129,8 +126,6 @@ public:
     /// @error CryptoErrc::kIncompatibleObject  if the public and private keys correspond to different algorithms
     ///
     /// @threadsafety{Thread-safe}
-    // clang-format off
-    //RULECHECKER_comment(1, 7, check_expensive_to_copy_in_parameter, "AR header warning, see #25949", false)
     virtual ara::core::Result<SymmetricKey::Uptrc>
     AgreeKey(const PublicKey& otherSideKey,
              ara::core::Optional<KeyDerivationFunctionCtx*> kdf,
@@ -138,7 +133,6 @@ public:
              AllowedUsageFlags allowedUsage,
              ara::core::Optional<ReadOnlyMemRegion> salt,
              ara::core::Optional<ReadOnlyMemRegion> ctxLabel) const noexcept = 0;
-    // clang-format on
 
     /// @traceid{SWS_CRYPT_21313}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02001}

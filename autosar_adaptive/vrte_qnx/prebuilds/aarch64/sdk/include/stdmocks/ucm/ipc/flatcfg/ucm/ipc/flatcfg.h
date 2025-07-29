@@ -18,10 +18,11 @@
 #ifndef UCMS_IPC__UCMS_IPC_CFG__FLATCFG__H_
 #define UCMS_IPC__UCMS_IPC_CFG__FLATCFG__H_
 
-// RULECHECKER_comment(1, 4, check_pragma_usage, "AZB-59047 - suppressed warnings from auto generated files", false);
+// RULECHECKER_comment(1, 6, check_pragma_usage, "AZB-59047 - suppressed warnings from auto generated files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include "flatcfg/flatcfg.h"
 #pragma GCC diagnostic pop
 
@@ -52,7 +53,7 @@ public:
     inline int32_t uid() noexcept { return pop<int32_t>(); }
 
 private:
-    FlatCfg(){};
+    FlatCfg() {};
 };
 
 }  // namespace ipc

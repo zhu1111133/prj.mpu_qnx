@@ -81,7 +81,7 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1, check_copyable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is required to maintain the method signature", true)
     KeySlot& operator=(const KeySlot& other) = default;
 
     /// @traceid{SWS_CRYPT_30221}@tracestatus{draft}
@@ -90,14 +90,14 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1,  check_movable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is necessary to align with the move assignment operator's standard interface", true)
     KeySlot& operator=(KeySlot&& other) = default;
     
     // RULECHECKER_comment(2, 1, check_copyable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "This constructor accepts other parameter for consistency with the copy constructor", true)
     KeySlot(const KeySlot& other) = default;
     // RULECHECKER_comment(2, 1,  check_movable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "This constructor retains the other parameter to maintain a consistent interface", true)
     KeySlot(KeySlot&& other) = default;
     KeySlot() = default;
 

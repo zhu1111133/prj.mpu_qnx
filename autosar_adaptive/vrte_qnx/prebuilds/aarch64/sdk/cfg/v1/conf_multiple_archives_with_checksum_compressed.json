@@ -1,0 +1,28 @@
+{
+    "container_format": "0x0306",
+    "artefacts": [
+        {
+            "value": "tests/VRTE_BT/v1/testdata/artefacts/archive.tar",
+            "checksum": "tests/VRTE_BT/v1/testdata/artefacts/archive.tar_checksum"
+        },
+        {
+            "value": "tests/VRTE_BT/v1/testdata/artefacts/archive_2.tar",
+            "checksum": "tests/VRTE_BT/v1/testdata/artefacts/archive_2.tar_checksum"
+        }
+    ],
+    "block_size": 6000,
+    "verification": "on",
+    "output": "_tmp/swpkg.bin",
+    "estimated_speed": 125,
+    "local_signature": "on",
+    "hash_type": "SHA256",
+    "signature_type": "SECP256R1",
+    "swpkg_name": "auth_swp",
+    "arxml_dir": "_build/tests/VRTE_BT/v1/testdata/manifest/auth_swp_multiple_archives_with_checksum_compressed",
+    "dsl_scope": "upd",
+    "dsl": [
+        {
+            "value": "tests/VRTE_BT/dsls/upd.ecucfgdsl"
+        }
+    ]
+}

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -72,7 +72,7 @@ public:
      *  - Provider Ptmp Layer received messages.
      * If this version of onNotification is called with StateChange::kInvalid, then the subscriber must be deactivated.
      */
-    /* RULECHECKER_comment(1, 13, check_member_function_missing_static, "using class members in this function.", false); */
+    // RULECHECKER_comment(1, 13, check_member_function_missing_static, "using class members in this function.", false);
     template<size_t NLayer,
              size_t NEndpoints,
              typename T0,
@@ -92,10 +92,10 @@ public:
             auto subscriberIdx      = endpoint.idx(subscriber);
             bool callSubscribersCbk = this->deactivateSubscriber(subscriberIdx);
             creditor_.reclaim(static_cast<loan::DebitorId>(subscriberIdx));
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_INFO() << "Deactivated subscriber " << static_cast<uint32_t>(subscriberIdx) << " due to disconnect";
-            // clang-format on
+            PIPC_LOG_INFO() << "Deactivated subscriber " << static_cast<uint32_t>(subscriberIdx)
+                            << " due to disconnect";
             if (this->hasSubscribersCbk_ && callSubscribersCbk)
             {
                 this->hasSubscribersCbk_(false);
@@ -130,10 +130,8 @@ public:
     {
         if (EXPECT_UNLIKELY(!isOffering || !this->isOfferingSubscription_))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "PublisherPtmpLayer: Tried to send an event while not offering subscription.";
-            // clang-format on
             return ReturnCode::kServiceNotOffered;
         }
 
@@ -141,11 +139,9 @@ public:
 
         if (!activeSubscribers)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_VERBOSE()
                 << "PublisherPtmpLayer: No active subscriber available, not sending the sample to any subscriber.";
-            // clang-format on
             return ReturnCode::kOk;
         }
 
@@ -235,11 +231,9 @@ protected:
                 }
                 else
                 {
-                    // clang-format off
                     // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
                     PIPC_LOG_WARN() << "PublisherPtmpLayer: A subscribers sample queue is full. Can not send the "
                                        "sample to this subscriber, skipping this subscriber.";
-                    // clang-format on
                 }
             }
             activeSubscribers >>= 1UL;
@@ -266,19 +260,16 @@ protected:
     {
         auto subscriberEntry = &endpoint.getEndpointEntries()[subscriberIdx];
 
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-        PIPC_LOG_VERBOSE() << "LoanPublisherPtmpLayer: Sending loan to subscriber no. " << subscriberIdx ;
-        // clang-format on
+        PIPC_LOG_VERBOSE() << "LoanPublisherPtmpLayer: Sending loan to subscriber no. " << subscriberIdx;
 
         auto ret = subscriberEntry->getEndpoint().sendDatagram(loanId.get(subscriberIdx));
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "LoanPublisherPtmpLayer: Error sending to socket: " << ToString(ret) ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "LoanPublisherPtmpLayer: Error sending to socket: " << ToString(ret);
             static_cast<void>(restitute(loanId.get(subscriberIdx)));
+
             return ret;
         }
         else
@@ -289,7 +280,7 @@ protected:
             subscriberEntry->getEndpoint()
                 .template getLayer<static_cast<size_t>(protocol::LayerType::kApp)>()
                 .incrementCurrentSampleCount();
-            return ReturnCode::kOk;
+            return ret;
         }
     }
 

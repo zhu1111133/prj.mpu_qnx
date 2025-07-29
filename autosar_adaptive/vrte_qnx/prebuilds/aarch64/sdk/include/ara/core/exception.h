@@ -66,6 +66,7 @@ class Exception : public std::exception {
     /// @returns *this, containing the contents of @a other
     ///
     /// @traceid{SWS_CORE_00614}
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "SWS_CORE_00614 states that this function should be protected.", true)
     Exception& operator=(Exception const& /*other*/) = default;
 };
 

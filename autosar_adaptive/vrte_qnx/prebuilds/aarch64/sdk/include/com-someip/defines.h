@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2021-2022 by DENSO CORPORATION. All rights reserved.
+// Copyright (c) 2021-2025 by DENSO CORPORATION. All rights reserved.
 //
 // This file is property of DENSO CORPORATION. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -37,6 +37,9 @@ constexpr uint8_t SOMEIP_IVER_MAGIC_COOKIE        = 0x01U;
 constexpr uint16_t SOMEIP_SES_ID_MAGIC_COOKIE     = 0xBEEFU;
 constexpr uint16_t SOMEIP_MID_MAGIC_COOKIE_SERVER = 0x8000U;
 constexpr uint16_t SOMEIP_MID_MAGIC_COOKIE_CLIENT = 0x0000U;
+
+constexpr uint8_t SOMEIP_VER_ERROR_RESPONSE       = 0x01U;
+constexpr uint32_t SOMEIP_LEN_ERROR_RESPONSE      = 0x00000008U;
 
 constexpr int SD_ENTRY_SIZE                              = 16;
 constexpr uint16_t SD_METHOD_ID                          = 0x8100U;
@@ -81,14 +84,16 @@ constexpr int UNINITIALIZED_SOCKET = -1;
 constexpr uint64_t SIZEOF_KB_IN_BYTES = 1024U;
 constexpr uint64_t SIZEOF_MB_IN_BYTES = 1024U * SIZEOF_KB_IN_BYTES;
 
-constexpr uint32_t TP_HDR_LEN               = 4U;
-constexpr uint32_t SD_HDR_LEN               = 12U;
-constexpr uint32_t SOMEIP_HDR_LEN           = 8U;
-constexpr uint32_t SOMEIP_HDR_FULL_LEN      = 16U;
-constexpr uint32_t SOMEIP_AND_TP_HDR_LEN    = SOMEIP_HDR_LEN + TP_HDR_LEN;
-constexpr size_t SOMEIP_AND_TP_HDR_FULL_LEN = SOMEIP_HDR_FULL_LEN + TP_HDR_LEN;
-constexpr uint32_t SOMEIP_SD_HDR_LEN        = SOMEIP_HDR_LEN + SD_HDR_LEN;
-constexpr size_t SOMEIP_SD_HDR_FULL_LEN     = SOMEIP_HDR_FULL_LEN + SD_HDR_LEN;
+constexpr uint32_t TP_HDR_LEN                = 4U;
+constexpr uint32_t SD_HDR_LEN                = 12U;
+constexpr uint32_t SOMEIP_HDR_LEN            = 8U;
+constexpr uint32_t SOMEIP_HDR1_LEN           = 8U;
+constexpr uint32_t SOMEIP_HDR2_LEN           = 8U;
+constexpr uint32_t SOMEIP_HDR_FULL_LEN       = 16U;
+constexpr uint32_t SOMEIP_AND_TP_HDR_LEN     = SOMEIP_HDR_LEN + TP_HDR_LEN;
+constexpr size_t SOMEIP_AND_TP_HDR_FULL_LEN  = SOMEIP_HDR_FULL_LEN + TP_HDR_LEN;
+constexpr uint32_t SOMEIP_SD_HDR_LEN         = SOMEIP_HDR_LEN + SD_HDR_LEN;
+constexpr size_t SOMEIP_SD_HDR_FULL_LEN      = SOMEIP_HDR_FULL_LEN + SD_HDR_LEN;
 
 constexpr uint32_t IDX_MESSAGE_ID          = 0U;
 constexpr uint32_t IDX_SERVICE_ID          = 0U;
@@ -106,6 +111,9 @@ constexpr uint8_t IDX_PAYLOAD              = 16U;
 constexpr uint32_t IDX_TP_OFFSET           = 16U;
 constexpr uint32_t IDX_TP_MORE_FLAG        = 19U;
 constexpr uint32_t IDX_TP_PAYLOAD          = 20U;
+
+constexpr uint16_t MASK_MSB_METHOD_ID = 0x7FU;
+constexpr uint16_t MASK_MSB_EVENT_ID  = 0x80U;
 
 constexpr uint32_t IDX_SD_ENTRIES_LENGTH = 20U;
 constexpr uint32_t IDX_SD_ENTRIES_ARRAY  = 24U;

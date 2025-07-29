@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -55,7 +55,7 @@ public:
     /**
      * @brief Type behind reference that is returned via value().
      */
-    using Value         = T;
+    using Value = T;
     /**
      * @brief Type for copy constructions and assignments.
      */
@@ -172,9 +172,7 @@ public:
         to interpret the content of 'storage_' as type 'T'. Therefore, the following reinterpret cast should not lead to
         any problems.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A pointer to aligned_storage is converted to the pointer of the optional type T, see additional informations.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A pointer to aligned_storage is converted to the pointer of the optional type T, see additional informations.", true)
         return *reinterpret_cast<T*>(&storage_);
     }
 
@@ -191,9 +189,8 @@ public:
         to interpret the content of 'storage_' as type 'T'. Therefore, the following reinterpret cast should not lead to
         any problems.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A pointer to aligned_storage is converted to the pointer of the optional type T, see additional informations.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A pointer to aligned_storage is converted to the pointer of the optional type T, see additional informations.", true)
         return *reinterpret_cast<const T*>(&storage_);
     }
 
@@ -221,9 +218,7 @@ private:
     /**
      * @brief Aligned storage that is able to store a value of type T.
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     typename std::aligned_storage<sizeof(T), alignof(T)>::type storage_{};
 };
 
@@ -238,7 +233,7 @@ public:
     /**
      * @brief Type behind reference that is returned via value().
      */
-    using Value         = Void;
+    using Value = Void;
     /**
      * @brief Type for copy constructions and assignments.
      */
@@ -285,10 +280,9 @@ public:
     /**
      * @brief Release the contained value.
      */
-    // clang-format off
+
     // coverity[autosar_cpp14_m0_1_8_violation] OptionalStorage<void> is a class template OptionalStorage<T> specialised to void. OptionalStorage<void> does not construct storage, so there is no storage to be released by release().
     void release() noexcept
-    // clang-format on
     {
     }
 
@@ -347,9 +341,7 @@ public:
      * @brief Copy constructor with a value.
      * @param val The source value.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     Optional(CopyInitValue val) noexcept(std::is_nothrow_copy_constructible<T>::value)
     {
         hasValue_ = storage_.construct(val);
@@ -369,9 +361,7 @@ public:
      * @param val The source value.
      * @return this
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     Optional& operator=(CopyInitValue val) noexcept(
         std::is_nothrow_copy_assignable<T>::value&& std::is_nothrow_copy_constructible<T>::value)
     {
@@ -491,9 +481,7 @@ public:
      *             Optional<void> that determines if a value is contained after
      *             the call.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename... Args>
     void emplace(Args&&... args) noexcept(std::is_nothrow_constructible<T, Args&&...>::value)
     {
@@ -616,9 +604,7 @@ public:
      * @param other The source instance.
      * @return this
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 23, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
     NonTrivialOptional& operator=(const NonTrivialOptional& other) noexcept(
         std::is_nothrow_copy_assignable<T>::value&& std::is_nothrow_copy_constructible<T>::value)
     {
@@ -648,9 +634,7 @@ public:
      * @param other The source instance.
      * @return this
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 23, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_inherited_member_function_hidden, "The method is being used in the base class.", true);
     NonTrivialOptional& operator=(NonTrivialOptional&& other) noexcept(
         std::is_nothrow_move_assignable<T>::value&& std::is_nothrow_move_constructible<T>::value)
     {

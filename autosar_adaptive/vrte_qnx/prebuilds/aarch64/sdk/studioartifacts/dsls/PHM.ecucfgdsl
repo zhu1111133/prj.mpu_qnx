@@ -12,6 +12,7 @@
  *=====================================================================================
  */
 
+// phm_structure_start
 structure(PHM, 6.0) {
 
     container<Process> Process(1)
@@ -38,12 +39,12 @@ structure(PHM, 6.0) {
         uint32 index(3, MANDATORY)                              // Full range of uint32
         enum<ProcessType> processType(4, MANDATORY)
         container<PhmRefFunctionGroupStates> refFunctionGroupStates(0, MANDATORY)
-		container<PhmProcessExecutionError> processExecutionErrors(1, MANDATORY)
+        container<PhmProcessExecutionError> processExecutionErrors(1, MANDATORY)
     }
 
-	node PhmProcessExecutionError(INDEX, 31) {
-		uint32 processExecutionError(0, MANDATORY) 				// Full range of uint32
-	}
+    node PhmProcessExecutionError(INDEX, 31) {
+        uint32 processExecutionError(0, MANDATORY)              // Full range of uint32
+    }
 
     node PhmRefFunctionGroupStates(INDEX, 11) {
         string autosarPath(1, MANDATORY)                        // No character limit
@@ -59,7 +60,7 @@ structure(PHM, 6.0) {
         string portPrototype(3, MANDATORY)                      // No character limit
         string interfacePath(4, MANDATORY)                      // "/phm_<process name (128 char limit)>_<instance specifier hash (16 char hex value)>"
         uint32 refProcessIndex(5, MANDATORY)                    // Full range of uint32
-        int32 permittedUid (6, MANDATORY)                       // -1(default no config) otherwise 0-65533 (ensured by security constraint) 
+        int32 permittedUid (6, MANDATORY)                       // 0 (default no config) otherwise 0-65533 (ensured by security constraint) 
     }
 
     node PhmSupervisionCheckpoint(ARPATH, 14) {
@@ -168,6 +169,7 @@ structure(PHM, 6.0) {
         bool shouldFireWatchdog(6, MANDATORY)
     }
 }
+// phm_structure_end
 
 transform(PHM, 6.0) {
     // Maximum number of chars for the recovery action function group specifier string
@@ -363,7 +365,7 @@ transform(PHM, 6.0) {
     // Analyze PHM contribution and check if specific PHM contribution has only internal references
     // Note: If following consistency checks are found to be duplicate in future, please remove the relevant duplicate validation.
     // [in] phmContribution     Current PhmContribution to be analyzed
-    // return				    None
+    // return                    None
     function validatePhmContributionInternalReferences(PlatformHealthManagementContribution phmContribution) : any {
         // For specific PhmContribution, this function is called only once. Duplicate entries do not exist.
 
@@ -455,7 +457,7 @@ transform(PHM, 6.0) {
     // Analyze PHM contribution and check if all process references from specific PHM contribution are associated with only one software cluster
     // Note: If following consistency checks are found to be duplicate in future, please remove the relevant duplicate validation.
     // [in] phmContribution     Current PhmContribution to be analyzed
-    // return				    None
+    // return                    None
     function validateSingleSwClusterPerPhmContribution(PlatformHealthManagementContribution phmContribution) : any {
         // For specific PhmContribution, this function is called only once. Duplicate entries do not exist.
 
@@ -513,7 +515,7 @@ transform(PHM, 6.0) {
     // In order to have single list after merging, for loop is used to append with individual element. This approach avoids empty sublists.
     // [in] stringList1     List of strings
     // [in] stringList2     List of strings
-    // return				Merged list
+    // return               Merged list
     function mergeLists(list<string> stringList1, list<string> stringList2) : list<string> {
         list<string> mergedList = []
         for elem in stringList1 {
@@ -530,7 +532,7 @@ transform(PHM, 6.0) {
     // 1. If SwCluster is not analyzed, return all PHM processes
     // 2. If SwCluster is already analyzed, return empty
     // [in] process     Process reference from PHM contribution
-    // return			List of configured PHM processes from SW cluster which is associated with input process
+    // return           List of configured PHM processes from SW cluster which is associated with input process
     function fetchPhmProcessesFromSwCluster(Process process) : list<string> {
         list<string> configuredPhmProcesses = []
         do process.{
@@ -555,7 +557,7 @@ transform(PHM, 6.0) {
     // Find missing references from given configured elements and referenced elements
     // [in] configuredElements     All configured elements for specific PHM contribution
     // [in] referencedElements     All referenced elements for specific PHM contribution
-    // return					   Missing references for specific PHM contribution
+    // return                       Missing references for specific PHM contribution
     function findMissingReferences(list<string> configuredElements, list<string> referencedElements) : list<string> {
         var missingReferences = []
         for referenced in referencedElements {
@@ -685,7 +687,7 @@ transform(PHM, 6.0) {
                         set autosarPath = addExmFunctionGroupStartupState(it)
                     }
                     new processExecutionErrors(refFunctionGroupStateIndex) {
-                    	set processExecutionError = NoExecutionError
+                        set processExecutionError = NoExecutionError
                     }
                 }
                 else if it.functionClusterAffiliation == StmAffiliation {
@@ -698,10 +700,10 @@ transform(PHM, 6.0) {
                 }
                 if hasStartupConfig {
                     foreach stateDependentStartupConfigs {
-                    	var<uint32> theProcessExecutionError = NoExecutionError
-                    	if exists(it.startupConfig.executionError) {
+                        var<uint32> theProcessExecutionError = NoExecutionError
+                        if exists(it.startupConfig.executionError) {
                             theProcessExecutionError = it.startupConfig.executionError.executionError
-                    	}
+                        }
 
                         foreach functionGroupStates {
                             on targetModeDeclaration {
@@ -709,7 +711,7 @@ transform(PHM, 6.0) {
                                     set autosarPath = it.arpath()
                                 }
                                 new processExecutionErrors(refFunctionGroupStateIndex) {
-                                	set processExecutionError = theProcessExecutionError
+                                    set processExecutionError = theProcessExecutionError
                                 }
                                 refFunctionGroupStateIndex += 1
                             }
@@ -757,7 +759,8 @@ transform(PHM, 6.0) {
     function addPhmSupervisedEntityInterface(SupervisionCheckpoint checkpoint) : any {
         var<string> interfacePath = ""
         do checkpoint. {
-            var<int32> uid = -1
+            // If uid is not configured we use 0 (root) as default
+            var<int32> uid = 0
             
             // Add interface path to list
             interfacePath = calculateSupervisedEntityInterfacePath(it)
@@ -1690,15 +1693,15 @@ transform(PHM, 6.0) {
     // [in] RecoveryNotification  Autosar RecoveryNotification
     // return                     True if this RecoveryNotification is referenced in more than 1 RecoveryNotificationToPPortPrototypeMapping
     //                            False if referenced in <= 1 RecoveryNotificationToPPortPrototypeMapping
-	function hasMultipleRecoveryMappings(RecoveryNotification notification) : bool {
-		on notification {
-			var<int> numberOfRecoveryMappings = 0
+    function hasMultipleRecoveryMappings(RecoveryNotification notification) : bool {
+        on notification {
+            var<int> numberOfRecoveryMappings = 0
             on it referredby RecoveryNotificationToPPortPrototypeMapping with recoveryNotification {
-           		numberOfRecoveryMappings += 1
+                   numberOfRecoveryMappings += 1
             }
             return numberOfRecoveryMappings > 1
-		}
-	}
+        }
+    }
 
     // Check if global supervision belongs to SM or ExM which should cause a watchdog firing.
     // [in] supervision  Autosar GlobalSupervision
@@ -1771,52 +1774,52 @@ transform(PHM, 6.0) {
     // [in] separator              Character used for element separation
     // return                      Calculate Instance Specifier
     function calculatePhmCOMRPortInstanceSpecifier(RecoveryNotificationToPPortPrototypeMapping recoveryMapping,
-                                             	   string separator) : string {
+                                                    string separator) : string {
 
-		var<string> phmExeShortName = "rb_phmd"
-		var<string> phmRootSwcShortName = "Phm_RootSWC"
+        var<string> phmExeShortName = "rb_phmd"
+        var<string> phmRootSwcShortName = "Phm_RootSWC"
 
-		var<string> recoveryInstanceSpecifier = calculatePPortInstanceSpecifier(recoveryMapping.recoveryAction, "/", true)
-		var<string> processIdentifier = recoveryMapping.process.arpath()
-		var<string> hashInput = processIdentifier+"#"+recoveryInstanceSpecifier
-		var<string> instanceHash = getFnv1aHash(hashInput)
-		
-		// Build the PHM instance specifier to COM Port based on naming convention:
-		// <PHM_EXE>/<PHM_ROOTSWC>/<STM_SWC_NAME>_<STM_RECOVERY_PORT_NAME>_COM 
+        var<string> recoveryInstanceSpecifier = calculatePPortInstanceSpecifier(recoveryMapping.recoveryAction, "/", true)
+        var<string> processIdentifier = recoveryMapping.process.arpath()
+        var<string> hashInput = processIdentifier+"#"+recoveryInstanceSpecifier
+        var<string> instanceHash = getFnv1aHash(hashInput)
+        
+        // Build the PHM instance specifier to COM Port based on naming convention:
+        // <PHM_EXE>/<PHM_ROOTSWC>/<STM_SWC_NAME>_<STM_RECOVERY_PORT_NAME>_COM 
         var stmRecoveryPPortName=recoveryMapping.recoveryAction.targetPPortPrototype.shortName
         var phmComPPortName= stmRecoveryPPortName + "_COM_" + instanceHash
-		
+        
         var<string> instanceSpecifier = ""
         
-		instanceSpecifier += phmExeShortName + separator
-		instanceSpecifier += phmRootSwcShortName + separator
-		instanceSpecifier += phmComPPortName
-		
-		
-		// Validate that PHM Executable with correct name and rootswc is part of the project.
-		// Otherwise, the above assembled instanceSpecifier will not be valid.
-		var<bool> foundMatchingPhmExe = false
-		do recoveryMapping.process. {
-			// 1. Navigate to the machine were STM process is mapped to
-			on it referredby ProcessToMachineMapping with process {
-				do it.machine. {
-					// 2. Iterate all processes mapped to the same machine
-					foreach it referredby ProcessToMachineMapping with machine {
-						// 3. Find the process with expected executable name
-						if(it.process.executable.shortName == phmExeShortName) {
-							if(it.process.executable.rootSwComponentPrototype.shortName == phmRootSwcShortName) {
-								foundMatchingPhmExe = true
-							}
-						}
-					}
-				} 
-			}
-		}
-		
-		if foundMatchingPhmExe == false {
-			error("Could not find PHM Executable definition with ShortName \""+phmExeShortName+"\" and RootSwComponentPrototpye ShortName \""+phmRootSwcShortName+
-			"\" for which a Process is deployed to same machine as Process \""+ recoveryMapping.process.arpath() + "\"")
-		}
+        instanceSpecifier += phmExeShortName + separator
+        instanceSpecifier += phmRootSwcShortName + separator
+        instanceSpecifier += phmComPPortName
+        
+        
+        // Validate that PHM Executable with correct name and rootswc is part of the project.
+        // Otherwise, the above assembled instanceSpecifier will not be valid.
+        var<bool> foundMatchingPhmExe = false
+        do recoveryMapping.process. {
+            // 1. Navigate to the machine were STM process is mapped to
+            on it referredby ProcessToMachineMapping with process {
+                do it.machine. {
+                    // 2. Iterate all processes mapped to the same machine
+                    foreach it referredby ProcessToMachineMapping with machine {
+                        // 3. Find the process with expected executable name
+                        if(it.process.executable.shortName == phmExeShortName) {
+                            if(it.process.executable.rootSwComponentPrototype.shortName == phmRootSwcShortName) {
+                                foundMatchingPhmExe = true
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+        
+        if foundMatchingPhmExe == false {
+            error("Could not find PHM Executable definition with ShortName \""+phmExeShortName+"\" and RootSwComponentPrototpye ShortName \""+phmRootSwcShortName+
+            "\" for which a Process is deployed to same machine as Process \""+ recoveryMapping.process.arpath() + "\"")
+        }
 
         return instanceSpecifier
     }

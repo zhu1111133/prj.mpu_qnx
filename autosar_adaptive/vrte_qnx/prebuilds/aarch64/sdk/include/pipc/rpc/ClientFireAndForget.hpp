@@ -64,15 +64,13 @@ public:
      *  - kNetworkError : There was an error sending to the socket
      *  - kNotConnected : Connection to the server is not established
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_const, "because std::lock_guard<> violate const correctness", false) */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "because std::lock_guard<> violate const correctness", false)
     template<typename T = TRequest, typename = typename std::enable_if<!std::is_void<T>::value>::type>
     ReturnCode sendRequest(const T& request)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         return sendRequest(request, utils::NoLock{});
     }
 
@@ -114,14 +112,12 @@ public:
      *  - kNetworkError : There was an error sending to the socket
      *  - kNotConnected : Connection to the server is not established
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_const, "because std::lock_guard<> violate const correctness", false) */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_const, "because std::lock_guard<> violate const correctness", false)
     template<typename T = TRequest, typename = typename std::enable_if<std::is_void<T>::value>::type>
     ReturnCode sendRequest()
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         return sendRequest(utils::NoLock{});
     }
 

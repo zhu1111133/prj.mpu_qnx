@@ -71,8 +71,6 @@ public:
     * @uptrace{RS_Diag_04172}
     */
 
-   // RULECHECKER_comment(2, 10, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true)
-   // RULECHECKER_comment(1, 10, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true)
    struct OperationOutput
    {
       /**
@@ -165,8 +163,6 @@ public:
     * @uptrace{RS_Diag_04172}
     * @uptrace{RS_Diag_04173}
     */
-   // RULECHECKER_comment(5, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(5, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    virtual ara::core::Future<OperationOutput> HandleMessage(
       std::uint8_t                        sid,
       ara::core::Span<const std::uint8_t> requestData,

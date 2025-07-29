@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2020-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -64,15 +64,13 @@ public:
     // - Parameters 'context' and 'eventCfg' are needed by constructor of base class.
     // - Parameters 'deserializer' and 'checker' are not meant to be changed, so removing them from constructor
     //   parameter list and adding a setter is not a viable option.
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Constructor of class EventSubscriberSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(1, 5, check_max_parameters, "Constructor of class EventSubscriberSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename EventCfgT, typename = com::config::EnableIfIpcEvent<EventCfgT>>
     EventSubscriberSerialized(const config::DeploymentContext& context,
                               const EventCfgT& eventCfg,
                               UniquePtr<IDeserializer>&& deserializer,
                               UniquePtr<IE2EChecker>&& checker)
-        : BaseClass(context, eventCfg, eventCfg.maxSerializationSize() + binding::SerializedSample::GetHeaderSize()),
+        : BaseClass(context, eventCfg, eventCfg.maxSerializationSize() + binding::SerializedSample::GetTotalReserved()),
           deserializer_(std::move(deserializer)),
           checker_(std::move(checker))
     {
@@ -85,14 +83,12 @@ public:
     // - Parameters 'context' and 'eventCfg' are needed by constructor of base class.
     // - Parameters 'deserializer' and 'checker' are not meant to be changed, so removing them from constructor
     //   parameter list and adding a setter is not a viable option.
-    // clang-format off
-    // RULECHECKER_comment(2, 4, check_max_parameters, "Constructor of class EventSubscriberSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(1, 5, check_max_parameters, "Constructor of class EventSubscriberSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     EventSubscriberSerialized(const config::DeploymentContext& context,
                               const EventCfgSomeIp& eventCfg,
                               UniquePtr<IDeserializer>&& deserializer,
                               UniquePtr<IE2EChecker>&& checker)
-        : BaseClass(context, eventCfg, eventCfg.maxSerializationSize() + binding::SerializedSample::GetHeaderSize()),
+        : BaseClass(context, eventCfg, eventCfg.maxSerializationSize() + binding::SerializedSample::GetTotalReserved()),
           ctxSomeIp_(com::binding::SomeipEventContext{context.majorVer,
                                                       eventCfg.sessionHandling(),
                                                       eventCfg.transportProtocol(),
@@ -158,7 +154,7 @@ protected:
                 // The user expected a sample, but didn't get one.
                 // This is a case for the E2E state machine.
                 e2eResult checkResult{static_cast<ara::com::e2e::Result>(checker_->check(nullptr, 0UL, nullptr, 0UL))};
-                this->smState_        = checkResult.smStatus;
+                this->smState_ = checkResult.smStatus;
             }
             return ara::core::Result<SamplePointer, GetSampleReturnCode>::FromError(GetSampleReturnCode::kNoSample);
         }
@@ -190,11 +186,9 @@ protected:
                     GetSampleReturnCode::kSerializerError);
             }
             sampleSerializeStart += binding::SomeipHeaderGen::HEADER_SIZE;
-            // clang-format off
             // coverity[cert_exp34_c_violation] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
             // coverity[NULL_RETURNS] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
             if (binding::SomeipHeaderGen::checkHeader(data, length, *ctxSomeIp_) != true)
-            // clang-format on
             {
                 // Invalid SOME/IP header
                 utils::Logger::GetInstance().LogError()
@@ -233,16 +227,13 @@ protected:
                     GetSampleReturnCode::kSerializerError);
             }
             pipc::loan::LoanedSamplePtr<const SampleType> constSample{storagePtr.get(), storagePtr.get_deleter()};
-            // clang-format off
             // coverity[resource_leak] This is an intentional API specification to transfer the ownership of the storage to the return value of GetSample(). The ownership of storage moves from storagePtr to constSample, from constSample to samplePtr and from samplePtr to retrun value. Therefore, in the caller side of GetSample(), the storage is automatically released by the destructor of the smart pointer when the return value received is out of scope or when the deleter is called.
             static_cast<void>(storagePtr.release());
-            // clang-format on
             samplePtr = std::move(constSample);
         }
         else
         {
             utils::Logger::GetInstance().LogError() << this->readableComponentId_ << " E2E check of sample failed.";
-            return ara::core::Result<SamplePointer, GetSampleReturnCode>::FromError(GetSampleReturnCode::kE2EError);
         }
 
         samplePtr.SetProfileCheckStatus(checkResult.checkStatus);

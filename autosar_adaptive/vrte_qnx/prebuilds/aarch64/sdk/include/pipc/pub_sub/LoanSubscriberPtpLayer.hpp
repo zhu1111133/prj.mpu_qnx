@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -73,29 +73,25 @@ public:
      *
      * Its the Impl function of BaseClass::handleReceivedMaxSampleCount().
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void handleReceivedMaxSampleCountImpl(PublisherMsg& msg)
     {
         size_t receivedMaxSampleCount
             = utils::Get<static_cast<size_t>(PublisherMsgs::Type::kSubscriptionAcknowledge)>(msg).maxSampleCount;
         if (receivedMaxSampleCount != maxSampleCount_.get())
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "SubscriberPtpLayer: Subscription acknowledged with maxSampleCount = "
                             << receivedMaxSampleCount << ", instead of the requested Count with value "
-                            << maxSampleCount_.get() << "." ;
-            // clang-format on
+                            << maxSampleCount_.get() << ".";
             maxSampleCount_.set(receivedMaxSampleCount);
         }
     }
 
     /** @brief Get the max sample Count for the Subscription Indication Pdu. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     size_t getMaxSampleCountForSubscriptionIndicationImpl()
     {
         return maxSampleCount_.get();

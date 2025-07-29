@@ -50,9 +50,7 @@ public:
     FieldPublisherSerialized() = default;
 
     /** \brief Constructor for fields with getter or setter for IPC & Some/Ip deployments. */
-    // clang-format off
-    // RULECHECKER_comment(3, 12, check_max_parameters, "Constructor of class FieldPublisherSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 12, check_max_parameters, "Constructor of class FieldPublisherSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TMethodQueue, typename TContext, typename TFieldCfg>
     FieldPublisherSerialized(const TContext& context,
                              const TFieldCfg& fieldCfg,
@@ -99,9 +97,7 @@ public:
     }
 
     /** \brief Constructor for fields with JUST a notifier for IPC & Some/Ip deployments. */
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Constructor of class FieldPublisherSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Constructor of class FieldPublisherSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TContext, typename TFieldCfg>
     FieldPublisherSerialized(const TContext& context,
                              const TFieldCfg& fieldCfg,

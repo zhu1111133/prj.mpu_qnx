@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -78,7 +78,7 @@ static inline int connect(int fd, const struct sockaddr* addr, socklen_t addrlen
 }
 
 /** @brief Redirection to getsockopt. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline int getsockopt(int fd, int level, int optname, void* optval, socklen_t* optlen)
 {
@@ -86,7 +86,7 @@ static inline int getsockopt(int fd, int level, int optname, void* optval, sockl
 }
 
 /** @brief Redirection to setsockopt. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline int setsockopt(int fd, int level, int optname, const void* optval, socklen_t optlen)
 {
@@ -137,15 +137,15 @@ static inline int ftruncate(int fd, off_t length)
 #if defined(__linux__)
 /** @brief Redirection to socket accept. */
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
-static inline int accept(int fd, struct sockaddr* addr, socklen_t* restrict)
+static inline int accept(int fd, struct sockaddr* addr, socklen_t* addr_len)
 {
-    return ::accept(fd, addr, restrict);
+    return ::accept(fd, addr, addr_len);
 }
 #endif // __linux__
 
 #if defined(__linux__)
 /** @brief Redirection to socket recv. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline ssize_t recv(int fd, void* buf, size_t n, int flags)
 {
@@ -155,7 +155,7 @@ static inline ssize_t recv(int fd, void* buf, size_t n, int flags)
 
 #if defined(__linux__)
 /** @brief Redirection to socket send. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline ssize_t send(int fd, const void* buf, size_t n, int flags)
 {
@@ -190,11 +190,15 @@ static inline int sem_wait(sem_t* sem)
     return ::sem_wait(sem);
 }
 
-/** @brief Redirection to sem_timedwait. */
+/** @brief Redirection to sem_clockwait. */
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
-static inline int sem_timedwait(sem_t* sem, const struct timespec* abstime)
+static inline int sem_clockwait(sem_t* sem, const struct timespec* abstime)
 {
-    return ::sem_timedwait(sem, abstime);
+#if defined(__linux__)
+    return ::sem_clockwait(sem, CLOCK_MONOTONIC, abstime);
+#else
+    return ::sem_timedwait_monotonic(sem, abstime);
+#endif
 }
 
 /** @brief Redirection to sem_post. */
@@ -227,7 +231,7 @@ static inline int shm_open(const char* name, int oflag, mode_t mode)
 }
 
 /** @brief Redirection to std::mmap. */
-/* RULECHECKER_comment(1, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(1, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 static inline void* mmap(void* addr, size_t len, int prot, int flags, int fd, off_t offset)
 {
     return ::mmap(addr, len, prot, flags, fd, offset);
@@ -285,7 +289,7 @@ static inline int setrlimit(int resource, const struct rlimit* rlim)
 
 #if defined(__linux__)
 /** @brief Redirection to epoll_ctl. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline int epoll_ctl(int epfd, int op, int fd, struct epoll_event* event)
 {
@@ -293,7 +297,7 @@ static inline int epoll_ctl(int epfd, int op, int fd, struct epoll_event* event)
 }
 
 /** @brief Redirection to epoll_wait. */
-/* RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect) */
+// RULECHECKER_comment(2, 1, check_max_parameters, "Wrapper to posix call", true_no_defect)
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used.
 static inline int epoll_wait(int epfd, struct epoll_event* events, int maxevents, int timeout)
 {

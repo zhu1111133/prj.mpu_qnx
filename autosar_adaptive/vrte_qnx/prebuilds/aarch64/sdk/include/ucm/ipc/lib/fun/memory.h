@@ -1,16 +1,18 @@
-//=============================================================================
-// C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2024 ETAS GmbH. All rights reserved.
+// =============================================================================
+//  C O P Y R I G H T
+// -----------------------------------------------------------------------------
+//  Copyright (c) 2025 by ETAS GmbH. All rights reserved.
 //
-// This file is property of ETAS GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+//  The reproduction, distribution and utilization of this file as
+//  well as the communication of its contents to others without express
+//  authorization is prohibited. Offenders will be held liable for the
+//  payment of damages. All rights reserved in the event of the grant
+//  of a patent, utility model or design.
+// =============================================================================
 
 /// @file         ucm/ipc/lib/fun/memory.h
 /// @brief
-/// @copyright    ETAS GmbH 2024
+/// @copyright    ETAS GmbH 2025
 /// @author       Vesselin Mladenov
 /// @version
 /// @remarks
@@ -20,20 +22,20 @@
 #define UCMS_IPC__UCM_IPC_LIB_FUN__MEMORY_H_
 
 #ifdef __linux__
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdint>
+#include <cstdlib>
 #include <unistd.h>
 #include <execinfo.h>
 #endif
 
-// RULECHECKER_comment(1, 5, check_pragma_usage, "suppressed warnings from imported files", false);
+// RULECHECKER_comment(1, 7, check_pragma_usage, "suppressed warning as error from imported files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wmissing-braces"
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include <ara/core/pmr/memory_resource.h>
-#pragma GCC diagnostic pop
-
 #include <ara/core/pmr/safe_memory_resource.h>
+#pragma GCC diagnostic pop
 
 #include "ucm/ipc/lib/fun/cpputils.h"
 #include "ucm/ucms-ipc-config.h"
@@ -107,7 +109,7 @@ using MemoryPoolUcmsIpc = mem::internal::MemoryPoolUcmsIpc;
 #endif  // UCMS_IPC_PMR_ALLOCATOR
 
 void ucm_mem_init(std::size_t capacity =
-                    static_cast<std::size_t>(UCMS_IPC_LIB_ALLOCATOR_SIZE));
+                      static_cast<std::size_t>(UCMS_IPC_LIB_ALLOCATOR_SIZE));
 void ucm_mem_fini();
 
 }  // namespace fun

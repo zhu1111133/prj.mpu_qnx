@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -115,9 +115,8 @@ struct Slot
         number of bytes "NBytes". This is checked above by a static_assert, if this fails, the compiler would complain.
         Therefore, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The extended memory after storage_ is interpreted as type T. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The extended memory after storage_ is interpreted as type T. See rationale.", true)
         T* tmp = reinterpret_cast<T*>(&storage_);
         obj    = *tmp;
         return true;
@@ -142,9 +141,8 @@ struct Slot
         since the instances already exist (as storage_ and obj) and we do not interpret or use the resulting uint64_t in
         any other way but for copying.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 2, check_reinterpret_cast, "For optimization, a reinterpret_cast is carried out here. See rationale.", true)
         copy_(reinterpret_cast<uint64_t*>(&storage_), reinterpret_cast<uint64_t*>(&obj), tmpPayloadCnt);
         return true;
     }
@@ -166,9 +164,8 @@ struct Slot
      */
     uint16_t payloadCnt_;
     /** @brief Total storage required for the slot. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     SlotStorage storage_{};
 };
 
@@ -203,7 +200,10 @@ struct Slot
  * - NSlots must be a power of 2
  * - Hardware must support lock-free atomics on 64-bit variables
  */
-template<size_t NMaxPayload, size_t NSlots, e2e::E2EProtection QueueStateProtection = e2e::E2EProtection::kInverse>
+template<size_t NMaxPayload,
+         size_t NSlots,
+         size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD,
+         e2e::E2EProtection QueueStateProtection = e2e::E2EProtection::kInverse>
 class Queue final
 {
     /** @brief Type of a single slot. */
@@ -327,11 +327,21 @@ public:
         // HINT:
         // We need release to make sure the slot is tagged written only after it is fully constructed.
         slot.seq_.store(static_cast<typename Slot::IntegralWrapper>(head_and_free_cnt.seq()), std::memory_order_release);
+
+        if (SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD < PIPC_DEFAULT_SOCKET_CAPACITY)
+        {
+            // coverity[autosar_cpp14_a4_7_1_violation] no data loss because multiplying by PIPC_DEFAULT_SOCKET_CAPACITY does not overflow.
+            if ((getUsed() * PIPC_DEFAULT_SOCKET_CAPACITY) >= (NSlots * SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD))
+            {
+                return ReturnCode::kQueueAlmostFull;
+            }
+        }
+
         return ReturnCode::kOk;
     }
 
     /** @brief Push a value into the queue. wrapper to try_emplace(). */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "function cannot be static", false);*/
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "function cannot be static", false);
     template<typename T>
     ReturnCode try_push(const T& v) noexcept
     {
@@ -411,9 +421,8 @@ public:
         The static_assert ensures that the size of type T does not exceed the size of the slot.storage_.
         Therefore, the following reinterpret-cast is well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A storage pointer is converted into a pointer of T. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A storage pointer is converted into a pointer of T. See rationale.", true)
         v = reinterpret_cast<T*>(&slot.storage_);
         return ReturnCode::kOk;
     }
@@ -453,13 +462,25 @@ public:
      */
     bool isHalfFull() const
     {
+        return getUsed() > NSlots / 2U;
+    }
+
+    /**
+     * @brief Gets the number of used slots.
+     *
+     * @return The number of used slots.
+     */
+    uint16_t getUsed() const
+    {
         auto headIdx = idx(static_cast<std::size_t>(head_and_free_cnt_.load(std::memory_order_relaxed).seq()));
         auto tailIdx = idx(static_cast<std::size_t>(tail_.load(std::memory_order_relaxed).seq()));
         if (tailIdx > headIdx)
         {
-            return (NSlots - tailIdx) + headIdx > NSlots / 2U;
+            return static_cast<uint16_t>((NSlots - tailIdx) + headIdx);
         }
-        return headIdx - tailIdx > NSlots / 2U;
+        // coverity[autosar_cpp14_a4_7_1_violation] no data loss because we check if headIdx > tailIdx before as a precondition for the current branch.
+        return static_cast<uint16_t>(headIdx - tailIdx);
+
     }
 
     /** @brief Function to reset the Queue. */
@@ -483,9 +504,7 @@ private:
         return i % NSlots;
     }
 
-    // clang-format off
-    // RULECHECKER_comment(3, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     /** @brief The slots for the payloads. */
     internal::Slot<NMaxPayload, QueueStateProtection> slots_[NSlots];
     /** @brief Head sequence and no. of free slots. */

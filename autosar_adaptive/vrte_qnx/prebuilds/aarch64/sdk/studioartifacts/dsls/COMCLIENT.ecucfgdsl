@@ -1,31 +1,37 @@
-/// © 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+/// Copyright (c) 2023-2025 ETAS GmbH & DENSO Corporation. All rights reserved.
 
-structure(COMCLIENT, 1.0, FBS) {
+structure(COMCLIENT, 1.4, FBS) {
 	// HINT: Need to start with id 3 due to internal values
 	// string functionCluster(0)
 	// int versionMajor(1)
 	// int versionMinor(2)
 	container<SomeipDeployment> someipDeployments(3)
 	container<IpcDeployment> ipcDeployments(4)
-	container<ProvidedSomeipInstance> providedSomeipInstances(5)
-	container<ProvidedIpcInstance> providedIpcInstances(6)
-	container<RequiredSomeipInstance> requiredSomeipInstances(7)
-	container<RequiredIpcInstance> requiredIpcInstances(8)
-	container<SomeipEvent> fieldSomeipNotifiers(9)
-	container<IpcEvent> fieldIpcNotifiers(10)
-	container<SomeipMethod> fieldSomeipMethods(11)
-	container<IpcMethod> fieldIpcMethods(12)
-	container<E2EProfileConfig> e2eProfileConfigs(13)
-	container<ISignalTriggering> iSignalTriggerings(14)
-	container<ISignal> iSignals(15)
-	container<ISignalGroup> iSignalGroups(16)
-	container<ISignalIPdu> iSignalIPdus(17)
-	container<ISignalIPduMapping> iSignalIPduMappings(18)
-	container<InstanceSpecifier> instanceSpecifiers(19)
-	uint8 threadPoolSize(20)
+	container<DdsDeployment> ddsDeployments(5)
+	container<ProvidedSomeipInstance> providedSomeipInstances(6)
+	container<ProvidedIpcInstance> providedIpcInstances(7)
+	container<ProvidedDdsInstance> providedDdsInstances(8)
+	container<RequiredSomeipInstance> requiredSomeipInstances(9)
+	container<RequiredIpcInstance> requiredIpcInstances(10)
+	container<RequiredDdsInstance> requiredDdsInstances(11)
+	container<SomeipEvent> fieldSomeipNotifiers(12)
+	container<IpcEvent> fieldIpcNotifiers(13)
+	container<DdsEvent> fieldDdsNotifiers(14)
+	container<SomeipMethod> fieldSomeipMethods(15)
+	container<IpcMethod> fieldIpcMethods(16)
+	container<DdsMethod> fieldDdsMethods(17)
+	container<E2EProfileConfig> e2eProfileConfigs(18)
+	container<ISignalTriggering> iSignalTriggerings(19)
+	container<ISignal> iSignals(20)
+	container<ISignalGroup> iSignalGroups(21)
+	container<ISignalIPdu> iSignalIPdus(22)
+	container<ISignalIPduMapping> iSignalIPduMappings(23)
+	container<InstanceSpecifier> instanceSpecifiers(24)
+	container<DdsTopicAccessRule> ddsTopicAccessRule(25)
+	uint8 threadPoolSize(26)
 	
 	
-	node SomeipDeployment(ARPATH, 20) {
+	node SomeipDeployment(ARPATH, 27) {
 		string serviceInterfaceName(1)
 		uint16 serviceId(2)
 		uint8 majorVersion(3)
@@ -35,7 +41,7 @@ structure(COMCLIENT, 1.0, FBS) {
 		container<SomeipField> fields(7)
 	}
 	
-	node IpcDeployment(ARPATH, 21) {
+	node IpcDeployment(ARPATH, 28) {
 		string serviceInterfaceName(1)
 		uint16 serviceId(2)
 		uint8 majorVersion(3)
@@ -44,8 +50,25 @@ structure(COMCLIENT, 1.0, FBS) {
 		container<IpcMethod> methods(6)
 		container<IpcField> fields(7)
 	}
-	
-	node ProvidedSomeipInstance(ARPATH, 22) {
+
+	node DdsDeployment(ARPATH, 29) {
+		string serviceInterfaceName(1)
+		uint16 serviceId(2)
+		uint8 majorVersion(3)
+		uint32 minorVersion(4)
+		string fieldReplyTopicName (5)
+		string fieldRequestTopicName (6)
+		string methodReplyTopicName (7)
+		string methodRequestTopicName (8)
+		container<DdsEvent> events(9)
+		container<DdsMethod> methods(10)
+		container<DdsField> fields(11)
+		string transportProtocol(12)
+		reference <DdsTopicAccessRule> fieldTopicsAccessRule(13, MANDATORY)
+		reference <DdsTopicAccessRule> methodTopicsAccessRule(14, MANDATORY)
+	}
+
+	node ProvidedSomeipInstance(ARPATH, 30) {
 		string name(1)
 		uint32 instanceId(2)
 		reference<SomeipDeployment> deployment(3, MANDATORY)
@@ -54,13 +77,23 @@ structure(COMCLIENT, 1.0, FBS) {
 		container<SignalTriggeringToEventMap> signalTriggeringToEventMap(6)
 	}
 	
-	node ProvidedIpcInstance(ARPATH, 13) {
+	node ProvidedIpcInstance(ARPATH, 31) {
 		string name(1)
 		uint32 instanceId(2)
 		reference<IpcDeployment> deployment(3, MANDATORY)
 	}
-	
-	node RequiredSomeipInstance(ARPATH, 23) {
+
+	node ProvidedDdsInstance(ARPATH, 32) {
+		string name(1)
+		uint32 instanceId(2)
+        uint32 domainId(3)
+		reference<DdsDeployment> deployment(4, MANDATORY)
+		string qosProfile(5)
+		enum<DdsServiceInstanceDiscoveryTypeEnum> discoveryType(6)
+		enum<DdsServiceInstanceResourceIdentifierTypeEnum> resourceIdentifierType(7)
+	}
+
+	node RequiredSomeipInstance(ARPATH, 33) {
 		string name(1)
 		uint32 instanceId(2)
 		uint32 requiredMinVersion(3)
@@ -72,16 +105,27 @@ structure(COMCLIENT, 1.0, FBS) {
 		container<SignalTriggeringToEventMap> signalTriggeringToEventMap(9)
 	}
 	
-	node RequiredIpcInstance(ARPATH, 24) {
+	node RequiredIpcInstance(ARPATH, 34) {
 		string name(1)
 		uint32 instanceId(2)
 		uint32 requiredMinVersion(3)
 		bool minimumMinorVersionFlag(4)
 		reference<IpcDeployment> deployment(5, MANDATORY)
-		container<BlacklistVersion> blacklistVersions(6)
 	}
-	
-	node SomeipEvent(SHORTNAME, 25) {
+
+	node RequiredDdsInstance(ARPATH, 35) {
+		string name(1)
+		uint32 instanceId(2)
+		uint32 requiredMinVersion(3)
+		bool minimumMinorVersionFlag(4)
+		uint32 domainId(5)
+		string qosProfile(6)
+		enum<DdsServiceInstanceDiscoveryTypeEnum> discoveryType(7)
+		container<BlacklistVersion> blacklistVersions(8)
+		reference<DdsDeployment> deployment(9, MANDATORY)
+    }
+
+	node SomeipEvent(SHORTNAME, 36) {
 		string name(1)
 		uint16 id(2)
 		uint32 maxSerializationSize(3)
@@ -93,15 +137,22 @@ structure(COMCLIENT, 1.0, FBS) {
 		bool signalBased(9)
 	}
 	
-	node IpcEvent(SHORTNAME, 26) {
+	node IpcEvent(SHORTNAME, 37) {
 		string name(1)
 		uint16 id(2)
 		uint32 maxSerializationSize(3)
 		uint32 maxPublisherSlots(4)
 		uint32 maxSubscriberSlots(5)
 	}
-	
-	node SomeipMethod(SHORTNAME, 27) {
+
+	node DdsEvent(SHORTNAME, 38) {
+		string name(1)
+		string topicName(2)
+		string transportProtocol(3)
+		reference <DdsTopicAccessRule> eventTopicAccessRule(4, MANDATORY)
+	}
+
+	node SomeipMethod(SHORTNAME, 39) {
 	    string name(1)
     	uint16 id(2)
     	uint32 requestMaxSerializationSize(3)
@@ -109,16 +160,23 @@ structure(COMCLIENT, 1.0, FBS) {
 		uint32 maxSlots(5)
 	}
 	
-	node IpcMethod(SHORTNAME, 28) {
+	node IpcMethod(SHORTNAME, 40) {
 	    string name(1)
     	uint16 id(2)
     	uint32 requestMaxSerializationSize(3)
     	uint32 responseMaxSerializationSize(4)
 		uint32 maxSlots(5)
 	}
+
+	node DdsMethod(SHORTNAME, 41) {
+		string name(1)
+		uint16 id(2)
+		uint32 requestMaxSerializationSize(3)
+		uint32 responseMaxSerializationSize(4)
+		uint32 maxSlots(5)
+	}
 	
-	
-	node SomeipField(SHORTNAME, 29) {
+	node SomeipField(SHORTNAME, 42) {
 		string name(1)
 		bool hasNotifier(2)
 		bool hasGetter(3)
@@ -128,7 +186,7 @@ structure(COMCLIENT, 1.0, FBS) {
 		reference<SomeipMethod> getter(7)
 	}
 
-	node IpcField(SHORTNAME, 30) {
+	node IpcField(SHORTNAME, 43) {
 		string name(1)
 		bool hasNotifier(2)
 		bool hasGetter(3)
@@ -137,13 +195,23 @@ structure(COMCLIENT, 1.0, FBS) {
 		reference<IpcMethod> setter(6)
 		reference<IpcMethod> getter(7)
 	}
+
+	node DdsField(SHORTNAME, 44) {
+		string name(1)
+		bool hasNotifier(2)
+		bool hasGetter(3)
+		bool hasSetter(4)
+		reference<DdsEvent> notifier(5)
+		reference<DdsMethod> setter(6)
+		reference<DdsMethod> getter(7)
+	}
 	
-	node BlacklistVersion(SHORTNAME, 31) {
+	node BlacklistVersion(SHORTNAME, 45) {
 		uint32 minorVersion(1)
 	}
 	
-	node E2EProtectionProps(SHORTNAME, 32) {
-		uint32 dataId(1)
+	node E2EProtectionProps(SHORTNAME, 46) {
+		list<uint32> dataIds(1)
 		uint32 minDataLength(2)
 		uint32 maxDataLength(3)
 		uint32 dataLength(4)
@@ -152,7 +220,7 @@ structure(COMCLIENT, 1.0, FBS) {
 		uint16 componentId(7)
 	}
 	
-	node E2EProfileConfig(ARPATH, 33) {
+	node E2EProfileConfig(ARPATH, 47) {
 		string profileName(1)
 		bool clearFromValidToInvalid(2)
 		uint32 maxDeltaCounter(3)
@@ -168,38 +236,38 @@ structure(COMCLIENT, 1.0, FBS) {
 		uint8 windowSizeValid(13)
 	}
 	
-	node SignalTriggeringToEventMap(SHORTNAME, 34) {
+	node SignalTriggeringToEventMap(SHORTNAME, 48) {
 		reference<ISignalTriggering> iSignalTrigerring(1, MANDATORY)
 		string eventName(2)
 	}
 	
-	node ISignalTriggering(ARPATH, 35) {
+	node ISignalTriggering(ARPATH, 49) {
 		reference<ISignal> iSignal(1)
 		reference<ISignalGroup> iSignalGroup(2)
 	}
 	
-	node ISignal(ARPATH, 36) {
+	node ISignal(ARPATH, 50) {
 		string name(1)
 		enum <ISignalTypeEnum> type(2)
 		uint32 length(3)
 		reference<ISignalIPduMapping> iSignalIPduMapping(4, MANDATORY)
 	}
 	
-	node ISignalRefs(SHORTNAME, 37) {
+	node ISignalRefs(SHORTNAME, 51) {
 		reference<ISignal> iSignal(1, MANDATORY)
 	}
 	
-	node ISignalGroup(ARPATH, 38) {
+	node ISignalGroup(ARPATH, 52) {
 		container<ISignalRefs> iSignals(1)
 		container<E2EProtectionProps> s2sProtectionProps(2)
 	}
 	
-	node ISignalIPdu(ARPATH, 39) {
+	node ISignalIPdu(ARPATH, 53) {
 		uint32 length(1)
 		uint8 unusedBitPattern(2)
 	}
 	
-	node ISignalIPduMapping(ARPATH, 40) {
+	node ISignalIPduMapping(ARPATH, 54) {
 		enum<ByteOrderEnum> packingByteOrder(1)
 		uint32 startPosition(2)
 		reference<ISignalIPdu> iSignalIPdu(3, MANDATORY)
@@ -208,17 +276,28 @@ structure(COMCLIENT, 1.0, FBS) {
 	enum DeploymentType {
 		IPC(0)
 		SOMEIP(1)
+		DDS(2)
 	}
 
-	node InstanceSpecifier(ARPATH, 41) {
+	node InstanceSpecifier(ARPATH, 55) {
 		string name(1)
 		uint32 instanceId(2)
 		uint16 serviceId(3)
 		enum<DeploymentType> deploymentType(4)
 	}
+
+	node DdsTopicAccessRule(ARPATH, 56)
+	{
+		bool enableDiscoveryProtection(1)
+		bool enableLivelinessProtection(2)
+		bool enableReadAccessControl(3)
+		bool enableWriteAccessControl(4)
+		enum<DdsProtectionKindEnum> dataProtectionKind(5)
+		enum<DdsProtectionKindEnum> metadataProtectionKind(6)
+	}
 }
 
-transform(COMCLIENT, 1.0) {
+transform(COMCLIENT, 1.4) {
 
     rootentrypoint ProcessToMachineMappingSet {} // added for STUDIO validation
 
@@ -286,13 +365,27 @@ transform(COMCLIENT, 1.0) {
 			}
 			deploymentType_ = enum("SOMEIP", "DeploymentType")
 		}
+		on serviceInstance is DdsProvidedServiceInstance {
+			instanceId_ = it.serviceInstanceId
+			on serviceInterfaceDeployment is DdsServiceInterfaceDeployment {
+				serviceId_ = it.serviceInterfaceId
+			}
+			deploymentType_ = enum("DDS", "DeploymentType")
+		}
+		on serviceInstance is DdsRequiredServiceInstance {
+			instanceId_ = getDdsRequiredInstanceId(it)
+			on serviceInterfaceDeployment is DdsServiceInterfaceDeployment {
+				serviceId_ = it.serviceInterfaceId
+			}
+			deploymentType_ = enum("DDS", "DeploymentType")
+		}
 		on serviceInstance is ProvidedUserDefinedServiceInstance {
 			instanceId_ = sdg(it, "Service-Instance-Id")
 			serviceId_ = sdg(it.serviceInterfaceDeployment, "Service-Id")
 			deploymentType_ = enum("IPC", "DeploymentType")
 		}
 		on serviceInstance is RequiredUserDefinedServiceInstance {
-			instanceId_ = sdg(it, "Service-Instance-Id")
+			instanceId_ = getIpcRequiredInstanceId(it)
 			serviceId_ = sdg(it.serviceInterfaceDeployment, "Service-Id")
 			deploymentType_ = enum("IPC", "DeploymentType")
 		}
@@ -312,7 +405,7 @@ transform(COMCLIENT, 1.0) {
 		set deployment = it.serviceInterfaceDeployment
 		
 		foreach e2eEventProtectionProps new eventProtectionProps {
-			set dataId = it.dataIds[0]
+			set dataIds = it.dataIds
 			set minDataLength
 			set maxDataLength
 			set dataLength
@@ -323,7 +416,7 @@ transform(COMCLIENT, 1.0) {
 		}
 		
 		foreach e2eMethodProtectionProps new methodProtectionProps {
-			set dataId = it.dataIds[0]
+			set dataIds = it.dataIds
 			set minDataLength
 			set maxDataLength
 			set dataLength
@@ -382,7 +475,7 @@ transform(COMCLIENT, 1.0) {
 		}
 		
 		foreach e2eEventProtectionProps new eventProtectionProps {
-			set dataId = it.dataIds[0]
+			set dataIds = it.dataIds
 			set minDataLength
 			set maxDataLength
 			set dataLength
@@ -393,7 +486,7 @@ transform(COMCLIENT, 1.0) {
 		}
 		
 		foreach e2eMethodProtectionProps new methodProtectionProps {
-			set dataId = it.dataIds[0]
+			set dataIds = it.dataIds
 			set minDataLength
 			set maxDataLength
 			set dataLength
@@ -421,12 +514,40 @@ transform(COMCLIENT, 1.0) {
 	
 	entrypoint RequiredUserDefinedServiceInstance new requiredIpcInstances {
 		set name = it.shortName
-		set instanceId = sdg(it, "Service-Instance-Id")
+		set instanceId = getIpcRequiredInstanceId(it)
 		set deployment = it.serviceInterfaceDeployment
 		set requiredMinVersion = 4294967295
 		set minimumMinorVersionFlag = false
 	}
+
+	entrypoint DdsProvidedServiceInstance new providedDdsInstances {
+		set instanceId = it.serviceInstanceId
+		set name = it.shortName
+		set domainId = it.domainId
+		set deployment = it.serviceInterfaceDeployment
+		set qosProfile = it.qosProfile
+		set discoveryType = it.discoveryType
+		set resourceIdentifierType = it.resourceIdentifierType
+	}
 	
+	entrypoint DdsRequiredServiceInstance new requiredDdsInstances {
+		set name = it.shortName
+		set instanceId = getDdsRequiredInstanceId(it)
+		set domainId = it.domainId
+		set deployment = it.serviceInterfaceDeployment
+
+		//Comment: requiredMinVersion for Dds Required not supported now
+		set requiredMinVersion = 4294967295
+
+		set minimumMinorVersionFlag = false
+		set qosProfile = it.qosProfile
+		set discoveryType = it.discoveryType
+
+		foreach blacklistedVersions new blacklistVersions {
+			set minorVersion
+		}
+	}
+
 	ondemand ISignalTriggering new iSignalTriggerings {
 		set iSignal
 		set iSignalGroup
@@ -448,7 +569,7 @@ transform(COMCLIENT, 1.0) {
 		
 		foreach transformationISignalProps is EndToEndTransformationISignalProps {
 			foreach endToEndTransformationISignalPropsVariants new s2sProtectionProps {
-				set dataId = it.dataIds[0]
+				set dataIds = it.dataIds
 				set dataLength
 				set maxDataLength
 				set minDataLength
@@ -646,7 +767,53 @@ transform(COMCLIENT, 1.0) {
 			set windowSizeValid	
 		}
 	}
-	
+
+	ondemand DdsServiceInterfaceDeployment new ddsDeployments {
+		set serviceInterfaceName = getInterfaceFullName(it.serviceInterface)
+		set serviceId = it.serviceInterfaceId
+
+		//Comment: majorVersion & minorVersion not supported now
+		set majorVersion = 1
+		set minorVersion = 0
+
+		set transportProtocol = it.transportProtocols
+
+		set fieldReplyTopicName = it.fieldReplyTopicName
+		set fieldRequestTopicName  = it.fieldRequestTopicName
+		set methodReplyTopicName = it.methodReplyTopicName
+		set methodRequestTopicName = it.methodRequestTopicName
+
+		set fieldTopicsAccessRule = it.fieldTopicsAccessRule
+		set methodTopicsAccessRule =it.methodTopicsAccessRule
+
+		// TO DO
+		foreach eventDeployments is DdsEventDeployment new events {
+			set name = it.event.shortName
+			set topicName = it.topicName
+			set transportProtocol = it.transportProtocols
+			set eventTopicAccessRule = it.eventTopicAccessRule
+		}
+
+		foreach fieldDeployments is DdsFieldDeployment new fields {
+			set name = it.field.shortName
+			set hasNotifier = it.field.hasNotifier
+			set hasGetter = it.field.hasGetter
+			set hasSetter = it.field.hasSetter
+			set notifier
+			// TODO:: set setter = it.set
+			// TODO:: set getter = it.get
+		}
+	}
+
+	ondemand DdsTopicAccessRule new ddsTopicAccessRule {
+		set enableDiscoveryProtection = it.enableDiscoveryProtection
+		set enableLivelinessProtection = it.enableLivelinessProtection
+		set enableReadAccessControl = it.enableReadAccessControl
+		set enableWriteAccessControl = it.enableWriteAccessControl
+		set dataProtectionKind = it.dataProtectionKind
+		set metadataProtectionKind = it.metadataProtectionKind
+	}
+
 	function getInterfaceFullName(ServiceInterface interface) : string
 	{
 		var fullName = interface.namespace() + "." + interface.shortName
@@ -654,6 +821,21 @@ transform(COMCLIENT, 1.0) {
 	}
 
 	function getRequiredInstanceId(RequiredSomeipServiceInstance instance) : uint32
+	{
+		var instanceId = 0xFFFFFFFF
+		if instance.requiredServiceInstanceId == "" {
+			instanceId = 0xFFFFFFFF
+		} else if instance.requiredServiceInstanceId == "ALL" {
+			instanceId = 0xFFFFFFFF
+		} else if instance.requiredServiceInstanceId == "ANY" {
+			instanceId = 0xFFFFFFFF
+		} else {
+			instanceId = instance.requiredServiceInstanceId
+		}
+		return instanceId
+	}
+
+	function getDdsRequiredInstanceId(DdsRequiredServiceInstance instance) : uint32
 	{
 		var instanceId = 0xFFFFFFFF
 		if instance.requiredServiceInstanceId == null {
@@ -667,7 +849,22 @@ transform(COMCLIENT, 1.0) {
 		}
 		return instanceId
 	}
-	
+
+	function getIpcRequiredInstanceId(RequiredUserDefinedServiceInstance instance) : uint32
+	{
+		var instanceId = 0xFFFFFFFF
+		if noempty(sdg(instance, "Service-Instance-Id")) == null {
+			instanceId = 0xFFFFFFFF
+		} else if sdg(instance, "Service-Instance-Id") == "ALL" {
+			instanceId = 0xFFFFFFFF
+		} else if sdg(instance, "Service-Instance-Id") == "ANY" {
+			instanceId = 0xFFFFFFFF
+		} else {
+			instanceId = sdg(instance, "Service-Instance-Id")
+		}
+		return instanceId
+	}
+
 	function getInstanceSpecifier(CompositionSwComponentType composition, PortPrototype targetPort, string pathSoFar, list<SwComponentPrototype> contextComponents, uint16 componentIdx) : string
 	{
 		on composition
@@ -696,7 +893,6 @@ transform(COMCLIENT, 1.0) {
 				}
 			}
 		}
-		return ""
 	}
 
 	function methodHasInArgs(ClientServerOperation method) : bool
