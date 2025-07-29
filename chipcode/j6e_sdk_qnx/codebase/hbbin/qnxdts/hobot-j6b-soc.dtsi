@@ -340,7 +340,7 @@
 			phy-reset = <488>;
 			index = <0>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac0>;
+			pinctrl-0 = <&peri_emac0 &emac0_reset>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
@@ -387,7 +387,7 @@
 			phy-reset = <479>;
 			index = <1>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1>;
+			pinctrl-0 = <&peri_emac1 &emac1_reset>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
@@ -581,7 +581,7 @@
 			compatible = "hobot,hobot-lpwm";
 			reg = <0 0x24062000 0 0x1000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&cam_lpwm0>;
+			pinctrl-0 = <&cam_lpwm0_0>;
 			// clocks = <&peri_cmm0 4>;
 			// clock-names = "lpwm_clk";
 			// resets = <&rst_peri 0x8 8>;
