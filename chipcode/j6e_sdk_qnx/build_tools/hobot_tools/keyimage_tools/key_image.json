@@ -85,7 +85,7 @@
         "KeyElmLen1": "0x00",
         "KeyElmLen2": "0x00",
         "KeyUsage": "0x0",
-        "KeyFlags": "0x7BF",
+        "KeyFlags": "0x3FF",
         "KeyOwner": "0x2",
         "Reserve": "0x0",
         "KeyFileName": "ecc/test.pem",
