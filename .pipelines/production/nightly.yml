@@ -78,7 +78,7 @@ parameters:
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
           docker_image: default_image
           pool: default_pool
-          qac_variants: [" "]
+          qac_variants: [""]
         coverity:
           enabled: false
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -99,7 +99,7 @@ parameters:
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
           docker_image: default_image
           pool: default_pool
-          unittest_variants: [" "]
+          unittest_variants: [""]
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
