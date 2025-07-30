@@ -42,13 +42,10 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/compile_commands_combined.json"
 
 - bash: |
     set -eo pipefail
     echo Coverity full analysis for variant_${{ parameters.VARIANT.name }}
-    # Activate qnx compiler
-    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
@@ -65,6 +62,9 @@ steps:
     TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
     OverWrite: true
     flattenFolders: false
+    # Exclude the large HTML report directory
+    exclude: |
+      sca_tools/export/cov-format-errors/html/**
 
 - task: ArchiveFiles@2
   displayName: 'Archive sca_tools'

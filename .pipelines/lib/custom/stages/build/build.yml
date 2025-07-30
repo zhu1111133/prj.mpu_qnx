@@ -40,9 +40,8 @@ stages:
         steps:
           - checkout: self
             clean: true
-            lfs: true
+            submodules: recursive
             path: $(code_repo_name)
-            displayName: "Checkout Repository with Git LFS"
 
 
           - template: ../../jobs/build/build.yml

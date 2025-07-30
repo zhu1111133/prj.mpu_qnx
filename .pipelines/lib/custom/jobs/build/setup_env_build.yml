@@ -6,14 +6,15 @@
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
 steps:
-
-  - script: |
-      echo "Download license file"
-      curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
-      mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
-      touch ~/.flexlmrc
-      echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
-    displayName: 'Download QNX license'
+  - bash: |
+      set -eo pipefail
+      tools/cx-scripts/setup_bdc_credential.sh
+    displayName: Setup BDC Credentials
+    env:
+      LOGIN_USER: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      SOCO06_TOKEN: $(technical-user-token-soco06)
 
   - bash: |
       set -exo pipefail
@@ -21,13 +22,3 @@ steps:
       rm -rf ~/.local/build-python3-env
       ln -sf /build-python3-env ~/.local/
     displayName: Setup python environment for QNX
-
-  - bash: |
-      set -exo pipefail
-      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT]$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh"
-      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
-    displayName: Setup combine script environment
-
-
-  
-

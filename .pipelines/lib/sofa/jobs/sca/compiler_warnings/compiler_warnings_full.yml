@@ -40,8 +40,6 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
-
 
 - bash: |
     set -eo pipefail

@@ -35,33 +35,31 @@ steps:
     set -exo pipefail
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
-  env:
-    TERM: xterm-256color
-    TERMINFO: /etc/terminfo
 
 - bash: |
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
-    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+    find $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i 's|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
-  continueOnError: true
 
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    chmod +x ./combine_compile_commands.sh
+    ./combine_compile_commands.sh "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
   displayName: Combine all compile_commands.json files inside boschadpter into one
   continueOnError: true
 
 - bash: |
     set -exo pipefail
     # Combine all build log files using the script
+    chmod +x ./combine_build_logs.sh
     
     # Find the latest datetime folder in log directory
-    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
+    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/log"
     LATEST_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | tail -1)
     
     if [ -n "$LATEST_LOG_DIR" ]; then
@@ -69,7 +67,7 @@ steps:
       INPUT_DIR="$LATEST_LOG_DIR/boschadpter/packages"
       if [ -d "$INPUT_DIR" ]; then
         echo "Using input directory: $INPUT_DIR"
-        $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
+        ./combine_build_logs.sh "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
       else
         echo "Warning: Directory $INPUT_DIR does not exist"
         exit 1
@@ -91,31 +89,15 @@ steps:
     fi
   displayName: Check if build log file exists
 
-- task: ArchiveFiles@2
-  displayName: Archive img_packages
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages'
-    archiveType: 'tar'
-    tarCompression: 'gz'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
-    replaceExistingArchive: true
-
-- task: ArchiveFiles@2
-  displayName: Archive xmodem_tools
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
-    archiveType: 'tar'
-    tarCompression: 'gz'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
-    replaceExistingArchive: true
-
-
 - task: CopyFiles@2
   displayName: Copy build artifacts
   inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
+    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64
     Contents: |
+      target/product/img_packages/**/*
       log/**/*
+      build/boschadpter/packages/**/*.json
+      build/boschadpter/packages/**/*.log
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')

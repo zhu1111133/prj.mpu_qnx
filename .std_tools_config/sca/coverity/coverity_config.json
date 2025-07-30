@@ -6,7 +6,6 @@
     "--aggressiveness-level high"
      ],
   "CODEOWNERS_FILE": "CODEOWNERS",
-  "COVERITY_CLEANUP_ON_CREATE": "true",
   "ONLY_LAST_TEAM" : true,
   "COVERITY_EXPORT_FORMATS": "all",
   "COVERITY_WITH_MERGED_REPORT": "true",
@@ -19,15 +18,24 @@
   "INCLUDE_TRIAGE_HISTORY": "true",
   "COVERITY_FOR_SPLUNK": true,
   "TRIAGE_STORE": "Default Triage Store",
-  "WEBAPI_PROJECT_NAME": "MPC4.prj.mpu_qnx",
+  "WEBAPI_PROJECT_NAME": "MPC4.prj.mcu_bsw",
   "WEBAPI_URL": "https://abt-coverity1.de.bosch.com:8443/",
-  "jetour_qnx": {
-      "COMPILE_COMMANDS_JSON": "./build/jetour_qnx/compile_commands_combined.json",
+  "ghsarm_ppj_fvg4_Release_app": {
+      "COMPILE_COMMANDS_JSON": "./build/ghsarm_ppj_fvg4_Release_app/compile_commands.json",
       "USE_COMPILE_COMMANDS_JSON": "true",
       "COMPILER_LIST": [
-        "--compiler qcc --comptype qnxcc --template"
+        "--compiler ccarm --comptype green_hills --template"
       ],
-      "COVERITY_COMMIT_STREAM": "jetour_qnx",
-      "COVERITY_PROJECT_PATH": "./build/jetour_qnx/coverity"
+      "COVERITY_COMMIT_STREAM": "ghsarm_ppj_fvg4_Release_app",
+      "COVERITY_PROJECT_PATH": "./build/ghsarm_ppj_fvg4_Release_app/coverity"
+    },
+  "ghsarm_Release_sbl": {
+      "COMPILE_COMMANDS_JSON": "./build/ghsarm_Release_sbl/compile_commands.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler ccarm --comptype green_hills --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "ghsarm_Release_sbl",
+      "COVERITY_PROJECT_PATH": "./build/ghsarm_Release_sbl/coverity"
     }
    }

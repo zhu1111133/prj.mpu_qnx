@@ -16,3 +16,19 @@ steps:
       echo "##vso[task.setvariable variable=COVERITY_USERNAME]$(technical-user-name)"
       echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
     displayName: Set up Coverity Connect server credentials
+
+  # cmake only need to be called with target vInfo(for both app and sbl)/scom(only for app)
+  # to generate source file for these 2 targets
+  # Some module include header and source files from these targets,
+  # Coverity need these generated source files exists to analyze source code
+
+  - bash: |
+      set -exo pipefail
+      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
+      cmake --preset ${{ parameters.VARIANT.name }}
+      if [[ "${{ parameters.VARIANT.name }}" == *_sbl* ]]; then
+        cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo
+      elif [[ "${{ parameters.VARIANT.name }}" == *_app* ]]; then
+        cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo scom
+      fi
+    displayName: Generate Coverity input for variant ${{ parameters.VARIANT.name }}
