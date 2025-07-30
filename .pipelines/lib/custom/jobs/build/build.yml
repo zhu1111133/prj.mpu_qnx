@@ -36,8 +36,8 @@ steps:
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
-  TERM: xterm-256color
-  TERMINFO: /etc/terminfo
+    TERM: xterm-256color
+    TERMINFO: /etc/terminfo
 
 - bash: |
     set -exo pipefail
