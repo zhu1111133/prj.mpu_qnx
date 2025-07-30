@@ -40,7 +40,7 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      itemPattern: "**/compiler_warning_boschadpter.log"
+      ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 
 - bash: |
