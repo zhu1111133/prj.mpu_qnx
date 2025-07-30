@@ -17,7 +17,7 @@ variables:
   - name: cli_command
     value: sofa-cli
   - name: code_repo_name
-    value: "prj.mcu_bsw" #required for possible multiple repository checkouts during a job
+    value: "prj.mpu_qnx" #required for possible multiple repository checkouts during a job
   - name: cli_config_path
     value: $(Build.Repository.LocalPath)/.std_tools_config/sofa-cli/cli_config.yml
 
