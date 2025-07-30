@@ -11,6 +11,9 @@ parameters:
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
+- name: itemPattern
+  type: string
+  default: "**"
 
 steps:
   - task: DownloadPipelineArtifact@2
@@ -19,10 +22,21 @@ steps:
       artifact: BUILD_${{ parameters.VARIANT.name }}
       path: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}
     displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
+    itemPattern: ${{ parameters.itemPattern }}
 
   - bash: |
-      sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands.json
-      if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
-        sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands.json
+      # First check if any compile_commands*.json files exist
+      if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
+        echo "##[warning] No compile_commands*.json files found in $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}. Skipping path replacement."
+        exit 0
       fi
-    displayName: Align compile_commands.json paths with current agent working directory
+
+      # Find all compile_commands*.json files and process each one
+      find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
+        echo "Processing file: $file"
+        sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
+        if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
+          sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" "$file"
+        fi
+      done
+    displayName: Align all compile_commands*.json paths with current agent working directory

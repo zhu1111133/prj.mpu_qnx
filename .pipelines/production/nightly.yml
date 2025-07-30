@@ -80,12 +80,12 @@ parameters:
           pool: default_pool
           qac_variants: [" "]
         coverity:
-          enabled: true
+          enabled: false
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
         compiler_warnings:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
@@ -106,9 +106,9 @@ stages:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_full.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/sofa/stages/sca/sca_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/sofa/stages/sca/sca_baseline.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
