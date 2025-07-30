@@ -22,5 +22,6 @@ if [ ! -d ~/.local/ ]; then
 fi
 rm -rf ~/.local/build-python3-env
 ln -sf /build-python3-env ~/.local/
+ln -sf ~/mnt/ws/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800 ~/qnx800
 
 
