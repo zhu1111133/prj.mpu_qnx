@@ -7,16 +7,6 @@
 # a patent, utility model or design.
 steps:
   - bash: |
-      set -eo pipefail
-      tools/cx-scripts/setup_bdc_credential.sh
-    displayName: Setup BDC Credentials
-    env:
-      LOGIN_USER: $(technical-user-name)
-      GITHUB_TOKEN: $(technical-user-token-github)
-      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-      SOCO06_TOKEN: $(technical-user-token-soco06)
-
-  - bash: |
       set -exo pipefail
       mkdir ~/.local/
       rm -rf ~/.local/build-python3-env

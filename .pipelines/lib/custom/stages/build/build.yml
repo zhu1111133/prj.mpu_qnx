@@ -45,5 +45,6 @@ stages:
 
 
           - template: ../../jobs/build/build.yml
+            displayName: Execute build job for ${{ parameters.VARIANT.name }}
             parameters:
               VARIANT: ${{ parameters.VARIANT }}
