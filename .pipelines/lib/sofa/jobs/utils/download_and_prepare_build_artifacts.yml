@@ -21,8 +21,9 @@ steps:
       source: current
       artifact: BUILD_${{ parameters.VARIANT.name }}
       path: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}
+      itemPattern: ${{ parameters.ITEM_PATTERN }}
     displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
-    itemPattern: ${{ parameters.ITEM_PATTERN }}
+
 
   - bash: |
       # First check if any compile_commands*.json files exist
