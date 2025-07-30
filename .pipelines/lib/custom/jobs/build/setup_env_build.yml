@@ -22,3 +22,12 @@ steps:
       ln -sf /build-python3-env ~/.local/
     displayName: Setup python environment for QNX
 
+  - bash: |
+      set -exo pipefail
+      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT]$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh"
+      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
+    displayName: Setup combine script environment
+
+
+  
+

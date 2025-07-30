@@ -52,15 +52,16 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    chmod +x ./combine_compile_commands.sh
-    ./combine_compile_commands.sh "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    SCRIPT_DIR="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
+    chmod +x $(COMPILE_COMMANDS_COMBINE_SCRIPT)
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
   displayName: Combine all compile_commands.json files inside boschadpter into one
   continueOnError: true
 
 - bash: |
     set -exo pipefail
     # Combine all build log files using the script
-    chmod +x ./combine_build_logs.sh
+    chmod +x $(LOG_COMBINE_SCRIPT)
     
     # Find the latest datetime folder in log directory
     LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/log"
@@ -71,7 +72,7 @@ steps:
       INPUT_DIR="$LATEST_LOG_DIR/boschadpter/packages"
       if [ -d "$INPUT_DIR" ]; then
         echo "Using input directory: $INPUT_DIR"
-        ./combine_build_logs.sh "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
+        $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
       else
         echo "Warning: Directory $INPUT_DIR does not exist"
         exit 1
