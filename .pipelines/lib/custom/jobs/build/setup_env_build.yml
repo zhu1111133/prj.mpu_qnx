@@ -6,9 +6,19 @@
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
 steps:
+
+  - script: |
+      echo "Download license file"
+      curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+      mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+      touch ~/.flexlmrc
+      echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+    displayName: 'Download QNX license'
+
   - bash: |
       set -exo pipefail
       mkdir ~/.local/
       rm -rf ~/.local/build-python3-env
       ln -sf /build-python3-env ~/.local/
     displayName: Setup python environment for QNX
+
