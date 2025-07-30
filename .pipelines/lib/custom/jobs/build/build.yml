@@ -47,6 +47,7 @@ steps:
       sed -i 's|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
+  continueOnError: true
 
 - bash: |
     set -exo pipefail
