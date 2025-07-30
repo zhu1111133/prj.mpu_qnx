@@ -1,0 +1,24 @@
+
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+steps:
+  - bash: |
+      set -eo pipefail
+      tools/cx-scripts/setup_bdc_credential.sh
+    displayName: Setup BDC Credentials
+    env:
+      LOGIN_USER: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      SOCO06_TOKEN: $(technical-user-token-soco06)
+
+  - bash: |
+      set -exo pipefail
+      mkdir ~/.local/
+      rm -rf ~/.local/build-python3-env
+      ln -sf /build-python3-env ~/.local/
+    displayName: Setup python environment for QNX

@@ -1,0 +1,51 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: artifact_name
+    type: string
+
+  - name: path
+    type: string
+    default: $(Build.ArtifactStagingDirectory)
+
+  - name: publish_on_fail
+    type: boolean
+    default: true
+
+steps:
+
+  - bash: |
+      if [ -d "${{ parameters.path }}" ] && [ "$(ls -A ${{ parameters.path }} 2>/dev/null)" ]; then
+        echo "##vso[task.setvariable variable=PathExists]true"
+        echo "Artifact path ${{ parameters.path }} exists and contains files. Will proceed with publishing."
+      else
+        echo "##vso[task.setvariable variable=PathExists]false"
+        echo "Artifact path ${{ parameters.path }} is empty or does not exist. Skipping artifact publishing."
+      fi
+    displayName: "Check if artifact path exists"
+
+# if failed => publish _ERROR_Attempt#
+
+  - ${{ if eq(parameters.publish_on_fail, true) }}:
+    - publish: ${{ parameters.path }}
+      artifact: FAILED_${{ parameters.artifact_name }}_$(System.JobAttempt)
+      displayName: "Publish artifacts on failure"
+      condition: and(failed(), eq(variables['PathExists'], 'true'))
+
+  - publish: ${{ parameters.path }}
+    artifact: ${{ parameters.artifact_name }}
+    displayName: "Publish artifacts"
+    condition: and(succeeded(), eq(variables['System.JobAttempt'], 1), eq(variables['PathExists'], 'true'))
+    continueOnError: false
+
+  - publish: ${{ parameters.path }}
+    artifact: ${{ parameters.artifact_name }}
+    displayName: "Publish artifacts on retrigger"
+    condition: and(succeeded(), gt(variables['System.JobAttempt'], 1), eq(variables['PathExists'], 'true'))
+    # if this is not the first attempt and the job previously published artifacts this publish step will fail. Do not stop the job here in that case.
+    continueOnError: true

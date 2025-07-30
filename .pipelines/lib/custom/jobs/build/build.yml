@@ -1,0 +1,109 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+- name: PUBLISH
+  type: boolean
+  default: True
+
+steps:
+- ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
+  - template: ${{ parameters.VARIANT.build.setup_env }}
+
+- bash: |
+    set -exo pipefail
+    $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+  displayName: Build ${{ parameters.VARIANT.name }}
+
+- bash: |
+    set -exo pipefail
+    # Search and replace in all compile_commands.json files in the chipcode directory
+    find $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+      echo "Processing: $file"
+      sed -i 's|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+    done
+  displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
+
+- bash: |
+    set -exo pipefail
+    # Combine all compile_commands.json files into one using the script
+    chmod +x ./combine_compile_commands.sh
+    ./combine_compile_commands.sh "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+  displayName: Combine all compile_commands.json files inside boschadpter into one
+  continueOnError: true
+
+- bash: |
+    set -exo pipefail
+    # Combine all build log files using the script
+    chmod +x ./combine_build_logs.sh
+    
+    # Find the latest datetime folder in log directory
+    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/log"
+    LATEST_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | tail -1)
+    
+    if [ -n "$LATEST_LOG_DIR" ]; then
+      echo "Found latest log directory: $LATEST_LOG_DIR"
+      INPUT_DIR="$LATEST_LOG_DIR/boschadpter/packages"
+      if [ -d "$INPUT_DIR" ]; then
+        echo "Using input directory: $INPUT_DIR"
+        ./combine_build_logs.sh "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
+      else
+        echo "Warning: Directory $INPUT_DIR does not exist"
+        exit 1
+      fi
+    else
+      echo "Warning: No datetime folders found in $LOG_BASE_DIR"
+      exit 1
+    fi
+  displayName: Combine all latest boschadpter build log files
+  continueOnError: true
+
+- script: |
+    if [ -f $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log ]; then
+      echo "Build log file exists"
+      echo "##vso[task.setvariable variable=BUILD_LOG_EXISTS]true"
+    else
+      echo "Build log file does not exist"
+      echo "##vso[task.setvariable variable=BUILD_LOG_EXISTS]false"
+    fi
+  displayName: Check if build log file exists
+
+- task: CopyFiles@2
+  displayName: Copy build artifacts
+  inputs:
+    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64
+    Contents: |
+      target/product/img_packages/**/*
+      log/**/*
+      build/boschadpter/packages/**/*.json
+      build/boschadpter/packages/**/*.log
+    TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    preserveTimestamp: true
+  condition: eq(variables.BUILD_LOG_EXISTS, 'true')
+
+- template: ../../../sofa/jobs/utils/publish_artifacts.yml
+  parameters:
+    artifact_name: BUILD_${{ parameters.VARIANT.name }}
+    path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    publish_on_fail: true

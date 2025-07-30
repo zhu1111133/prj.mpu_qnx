@@ -1,0 +1,93 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: csv_paths
+  type: string
+  default: ""
+- name: index
+  type: string
+  default: ""
+- name: source_type
+  type: string
+  default: ""
+- name: oem
+  type: string
+  default: " "
+- name: variant
+  type: string
+  default: ""
+- name: release
+  type: string
+  default: ""
+- name: custom_fields
+  type: string
+  default: ""
+
+steps:
+- bash: |
+    set -eo pipefail
+    echo "##vso[task.setvariable variable=SHU_API_TOKEN]$(technical-user-splunk-token)"
+    echo "##vso[task.setvariable variable=SHU_VERBOSE]true"
+  displayName: "Set up Splunk credentials settings"
+
+- ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
+  - bash: |
+      set -eo pipefail
+      echo "Using internal Splunk server for uploading reports: https://ews-esz-emea.api.bosch.com/engineering/software/artemis/v1/collector"
+      echo "##vso[task.setvariable variable=SHU_API_URL]https://ews-esz-emea.api.bosch.com/engineering/software/artemis/v1/collector"
+    displayName: "Set up Splunk api server for onprem machine"
+
+
+- ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
+  - bash: |
+      set -eo pipefail
+      echo "Using Cloud facing Splunk server for uploading reports: https://ews-emea.api.bosch.com/engineering/software/artemis/v1/collector"
+      echo "##vso[task.setvariable variable=SHU_API_URL]https://ews-emea.api.bosch.com/engineering/software/artemis/v1/collector"
+    displayName: "Set up Splunk api server for cloud machine"
+
+
+# Step for uploading report to splunk server using tool splunk hec uploader
+- bash: |
+    set -exo pipefail
+    echo Upload ${{ parameters.source_type }} report to splunk dashboard for ${{ parameters.VARIANT.name }}
+    if [ "${{ parameters.oem }}" = "__DEFAULT__" ]; then
+      export SHU_OEM=" "
+    else
+      export SHU_OEM="${{ parameters.oem }}"
+    fi
+    shu send
+  displayName: Upload ${{ parameters.source_type }} report to splunk dashboard for ${{ parameters.VARIANT.name }}
+  timeoutInMinutes: 5
+  env:
+    SHU_CSV_PATH:      ${{ parameters.csv_paths }}
+    SHU_API_TOKEN:     $(SHU_API_TOKEN)
+    SHU_INDEX:         ${{ parameters.index }}
+    SHU_SOURCE_TYPE:   ${{ parameters.source_type }}
+    SHU_VARIANT:       ${{ parameters.variant }}
+    SHU_RELEASE:       ${{ parameters.release }}
+    SHU_CUSTOM_FIELDS: ${{ parameters.custom_fields }}
+    SHU_API_URL:       $(SHU_API_URL)
+    SHU_VERBOSE:       $(SHU_VERBOSE)

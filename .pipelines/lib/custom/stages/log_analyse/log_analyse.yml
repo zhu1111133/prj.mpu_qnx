@@ -1,0 +1,16 @@
+# Trigger Log Analyse
+stages:
+  - stage: trigger_fail_job_analyse_stage
+    displayName: Trigger Fail Job Analyse (Non-PR)
+    pool: $(pool_name)
+    condition: always()
+    jobs:
+      - job: analyse_log_analysis
+        container: ford-prod-cloud
+        steps:
+          - template: .pipelines/templates/jobs/log_analysis.yml@LogAnalysePipelineTemplates
+            parameters:
+              run_id: $(Build.BuildId)
+              PullRequest_Number: "None"
+              checkoutLogTemplateRepo: true
+              LogPipelineTemplates: LogAnalysePipelineTemplates

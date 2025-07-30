@@ -1,0 +1,65 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+- name: UNITTEST_VARIANT
+  type: string
+
+steps:
+
+  - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
+    - template: ${{ parameters.VARIANT.unittests.setup_env }}
+
+  - bash: |
+      set -exo pipefail
+      echo Unittest for ${{parameters.UNITTEST_VARIANT}}
+      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
+      cmake --preset ${{parameters.UNITTEST_VARIANT}}
+      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
+      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}/log/unit_test.log
+    displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
+    target: ${{ parameters.VARIANT.coverity.docker_image }}
+
+  - task: CopyFiles@2
+    displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
+    inputs:
+      SourceFolder: $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}
+      Contents: |
+        test_output/**
+        log/**
+      TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+      preserveTimestamp: true
+
+  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+    parameters:
+      artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
+      path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+      publish_on_fail: true
