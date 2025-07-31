@@ -65,7 +65,7 @@ stages:
     jobs:
       - job: sync_mcu
         displayName: 'Update develop branch with new MCU bins'
-        pool: "${{variables.default_pool}}"
+        pool: "${{variables.small_pool}}"
         steps:
           - checkout: self
             lfs: true
@@ -129,9 +129,9 @@ stages:
               # Cleanup mcu downloaded artifacts
               rm -rf $(Build.Repository.LocalPath)/artifacts
               
-              # Add, commit and push the changes 
-              git add mcubin_qnx/
-              git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
-              git push origin ${{parameters.branch_name}}
+              # # Add, commit and push the changes 
+              # git add mcubin_qnx/
+              # git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
+              # git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
             
