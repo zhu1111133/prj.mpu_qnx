@@ -4,52 +4,13 @@
   "MAXIMUM_PARALLEL_WORKERS": 8,
   "QAC_WITH_SUMMARY": true,
   "QAC_WITH_ANALYSIS": true,
-  "CODEOWNERS_FILE": "CODEOWNERS",
+  "CODEOWNERS_FILE": "CODEOWNERS.txt",
   "ONLY_LAST_TEAM" : true,
   "QAC_WITH_NATIVE_HTML_REPORT": true,
   "QAC_WITH_SUBDIAGNOSTICS": true,
-  "VCF_FILE": "tools/sca_tools/qac/qac_config/config/vcf/prqa_ccda_config_git_1.0.xml",
   "LICENSE_SERVERS": [
       "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
       "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
       "5065@rb-lic-prqa-cloud.bosch.tech"
-  ],
-  "HELPER_SUPPRESS_FILE_LIST_S": [
-    "include/src/ext/daddy_interface_checker.cpp",
-    "include/src/interfaces/daddy_time.cpp",
-    "include/src/mempool/changeable/daddy_mempool_base.cpp",
-    "include/src/monitor/daddy_monitor.cpp",
-    "include/src/monitor/daddy_string.cpp",
-    "include/src/port/utils/proxy/daddy_interface_controller.cpp"
-  ],
-  "QAC_SYNC_PATH_BLACKLIST": [
-    "platform/stdcore/",
-    "platform/rbBSW/EcuInfo/src/ServiceEcuInfo.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_base.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_power_domain.c",
-    "fv_if/tic/src/tic_sysupcnt.cpp",
-    "fv_if/tic/src/r52/tic_core_r52.cpp",
-    "fv_if/fv_sec/src/security_access/Rb_SecureAccess.c",
-    "platform/rbBSW/rbSec/SecureAccess/RbDiag_SecureAccess/Rb_SecureAccess.c",
-    "thirdparty/horizon/horizon_930/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_base.c",
-    "thirdparty/horizon/horizon_930/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi.c",
-    "thirdparty/horizon/horizon_930/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_power_domain.c",
-    "thirdparty/horizon/horizon_930/HorizonRel/Service/Cmd_Utility/syslog_cmd/src/SysLog_Cmd.c"
-  ],
-  "QAC_ANALYSIS_PATH_BLACKLIST": [
-    "platform/stdcore/",
-    "platform/rbBSW/EcuInfo/src/ServiceEcuInfo.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_base.c",
-    "fv_if/cubas/ext/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_power_domain.c",
-    "fv_if/tic/src/tic_sysupcnt.cpp",
-    "fv_if/tic/src/r52/tic_core_r52.cpp",
-    "fv_if/fv_sec/src/security_access/Rb_SecureAccess.c",
-    "platform/rbBSW/rbSec/SecureAccess/RbDiag_SecureAccess/Rb_SecureAccess.c",
-    "thirdparty/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_base.c",
-    "thirdparty/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi.c",
-    "thirdparty/horizon/mcal/Common/Power/scp/PowerManagement/Scmi/src/scmi/private/Scmi_Scp/mod_scmi_power_domain.c",
-    "thirdparty/horizon/HorizonRel/Service/Cmd_Utility/syslog_cmd/src/SysLog_Cmd.c"
-   ]
+  ]
 }
