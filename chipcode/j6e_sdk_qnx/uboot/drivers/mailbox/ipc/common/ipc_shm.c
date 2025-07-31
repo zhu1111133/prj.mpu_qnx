@@ -486,7 +486,7 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 		uint64_t data_local_shm, uint64_t data_remote_shm,
 		const struct ipc_instance_cfg *cfg)
 {
-	ipc_err("DEBUG INFO - Local Channel Address: %d - Remote Channel Address %d\n",
+	ipc_err("DEBUG INFO - Local Channel Address: %lld - Remote Channel Address %lld\n",
 				local_shm, remote_shm);
 
 	uint32_t queue_mem_size;
@@ -530,8 +530,11 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 	pool->data_local_addr = data_local_shm;
 	pool->data_remote_addr = data_remote_shm;
 
-	ipc_err("DEBUG INFO - Pool Cfg\n + Ctrl Size: %d, Data Size: %d\n + ctrl_local_addr, pool: %d, ctrl_remote_addr: %d\n + data_local_addr: %d, data_remote_addr: %d\n",
-				pool->ctrl_size, pool->data_size, pool->ctrl_local_addr, pool->ctrl_remote_addr, pool->data_local_addr, pool->data_remote_addr);
+	ipc_err("DEBUG INFO - ctrl_size: %d, data_size: %d\n",
+				pool->ctrl_size, pool->data_size);
+
+	ipc_err("DEBUG INFO - ctrl_local_addr, pool: %lld, ctrl_remote_addr: %lld\n + data_local_addr: %lld, data_remote_addr: %lld\n",
+				pool->ctrl_local_addr, pool->ctrl_remote_addr, pool->data_local_addr, pool->data_remote_addr);
 
 	/* check if pool fits into shared memory */
 	if ((local_shm + pool->ctrl_size)
