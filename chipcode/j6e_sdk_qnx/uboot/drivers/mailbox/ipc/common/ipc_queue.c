@@ -113,7 +113,7 @@ int32_t ipc_queue_push(struct ipc_queue *queue, const void *buf)
 
 	/* check if queue is full ([write_idx + 1 == read_idx] because of sentinel) */
 	if (((write_idx + 1u) % queue->elem_num) == read_idx) {
-		ipc_dbg("no empty buffer, write_idx %d, read_idx %d\n", write_idx, read_idx);
+		ipc_err("no empty buffer, write_idx %d, read_idx %d\n", write_idx, read_idx);
 
 		return -ENOMEM;
 	}
