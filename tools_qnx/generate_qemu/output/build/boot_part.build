@@ -1,0 +1,5 @@
+[search=/home/tor6hc/qnx800/target/qnx/aarch64le:/home/tor6hc/qnx800/target/qnx/aarch64le/boot/sys:/home/tor6hc/qnx800/target/qnx:.]
+[num_sectors=*80]
+[+dupignore]
+/.boot/qnx_sdp.ifs=output/ifs.bin
+[+optional]

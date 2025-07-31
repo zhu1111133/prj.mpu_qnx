@@ -1,0 +1,572 @@
+
+[num_inodes=*1000]
+[num_sectors=*40960]
+[search=../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/bin:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys:../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx:.]
+
+[+dupignore]
+[+optional]
+[uid=0 gid=0 dperms=755 type=dir] /
+[uid=0 gid=0 dperms=755 type=dir] /lib
+[uid=0 gid=0 dperms=755 type=dir] /lib/dll
+[uid=0 gid=0 dperms=755 type=dir] /bin
+[uid=0 gid=0 dperms=755 type=dir] /etc
+[uid=0 gid=0 dperms=755 type=dir] /opt
+
+[uid=0 gid=0 dperms=755 perms=644]
+
+
+
+
+
+
+# /etc =========================
+
+etc/profile = {
+export TERM=qansi
+export PATH=/proc/boot:/system/bin
+export LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+export MAGIC=/system/etc/magic
+# local/snippets/profile.custom
+# Contents are included at the end of /etc/profile
+}
+
+[uid=0 gid=0 dperms=755 perms=555]
+
+[perms=0555] bin/start_net.sh=output/build/start_net.sh
+
+#############################################
+### Libraries
+#############################################
+
+lib/libstdc++.so.6=lib/libstdc++.so.6
+lib/librcheck.so.1=usr/lib/librcheck.so.1
+[type=link] lib/librcheck.so=librcheck.so.1
+lib/libunwind.so.8=usr/lib/libunwind.so.8
+lib/librpc.so.2=usr/lib/librpc.so.2
+lib/libedit.so.0=usr/lib/libedit.so.0
+lib/libc++.so.2=usr/lib/libc++.so.2
+lib/libncursesw.so.1=usr/lib/libncursesw.so.1
+lib/libintl.so.1=usr/lib/libintl.so.1
+lib/libtracelog.so.1=lib/libtracelog.so.1
+lib/libexpat.so.2=usr/lib/libexpat.so.2
+lib/libpanelw.so.1=usr/lib/libpanelw.so.1
+lib/libiconv.so.1=usr/lib/libiconv.so.1
+lib/libcatalog.so.1=lib/libcatalog.so.1
+lib/libbz2.so.1=usr/lib/libbz2.so.1
+lib/libxml2.so.2=usr/lib/libxml2.so.2
+lib/libxo.so.0=usr/lib/libxo.so.0
+lib/libiperf.so.0=usr/lib/libiperf.so.0
+[dperms=755 type=dir] etc/terminfo
+[dperms=755 type=dir] etc/terminfo/q
+[perms=444] etc/terminfo/q/qansi = usr/share/terminfo/q/qansi
+
+
+#############################################
+### Utilities
+#############################################
+bin/shutdown=sbin/shutdown
+bin/sync=bin/sync
+bin/hogs=usr/bin/hogs
+bin/sqlite3=usr/bin/sqlite3
+bin/pdebug=usr/bin/pdebug
+bin/ifconfig=sbin/ifconfig
+bin/netstat=usr/bin/netstat
+bin/pci-tool=usr/sbin/pci-tool
+bin/tracelogger=usr/sbin/tracelogger
+bin/if_up=usr/sbin/if_up
+bin/df=bin/df
+bin/fdisk=sbin/fdisk
+bin/hostname=bin/hostname
+bin/use=usr/bin/use
+bin/mkdosfs=sbin/mkdosfs
+bin/mkqnx6fs=sbin/mkqnx6fs
+bin/openssl=usr/bin/openssl
+bin/umount=bin/umount
+bin/chkqnx6fs=sbin/chkqnx6fs
+bin/gawk=usr/bin/gawk
+[type=link] bin/awk=gawk
+bin/getfacl=bin/getfacl
+bin/ntpdate=usr/sbin/ntpdate
+bin/arp=usr/sbin/arp
+bin/curl=usr/bin/curl
+bin/fullpath=usr/bin/fullpath
+bin/ifmcstat=usr/sbin/ifmcstat
+bin/ifwatchd=usr/sbin/ifwatchd
+bin/iperf2=usr/bin/iperf2
+bin/iperf3=usr/bin/iperf3
+bin/ndp=usr/sbin/ndp
+bin/ntp-keygen=usr/sbin/ntp-keygen
+bin/ntpq=usr/bin/ntpq
+bin/pfctl=sbin/pfctl
+bin/route=sbin/route
+bin/secpolmonitor=bin/secpolmonitor
+bin/showmount=usr/bin/showmount
+bin/sntp=bin/sntp
+bin/sockstat=usr/bin/sockstat
+bin/stty=bin/stty
+bin/tcpdump=usr/sbin/tcpdump
+bin/top=usr/bin/top
+bin/usb=sbin/usb
+bin/sysctl=sbin/sysctl
+bin/slog2info=bin/slog2info
+bin/vi=bin/vi
+bin/ldd=usr/bin/ldd
+bin/less=usr/bin/less
+bin/slay=bin/slay
+bin/bsdtar=bin/bsdtar
+
+#############################################
+### Toybox
+#############################################
+bin/toybox=usr/bin/toybox
+[type=hlink] bin/ascii=toybox
+[type=hlink] bin/base64=toybox
+[type=hlink] bin/basename=toybox
+[type=hlink] bin/bc=toybox
+[type=hlink] bin/bunzip2=toybox
+[type=hlink] bin/bzcat=toybox
+[type=hlink] bin/cal=toybox
+[type=hlink] bin/chgrp=toybox
+[type=hlink] bin/chown=toybox
+[type=hlink] bin/cksum=toybox
+[type=hlink] bin/clear=toybox
+[type=hlink] bin/cmp=toybox
+[type=hlink] bin/comm=toybox
+[type=hlink] bin/cp=toybox
+[type=hlink] bin/cpio=toybox
+[type=hlink] bin/crc32=toybox
+[type=hlink] bin/cut=toybox
+[type=hlink] bin/date=toybox
+[type=hlink] bin/diff=toybox
+[type=hlink] bin/dirname=toybox
+[type=hlink] bin/dos2unix=toybox
+[type=hlink] bin/du=toybox
+[type=hlink] bin/egrep=toybox
+[type=hlink] bin/env=toybox
+[type=hlink] bin/expand=toybox
+[type=hlink] bin/expr=toybox
+[type=hlink] bin/false=toybox
+[type=hlink] bin/fgrep=toybox
+[type=hlink] bin/file=toybox
+[type=hlink] bin/find=toybox
+[type=hlink] bin/fmt=toybox
+[type=hlink] bin/groups=toybox
+[type=hlink] bin/gunzip=toybox
+[type=hlink] bin/gzip=toybox
+[type=hlink] bin/hd=toybox
+[type=hlink] bin/head=toybox
+[type=hlink] bin/hexdump=toybox
+[type=hlink] bin/id=toybox
+[type=hlink] bin/install=toybox
+[type=hlink] bin/link=toybox
+[type=hlink] bin/logname=toybox
+[type=hlink] bin/md5sum=toybox
+[type=hlink] bin/mkdir=toybox
+[type=hlink] bin/mkfifo=toybox
+[type=hlink] bin/mktemp=toybox
+[type=hlink] bin/more=toybox
+[type=hlink] bin/mv=toybox
+[type=hlink] bin/nl=toybox
+[type=hlink] bin/nohup=toybox
+[type=hlink] bin/od=toybox
+[type=hlink] bin/paste=toybox
+[type=hlink] bin/patch=toybox
+[type=hlink] bin/printenv=toybox
+[type=hlink] bin/printf=toybox
+[type=hlink] bin/pwd=toybox
+[type=hlink] bin/readlink=toybox
+[type=hlink] bin/realpath=toybox
+[type=hlink] bin/rmdir=toybox
+[type=hlink] bin/sed=toybox
+[type=hlink] bin/seq=toybox
+[type=hlink] bin/sha1sum=toybox
+[type=hlink] bin/sleep=toybox
+[type=hlink] bin/sort=toybox
+[type=hlink] bin/split=toybox
+[type=hlink] bin/stat=toybox
+[type=hlink] bin/strings=toybox
+[type=hlink] bin/tail=toybox
+[type=hlink] bin/tar=toybox
+[type=hlink] bin/tee=toybox
+[type=hlink] bin/test=toybox
+[type=hlink] bin/time=toybox
+[type=hlink] bin/timeout=toybox
+[type=hlink] bin/touch=toybox
+[type=hlink] bin/tr=toybox
+[type=hlink] bin/true=toybox
+[type=hlink] bin/truncate=toybox
+[type=hlink] bin/tty=toybox
+[type=hlink] bin/uname=toybox
+[type=hlink] bin/uniq=toybox
+[type=hlink] bin/unix2dos=toybox
+[type=hlink] bin/unlink=toybox
+[type=hlink] bin/uudecode=toybox
+[type=hlink] bin/uuencode=toybox
+[type=hlink] bin/uuidgen=toybox
+[type=hlink] bin/wc=toybox
+[type=hlink] bin/which=toybox
+[type=hlink] bin/whoami=toybox
+[type=hlink] bin/xargs=toybox
+[type=hlink] bin/xxd=toybox
+[type=hlink] bin/yes=toybox
+[type=hlink] bin/zcat=toybox
+
+#############################################
+### suid Utilities
+#############################################
+[perms=ugo=rx,u+s] bin/login=bin/login
+[perms=ugo=rx,u+s] bin/su=bin/su
+[perms=ugo=rx,u+s] bin/passwd=usr/bin/passwd
+[perms=ugo=rx,u+s] bin/ping=sbin/ping
+[perms=ugo=rx,u+s] bin/traceroute=usr/sbin/traceroute
+[perms=ugo=rx,u+s] bin/traceroute6=usr/sbin/traceroute6
+
+#############################################
+### Services
+#############################################
+bin/fs-nfs3=usr/sbin/fs-nfs3
+bin/dumper=usr/sbin/dumper
+bin/qconn=usr/sbin/qconn
+bin/mqueue=sbin/mqueue
+bin/random=usr/sbin/random
+bin/ntpd=usr/sbin/ntpd
+bin/devb-loopback=sbin/devb-loopback
+bin/devb-umass=sbin/devb-umass
+bin/devc-pty=sbin/devc-pty
+bin/pipe=sbin/pipe
+
+#############################################
+### io-sock
+#############################################
+bin/io-sock=sbin/io-sock
+lib/dll/mods-pci.so=lib/dll/mods-pci.so
+lib/dll/mods-fdt.so=lib/dll/mods-fdt.so
+lib/dll/mods-phy_fdt.so=lib/dll/mods-phy_fdt.so
+lib/dll/mods-phy.so=lib/dll/mods-phy.so
+lib/dll/mods-usb.so=lib/dll/mods-usb.so
+lib/libfdt.so.1=usr/lib/libfdt.so.1
+lib/libusbdci.so.2=lib/libusbdci.so.2
+
+
+
+#############################################
+### ssh
+#############################################
+bin/sshd=usr/sbin/sshd
+bin/ssh-keygen=usr/bin/ssh-keygen
+[dperms=555 type=dir] etc/ssh
+[perms=444] etc/ssh/sshd_config={
+Protocol 2
+HostKey /data/var/ssh/ssh_host_rsa_key
+HostKey /data/var/ssh/ssh_host_ed25519_key
+Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+AuthorizedKeysFile	.ssh/authorized_keys
+UsePAM yes
+# Disallow sshd's password checking though passwords might still be allowed
+# via pam.
+PasswordAuthentication no
+PermitUserEnvironment yes
+# Allowing root login via a password is generally undesirable. If you use the
+# --ssh-ident option this will be disabled and root will be able to log in
+# by means of an ssh identity file.
+PermitRootLogin yes
+PidFile none
+Subsystem	sftp	/system/bin/sftp-server
+}
+bin/scp=usr/bin/scp
+bin/sftp-server=usr/libexec/sftp-server
+bin/ssh=usr/bin/ssh
+
+#############################################
+## PAM
+#############################################
+[uid=0 gid=0 dperms=755 type=dir] /lib/dll/pam
+[uid=0 gid=0 dperms=755 type=dir] /etc/pam
+
+lib/libpam.so.2=usr/lib/libpam.so.2
+
+lib/dll/pam/pam_deny.so=usr/lib/pam_deny.so
+lib/dll/pam/pam_echo.so=usr/lib/pam_echo.so
+lib/dll/pam/pam_exec.so=usr/lib/pam_exec.so
+lib/dll/pam/pam_group.so=usr/lib/pam_group.so
+lib/dll/pam/pam_permit.so=usr/lib/pam_permit.so
+lib/dll/pam/pam_qnx.so=usr/lib/pam_qnx.so
+lib/dll/pam/pam_rootok.so=usr/lib/pam_rootok.so
+lib/dll/pam/pam_self.so=usr/lib/pam_self.so
+
+[perms=444] etc/pam/login = {
+auth requisite pam_qnx.so
+account requisite pam_qnx.so
+session requisite pam_qnx.so
+
+password requisite pam_qnx.so
+}
+[perms=444] etc/pam/sshd = {
+auth requisite pam_qnx.so
+account requisite pam_qnx.so
+session requisite pam_qnx.so
+
+password requisite pam_qnx.so
+}
+[perms=444] etc/pam/passwd = {
+auth requisite pam_qnx.so
+account requisite pam_qnx.so
+session requisite pam_qnx.so
+password requisite pam_qnx.so
+}
+[perms=444] etc/pam/su = {
+auth sufficient pam_rootok.so no_warn
+auth requisite pam_qnx.so
+account requisite pam_qnx.so
+session requisite pam_qnx.so
+
+password requisite pam_qnx.so
+}
+
+#############################################
+### Customization
+#############################################
+
+lib/libssl.so.3=usr/lib/libssl.so.3
+lib/libcurl.so.12=usr/lib/libcurl.so.12
+lib/libcares.so.8=usr/lib/libcares.so.8
+/bin/setkey=sbin/setkey
+lib/liblzma.so.5=usr/lib/liblzma.so.5
+[perms=555] bin/cleanup_tmp=/home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/../../common/mkqnximage/inputs/cleanup_tmp
+# local/snippets/system_files.custom
+# Placeholder for local list of files to add to system partition
+bin/secpol=bin/secpol
+lib/dll/devr-virtio.so=lib/dll/devr-virtio.so
+bin/io-usb-otg=sbin/io-usb-otg
+lib/dll/devu-hcd-xhci.so=lib/dll/devu-hcd-xhci.so
+lib/dll/devu-hcd-ehci.so=lib/dll/devu-hcd-ehci.so
+lib/dll/devu-hcd-uhci.so=lib/dll/devu-hcd-uhci.so
+lib/libusbdi.so.2=lib/libusbdi.so.2
+lib/dll/fs-dos.so=lib/dll/fs-dos.so
+etc/systemupdate.sh=output/build/systemupdate.sh
+bin/diskimage=usr/bin/diskimage
+lib/dll/devs-vtnet_mmio.so=lib/dll/devs-vtnet_mmio.so
+
+
+
+#############################################
+### VRTE UPDATE
+#############################################
+
+# QNX RFS File Generated by systembuild.py
+[uid=0 gid=0 dperms=755 type=dir] /opt/app
+[uid=0 gid=0 dperms=755 type=dir] /opt/app/secm
+[uid=0 gid=0 dperms=755 type=dir] /opt/rbmt
+[uid=0 gid=0 dperms=755 type=dir] /opt/rbmt/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/rbmt/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/ara-timesync
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/ara-timesync/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon/data
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon/data/certstore
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/crypto_daemon/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dev-aap-dlt
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dev-aap-dlt/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dev-aap-dlt/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dev-aap-dlt/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dia-diagnostic-manager
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dia-diagnostic-manager/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dia-diagnostic-manager/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dia-diagnostic-manager/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/dia-diagnostic-manager/lib
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/exm-aap-execution-manager
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/exm-aap-execution-manager/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/exm-aap-execution-manager/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/exm-aap-execution-manager/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/lib
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/nm-network-manager
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/nm-network-manager/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/nm-network-manager/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/nm-network-manager/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/prp-os-addons
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/prp-os-addons/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-aptpd2
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-aptpd2/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-com
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-com/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-com/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/rb-com/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/saf-aap-platform-health-management
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/saf-aap-platform-health-management/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/saf-aap-platform-health-management/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/share
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/share/dummy-fg-app
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/share/dummy-fg-app/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-generic
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-generic/lib
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-project
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-project/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-project/etc
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-project/etc/ecu-cfg
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/stm-project/lib
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/usr
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/usr/bin
+[uid=0 gid=0 dperms=755 type=dir] /opt/vrte/usr/lib
+[uid=0   gid=0   perms=0555] /opt/buildinfo.txt = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/buildinfo.txt
+[uid=0   gid=0   perms=0555] /opt/rbmt/bin/Exe_rbMT = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/rbmt/bin/Exe_rbMT
+[uid=0   gid=0   perms=0555] /opt/rbmt/etc/rbmt_ipcfhal_config.json = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/rbmt/etc/rbmt_ipcfhal_config.json
+[uid=0   gid=0   perms=0555] /opt/vrte/ara-timesync/bin/rb-tsyncd = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/ara-timesync/bin/rb-tsyncd
+[uid=0   gid=0   perms=0555] /opt/vrte/ara-timesync/bin/rb-tsyncd-6.2.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/ara-timesync/bin/rb-tsyncd-6.2.4
+[uid=0   gid=0   perms=0555] /opt/vrte/crypto_daemon/bin/crypto_daemon = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/crypto_daemon/bin/crypto_daemon
+[uid=0   gid=0   perms=0555] /opt/vrte/crypto_daemon/data/certstore/SecureAuth_root_cert.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/crypto_daemon/data/certstore/SecureAuth_root_cert.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/crypto_daemon/etc/ecu-cfg/crypto__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/crypto_daemon/etc/ecu-cfg/crypto__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/bin/dlt-qnx-system = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/bin/dlt-qnx-system
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/bin/dlt-qnx-system-5.0.34 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/bin/dlt-qnx-system-5.0.34
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/bin/rb-dltd = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/bin/rb-dltd
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/bin/rb-dltd-5.0.34 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/bin/rb-dltd-5.0.34
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/dlt.conf = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/dlt.conf
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/dlt_gateway.conf = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/dlt_gateway.conf
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/ecu-cfg/dltd__FlexibleSafety_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/ecu-cfg/dltd__FlexibleSafety_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dev-aap-dlt/etc/ecu-cfg/log_dltd__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dev-aap-dlt/etc/ecu-cfg/log_dltd__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/bin/rb-dm = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/bin/rb-dm
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/aradiagd__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/aradiagd__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/comclient_rb_dm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/comclient_rb_dm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/log_rb_dm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/log_rb_dm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/str_rb_dm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg/str_rb_dm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_base.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_base.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_srvhdl.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_srvhdl.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_doip.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_doip.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_ecureset.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_ecureset.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_engine.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_engine.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_props.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_props.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_roe.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_roe.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_routines.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_routines.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_security.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_security.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_udd.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_udd.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_plugin_crypto.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_plugin_crypto.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_plugin_persistence.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_plugin_persistence.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/libdia_ukernel.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/libdia_ukernel.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-crypto-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-crypto-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-dcm-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-dcm-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-dem-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-dem-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-flatcfg.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-flatcfg.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-diagnosticservices-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-diagnosticservices-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-eventmanagement-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-eventmanagement-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-udsservices-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-udsservices-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/dia-diagnostic-manager/lib/librb-dm-service-interfaces-vrte.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/dia-diagnostic-manager/lib/librb-dm-service-interfaces-vrte.so
+[uid=0   gid=0   perms=0555] /opt/vrte/etc/issue = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/etc/issue
+[uid=0   gid=0   perms=0555] /opt/vrte/etc/issue.json = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/etc/issue.json
+[uid=0   gid=0   perms=0555] /opt/vrte/etc/startup.sh = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/etc/startup.sh
+[uid=0   gid=0   perms=0555] /opt/vrte/exm-aap-execution-manager/bin/rb-exmd = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/exm-aap-execution-manager/bin/rb-exmd
+[uid=0   gid=0   perms=0555] /opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libara-ucms-ipc-processing.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libara-ucms-ipc-processing.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libara-ucms-ipc.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libara-ucms-ipc.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libara-ucms-safe-tar.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libara-ucms-safe-tar.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libcatalog.so.1 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libcatalog.so.1
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libcom-communication-manager.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libcom-communication-manager.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libcore-types.so.5.1.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libcore-types.so.5.1.4
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libcrypto_api.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libcrypto_api.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libc++.so.2.0 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libc++.so.2.0
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libddsc.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libddsc.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libddsc.so.0.10.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libddsc.so.0.10.4
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libddscxx.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libddscxx.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libddscxx.so.0.10.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libddscxx.so.0.10.4
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libExMConfig.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libExMConfig.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libflatcfg.so.5.4.12 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libflatcfg.so.5.4.12
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgmock_main.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgmock_main.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgmock_main.so.1.15.2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgmock_main.so.1.15.2
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgmock.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgmock.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgmock.so.1.15.2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgmock.so.1.15.2
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgtest_main.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgtest_main.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgtest_main.so.1.15.2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgtest_main.so.1.15.2
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgtest.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgtest.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libgtest.so.1.15.2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libgtest.so.1.15.2
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libheap_trace_preload.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libheap_trace_preload.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libidsm.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libidsm.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libjson.so.1 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libjson.so.1
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libpipc.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libpipc.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-ara-exec.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-ara-exec.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-ara-exec-state-client.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-ara-exec-state-client.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-aralog-core.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-aralog-core.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-aralog-if.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-aralog-if.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-diag.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-diag.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-dlt.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-dlt.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-dlt.so.5 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-dlt.so.5
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-dlt.so.5.0.34 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-dlt.so.5.0.34
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-json-parser.so.2.4.13 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-json-parser.so.2.4.13
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-per.so.6.6.19 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-per.so.6.6.19
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-phm-recovery-notification.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-phm-recovery-notification.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-phm.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-phm.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-thclt.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-thclt.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tls.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tls.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync-ptp.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync-ptp.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync-ptp.so.6 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync-ptp.so.6
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync-ptp.so.6.2.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync-ptp.so.6.2.4
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync.so.6 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync.so.6
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/librb-tsync.so.6.2.4 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/librb-tsync.so.6.2.4
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libregex.so.1 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libregex.so.1
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libvrte_crc_lib.so.3.3.12 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libvrte_crc_lib.so.3.3.12
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libwolfssl.so.43 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libwolfssl.so.43
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libxaap-processstate-client.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libxaap-processstate-client.so
+[uid=0   gid=0   perms=0555] /opt/vrte/lib/libz.so.2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/lib/libz.so.2
+[uid=0   gid=0   perms=0555] /opt/vrte/nm-network-manager/bin/rb-nm = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/nm-network-manager/bin/rb-nm
+[uid=0   gid=0   perms=0555] /opt/vrte/prp-os-addons/bin/chown = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/prp-os-addons/bin/chown
+[uid=0   gid=0   perms=0555] /opt/vrte/prp-os-addons/bin/devb-loopback = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/prp-os-addons/bin/devb-loopback
+[uid=0   gid=0   perms=0555] /opt/vrte/prp-os-addons/bin/mqueue = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/prp-os-addons/bin/mqueue
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-aptpd2/bin/rb-aptpd2 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-aptpd2/bin/rb-aptpd2
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-aptpd2/bin/rb-aptpd2-1.3.7 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-aptpd2/bin/rb-aptpd2-1.3.7
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/bin/arapipcd = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/bin/arapipcd
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/bin/someip_domain_gateway = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/bin/someip_domain_gateway
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/etc/ecu-cfg/comclient_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/etc/ecu-cfg/comclient_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/etc/ecu-cfg/com__SWCL_1_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/etc/ecu-cfg/com__SWCL_1_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/etc/ecu-cfg/log_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/etc/ecu-cfg/log_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/saf-aap-platform-health-management/bin/rb-phmd = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/saf-aap-platform-health-management/bin/rb-phmd
+[uid=0   gid=0   perms=0555] /opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/log_rb_phmd__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/log_rb_phmd__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phmcore__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phmcore__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/share/dummy-fg-app/bin/rb-stm-dummy-fg-app = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/share/dummy-fg-app/bin/rb-stm-dummy-fg-app
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-generic/lib/libstm-generic.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-generic/lib/libstm-generic.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/bin/rb-stm = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/bin/rb-stm
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/bin/rb-stm-shutdown-os = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/bin/rb-stm-shutdown-os
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/comclient_rb_stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/comclient_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/libaradiag_rb_stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/libaradiag_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/log_rb_stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/log_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/phm_rb_stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/phm_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/etc/ecu-cfg/str_rb_stm__prp_class1_SWCL_flatcfg.bin = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/etc/ecu-cfg/str_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-if-diagmonitor.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-if-diagmonitor.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-if-ecureset-request.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-if-ecureset-request.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-if-network-state.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-if-network-state.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-if-update-allowed.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-if-update-allowed.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-if-update-request.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-if-update-request.so
+[uid=0   gid=0   perms=0555] /opt/vrte/stm-project/lib/librb-sm-plugin-phmrecoveryaction.so = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/stm-project/lib/librb-sm-plugin-phmrecoveryaction.so
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/bin/netstat = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/bin/netstat
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/bin/valgrind = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/bin/valgrind
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/bin/valgrind-di-server = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/bin/valgrind-di-server
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/bin/valgrind-listener = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/bin/valgrind-listener
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/bin/vgdb = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/bin/vgdb
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/lib/libbacktrace.so.1 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/lib/libbacktrace.so.1
+[uid=0   gid=0   perms=0555] /opt/vrte/usr/lib/librcheck.so.1 = /home/tor6hc/mnt/ws/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/opt/vrte/usr/lib/librcheck.so.1
+[type=link] /opt/vrte/usr/lib/libbacktrace.so = /opt/vrte/usr/lib/libbacktrace.so.1
+[type=link] /opt/vrte/usr/lib/librcheck.so = /opt/vrte/usr/lib/librcheck.so.1
+[type=link] /opt/vrte/lib/librb-per.so.6 = /opt/vrte/lib/librb-per.so.6.6.19
+[type=link] /opt/vrte/lib/libflatcfg.so = /opt/vrte/lib/libflatcfg.so.5
+[type=link] /opt/vrte/lib/libcore-types.so = /opt/vrte/lib/libcore-types.so.5
+[type=link] /opt/vrte/lib/libvrte_crc_lib.so.3 = /opt/vrte/lib/libvrte_crc_lib.so.3.3.12
+[type=link] /opt/vrte/lib/librb-json-parser.so = /opt/vrte/lib/librb-json-parser.so.2
+[type=link] /opt/vrte/lib/libz.so = /opt/vrte/lib/libz.so.2
+[type=link] /opt/vrte/lib/libc++.so.2 = /opt/vrte/lib/libc++.so.2.0
+[type=link] /opt/vrte/lib/librb-json-parser.so.2 = /opt/vrte/lib/librb-json-parser.so.2.4.13
+[type=link] /opt/vrte/lib/libflatcfg.so.5 = /opt/vrte/lib/libflatcfg.so.5.4.12
+[type=link] /opt/vrte/lib/libvrte_crc_lib.so = /opt/vrte/lib/libvrte_crc_lib.so.3
+[type=link] /opt/vrte/lib/librb-per.so = /opt/vrte/lib/librb-per.so.6
+[type=link] /opt/vrte/lib/libwolfssl.so = /opt/vrte/lib/libwolfssl.so.43
+[type=link] /opt/vrte/lib/libcore-types.so.5 = /opt/vrte/lib/libcore-types.so.5.1.4

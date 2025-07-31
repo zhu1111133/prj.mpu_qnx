@@ -23,9 +23,12 @@ ENV \
 
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
-# RUN \
-#     apt-get update && \
-#     apt-get install -y \
+RUN \
+    apt-get update && \
+    apt-get install -y \
+    bridge-utils \
+    iproute2 \
+    qemu qemu-system qemu-user qemu-utils
 #     # install project specific tools
 #     powershell-core\
 #     && \

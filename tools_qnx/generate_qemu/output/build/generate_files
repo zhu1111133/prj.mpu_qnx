@@ -1,0 +1,11 @@
+function generate_file()
+{
+    path="$1"
+    output="$2"
+    if [ -z "${output}" ]; then
+        file="${1##*/}"
+        output="output/build/${file}"
+    fi
+    echo Generating "${output}"
+    preprocess "${path}" "${output}"
+}
