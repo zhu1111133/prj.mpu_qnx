@@ -52,8 +52,6 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    SCRIPT_DIR="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
-    chmod +x $(COMPILE_COMMANDS_COMBINE_SCRIPT)
     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
   displayName: Combine all compile_commands.json files inside boschadpter into one
   continueOnError: true
@@ -61,7 +59,6 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all build log files using the script
-    chmod +x $(LOG_COMBINE_SCRIPT)
     
     # Find the latest datetime folder in log directory
     LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/log"
