@@ -340,7 +340,7 @@ int32_t hb_ipc_send(int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t si
 		return err;
 	}
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-	ipc_dbg("instance %d channel %d send message success\n", instance, chan_id);
+	ipc_err("instance %d channel %d send message success\n", instance, chan_id);
 
 	return 0;
 }

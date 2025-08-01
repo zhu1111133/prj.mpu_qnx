@@ -451,6 +451,7 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 		bd.pool_id = (int16_t)pool_id;
 		bd.buf_id = i;
 		bd.data_size = 0;
+		ipc_err("ipc_queue_push is about to run in ipc_buf_pool_match");
 		err = ipc_queue_push(bd_queue, &bd);
 		if (err != 0) {
 			ipc_err("Unable to init queue with free buffer descriptors "
@@ -1297,6 +1298,7 @@ int32_t ipc_shm_release_buf(int32_t instance, int32_t chan_id, const void *buf)
 	bd.data_size = 0; /* reset size of written data in buffer */
 	bd.pool_id = pool_id;
 	bd.buf_id = buf_id;
+	ipc_err("ipc_queue_push is about to run in ipc_shm_release_buf");
 	ret = ipc_queue_push(&pool->bd_queue, &bd);
 	if (ret != 0) {
 		ipc_err("Unable to release buffer %d from pool %d from channel %d with address %p :%d\n",
@@ -1397,6 +1399,7 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 	bd.data_size = (uint32_t) size;
 	bd.pool_id = pool_id;
 	/* push buffer descriptor in queue */
+	ipc_err("ipc_queue_push is about to run in ipc_shm_tx");
 	ret = ipc_queue_push(&chan->bd_queue, &bd);
 	if (ret != 0) {
 		ipc_err("Unable to push buffer descriptor in channel queue: %d\n", ret);
