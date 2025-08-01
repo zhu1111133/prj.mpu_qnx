@@ -12,4 +12,3 @@ mkqnximage --type=qemu --arch=aarch64le --build --ip=192.168.120.20 --sshd-prege
 mkifs output/build/ifs.build output/rb_arm64qemu.ifs
 qemu-img convert -f vmdk -O qcow2 output/disk-qemu.vmdk output/disk-qemu.qcow2
 qemu-img resize output/disk-qemu.qcow2 +4G
-./qemu_armv8_qnx8.sh

@@ -37,7 +37,7 @@
     # Processes should usually use _CS_CONFIG_PATH to locate configuration files.  But for now
     # create symlinks for some locations that can't move.
     procmgr_symlink /system/etc/terminfo /usr/share/terminfo
-    #procmgr_symlink /data/var/etc /etc
+    procmgr_symlink /data/var/etc /etc
     procmgr_symlink /data/var /var
     procmgr_symlink /system/etc/profile /etc/profile 
     procmgr_symlink /system/opt /opt
@@ -129,7 +129,6 @@ sbin/fsevmgr
 /lib/dll/devs-em.so=devs-em.so
 /lib/dll/devs-dwceqos.so=aarch64le/lib/devs-dwceqos.so
 
-
 /usr/lib/libedit.so=libedit.so
 /usr/lib/libexpat.so=libexpat.so
 /usr/lib/libfdt.so=libfdt.so
@@ -142,6 +141,15 @@ sbin/fsevmgr
 /lib/dll/mods-usb.so=mods-usb.so
 /lib/dll/mods-fdt.so=aarch64le/lib/mods-fdt.so
 /lib/dll/mods-phy_fdt.so=aarch64le/lib/mods-phy_fdt.so
+
+################################################################################################
+## Exe_rbMT dependency
+################################################################################################
+lib/libjsoncpp.so.1=libjsoncpp.so.1
+lib/libhbipcfhal.so.1=libhbipcfhal.so.1
+lib/libalog.so.1=libalog.so.1
+lib/libepoll.so.1=libepoll.so.1
+lib/libeventfd.so.1=libeventfd.so.1
 
 
 #############################################
