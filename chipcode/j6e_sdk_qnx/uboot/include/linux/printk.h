@@ -33,49 +33,47 @@
 #define pr_fmt(fmt) fmt
 #endif
 
-#define MYCONFIG_LOGLEVEL 8
-
 #define pr_emerg(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 0 ? log_emerg(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 0 ? log_emerg(fmt, ##__VA_ARGS__) : 0;	\
 })
 #define pr_alert(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 1 ? log_alert(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 1 ? log_alert(fmt, ##__VA_ARGS__) : 0;	\
 })
 #define pr_crit(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 2 ? log_crit(fmt, ##__VA_ARGS__) : 0;		\
+	CONFIG_LOGLEVEL > 2 ? log_crit(fmt, ##__VA_ARGS__) : 0;		\
 })
 #define pr_err(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 3 ? log_err(fmt, ##__VA_ARGS__) : 0;		\
+	CONFIG_LOGLEVEL > 3 ? log_err(fmt, ##__VA_ARGS__) : 0;		\
 })
 #define pr_warn(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 4 ? log_warning(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 4 ? log_warning(fmt, ##__VA_ARGS__) : 0;	\
 })
 #define pr_notice(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 5 ? log_notice(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 5 ? log_notice(fmt, ##__VA_ARGS__) : 0;	\
 })
 #define pr_info(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 6 ? log_info(fmt, ##__VA_ARGS__) : 0;		\
+	CONFIG_LOGLEVEL > 6 ? log_info(fmt, ##__VA_ARGS__) : 0;		\
 })
 #define pr_debug(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 7 ? log_debug(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 7 ? log_debug(fmt, ##__VA_ARGS__) : 0;	\
 })
 #define pr_devel(fmt, ...)						\
 ({									\
-	MYCONFIG_LOGLEVEL > 7 ? log_debug(fmt, ##__VA_ARGS__) : 0;	\
+	CONFIG_LOGLEVEL > 7 ? log_debug(fmt, ##__VA_ARGS__) : 0;	\
 })
 
 #ifdef CONFIG_LOG
 #define pr_cont(fmt, ...)						\
 ({									\
-	gd->logl_prev < MYCONFIG_LOGLEVEL ?				\
+	gd->logl_prev < CONFIG_LOGLEVEL ?				\
 		log_cont(fmt, ##__VA_ARGS__) : 0;			\
 })
 #else
