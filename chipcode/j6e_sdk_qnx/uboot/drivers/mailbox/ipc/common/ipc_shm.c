@@ -437,6 +437,10 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 	} else {
 		push_ring->read_idx = (pop_ring->write_idx + 1u) % elem_num;
 	}
+
+	ipc_err("remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
+			pop_ring->read_idx, pop_ring->write_idx, push_ring->read_idx, push_ring->write_idx);
+
 #ifdef IPC_UBOOT_DCACHE
 	flush_dcache_range((unsigned long)(push_ring),
 		(unsigned long)((unsigned long)(push_ring) + sizeof(struct ipc_ring)));
@@ -487,7 +491,7 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 		uint64_t data_local_shm, uint64_t data_remote_shm,
 		const struct ipc_instance_cfg *cfg)
 {
-	ipc_err("DEBUG INFO - Local Channel Address: %lld - Remote Channel Address %lld\n",
+	ipc_err("DEBUG INFO - Local Channel Address: %llx - Remote Channel Address %llx\n",
 				local_shm, remote_shm);
 
 	uint32_t queue_mem_size;
@@ -531,10 +535,10 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 	pool->data_local_addr = data_local_shm;
 	pool->data_remote_addr = data_remote_shm;
 
-	ipc_err("DEBUG INFO - ctrl_size: %d, data_size: %d\n",
+	ipc_err("DEBUG INFO - ctrl_size: %x, data_size: %x\n",
 				pool->ctrl_size, pool->data_size);
 
-	ipc_err("DEBUG INFO - ctrl_local_addr, pool: %lld, ctrl_remote_addr: %lld\n + data_local_addr: %lld, data_remote_addr: %lld\n",
+	ipc_err("DEBUG INFO - ctrl_local_addr, pool: %llx, ctrl_remote_addr: %llx\n ==> data_local_addr: %llx, data_remote_addr: %llx\n",
 				pool->ctrl_local_addr, pool->ctrl_remote_addr, pool->data_local_addr, pool->data_remote_addr);
 
 	/* check if pool fits into shared memory */
