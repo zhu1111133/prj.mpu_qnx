@@ -421,6 +421,8 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 #elif defined(IPC_FREERTOS)
 	osal_dma_cache_invalidate((const void *)pop_ring, sizeof(struct ipc_ring));
 #endif
+	ipc_err("Before remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
+			pop_ring->read_idx, pop_ring->write_idx, push_ring->read_idx, push_ring->write_idx);
 	if (pop_ring->read_idx >= elem_num) {
 		ipc_err("pool shm data is dirty, remote read[%u] >= elem_num[%d], local write will set 0\n",
 			pop_ring->read_idx,
@@ -438,7 +440,7 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 		push_ring->read_idx = (pop_ring->write_idx + 1u) % elem_num;
 	}
 
-	ipc_err("remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
+	ipc_err("After remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
 			pop_ring->read_idx, pop_ring->write_idx, push_ring->read_idx, push_ring->write_idx);
 
 #ifdef IPC_UBOOT_DCACHE
