@@ -24,16 +24,39 @@ steps:
 
   - bash: |
       set -exo pipefail
-      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
-      cmake --preset ${{ parameters.VARIANT.name }}
-      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo scom
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
     displayName: Generate input for Helix QAC from build
-    condition: contains('${{ parameters.VARIANT.name }}', '_app')
+    env:
+      TERM: xterm-256color
+      TERMINFO: /etc/terminfo
+    # condition: contains('${{ parameters.VARIANT.name }}', '_app')
 
   - bash: |
       set -exo pipefail
-      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
-      cmake --preset ${{ parameters.VARIANT.name }}
-      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo
-    displayName: Generate input for Helix QAC from build
-    condition: contains('${{ parameters.VARIANT.name }}', '_sbl')
+      # Search and replace in all compile_commands.json files in the chipcode directory
+      find $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+        echo "Processing: $file"
+        sed -i 's|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+      done
+    displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
+    continueOnError: true
+
+  - bash: |
+      set -exo pipefail
+      # Combine all compile_commands.json files into one using the script
+      pwd
+      ls -larth
+      ls -larth $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build
+      SCRIPT_DIR="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
+      chmod +x $SCRIPT_DIR
+      $SCRIPT_DIR "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    displayName: Combine all compile_commands.json files inside boschadpter into one
+    continueOnError: true
+
+  # - bash: |
+  #     set -exo pipefail
+  #     conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
+  #     cmake --preset ${{ parameters.VARIANT.name }}
+  #     cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo
+  #   displayName: Generate input for Helix QAC from build
+  #   condition: contains('${{ parameters.VARIANT.name }}', '_sbl')

@@ -92,6 +92,7 @@ stages:
       steps:
 
       - checkout: self
+        lfs: true
         clean: true
         path: $(code_repo_name)
 

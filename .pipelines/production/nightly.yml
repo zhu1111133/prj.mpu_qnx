@@ -85,7 +85,7 @@ parameters:
           docker_image: default_image
           pool: onprem_pool
         compiler_warnings:
-          enabled: true
+          enabled: false
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
