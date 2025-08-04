@@ -1,0 +1,4 @@
+.*/fv_if/.*
+.*/ppj_fvg4/.*
+.*/platform/.*
+.*/thirdparty/.*

@@ -1,0 +1,55 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#config:
+#  general:
+#    baseline_folder: "./baselines"
+#    components_file: COMPONENTS
+#    artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory/lab000019-dasy2-generic-local
+#    artifactory_baseline_folder: baseline/warnings/sofa_test/
+variants:
+  jetour_qnx:
+    compiler_warnings:
+      datastore_path: .std_tools_config/sca/warnings/warnings_config.json
+      datastore_target_full: jetour_qnx_full
+      datastore_target_diff: jetour_qnx_diff
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx/compiler_warning/baseline/
+      local_baseline_folder: baseline
+      threshold_file: THRESHOLDS
+      output_folder: build/jetour_qnx/warnings
+
+  jetour_qnx_C:
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_jetour_qnx.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_C.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx_C/helix/baseline/
+      local_baseline_folder: build/baselines/qac/jetour_qnx_C
+      datastore_target_full: jetour_qnx_C_full
+      datastore_target_diff: jetour_qnx_C_diff
+      input_folder: build/jetour_qnx/
+
+
+  jetour_qnx_CPP: 
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_jetour_qnx.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX_CPP.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/jetour_qnx_CPP
+      datastore_target_full: jetour_qnx_CPP_full
+      datastore_target_diff: jetour_qnx_CPP_diff
+      input_folder: build/jetour_qnx/
+
+

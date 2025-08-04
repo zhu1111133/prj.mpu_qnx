@@ -1,0 +1,81 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  # @param origin - String for the origin, required for unique stage names
+  - name: origin
+    type: string
+    default: ""
+  # @param pool_name - Name of the pool to use for the job
+  - name: pool_name
+    type: string
+
+steps:
+  - task: DownloadSecureFile@1
+    name: elefanto_streaming_cert_${{ parameters.origin }}
+    displayName: "Download Elefanto streaming cert file"
+    inputs:
+      secureFile: "elefanto_streaming.de.bosch.com.cert.pem"
+
+  - task: DownloadSecureFile@1
+    name: elefanto_streaming_key_${{ parameters.origin }}
+    displayName: "Download Elefanto streaming key file"
+    inputs:
+      secureFile: "elefanto_streaming.de.bosch.com.key.pem"
+
+  - bash: |
+      set -eo pipefail
+      echo 'Set up cert and key file for Kafka'
+      sudo chmod a+r $(elefanto_streaming_cert_${{ parameters.origin }}.secureFilePath)
+      sudo chmod a+r $(elefanto_streaming_key_${{ parameters.origin }}.secureFilePath)
+    displayName: Set up cert and key file for Kafka
+
+  - bash: |
+      echo '==============Creating Kafka On-Prem configuration=============='
+      kafka_file_name="kafka_configuration_onprem.yaml"
+      kafka_file=$(realpath $kafka_file_name)
+
+      echo 'bootstrap.servers: "si0vm03488.de.bosch.com:9093,si0vm03489.de.bosch.com:9093,si0vm03499.de.bosch.com:9093"' > $kafka_file
+      echo 'security.protocol: "SSL"' >> $kafka_file
+      echo 'ssl.ca.location: /etc/ssl/certs/ca-certificates.crt' >> $kafka_file
+      echo 'ssl.certificate.location: $(elefanto_streaming_cert_${{ parameters.origin }}.secureFilePath)' >> $kafka_file
+      echo 'ssl.key.location: $(elefanto_streaming_key_${{ parameters.origin }}.secureFilePath)' >> $kafka_file
+      echo 'ssl.key.password: $(kafka-ssl-password)' >> $kafka_file
+
+      echo '==============Kafka configuration created=============='
+      cat $kafka_file
+      echo "##vso[task.setvariable variable=kafka_onprem]$kafka_file"
+    displayName: Create on-prem kafka configuration file
+
+  - bash: |
+      echo '==============Creating Kafka Cloud configuration=============='
+      kafka_file_name="kafka_configuration_cloud.yaml"
+      kafka_file=$(realpath $kafka_file_name)
+
+      echo 'bootstrap.servers: pkc-w7d6j.germanywestcentral.azure.confluent.cloud:9092' > $kafka_file
+      echo 'security.protocol: SASL_SSL' >> $kafka_file
+      echo 'sasl.mechanisms: PLAIN' >> $kafka_file
+      echo 'sasl.username: $(kafka-sasl-username)' >> $kafka_file
+      echo 'sasl.password: $(kafka-sasl-password)' >> $kafka_file
+      echo 'session.timeout.ms: 45000' >> $kafka_file
+      echo 'client.id: ccloud-python-client-b4cde515-b682-4fa6-89f6-1c1eeae04660' >> $kafka_file
+
+      echo '==============Kafka configuration created=============='
+      cat $kafka_file
+      echo "##vso[task.setvariable variable=kafka_cloud]$kafka_file"
+    displayName: Create cloud kafka configuration file
+
+  - bash: |
+      echo '==============Determine Kafka file=============='
+      if [ "$(pool_loc)" == *"vmss"* ]; then
+        echo "Cloud Kafka file: $(kafka_cloud)"
+        echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_cloud)"
+      else
+        echo "OnPrem Kafka file: $(kafka_onprem)"
+        echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_onprem)"
+      fi
+    displayName: Determine Kafka file to use
