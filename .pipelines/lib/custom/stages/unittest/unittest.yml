@@ -1,0 +1,63 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+
+stages:
+
+- stage: unittests_${{ parameters.VARIANT.name }}
+  displayName: Unittests for ${{ parameters.VARIANT.name }}
+  dependsOn: build_${{ parameters.VARIANT.name }}
+  condition: succeeded()
+  variables:
+    - template: ../../../../vars/global_variables.yml
+
+  jobs:
+
+  - ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
+    - job: unittest_${{ unittest_variant }}
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+      condition: eq(${{ parameters.VARIANT.unittests.enabled }}, 'true')
+
+      steps:
+
+      - checkout: self
+        clean: true
+        path: $(code_repo_name)
+
+      - template: ../../jobs/unittest/unittest.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          UNITTEST_VARIANT: ${{ unittest_variant }}
