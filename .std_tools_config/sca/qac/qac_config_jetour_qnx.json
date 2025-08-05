@@ -1,5 +1,5 @@
 {
-    "SYNC_BUILD_LOG_FILE": "jetour_qnx/compile_commands_combined.json",
+    "SYNC_BUILD_LOG_FILE": "build/jetour_qnx/compile_commands_combined.json",
     "jetour_qnx_C_full": {
         "QAC_PROJECT_PATH": "build/jetour_qnx_C_full/qac"
     },
