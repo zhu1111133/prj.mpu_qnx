@@ -35,7 +35,7 @@ function build_all() {
 	
 	set -e -o pipefail
 	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a linux_ubuntu_$RB_TARGET_ARCHITECTURE
+	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a qnx_$RB_TARGET_ARCHITECTURE
 }
 
 function post_build() {
@@ -52,7 +52,7 @@ function post_build() {
         mkdir -p ${MODULE_RUNTIME_DIR}/opt/app/diag_app/bin
         mkdir -p ${MODULE_RUNTIME_DIR}/opt/app/diag_app/etc
 
-        cp -rf ${OUT_DIR}/_bin_linux_ubuntu_$TARGET_ARCHITECTURE/opt/app/diag_app/bin/* ${MODULE_RUNTIME_DIR}/opt/app/diag_app/bin
+        cp -rf ${OUT_DIR}/_bin_qnx_$TARGET_ARCHITECTURE/opt/app/diag_app/bin/* ${MODULE_RUNTIME_DIR}/opt/app/diag_app/bin
         mk_deb_package.py --name ${MODULE_NAME} \
                 --pkg_type runtime \
                 --control ${OUT_DIR}/DEBIAN/control \
@@ -64,7 +64,7 @@ function post_build() {
 		mkdir -p ${MODULE_DEV_DIR}/opt/app/diag_app/bin
         mkdir -p ${MODULE_DEV_DIR}/opt/app/diag_app/etc
 
-        cp -rf ${OUT_DIR}/_bin_linux_ubuntu_$TARGET_ARCHITECTURE/opt/app/diag_app/bin/* ${MODULE_DEV_DIR}/opt/app/diag_app/bin
+        cp -rf ${OUT_DIR}/_bin_qnx_$TARGET_ARCHITECTURE/opt/app/diag_app/bin/* ${MODULE_DEV_DIR}/opt/app/diag_app/bin
         mk_deb_package.py --name ${MODULE_NAME} \
                 --pkg_type dev \
                 --control ${OUT_DIR}/DEBIAN/control \
