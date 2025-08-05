@@ -50,6 +50,7 @@ steps:
       SCRIPT_DIR="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
       chmod +x $SCRIPT_DIR
       $SCRIPT_DIR "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+      mkdir "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}"
       cp "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json" "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
     displayName: Combine all compile_commands.json files inside boschadpter into one
     continueOnError: true
