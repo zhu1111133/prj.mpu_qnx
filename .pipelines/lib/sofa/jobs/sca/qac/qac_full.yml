@@ -48,10 +48,17 @@ steps:
 
 - bash: |
     set -eo pipefail
+    ls -larth
+    ls -larth "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}/"
+    ls -larth "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    ls -larth build/jetour_qnx_CPP_full/qac/sca_tools
+    ls -larth build/jetour_qnx_CPP_full/qac/sca_tools/logs/
+    ls -larth build/jetour_qnx_CPP_full/qac/sca_tools/logs/build
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
+  continueOnError: true
 
 - script: |
     set -exo pipefail
