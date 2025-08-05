@@ -1,21 +1,21 @@
 {
-     "SYNC_BUILD_LOG_FILE": "build/jetour_qnx/compile_commands_combined.json",
-     "jetour_qnx_C_full": {
-          "QAC_PROJECT_PATH": "build/jetour_qnx_C_full/qac"
-     },
-     "jetour_qnx_C_diff": {
-          "QAC_PROJECT_PATH": "build/jetour_qnx_C_diff/qac",
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
-     },
-     "jetour_qnx_CPP_full": {
-          "QAC_PROJECT_PATH": "build/jetour_qnx_CPP_full/qac"
-     },
-     "jetour_qnx_CPP_diff": {
-          "QAC_PROJECT_PATH": "build/jetour_qnx_CPP_diff/qac",
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
-          "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
-     }
+    "SYNC_BUILD_LOG_FILE": "jetour_qnx/compile_commands_combined.json",
+    "jetour_qnx_C_full": {
+        "QAC_PROJECT_PATH": "build/jetour_qnx_C_full/qac"
+    },
+    "jetour_qnx_C_diff": {
+        "QAC_PROJECT_PATH": "build/jetour_qnx_C_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    },
+    "jetour_qnx_CPP_full": {
+        "QAC_PROJECT_PATH": "build/jetour_qnx_CPP_full/qac"
+    },
+    "jetour_qnx_CPP_diff": {
+        "QAC_PROJECT_PATH": "build/jetour_qnx_CPP_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    }
 }
