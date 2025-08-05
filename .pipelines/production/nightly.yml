@@ -85,7 +85,7 @@ parameters:
           docker_image: default_image
           pool: onprem_pool
         compiler_warnings:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
@@ -103,9 +103,9 @@ parameters:
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
-  # - template: ../lib/custom/stages/build/build.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/build/build.yml
+    parameters:
+      VARIANT: ${{ variant }}
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
