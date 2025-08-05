@@ -69,12 +69,12 @@ parameters:
       default:
       - name: jetour_qnx
         build:
-          enabled: true
+          enabled: false
           setup_env: ../../../custom/jobs/build/setup_env_build.yml
           docker_image: default_image
           pool: default_pool
         qac:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
           docker_image: default_image
           pool: default_pool
@@ -103,9 +103,9 @@ parameters:
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/custom/stages/build/build.yml
-    parameters:
-      VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/build/build.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
