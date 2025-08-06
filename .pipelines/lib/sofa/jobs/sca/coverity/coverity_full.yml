@@ -42,6 +42,7 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/compile_commands_combined.json"
 
 - bash: |
     set -eo pipefail
@@ -62,9 +63,6 @@ steps:
     TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
     OverWrite: true
     flattenFolders: false
-    # Exclude the large HTML report directory
-    exclude: |
-      sca_tools/export/cov-format-errors/html/**
 
 - task: ArchiveFiles@2
   displayName: 'Archive sca_tools'
