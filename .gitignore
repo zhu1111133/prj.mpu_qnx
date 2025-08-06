@@ -5,6 +5,7 @@
 *.a
 *.bin
 *.pyc
+*buildinfo.txt
 chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/aarch64/le/vpm_gtest
 chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/aarch64/le/canhal_get
 chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample
@@ -72,3 +73,12 @@ chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_process/aarch64/le/ota_process
 chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_tool/aarch64/le/ota_tool
 chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/aarch64/le/fsencrypt_key
 chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/aarch64/le/hb_st_server
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/aarch64/le/imu_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample/client/aarch64/le/network_sample_client
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample/server/aarch64/le/network_sample_server
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/diagnose_sample/aarch64/le/diagnose_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/persistence_sample_src/aarch64/le/hb_st_client_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/secure_storage_api_sample/aarch64/le/hb_st_api_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample/aarch64/le/cert_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/key_store_sample/aarch64/le/key_store_sample
+chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/libhb_crypto_sample/aarch64/le/libhb_crypto_sample

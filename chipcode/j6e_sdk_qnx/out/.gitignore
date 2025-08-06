@@ -1,0 +1,5 @@
+.ccache*
+debug-*
+release-*
+host*
+tmp_environment_variables.sh
