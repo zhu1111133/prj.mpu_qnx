@@ -16,7 +16,7 @@ import os
 
 class J6ESDKConanfile(ConanFile):
     name = "J6ESDK"
-    version = "12.3.0"
+    version = "4.3.0"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
@@ -24,12 +24,13 @@ class J6ESDKConanfile(ConanFile):
 
         self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
         # Only debug build available. Exclude libs for other build_types
-        if (self.settings.build_type == "Debug"):
-            libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
-        elif (self.settings.build_type == "Release"):
-            libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
-        else:
-            raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
+        libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
+        # if (self.settings.build_type == "Debug"):
+        #     libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
+        # elif (self.settings.build_type == "Release"):
+        #     libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
+        # else:
+        #     raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
         self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"))
         self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
         self.copy("conanfile_sdk.py", dst="conan", src=".")

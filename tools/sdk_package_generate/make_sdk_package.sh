@@ -9,11 +9,11 @@ if !(conan remote list | grep -q ${remote_name}) ; then
 fi
 
 # Debug package
-package_folder="package_sdk_debug"
-rm -rf ${package_folder}
-conan install conanfile_sdk.py -pr:h ./conan_profiles/host_armv8_debug.profile -pr:b ./conan_profiles/build.profile
-conan package    -pf ${package_folder} conanfile_sdk.py
-conan export-pkg -pf ${package_folder} conanfile_sdk.py "horizon/release" --force
+# package_folder="package_sdk_debug"
+# rm -rf ${package_folder}
+# conan install conanfile_sdk.py -pr:h ./conan_profiles/host_armv8_debug.profile -pr:b ./conan_profiles/build.profile
+# conan package    -pf ${package_folder} conanfile_sdk.py
+# conan export-pkg -pf ${package_folder} conanfile_sdk.py "horizon/release" --force
 
 # Release package
 package_folder="package_sdk_release"
