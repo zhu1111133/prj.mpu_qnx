@@ -1,5 +1,19 @@
 {
-    "COMPILER_LIST": 
-        "tools-bosch-proprietary/sca_tools/qac/qac_config/config/cct/CPP_GNU_12.2_QNX_aarch64le_x64_201703.cct"
+    "COMPILER_LIST": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/cct/CPP_GNU_12.2_QNX_aarch64le_x64_201703.cct",
+    "QAC_COMPILER_EXTRA_OPTIONS": [
+        {
+            "system": [
+                "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1",
+                "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include",
+                "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/exec",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/phm",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ldr",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/rep",
+                "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/utils"
+            ]
+        }
+    ]
 }
-
