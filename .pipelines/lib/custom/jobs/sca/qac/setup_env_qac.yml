@@ -22,13 +22,13 @@ steps:
   # Some module include header and source files from these targets,
   # Helix need these generated source files exists to analyze
 
-  - bash: |
-      set -exo pipefail
-      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
-    displayName: Generate input for Helix QAC from build
-    env:
-      TERM: xterm-256color
-      TERMINFO: /etc/terminfo
+  # - bash: |
+  #     set -exo pipefail
+  #     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+  #   displayName: Generate input for Helix QAC from build
+  #   env:
+  #     TERM: xterm-256color
+  #     TERMINFO: /etc/terminfo
 
   - bash: |
       set -exo pipefail
