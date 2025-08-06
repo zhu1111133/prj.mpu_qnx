@@ -11,7 +11,7 @@ platform_setup()
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
     if [ "$BUILD_TYPE"=="$DEBUG" ]; then
-        make CHIP_DIR=j6 j6e_midtrim_debug_defconfig
+        make CHIP_DIR=j6 j6e_mpc4_debug_defconfig
     elif [ "$BUILD_TYPE"=="$REL" ]; then
         make CHIP_DIR=j6 j6e_release_defconfig
     fi
@@ -26,9 +26,9 @@ platform_setup()
         sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
     fi
     if [ -n "${PART_BUILD_WITH_KMS_KEYS_IN}" ] && [ "${PART_BUILD_WITH_KMS_KEYS_IN}" = "y" ]; then
-        sed -i '/^CONFIG_AVB_USE_KMS_SIGN=.*/c\CONFIG_AVB_USE_KMS_SIGN=1' $PF_SDK_ROOT/uboot/configs/hobot_j6e_midtrim_defconfig
-        sed -i '/^CONFIG_AVB_KMS_PUBKEY=.*/c\CONFIG_AVB_KMS_PUBKEY="kms_pub_key/jetour/kms_root_pub.h"' $PF_SDK_ROOT/uboot/configs/hobot_j6e_midtrim_defconfig
-        sed -i '/^CONFIG_AVB_SBL_KMS_PUBKEY=.*/c\CONFIG_AVB_SBL_KMS_PUBKEY="../kms_pub_key/jetour/kms_root_pub.h"' $PF_SDK_ROOT/uboot/configs/hobot_j6e_midtrim_defconfig
+        sed -i '/^CONFIG_AVB_USE_KMS_SIGN=.*/c\CONFIG_AVB_USE_KMS_SIGN=1' $PF_SDK_ROOT/uboot/configs/hobot_j6e_mpc4_defconfig
+        sed -i '/^CONFIG_AVB_KMS_PUBKEY=.*/c\CONFIG_AVB_KMS_PUBKEY="kms_pub_key/jetour/kms_root_pub.h"' $PF_SDK_ROOT/uboot/configs/hobot_j6e_mpc4_defconfig
+        sed -i '/^CONFIG_AVB_SBL_KMS_PUBKEY=.*/c\CONFIG_AVB_SBL_KMS_PUBKEY="../kms_pub_key/jetour/kms_root_pub.h"' $PF_SDK_ROOT/uboot/configs/hobot_j6e_mpc4_defconfig
     fi
 
     if [ "${BUILD_WITH_DOCKER}" = 'true' ]; then
@@ -108,7 +108,7 @@ platform_build()
                     ret=$?
                 fi
             else
-            $HR_TOP_DIR/build.sh docker allwithvrte
+            $HR_TOP_DIR/build.sh docker all
                 ret=$?
                 if [ $ret -eq 0 ] && $BUILD_HR_OTAPKG; then
                     echo "Build ota pkg $BUILD_HR_OTAPKG"
