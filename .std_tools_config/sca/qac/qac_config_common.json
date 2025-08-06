@@ -12,7 +12,5 @@
         "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
         "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
         "5065@rb-lic-prqa-cloud.bosch.tech"
-    ],
-    "QAC_SYNC_PATH_BLACKLIST": [""],
-    "QAC_ANALYSIS_PATH_BLACKLIST": [""]
+    ]
 }
