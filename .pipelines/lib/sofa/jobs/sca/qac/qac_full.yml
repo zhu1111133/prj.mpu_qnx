@@ -39,15 +39,17 @@ steps:
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-# - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
-#   - template: ../../utils/download_and_prepare_build_artifacts.yml
-#     parameters:
-#       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-#       VARIANT: ${{ parameters.VARIANT }}
-#       ITEM_PATTERN: "**/compile_commands_combined.json"
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/compile_commands_combined.json"
 
 - bash: |
     set -eo pipefail
+    # mkdir -p "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}"
+    # cp "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}/compile_commands_combined.json" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
