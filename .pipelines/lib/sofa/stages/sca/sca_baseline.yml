@@ -35,8 +35,8 @@ stages:
 
 - stage: sca_baseline_${{ parameters.VARIANT.name }}
   displayName: Baseline of static code analysis for  ${{ parameters.VARIANT.name }}
-  dependsOn: build_${{ parameters.VARIANT.name }}
-  condition: succeeded()
+  # dependsOn: build_${{ parameters.VARIANT.name }}
+  # condition: succeeded()
   variables:
     - template: ../../../../vars/global_variables.yml
 
