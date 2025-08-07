@@ -46,10 +46,11 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-
+      ITEM_PATTERN: "**/compile_commands_combined.json"
 
 - bash: |
     set -exo pipefail
+    source $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
     echo Helix QAC diff check for ${{ parameters.QAC_VARIANT }}
     if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
       QAC_TARGETBRANCH=develop

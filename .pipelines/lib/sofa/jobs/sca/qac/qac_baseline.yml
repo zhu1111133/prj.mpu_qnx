@@ -32,7 +32,7 @@ parameters:
   type: object
 - name: USE_BUILD_ARTIFACTS
   type: boolean
-  default: true
+  default: false
 - name: QAC_VARIANT
   type: string
 - name: USE_ONPREM_AGENT
