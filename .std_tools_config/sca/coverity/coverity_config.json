@@ -6,6 +6,7 @@
     "--aggressiveness-level high"
      ],
   "CODEOWNERS_FILE": "CODEOWNERS",
+  "COVERITY_CLEANUP_ON_CREATE": "true",
   "ONLY_LAST_TEAM" : true,
   "COVERITY_EXPORT_FORMATS": "all",
   "COVERITY_WITH_MERGED_REPORT": "true",
