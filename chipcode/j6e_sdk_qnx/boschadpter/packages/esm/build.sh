@@ -8,7 +8,7 @@ echo "Build ESM package..."
 TARGET_COMP_DIR="../../system/esm"
 ESM_TEST_SHELL_DIR="${HR_TOP_DIR}/../../system/esm/esmTestEntity/Executable"
 ESM_CUSTOMER=${RB_CUSTOMER_NAME%"_qnx"}
-SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}_${RB_VEHICLE_TYPE}" | tr '[:upper:]' '[:lower:]')
+SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}" | tr '[:upper:]' '[:lower:]')
 SWITCH_FIRMWARE_DIR="${HR_TOP_DIR}/../../3rdparty/firmware/eth_switch/${SWITCH_BIN_PATH}"
 echo "SWITCH_FIRMWARE_DIR=$SWITCH_FIRMWARE_DIR"
 function install_package()

@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerInOut_VmState
-
-package rb.vrte
-{
-    component SecManagerRootSWC{
-    	
-		require PP_TriggerInOut_VmState for TriggerInOut_VmState
-    }
-}

@@ -1,7 +1,0 @@
-import com.bosch.wave3.testinject.SWTestInject
-
-package rb.wave3.testinject{
-	component SWTestInject_Client {
-		require RP_SWTestInject_Client for SWTestInject
-	}
-}

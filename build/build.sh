@@ -5,6 +5,12 @@ export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
+init_early_variables
+
+#initialize parameters
+initialize_parameters
+
+
 print_usage () {
     echo -en "BUild Linux/QNX image or application\n"
     echo -en "Use -c to delete the build folder\n"
@@ -39,7 +45,7 @@ post_build()
          
          echo "BUILD_FIRMWARE is  true, do firmware update."
          ESM_CUSTOMER=${RB_CUSTOMER_NAME%"_qnx"}
-         SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}_${VEHICLE_TYPE}" | tr '[:upper:]' '[:lower:]')
+         SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}" | tr '[:upper:]' '[:lower:]')
          SWITCH_FIRMWARE_DIR=" ${ROOT_PATH}/3rdparty/firmware/eth_switch/${SWITCH_BIN_PATH}/release"
          echo "SWITCH_FIRMWARE_DIR: ${SWITCH_FIRMWARE_DIR}"
          if [[ $RB_CUSTOMER_NAME == *_qnx ]]; then
@@ -61,11 +67,6 @@ post_build()
     fi
 }
 
-init_early_variables
-
-#initialize parameters
-initialize_parameters
-
 function buildinfo(){
    cd ${ROOT_PATH}
    echo ${ROOT_PATH}
@@ -73,7 +74,6 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_MODE "${BUILD_MODE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
-   ./tools-bosch-shared/buildinfo/buildinfo.sh add VEHICLE_TYPE "${VEHICLE_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add HARDWARE_TYPE "${HARDWARE_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
@@ -115,9 +115,6 @@ do
             ;;
         P)
             CUSTOMER=$OPTARG
-            ;;
-        v)
-            VEHICLE_TYPE=$OPTARG
             ;;
         b)
             HARDWARE_TYPE=$OPTARG
@@ -181,9 +178,6 @@ check_parameter_valid
 if [ $? -ne 0 ]; then
     exit 1
 fi
-
-#copy rpu bin
-
 
 source ${ROOT_BUILD_PATH}/core/main_build.sh
 

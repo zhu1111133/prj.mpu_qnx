@@ -4,7 +4,6 @@ initialize_parameters()
     LIST=false
     BUILD_TYPE="debug"
     CUSTOMER="jetour"
-    VEHICLE_TYPE="D01"
     HARDWARE_TYPE="A0"
     SCENARIO_TYPE="standard"
     MODULE_TYPE="all"
@@ -31,7 +30,6 @@ print_early_parameters()
     echo "========================== Parameters =========================="
     echo "BUILD_TYPE    = $BUILD_TYPE"
     echo "CUSTOMER      = $CUSTOMER"
-    echo "VEHICLE_TYPE  = $VEHICLE_TYPE"
     echo "HARDWARE_TYPE = $HARDWARE_TYPE"
     echo "SCENARIO_TYPE = $SCENARIO_TYPE"
     echo "MODULE_TYPE   = $MODULE_TYPE"
@@ -60,25 +58,6 @@ check_customers_valid()
         fi
     done
     popd > /dev/null
-    return 1
-}
-
-check_vehicle_type_valid()
-{
-    pushd $ROOT_CUSTOMERS_PATH/$CUSTOMER/vehicle_type > /dev/null
-    if [ $? -ne 0 ]
-    then
-        return 1
-    fi
-    for item in `ls -d */`; do
-        vehicle=${item%/*}
-        if [ "$vehicle" = "$VEHICLE_TYPE" ]; then
-            popd > /dev/null
-            return 0
-        fi
-    done
-    popd > /dev/null
-    
     return 1
 }
 

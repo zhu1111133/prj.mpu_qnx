@@ -1,3 +1,0 @@
-package RB.Pt.Diag.Interfaces {
-    interface <DiagnosticGenericUdsInterface> Svi_Diag_Uds_Service
-}
