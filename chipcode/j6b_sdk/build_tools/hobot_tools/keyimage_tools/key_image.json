@@ -8,7 +8,11 @@
     },
     "key_image_header": {
         "Magic": "0x51525354",
+<<<<<<< HEAD:chipcode/j6b_sdk/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyCount": "0xd",
+=======
+        "KeyCount": "0xc",
+>>>>>>> ff31bb7c8 (Changed the key number and key name):chipcode/j6e_sdk_qnx/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyMaterialHeaderOffset": "0xE0",
         "KeyMaterialHeaderLen": "0x20",
         "Reserve": "0x0"
@@ -78,18 +82,18 @@
     "key_material_header_element_4": {
         "KeyNo": "0x4",
         "KeyVersion": "0x0",
-        "KeyType": "0x2",
-        "CurveType": "0xa",
-        "KeyBitLen": "0x100",
-        "KeyElmLen0": "0x40",
-        "KeyElmLen1": "0x00",
-        "KeyElmLen2": "0x00",
-        "KeyUsage": "0x20",
-        "KeyFlags": "0x8",
+        "KeyType": "0x32",
+        "CurveType": "0x0",
+        "KeyBitLen": "0x2000",
+        "KeyElmLen0": "0x0",
+        "KeyElmLen1": "0x0",
+        "KeyElmLen2": "0x0",
+        "KeyUsage": "0xa",
+        "KeyFlags": "0x0",
         "KeyOwner": "0x2",
         "Reserve": "0x0",
-        "KeyFileName": "ecc/test.pem",
-        "KeyTypeName": "ECDSA_PUB"
+        "KeyFileName": "ca/CERT_EC_P256_ROOT_for_host.der",
+        "KeyTypeName": "CERT"
     },
     "key_material_header_element_5": {
         "KeyNo": "0x5",
@@ -206,6 +210,7 @@
     "key_material_header_element_12": {
         "KeyNo": "0xc",
         "KeyVersion": "0x0",
+<<<<<<< HEAD:chipcode/j6b_sdk/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyType": "0x7",
         "CurveType": "0x0",
         "KeyBitLen": "0xC00",
@@ -222,10 +227,13 @@
     "key_material_header_element_13": {
         "KeyNo": "0xd",
         "KeyVersion": "0x0",
+=======
+>>>>>>> ff31bb7c8 (Changed the key number and key name):chipcode/j6e_sdk_qnx/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyType": "0x2",
         "CurveType": "0xa",
         "KeyBitLen": "0x100",
         "KeyElmLen0": "0x40",
+<<<<<<< HEAD:chipcode/j6b_sdk/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyElmLen1": "0x20",
         "KeyElmLen2": "0x0",
         "KeyUsage": "0xe",
@@ -233,6 +241,16 @@
         "KeyOwner": "0x2",
         "Reserve": "0x0",
         "KeyFileName": "ecc/EC_P256_Pubkey_Test.pem",
+=======
+        "KeyElmLen1": "0x00",
+        "KeyElmLen2": "0x00",
+        "KeyUsage": "0x20",
+        "KeyFlags": "0x8",
+        "KeyOwner": "0x2",
+        "Reserve": "0x0",
+        "KeyFileName": "ecc/rootpublickey.pem",
+>>>>>>> ff31bb7c8 (Changed the key number and key name):chipcode/j6e_sdk_qnx/build_tools/hobot_tools/keyimage_tools/key_image.json
         "KeyTypeName": "ECDSA_PUB"
     }
+ 
 }
