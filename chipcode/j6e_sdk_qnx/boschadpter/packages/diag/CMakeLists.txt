@@ -70,16 +70,4 @@ message(STATUS ">>>> HR_SDK_LIBS:                         ${HR_SDK_LIBS}")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-if(${CUSTOMER_VARIANT} STREQUAL "jetour_qnx" )
-
 add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/jetour diag_prj)
-
-elseif(${CUSTOMER_VARIANT} STREQUAL "zeekr_qnx")
-
-add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/zeekr diag_prj)
-
-elseif(${CUSTOMER_VARIANT} STREQUAL "lynkco_qnx")
-
-add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/lynkco diag_prj)
-
-endif()

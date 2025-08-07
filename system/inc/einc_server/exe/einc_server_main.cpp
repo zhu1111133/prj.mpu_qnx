@@ -117,13 +117,11 @@ int32_t main(int32_t argc, char *argv[])
         // QNX 8.0, do not set the SOCK environment variable.
         // QNX 7.0/7.1, need set the SOCK environment variable.
         // Set env in Vrte config file(Exe_EincServer_ExecutionManifest.arxml)
-        // #ifndef jetour_qnx
         // char env_sock[] = "SOCK=/sock4";
         // if( putenv( env_sock ) != 0 ) { /*PRQA S 3840 ++*/
         //     LOGE <<  "putenv() failed setting SOCK=/sock4";
         //     return(EXIT_FAILURE);
         // }
-        // #endif
 
         const std::string self_node = "MasterSoc";
 

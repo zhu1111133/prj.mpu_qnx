@@ -47,19 +47,7 @@ message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 message(STATUS ">>>> VRTE_ARCH_ROOT:                 ${VRTE_ARCH_ROOT}")
 
-if(${CUSTOMER_VARIANT} STREQUAL "jetour_qnx" )
-
 add_subdirectory(${ROOT_PROJECT_PATH}/system/lcm/jetour lcm_prj)
-
-elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-
-add_subdirectory(${ROOT_PROJECT_PATH}/system/lcm/bjev lcm_prj)
-
-elseif(${CUSTOMER_VARIANT} STREQUAL "zeekr_qnx" )
-
-add_subdirectory(${ROOT_PROJECT_PATH}/system/lcm/zeekr lcm_prj)
-
-endif()
 
 
 

@@ -158,7 +158,6 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGNSSReceiverStatus)
     {
         vendor_response.assign(resp.begin(), resp.end());
         DIAG_LOG_D << "Read GNSS info successed";
-#ifdef jetour_qnx       
         std::vector<uint8_t> lbandresp;
         const auto isSuccess = DiagComGatewayClient::getInstance().getGnssLBandInfo(lbandresp);
 
@@ -194,9 +193,6 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadGNSSReceiverStatus)
             std::ignore = vendor_response.insert(vendor_response.end(), medata.cbegin(), medata.cend());
             DIAG_LOG_D << "Read LBand successed";
         }
-#else
-        vendor_response.push_back(0);
-#endif
     }
 
     return retCode;

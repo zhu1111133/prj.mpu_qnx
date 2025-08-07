@@ -67,9 +67,7 @@ public:
     bool getGnssInfo(std::vector<uint8_t>& gnssInfo);
     bool getImuInfo(std::vector<uint8_t>& imuInfo);
     bool getGnssLBandInfo(std::vector<uint8_t>& data);
-    #ifdef jetour_qnx
     bool getGnssMEDataInfo(std::vector<uint8_t>& data);
-    #endif
     //RID
     bool calibrationEolAlignment(const std::vector<uint8_t>& sensorinfo, std::vector<uint8_t>& eolcalibresult);
     bool calibrationEolAlignmentResult(std::vector<uint8_t>& eolcalibresult);

@@ -4,16 +4,18 @@ set(GTEST googletest_baremetal/)
 set(BUILD_TYPE $ENV{WAVE3_BUILD_TYPE})
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --cs-exclude-file-abs-wildcard=*/ut/* -DSEC_UT_LOG")
 add_definitions(-DGOOGLE_TEST)
-
+add_definitions(-D__QNX__)
 set(SECM_SRC_FILES  ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_SecMlog.cpp    #must be the first one
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_life_cycle.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_einc_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_sec_manager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_key_inject.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/linux/ut_secure_access.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/../../src/linux/ut_secure_update.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/qnx/ut_secure_access.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/qnx/ut_secure_update.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_persist_handle.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/../../src/linux/ut_crypto_handle.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/qnx/ut_crypto_handle.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/qnx/ut_CalDgstImpl_ArmCE.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../src/qnx/ut_CalDgstImpl_openssl.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_get_signature_key_type.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/ara/log/logger.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/ara/core/abort.cpp
@@ -27,6 +29,9 @@ set(SECM_SRC_FILES  ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_SecMlog.cpp    #mus
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/src/crc32.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/src/hb_st_key_manager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/src/hb_crypto.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/src/hsm_crypto_interface.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/src/sha256.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/c++/fstream
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/life_cycle_handle.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/sec_einc_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/secure_access_handle.cpp
@@ -37,9 +42,15 @@ set(SECM_SRC_FILES  ${CMAKE_CURRENT_SOURCE_DIR}/../../src/ut_SecMlog.cpp    #mus
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/log/SecMLog.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/securestorage_handle.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../service_jetour/SecManagerService.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/linux/CalDgstImpl_ArmCE.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/linux/crypto_handle.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/linux/rsa_signature_verify_handle.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/qnx/CalDgstImpl_Openssl.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/qnx/CalDgstImpl_ArmCE.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/qnx/crypto_handle.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/src/SecManagerService/qnx/rsa_signature_verify_handle.cpp
+
+
+
+
+
 )
 
 add_executable(${COMPONENT} ${SECM_SRC_FILES})
@@ -63,7 +74,7 @@ include_directories(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock
         ${CMAKE_CURRENT_SOURCE_DIR}/../../mock/horizon/inc
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../service_jetour
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/inc/SecManagerService/linux
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../interfaces/inc/SecManagerService/qnx
         )
 
 install(TARGETS ${COMPONENT}

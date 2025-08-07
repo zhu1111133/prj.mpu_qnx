@@ -193,15 +193,7 @@ install(TARGETS Exe_EincServer RUNTIME DESTINATION /opt/app/einc/bin)
 
 
 message(STATUS "RB_CUSTOMER_NAME is ${RB_CUSTOMER_NAME}.")
-if($ENV{RB_CUSTOMER_NAME} STREQUAL "jetour_qnx")
-    message(STATUS "The project name is 'Jetour'.")
-    install(FILES exe/config/Jetour/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
-elseif($ENV{RB_CUSTOMER_NAME} STREQUAL "zeekr_qnx")
-    message(STATUS "The project name is 'Zeekr'.")
-    install(FILES exe/config/Zeekr/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
-else()
-    message(STATUS "Default project name is 'Jetour'.")
-    install(FILES exe/config/Jetour/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
-endif()
+message(STATUS "The project name is 'Jetour'.")
+install(FILES exe/config/Jetour/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
 
 endif()

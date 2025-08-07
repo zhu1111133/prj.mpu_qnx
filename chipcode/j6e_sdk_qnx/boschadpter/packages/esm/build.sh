@@ -7,7 +7,7 @@ echo "Build ESM package..."
 
 TARGET_COMP_DIR="../../system/esm"
 ESM_TEST_SHELL_DIR="${HR_TOP_DIR}/../../system/esm/esmTestEntity/Executable"
-ESM_CUSTOMER=${RB_CUSTOMER_NAME%"_qnx"}
+ESM_CUSTOMER=${RB_CUSTOMER_NAME}
 SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}" | tr '[:upper:]' '[:lower:]')
 SWITCH_FIRMWARE_DIR="${HR_TOP_DIR}/../../3rdparty/firmware/eth_switch/${SWITCH_BIN_PATH}"
 echo "SWITCH_FIRMWARE_DIR=$SWITCH_FIRMWARE_DIR"

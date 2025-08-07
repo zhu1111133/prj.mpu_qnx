@@ -44,23 +44,13 @@ post_build()
     if [ "$BUILD_FIRMWARE" = true ]; then
          
          echo "BUILD_FIRMWARE is  true, do firmware update."
-         ESM_CUSTOMER=${RB_CUSTOMER_NAME%"_qnx"}
+         ESM_CUSTOMER=${RB_CUSTOMER_NAME}
          SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}" | tr '[:upper:]' '[:lower:]')
          SWITCH_FIRMWARE_DIR=" ${ROOT_PATH}/3rdparty/firmware/eth_switch/${SWITCH_BIN_PATH}/release"
          echo "SWITCH_FIRMWARE_DIR: ${SWITCH_FIRMWARE_DIR}"
-         if [[ $RB_CUSTOMER_NAME == *_qnx ]]; then
-            echo "qnx"
-            cd ${ROOT_PATH}/tools_qnx/package_generate
-            ./update_backupfs.sh -I ${PRODUCT_IMAGE_DIR} -E ${SWITCH_FIRMWARE_DIR} -T ${ROOT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
-         elif [[ -d "${ROOT_PATH}/tools_linux" ]]; then
-            echo "linux"
-            cd ${ROOT_PATH}/tools_linux/package_generate
-            ./update_backupfs.sh -I ${PRODUCT_IMAGE_DIR} -E ${SWITCH_FIRMWARE_DIR}
-         else
-            echo "linux"
-            cd ${ROOT_PATH}/tools/package_generate
-            ./update_backupfs.sh -I ${PRODUCT_IMAGE_DIR} -E ${SWITCH_FIRMWARE_DIR}
-         fi
+        echo "qnx"
+        cd ${ROOT_PATH}/tools_qnx/package_generate
+        ./update_backupfs.sh -I ${PRODUCT_IMAGE_DIR} -E ${SWITCH_FIRMWARE_DIR} -T ${ROOT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
     else
         echo "BUILD_FIRMWARE is not true, skipping firmware update."
         exit 0

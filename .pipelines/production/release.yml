@@ -46,7 +46,7 @@ resources:
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
 stages:
-  - stage: build_mpu_qnx
+  - stage: build_mpu
     displayName: 'MPU Build'
     jobs:
       - job: build_job
@@ -73,8 +73,8 @@ stages:
 
           - script: |
               echo "Starting the build process..."
-              # ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
+              # ./build.sh -P jetour -c clean
+              ./build.sh -P jetour
             displayName: 'Execute build script'
 
           - script: |

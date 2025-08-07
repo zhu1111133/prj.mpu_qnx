@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 copy_rpu_bin () {
-    ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin_qnx"
-    CUSTOMER=${RB_CUSTOMER_NAME%"_qnx"}
+    ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"
+    CUSTOMER=${RB_CUSTOMER_NAME}
 
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
     echo "customer name is:$CUSTOMER"

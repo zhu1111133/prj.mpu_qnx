@@ -1374,7 +1374,6 @@ bool DiagComGatewayClient::getGnssLBandInfo(std::vector<uint8_t>& data)
 
     return isSuccess;    
 }
-#ifdef jetour_qnx  
 bool DiagComGatewayClient::getGnssMEDataInfo(std::vector<uint8_t>& data)
 {
     bool isSuccess{false};
@@ -1410,7 +1409,6 @@ bool DiagComGatewayClient::getGnssMEDataInfo(std::vector<uint8_t>& data)
 
     return isSuccess;    
 }
-#endif
 bool DiagComGatewayClient::calibration(const DignoseRequest& req, DignoseResponse& resp)
 {
     bool isSuccess{false};

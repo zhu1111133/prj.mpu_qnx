@@ -2,7 +2,7 @@
 if ("${TARGET_PLATFORMS_OS}" STREQUAL "qnx_aarch64")
     set(FDBUS_TYPE "QNX Fdbus")
     # specify where fdbus is located
-    set(FDBUS_DIR ${PROJECT_ROOT}/prebuild/fdbus/jetour_qnx)
+    set(FDBUS_DIR ${PROJECT_ROOT}/prebuild/fdbus/jetour)
     set(VRTE_FDBUS_INCLUDE_DIRS
         ${FDBUS_DIR}/include/
         ${FDBUS_DIR}/include/fdbus/)
