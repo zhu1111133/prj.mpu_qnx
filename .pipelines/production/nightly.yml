@@ -106,12 +106,12 @@ stages:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_full.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_baseline.yml
+  # - template: ../lib/sofa/stages/sca/sca_full.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
+  - template: ../lib/sofa/stages/sca/sca_baseline.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/unittest/unittest.yml
   #   parameters:
   #     VARIANT: ${{ variant }}

@@ -47,15 +47,16 @@ steps:
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-# - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
-#   - template: ../../utils/download_and_prepare_build_artifacts.yml
-#     parameters:
-#       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-#       VARIANT: ${{ parameters.VARIANT }}
-
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/compile_commands_combined.json"
 
 - bash: |
     set -exo pipefail
+    source $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
     echo Helix QAC baseline creation for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac baseline ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --upload --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/baseline
