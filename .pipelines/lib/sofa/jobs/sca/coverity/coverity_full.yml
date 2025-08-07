@@ -1,0 +1,95 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
+
+steps:
+
+- ${{ if ne(parameters.VARIANT.coverity.setup_env, 'none') }}:
+  - template: ${{ parameters.VARIANT.coverity.setup_env }}
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
+
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/compile_commands_combined.json"
+
+- bash: |
+    set -eo pipefail
+    echo Coverity full analysis for variant_${{ parameters.VARIANT.name }}
+    # Activate qnx compiler
+    source chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source /opt/python/sofa-cli/bin/activate
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  workingDirectory: $(Build.Repository.LocalPath)
+  displayName: Coverity full check ${{ parameters.VARIANT.name }}
+  target: ${{ parameters.VARIANT.coverity.docker_image }}
+  continueOnError: true
+
+- task: CopyFiles@2
+  displayName: 'Copy sca_tools to artifact staging (excluding large HTML report)'
+  inputs:
+    SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+    Contents: |
+      sca_tools/**
+    TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
+    OverWrite: true
+    flattenFolders: false
+
+- task: ArchiveFiles@2
+  displayName: 'Archive sca_tools'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/sca_tools'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/sca_tools.zip'
+    replaceExistingArchive: true
+
+- ${{ if eq(parameters.VARIANT.coverity.splunk_upload, true) }}:
+  - template: ../../utils/splunk_hec_uploader.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity-export-for-splunk.csv"
+      index: "mpc4_hw_bsw_coverity"
+      source_type: "coverity"
+      oem: "__DEFAULT__"
+      variant: "ppj_fvg4"
+      release: "nightly"
+      custom_fields: "{\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}"
+
+
+- template: ../../utils/publish_artifacts.yml
+  parameters:
+    artifact_name: coverity_full_${{ parameters.VARIANT.name }}
+    path:  $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    publish_on_fail: true
