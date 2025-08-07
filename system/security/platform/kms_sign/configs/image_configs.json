@@ -1,5 +1,5 @@
 {
-    "jetour": {
+    "ppj_fvg4": {
         "key_id": "6022721",
         "spl_sign_list": [
             [
@@ -57,7 +57,7 @@
                 "62914560",
                 "SHA256_RSA4096",
                 "vbmeta.img",
-                "../keys/jetour/spl_series.pubkey.pem"
+                "../keys/ppj_fvg4/spl_series.pubkey.pem"
             ]
         ]
     }

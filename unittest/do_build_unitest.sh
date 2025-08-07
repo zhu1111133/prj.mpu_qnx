@@ -32,10 +32,9 @@ do
 	  echo -en "Use -a to define the target architecture. aarch64\ x86_64 (default: aarch64)\n"
 	  echo -en "Use -r to define the VRTE version. (default: R22-08)\n"
 	  echo -en "Use -t to define the build type. debug\ release\ dev (default: debug)\n"
-	  #echo -en "Use -v to define the variant which you want to build. jetour\platform\bjev (default: platform)\n"
 	  echo -en "Use -b to define the hardware type. A0/A1/B0 release (default: A1)\n"
 	  echo -en "Use -s to define the scenario type. standard/dv/pv/pmt/demo release (default: standard)\n"
-      echo -en "Use -P to define the vendor. bejv/jetour/platform(default: platform)\n"
+      echo -en "Use -P to define the vendor. ppj_fvg4(default: ppj_fvg4)\n"
 	  #echo -en "Use -p to chose the app to build\n"
            exit 0
            ;; 

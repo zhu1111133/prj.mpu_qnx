@@ -4,7 +4,7 @@ import os
 class VrteSdk(ConanFile):
     name = "vrte-sdk"
     version = "0.0.1-experiment"
-    description = "Tempararory VRTE SDK for J6E-JETOUR "
+    description = "Tempararory VRTE SDK for J6E-ppj_fvg4 "
     settings = "os"
     build_policy = "missing"
     exports_sources = "*"

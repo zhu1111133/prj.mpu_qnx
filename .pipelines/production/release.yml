@@ -73,8 +73,8 @@ stages:
 
           - script: |
               echo "Starting the build process..."
-              # ./build.sh -P jetour -c clean
-              ./build.sh -P jetour
+              # ./build.sh -P ppj_fvg4 -c clean
+              ./build.sh -P ppj_fvg4
             displayName: 'Execute build script'
 
           - script: |

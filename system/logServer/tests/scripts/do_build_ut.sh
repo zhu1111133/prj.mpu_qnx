@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 cd ../../../../unittest/
-./do_build_unitest.sh -P jetour J6E 
+./do_build_unitest.sh -P ppj_fvg4 J6E 
 
 
  

@@ -37,9 +37,8 @@ else()
   message(FATAL_ERROR "Environment variable ROOT_CUSTOMER_PATH doesn't exist!")
 endif()
 
-if ("${TARGET}" STREQUAL "QNX")
 # specify where fdbus is located
-set(FDBUS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../prebuild/fdbus/jetour_qnx/)
+set(FDBUS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../prebuild/fdbus/ppj_fvg4/)
     message(STATUS "FDBUS_DIR=${FDBUS_DIR}")
     add_definitions("-D__QNX__")
     set(VRTE_FDBUS_INCLUDE_DIRS
@@ -51,22 +50,6 @@ set(FDBUS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../prebuild/fdbus/jetour_qnx/)
         ${CMAKE_CURRENT_SOURCE_DIR}/../../autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/lib/)
 
     set(HOST_TOOL_BIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/bin/)
-else()
-    message(STATUS "target system: ${TARGET}")
-    add_definitions("-D__LINUX__")
-    # specify where fdbus is located
-    set(FDBUS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../prebuild/fdbus/jetour/)
-    message(STATUS "FDBUS_DIR=${FDBUS_DIR}")
-    set(VRTE_FDBUS_INCLUDE_DIRS
-        ${FDBUS_DIR}/include/
-        ${FDBUS_DIR}/include/fdbus/)
-    
-    set(VRTE_FDBUS_LINK_DIRS
-        ${FDBUS_DIR}/linux_aarch64/release/lib
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../autosar_adaptive/vrte_linux/prebuilds/aarch64/sdk/lib/)
-
-    set(HOST_TOOL_BIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../autosar_adaptive/vrte_linux/prebuilds/aarch64/sdk/bin/)
-endif()
 
 
 # enable compiling warnings

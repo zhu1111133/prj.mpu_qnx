@@ -28,7 +28,7 @@ os.makedirs(UT_REPORT_PATH, exist_ok=True)
 os.makedirs(UT_BIN_PATH, exist_ok=True)
 
 # Copy bin .cexe .csmes to logserver build folder
-cmd_cmmerge = f"cp {PROJECT_ROOT_DIR}/unittest/build/_linux_x86_bin_/unitest/jetour/unitest/log_server/TestLogServer_UT* {UT_BIN_PATH}"
+cmd_cmmerge = f"cp {PROJECT_ROOT_DIR}/unittest/build/_linux_x86_bin_/unitest/ppj_fvg4/unitest/log_server/TestLogServer_UT* {UT_BIN_PATH}"
 print(cmd_cmmerge)
 os.system(cmd_cmmerge)
 

@@ -3,7 +3,7 @@ initialize_parameters()
     CLEAN=false
     LIST=false
     BUILD_TYPE="debug"
-    CUSTOMER="jetour"
+    CUSTOMER="ppj_fvg4"
     HARDWARE_TYPE="A0"
     SCENARIO_TYPE="standard"
     MODULE_TYPE="all"

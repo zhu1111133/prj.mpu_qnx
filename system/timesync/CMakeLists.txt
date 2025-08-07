@@ -28,8 +28,8 @@ endif()
 ## Separate platform
 ################################################################################
 set(PLATFORM_VAR "J6E")
-set(CUSTOMER_PATH_PREFIX "jetour")
-message("platform is J6E jetour,${CUSTOMER_PATH_PREFIX}")
+set(CUSTOMER_PATH_PREFIX "ppj_fvg4")
+message("platform is J6E ppj_fvg4,${CUSTOMER_PATH_PREFIX}")
 ################################################################################
 ## Setup CMake behaviour
 ################################################################################
@@ -77,9 +77,9 @@ if (ENABLE_BUILD_IN_PROJ)
 
     set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_linux/${TARGET_ARCHITECTURE}/prebuilds/sdk/ CACHE STRING "vrte sdk root path")
     set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool/ CACHE STRING "vrte tool path")
-    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/jetour/vrte_cfg/j6e_single_machine/interfaces/)
-    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/jetour/vrte_cfg/j6e_single_machine/executable/)
-    set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/../../customers/jetour/vrte_cfg/instances/)
+    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/interfaces/)
+    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/executable/)
+    set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/instances/)
     
     set(J6E_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6e_sdk)
     set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/linux_${TARGET_PLATFORMS_OS}/libHBre/)

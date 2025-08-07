@@ -51,7 +51,7 @@ set(ARXML_FILES ${Vrte_cfg_path}/executable/einc_app/einc_server_component.arxml
                 ${Com_interface_path}/einc_interface.arxml
                 # ${ROOT_PROJECT_PATH}/com/vrte/interfaces/SWTestInject.arxml
                 # ${ROOT_PROJECT_PATH}/com/vrte/interfaces/SWTestInject_Deployment.arxml
-                # ${ROOT_PROJECT_PATH}/customers/jetour/vrte_cfg/instances/SWTestInjct_ServiceInstanceManifest.arxml
+                # ${ROOT_PROJECT_PATH}/customers/ppj_fvg4/vrte_cfg/instances/SWTestInjct_ServiceInstanceManifest.arxml
 )
 elseif(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
 set(ARXML_FILES ${Vrte_cfg_path}/executable/einc_app/einc_server_component.arxml
@@ -186,14 +186,14 @@ target_link_libraries(${PROJECT_NAME}
 # orin
 if (DEFINED RB_ADCC_INSTALL_PATH)
 install(TARGETS Exe_EincServer RUNTIME DESTINATION /${RB_ADCC_INSTALL_PATH}/opt/app/einc/bin)
-install(FILES exe/config/Jetour/einc_config.json DESTINATION /${RB_ADCC_INSTALL_PATH}/opt/app/einc/etc/inc_cfg)
+install(FILES exe/config/ppj_fvg4/einc_config.json DESTINATION /${RB_ADCC_INSTALL_PATH}/opt/app/einc/etc/inc_cfg)
 else()
 # J6X
 install(TARGETS Exe_EincServer RUNTIME DESTINATION /opt/app/einc/bin)
 
 
 message(STATUS "RB_CUSTOMER_NAME is ${RB_CUSTOMER_NAME}.")
-message(STATUS "The project name is 'Jetour'.")
-install(FILES exe/config/Jetour/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
+message(STATUS "The project name is 'ppj_fvg4'.")
+install(FILES exe/config/ppj_fvg4/einc_config.json DESTINATION /opt/app/einc/etc/inc_cfg)
 
 endif()

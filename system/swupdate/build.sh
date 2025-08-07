@@ -37,7 +37,7 @@ Options:
   -o OS                 Specify the operating system (linux, qnx)
                         Default is 'linux' if not specified.
   -v                    Enable VRTE build
-  -p PROJECT            Specify the project name (jetour, zeeker, chery)
+  -p PROJECT            Specify the project name (ppj_fvg4)
                         Default is empty if not specified.
 EOF
 }

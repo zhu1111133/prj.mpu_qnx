@@ -27,8 +27,8 @@
         "chipcode/",
         "customers/",
         "prebuild/fdbus/",
-        "system/diag/jetour/Common/inc/ADCC_SensorInfo_FdbServer\\.h",
-        "system/diag/jetour/Common/inc/ADCC_SensorInfo_stub\\.h",
+        "system/diag/ppj_fvg4/Common/inc/ADCC_SensorInfo_FdbServer\\.h",
+        "system/diag/ppj_fvg4/Common/inc/ADCC_SensorInfo_stub\\.h",
         "system/diag/platform/Common/inc/fdbus_someip_data_type\\.h",
         "system/diag/platform/Common/inc/VHM_Alm_FdbClient\\.h",
         "system/diag/platform/Common/inc/VHM_Alm_proxy\\.h",
@@ -41,9 +41,9 @@
         "system/inc/interface/",
         "system/inc/protocol/3rdparty/",
         "system/inc/protocol/ut/",
-        "system/lcm/jetour/include/",
-        "system/lcm/jetour/main\\.cpp",
-        "system/lcm/jetour/tests/",
+        "system/lcm/ppj_fvg4/include/",
+        "system/lcm/ppj_fvg4/main\\.cpp",
+        "system/lcm/ppj_fvg4/tests/",
         "system/lcm/platform/fake_libraries/",
         "system/lcm/platform/mcu_proxy/",
         "system/lcm/platform/tests/",
@@ -65,17 +65,17 @@
         "system/security/platform_qnx/Security_Manager/SecManagerClient",
         "system/camera"
     ],
-    "acore_jetour_D01_debug_A0_standard": {
-        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_jetour_D01_debug_A0_standard",
-        "BUILD_COMMAND": "./build.sh -P jetour -v D01 -t debug -b A0 -m all -s standard -M -H",
+    "acore_ppj_fvg4_D01_debug_A0_standard": {
+        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_ppj_fvg4_D01_debug_A0_standard",
+        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -v D01 -t debug -b A0 -m all -s standard -M -H",
         "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
         "COMPILER_LIST": [
             "--compiler gcc --comptype gcc --template"
         ]
     },
-    "acore_jetour_D01_debug_A0_qnx_standard": {
-        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_jetour_D01_debug_A0_qnx_standard",
-        "BUILD_COMMAND": "./build.sh -P jetour -t debug -b A0 -m all -s standard -H",
+    "acore_ppj_fvg4_D01_debug_A0_qnx_standard": {
+        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_ppj_fvg4_D01_debug_A0_qnx_standard",
+        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -b A0 -m all -s standard -H",
         "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
         "COMPILER_LIST": [
             "--compiler qcc --comptype qnxcc --template"

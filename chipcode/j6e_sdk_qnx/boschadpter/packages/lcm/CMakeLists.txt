@@ -47,7 +47,7 @@ message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 message(STATUS ">>>> VRTE_ARCH_ROOT:                 ${VRTE_ARCH_ROOT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/lcm/jetour lcm_prj)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/lcm/ppj_fvg4 lcm_prj)
 
 
 

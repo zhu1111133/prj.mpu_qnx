@@ -15,7 +15,7 @@ print_usage () {
     echo -en "BUild Linux/QNX image or application\n"
     echo -en "Use -c to delete the build folder\n"
     echo -en "Use -t to define the build type. debug/release (default: debug)\n"
-    echo -en "Use -P to define the vendor. bjev/jetour\n"
+    echo -en "Use -P to define the vendor. ppj_fvg4\n"
     echo -en "Use -v to define the vehicle variant which you want to build. D01/D02 (default: D01)\n"
     echo -en "Use -b to define the hardware type. A0/B0 release (default: A0)\n"
     echo -en "Use -s to define the scenario type. standard/dv/pv/pmt/demo/getk release (default: standard)\n"

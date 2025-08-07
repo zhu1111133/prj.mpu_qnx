@@ -224,7 +224,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteAllCameraToDisplay)
     DIAG_LOG_D << "display_id:" << display_id;
     if(display_id == 0)
     {
-        // Run the shell jetour cmd
+        // Run the shell ppj_fvg4 cmd
         if (shellExecutor.runCommand("/bin/bash /opt/app/camera/bin/camera_test.sh -b 2 -s")) {
             // Sleep to simulate the script running
             DIAG_LOG_D << "run Command Success";

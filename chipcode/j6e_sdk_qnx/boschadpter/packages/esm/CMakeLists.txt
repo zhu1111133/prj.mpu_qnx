@@ -42,14 +42,7 @@ endif ()
 set(INSTALL_PATH ".")
 
 
-#if(${CUSTOMER_VARIANT} STREQUAL "jetour" )
-
 add_subdirectory(${ROOT_PROJECT_PATH}/system/esm esm)
-
-#elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-#add_subdirectory(${ROOT_PROJECT_PATH}/system/esm esm)
-
-#endif()
 
 #install(DIRECTORY ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/esm DESTINATION ${INSTALL_PATH}/opt/app/)
 install(FILES ${VRTE_ARCH_ROOT}/prebuild.cmake DESTINATION dummy_dir)

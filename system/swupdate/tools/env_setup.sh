@@ -51,50 +51,23 @@ check_path_exists() {
     fi
 }
 
-if [ "$CUSTOMER_NAME" = "jetour" ]; then
+if [ "$CUSTOMER_NAME" = "ppj_fvg4" ]; then
 
     
-	RB_CFG_PATH=${PROJ_CFG_ROOT}/customers/jetour_qnx/vrte_cfg/
+	RB_CFG_PATH=${PROJ_CFG_ROOT}/customers/ppj_fvg4/vrte_cfg/
     
-    if [ "$TARGET_OS" = "qnx" ]; then
-    
-        QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/
-        VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool_r2408_qnx8/
-        VRTE_ROOT=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_qnx
-        VRTE_SDK_PATH=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/
-        RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE
-        
-        export RB_VRTE_BUILD_HOME=$VRTE_SDK_PATH
-        # export RB_VRTE_6I_SDK_QNX8_HOME=${QNX_SDK_PATH}
-        export RB_VRTE_6I_SDK_QNX_HOME=${QNX_SDK_PATH}
-        # export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_FS1=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/
-        export RB_VRTE_6i_SDK_QNX_AARCH64_TARGET_FS1=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/
-        
-
-    else
-        VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool/
-        VRTE_ROOT=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_linux
-        VRTE_SDK_PATH=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/
-        RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE
-
-        export RB_VRTE_BUILD_HOME=$VRTE_SDK_PATH
-        export RB_VRTE_6I_SDK_LINUX_AARCH64_HOME=${QNX_SDK_PATH}
-        export RB_VRTE_6i_SDK_QNX_AARCH64_TARGET_FS1=${QNX_SDK_PATH}
-        export RB_VRTE_6i_SDK_LINUX_AARCH64_TARGET_FS1=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/
-        # export RB_VRTE_6i_SDKS=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/
-        export VRTEB_SDK_COMPILER_HOME1=${PROJ_CFG_ROOT}/chipcode/j6e_sdk/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin
-
-    fi
-    
-
-elif [ "$CUSTOMER_NAME" = "chery" ]; then
-    QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/driveos/qnx_sdp71/
-	RB_CFG_PATH=${PROJ_CFG_ROOT}/customers/Chery/vrte_cfg/
-
-elif [ "$CUSTOMER_NAME" = "zeeker" ]; then
     QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/
-	RB_CFG_PATH=${PROJ_CFG_ROOT}/customers/jetour_qnx/vrte_cfg/
-
+    VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool_r2408_qnx8/
+    VRTE_ROOT=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_qnx
+    VRTE_SDK_PATH=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/
+    RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE
+    
+    export RB_VRTE_BUILD_HOME=$VRTE_SDK_PATH
+    # export RB_VRTE_6I_SDK_QNX8_HOME=${QNX_SDK_PATH}
+    export RB_VRTE_6I_SDK_QNX_HOME=${QNX_SDK_PATH}
+    # export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_FS1=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/
+    export RB_VRTE_6i_SDK_QNX_AARCH64_TARGET_FS1=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/
+    
 else
     echo "Unsupported CUSTOMER_NAME: $CUSTOMER_NAME"
     exit 1

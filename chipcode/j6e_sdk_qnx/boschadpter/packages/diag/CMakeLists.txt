@@ -70,4 +70,4 @@ message(STATUS ">>>> HR_SDK_LIBS:                         ${HR_SDK_LIBS}")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/jetour diag_prj)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/ppj_fvg4 diag_prj)

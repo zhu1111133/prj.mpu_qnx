@@ -1,6 +1,6 @@
 from enum import Enum
 
-event_file_relative_path = "../../../jetour/EvM/Requirement/events_3.1.xlsx"
+event_file_relative_path = "../../../ppj_fvg4/EvM/Requirement/events_3.1.xlsx"
 baseline_sheet = "Overview"
 baseline_field = "Baseline Version"
 baseline = "current 3.1"
@@ -8,11 +8,11 @@ baseline = "current 3.1"
 cfg_json_path = "./cfg/"
 event_cfg_file_name = "event.json"
 
-code_path = "../../../jetour/EvM/Executable/inc/"
+code_path = "../../../ppj_fvg4/EvM/Executable/inc/"
 #hadl_path = "../../../../../com/vrte_r2408/interfaces/"
 #ASW_interface_file_path = hadl_path + "mwgw_event_interface.hadl"
 #BSW_interface_file_path = hadl_path + "Svi_EvM_Event.hadl"
-events_path = "../../../../../customers/jetour/vrte_cfg/j6e_single_machine/specific_interfaces/evm_types.hadl"
+events_path = "../../../../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/specific_interfaces/evm_types.hadl"
 ASW_evt_map_file_path = code_path + "eventConfig.h"
 BSW_evt_map_file_path = code_path + "eventConfig.h"
 debounce_file_path = code_path + "eventConfig.h"

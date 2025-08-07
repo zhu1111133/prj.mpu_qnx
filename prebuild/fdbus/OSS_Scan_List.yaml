@@ -21,7 +21,7 @@
 
 OSS_Scan_no_need:
     - CMakeLists.txt
-    - jetour/
+    - ppj_fvg4/
 
 
 

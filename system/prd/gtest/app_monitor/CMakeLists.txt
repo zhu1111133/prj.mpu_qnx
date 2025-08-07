@@ -30,7 +30,7 @@ set(WAVE3_SOURCE_DIR ${VRTE_DIR})
 # specify where fdbus is located
     message(STATUS "target system: ${TARGET}")
     # specify where fdbus is located
-    set(FDBUS_DIR ${WAVE3_SOURCE_DIR}/prebuild/fdbus/jetour/)
+    set(FDBUS_DIR ${WAVE3_SOURCE_DIR}/prebuild/fdbus/ppj_fvg4/)
     message(STATUS "FDBUS_DIR=${FDBUS_DIR}")
     set(VRTE_FDBUS_INCLUDE_DIRS
         ${FDBUS_DIR}/include/
