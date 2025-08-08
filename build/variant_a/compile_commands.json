@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/component_a",
+  "command": "/usr/bin/c++    -o CMakeFiles/variant_a.dir/src/variant_a.cpp.o -c /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_a/src/variant_a.cpp",
+  "file": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_a/src/variant_a.cpp",
+  "output": "unittest/example/variants/variant_a/component_a/CMakeFiles/variant_a.dir/src/variant_a.cpp.o"
+},
+{
+  "directory": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/component_a",
+  "command": "/usr/bin/c++  -I/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_a/include -isystem /home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/package/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/include  -o CMakeFiles/component_a_example.dir/test/variant_unittest.cpp.o -c /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_a/test/variant_unittest.cpp",
+  "file": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_a/test/variant_unittest.cpp",
+  "output": "unittest/example/variants/variant_a/component_a/CMakeFiles/component_a_example.dir/test/variant_unittest.cpp.o"
+},
+{
+  "directory": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/component_b",
+  "command": "/usr/bin/c++  -I/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_b/include -isystem /home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/package/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/include  -o CMakeFiles/component_b_example.dir/test/variant_unittest.cpp.o -c /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_b/test/variant_unittest.cpp",
+  "file": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_a/component_b/test/variant_unittest.cpp",
+  "output": "unittest/example/variants/variant_a/component_b/CMakeFiles/component_b_example.dir/test/variant_unittest.cpp.o"
+}
+]

@@ -1,0 +1,14 @@
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/CMakeFiles/test.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/CMakeFiles/edit_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/CMakeFiles/rebuild_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/CMakeFiles/test.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/CMakeFiles/edit_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/CMakeFiles/rebuild_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/CMakeFiles/test.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/CMakeFiles/edit_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/CMakeFiles/rebuild_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/component_c/CMakeFiles/variant_b.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/component_c/CMakeFiles/component_c_example.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/component_c/CMakeFiles/test.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/component_c/CMakeFiles/edit_cache.dir
+/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/unittest/example/variants/variant_b/component_c/CMakeFiles/rebuild_cache.dir

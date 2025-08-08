@@ -1,0 +1,37 @@
+{
+    "version": 3,
+    "vendor": {
+        "conan": {}
+    },
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 15,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "x86_64-linux-release",
+            "displayName": "'x86_64-linux-release' config",
+            "description": "'x86_64-linux-release' configure using 'Ninja' generator",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
+                "CMAKE_BUILD_TYPE": "Release"
+            },
+            "toolchainFile": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/conan_toolchain.cmake",
+            "binaryDir": "/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "x86_64-linux-release",
+            "configurePreset": "x86_64-linux-release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "x86_64-linux-release",
+            "configurePreset": "x86_64-linux-release"
+        }
+    ]
+}

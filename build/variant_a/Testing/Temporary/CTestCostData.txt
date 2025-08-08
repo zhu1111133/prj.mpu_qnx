@@ -1,0 +1,3 @@
+component_a_example 1 0.0939048
+component_b_example 1 0.0861851
+---

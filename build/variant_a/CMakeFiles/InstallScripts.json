@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/cmake_install.cmake",
+		"/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/cmake_install.cmake",
+		"/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/cmake_install.cmake",
+		"/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/component_a/cmake_install.cmake",
+		"/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/unittest/example/variants/variant_a/component_b/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

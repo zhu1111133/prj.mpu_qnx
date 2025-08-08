@@ -1,0 +1,2 @@
+/usr/bin/ar qc libvariant_a.a CMakeFiles/variant_a.dir/src/variant_a.cpp.o
+/usr/bin/ranlib libvariant_a.a

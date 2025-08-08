@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="9" failures="0" disabled="0" errors="0" time="0." timestamp="2025-08-08T16:57:31.116" name="AllTests">
+  <testsuite name="test_variant_b" tests="9" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2025-08-08T16:57:31.116">
+    <testcase name="test_case_1" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="34" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_2" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="40" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_3" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="46" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_4" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="52" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_5" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="58" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_6" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="64" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_7" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="70" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_8" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="76" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+    <testcase name="test_case_9" file="/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp" line="82" status="run" result="completed" time="0." timestamp="2025-08-08T16:57:31.116" classname="test_variant_b" />
+  </testsuite>
+</testsuites>

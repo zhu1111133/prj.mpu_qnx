@@ -1,0 +1,13 @@
+[general]
+variant_name = variant_b
+test_name = component_c_example
+build_folder = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b
+compile_commands = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/compile_commands.json
+test_executable = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/bin/component_c_example
+
+[sources]
+sources_under_test = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/src/variant_b.cpp
+test_sources = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/variants/variant_b/component_c/test/variant_unittest.cpp
+
+[reports]
+gtest_junit = /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/../test_output/component_c_example/component_c_example.xml

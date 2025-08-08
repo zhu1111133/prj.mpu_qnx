@@ -1,0 +1,42 @@
+[settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.cppstd=14
+    compiler.libcxx=libstdc++11
+    compiler.version=8.4
+    os=Linux
+
+[requires]
+    googletest_baremetal/1.14.0-gtb1.0.3@swq/release:a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f
+    sofa_quality/0.0.2@sofa/testing:ce471e962abee8269323c481ec2dba277b87fc3b
+
+[options]
+    buildVariant=variant_b
+    coverage=False
+    unittest=True
+
+[full_settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.cppstd=14
+    compiler.libcxx=libstdc++11
+    compiler.version=8.4
+    os=Linux
+
+[full_requires]
+    googletest_baremetal/1.14.0-gtb1.0.3@swq/release:a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f
+    sofa_quality/0.0.2@sofa/testing:ce471e962abee8269323c481ec2dba277b87fc3b
+
+[full_options]
+    buildVariant=variant_b
+    coverage=False
+    unittest=True
+    googletest_baremetal:baremetal=None
+
+[recipe_hash]
+
+
+[env]
+

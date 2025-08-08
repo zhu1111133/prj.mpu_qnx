@@ -1,0 +1,58 @@
+Start testing: Aug 08 16:57 +07
+----------------------------------------------------------
+1/2 Testing: component_a_example
+1/2 Test: component_a_example
+Command: "/home/tao6hc/.local/lib/python3.10/site-packages/cmake/data/bin/cmake" "-Dexecutable=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/bin/component_a_example" "-Dtestname=" "-DgtestXmlDir=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/../test_output/component_a_example/component_a_example.xml" "-P" "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b/cmake/../configs/gtest/unittestrunner.cmake"
+Directory: /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a
+"component_a_example" start time: Aug 08 16:57 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/build/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/gtest/googletest/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from test_component_a
+[ RUN      ] test_component_a.sayHello
+[       OK ] test_component_a.sayHello (0 ms)
+[----------] 1 test from test_component_a (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"component_a_example" end time: Aug 08 16:57 +07
+"component_a_example" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: component_b_example
+2/2 Test: component_b_example
+Command: "/home/tao6hc/.local/lib/python3.10/site-packages/cmake/data/bin/cmake" "-Dexecutable=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/bin/component_b_example" "-Dtestname=" "-DgtestXmlDir=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a/../test_output/component_b_example/component_b_example.xml" "-P" "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b/cmake/../configs/gtest/unittestrunner.cmake"
+Directory: /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_a
+"component_b_example" start time: Aug 08 16:57 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/build/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/gtest/googletest/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from test_component_b
+[ RUN      ] test_component_b.sayHello
+[       OK ] test_component_b.sayHello (0 ms)
+[----------] 1 test from test_component_b (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"component_b_example" end time: Aug 08 16:57 +07
+"component_b_example" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 08 16:57 +07
+
+GTEST_GENERIC =   0.18 sec*proc
+

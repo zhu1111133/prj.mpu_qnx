@@ -1,0 +1,36 @@
+{
+ "graph_lock": {
+  "nodes": {
+   "0": {
+    "ref": "mpc4_mpu/None",
+    "options": "buildVariant=variant_b\ncoverage=False\nunittest=True\ngoogletest_baremetal:baremetal=None",
+    "requires": [
+     "1"
+    ],
+    "path": "../conanfile.py",
+    "context": "host"
+   },
+   "1": {
+    "ref": "sofa_quality/0.0.2@sofa/testing#79c6f79d4b9d241207eabda6ce8c1db6",
+    "options": "googletest_baremetal:baremetal=None",
+    "package_id": "ce471e962abee8269323c481ec2dba277b87fc3b",
+    "prev": "5bdbe8cc2fda594d82eaa799a83fe40c",
+    "requires": [
+     "2"
+    ],
+    "context": "host"
+   },
+   "2": {
+    "ref": "googletest_baremetal/1.14.0-gtb1.0.3@swq/release#b185ac8f858148bbea18122db6cfa022",
+    "options": "baremetal=None",
+    "package_id": "a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f",
+    "prev": "ef2eb072294468616f2571b766288105",
+    "context": "host"
+   }
+  },
+  "revisions_enabled": true
+ },
+ "version": "0.4",
+ "profile_host": "[settings]\narch=x86_64\nbuild_type=Release\ncompiler=gcc\ncompiler.cppstd=14\ncompiler.libcxx=libstdc++11\ncompiler.version=8.4\nos=Linux\n[options]\nbuildVariant=variant_b\nunittest=True\n[build_requires]\n[env]\n[conf]\ntools.cmake.cmaketoolchain:generator=Ninja\ntools.cmake.cmake_layout:build_folder_vars=['settings.arch', 'settings.os']\ntools.build:compiler_executables={'c': 'gcc-8', 'cpp': 'g++-8'}\ntools.cmake.cmaketoolchain:user_toolchain=['/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/unittest/example/gcc-linux-x86_64-toolchain-example.cmake']\n",
+ "profile_build": "[settings]\narch=x86_64\nbuild_type=Release\ncompiler=gcc\ncompiler.cppstd=14\ncompiler.libcxx=libstdc++11\ncompiler.version=8.4\nos=Linux\n[options]\n[build_requires]\n[env]\n[conf]\ntools.cmake.cmaketoolchain:generator=Ninja\ntools.cmake.cmake_layout:build_folder_vars=['settings.arch', 'settings.os']\ntools.build:compiler_executables={'c': 'gcc-8', 'cpp': 'g++-8'}\n"
+}

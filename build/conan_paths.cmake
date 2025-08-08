@@ -1,0 +1,6 @@
+set(CONAN_SOFA_QUALITY_ROOT "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b")
+set(CONAN_GOOGLETEST_BAREMETAL_ROOT "/home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/package/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f")
+set(CMAKE_MODULE_PATH "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b/"
+			"/home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/package/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/lib/cmake/GTest" ${CONAN_SOFA_QUALITY_ROOT} ${CONAN_GOOGLETEST_BAREMETAL_ROOT} ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_LIST_DIR})
+set(CMAKE_PREFIX_PATH "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b/"
+			"/home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/package/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/lib/cmake/GTest" ${CONAN_SOFA_QUALITY_ROOT} ${CONAN_GOOGLETEST_BAREMETAL_ROOT} ${CMAKE_PREFIX_PATH} ${CMAKE_CURRENT_LIST_DIR})

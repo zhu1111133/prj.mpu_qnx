@@ -1,0 +1,48 @@
+Start testing: Aug 08 16:57 +07
+----------------------------------------------------------
+1/1 Testing: component_c_example
+1/1 Test: component_c_example
+Command: "/home/tao6hc/.local/lib/python3.10/site-packages/cmake/data/bin/cmake" "-Dexecutable=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/bin/component_c_example" "-Dtestname=" "-DgtestXmlDir=/home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b/../test_output/component_c_example/component_c_example.xml" "-P" "/home/tao6hc/.conan/data/sofa_quality/0.0.2/sofa/testing/package/ce471e962abee8269323c481ec2dba277b87fc3b/cmake/../configs/gtest/unittestrunner.cmake"
+Directory: /home/tao6hc/git_repo/mpc4/prj.mpu_qnx/build/variant_b
+"component_c_example" start time: Aug 08 16:57 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/tao6hc/.conan/data/googletest_baremetal/1.14.0-gtb1.0.3/swq/release/build/a2e91e8f4107d2e8b8d3a3f00b7741ca248ad40f/gtest/googletest/src/gtest_main.cc
+[==========] Running 9 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 9 tests from test_variant_b
+[ RUN      ] test_variant_b.test_case_1
+[       OK ] test_variant_b.test_case_1 (0 ms)
+[ RUN      ] test_variant_b.test_case_2
+[       OK ] test_variant_b.test_case_2 (0 ms)
+[ RUN      ] test_variant_b.test_case_3
+[       OK ] test_variant_b.test_case_3 (0 ms)
+[ RUN      ] test_variant_b.test_case_4
+[       OK ] test_variant_b.test_case_4 (0 ms)
+[ RUN      ] test_variant_b.test_case_5
+[       OK ] test_variant_b.test_case_5 (0 ms)
+[ RUN      ] test_variant_b.test_case_6
+[       OK ] test_variant_b.test_case_6 (0 ms)
+[ RUN      ] test_variant_b.test_case_7
+[       OK ] test_variant_b.test_case_7 (0 ms)
+[ RUN      ] test_variant_b.test_case_8
+[       OK ] test_variant_b.test_case_8 (0 ms)
+[ RUN      ] test_variant_b.test_case_9
+[       OK ] test_variant_b.test_case_9 (0 ms)
+[----------] 9 tests from test_variant_b (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 9 tests.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"component_c_example" end time: Aug 08 16:57 +07
+"component_c_example" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 08 16:57 +07
+
+GTEST_GENERIC =   0.03 sec*proc
+

@@ -1,0 +1,26 @@
+{
+ "options": [
+  [
+   "buildVariant",
+   "variant_b"
+  ],
+  [
+   "coverage",
+   "False"
+  ],
+  [
+   "unittest",
+   "True"
+  ],
+  [
+   "googletest_baremetal:baremetal",
+   "None"
+  ]
+ ],
+ "root": {
+  "name": "mpc4_mpu",
+  "version": null,
+  "user": null,
+  "channel": null
+ }
+}
