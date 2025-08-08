@@ -4,19 +4,9 @@ initialize_parameters()
     LIST=false
     BUILD_TYPE="debug"
     CUSTOMER="ppj_fvg4"
-    HARDWARE_TYPE="A0"
-    SCENARIO_TYPE="standard"
     MODULE_TYPE="all"
     TARGET_ARCHITECTURE="aarch64"
-    BUILD_HR_OTAPKG=false
-    BUILD_DISK_IMG=false
     BUILD_MODULES_ONLY=false
-    PART_BUILD_WITH_KMS_KEYS_IN="n"
-    BUILD_RECOVERY_IMG=true
-    BUILD_UFS_IMG=false
-    BUILD_WITH_DOCKER=true
-    BUILD_APPSDK_TAR=false
-    QTD_STATUS="diable"
 }
 
 init_early_variables()
@@ -30,16 +20,9 @@ print_early_parameters()
     echo "========================== Parameters =========================="
     echo "BUILD_TYPE    = $BUILD_TYPE"
     echo "CUSTOMER      = $CUSTOMER"
-    echo "HARDWARE_TYPE = $HARDWARE_TYPE"
-    echo "SCENARIO_TYPE = $SCENARIO_TYPE"
     echo "MODULE_TYPE   = $MODULE_TYPE"
     echo "TARGET        = $TARGET_ARCHITECTURE"
-    echo "BUILD_HR_OTAPKG    = $BUILD_HR_OTAPKG"
-    echo "BUILD_DISK_IMG     = $BUILD_DISK_IMG"
     echo "BUILD_MODULES_ONLY = $BUILD_MODULES_ONLY"
-    echo "PART_BUILD_WITH_KMS_KEYS = $PART_BUILD_WITH_KMS_KEYS_IN"
-    echo "QTD_STATUS = $QTD_STATUS"
-    echo "BUILD_APPSDK_TAR = $BUILD_APPSDK_TAR"
     echo "================================================================"
 }
 

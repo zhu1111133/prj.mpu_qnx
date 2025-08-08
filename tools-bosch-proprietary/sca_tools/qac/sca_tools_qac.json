@@ -112,7 +112,7 @@
     "acore_ppj_fvg4_D01_debug_A0_standard": {
         "QAC_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/qac_output/acore_ppj_fvg4_D01_debug_A0_standard",
         "SYNC_TYPE": "MONITOR",
-        "SYNC_BUILD_COMMAND": "./build.sh -P jetppj_fvg4our -v D01 -t debug -b A0 -m all -s standard -M -H",
+        "SYNC_BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -m all -M",
         "COMPILER_LIST": [
             "config/cct/C_GNU_12.2_GCC_aarch64-none-linux-gnu_x64_201710.cct",
             "config/cct/CPP_GNU_12.2_GCC_aarch64-none-linux-gnu_x64_201703.cct"
@@ -134,7 +134,7 @@
     "acore_ppj_fvg4_D01_debug_A0_qnx_standard": {
         "QAC_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/qac_output/acore_ppj_fvg4_D01_debug_A0_qnx_standard",
         "SYNC_TYPE": "MONITOR",
-        "SYNC_BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -b A0 -m all -s standard -H",
+        "SYNC_BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -m all",
         "COMPILER_LIST": [
             "config/cct/C_GNU_12.2_QNX_aarch64le_x64_201710.cct",
             "config/cct/CPP_GNU_12.2_QNX_aarch64le_x64_201703.cct"

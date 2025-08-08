@@ -12,26 +12,14 @@ initialize_parameters
 
 
 print_usage () {
-    echo -en "BUild Linux/QNX image or application\n"
+    echo -en "Build QNX image or application\n"
     echo -en "Use -c to delete the build folder\n"
     echo -en "Use -t to define the build type. debug/release (default: debug)\n"
     echo -en "Use -P to define the vendor. ppj_fvg4\n"
-    echo -en "Use -v to define the vehicle variant which you want to build. D01/D02 (default: D01)\n"
-    echo -en "Use -b to define the hardware type. A0/B0 release (default: A0)\n"
-    echo -en "Use -s to define the scenario type. standard/dv/pv/pmt/demo/getk release (default: standard)\n"
     echo -en "Use -m to define the build module.  all means overall build (default: all)\n"
     echo -en "Use -a to define the target architecture. aarch64/x86_64 (defalt: aarch64)\n"
-    echo -en "Use -O to define whether build OTA package\n"
-    echo -en "Use -D to define whether build disk image\n"
-    echo -en "Use -R to define whether build recovery image\n"
-    echo -en "Use -U to define whether build ufs image\n"
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
-    echo -en "Use -F to defile whether build firmware image"
-    echo -en "Use -p to define the pincode of smartcard.\n"
-    echo -en "Use -H to define whether build on host(without docker) environment.\n"
-    echo -en "Use -Q to define whether enable/disable QTD (default:disable)\n"
-    echo -en "Use -A to build appsdk.7z\n"
 }
 
 post_build()
@@ -41,20 +29,6 @@ post_build()
 
     cp "${PRODUCT_IMAGE_DIR}/${FILE_NAME}" "${PRODUCT_IMAGE_DIR}/ota_tools/gpt.json"
 
-    if [ "$BUILD_FIRMWARE" = true ]; then
-         
-         echo "BUILD_FIRMWARE is  true, do firmware update."
-         ESM_CUSTOMER=${RB_CUSTOMER_NAME}
-         SWITCH_BIN_PATH=$(echo "${ESM_CUSTOMER}" | tr '[:upper:]' '[:lower:]')
-         SWITCH_FIRMWARE_DIR=" ${ROOT_PATH}/3rdparty/firmware/eth_switch/${SWITCH_BIN_PATH}/release"
-         echo "SWITCH_FIRMWARE_DIR: ${SWITCH_FIRMWARE_DIR}"
-        echo "qnx"
-        cd ${ROOT_PATH}/tools_qnx/package_generate
-        ./update_backupfs.sh -I ${PRODUCT_IMAGE_DIR} -E ${SWITCH_FIRMWARE_DIR} -T ${ROOT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
-    else
-        echo "BUILD_FIRMWARE is not true, skipping firmware update."
-        exit 0
-    fi
 }
 
 function buildinfo(){
@@ -64,30 +38,17 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_MODE "${BUILD_MODE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
-   ./tools-bosch-shared/buildinfo/buildinfo.sh add HARDWARE_TYPE "${HARDWARE_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add RCORE_VERSION "${buildinfo_mcu}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add RCORE_TAG "${buildtag_mcu}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER "${VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add SYSTEM_SUPPLIER_IDENTIFIER "${SYSTEM_SUPPLIER_IDENTIFIER}"
-   
-    if [ -n "${PART_BUILD_WITH_KMS_KEYS_IN}" ] && [ "${PART_BUILD_WITH_KMS_KEYS_IN}" = "y" ]; then
-      ./tools-bosch-shared/buildinfo/buildinfo.sh add PART_BUILD_WITH_KMS_KEYS "TRUE"
-      else
-      ./tools-bosch-shared/buildinfo/buildinfo.sh add PART_BUILD_WITH_KMS_KEYS "FALSE"
-    fi
-
-    if [ -n "${QTD_STATUS}" ] && [ "${QTD_STATUS}" = "enable" ]; then
-      ./tools-bosch-shared/buildinfo/buildinfo.sh add QTD_ENABLE "yes"
-    else
-      ./tools-bosch-shared/buildinfo/buildinfo.sh add QTD_ENABLE "no"
-    fi
 }
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:b:s:m:a:Q:AhclODMFRUHp: OPT
+while getopts :t:P:m:a:hclM: OPT
 do
     case $OPT in
         h)
@@ -106,48 +67,15 @@ do
         P)
             CUSTOMER=$OPTARG
             ;;
-        b)
-            HARDWARE_TYPE=$OPTARG
-            ;;
-        s)
-            SCENARIO_TYPE=$OPTARG
-            ;;
         m)
             MODULE_TYPE=$OPTARG
             ;;
         a)
             TARGET_ARCHITECTURE=$OPTARG
             ;;
-        O)
-            BUILD_HR_OTAPKG=true
-            ;;
-        D)
-            BUILD_DISK_IMG=true
-            ;;
         M)
             BUILD_MODULES_ONLY=true
             ;;
-        F)
-            BUILD_FIRMWARE=true
-            ;;
-        R)
-            BUILD_RECOVERY_IMG=true
-            ;;
-        U)
-            BUILD_UFS_IMG=true
-            ;;
-        p)
-            PART_BUILD_WITH_KMS_KEYS_IN="y"
-            ;;
-        H)
-            BUILD_WITH_DOCKER=false
-            ;;
-        Q)
-            QTD_STATUS=$OPTARG
-            ;;
-        A)
-            BUILD_APPSDK_TAR=true
-        ;;
         ?)
             echo "ERROR: unknown parameter \"$OPT\""
             exit 1

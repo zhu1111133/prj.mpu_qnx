@@ -67,7 +67,7 @@
     ],
     "acore_ppj_fvg4_D01_debug_A0_standard": {
         "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_ppj_fvg4_D01_debug_A0_standard",
-        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -v D01 -t debug -b A0 -m all -s standard -M -H",
+        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -m all -M",
         "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
         "COMPILER_LIST": [
             "--compiler gcc --comptype gcc --template"
@@ -75,7 +75,7 @@
     },
     "acore_ppj_fvg4_D01_debug_A0_qnx_standard": {
         "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_ppj_fvg4_D01_debug_A0_qnx_standard",
-        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -b A0 -m all -s standard -H",
+        "BUILD_COMMAND": "./build.sh -P ppj_fvg4 -t debug -m all",
         "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
         "COMPILER_LIST": [
             "--compiler qcc --comptype qnxcc --template"
