@@ -1,0 +1,45 @@
+menu "camera"
+
+config HB_PKG_CAMERA
+    depends on HB_COMP_VRTES
+    # select HB_PKG_LIBDRM
+    select HB_PKG_LIBHBMEM
+    # select HB_PKG_LIBGLM
+    select HB_PKG_LIBGPU
+    # select HB_PKG_LIBWAYLAND
+    # select HB_PKG_WAYLAND_PROTOCOLS_DEV
+    select HB_PKG_LIBDISP
+    select HB_PKG_LIBVIO
+    bool "Build package camera"
+    default y
+
+config HB_PKG_CAMERA_USE_REMOTE
+    depends on HB_PKG_CAMERAAPP
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_CAMERA_VERSION
+    depends on HB_PKG_CAMERA
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_CAMERA_DEV_DEB
+    depends on HB_PKG_CAMERA && !HB_PKG_CAMERA_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_CAMERA_RUNTIME_DEB
+    depends on HB_PKG_CAMERA && !HB_PKG_CAMERA_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_CAMERA_SRC_TAR
+    depends on HB_PKG_CAMERA && !HB_PKG_CAMERA_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_CAMERA_PATH
+    depends on HB_PKG_CAMERA && !HB_PKG_CAMERA_USE_REMOTE
+    string "Path to package camera test application"
+    default "boschadpter/packages/camera"
+
+endmenu
