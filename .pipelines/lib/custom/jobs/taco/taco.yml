@@ -1,0 +1,118 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  # @param variant - Name of the variant to test
+  - name: variant
+    type: string
+  # @param test_plan - Path of the test plan to use
+  - name: test_plan
+    type: string
+    default: "None"
+  # @param test_suite - Path of the test suite dir to use
+  - name: test_suite
+    type: string
+    default: "None"
+  # @param gtest_check - Boolean if gTest should be executed
+  - name: gtest_check
+    type: boolean
+    default: false
+  # @param fast_check - Boolean if FAST should be executed
+  - name: fast_check
+    type: boolean
+    default: false
+  # @param fast_node - Node to use for the FAST test
+  - name: fast_node
+    type: string
+    default: "None"
+  # @param: filter - Filter to use for the test plan
+  - name: filter
+    type: object
+    default: {}
+  # @param publish_needs - Boolean if the needs should be published to kafka
+  - name: publish_needs
+    type: boolean
+    default: false
+  # @param pool_name - Name of the pool to use for the job
+  - name: pool_name
+    type: string
+
+
+steps:
+  # Setup environment for Kafka
+  - template: ./setup_env_kafka.yml
+    parameters:
+      origin: taco
+      pool_name: ${{ parameters.pool_name }}
+
+  - template: ../docs/build.yml
+    parameters:
+      publish_needs: ${{ parameters.publish_needs }}
+      pool_name: ${{ parameters.pool_name }}
+
+  # Run gTest
+  - ${{ if eq(parameters.gtest_check, true) }}:
+      - bash: |
+          set -eo pipefail
+          export CONAN_HOME=${HOME}/.conan2
+          mkdir -p ${CONAN_HOME}
+          mkdir -p $(CCACHE_DIR)
+          mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+          echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+          echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+          echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
+          CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+        displayName: Setup Conan
+
+      - bash: |
+          set -eo pipefail
+          ./tools/taco_mpc4/examples/variant_example/build.sh example
+        displayName: Build example variant
+
+      - bash: |
+          set -exo pipefail
+          PYTHONUNBUFFERED=1
+
+          # Export kafka file
+          export KAFKA_FILE=$(codey_kafka_file)
+
+          # Run taco
+          tools/taco_mpc4/src/taco_mpc4/scripts/taco.sh gtest \
+            --variant ${{ parameters.variant }} \
+            --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
+            --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
+            --filter-values "$(echo '${{ convertToJson(parameters.filter) }}' | jq '.' -c)" \
+            --preset ut_gcc_example_Release
+        displayName: Run Taco gTest for ${{ parameters.variant }}
+        env:
+          TACO_GIT_BRANCH: $(source_branch)
+          TACO_GIT_COMMIT: $(source_commit)
+          TACO_RELEASE_CONTEXT: $(source_branch)
+
+  # Run FAST
+  - ${{ if eq(parameters.fast_check, true) }}:
+      - bash: |
+          set -exo pipefail
+          PYTHONUNBUFFERED=1
+
+          # Export needed variables
+          export KAFKA_FILE=$(codey_kafka_file)
+
+          # Run taco
+          tools/taco_mpc4/src/taco_mpc4/scripts/taco.sh fast \
+            --variant ${{ parameters.variant }} \
+            --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
+            --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
+            --filter-values "$(echo '${{ convertToJson(parameters.filter) }}' | jq '.' -c)" \
+            --node ${{ parameters.fast_node }}
+        displayName: Run Taco FAST for ${{ parameters.variant }}
+        env:
+          JENKINS_USERNAME: $(technical-user-name)
+          JENKINS_PASSWORD: $(technical-user-token-jenkins)
+          TACO_GIT_BRANCH: $(source_branch)
+          TACO_GIT_COMMIT: $(source_commit)
+          TACO_RELEASE_CONTEXT: $(source_branch)

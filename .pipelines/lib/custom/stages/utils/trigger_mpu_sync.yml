@@ -1,0 +1,84 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2009, 2018 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  - name: VARIANTS
+    type: object
+
+  - name: project_target
+    type: string
+    default: 'mpc4-bsw'
+
+  - name: pipeline_id
+    type: string
+    default: '19'
+
+  - name: azure_folder_path
+    type: string
+    default: 'mpu'
+
+stages:
+  - stage: trigger_mpu_sync_pipeline
+    displayName: MPU sync trigger
+    dependsOn:
+    - ${{ each variant in parameters.VARIANTS }}:
+      - build_${{ variant.name }}
+      - sca_full_${{ variant.name }}
+      - sca_baseline_${{ variant.name }}
+      - unittests_${{ variant.name }}
+      - coverage_${{ variant.name }}
+      - doxygen_${{ variant.name }}
+    condition: succeeded()
+    variables:
+      - template: ../../../../vars/global_variables.yml
+    jobs:
+      - job:
+        pool:
+          name: vmss-ubuntu-mpc4fw-small
+        workspace:
+          clean: all
+        container: default_image
+
+        steps:
+          - script: |
+              echo "Installing AzureCLI azure-devops extension."
+              az extension add --name azure-devops
+
+              # az login
+              echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
+            displayName: Instal AzureCLI azure-devops extension
+
+          - script: |
+              echo "Trigger mpu pipeline using AzureCLI"
+              az pipelines run \
+                --project ${{ parameters.project_target }} \
+                --id ${{ parameters.pipeline_id }} \
+                --branch refs/heads/develop \
+                --folder-path ${{ parameters.azure_folder_path }}
+            displayName: Trigger mpu pipeline using AzureCLI

@@ -17,6 +17,7 @@ project (Exe_rbMT VERSION 0.1)
 #SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -ggdb -Wall -O0")
 
 set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/rbmt_ipcfhal_config.json)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 ################################################################################
 ## Extract Git SHA

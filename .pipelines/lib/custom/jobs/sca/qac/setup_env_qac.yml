@@ -1,0 +1,39 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+parameters:
+- name: VARIANT
+  type: object
+
+steps:
+  - template: ../../build/setup_env_build.yml
+
+  - bash: |
+      set -eo pipefail
+      echo "##vso[task.setvariable variable=ARTIFACTORY_CREDS_USR]$(technical-user-name-artifactory-02)"
+      echo "##vso[task.setvariable variable=ARTIFACTORY_CREDS_PSW]$(technical-user-token-bdc-artifactory-02)"
+    displayName: Set up artifactory Credentials to upload/download baseline
+
+  # cmake only need to be called with target vInfo(for both app and sbl)/scom(only for app)
+  # to generate source file for these 2 targets
+  # Some module include header and source files from these targets,
+  # Helix need these generated source files exists to analyze
+
+  - bash: |
+      set -exo pipefail
+      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
+      cmake --preset ${{ parameters.VARIANT.name }}
+      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo scom
+    displayName: Generate input for Helix QAC from build
+    condition: contains('${{ parameters.VARIANT.name }}', '_app')
+
+  - bash: |
+      set -exo pipefail
+      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
+      cmake --preset ${{ parameters.VARIANT.name }}
+      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo
+    displayName: Generate input for Helix QAC from build
+    condition: contains('${{ parameters.VARIANT.name }}', '_sbl')

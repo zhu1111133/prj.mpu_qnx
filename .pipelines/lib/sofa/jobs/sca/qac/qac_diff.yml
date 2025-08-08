@@ -1,0 +1,94 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
+- name: QAC_VARIANT
+  type: string
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+
+
+steps:
+
+
+- ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
+  - template: ${{ parameters.VARIANT.qac.setup_env }}
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
+
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+
+
+- bash: |
+    set -exo pipefail
+    echo Helix QAC diff check for ${{ parameters.QAC_VARIANT }}
+    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+      QAC_TARGETBRANCH=develop
+    else
+      QAC_TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+    fi
+
+    if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+    # changes in submodules are excluded from diff comparison. Hence excluding any recursive submodules form being fetched
+      git fetch origin $QAC_TARGETBRANCH --unshallow --no-recurse-submodules
+    else
+      git fetch origin $QAC_TARGETBRANCH --no-recurse-submodules
+    fi
+    source /opt/python/sofa-cli/bin/activate
+    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$QAC_TARGETBRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+  displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
+  continueOnError: true
+
+- task: CopyFiles@2
+  displayName: 'Copy sca_tools to artifact staging'
+  inputs:
+    SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.QAC_VARIANT }}_diff/qac'
+    Contents: |
+      sca_tools/**
+    TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
+    OverWrite: true
+    flattenFolders: false
+
+- task: ArchiveFiles@2
+  displayName: 'Archive sca_tools'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/sca_tools'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.QAC_VARIANT }}/sca_tools.zip'
+    replaceExistingArchive: true
+
+- template: ../../utils/publish_artifacts.yml
+  parameters:
+    artifact_name: qac_diff_${{parameters.QAC_VARIANT}}
+    path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    publish_on_fail: true
