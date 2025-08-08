@@ -1,16 +1,10 @@
 add_library(variant_b src/variant_b.cpp)
 
-add_gtest(
-    NAME component_c_example
-    TEST_SOURCES
-        ${CMAKE_CURRENT_LIST_DIR}/test/variant_unittest.cpp
-    SOURCES_UNDER_TEST
-        ${CMAKE_CURRENT_LIST_DIR}/src/variant_b.cpp
-    INCLUDE_DIRS
-        ${CMAKE_CURRENT_LIST_DIR}/include
-    LIBRARIES
-        variant_b
-        GTest::gtest
-        GTest::gtest_main
-    BUILD_ONLY OFF
-)
+add_executable(component_c ${CMAKE_CURRENT_SOURCE_DIR}/test/variant_unittest.cpp)
+
+target_link_libraries(component_c PRIVATE
+    variant_b
+    GTest::gtest
+    GTest::gtest_main)
+
+include(${SCRIPTS_ROOT_DIR}/gTest/google_test.cmake)

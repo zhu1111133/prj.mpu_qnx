@@ -34,11 +34,7 @@ class Mpc4MpuConan(ConanFile):
                     
     def requirements(self):
         if self.options.unittest == "True" or self.options.coverage == "True":
-            self.requires("sofa_quality/0.0.2@sofa/testing")
-            
-    def imports(self):
-        if self.options.unittest == "True" or self.options.coverage == "True":
-            self.copy("configs/*", root_package="sofa_quality", folder=True)
+            self.requires("googletest_baremetal/1.14.0-gtb1.0.3@swq/release")
 
     def generate(self):
         tc = CMakeToolchain(self)

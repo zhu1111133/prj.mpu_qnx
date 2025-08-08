@@ -10,7 +10,7 @@ fi
 
 profiles=("ut_gcc_variant_a_Release", "ut_gcc_variant_b_Release")
 
-for profile in "${variants[@]}"; do
+for profile in "${profiles[@]}"; do
     conan install $PRJ_DIR -if $PRJ_DIR/build -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile -c tools.cmake.cmaketoolchain:user_toolchain="['$PRJ_DIR/unittest/example/gcc-linux-x86_64-toolchain-example.cmake']"
 done
 
