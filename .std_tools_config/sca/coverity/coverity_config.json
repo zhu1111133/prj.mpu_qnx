@@ -22,7 +22,7 @@
   "WEBAPI_PROJECT_NAME": "MPC4.prj.mpu_qnx",
   "WEBAPI_URL": "https://abt-coverity1.de.bosch.com:8443/",
   "jetour_qnx": {
-      "COMPILE_COMMANDS_JSON": "./chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages/dvdiag/_build_qnx8_aarch64/compile_commands.json",
+      "COMPILE_COMMANDS_JSON": "./build/jetour_qnx/compile_commands_combined.json",
       "USE_COMPILE_COMMANDS_JSON": "true",
       "COMPILER_LIST": [
         "--compiler qcc --comptype qnxcc --template"
