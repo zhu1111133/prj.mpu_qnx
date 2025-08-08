@@ -19,7 +19,7 @@ latest_tag=tools.get_env("LATEST_GIT_TAG")
 
 class J6ESDKConanfile(ConanFile):
     name = "J6ESDK"
-    version = "FVG4_2507.2.0_SW1.1.0_noCamSys8" # latest_tag # if needed or no tag available, this can be set also manually
+    version = "12.3.0_noCamSys4" # latest_tag # if needed or no tag available, this can be set also manually
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
@@ -83,7 +83,9 @@ class J6ESDKConanfile(ConanFile):
             "cjson",
             "gdcbin",
             "hbipcfhal",
-            "jsoncpp"
+            "jsoncpp",
+            "epoll",
+            "eventfd",
         ]
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
