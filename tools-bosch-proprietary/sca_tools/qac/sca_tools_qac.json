@@ -142,9 +142,9 @@
         "QAC_COMPILER_EXTRA_OPTIONS": [
             {
                 "system": [
-                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1",
-                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include",
-                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include",
+                    "-si chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1",
+                    "-si chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include",
+                    "-si chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include",
                     "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include",
                     "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/exec",
                     "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/phm",

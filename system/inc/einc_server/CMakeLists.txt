@@ -138,7 +138,7 @@ if (DEFINED ENV{HR_TARGET_VENDOR})
 
     target_include_directories(${PROJECT_NAME}
         PRIVATE
-            ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/include
+            ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/hbre/libfusa/diaglib/include
     )
     else()
     message("OUTPUT_DIR ENV is $ENV{OUTPUT_DIR}")

@@ -6,7 +6,7 @@
 * "HOST": "x64",
 * "TARGET": "aarch64le",
 * "SOURCE_LANGUAGE": "C++",
-* "COMPILER_CMD": "chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/q++",
+* "COMPILER_CMD": "chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/q++",
 * "COMPILER_ADDITIONAL_ARGS" : ["-Vgcc_ntoaarch64le_cxx","-fno-common","-O1","-fno-aggressive-loop-optimizations","-g","-std=c++17","-Wall","-Wextra","-Wconversion","-Wuninitialized","-Wstrict-aliasing","-Wcast-align","-Wundef","-pedantic","-Wno-error=maybe-uninitialized","-Wno-error=deprecated-declarations","-Wconversion","-Wl,-z,defs","-O2"],
 * "ADDITIONAL_INCLUDES": "DATA/CPP_GNU_12.2_QNX_aarch64le_x64_201703/Stub",
 * "INCLUDE_LIST" : [

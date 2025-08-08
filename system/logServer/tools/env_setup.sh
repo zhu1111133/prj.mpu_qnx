@@ -57,7 +57,7 @@ if [ "$CUSTOMER_NAME" = "ppj_fvg4" ]; then
 	RB_CFG_PATH=${PROJ_CFG_ROOT}/customers/ppj_fvg4/vrte_cfg/
     
     
-    QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/
+    QNX_SDK_PATH=${PROJ_CFG_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/
     VRTE_TOOLS_PATH=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_tool_r2408_qnx8/
     VRTE_ROOT=${PROJ_CFG_ROOT}/autosar_adaptive/vrte_qnx
     VRTE_SDK_PATH=${VRTE_ROOT}/prebuilds/$TARGET_ARCHITECTURE/sdk/

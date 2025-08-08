@@ -2,9 +2,9 @@ set(VENDOR_INTERFACE horizon_3rdparty)
 add_library(${VENDOR_INTERFACE} INTERFACE)
 
 if ("${TARGET}" STREQUAL "QNX")
-    set(QNX_LIB_DIR ${PROJECT_ROOT}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib CACHE STRING "qnx lib path")
-    set(HR_LIB_DIR ${PROJECT_ROOT}/chipcode/j6e_sdk_qnx/install/aarch64le/ CACHE STRING "HR lib path")
-    set(HR_INC_DIR ${PROJECT_ROOT}/chipcode/j6e_sdk_qnx/install/usr/include CACHE STRING "HR include path")
+    set(QNX_LIB_DIR ${PROJECT_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib CACHE STRING "qnx lib path")
+    set(HR_LIB_DIR ${PROJECT_ROOT}/chipcode/j6b_sdk/install/aarch64le/ CACHE STRING "HR lib path")
+    set(HR_INC_DIR ${PROJECT_ROOT}/chipcode/j6b_sdk/install/usr/include CACHE STRING "HR include path")
 
     target_link_directories(${VENDOR_INTERFACE} INTERFACE
                             ${HR_LIB_DIR}/lib

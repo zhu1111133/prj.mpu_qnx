@@ -2,7 +2,7 @@ set(CMAKE_SYSTEM_NAME QNX)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 
 get_filename_component(CURRENT_DIR ${CMAKE_CURRENT_SOURCE_DIR} REALPATH)
-set(TOOLCHAIN_PREFIX ${CURRENT_DIR}/../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-)
+set(TOOLCHAIN_PREFIX ${CURRENT_DIR}/../../chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-)
 if(EXISTS "${TOOLCHAIN_PREFIX}")
     message(STATUS "Toolchain path exists: ${TOOLCHAIN_PREFIX}")
 else()

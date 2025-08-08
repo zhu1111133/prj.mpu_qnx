@@ -15,11 +15,11 @@ echo ROOT_DIR=${ROOT_DIR}
 export BUILD_TARGET="qnx_aarch64"
 
 # export QNX_HOST, QNX_TARGET for gcc build
-export QNX_HOST=${ROOT_DIR}/../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64
-export QNX_TARGET=${ROOT_DIR}/../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx
+export QNX_HOST=${ROOT_DIR}/../../chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64
+export QNX_TARGET=${ROOT_DIR}/../../chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx
 
 # set gcc, g++ objcopy path
-TOOLCHAIN_PATH=$(pwd)/../../chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/
+TOOLCHAIN_PATH=$(pwd)/../../chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/
 OBJCOPY=$TOOLCHAIN_PATH/bin/aarch64-unknown-nto-qnx8.0.0-objcopy
 CMAKE_CXX_COMPILER=$TOOLCHAIN_PATH/bin/aarch64-unknown-nto-qnx8.0.0-g++
 CMAKE_C_COMPILER=$TOOLCHAIN_PATH/bin/aarch64-unknown-nto-qnx8.0.0-gcc

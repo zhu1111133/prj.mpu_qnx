@@ -53,7 +53,7 @@ add_definitions(-DESM_SYS_QNX)
 
 link_libraries(libsocket.so.2)
 
-set_target_properties(third-party PROPERTIES IMPORTED_LOCATION ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/libpcap.a)
+set_target_properties(third-party PROPERTIES IMPORTED_LOCATION ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/libpcap.a)
 
 target_include_directories(${SOFTWARE_COMPONENT_NAME}
     PUBLIC
@@ -61,8 +61,8 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 		${CMAKE_CURRENT_LIST_DIR}/inc/switchmgr
         ${CMAKE_BINARY_DIR}/gen/${SOFTWARE_COMPONENT_NAME}
         ${CMAKE_CURRENT_LIST_DIR}/../../../Common/inc
-        #${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include
-        ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/pcap
+        #${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include
+        ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/pcap
 )
 set(ARXML_FILES 
     # Component Specific	

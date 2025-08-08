@@ -16,7 +16,7 @@ print_usage () {
     echo -en "Use -E to define the ethernet path\n"
     echo -en "Use -B to define the buildinfo path\n"
     echo -en "Use -I to define the img path\n"
-    echo -en "Use -T to define the qnx sdp script path(ex: path-to/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh)\n"
+    echo -en "Use -T to define the qnx sdp script path(ex: path-to/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh)\n"
 }
 
 update_firmware_fs()

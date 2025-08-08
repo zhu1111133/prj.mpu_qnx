@@ -66,7 +66,7 @@ copy_bin() {
 function parameter_setup(){
     if [[ "$CUSTOMER_FOLDER" == *_qnx ]]; then
         CUSTOMER_FOLDER="${CUSTOMER_FOLDER%_qnx}"
-        SDK_FOLDER="chipcode/j6e_sdk_qnx"
+        SDK_FOLDER="chipcode/j6b_sdk"
     fi
     HSM_OHP_IMG_PATH=${HSM_OHP_IMG_ROOT_PATH}/${CUSTOMER_FOLDER}/
     SDK_PATH=${ROOT_PATH}/${SDK_FOLDER}

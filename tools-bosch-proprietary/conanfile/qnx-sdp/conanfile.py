@@ -13,7 +13,7 @@ class QnxSdp(ConanFile):
     exports_sources = "*"
 
     def source(self):
-        #self.run("cp -a /home/zme2szh/workspace/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800  .")
+        #self.run("cp -a /home/zme2szh/workspace/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev/chipcode/j6b_sdk/build_tools/Compiler/qnx800  .")
         git_url = "ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/qnx-sdp"
         git_branch = "rb-platform-adcc-horizonrobotics-v8.0.2-20250228-maindev"
         # Clone the repository using subprocess

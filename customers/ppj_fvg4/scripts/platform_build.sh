@@ -7,7 +7,7 @@ platform_setup()
     set -e
 
     export RB_CUSTOMER_NAME=${CUSTOMER}
-    PF_SDK_ROOT=$ROOT_PATH/chipcode/j6e_sdk_qnx
+    PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
     if [ "$BUILD_TYPE"=="$DEBUG" ]; then
