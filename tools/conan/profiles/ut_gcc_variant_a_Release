@@ -1,0 +1,11 @@
+include(gcc-8.4-linux-x86_64)
+
+[settings]
+build_type=Release
+
+[options]
+buildVariant=variant_a
+unittest=True
+
+[conf]
+tools.build:compiler_executables={"c": "gcc-8", "cpp": "g++-8"}
