@@ -92,12 +92,13 @@ steps:
   displayName: Check if build log file exists
 
 - task: ArchiveFiles@2
-  rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/product/img_packages'
-  archiveType: 'tar'
-  tarCompression: 'gz'
-  archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
-  replaceExistingArchive: true
   displayName: Archive img_packages
+  inputs:
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/product/img_packages'
+    archiveType: 'tar'
+    tarCompression: 'gz'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
+    replaceExistingArchive: true
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
