@@ -30,7 +30,10 @@ schedules:
         - develop
     always: true
 
-trigger: none
+trigger:
+  branches:
+    include:
+    - develop
 
 pr:
   autoCancel: true # cancel running builds when a new commit is pushed
