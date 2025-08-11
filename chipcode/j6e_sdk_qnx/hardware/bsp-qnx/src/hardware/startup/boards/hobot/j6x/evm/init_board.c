@@ -43,6 +43,7 @@ struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE] = {
 	{.paddr = 0xB0000000, .size = 0x04000000, .name = "dsp0_ddr_reserved"},
 	{.paddr = 0xB4000000, .size = 0x02000000, .name = "dsp0_ddr_ipc"},
 	{.paddr = 0xB6000000, .size = 0x02000000, .name = "etas_rtrace_buffer"},
+    {.paddr = 0xB8000000, .size = 0x00001000, .name = "ippc"},
 	{.paddr = 0x830000000, .size = 0xC8000000, .name = "etas_dma_buffer"},
 	 {.paddr = 0xAA000000, .size = 0x00100000, .name = "ddr_stl_region"},
     {.paddr = 0xCF000000, .size = 0x00500000, .name = "vspiflash_reserved"},

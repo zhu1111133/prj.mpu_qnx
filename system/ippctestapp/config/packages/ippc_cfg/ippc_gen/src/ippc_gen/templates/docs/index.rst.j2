@@ -1,0 +1,72 @@
+ippc_cfg_{{config.registry.name|lower}} Architecture
+============================
+
+Ports overview
+--------------
+
+List ports, senders and receivers with their location.
+
+.. list-table:: Ports on {{config.registry.name|lower}} registry
+    :width: 800px
+    :header-rows: 1
+
+    * - Name
+      - Description
+      - Chunk count
+      - ASIL
+      - Sender
+      - Receivers
+
+{% for port in config.ports|sort(attribute="name") +%}
+    * - {{port.name}}
+      - {{port.description}}
+      - {{port.chunks.count}}
+      - {{port.asil}}
+      - {{port.sender.name}} ({{port.sender.location}})
+      -
+{%      for receiver in port.receivers %}
+        * {{receiver.name}} ({{receiver.location}}, {{receiver.metadata_asil}})
+{%      endfor %}
+{% endfor %}
+
+Graphical representation
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Clickable graphical representation.
+
+.. uml:: puml/ippc_cfg_{{config.registry.name|lower}}_interfaces.puml
+
+
+Memory allocation
+-----------------
+
+IPPC allows for independent allocation of sender metadata, receivers metadata, buffer metadata and actual data.
+
+For this registry:
+
+* Sender metadata, buffer metadata and actual data are always allocated in the same memory region, which is writable by the sender.
+* Receiver metadata can optionally be allocated in a different memory region, which is writable by that receiver and the sender.
+
+.. uml:: puml/ippc_cfg_{{config.registry.name|lower}}_memory.puml
+
+
+ippc_cfg_{{config.registry.name|lower}} Detailed Design
+===============================
+
+Module: ippc_cfg_{{config.registry.name|lower}}.h
+------------------------------
+
+.. doxygenfile:: ippc_cfg_{{config.registry.name|lower}}.h
+
+Private Interfaces
+------------------
+
+.. function:: void ippc_cfg_{{config.registry.name|lower}}_init()
+
+   Global {{config.registry.name|capitalize}} registry initialization.
+
+   This function must be called only once during RPU startup, before any port can be utilized.
+
+   This function must not be called by applications.
+
+   Errors are reported through the global IPPC error handler.
