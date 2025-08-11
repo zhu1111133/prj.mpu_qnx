@@ -13,17 +13,23 @@ ARG DockerGID=1984
 # needed because some base images run with a non privileged user
 USER root
 
+# setup time zone for ubuntu
+ENV \
+    # Configure machine encoding
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    # some packages need timezone information
+    TZ="Europe/Berlin"
+
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
-
-
-RUN \
-    apt-get update && \
-    apt-get install -y \
-    # install project specific tools
-    powershell-core\
-    && \
-    rm -rf /var/lib/apt/lists/*
+# RUN \
+#     apt-get update && \
+#     apt-get install -y \
+#     # install project specific tools
+#     powershell-core\
+#     && \
+#     rm -rf /var/lib/apt/lists/*
 
 # Create non-root user
 # https://code.visualstudio.com/docs/remote/containers-advanced#_creating-a-nonroot-user
@@ -44,7 +50,7 @@ RUN echo "#### current env variables ####" && \
     env && \
     whoami && \
     id && \
-    SNIPPET="export GIT_PS1_SHOWDIRTYSTATE=1 \
+    SNIPPET=". /usr/lib/git-core/git-sh-prompt && export GIT_PS1_SHOWDIRTYSTATE=1 \
     GIT_PS1_SHOWCOLORHINTS=1 \
     GIT_PS1_SHOWSTASHSTATE=1 \
     PROMPT_COMMAND='history -a;__git_ps1 \"\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\" \"\n\\\\\\$ \"' \

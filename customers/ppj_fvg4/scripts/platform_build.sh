@@ -18,7 +18,7 @@ platform_setup()
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
 
-    source envsetup.sh
+    source envsetup.sh full
 
     tmp_environment_variables=$HR_TOP_DIR/out/tmp_environment_variables.sh
     if [ -e $tmp_environment_variables ]; then
@@ -74,10 +74,10 @@ platform_build()
             copy_rpu_bin
             if [ "${BUILD_MODULES_ONLY}" = 'true' ]; then
                 echo "Compile all modules only!"
-                $HR_TOP_DIR/build.sh docker allmodules
+                $HR_TOP_DIR/build.sh allmodules
                 ret=$?
             else
-                $HR_TOP_DIR/build.sh docker all
+                $HR_TOP_DIR/build.sh all
                 ret=$?
 
                 echo "Build recovery image"
@@ -85,12 +85,12 @@ platform_build()
                 ret=$?
 
                 if [ $ret -eq 0 ]; then
-                    $HR_TOP_DIR/build.sh docker installsymbols
+                    $HR_TOP_DIR/build.sh installsymbols
                     ret=$?
                 fi
             fi
         else
-            $HR_TOP_DIR/build.sh docker module $modulename
+            $HR_TOP_DIR/build.sh module $modulename
             ret=$?
         fi
     fi
