@@ -11,9 +11,9 @@ platform_setup()
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
     if [ "$BUILD_TYPE"=="$DEBUG" ]; then
-        make CHIP_DIR=j6 j6e_mpc4_debug_defconfig
+        make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
     elif [ "$BUILD_TYPE"=="$REL" ]; then
-        make CHIP_DIR=j6 j6e_release_defconfig
+        make CHIP_DIR=j6 j6b_release_defconfig
     fi
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
