@@ -34,7 +34,7 @@ source "boschadpter/packages/vrte/Kconfig"
 
 #source "boschadpter/packages/camera/Kconfig"
 
-source "boschadpter/packages/ippctestapp/Kconfig"
+#source "boschadpter/packages/ippctestapp/Kconfig"
 
 #source "boschadpter/packages/hbmdecrypt/Kconfig"
 
